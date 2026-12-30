@@ -12,10 +12,26 @@ portable job `163621194980` passed **717 XCTest +49 Swift Testing**, the 16
 scope/status checks and every actual CLI/MCP reference. Its unchanged downloaded
 artifact is `Evidence/Build48-Portable-CI.zip`, 231795 bytes, SHA256
 `a94a0e06e1fdacabf282cf8c36864ddc8a75740b27239c03812efe5c826d47a5`.
-Native job `163622341661` acquired a runner and is executing.
+Native job `163622341661` completed with **741 XCTest passed**, **61/62 App
+Swift Testing**, **1/1 Document**, and **26/29 Recognition**. All four new AX
+structural tests passed. Two Vision images, the PencilKit fraction candidate,
+and the SwiftPM test host's unregistered custom UTType failed. The actual Xcode
+App and App Intents metadata **built successfully**; packaging then failed at
+codesign with `unsealed contents present in the bundle root`. Relocation and
+launch did not run. The unchanged 58-member native evidence ZIP is
+`Evidence/Build48-Native-CI.zip`, SHA256
+`ed5afc73a95947657319a66cfc7a15056b314a6250c3179fa8f93d55b782ff63`.
+
 [Model probe CI 52854799716](https://github.com/airanluo-dot/Axiom/actions/runs/52854799716)
-job `163621195447` is queued. Their completed native results remain pending;
-`Evidence/Build48-CIResults.json` preserves the actual current metadata.
+job `163621195447` **passed** on ARM64 macOS 27.0.1 with actual Swift/Core ML
+compilation, model loading, six encoder and 211 decoder calls. Six unchanged
+fixtures returned complete UTF-8 LaTeX and EOS. `CoreMLFormulaProbeResults.md`
+distinguishes four single-formula structures from the text and multi-formula
+controls, records original downstream parser failures, and documents the root
+index boundary finding. The complete unchanged 14-member artifact is
+`Evidence/Build48-CoreML-Probe.zip`, SHA256
+`c1c8ac9b09bab954d5a7335b3fc1a8ab786de421d9468ee552897d1a6c074f41`.
+`Evidence/Build48-CIResults.json` preserves the completed metadata and excerpts.
 
 | Check | Actual local result |
 | --- | --- |
@@ -31,8 +47,8 @@ job `163621195447` is queued. Their completed native results remain pending;
 XML and preparation/guard/checksum receipts. These checks do not claim the
 complete mathematical suite was re-executed locally for Build 48. The prior
 Build 47 complete local and portable CI results remain separately recorded.
-The current native build, four AX cases, VoiceOver, Core ML loading/prediction
-and physical recognition acceptance still require real Mac evidence.
+The subsequent real native evidence is above. Physical VoiceOver, Shortcuts,
+broad recognition accuracy and complete product acceptance remain pending.
 
 Scope preservation now has a fixed Build 39 baseline, shared validation and
 focused checks in `script/test_coverage_gate.py`. The baseline is included in
@@ -42,7 +58,7 @@ the still-blocked real release are retained in
 `Evidence/CoverageGate-Build48-Results.json`. No production acceptance row was
 changed to passed while exercising the checker.
 
-The model probe is not a product dependency or a substitute for failed Vision
+At Build48 the model probe is not a product dependency or a substitute for failed Vision
 or PencilKit tests. It records all raw proposals, stopping causes, interfaces,
 timings and prepared PNGs, and never supplies reference expressions to the
 model. Core Graphics interpolation is explicitly not verified pixel-equivalent

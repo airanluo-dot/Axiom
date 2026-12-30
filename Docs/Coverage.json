@@ -3541,6 +3541,13 @@
           "record": "Docs/CoreMLFormulaProbe.md",
           "result": "Docs/Evidence/Build48-ReferenceResults.json",
           "scope": "Independent developer probe only: 10 locked model files and six original images verified; actual preparation and checksum rejection passed. No product integration, Core ML execution or recognition acceptance. Existing actual Vision failures remain."
+        },
+        {
+          "build": 48,
+          "sourceCommit": "a5629aafde2b4f268e07ed038d50521d536dae20",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799510/job/163622341661",
+          "result": "Docs/Evidence/Build48-CIResults.json",
+          "scope": "Two Vision image tests failed again. Separately, the actual ARM64 isolated Core ML probe completed six original fixtures; four single-formula structures were recognized. Probe results do not replace Vision failures or establish product/general accuracy acceptance."
         }
       ]
     },
@@ -3560,6 +3567,13 @@
           "record": "Docs/RecognitionVerification.md",
           "result": "Docs/Evidence/Recognition-Build45-NativeResults.json",
           "scope": "Actual PencilKit v9 received the full drawing and three real stroke ID subsets; whole text and all subset texts were nil. The fraction test failed before correction/evaluation. Correct documented API order and actual language en do not explain nil."
+        },
+        {
+          "build": 48,
+          "sourceCommit": "a5629aafde2b4f268e07ed038d50521d536dae20",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799510/job/163622341661",
+          "result": "Docs/Evidence/Build48-CIResults.json",
+          "scope": "The actual PencilKit handwritten fraction still has no verified fraction candidate; its existing assertion failed. No substitution, acceptance, or claimed environmental cause."
         }
       ]
     },
@@ -3847,7 +3861,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3855,6 +3869,13 @@
           "record": "Docs/FormulaAccessibility.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaAccessibilityTests.swift",
           "scope": "AppKit help, structural actions and announcements implemented while preserving actual atomic text AX ranges. Four native tests added but not executed; static API review and portable App tests are not macOS or physical VoiceOver acceptance."
+        },
+        {
+          "build": 48,
+          "sourceCommit": "a5629aafde2b4f268e07ed038d50521d536dae20",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799510/job/163622341661",
+          "result": "Docs/Evidence/Build48-CIResults.json",
+          "scope": "Four real AppKit structural AX tests passed, including copy/delete/undo, stale actions, IME composition, and atomic text ranges. Physical VoiceOver and full accessibility acceptance remain pending."
         }
       ]
     },
@@ -4544,6 +4565,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
           "record": "Docs/Verification-2026-12-31.md",
           "scope": "Actual App Swift compilation reached App Intents metadata extraction, which failed resolving custom UTType.axiomWorkspace. Build46 uses its framework-defined JSON parent for input filtering and adds a native conformance regression; real packaging and Shortcuts acceptance remain pending."
+        },
+        {
+          "build": 48,
+          "sourceCommit": "a5629aafde2b4f268e07ed038d50521d536dae20",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799510/job/163622341661",
+          "result": "Docs/Evidence/Build48-CIResults.json",
+          "scope": "Xcode App compilation and App Intents metadata extraction now succeeded. SwiftPM-host UTType-to-JSON conformance failed; real bundle registration and Shortcuts invocation remain to be tested. Packaging failed later at codesign due to resource placement."
         }
       ]
     },
@@ -5047,7 +5075,7 @@
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build48 local App/version60 XCTest+24 Swift Testing; portable CI717 XCTest+49 Swift Testing,16 coverage checks and all actual CLI/MCP reference suites passed. Four new AppKit AX tests await native results; native163622341661 acquired a runner and is executing. Independent model preparation verified10 files/184932894 bytes and6 original images; model-probe job queued. All358 full acceptance rows remain pending.",
+    "validation": "Build48 portable CI717 XCTest+49 Swift Testing,16 coverage checks and all actual CLI/MCP references passed. Native741 XCTest passed;61/62 App,1/1 Document,26/29 Recognition Swift Testing passed, including4 AX structural cases. Vision2/PencilKit1/UTType1 failures remain. XcodeApp and AppIntents metadata succeeded; codesign rejected root resource links, relocation/launch not run. Separate native formula probe6/6 EOS completed with6 encoder+211 decoder calls, raw evidence preserved; not product or full recognition acceptance. All358 full acceptance rows remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "25bf16ea327dbb3601a0cb70cd17f28f40bf2966",
     "implementationParent": "01fef1c49c9308a0d5e11ee7a6a98995edd5373c",

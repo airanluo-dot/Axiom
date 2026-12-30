@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-30T22:49:39.683701+00:00",
+  "phase": "before-parser-correction",
+  "sourceCommit": "fac6e43bfd19df3f5345950b58c01665467b0a27",
+  "sourceFingerprint": "158f0f01006345e635c243f7d65e3930024aa12a37d42dde3483256fd427e2d7",
+  "worktreeChanges": [
+    "?? Docs/Evidence/Build48-CoreML-Probe.zip"
+  ],
+  "executableVersion": {
+    "build": "48",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": {
+    "axiom": "c1f6fda727dbae2ed18f6ae9a58baafdecc5c0cbc6e63aaefbc2cb519ec9c5cc",
+    "axiom-mcp": "7305afbed4f289522707d49635a5867eb53d998ab1414d1ca77b544b6b54725d"
+  },
+  "probeArchive": "Docs/Evidence/Build48-CoreML-Probe.zip",
+  "probeArchiveSHA256": "c1c8ac9b09bab954d5a7335b3fc1a8ab786de421d9468ee552897d1a6c074f41",
+  "probeResultSHA256": "47381325a43c8526e6444d5310ecac501e0925ab6edb6f436685aa529c2423bd",
+  "rawOutputChanged": false,
+  "cases": [
+    {
+      "caseID": "swiftmath-fraction",
+      "rawLaTeX": "\\frac { 1 } { 2 }",
+      "rawUTF8SHA256": "0675ea4d7d5412558e72f6ea6328ab4274fada6a9acb335b3bbd32031c87aa11",
+      "reference": {
+        "axiomSource": "1/2",
+        "kind": "single-formula",
+        "latex": "\\frac{1}{2}"
+      },
+      "independentExpected": {
+        "ast": {
+          "kind": "binary",
+          "operation": "/",
+          "left": {
+            "kind": "number",
+            "value": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          },
+          "right": {
+            "kind": "number",
+            "value": {
+              "numerator": "2",
+              "denominator": "1"
+            }
+          }
+        },
+        "evaluations": [
+          [
+            {},
+            {
+              "exact": "1/2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "caseID": "swiftmath-indexed-root",
+      "rawLaTeX": "\\sqrt [ 3 ] { 8 }",
+      "rawUTF8SHA256": "fd02e5532e7034d7aa31904eb533ee19d4b0e3ede6f736e72a59b00bf5c5c250",
+      "reference": {
+        "axiomSource": "root(8,3)",
+        "kind": "single-formula",
+        "latex": "\\sqrt[3]{8}"
+      },
+      "independentExpected": {
+        "ast": {
+          "kind": "call",
+          "name": "root",
+          "arguments": [
+            {
+              "kind": "number",
+              "value": {
+                "numerator": "8",
+                "denominator": "1"
+              }
+            },
+            {
+              "kind": "number",
+              "value": {
+                "numerator": "3",
+                "denominator": "1"
+              }
+            }
+          ]
+        },
+        "evaluations": [
+          [
+            {},
+            {
+              "numeric": "2",
+              "maxULPs": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "caseID": "swiftmath-matrix",
+      "rawLaTeX": "\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}",
+      "rawUTF8SHA256": "82a7d229e57e5b80dc039d75488d0443778a12e02d76a0ef3ac9bb5b8f5d32fb",
+      "reference": {
+        "axiomSource": "matrix([[1,2],[3,4]])",
+        "kind": "single-formula",
+        "latex": "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"
+      },
+      "independentExpected": {
+        "ast": {
+          "kind": "call",
+          "name": "matrix",
+          "arguments": [
+            {
+              "kind": "list",
+              "arguments": [
+                {
+                  "kind": "list",
+                  "arguments": [
+                    {
+                      "kind": "number",
+                      "value": {
+                        "numerator": "1",
+                        "denominator": "1"
+                      }
+                    },
+                    {
+                      "kind": "number",
+                      "value": {
+                        "numerator": "2",
+                        "denominator": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "arguments": [
+                    {
+                      "kind": "number",
+                      "value": {
+                        "numerator": "3",
+                        "denominator": "1"
+                      }
+                    },
+                    {
+                      "kind": "number",
+                      "value": {
+                        "numerator": "4",
+                        "denominator": "1"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "evaluations": [
+          [
+            {},
+            {
+              "matrix": [
+                [
+                  {
+                    "exact": "1"
+                  },
+                  {
+                    "exact": "2"
+                  }
+                ],
+                [
+                  {
+                    "exact": "3"
+                  },
+                  {
+                    "exact": "4"
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "caseID": "swiftmath-cases",
+      "rawLaTeX": "\\left\\{ \\begin{array} { l l } { - \\left( x \\right) } & { \\left( x < 0 \\right) } \\\\ { x } & { \\left( x \\geq 0 \\right) } \\end{array} \\right.",
+      "rawUTF8SHA256": "fab1fa1ac4d54df0e84a32574a305297ef5d447e10ed847d52b4d9f1892bbe9d",
+      "reference": {
+        "axiomSource": "{x<0:-x,x>=0:x}",
+        "kind": "single-formula",
+        "latex": "\\begin{cases}-x&x<0\\\\x&x\\ge0\\end{cases}"
+      },
+      "independentExpected": {
+        "ast": {
+          "kind": "piecewise",
+          "branches": [
+            {
+              "condition": {
+                "kind": "binary",
+                "operation": "<",
+                "left": {
+                  "kind": "symbol",
+                  "name": "x"
+                },
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "0",
+                    "denominator": "1"
+                  }
+                }
+              },
+              "value": {
+                "kind": "unary",
+                "operation": "-",
+                "value": {
+                  "kind": "symbol",
+                  "name": "x"
+                }
+              }
+            },
+            {
+              "condition": {
+                "kind": "binary",
+                "operation": ">=",
+                "left": {
+                  "kind": "symbol",
+                  "name": "x"
+                },
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "numerator": "0",
+                    "denominator": "1"
+                  }
+                }
+              },
+              "value": {
+                "kind": "symbol",
+                "name": "x"
+              }
+            }
+          ]
+        },
+        "evaluations": [
+          [
+            {
+              "x": -2
+            },
+            {
+              "numeric": "2",
+              "maxULPs": 0
+            }
+          ],
+          [
+            {
+              "x": 0
+            },
+            {
+              "numeric": "0",
+              "maxULPs": 0
+            }
+          ],
+          [
+            {
+              "x": 3
+            },
+            {
+              "numeric": "3",
+              "maxULPs": 0
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "excludedFromSingleExpressionEvaluation": [
+    {
+      "caseID": "printed-text",
+      "rawLaTeX": "\\mathsf { A x i o m } 1 2 3 4 5",
+      "rawUTF8SHA256": "03a7657e08bbb450d1a7149ecb166b5c4e65d1c47edd81e49bde2176afd5cb60",
+      "reference": {
+        "evaluation": "Record the actual output; this formula model is not a general text OCR replacement.",
+        "kind": "plain-text-control",
+        "text": "Axiom 12345"
+      },
+      "reason": "Not a single mathematical expression; no implicit multiplication or single-expression equality is inferred."
+    },
+    {
+      "caseID": "printed-two-dimensional",
+      "rawLaTeX": "\\frac { x + 1 } { 2 } \\quad x ^ { 2 } \\quad \\sqrt { x + 1 }",
+      "rawUTF8SHA256": "6ff21f7c0f8200c2debfeae2a71900d05c433456cc12c8317e0445227197ec6f",
+      "reference": {
+        "evaluation": "Preserve the full original image. Three spatially separate formulas with no joining operator; no single-expression equality is claimed.",
+        "kind": "multiple-unconnected-formulas",
+        "latex": [
+          "\\frac{x+1}{2}",
+          "x^{2}",
+          "\\sqrt{x+1}"
+        ]
+      },
+      "reason": "Not a single mathematical expression; no implicit multiplication or single-expression equality is inferred."
+    }
+  ],
+  "requestsPerProtocol": 10,
+  "cliPassed": 4,
+  "mcpPassed": 4,
+  "results": [
+    {
+      "id": "swiftmath-fraction::parse",
+      "request": {
+        "operation": "parse",
+        "arguments": {
+          "expression": "\\frac { 1 } { 2 }"
+        }
+      },
+      "expected": {
+        "kind": "binary",
+        "operation": "/",
+        "left": {
+          "kind": "number",
+          "value": {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        },
+        "right": {
+          "kind": "number",
+          "value": {
+            "numerator": "2",
+            "denominator": "1"
+          }
+        }
+      },
+      "cli": {
+        "response": {
+          "ok": true,
+          "result": {
+            "kind": "binary",
+            "left": {
+              "kind": "number",
+              "value": {
+                "denominator": "1",
+                "numerator": "1"
+              }
+            },
+            "operation": "/",
+            "right": {
+              "kind": "number",
+              "value": {
+                "denominator": "1",
+                "numerator": "2"
+              }
+            }
+          }
+        },
+        "issues": [],
+        "passed": true
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-fraction::parse",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"1\"}},\"operation\":\"/\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "kind": "binary",
+              "left": {
+                "kind": "number",
+                "value": {
+                  "denominator": "1",
+                  "numerator": "1"
+                }
+              },
+              "operation": "/",
+              "right": {
+                "kind": "number",
+                "value": {
+                  "denominator": "1",
+                  "numerator": "2"
+                }
+              }
+            }
+          }
+        },
+        "issues": [],
+        "passed": true,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-fraction::evaluate0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "\\frac { 1 } { 2 }",
+          "variables": {}
+        }
+      },
+      "expected": {
+        "exact": "1/2"
+      },
+      "cli": {
+        "response": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "1/2",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "2",
+                  "numerator": "1"
+                }
+              }
+            }
+          }
+        },
+        "issues": [],
+        "passed": true
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-fraction::evaluate0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"1/2\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "1/2",
+              "value": {
+                "exact": {
+                  "_0": {
+                    "denominator": "2",
+                    "numerator": "1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "issues": [],
+        "passed": true,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-indexed-root::parse",
+      "request": {
+        "operation": "parse",
+        "arguments": {
+          "expression": "\\sqrt [ 3 ] { 8 }"
+        }
+      },
+      "expected": {
+        "kind": "call",
+        "name": "root",
+        "arguments": [
+          {
+            "kind": "number",
+            "value": {
+              "numerator": "8",
+              "denominator": "1"
+            }
+          },
+          {
+            "kind": "number",
+            "value": {
+              "numerator": "3",
+              "denominator": "1"
+            }
+          }
+        ]
+      },
+      "cli": {
+        "response": {
+          "error": {
+            "code": "syntax_error",
+            "message": "Expected { (bytes 6..<7)",
+            "sourceRange": {
+              "end": 7,
+              "start": 6,
+              "unit": "utf8"
+            }
+          },
+          "ok": false
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-indexed-root::parse",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"syntax_error\",\"message\":\"Expected { (bytes 6..<7)\",\"sourceRange\":{\"end\":7,\"start\":6,\"unit\":\"utf8\"}}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "syntax_error",
+                "message": "Expected { (bytes 6..<7)",
+                "sourceRange": {
+                  "end": 7,
+                  "start": 6,
+                  "unit": "utf8"
+                }
+              }
+            }
+          }
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-indexed-root::evaluate0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "\\sqrt [ 3 ] { 8 }",
+          "variables": {}
+        }
+      },
+      "expected": {
+        "numeric": "2",
+        "maxULPs": 0
+      },
+      "cli": {
+        "response": {
+          "error": {
+            "code": "syntax_error",
+            "message": "Expected { (bytes 6..<7)",
+            "sourceRange": {
+              "end": 7,
+              "start": 6,
+              "unit": "utf8"
+            }
+          },
+          "ok": false
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-indexed-root::evaluate0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"syntax_error\",\"message\":\"Expected { (bytes 6..<7)\",\"sourceRange\":{\"end\":7,\"start\":6,\"unit\":\"utf8\"}}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "syntax_error",
+                "message": "Expected { (bytes 6..<7)",
+                "sourceRange": {
+                  "end": 7,
+                  "start": 6,
+                  "unit": "utf8"
+                }
+              }
+            }
+          }
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-matrix::parse",
+      "request": {
+        "operation": "parse",
+        "arguments": {
+          "expression": "\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}"
+        }
+      },
+      "expected": {
+        "kind": "call",
+        "name": "matrix",
+        "arguments": [
+          {
+            "kind": "list",
+            "arguments": [
+              {
+                "kind": "list",
+                "arguments": [
+                  {
+                    "kind": "number",
+                    "value": {
+                      "numerator": "1",
+                      "denominator": "1"
+                    }
+                  },
+                  {
+                    "kind": "number",
+                    "value": {
+                      "numerator": "2",
+                      "denominator": "1"
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "list",
+                "arguments": [
+                  {
+                    "kind": "number",
+                    "value": {
+                      "numerator": "3",
+                      "denominator": "1"
+                    }
+                  },
+                  {
+                    "kind": "number",
+                    "value": {
+                      "numerator": "4",
+                      "denominator": "1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "cli": {
+        "response": {
+          "ok": true,
+          "result": {
+            "arguments": [
+              {
+                "arguments": [
+                  {
+                    "arguments": [
+                      {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "1"
+                        }
+                      },
+                      {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "2"
+                        }
+                      }
+                    ],
+                    "kind": "list"
+                  },
+                  {
+                    "arguments": [
+                      {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "3"
+                        }
+                      },
+                      {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "4"
+                        }
+                      }
+                    ],
+                    "kind": "list"
+                  }
+                ],
+                "kind": "list"
+              }
+            ],
+            "kind": "call",
+            "name": "matrix"
+          }
+        },
+        "issues": [],
+        "passed": true
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-matrix::parse",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arguments\":[{\"arguments\":[{\"arguments\":[{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"1\"}},{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}],\"kind\":\"list\"},{\"arguments\":[{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"3\"}},{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}],\"kind\":\"list\"}],\"kind\":\"list\"}],\"kind\":\"call\",\"name\":\"matrix\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "arguments": [
+                        {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "1"
+                          }
+                        },
+                        {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "2"
+                          }
+                        }
+                      ],
+                      "kind": "list"
+                    },
+                    {
+                      "arguments": [
+                        {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "3"
+                          }
+                        },
+                        {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "4"
+                          }
+                        }
+                      ],
+                      "kind": "list"
+                    }
+                  ],
+                  "kind": "list"
+                }
+              ],
+              "kind": "call",
+              "name": "matrix"
+            }
+          }
+        },
+        "issues": [],
+        "passed": true,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-matrix::evaluate0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}",
+          "variables": {}
+        }
+      },
+      "expected": {
+        "matrix": [
+          [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "2"
+            }
+          ],
+          [
+            {
+              "exact": "3"
+            },
+            {
+              "exact": "4"
+            }
+          ]
+        ]
+      },
+      "cli": {
+        "response": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "matrix([[1, 2], [3, 4]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "1"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "2"
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "3"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "4"
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "issues": [],
+        "passed": true
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-matrix::evaluate0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"matrix([[1, 2], [3, 4]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}],[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "matrix([[1, 2], [3, 4]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "1",
+                              "numerator": "1"
+                            }
+                          }
+                        },
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "1",
+                              "numerator": "2"
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "1",
+                              "numerator": "3"
+                            }
+                          }
+                        },
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "1",
+                              "numerator": "4"
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "issues": [],
+        "passed": true,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-cases::parse",
+      "request": {
+        "operation": "parse",
+        "arguments": {
+          "expression": "\\left\\{ \\begin{array} { l l } { - \\left( x \\right) } & { \\left( x < 0 \\right) } \\\\ { x } & { \\left( x \\geq 0 \\right) } \\end{array} \\right."
+        }
+      },
+      "expected": {
+        "kind": "piecewise",
+        "branches": [
+          {
+            "condition": {
+              "kind": "binary",
+              "operation": "<",
+              "left": {
+                "kind": "symbol",
+                "name": "x"
+              },
+              "right": {
+                "kind": "number",
+                "value": {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              }
+            },
+            "value": {
+              "kind": "unary",
+              "operation": "-",
+              "value": {
+                "kind": "symbol",
+                "name": "x"
+              }
+            }
+          },
+          {
+            "condition": {
+              "kind": "binary",
+              "operation": ">=",
+              "left": {
+                "kind": "symbol",
+                "name": "x"
+              },
+              "right": {
+                "kind": "number",
+                "value": {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              }
+            },
+            "value": {
+              "kind": "symbol",
+              "name": "x"
+            }
+          }
+        ]
+      },
+      "cli": {
+        "response": {
+          "error": {
+            "code": "syntax_error",
+            "message": "Unsupported mathematical TeX environment (bytes 8..<21)",
+            "sourceRange": {
+              "end": 21,
+              "start": 8,
+              "unit": "utf8"
+            }
+          },
+          "ok": false
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-cases::parse",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"syntax_error\",\"message\":\"Unsupported mathematical TeX environment (bytes 8..<21)\",\"sourceRange\":{\"end\":21,\"start\":8,\"unit\":\"utf8\"}}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "syntax_error",
+                "message": "Unsupported mathematical TeX environment (bytes 8..<21)",
+                "sourceRange": {
+                  "end": 21,
+                  "start": 8,
+                  "unit": "utf8"
+                }
+              }
+            }
+          }
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-cases::evaluate0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "\\left\\{ \\begin{array} { l l } { - \\left( x \\right) } & { \\left( x < 0 \\right) } \\\\ { x } & { \\left( x \\geq 0 \\right) } \\end{array} \\right.",
+          "variables": {
+            "x": -2
+          }
+        }
+      },
+      "expected": {
+        "numeric": "2",
+        "maxULPs": 0
+      },
+      "cli": {
+        "response": {
+          "error": {
+            "code": "syntax_error",
+            "message": "Unsupported mathematical TeX environment (bytes 8..<21)",
+            "sourceRange": {
+              "end": 21,
+              "start": 8,
+              "unit": "utf8"
+            }
+          },
+          "ok": false
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-cases::evaluate0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"syntax_error\",\"message\":\"Unsupported mathematical TeX environment (bytes 8..<21)\",\"sourceRange\":{\"end\":21,\"start\":8,\"unit\":\"utf8\"}}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "syntax_error",
+                "message": "Unsupported mathematical TeX environment (bytes 8..<21)",
+                "sourceRange": {
+                  "end": 21,
+                  "start": 8,
+                  "unit": "utf8"
+                }
+              }
+            }
+          }
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-cases::evaluate1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "\\left\\{ \\begin{array} { l l } { - \\left( x \\right) } & { \\left( x < 0 \\right) } \\\\ { x } & { \\left( x \\geq 0 \\right) } \\end{array} \\right.",
+          "variables": {
+            "x": 0
+          }
+        }
+      },
+      "expected": {
+        "numeric": "0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "response": {
+          "error": {
+            "code": "syntax_error",
+            "message": "Unsupported mathematical TeX environment (bytes 8..<21)",
+            "sourceRange": {
+              "end": 21,
+              "start": 8,
+              "unit": "utf8"
+            }
+          },
+          "ok": false
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-cases::evaluate1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"syntax_error\",\"message\":\"Unsupported mathematical TeX environment (bytes 8..<21)\",\"sourceRange\":{\"end\":21,\"start\":8,\"unit\":\"utf8\"}}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "syntax_error",
+                "message": "Unsupported mathematical TeX environment (bytes 8..<21)",
+                "sourceRange": {
+                  "end": 21,
+                  "start": 8,
+                  "unit": "utf8"
+                }
+              }
+            }
+          }
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false,
+        "textMatchesStructured": true
+      }
+    },
+    {
+      "id": "swiftmath-cases::evaluate2",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "\\left\\{ \\begin{array} { l l } { - \\left( x \\right) } & { \\left( x < 0 \\right) } \\\\ { x } & { \\left( x \\geq 0 \\right) } \\end{array} \\right.",
+          "variables": {
+            "x": 3
+          }
+        }
+      },
+      "expected": {
+        "numeric": "3",
+        "maxULPs": 0
+      },
+      "cli": {
+        "response": {
+          "error": {
+            "code": "syntax_error",
+            "message": "Unsupported mathematical TeX environment (bytes 8..<21)",
+            "sourceRange": {
+              "end": 21,
+              "start": 8,
+              "unit": "utf8"
+            }
+          },
+          "ok": false
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false
+      },
+      "mcp": {
+        "response": {
+          "id": "swiftmath-cases::evaluate2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"syntax_error\",\"message\":\"Unsupported mathematical TeX environment (bytes 8..<21)\",\"sourceRange\":{\"end\":21,\"start\":8,\"unit\":\"utf8\"}}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "syntax_error",
+                "message": "Unsupported mathematical TeX environment (bytes 8..<21)",
+                "sourceRange": {
+                  "end": 21,
+                  "start": 8,
+                  "unit": "utf8"
+                }
+              }
+            }
+          }
+        },
+        "issues": [
+          "operation_failed"
+        ],
+        "passed": false,
+        "textMatchesStructured": true
+      }
+    }
+  ],
+  "transports": {
+    "cli": {
+      "exitCode": 0,
+      "stderr": ""
+    },
+    "mcp": {
+      "exitCode": 0,
+      "stderr": "",
+      "initialize": {
+        "id": "initialize",
+        "jsonrpc": "2.0",
+        "result": {
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "instructions": "Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.",
+          "protocolVersion": "2025-11-25",
+          "serverInfo": {
+            "name": "axiom-mcp",
+            "title": "Axiom",
+            "version": "0.1.0-beta.1"
+          }
+        }
+      }
+    }
+  },
+  "scope": "Only actual unmodified outputs of four printed single-formula fixtures. Exact AST and rational/matrix references are specified independently; abs(x) samples are -2,0,3. No handwriting, general OCR accuracy, native UI or physical acceptance is claimed."
+}

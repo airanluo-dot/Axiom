@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "recordedAtUTC": "2026-12-30 22:44:15 UTC",
+  "recordedAtUTC": "2026-12-30 23:02:48 UTC",
   "build": 48,
   "implementation": "a5629aafde2b4f268e07ed038d50521d536dae20",
   "sourceFingerprint": "158f0f01006345e635c243f7d65e3930024aa12a37d42dde3483256fd427e2d7",
@@ -51,15 +51,15 @@
   },
   "native": {
     "job": 163622341661,
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "runnerID": 1000007858,
     "runnerName": "GitHub Actions 1000007858",
     "labels": [
       "xcode-27"
     ],
     "startedAt": "2026-12-30T22:41:38Z",
-    "completedAt": null,
+    "completedAt": "2026-12-30T22:57:21Z",
     "steps": [
       {
         "name": "Set up job",
@@ -103,70 +103,243 @@
       },
       {
         "name": "Mathematical and document correctness",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "failure",
         "number": 6,
         "started_at": "2026-12-30T22:42:02Z",
-        "completed_at": null
+        "completed_at": "2026-12-30T22:46:51Z"
       },
       {
         "name": "CLI and MCP interoperability",
-        "status": "pending",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "number": 7,
-        "started_at": null,
-        "completed_at": null
+        "started_at": "2026-12-30T22:46:51Z",
+        "completed_at": "2026-12-30T22:47:34Z"
       },
       {
         "name": "Build actual Apple Silicon distribution",
-        "status": "pending",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "failure",
         "number": 8,
-        "started_at": null,
-        "completed_at": null
+        "started_at": "2026-12-30T22:47:34Z",
+        "completed_at": "2026-12-30T22:57:09Z"
       },
       {
         "name": "Verify relocated native helpers",
-        "status": "pending",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "skipped",
         "number": 9,
-        "started_at": null,
-        "completed_at": null
+        "started_at": "2026-12-30T22:57:09Z",
+        "completed_at": "2026-12-30T22:57:09Z"
       },
       {
         "name": "Launch app process",
-        "status": "pending",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "skipped",
         "number": 10,
-        "started_at": null,
-        "completed_at": null
+        "started_at": "2026-12-30T22:57:09Z",
+        "completed_at": "2026-12-30T22:57:09Z"
       },
       {
         "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-        "status": "pending",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "number": 11,
-        "started_at": null,
-        "completed_at": null
+        "started_at": "2026-12-30T22:57:09Z",
+        "completed_at": "2026-12-30T22:57:12Z"
       },
       {
         "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
-        "status": "pending",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "number": 22,
-        "started_at": null,
-        "completed_at": null
+        "started_at": "2026-12-30T22:57:12Z",
+        "completed_at": "2026-12-30T22:57:13Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-30T22:57:13Z",
+        "completed_at": "2026-12-30T22:57:19Z"
       }
     ],
-    "note": "This Build48 job actually acquired a runner and began native execution. Its completed test/build result is not yet known."
+    "note": "Actual ARM64 macOS execution completed. The four AX structural-selection cases passed. Two Vision fixtures, the handwritten fraction candidate, and the unregistered SwiftPM-host UTType conformance check failed. App/Xcode and App Intents metadata compiled; codesign rejected resources placed in the bundle root. No physical VoiceOver/Shortcuts or product acceptance.",
+    "XCTest": 741,
+    "XCTestFailures": 0,
+    "XCTestErrors": 0,
+    "AppSwiftTesting": {
+      "passed": 61,
+      "total": 62
+    },
+    "DocumentSwiftTesting": {
+      "passed": 1,
+      "total": 1
+    },
+    "RecognitionSwiftTesting": {
+      "passed": 26,
+      "total": 29
+    },
+    "structuralAccessibilityTestsPassed": 4,
+    "appXcodeBuild": "success",
+    "appIntentMetadataExtraction": "success",
+    "packaging": "failed: unsealed contents present in the bundle root",
+    "relocation": "not-run",
+    "guiLaunch": "not-run",
+    "logExcerpts": [
+      "2026-12-30T22:46:46.2988850Z [741/741] Testing AxiomDocumentTests.TimerMetadataTests/testOldDocumentsAndTimerIntervalsRemainPortable",
+      "2026-12-30T22:46:48.4606630Z ✘ Test nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection() recorded an issue at NativeStrokeRecognitionTests.swift:52:25: Expectation failed: result.layoutCandidates?.first { $0.kind == \"fraction\" }",
+      "2026-12-30T22:46:48.4655400Z ✘ Test nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance() recorded an issue at NativeImageRecognitionTests.swift:79:2: Caught error: .nativeFailure(AxiomRecognition.RecognitionFailure(stage: \"accurate.revision1.cpu.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 1\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: Optional([\"VNComputeStageMain\": \"cpu\"]), requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: Optional([AxiomRecognition.RecognitionFailure(stage: \"accurate.revision2.cpu.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 2\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: Optional([\"VNComputeStageMain\": \"cpu\"]), requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: Optional([AxiomRecognition.RecognitionFailure(stage: \"swift.accurate.perform\", engineVersion: \"Vision.RecognizeTextRequest revision3\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"TextRecognition.CRImageReaderError\", code: 1, message: \"The operation couldn’t be completed. (TextRecognition.CRImageReaderError error 1.)\", rawError: \"TextRecognition.CRImageReaderError.e5rtError(\\\"e5rt_e5_compiler_compile call failed\\\", 11)\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: nil, requestedComputeDevices: nil, requestCompletionCount: nil, requestCompletionErrors: nil, previousAttempts: Optional([AxiomRecognition.RecognitionFailure(stage: \"accurate.cpu.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 3\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: Optional([\"VNComputeStageMain\": \"cpu\"]), requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: Optional([AxiomRecognition.RecognitionFailure(stage: \"accurate.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 3\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: nil, requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: nil, recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\", \"fr-FR\", \"it-IT\", \"de-DE\", \"es-ES\", \"pt-BR\", \"zh-Hans\", \"zh-Hant\", \"yue-Hans\", \"yue-Hant\", \"ko-KR\", \"ja-JP\", \"ru-RU\", \"uk-UA\", \"th-TH\", \"vi-VT\", \"ar-SA\", \"ars-SA\", \"tr-TR\", \"id-ID\", \"cs-CZ\", \"da-DK\", \"nl-NL\", \"no-NO\", \"nn-NO\", \"nb-NO\", \"ms-MY\", \"pl-PL\", \"ro-RO\", \"sv-SE\", \"fi-FI\", \"hi-IN\", \"mr-IN\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false)))]), recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\", \"fr-FR\", \"it-IT\", \"de-DE\", \"es-ES\", \"pt-BR\", \"zh-Hans\", \"zh-Hant\", \"yue-Hans\", \"yue-Hant\", \"ko-KR\", \"ja-JP\", \"ru-RU\", \"uk-UA\", \"th-TH\", \"vi-VT\", \"ar-SA\", \"ars-SA\", \"tr-TR\", \"id-ID\", \"cs-CZ\", \"da-DK\", \"nl-NL\", \"no-NO\", \"nn-NO\", \"nb-NO\", \"ms-MY\", \"pl-PL\", \"ro-RO\", \"sv-SE\", \"fi-FI\", \"hi-IN\", \"mr-IN\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false)))]), recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"revision3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en\"], supportedRecognitionLanguages: Optional([\"en\", \"fr\", \"it\", \"de\", \"es\", \"pt\", \"zh\", \"zh-TW\", \"yue-CN\", \"yue\", \"ko\", \"ja\", \"ru\", \"uk\", \"th\", \"vi-VT\", \"ar-SA\", \"ars\", \"tr\", \"id\", \"cs\", \"da\", \"nl\", \"no\", \"nn\", \"nb\", \"ms\", \"pl\", \"ro\", \"sv\", \"fi\", \"hi\", \"mr\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false))), AxiomRecognition.RecognitionFailure(stage: \"accurate.revision2.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 2\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: nil, requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: nil, recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\", \"fr-FR\", \"it-IT\", \"de-DE\", \"es-ES\", \"pt-BR\", \"zh-Hans\", \"zh-Hant\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false)))]), recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\", \"fr-FR\", \"it-IT\", \"de-DE\", \"es-ES\", \"pt-BR\", \"zh-Hans\", \"zh-Hant\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false))), AxiomRecognition.RecognitionFailure(stage: \"accurate.revision1.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 1\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: nil, requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: nil, recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false)))]), recoveryNotes: Optional([\"Vision advertises request revisions: 1, 2, 3. Recovery is limited to two earlier supported revisions and retains accurate recognition level.\"]), requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false))))",
+      "2026-12-30T22:46:48.4683530Z ✘ Test nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance() failed after 1.767 seconds with 1 issue.",
+      "2026-12-30T22:46:50.2553270Z ✘ Test nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence() recorded an issue at NativeImageRecognitionTests.swift:101:2: Caught error: .nativeFailure(AxiomRecognition.RecognitionFailure(stage: \"accurate.revision1.cpu.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 1\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: Optional([\"VNComputeStageMain\": \"cpu\"]), requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: Optional([AxiomRecognition.RecognitionFailure(stage: \"accurate.revision2.cpu.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 2\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: Optional([\"VNComputeStageMain\": \"cpu\"]), requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: Optional([AxiomRecognition.RecognitionFailure(stage: \"swift.accurate.perform\", engineVersion: \"Vision.RecognizeTextRequest revision3\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"TextRecognition.CRImageReaderError\", code: 1, message: \"The operation couldn’t be completed. (TextRecognition.CRImageReaderError error 1.)\", rawError: \"TextRecognition.CRImageReaderError.e5rtError(\\\"e5rt_e5_compiler_compile call failed\\\", 11)\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: nil, requestedComputeDevices: nil, requestCompletionCount: nil, requestCompletionErrors: nil, previousAttempts: Optional([AxiomRecognition.RecognitionFailure(stage: \"accurate.cpu.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 3\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: Optional([\"VNComputeStageMain\": \"cpu\"]), requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: Optional([AxiomRecognition.RecognitionFailure(stage: \"accurate.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 3\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: nil, requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: nil, recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\", \"fr-FR\", \"it-IT\", \"de-DE\", \"es-ES\", \"pt-BR\", \"zh-Hans\", \"zh-Hant\", \"yue-Hans\", \"yue-Hant\", \"ko-KR\", \"ja-JP\", \"ru-RU\", \"uk-UA\", \"th-TH\", \"vi-VT\", \"ar-SA\", \"ars-SA\", \"tr-TR\", \"id-ID\", \"cs-CZ\", \"da-DK\", \"nl-NL\", \"no-NO\", \"nn-NO\", \"nb-NO\", \"ms-MY\", \"pl-PL\", \"ro-RO\", \"sv-SE\", \"fi-FI\", \"hi-IN\", \"mr-IN\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false)))]), recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\", \"fr-FR\", \"it-IT\", \"de-DE\", \"es-ES\", \"pt-BR\", \"zh-Hans\", \"zh-Hant\", \"yue-Hans\", \"yue-Hant\", \"ko-KR\", \"ja-JP\", \"ru-RU\", \"uk-UA\", \"th-TH\", \"vi-VT\", \"ar-SA\", \"ars-SA\", \"tr-TR\", \"id-ID\", \"cs-CZ\", \"da-DK\", \"nl-NL\", \"no-NO\", \"nn-NO\", \"nb-NO\", \"ms-MY\", \"pl-PL\", \"ro-RO\", \"sv-SE\", \"fi-FI\", \"hi-IN\", \"mr-IN\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false)))]), recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"revision3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en\"], supportedRecognitionLanguages: Optional([\"en\", \"fr\", \"it\", \"de\", \"es\", \"pt\", \"zh\", \"zh-TW\", \"yue-CN\", \"yue\", \"ko\", \"ja\", \"ru\", \"uk\", \"th\", \"vi-VT\", \"ar-SA\", \"ars\", \"tr\", \"id\", \"cs\", \"da\", \"nl\", \"no\", \"nn\", \"nb\", \"ms\", \"pl\", \"ro\", \"sv\", \"fi\", \"hi\", \"mr\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false))), AxiomRecognition.RecognitionFailure(stage: \"accurate.revision2.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 2\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: nil, requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: nil, recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\", \"fr-FR\", \"it-IT\", \"de-DE\", \"es-ES\", \"pt-BR\", \"zh-Hans\", \"zh-Hant\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false)))]), recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\", \"fr-FR\", \"it-IT\", \"de-DE\", \"es-ES\", \"pt-BR\", \"zh-Hans\", \"zh-Hant\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false))), AxiomRecognition.RecognitionFailure(stage: \"accurate.revision1.perform\", engineVersion: \"Vision.VNRecognizeTextRequest revision 1\", osVersion: \"Version 27.0.1 (Build 26A434)\", domain: \"Foundation._GenericObjCError\", code: 0, message: \"The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)\", rawError: \"Foundation._GenericObjCError.nilError\", underlyingErrors: [], availableComputeDevices: [\"gpu\", \"cpu\"], supportedComputeDevices: Optional([\"VNComputeStageMain\": [\"gpu\", \"cpu\"]]), requestedComputeDevices: nil, requestCompletionCount: Optional(1), requestCompletionErrors: nil, previousAttempts: nil, recoveryNotes: nil, requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false)))]), recoveryNotes: Optional([\"Vision advertises request revisions: 1, 2, 3. Recovery is limited to two earlier supported revisions and retains accurate recognition level.\"]), requestConfiguration: Optional(AxiomRecognition.RecognitionRequestConfiguration(recognitionLevel: \"accurate\", supportedRevisions: [\"1\", \"2\", \"3\"], languageHints: [\"en-US\"], recognitionLanguages: [\"en-US\"], supportedRecognitionLanguages: Optional([\"en-US\"]), automaticallyDetectsLanguage: false, usesLanguageCorrection: false))))",
+      "2026-12-30T22:46:50.2592790Z ✘ Test nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence() failed after 1.896 seconds with 1 issue.",
+      "2026-12-30T22:46:50.2595410Z ✘ Test run with 29 tests in 0 suites failed after 1.896 seconds with 3 issues.",
+      "2026-12-30T22:46:50.2689100Z ✔ Test run with 1 test in 0 suites passed after 0.003 seconds.",
+      "2026-12-30T22:46:50.2777760Z ✘ Test nativeIntentDocumentTypeConformsToFrameworkJSONFilter() recorded an issue at NativeIntentDocumentTests.swift:9:5: Expectation failed: UTType.axiomWorkspace.conforms(to: .json)",
+      "2026-12-30T22:46:51.0739690Z ✔ Test nativeStructureSelectionExposesWholeScopeWithoutInventingTextRanges() passed after 1.328 seconds.",
+      "2026-12-30T22:46:51.0751220Z ✔ Test nativeStructureAccessibilityRejectsChangedAndDetachedSelections() passed after 1.373 seconds.",
+      "2026-12-30T22:46:51.0775680Z ✔ Test nativeStructureAccessibilityActionsCopyDeleteAndUndoTheSameTarget() passed after 1.485 seconds.",
+      "2026-12-30T22:46:51.0779210Z ✔ Test nativeStructureAccessibilitySuspendsActionsDuringIMEAndKeepsOneCommit() passed after 1.499 seconds.",
+      "2026-12-30T22:46:51.0785540Z ✘ Test run with 62 tests in 0 suites failed after 1.514 seconds with 1 issue.",
+      "2026-12-30T22:47:09.0339960Z CLI/MCP interoperability passed: linked libraries, precision, 8 solver cases, 7 shared derivations, typed unsupported derivation, documents/sliders, plotting and cancellation. Receipt: artifacts/protocol/InterfaceResults.json",
+      "2026-12-30T22:47:15.8375040Z 57 independent precision cases passed through CLI and MCP; exact values/error codes and text/structured output agree.",
+      "2026-12-30T22:47:22.3243920Z 16 independent matrix cases passed through CLI and MCP; Decimal100 residuals and protocol shapes agree.",
+      "2026-12-30T22:47:27.8426120Z 30 independent distribution moment cases passed through CLI/MCP; nearest binary64 values and genuine omission/zero states agree.",
+      "2026-12-30T22:53:50.8831380Z ** BUILD SUCCEEDED **",
+      "2026-12-30T22:57:09.9208180Z /Users/runner/work/Axiom/Axiom/.axiom-stage.ZeiniF/Axiom.app: unsealed contents present in the bundle root"
+    ],
+    "archive": {
+      "artifact": 18284567584,
+      "path": "Docs/Evidence/Build48-Native-CI.zip",
+      "bytes": 977088,
+      "sha256": "ed5afc73a95947657319a66cfc7a15056b314a6250c3179fa8f93d55b782ff63",
+      "memberCount": 58,
+      "downloadedAndIndependentlyHashed": true,
+      "originalZIPUnchanged": true,
+      "originalExpiresAt": "2027-01-13T22:57:12Z"
+    },
+    "XCTestSeconds": 142.44790462699999
   },
   "modelProbe": {
     "run": 52854799716,
     "job": 163621195447,
     "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799716",
-    "status": "queued",
-    "conclusion": null,
-    "note": "Independent native probe; no completed compilation/inference result at this checkpoint."
+    "status": "completed",
+    "conclusion": "success",
+    "note": "The isolated Swift/Core ML probe actually compiled, loaded the locked models, and predicted six unchanged images. Four visible single-formula proposals match their structures; the text control and three independent formulas are not one expression. This is not product integration, handwriting or broad accuracy acceptance.",
+    "startedAt": "2026-12-30T22:44:20Z",
+    "completedAt": "2026-12-30T22:45:19Z",
+    "runnerID": 1000007859,
+    "runnerName": "GitHub Actions 1000007859",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-30T22:44:20Z",
+        "completed_at": "2026-12-30T22:44:21Z"
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-30T22:44:21Z",
+        "completed_at": "2026-12-30T22:44:24Z"
+      },
+      {
+        "name": "Record actual native environment",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-30T22:44:24Z",
+        "completed_at": "2026-12-30T22:44:29Z"
+      },
+      {
+        "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-30T22:44:29Z",
+        "completed_at": "2026-12-30T22:44:29Z"
+      },
+      {
+        "name": "Verify fixed model bytes and original fixtures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-30T22:44:29Z",
+        "completed_at": "2026-12-30T22:44:35Z"
+      },
+      {
+        "name": "Run actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-30T22:44:35Z",
+        "completed_at": "2026-12-30T22:44:37Z"
+      },
+      {
+        "name": "Compile independent Swift and Core ML probe",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-30T22:44:37Z",
+        "completed_at": "2026-12-30T22:44:53Z"
+      },
+      {
+        "name": "Record actual predictions from six original fixtures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-30T22:44:53Z",
+        "completed_at": "2026-12-30T22:45:09Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-30T22:45:09Z",
+        "completed_at": "2026-12-30T22:45:10Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-30T22:45:10Z",
+        "completed_at": "2026-12-30T22:45:11Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-30T22:45:11Z",
+        "completed_at": "2026-12-30T22:45:17Z"
+      }
+    ],
+    "system": "macOS 27.0.1 (26A434)",
+    "architecture": "arm64",
+    "computeUnits": "cpuOnly",
+    "predictions": 6,
+    "completedWithEOS": 6,
+    "encoderCalls": 6,
+    "decoderCalls": 211,
+    "resultDocument": "Docs/CoreMLFormulaProbeResults.md",
+    "archive": {
+      "artifact": 18283387760,
+      "path": "Docs/Evidence/Build48-CoreML-Probe.zip",
+      "bytes": 374291,
+      "sha256": "c1c8ac9b09bab954d5a7335b3fc1a8ab786de421d9468ee552897d1a6c074f41",
+      "memberCount": 14,
+      "downloadedAndIndependentlyHashed": true,
+      "originalZIPUnchanged": true
+    }
   },
   "acceptanceClaim": false
 }

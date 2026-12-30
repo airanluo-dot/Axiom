@@ -8,18 +8,28 @@
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
 - Current implementation: **Build 48**, `a5629aafde2b4f268e07ed038d50521d536dae20`,
   based on `01fef1c49c9308a0d5e11ee7a6a98995edd5373c` on `main`.
-  Local App/version checks passed **60 XCTest +24 Swift Testing** and all
-  **16 coverage-gate regressions** passed. Four new AppKit accessibility tests
-  and the isolated Core ML probe still require an actual macOS execution.
-  [Verification CI 52854799510](https://github.com/airanluo-dot/Axiom/actions/runs/52854799510)
-  portable job `163621194980` passed **717 XCTest +49 Swift Testing**, all
-  **16 coverage checks**, and every actual executable reference suite.
-  Native job `163622341661` acquired a runner and is executing native tests.
+  Portable CI passed **717 XCTest +49 Swift Testing**, all 16 coverage checks
+  and every actual executable reference suite. Native CI completed **741 XCTest
+  with zero failures**, **61/62 App Swift Testing**, **1/1 Document**, and
+  **26/29 Recognition**. All four new structural AX tests passed. Remaining
+  failures are two Vision images, the PencilKit fraction, and the SwiftPM host's
+  unregistered custom UTType. Xcode App compilation and App Intents metadata
+  succeeded; packaging then failed at codesign because resource links were
+  placed at the bundle root. Relocation and GUI launch did not execute.
+  [Verification CI 52854799510](https://github.com/airanluo-dot/Axiom/actions/runs/52854799510),
+  native job `163622341661`; unchanged full native evidence ZIP retained locally
+  and in this repository, not an installer.
   [Model probe CI 52854799716](https://github.com/airanluo-dot/Axiom/actions/runs/52854799716)
-  has native job `163621195447` queued. These native results remain pending.
-  `Evidence/Build48-CIResults.json` preserves actual CI metadata/log excerpts;
-  the complete downloaded portable artifact is `Evidence/Build48-Portable-CI.zip`.
-  `Evidence/Build48-ReferenceResults.json` separately indexes actual local evidence.
+  job `163621195447` **succeeded** on ARM64 macOS 27.0.1: six original images,
+  six encoder and 211 decoder calls, all six outputs terminated with EOS.
+  `CoreMLFormulaProbeResults.md` retains all raw LaTeX, timings, and reviewed
+  images. Four single-formula structures match; original Build48 CLI/MCP
+  accepted fraction/matrix but rejected spaced indexed-root and array cases.
+  A text control and three separated formulas are not one calculation.
+  This isolated probe is not complete product or handwriting acceptance.
+  `Evidence/Build48-CIResults.json` indexes the unchanged portable/native/probe
+  artifacts and actual failures. `Evidence/Build48-ReferenceResults.json`
+  separately indexes local evidence.
 - Previous implementation: **Build 47**,
   `25bf16ea327dbb3601a0cb70cd17f28f40bf2966`, based on evidence revision
   `68e4ce37793ac4611a960d98408f964575393432` on `main`.
@@ -41,7 +51,7 @@
   reason is not established. Retry shared entry `163594381134` reuses the original
   successful job timestamps, not a newly claimed execution. See
   `Evidence/Build46-CIResults.json`.
-- Last completed native implementation run: **Build 45**,
+- Earlier completed native implementation run: **Build 45**,
   `67fbec61a188e167b0658f22d75001e2324423a6`.
   [Build 45 CI 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674):
   portable job `163563047029` passed the complete shared suite and actual
@@ -51,7 +61,8 @@
   Vision and the real stroke fixture returned no text. App compilation reached
   App Intents metadata extraction, which rejected the custom UTType expression.
   Packaging failed; relocation and GUI launch did not run. The Build 46
-  `.json` parent-type filter correction still requires its own native result.
+  `.json` parent-type filter correction subsequently passed metadata extraction
+  in Build48; the separate runtime registration failure is recorded above.
 - Previous implementation: Build 44
   `b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9`.
   [Build 44 CI 52832790995](https://github.com/airanluo-dot/Axiom/actions/runs/52832790995):
