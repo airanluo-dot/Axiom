@@ -202,14 +202,7 @@ public enum Statistics {
     }
 
     public static func twoProportionZTest(firstSuccesses: Int, firstTrials: Int, secondSuccesses: Int, secondTrials: Int, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        try validateProportion(successes: firstSuccesses, trials: firstTrials); try validateProportion(successes: secondSuccesses, trials: secondTrials); try validateConfidence(confidence)
-        let n1 = Double(firstTrials), n2 = Double(secondTrials), p1 = Double(firstSuccesses) / n1, p2 = Double(secondSuccesses) / n2
-        let pooled = (Double(firstSuccesses) + Double(secondSuccesses)) / (n1 + n2), se = sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))
-        guard se > 0 else { throw NumericsError.invalidArgument("The pooled proportion must be between zero and one.") }
-        let estimate = p1 - p2, statistic = estimate / se
-        let intervalSE = sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
-        let distribution = Distribution.normal(mean: 0, standardDeviation: 1)
-        return HypothesisTestResult(statistic: statistic, pValue: try pValue(statistic, distribution: distribution, alternative: alternative), degreesOfFreedom: nil, standardError: se, alternative: alternative, estimate: estimate, nullValue: 0, confidenceInterval: try symmetricInterval(estimate: estimate, standardError: intervalSE, distribution: distribution, confidence: confidence, method: "Unpooled normal difference interval"), method: "Two-proportion pooled z test; H0: p1 = p2")
+        try twoProportionScoreTest(firstSuccesses: firstSuccesses, firstTrials: firstTrials, secondSuccesses: secondSuccesses, secondTrials: secondTrials, alternative: alternative, confidence: confidence)
     }
 
     public static func proportionInterval(successes: Int, trials: Int, confidence: Double = 0.95) throws -> ConfidenceInterval {

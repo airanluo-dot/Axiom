@@ -67,7 +67,10 @@ public enum Distribution: Codable, Sendable, Equatable {
             let z = standardized(x, location: mean, scale: sd)
             return exp(-0.5 * z * z) / sqrt(2 * .pi) / sd
         case .studentT(let nu):
-            return exp(SpecialFunctions.logGamma((nu + 1) / 2) - SpecialFunctions.logGamma(nu / 2) - 0.5 * log(nu * .pi) - (nu + 1) / 2 * log1p(x * x / nu))
+            let logarithm = x == 0 ? -Double.infinity : 2 * log(abs(x)) - log(nu)
+            let power = logarithm > 0 ? logarithm + log1p(exp(-logarithm)) : log1p(exp(logarithm))
+            let normalization = SpecialFunctions.studentTLogNormalizer(nu)
+            return exp(normalization - (nu / 2 + 0.5) * power)
         case .studentTLocationScale(let degrees, let location, let scale): return try Distribution.studentT(degreesOfFreedom: degrees).pdf(standardized(x, location: location, scale: scale)) / scale
         case .chiSquared(let nu): return try Distribution.gamma(shape: nu / 2, scale: 2).pdf(x)
         case .uniform(let a, let b): return x >= a && x <= b ? 1 / (b - a) : 0
@@ -123,32 +126,11 @@ public enum Distribution: Codable, Sendable, Equatable {
         switch self {
         case .normal(let mean, let sd): result = 0.5 * erfc(-standardized(x, location: mean, scale: sd) / sqrt(2))
         case .studentT(let nu):
-            if x == 0 { return 0.5 }
-            let magnitude = abs(x)
-            if nu == 1 {
-                if magnitude <= 1 { return 0.5 + atan(x) / .pi }
-                let tail = atan(1 / magnitude) / .pi
-                return x > 0 ? 1 - tail : tail
-            }
-            let logT = log(magnitude) - 0.5 * log(nu)
-            if logT <= 0 {
-                let squared = exp(2 * logT)
-                let area = 0.5 * (try SpecialFunctions.regularizedBeta(squared / (1 + squared), a: 0.5, b: nu / 2))
-                result = x > 0 ? 0.5 + area : 0.5 - area
-            } else {
-                let reciprocalSquared = exp(-2 * logT), halfTail: Double
-                if reciprocalSquared < 1e-15 {
-                    // DLMF 8.17.7: the omitted incomplete-beta terms are O(z), below 1e-15 here.
-                    // https://dlmf.nist.gov/8.17#E7
-                    // Keeping log(z) avoids losing representable heavy tails when z underflows.
-                    let a = nu / 2, logZ = -2 * logT - log1p(reciprocalSquared)
-                    halfTail = exp(a * logZ - log(a) - SpecialFunctions.logBeta(a, 0.5) - log(2))
-                } else { halfTail = 0.5 * (try SpecialFunctions.regularizedBeta(reciprocalSquared / (1 + reciprocalSquared), a: nu / 2, b: 0.5)) }
-                result = x > 0 ? 1 - halfTail : halfTail
-            }
+            let tail = try studentTail(abs(x), degrees: nu)
+            result = x > 0 ? 1 - tail : tail
         case .studentTLocationScale(let degrees, let location, let scale): result = try Distribution.studentT(degreesOfFreedom: degrees).cdf(standardized(x, location: location, scale: scale))
         case .chiSquared(let nu): result = x <= 0 ? 0 : try SpecialFunctions.regularizedGammaP(nu / 2, x / 2)
-        case .uniform(let a, let b): result = (x - a) / (b - a)
+        case .uniform(let a, let b): result = x <= a ? 0 : x >= b ? 1 : (x - a) / (b - a)
         case .binomial(let n, let p):
             if x < 0 { return 0 }; if x >= Double(n) { return 1 }
             if p == 0 { return 1 }; if p == 1 { return 0 }
@@ -173,16 +155,178 @@ public enum Distribution: Codable, Sendable, Equatable {
         return min(1, max(0, result))
     }
 
+    /// P(X > x). Discrete equality is intentionally excluded; cdf(x) is P(X <= x).
+    /// Complementary beta/gamma functions and erfc compute a small right tail
+    /// directly, instead of subtracting a rounded CDF from one.
+    public func survival(_ x: Double) throws -> Double {
+        try validate()
+        guard !x.isNaN else { throw NumericsError.invalidArgument("The argument cannot be NaN.") }
+        if x == -.infinity { return 1 }; if x == .infinity { return 0 }
+        let result: Double
+        switch self {
+        case .normal(let mean, let deviation): result = 0.5 * erfc(standardized(x, location: mean, scale: deviation) / sqrt(2))
+        case .studentT(let degrees):
+            let tail = try studentTail(abs(x), degrees: degrees)
+            result = x >= 0 ? tail : 1 - tail
+        case .studentTLocationScale(let degrees, let location, let scale):
+            result = try Distribution.studentT(degreesOfFreedom: degrees).survival(standardized(x, location: location, scale: scale))
+        case .chiSquared(let degrees): result = x <= 0 ? 1 : try SpecialFunctions.regularizedGammaQ(degrees / 2, x / 2)
+        case .uniform(let lower, let upper): result = x <= lower ? 1 : x >= upper ? 0 : (upper - x) / (upper - lower)
+        case .binomial(let count, let probability):
+            if x < 0 { return 1 }; if x >= Double(count) { return 0 }
+            if probability == 0 { return 0 }; if probability == 1 { return 1 }
+            let k = floor(x)
+            result = try SpecialFunctions.regularizedBeta(probability, a: k + 1, b: Double(count) - k)
+        case .poisson(let rate):
+            if x < 0 { return 1 }; if rate == 0 { return 0 }
+            result = try SpecialFunctions.regularizedGammaP(floor(x) + 1, rate)
+        case .geometric(let probability):
+            result = x < 0 || probability == 0 ? 1 : probability == 1 ? 0 : exp((floor(x) + 1) * log1p(-probability))
+        case .exponential(let rate): result = x <= 0 ? 1 : exp(-rate * x)
+        case .gamma(let shape, let scale):
+            result = x <= 0 ? 1 : x / scale == .infinity ? 0 : try SpecialFunctions.regularizedGammaQ(shape, x / scale)
+        case .beta(let a, let b): result = x <= 0 ? 1 : x >= 1 ? 0 : try SpecialFunctions.regularizedBetaComplement(x, a: a, b: b)
+        case .f(let first, let second):
+            if x <= 0 { return 1 }
+            let logarithm = log(first) + log(x) - log(second)
+            // Compute the reciprocal logistic argument, which remains small
+            // and nonzero when the CDF's argument has rounded to one.
+            let reciprocal = logarithm >= 0 ? exp(-logarithm) / (1 + exp(-logarithm)) : 1 / (1 + exp(logarithm))
+            result = try SpecialFunctions.regularizedBeta(reciprocal, a: second / 2, b: first / 2)
+        case .discrete(let values, let weights):
+            result = zip(values, weights).filter { $0.0 > x }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
+        }
+        guard result.isFinite else { throw NumericsError.nonFiniteResult }
+        return min(1, max(0, result))
+    }
+
     public func probability(from lower: Double, through upper: Double) throws -> Double {
         guard lower <= upper else { throw NumericsError.invalidArgument("The lower bound must not exceed the upper bound.") }
+        try validate()
+        if lower == upper && !lower.isFinite { return 0 }
         switch self {
-        case .binomial, .poisson, .geometric:
-            return try cdf(upper) - cdf(ceil(lower) - 1)
+        case .binomial(let count, _):
+            return try integerInterval(first: ceil(max(0, lower)), last: floor(min(Double(count), upper)))
+        case .poisson:
+            return try integerInterval(first: ceil(max(0, lower)), last: floor(upper))
+        case .geometric(let probability):
+            let first = ceil(max(0, lower)), last = floor(upper)
+            if first > last { return 0 }
+            if probability == 0 { return last == .infinity ? 1 : 0 }
+            if probability == 1 { return first == 0 ? 1 : 0 }
+            let logarithm = log1p(-probability), tail = exp(first * logarithm)
+            return last == .infinity ? tail : tail * -expm1((last - first + 1) * logarithm)
         case .discrete(let values, let weights):
-            try validate()
             return zip(values, weights).filter { $0.0 >= lower && $0.0 <= upper }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
-        default: return try cdf(upper) - cdf(lower)
+        case .uniform(let a, let b): return max(0, min(b, upper) - max(a, lower)) / (b - a)
+        case .exponential(let rate):
+            if upper <= 0 { return 0 }
+            let first = max(0, lower)
+            if upper == .infinity { return exp(-rate * first) }
+            return exp(-rate * first) * -expm1(-rate * (upper - first))
+        case .normal(let mean, let deviation):
+            if lower == upper { return 0 }
+            let a = standardized(lower, location: mean, scale: deviation), b = standardized(upper, location: mean, scale: deviation)
+            let midpoint = a / 2 + b / 2
+            let rawWidth = upper - lower
+            let width = rawWidth.isFinite ? rawWidth / deviation : b - a
+            if midpoint.isFinite, width > 0, width <= 0.01 / max(1, abs(midpoint)) {
+                return normalShortInterval(midpoint: midpoint, width: width)
+            }
+            return try intervalDifference(lower: lower, upper: upper)
+        default:
+            if lower == upper { return 0 }
+            return try intervalDifference(lower: lower, upper: upper)
         }
+    }
+
+    private func integerInterval(first: Double, last: Double) throws -> Double {
+        if first > last { return 0 }
+        if first == last { return try pdf(first) }
+        let excluded = first - 1
+        guard excluded != first || !first.isFinite else { throw NumericsError.unsupported("The discrete interval's lower inclusive boundary exceeds binary64's unit-integer resolution.") }
+        return try intervalDifference(lower: excluded, upper: last)
+    }
+
+    private func intervalDifference(lower: Double, upper: Double) throws -> Double {
+        let lowerCDF = try cdf(lower)
+        let result: Double
+        if lowerCDF >= 0.5 { result = try survival(lower) - survival(upper) }
+        else { result = try cdf(upper) - lowerCDF }
+        guard result.isFinite, result >= 0 else { throw NumericsError.notConverged("The interval probability could not be resolved at binary64 precision.") }
+        return min(1, result)
+    }
+
+    /// Eight-point Gaussian quadrature is used only on a short standardized
+    /// interval: |midpoint|*width <= 0.01 and width <= 0.01. Scaling out the
+    /// midpoint density prevents narrow central intervals from subtracting
+    /// two indistinguishable CDFs, and preserves small representable masses.
+    private func normalShortInterval(midpoint: Double, width: Double) -> Double {
+        let nodes = [0.1834346424956498, 0.5255324099163290, 0.7966664774136267, 0.9602898564975363]
+        let weights = [0.3626837833783620, 0.3137066458778873, 0.2223810344533745, 0.1012285362903763]
+        var average = 0.0
+        for index in nodes.indices {
+            let offset = width / 2 * nodes[index]
+            let first = exp(-midpoint * offset - 0.5 * offset * offset)
+            let second = exp(midpoint * offset - 0.5 * offset * offset)
+            average += weights[index] * (first + second) / 2
+        }
+        return exp(-0.5 * midpoint * midpoint - 0.5 * log(2 * .pi) + log(width)) * average
+    }
+
+    private func studentTail(_ magnitude: Double, degrees: Double) throws -> Double {
+        if magnitude == 0 { return 0.5 }
+        if degrees == 1 { return atan2(1, magnitude) / .pi }
+        if degrees == 2 {
+            let length = hypot(magnitude, sqrt(2))
+            return (1 / length) / (length + magnitude)
+        }
+        if degrees >= 1e8 {
+            if magnitude <= 40 { return studentLargeDegreeTail(magnitude, degrees: degrees) }
+            // From the beta integral, I_z(a,1/2) <= z^a /
+            // (a B(a,1/2) sqrt(1-z)). Return zero only if this upper
+            // bound is below half the least representable positive value.
+            let logarithm = 2 * log(magnitude) - log(degrees)
+            let denominator = logarithm > 0 ? logarithm + log1p(exp(-logarithm)) : log1p(exp(logarithm))
+            let a = degrees / 2
+            let bound = -a * denominator - log(a) - SpecialFunctions.logBeta(a, 0.5) - 0.5 * (logarithm - denominator) - log(2)
+            if bound < log(Double.leastNonzeroMagnitude) - log(2) { return 0 }
+        }
+        let logT = log(magnitude) - 0.5 * log(degrees)
+        if logT <= 0 {
+            let squared = exp(2 * logT)
+            return 0.5 * (try SpecialFunctions.regularizedBetaComplement(squared / (1 + squared), a: 0.5, b: degrees / 2))
+        }
+        let reciprocalSquared = exp(-2 * logT)
+        if reciprocalSquared < 1e-15 {
+            // DLMF 8.17.7: for b=1/2 the relative omitted term is <= z/2.
+            let a = degrees / 2, logZ = -2 * logT - log1p(reciprocalSquared)
+            return exp(a * logZ - log(a) - SpecialFunctions.logBeta(a, 0.5) - log(2))
+        }
+        return 0.5 * (try SpecialFunctions.regularizedBeta(reciprocalSquared / (1 + reciprocalSquared), a: degrees / 2, b: 0.5))
+    }
+
+    /// Large-nu expansion obtained by expanding the Student density using
+    /// DLMF 5.11.8 and integrating its even Gaussian moments. Six corrections
+    /// are retained only for nu >= 1e8 and 0 <= x <= 40; x^4/(4 nu) <= 0.0064.
+    /// This avoids forming 1 - x^2/nu when the latter rounds to one.
+    private func studentLargeDegreeTail(_ x: Double, degrees: Double) -> Double {
+        let polynomials: [[Double]] = [
+            [1, 1], [-3, -5, -7, 3], [-15, -3, 6, 14, -11, 1],
+            [945, 915, -213, -939, -2141, 2225, -375, 15],
+            [17955, 5355, 180, 1140, 2490, 5994, -7516, 1764, -133, 3],
+            [-2463615, -2329425, 129465, 263115, -384150, -876282, -2253390, 3237542, -946043, 101115, -4347, 63]
+        ]
+        let denominators = [4.0, 96, 384, 92160, 368640, 185794560]
+        let squared = x * x, inverse = 1 / degrees
+        var power = inverse, correction = 0.0
+        for order in polynomials.indices {
+            var polynomial = 0.0
+            for coefficient in polynomials[order].reversed() { polynomial = polynomial * squared + coefficient }
+            correction += x * polynomial / denominators[order] * power
+            power *= inverse
+        }
+        return 0.5 * erfc(x / sqrt(2)) + exp(-0.5 * squared) / sqrt(2 * .pi) * correction
     }
 
     /// Generalized inverse CDF. Unbounded endpoint quantiles throw, rather than encode infinity in JSON.
@@ -351,14 +495,50 @@ public enum SpecialFunctions {
         let t = shifted + 7.5
         return 0.5 * log(2 * .pi) + (shifted + 0.5) * log(t) - t + log(sum)
     }
-    public static func logBeta(_ a: Double, _ b: Double) -> Double { logGamma(a) + logGamma(b) - logGamma(a + b) }
+    public static func logBeta(_ a: Double, _ b: Double) -> Double {
+        if a == 1 { return -log(b) }; if b == 1 { return -log(a) }
+        let smaller = min(a, b), larger = max(a, b)
+        if smaller == 0.5 && larger >= 64 {
+            // Bernoulli-polynomial gamma-ratio expansion, DLMF 5.11.8.
+            // Through 1/a^7; the next term at a=64 is below 1e-19.
+            return 0.5 * (log(.pi) - log(larger)) + halfBetaCorrection(larger)
+        }
+        return logGamma(a) + logGamma(b) - logGamma(a + b)
+    }
+
+    private static func halfBetaCorrection(_ a: Double) -> Double {
+        let inverse = 1 / a, squared = inverse * inverse
+        return inverse * (1.0 / 8 + squared * (-1.0 / 192 + squared * (1.0 / 640 - squared * 17.0 / 14336)))
+    }
+    static func studentTLogNormalizer(_ degrees: Double) -> Double {
+        if degrees >= 128 { return -0.5 * log(2 * .pi) - halfBetaCorrection(degrees / 2) }
+        return -logBeta(degrees / 2, 0.5) - 0.5 * log(degrees)
+    }
 
     public static func regularizedBeta(_ x: Double, a: Double, b: Double) throws -> Double {
         guard a > 0, b > 0, a.isFinite, b.isFinite, x >= 0, x <= 1 else { throw NumericsError.invalidArgument("Incomplete beta requires positive parameters and 0 <= x <= 1.") }
         if x == 0 { return 0 }; if x == 1 { return 1 }
+        if b == 1 { return exp(a * log(x)) }
+        if a == 1 { return -expm1(b * log1p(-x)) }
         let factor = exp(a * log(x) + b * log1p(-x) - logBeta(a, b))
         if x < (a + 1) / (a + b + 2) { return try checkedProbability(factor * betaFraction(x, a: a, b: b) / a) }
         return try checkedProbability(1 - factor * betaFraction(1 - x, a: b, b: a) / b)
+    }
+
+    /// 1 - I_x(a,b), evaluated on the complementary branch directly.
+    /// The symmetry relation is DLMF 8.17.4; binomial tails use 8.17.5.
+    public static func regularizedBetaComplement(_ x: Double, a: Double, b: Double) throws -> Double {
+        guard a > 0, b > 0, a.isFinite, b.isFinite, x >= 0, x <= 1 else { throw NumericsError.invalidArgument("Incomplete beta requires positive parameters and 0 <= x <= 1.") }
+        if x == 0 { return 1 }; if x == 1 { return 0 }
+        if b == 1 { return -expm1(a * log(x)) }
+        if a == 1 { return exp(b * log1p(-x)) }
+        let logarithm = a * log(x) + b * log1p(-x) - logBeta(a, b)
+        if x >= (a + 1) / (a + b + 2) {
+            let fraction = try betaFraction(1 - x, a: b, b: a)
+            return try checkedProbability(exp(logarithm + log(fraction) - log(b)))
+        }
+        let fraction = try betaFraction(x, a: a, b: b)
+        return try checkedProbability(-expm1(logarithm + log(fraction) - log(a)))
     }
 
     private static func betaFraction(_ x: Double, a: Double, b: Double) throws -> Double {
@@ -367,6 +547,7 @@ public enum SpecialFunctions {
         var c = 1.0, d = 1 / nonzero(1 - (a + b) * x / (a + 1)), result = 0.0
         result = d
         for m in 1...10000 {
+            if m % 64 == 0 { try Task.checkCancellation() }
             let k = Double(m), twice = 2 * k
             let first = k * (b - k) * x / ((a + twice - 1) * (a + twice))
             d = 1 / nonzero(1 + first * d); c = nonzero(1 + first / c); result *= d * c
@@ -387,16 +568,49 @@ public enum SpecialFunctions {
     public static func regularizedGammaQ(_ a: Double, _ x: Double) throws -> Double {
         guard a > 0, a.isFinite, x >= 0, x.isFinite else { throw NumericsError.invalidArgument("Incomplete gamma requires finite a > 0 and x >= 0.") }
         if x == 0 { return 1 }
-        if x < a + 1 { return try 1 - gammaPSeries(a, x) }
+        if x < a + 1 {
+            let lower = try gammaPSeries(a, x)
+            if lower <= 0.9 { return 1 - lower }
+            return x <= 1 ? try gammaUpperSmallArgument(a, x) : try gammaQFraction(a, x)
+        }
         return try gammaQFraction(a, x)
     }
     private static func gammaPSeries(_ a: Double, _ x: Double) throws -> Double {
-        var term = 1 / a, sum = term
+        var term = 1.0, sum = term
         for n in 1...100000 {
+            if n % 64 == 0 { try Task.checkCancellation() }
             term *= x / (a + Double(n)); sum += term
-            if abs(term) <= abs(sum) * 3e-14 { return try checkedProbability(sum * exp(-x + a * log(x) - logGamma(a))) }
+            if abs(term) <= abs(sum) * 3e-14 { return try checkedProbability(exp(log(sum) - x + a * log(x) - logGammaOnePlus(a))) }
         }
         throw NumericsError.notConverged("Incomplete gamma series did not converge.")
+    }
+
+    /// Q(a,x) at small x when P is nearly one: isolate the k=0 term in
+    /// the alternating incomplete-gamma series (DLMF 8.7.3) using expm1.
+    private static func gammaUpperSmallArgument(_ a: Double, _ x: Double) throws -> Double {
+        let leadingLog = a * log(x) - logGammaOnePlus(a)
+        var power = 1.0, sum = 0.0
+        for k in 1...10000 {
+            if k % 64 == 0 { try Task.checkCancellation() }
+            power *= -x / Double(k)
+            let term = power / (a + Double(k)); sum += term
+            if abs(term) <= max(Double.leastNonzeroMagnitude, abs(sum)) * 3e-15 {
+                return try checkedProbability(-expm1(leadingLog) - exp(leadingLog + log(a)) * sum)
+            }
+        }
+        throw NumericsError.notConverged("Complementary gamma series did not converge.")
+    }
+
+    private static func logGammaOnePlus(_ a: Double) -> Double {
+        if a >= 0.01 { return logGamma(a + 1) }
+        // Taylor coefficients zeta(n)/n, n=2...10; the neglected term
+        // is below 1e-23 at |a|<0.01 (DLMF 5.7.3).
+        let coefficients = [-0.5772156649015328606, 0.8224670334241132182, -0.4006856343865314285,
+                            0.2705808084277845479, -0.2073855510286739853, 0.1695571769974081899,
+                            -0.1440498967688461181, 0.1255096695247430424, -0.1113342658695646905, 0.1000994575127818085]
+        var polynomial = 0.0
+        for coefficient in coefficients.reversed() { polynomial = polynomial * a + coefficient }
+        return a * polynomial
     }
     private static func gammaQFraction(_ a: Double, _ x: Double) throws -> Double {
         let tiny = 1e-300
@@ -404,6 +618,7 @@ public enum SpecialFunctions {
         var b = x + 1 - a, c = 1 / tiny, d = 1 / nonzero(b), result = 0.0
         result = d
         for i in 1...100000 {
+            if i % 64 == 0 { try Task.checkCancellation() }
             let index = Double(i), numerator = -index * (index - a)
             b += 2; d = 1 / nonzero(numerator * d + b); c = nonzero(b + numerator / c)
             let delta = d * c; result *= delta

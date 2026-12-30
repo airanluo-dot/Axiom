@@ -57,6 +57,7 @@ final class StatisticalValueBridgeTests: XCTestCase {
         XCTAssertEqual(categorical.statistic, expected.statistic, accuracy: 1e-13)
         XCTAssertEqual(categorical.pValue, expected.pValue, accuracy: 1e-13)
         XCTAssertEqual(try e.evaluateReal("chisqgof([30,20,25,25]).score"), 2, accuracy: 1e-13)
+        XCTAssertEqual(try e.evaluateReal("zproptest(45,80,50,100).null(.1).score"), -0.5040099028835537643, accuracy: 2e-12)
         XCTAssertThrowsError(try e.evaluate("chisqtest([1,2],[1,2,3])"))
     }
 

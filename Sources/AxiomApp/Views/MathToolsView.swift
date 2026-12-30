@@ -17,9 +17,9 @@ struct MathToolsView: View {
     @State private var point = "0"
     @State private var order = 5
     @State private var method = "rref"
-    @State private var data = ""
     @State private var extraParameters = "{}"
     @State private var result: JSONValue?
+    @State private var resultRequest: AutomationRequest?
     @State private var error: String?
     @State private var computing = false
     @State private var showJSON = false
@@ -27,6 +27,12 @@ struct MathToolsView: View {
     @State private var odeInput = "scalar"
     @State private var calculationTask: Task<Void, Never>?
     @State private var calculationToken = UUID()
+    @State private var statisticsInput = NativeStatisticalInputMode.form
+    @State private var distributionInput = NativeStatisticalInputMode.form
+    @State private var statisticsDraft = NativeStatisticsDraft()
+    @State private var distributionDraft = NativeDistributionDraft()
+    @State private var statisticsJSON = "{}"
+    @State private var distributionJSON = "{}"
     @AppStorage("showBilingualTerms") private var bilingual = true
 
     private let tasks: [(String, String)] = [
@@ -91,14 +97,9 @@ struct MathToolsView: View {
                         Text("使用 matrix([[1,2],[3,4]]) 或矩阵变量输入。可精确执行的运算保留有理数；数值分解会明确标注所用精度。")
                             .font(.caption).foregroundStyle(.secondary)
                     }
-                    if operation == "statistics" {
-                        Picker("统计方法", selection: $method) {
-                            ForEach(statisticsMethods, id: \.0) { Text($0.1).tag($0.0) }
-                        }
-                        TextField("数据列表，例如 [1,2,3]", text: $data, axis: .vertical)
-                            .font(.system(.body, design: .monospaced)).textFieldStyle(.roundedBorder)
-                    }
-                    if ["matrix", "statistics", "distribution", "regression", "convert", "ode", "solve.system"].contains(operation) {
+                    if operation == "statistics" { statisticsInputs }
+                    if operation == "distribution" { distributionInputs }
+                    if ["matrix", "regression", "convert", "ode", "solve.system"].contains(operation) {
                         DisclosureGroup("其他参数") {
                             Text(parameterHelp).font(.caption).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -121,7 +122,7 @@ struct MathToolsView: View {
                     if let result {
                         Divider()
                         HStack {
-                            Text("结果").font(.headline)
+                            Text("上次计算结果").font(.headline)
                             Spacer()
                             Toggle("结构化数据", isOn: $showJSON).toggleStyle(.button).controlSize(.small)
                         }
@@ -129,6 +130,9 @@ struct MathToolsView: View {
                             Text((try? result.json(pretty: true)) ?? "").font(.system(.callout, design: .monospaced)).textSelection(.enabled)
                         } else if let derivation { DerivationResultView(derivation: derivation, bilingual: bilingual) }
                         else if let equationDerivation { EquationDerivationResultView(derivation: equationDerivation, bilingual: bilingual) }
+                        else if let resultRequest, ["statistics", "distribution"].contains(resultRequest.operation) {
+                            NativeStatisticalResultView(value: result, request: resultRequest, precision: min(15, workspace.settings.precision))
+                        }
                         else { StructuredResultView(value: result) }
                     }
                 }
@@ -138,8 +142,8 @@ struct MathToolsView: View {
         .frame(width: 740, height: 700)
         .onAppear { expression = initialExpression }
         .onChange(of: operation) { _, newValue in
-            method = newValue == "statistics" ? "summary" : "rref"
-            result = nil; error = nil
+            method = "rref"
+            result = nil; resultRequest = nil; error = nil
         }
         .onDisappear { cancelCalculation(showMessage: false) }
     }
@@ -153,20 +157,42 @@ struct MathToolsView: View {
          ("leastSquares", "最小二乘"), ("add", "加法"), ("subtract", "减法"), ("multiply", "乘法"),
          ("scale", "数乘"), ("power", "矩阵幂")]
     }
-    private var statisticsMethods: [(String, String)] {
-        [("summary", "描述统计"), ("quantile", "分位数"), ("correlation", "相关系数"), ("covariance", "协方差"),
-         ("spearman", "Spearman 相关"), ("histogram", "直方图"), ("dotplot", "点图"), ("boxplot", "箱线图"),
-         ("ttest", "单样本 t 检验"), ("ztest", "单样本 z 检验"), ("twoSampleT", "双样本 t 检验"),
-         ("pairedT", "配对 t 检验"), ("twoSampleZ", "双样本 z 检验"), ("proportionZ", "单比例 z 检验"),
-         ("twoProportionZ", "双比例 z 检验"), ("proportionInterval", "比例置信区间"),
-         ("chiSquareIndependence", "卡方独立性检验"), ("chiSquareGoodnessOfFit", "卡方拟合优度检验")]
+    private var statisticsInputs: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Picker("输入方式", selection: $statisticsInput) {
+                Text("参数表单").tag(NativeStatisticalInputMode.form)
+                Text("JSON 参数").tag(NativeStatisticalInputMode.json)
+            }.pickerStyle(.segmented)
+            if statisticsInput == .form { NativeStatisticsForm(draft: $statisticsDraft, workspace: workspace) }
+            else { statisticalJSONEditor($statisticsJSON, form: .statistics(statisticsDraft)) }
+        }
+    }
+    private var distributionInputs: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Picker("输入方式", selection: $distributionInput) {
+                Text("参数表单").tag(NativeStatisticalInputMode.form)
+                Text("JSON 参数").tag(NativeStatisticalInputMode.json)
+            }.pickerStyle(.segmented)
+            if distributionInput == .form { NativeDistributionForm(draft: $distributionDraft, workspace: workspace) }
+            else { statisticalJSONEditor($distributionJSON, form: .distribution(distributionDraft)) }
+        }
+    }
+    private func statisticalJSONEditor(_ source: Binding<String>, form: NativeStatisticalRequest) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(parameterHelp).font(.caption).foregroundStyle(.secondary)
+            Text("JSON 模式直接使用下方参数。表单中的设置不会覆盖这些参数；计算仍使用当前文档的变量与随机种子上下文。")
+                .font(.caption).foregroundStyle(.secondary)
+            TextEditor(text: source).font(.system(.body, design: .monospaced))
+                .frame(minHeight: 150, maxHeight: 250).accessibilityLabel("完整运算参数 JSON")
+            Button("用当前表单生成 JSON") { generateStatisticalJSON(form, destination: source) }
+        }
     }
     private var parameterHelp: String {
         switch operation {
         case "solve.system": return "JSON 对象：equations 为方程字符串数组，unknowns 为未知数名称数组。非线性系统还需 initial 初值数组。可选 tolerance 与 maxIterations；结果会区分完整线性解集、已核验的局部候选和未定状态。"
         case "matrix": return "JSON 对象：otherExpression 为第二个矩阵表达式，scalarExpression 为倍数表达式，rhsExpression 为右端向量表达式，exponent 为整数幂；rhs、other、scalar 也可直接填写数值数据。"
-        case "statistics": return "JSON 对象：x、y 为双样本列表；null 为零假设值；sigma 为已知标准差；confidence 为置信水平；alternative 可选 twoSided、less、greater。"
-        case "distribution": return "JSON 对象：name 选择 normal、t、chiSquare、uniform、binomial、poisson、geometric、exponential、gamma、beta、f 或 discrete；op 选择 pdf、cdf、quantile、probability 或 sample，并填写分布参数。抽样默认采用文档种子；randomSeed 可填十进制 UInt64 字符串。"
+        case "statistics": return "JSON 对象：op 指定方法；data 为单样本列表，x、y 为双样本列表；均值检验可用 summary 或 summaryX/summaryY（count、mean、sd）替代对应列表。null 为零假设值；confidence 为置信水平；alternative 可选 twoSided、less、greater。z 检验汇总中的 sd 是已知总体标准差。"
+        case "distribution": return "JSON 对象：name 选择 normal、t、chiSquare、uniform、binomial、poisson、geometric、exponential、gamma、beta、f 或 discrete；op 选择 pdf、pmf、cdf、quantile、probability、summary 或 sample，并填写分布参数。抽样默认采用文档种子；randomSeed 可填十进制 UInt64 字符串。"
         case "regression": return "JSON 对象：x、y 为数据列表，op 为 linear、polynomial 或 custom。多项式填 degree；自定义模型填 expression、parameters（参数名称）、initial（初值）。"
         case "convert": return "JSON 对象：value 为数值，from 与 to 为单位名称。"
         default: return "JSON 对象：标量形式填写 y0；系统形式填写 expressions、stateNames、initialState，系统输入不会被上方的单个表达式覆盖。默认 method=dormandPrince54；absoluteTolerance、relativeTolerance 控制误差，events 可指定终止或记录事件。标量可显式选 method=rk4 与 steps 使用固定步长。"
@@ -175,7 +201,9 @@ struct MathToolsView: View {
 
     private func calculate() {
         do {
-            var arguments = try JSONDecoder().decode([String: JSONValue].self, from: Data(extraParameters.utf8))
+            let form = currentStatisticalForm
+            let parameterSource = operation == "statistics" ? statisticsJSON : operation == "distribution" ? distributionJSON : extraParameters
+            var arguments = form == nil ? try JSONDecoder().decode([String: JSONValue].self, from: Data(parameterSource.utf8)) : [:]
             arguments["document"] = try .from(workspace)
             if operation == "evaluate", workspace.mode == .professional, workspace.settings.precision > 15 {
                 arguments["digits"] = .number(Double(workspace.settings.precision))
@@ -196,17 +224,6 @@ struct MathToolsView: View {
                 // the original expression so rational entries never pass through Double here.
                 arguments["op"] = .string(method)
             }
-            if operation == "statistics" {
-                arguments["op"] = .string(method)
-                if !data.isEmpty {
-                    let (engine, _) = try WorkspaceEvaluator.makeEngine(workspace)
-                    guard case .list(let values) = try engine.evaluate(data) else { throw AutomationError.invalidArgument("数据应输入为列表。") }
-                    arguments["data"] = .array(try values.map {
-                        guard let number = $0.realValue, number.isFinite else { throw AutomationError.invalidArgument("统计数据需要有限实数。") }
-                        return .number(number)
-                    })
-                }
-            }
             var requestedOperation = operation
             if workspace.mode == .learning, showDerivation {
                 if operation == "differentiate" { requestedOperation = "explain.differentiate" }
@@ -215,19 +232,52 @@ struct MathToolsView: View {
             }
             let request = AutomationRequest(operation: requestedOperation, arguments: arguments)
             calculationTask?.cancel()
-            let token = UUID(), revision = workspace.revision
+            let token = UUID(), document = workspace
             calculationToken = token
-            computing = true; error = nil; result = nil
+            computing = true; error = nil; result = nil; resultRequest = nil
             calculationTask = Task {
-                let worker = Task.detached(priority: .userInitiated) { Result { try AutomationService().execute(request) } }
+                let worker = Task.detached(priority: .userInitiated) {
+                    Result {
+                        let prepared = try form?.request(in: document) ?? request
+                        return (try AutomationService().execute(prepared), prepared)
+                    }
+                }
                 let response = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
                 guard !Task.isCancelled, calculationToken == token else { return }
-                guard workspace.revision == revision else { error = "文档的计算上下文已改变，请重新计算。"; computing = false; calculationTask = nil; return }
-                switch response { case .success(let value): result = value; case .failure(let failure): error = failure.localizedDescription }
+                guard workspace.revision == document.revision else { error = "文档的计算上下文已改变，请重新计算。"; computing = false; calculationTask = nil; return }
+                switch response {
+                case .success(let (value, prepared)): result = value; resultRequest = prepared
+                case .failure(let failure): error = failure.localizedDescription
+                }
                 computing = false
                 calculationTask = nil
             }
         } catch { self.error = error.localizedDescription }
+    }
+
+    private var currentStatisticalForm: NativeStatisticalRequest? {
+        if operation == "statistics", statisticsInput == .form { return .statistics(statisticsDraft) }
+        if operation == "distribution", distributionInput == .form { return .distribution(distributionDraft) }
+        return nil
+    }
+
+    private func generateStatisticalJSON(_ form: NativeStatisticalRequest, destination: Binding<String>) {
+        calculationTask?.cancel()
+        let token = UUID(), document = workspace
+        calculationToken = token; computing = true; error = nil
+        calculationTask = Task {
+            let worker = Task.detached(priority: .userInitiated) {
+                Result {
+                    let prepared = try form.request(in: document)
+                    return try JSONValue.object(prepared.arguments.filter { $0.key != "document" }).json(pretty: true)
+                }
+            }
+            let response = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled, calculationToken == token else { return }
+            guard workspace.revision == document.revision else { error = "文档的计算上下文已改变，请重新生成参数。"; computing = false; calculationTask = nil; return }
+            switch response { case .success(let json): destination.wrappedValue = json; case .failure(let failure): error = failure.localizedDescription }
+            computing = false; calculationTask = nil
+        }
     }
 
     private func cancelCalculation(showMessage: Bool = true) {
@@ -243,7 +293,8 @@ struct MathToolsView: View {
         try WorkspaceEvaluator.makeEngine(workspace).0.evaluateReal(source)
     }
     private func insertable(_ value: JSONValue) -> String? {
-        derivation?.result.description ?? value["expression"].stringValue ?? value["text"].stringValue ?? value["decimal"].stringValue ?? value.numberValue.map { String($0) }
+        if let values = value.arrayValue, values.allSatisfy({ $0.numberValue != nil }) { return try? value.json() }
+        return derivation?.result.description ?? value["expression"].stringValue ?? value["text"].stringValue ?? value["decimal"].stringValue ?? value.numberValue.map { String($0) }
     }
     private var derivation: SymbolicDerivation? {
         guard let result, result["steps"].arrayValue != nil else { return nil }

@@ -146,10 +146,7 @@ public enum StatisticalValueBridge {
             if counts.count == 2 {
                 result = try Statistics.proportionZTest(successes: counts[0], trials: counts[1], nullProportion: specification.nullValue ?? 0.5, alternative: alternative, confidence: specification.confidence)
             } else {
-                guard specification.nullValue == nil || specification.nullValue == 0 else {
-                    throw MathError.unsupported("The pooled two-proportion z test tests a zero difference; a nonzero null difference requires a constrained-score test")
-                }
-                result = try Statistics.twoProportionZTest(firstSuccesses: counts[0], firstTrials: counts[1], secondSuccesses: counts[2], secondTrials: counts[3], alternative: alternative, confidence: specification.confidence)
+                result = try Statistics.twoProportionScoreTest(firstSuccesses: counts[0], firstTrials: counts[1], secondSuccesses: counts[2], secondTrials: counts[3], nullDifference: specification.nullValue ?? 0, alternative: alternative, confidence: specification.confidence)
             }
         case .chiSquareIndependence:
             guard specification.nullValue == nil else { throw MathError.domain("A chi-square independence test has no scalar null parameter") }

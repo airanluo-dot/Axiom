@@ -73,3 +73,21 @@ these portable tests. No Beta release or installer has been published.
   job was still queued. It has not established native acceptance or an installer.
 - Newer typed statistical objects, adaptive ODEs and native IME changes require
   their own CI results and are not counted in the above passing cases.
+
+## Build 17 and its identified defect
+
+Commit `3d3a28b8158e911472d6b88209f2931a808d9ba2` compiled and executed 228
+XCTest cases plus 11 Swift Testing cases. One XCTest assertion failed: the
+independent NIST pooled t fixture (statistic approximately −12.620585, 326 degrees
+of freedom) returned zero instead of a two-sided probability approximately
+5.273218316047391e−30. The old t CDF subtracted a central area from 0.5 and lost
+that tail. The reference value and required tolerance are retained. The other
+new ODE, statistical-object, seed and summary cases passed. The CLI/MCP step was
+skipped after the failed suite; this run is not an overall pass.
+
+[Run 52780452490](https://github.com/airanluo-dot/Axiom/actions/runs/52780452490).
+Build 18 replaces cancellation-prone tail subtraction with direct tail formulas
+and adds independent tail/interval fixtures. Its results must be recorded after
+actual execution. Build 16's first native attempt was cancelled while unassigned
+(no native build log); it was retried. Subsequent native jobs run independently
+of branch concurrency, after portable correctness succeeds.

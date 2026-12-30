@@ -25,6 +25,7 @@ jobs:
           apt-get install -y --no-install-recommends python3
       - name: Compile and exercise shared offline modules
         run: |
+          python3 script/check_repository.py
           swift --version
           mkdir -p artifacts
           swift test --parallel --xunit-output artifacts/portable-tests.xml
@@ -40,10 +41,6 @@ jobs:
   native:
     needs: portable-core
     runs-on: xcode-27
-    concurrency:
-      group: axiom-native-${{ github.ref }}
-      cancel-in-progress: false
-      queue: max
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

@@ -41,6 +41,15 @@ extension AutomationService {
     }
     func statisticsOperation(_ a: [String: JSONValue]) throws -> JSONValue {
         let op = try a.string("op", default: "summary")
+        if ["summary", "summaryX", "summaryY"].contains(where: { a[$0] != nil }), !["ztest", "ttest", "twoSampleT", "twoSampleZ"].contains(op) {
+            throw AutomationError.invalidArgument("Sufficient summaries are supported for one- and two-sample mean tests; paired tests require original paired data")
+        }
+        if ["ztest", "ttest"].contains(op), a["summaryX"] != nil || a["summaryY"] != nil {
+            throw AutomationError.invalidArgument("A one-sample test uses summary, not summaryX/summaryY")
+        }
+        if ["twoSampleT", "twoSampleZ"].contains(op), a["summary"] != nil {
+            throw AutomationError.invalidArgument("A two-sample test uses summaryX/summaryY")
+        }
         let alternative = TestAlternative(rawValue: try a.string("alternative", default: "twoSided"))
         guard let alternative else { throw AutomationError.invalidArgument("alternative must be twoSided, less or greater") }
         let confidence = try a.number("confidence", default: 0.95)
@@ -63,13 +72,21 @@ extension AutomationService {
                   let position = DotPlotPosition(rawValue: try a.string("position", default: "exact")) else { throw AutomationError.invalidArgument("Invalid dot-plot alignment or position") }
             return try .from(StatisticalPlots.dotplot(a.numbers("data"), binWidth: a.number("binWidth", default: 1), alignment: alignment, position: position))
         case "boxplot": return try .from(StatisticalPlots.boxplot(a.numbers("data"), excludeOutliers: a["excludeOutliers"]?.boolValue ?? true, verticalOffset: a.number("verticalOffset", default: 1), boxHeight: a.number("boxHeight", default: 1)))
-        case "ztest": return try .from(Statistics.zTest(a.numbers("data"), populationMean: a.number("null", default: 0), populationStandardDeviation: a.number("sigma"), alternative: alternative, confidence: confidence))
-        case "ttest": return try .from(Statistics.tTest(a.numbers("data"), populationMean: a.number("null", default: 0), alternative: alternative, confidence: confidence))
-        case "twoSampleT": return try .from(Statistics.twoSampleTTest(a.numbers("x"), a.numbers("y"), nullDifference: a.number("null", default: 0), equalVariances: a["equalVariances"]?.boolValue ?? false, alternative: alternative, confidence: confidence))
+        case "ztest":
+            let sample = try statisticalMeanInput(a, dataKey: "data", summaryKey: "summary", knownDeviationKey: "sigma")
+            return try .from(Statistics.zTest(count: sample.count, mean: sample.mean, populationMean: a.number("null", default: 0), populationStandardDeviation: sample.deviation, alternative: alternative, confidence: confidence))
+        case "ttest":
+            let sample = try statisticalMeanInput(a, dataKey: "data", summaryKey: "summary")
+            return try .from(Statistics.tTest(count: sample.count, mean: sample.mean, sampleStandardDeviation: sample.deviation, populationMean: a.number("null", default: 0), alternative: alternative, confidence: confidence))
+        case "twoSampleT":
+            let first = try statisticalMeanInput(a, dataKey: "x", summaryKey: "summaryX"), second = try statisticalMeanInput(a, dataKey: "y", summaryKey: "summaryY")
+            return try .from(Statistics.twoSampleTTest(firstCount: first.count, firstMean: first.mean, firstSampleSD: first.deviation, secondCount: second.count, secondMean: second.mean, secondSampleSD: second.deviation, nullDifference: a.number("null", default: 0), equalVariances: a["equalVariances"]?.boolValue ?? false, alternative: alternative, confidence: confidence))
         case "pairedT": return try .from(Statistics.pairedTTest(a.numbers("x"), a.numbers("y"), nullDifference: a.number("null", default: 0), alternative: alternative, confidence: confidence))
-        case "twoSampleZ": return try .from(Statistics.twoSampleZTest(a.numbers("x"), a.numbers("y"), firstPopulationSD: a.number("sigmaX"), secondPopulationSD: a.number("sigmaY"), nullDifference: a.number("null", default: 0), alternative: alternative, confidence: confidence))
+        case "twoSampleZ":
+            let first = try statisticalMeanInput(a, dataKey: "x", summaryKey: "summaryX", knownDeviationKey: "sigmaX"), second = try statisticalMeanInput(a, dataKey: "y", summaryKey: "summaryY", knownDeviationKey: "sigmaY")
+            return try .from(Statistics.twoSampleZTest(firstCount: first.count, firstMean: first.mean, firstPopulationSD: first.deviation, secondCount: second.count, secondMean: second.mean, secondPopulationSD: second.deviation, nullDifference: a.number("null", default: 0), alternative: alternative, confidence: confidence))
         case "proportionZ": return try .from(Statistics.proportionZTest(successes: a.integer("successes", range: 0...1_000_000), trials: a.integer("trials", range: 1...1_000_000), nullProportion: a.number("null"), alternative: alternative, confidence: confidence))
-        case "twoProportionZ": return try .from(Statistics.twoProportionZTest(firstSuccesses: a.integer("successesX", range: 0...1_000_000), firstTrials: a.integer("trialsX", range: 1...1_000_000), secondSuccesses: a.integer("successesY", range: 0...1_000_000), secondTrials: a.integer("trialsY", range: 1...1_000_000), alternative: alternative, confidence: confidence))
+        case "twoProportionZ": return try .from(Statistics.twoProportionScoreTest(firstSuccesses: a.integer("successesX", range: 0...1_000_000), firstTrials: a.integer("trialsX", range: 1...1_000_000), secondSuccesses: a.integer("successesY", range: 0...1_000_000), secondTrials: a.integer("trialsY", range: 1...1_000_000), nullDifference: a.number("null", default: 0), alternative: alternative, confidence: confidence))
         case "proportionInterval": return try .from(Statistics.proportionInterval(successes: a.integer("successes", range: 0...1_000_000), trials: a.integer("trials", range: 1...1_000_000), confidence: confidence))
         case "chiSquareIndependence": return try .from(Statistics.chiSquareIndependence(a.matrix()))
         case "chiSquareGoodnessOfFit":

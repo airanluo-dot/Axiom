@@ -250,3 +250,26 @@ cancellation propagates as cancellation. Legacy scalar RK4 remains available
 with `method: "rk4"` or an explicit `steps` count and retains its point-array
 result; it rejects adaptive controls and event/system data instead of ignoring
 them.
+
+### Structured sufficient-statistic input
+
+`statistics` accepts `summary: {"count": n, "mean": m, "sd": s}` for `ztest`
+and `ttest`. `twoSampleZ` and `twoSampleT` accept `summaryX` and/or `summaryY`;
+each group can independently use its original list or summary. `sd` means a
+known population SD for z tests and corrected sample SD for t tests. A summary
+cannot be combined with its group's `data`/`x`/`y` or separate `sigma` argument.
+Counts must be positive exactly representable JSON integers (at most 2^53−1),
+with further sample-size/variance conditions checked by the numerical method.
+Paired tests always require actual paired observations.
+
+`twoProportionZ` and `zproptest(...).null(d)` compute the independent-binomial
+score test for `p1-p2=d`, including nonzero d strictly between −1 and 1. The
+variance uses constrained null maximum-likelihood estimates; no small-sample
+variance correction is applied. Zero d gives the usual pooled z statistic. The
+reported two-sided difference interval uses the Newcombe hybrid Wilson method
+and does not change when only the null hypothesis changes. A zero-variance null
+or an invalid boundary is an error. Method assumptions remain asymptotic.
+
+Numerical method references:
+- https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.score_test_proportions_2indep.html
+- https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html
