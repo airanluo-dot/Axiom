@@ -13,6 +13,9 @@ struct RecognitionSheet: View {
     var workspace: WorkspaceDocument
     var insert: (String) -> Void
     @State private var image: NSImage?
+    @State private var imageData: Data?
+    @State private var languageChoice = NativeRecognitionLanguageChoice.automatic
+    @State private var customLanguages = ""
     @State private var recognized = ""
     @State private var notice = "导入公式照片，或用鼠标与触控板书写。识别在本机完成。"
     @State private var isRecognizing = false
@@ -21,6 +24,7 @@ struct RecognitionSheet: View {
     @State private var recognitionToken = UUID()
     @State private var recognitionTask: Task<Void, Never>?
     @State private var recognitionResult: RecognitionResult?
+    @State private var recognitionFailure: RecognitionFailure?
     @State private var selectedLayoutID: String?
     @State private var validation = ""
 
@@ -36,6 +40,10 @@ struct RecognitionSheet: View {
             HStack {
                 Button("打开图片…", systemImage: "photo") { chooseImage() }.disabled(isRecognizing)
                 Toggle("手写", isOn: $isDrawing).toggleStyle(.button).disabled(isRecognizing)
+                if !isDrawing, let imageData {
+                    Button("识别图片", systemImage: "text.viewfinder") { recognize(.image(imageData)) }
+                        .disabled(isRecognizing)
+                }
                 if isDrawing {
                     Button("清除", systemImage: "eraser") { drawing.clear() }.disabled(isRecognizing)
                     Menu("笔迹文件", systemImage: "doc") {
@@ -52,6 +60,21 @@ struct RecognitionSheet: View {
                     Button("取消") { cancelRecognition() }
                 }
             }
+            HStack(alignment: .firstTextBaseline) {
+                Picker("识别语言", selection: $languageChoice) {
+                    ForEach(NativeRecognitionLanguageChoice.allCases, id: \.self) { choice in
+                        Text(choice.label).tag(choice)
+                    }
+                }.pickerStyle(.menu).frame(maxWidth: 260)
+                if languageChoice == .custom {
+                    TextField("例如 zh-Hant, en-US", text: $customLanguages)
+                        .textFieldStyle(.roundedBorder)
+                        .accessibilityLabel("自定义识别语言，按优先级用逗号分隔")
+                }
+                Spacer(minLength: 0)
+            }.disabled(isRecognizing)
+            Text("语言由本机识别引擎验证。自动检测无法运行时，可选择原图实际使用的语言后重试；不会擅自替换为其他语言。")
+                .font(.caption).foregroundStyle(.secondary)
             Group {
                 if isDrawing { HandwritingCanvas(model: drawing).allowsHitTesting(!isRecognizing) }
                 else if let image { RecognitionImagePreview(image: image, highlighted: selectedLayout?.bounds) }
@@ -60,11 +83,23 @@ struct RecognitionSheet: View {
             .frame(maxWidth: .infinity, minHeight: 220, maxHeight: 280)
             .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 8))
             Text(notice).font(.callout).foregroundStyle(.secondary)
+            if let failure = recognitionFailure {
+                DisclosureGroup("识别诊断") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(failure.summary).font(.caption).textSelection(.enabled)
+                        Button("保存识别诊断 JSON…") { saveRecognitionFailure(failure) }
+                    }
+                }
+            }
             if let result = recognitionResult {
                 DisclosureGroup("识别原文与候选") {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(result.engineVersion).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                            if let configuration = result.requestConfiguration {
+                                Text(configuration.automaticallyDetectsLanguage ? "本次语言：自动检测" : "本次语言：" + configuration.recognitionLanguages.joined(separator: ", "))
+                                    .font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                            }
                             ForEach(Array(result.lines.enumerated()), id: \.offset) { _, line in
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack(alignment: .firstTextBaseline) {
@@ -147,6 +182,7 @@ struct RecognitionSheet: View {
                 guard size <= 64 * 1024 * 1024 else { throw RecognitionError.resourceLimit("识别图片不能超过 64 MiB。") }
                 let data = try Data(contentsOf: url)
                 image = Self.orientedPreview(data)
+                imageData = data
                 isDrawing = false
                 recognize(.image(data))
             } catch { notice = error.localizedDescription }
@@ -174,6 +210,21 @@ struct RecognitionSheet: View {
                 encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
                 try encoder.encode(result).write(to: url, options: .atomic)
                 notice = "识别原文、真实位置、布局候选与推断依据已保存；原图片未嵌入此 JSON。"
+            } catch { notice = error.localizedDescription }
+        }
+    }
+
+    private func saveRecognitionFailure(_ failure: RecognitionFailure) {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.json]
+        panel.nameFieldStringValue = "Axiom-Recognition-Diagnostic.json"
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                try encoder.encode(failure).write(to: url, options: .atomic)
+                notice = "已保存真实算法版本、语言配置和失败链；原图片未嵌入此 JSON。"
             } catch { notice = error.localizedDescription }
         }
     }
@@ -215,9 +266,13 @@ struct RecognitionSheet: View {
     private enum Source: Sendable { case image(Data), strokes(StrokeDrawing) }
 
     private func recognize(_ source: Source) {
+        let languages: [String]
+        do { languages = try languageChoice.hints(custom: customLanguages) }
+        catch { notice = error.localizedDescription; return }
         recognitionTask?.cancel()
         isRecognizing = true
         recognitionResult = nil
+        recognitionFailure = nil
         selectedLayoutID = nil
         recognized = ""
         validation = ""
@@ -227,8 +282,8 @@ struct RecognitionSheet: View {
             do {
                 let result: RecognitionResult
                 switch source {
-                case .image(let data): result = try await AxiomRecognitionEngine.recognizeImage(data)
-                case .strokes(let value): result = try await AxiomRecognitionEngine.recognizeStrokes(value)
+                case .image(let data): result = try await AxiomRecognitionEngine.recognizeImage(data, languages: languages)
+                case .strokes(let value): result = try await AxiomRecognitionEngine.recognizeStrokes(value, languages: languages)
                 }
                 guard !Task.isCancelled, recognitionToken == token else { return }
                 recognitionResult = result
@@ -236,7 +291,16 @@ struct RecognitionSheet: View {
                 notice = result.text.isEmpty ? "未识别到文字。请检查图片清晰度或重新书写。" : "识别已返回文字候选，请校对公式的符号与布局后插入。"
             } catch is CancellationError {
                 if recognitionToken == token { notice = "识别已取消。" }
-            } catch { if recognitionToken == token { notice = error.localizedDescription } }
+            } catch {
+                if recognitionToken == token {
+                    if case RecognitionError.nativeFailure(let failure) = error {
+                        recognitionFailure = failure
+                        notice = languages.isEmpty
+                            ? "本机自动语言识别未能完成。可选择明确的语言后重试；实际算法错误保留在识别诊断中。"
+                            : "本机文字识别未能完成。实际算法版本、语言配置与错误保留在识别诊断中。"
+                    } else { notice = error.localizedDescription }
+                }
+            }
             guard recognitionToken == token else { return }
             isRecognizing = false
             recognitionTask = nil

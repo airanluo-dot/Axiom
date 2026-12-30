@@ -102,6 +102,31 @@ public struct RecognitionLine: Codable, Equatable, Sendable {
     }
 }
 
+/// Actual settings and runtime capabilities of the recorded Vision request.
+/// Revisions use the API's own spelling (for example "3" or "revision3").
+/// A nil language inventory means that capability query did not complete.
+public struct RecognitionRequestConfiguration: Codable, Equatable, Sendable {
+    public var recognitionLevel: String
+    public var supportedRevisions: [String]
+    public var languageHints: [String]
+    public var recognitionLanguages: [String]
+    public var supportedRecognitionLanguages: [String]?
+    public var automaticallyDetectsLanguage: Bool
+    public var usesLanguageCorrection: Bool
+
+    public init(recognitionLevel: String, supportedRevisions: [String], languageHints: [String],
+                recognitionLanguages: [String], supportedRecognitionLanguages: [String]?,
+                automaticallyDetectsLanguage: Bool, usesLanguageCorrection: Bool) {
+        self.recognitionLevel = recognitionLevel
+        self.supportedRevisions = supportedRevisions
+        self.languageHints = languageHints
+        self.recognitionLanguages = recognitionLanguages
+        self.supportedRecognitionLanguages = supportedRecognitionLanguages
+        self.automaticallyDetectsLanguage = automaticallyDetectsLanguage
+        self.usesLanguageCorrection = usesLanguageCorrection
+    }
+}
+
 public struct RecognitionResult: Codable, Equatable, Sendable {
     public var text: String
     public var lines: [RecognitionLine]
@@ -120,13 +145,15 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
     /// Actual text-recognition quality requested. Nil for engines such as
     /// PencilKit that do not expose this setting and for older saved results.
     public var recognitionLevel: String?
-    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil, recognitionLevel: String? = nil) {
+    public var requestConfiguration: RecognitionRequestConfiguration?
+    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil, recognitionLevel: String? = nil, requestConfiguration: RecognitionRequestConfiguration? = nil) {
         self.text = text; self.lines = lines; self.source = source; self.engineVersion = engineVersion
         self.languageHints = languageHints; self.requiresCorrection = requiresCorrection; self.notes = notes
         self.sourceDrawing = sourceDrawing; self.imageByteCount = imageByteCount
         self.layoutSource = layoutSource; self.layoutCandidates = layoutCandidates
         self.nativeFailures = nativeFailures
         self.recognitionLevel = recognitionLevel
+        self.requestConfiguration = requestConfiguration
     }
 }
 
@@ -156,6 +183,7 @@ public struct RecognitionFailure: Codable, Equatable, Sendable {
     public var requestCompletionErrors: [RecognitionFailure]?
     public var previousAttempts: [RecognitionFailure]?
     public var recoveryNotes: [String]?
+    public var requestConfiguration: RecognitionRequestConfiguration?
 
     public init(stage: String, engineVersion: String, error: any Error, availableComputeDevices: [String] = []) {
         let native = error as NSError
@@ -173,6 +201,7 @@ public struct RecognitionFailure: Codable, Equatable, Sendable {
         requestCompletionErrors = nil
         previousAttempts = nil
         recoveryNotes = nil
+        requestConfiguration = nil
         underlyingErrors = []
         var current = native
         // NSError chains can contain cycles or arbitrary objects; retain only
@@ -185,7 +214,9 @@ public struct RecognitionFailure: Codable, Equatable, Sendable {
     }
 
     public var summary: String {
-        "\(engineVersion) failed during \(stage): \(domain) (\(code)): \(message) [\(rawError)]"
+        let identity = "\(engineVersion) failed during \(stage): \(domain) (\(code)): \(message) [\(rawError)]"
+        guard let recoveryNotes, !recoveryNotes.isEmpty else { return identity }
+        return ([identity] + recoveryNotes).joined(separator: "\n")
     }
 }
 

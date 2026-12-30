@@ -26,7 +26,8 @@ enum ModernImageRecognition {
         do {
             selected = try selectLanguages(languages, supported: request.supportedRecognitionLanguages)
         } catch {
-            throw nativeFailure(error, stage: "swift.accurate.configure", version: version, previous: [previousFailure])
+            throw nativeFailure(error, stage: "swift.accurate.configure", version: version, previous: [previousFailure],
+                configuration: configuration(request, hints: languages))
         }
         if !selected.isEmpty { request.recognitionLanguages = selected }
         let observations: [RecognizedTextObservation]
@@ -35,7 +36,8 @@ enum ModernImageRecognition {
         } catch {
             try Task.checkCancellation()
             if error is CancellationError { throw error }
-            throw nativeFailure(error, stage: "swift.accurate.perform", version: version, previous: [previousFailure])
+            throw nativeFailure(error, stage: "swift.accurate.perform", version: version, previous: [previousFailure],
+                configuration: configuration(request, hints: languages))
         }
         try Task.checkCancellation()
         let lines = ordered(observations).compactMap(line)
@@ -63,7 +65,7 @@ enum ModernImageRecognition {
         return RecognitionResult(text: lines.map(\.text).joined(separator: "\n"), lines: lines,
             source: "vision-image", engineVersion: version, languageHints: selected.map(\.minimalIdentifier), notes: notes,
             imageByteCount: data.count, layoutSource: layoutSource, layoutCandidates: candidates,
-            nativeFailures: failures, recognitionLevel: "accurate")
+            nativeFailures: failures, recognitionLevel: "accurate", requestConfiguration: configuration(request, hints: languages))
     }
 
     private static func recognizeLayout(_ data: Data, orientation: CGImagePropertyOrientation,
@@ -72,7 +74,8 @@ enum ModernImageRecognition {
         var request = RecognizeTextRequest()
         request.recognitionLevel = .fast
         request.usesLanguageCorrection = false
-        request.automaticallyDetectsLanguage = languages.isEmpty
+        // Vision only offers automatic language identification in accurate mode.
+        request.automaticallyDetectsLanguage = false
         let version = engineVersion(request)
         let supported = request.supportedRecognitionLanguages
         for language in languages where !supported.contains(where: { $0.isEquivalent(to: language) }) {
@@ -85,7 +88,8 @@ enum ModernImageRecognition {
         } catch {
             try Task.checkCancellation()
             if error is CancellationError { throw error }
-            throw nativeFailure(error, stage: "swift.fast.perform", version: version)
+            throw nativeFailure(error, stage: "swift.fast.perform", version: version,
+                configuration: configuration(request, hints: languages.map(\.minimalIdentifier)))
         }
         try Task.checkCancellation()
         var lines: [RecognitionLine] = []
@@ -116,6 +120,7 @@ enum ModernImageRecognition {
             "Confidence describes complete OCR observations, not individual glyphs or the correctness of a layout candidate.",
             "Only recognized rule, root, or bracket glyphs can supply those structures; unrecognized strokes are not inferred from image pixels."
         ]
+        notes.append("The fast layout request uses languages \(request.recognitionLanguages.map(\.minimalIdentifier).joined(separator: ", ")); it does not perform automatic language detection.")
         if omitted > 0 { notes.append("\(omitted) glyphs exceeded the 2048-token layout budget. Complete OCR observations remain available.") }
         if unavailable > 0 { notes.append("Vision supplied no usable character rectangle for \(unavailable) glyphs; they remain in the observations.") }
         return RecognitionLayoutSource(engineVersion: version, recognitionLevel: "fast", observations: lines, tokens: tokens, notes: notes)
@@ -157,8 +162,17 @@ enum ModernImageRecognition {
         "Vision.RecognizeTextRequest \(String(describing: request.revision))"
     }
 
+    private static func configuration(_ request: RecognizeTextRequest, hints: [String]) -> RecognitionRequestConfiguration {
+        RecognitionRequestConfiguration(recognitionLevel: request.recognitionLevel == .accurate ? "accurate" : "fast",
+            supportedRevisions: RecognizeTextRequest.supportedRevisions.map { String(describing: $0) },
+            languageHints: hints, recognitionLanguages: request.recognitionLanguages.map(\.minimalIdentifier),
+            supportedRecognitionLanguages: request.supportedRecognitionLanguages.map(\.minimalIdentifier),
+            automaticallyDetectsLanguage: request.automaticallyDetectsLanguage,
+            usesLanguageCorrection: request.usesLanguageCorrection)
+    }
+
     private static func nativeFailure(_ error: any Error, stage: String, version: String,
-                                      previous: [RecognitionFailure] = []) -> RecognitionError {
+                                      previous: [RecognitionFailure] = [], configuration: RecognitionRequestConfiguration? = nil) -> RecognitionError {
         let devices = MLComputeDevice.allComputeDevices.map { device -> String in
             switch device {
             case .cpu: return "cpu"
@@ -169,6 +183,7 @@ enum ModernImageRecognition {
         }
         var failure = RecognitionFailure(stage: stage, engineVersion: version, error: error, availableComputeDevices: devices)
         failure.previousAttempts = previous.isEmpty ? nil : previous
+        failure.requestConfiguration = configuration
         return .nativeFailure(failure)
     }
 }

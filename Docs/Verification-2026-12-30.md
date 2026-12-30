@@ -503,3 +503,37 @@ paths. They have passed static diff checks only at the time of this entry;
 their Swift and native results must be recorded after the actual run.
 The release target remains `v0.1.0-beta.1`, build 37. No acceptance scope was
 removed and no release was created by increasing the build counter.
+
+### Build 37 actual results and build 38 candidate
+
+[Build 37](https://github.com/airanluo-dot/Axiom/actions/runs/52814788152)
+compiled in **38.70 seconds** and ran **563 XCTest cases: 560 passed, three
+failed**, with all **32 Swift Testing cases passing**. The new original-domain,
+near-pole exact-root, captured-scope, event-state and timer cases executed.
+The three failures were fixture mistakes: an optional `.none` resolved to nil
+instead of `EquationSolution.Status.none`, and two numerical-root assertions
+required exact binary64 equality with 1 rather than their solver's 1e-9 accuracy.
+Build 38 uses the explicit enum and checks root count, that accuracy, the valid
+original domain and the original residual. It changes no algorithm to round a
+candidate into an expected answer. The failed run did not proceed to native.
+
+The build 37 evidence artifact `18267941065` reports SHA256
+`e88246c408ba7c104f3a457903a334d0a635bc329ecd72c2b0534fd4dcaf936d`.
+
+Build 38 also adds bounded recovery through genuinely supported earlier
+**accurate** Vision revisions after the existing requests fail, using the same
+decoded image/orientation and recording actual revision, languages, quality
+and all failures. Language support is checked per revision. Unsupported
+explicit language hints are not replaced, and older revisions that cannot
+reliably auto-detect languages are not silently forced to English. Native
+language selection, original-image retry and diagnostic export make that
+choice explicit. The two actual PNG fixtures retain their accuracy assertions.
+The underlying model compiler failure has not yet been shown resolved.
+
+The same candidate extends the offline bilingual grammar with explicit
+variables, bounded integrals, limits, solve intervals, statistics, matrix
+operations and units. `natural.interpret` and the native preview display the
+actual structured request, sharing parameter resolution and document context
+with execution. New recognition and grammar tests are source additions until
+the actual build 38 run completes. Version remains `v0.1.0-beta.1` with build 38;
+no Release or installer is published.

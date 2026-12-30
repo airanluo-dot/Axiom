@@ -114,7 +114,11 @@ final class SolverDomainPrecisionTests: XCTestCase {
         }
         let result = try engine.solve("restricted(x)=0", interval: -2...2)
         XCTAssertEqual(result.status, .finite)
-        XCTAssertEqual(result.roots, [1])
+        XCTAssertEqual(result.roots.count, 1)
+        let root = try XCTUnwrap(result.roots.first)
+        XCTAssertEqual(root, 1, accuracy: 1e-9)
+        XCTAssertGreaterThan(root, 0)
+        XCTAssertEqual(try engine.evaluateReal("restricted(x)", variables: ["x": root]), 0, accuracy: 1e-9)
         XCTAssertFalse(result.isComplete)
     }
 }

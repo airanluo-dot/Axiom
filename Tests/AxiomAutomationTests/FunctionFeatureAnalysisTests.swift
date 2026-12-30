@@ -33,7 +33,7 @@ final class FunctionFeatureAnalysisTests: XCTestCase {
         XCTAssertEqual(report.zeros?.roots, [-5])
         XCTAssertEqual(report.comparisons[0].solution?.status, .identity)
         XCTAssertTrue(report.comparisons[0].points.isEmpty)
-        XCTAssertEqual(report.comparisons[1].solution?.status, .none)
+        XCTAssertEqual(report.comparisons[1].solution?.status, EquationSolution.Status.none)
         XCTAssertTrue(report.comparisons[1].points.isEmpty)
         XCTAssertEqual(report.comparisons[2].points.first?.exactX, "-5")
         XCTAssertFalse(report.keyPoints.contains { $0.x == 7 })
@@ -84,7 +84,7 @@ final class FunctionFeatureAnalysisTests: XCTestCase {
             "compareExpressions": .array([.string("2")]), "lower": .number(-2), "upper": .number(2)]
         let report = try AutomationService().execute(.init(operation: "analyze", arguments: arguments)).decode(FunctionFeatureAnalysis.self)
         XCTAssertEqual(report.expression, "f(x)")
-        XCTAssertEqual(report.comparisons.first?.points.first?.x, 1)
+        XCTAssertEqual(try XCTUnwrap(report.comparisons.first?.points.first?.x), 1, accuracy: 1e-9)
         XCTAssertEqual(report.keyPoints.first { $0.kind == .verticalIntercept }?.y, 0)
     }
 

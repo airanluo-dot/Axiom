@@ -36,7 +36,23 @@ public enum AxiomRecognitionEngine {
                 // Try the current Swift-native Vision interface only after the
                 // legacy accurate request and its supported CPU retry fail.
                 // It retains its own actual revision, quality and observations.
-                return try await ModernImageRecognition.recognize(data, languages: languages, previousFailure: failure)
+                do {
+                    return try await ModernImageRecognition.recognize(data, languages: languages, previousFailure: failure)
+                } catch {
+                    try Task.checkCancellation()
+                    guard case RecognitionError.nativeFailure(let modernFailure) = error else { throw error }
+                    let recovery = Task.detached(priority: .userInitiated) {
+                        try autoreleasepool { try operation.recover(previousFailure: modernFailure) }
+                    }
+                    return try await withTaskCancellationHandler {
+                        let result = try await recovery.value
+                        try Task.checkCancellation()
+                        return result
+                    } onCancel: {
+                        operation.cancel()
+                        recovery.cancel()
+                    }
+                }
             }
         } onCancel: {
             operation.cancel()
@@ -132,6 +148,15 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
     // The dictionary belongs to the single request worker. Each record has its
     // own lock because Vision invokes completion on a framework-owned queue.
     private var completionRecords: [ObjectIdentifier: NativeRequestCompletion] = [:]
+    private var supportedLanguages: [ObjectIdentifier: [String]] = [:]
+    private struct ImageInput {
+        let image: CGImage
+        let orientation: CGImagePropertyOrientation
+    }
+    // The initial worker finishes before a recovery worker starts. The same
+    // decoded pixels and original EXIF orientation survive both workers.
+    private var input: ImageInput?
+    private var initialRevision: Int?
     init(data: Data, languages: [String]) { self.data = data; self.languages = languages }
 
     func cancel() {
@@ -167,22 +192,66 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         // passes the same concrete image and original EXIF orientation.
         guard let image = CGImageSourceCreateImageAtIndex(source, 0,
             [kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else { throw RecognitionError.invalidImage }
+        let input = ImageInput(image: image, orientation: orientation)
+        self.input = input
         try checkCancellation()
-        let operation = makeRequest(stage: "accurate")
+        return try recognize(input, revision: nil)
+    }
+
+    /// A model execution failure may leave an older accurate algorithm usable.
+    /// Only runtime-advertised revisions are eligible, at most two. A skipped
+    /// language configuration remains a diagnostic, never a fabricated native
+    /// failure or a transcript from an unrequested language.
+    func recover(previousFailure: RecognitionFailure) throws -> RecognitionResult {
+        try checkCancellation()
+        guard let input, let initialRevision else { throw RecognitionError.nativeFailure(previousFailure) }
+        let supported = Array(VNRecognizeTextRequest.supportedRevisions)
+        let alternatives = RecognitionRecoveryPolicy.alternativeRevisions(supported: supported, failedRevision: initialRevision)
+        var failure = previousFailure
+        var notes = ["Vision advertises request revisions: \(supported.map { String($0) }.joined(separator: ", ")). Recovery is limited to two earlier supported revisions and retains accurate recognition level."]
+        if alternatives.isEmpty { notes.append("No earlier supported revision is available; no alternate model was executed.") }
+        for revision in alternatives {
+            try checkCancellation()
+            do {
+                return try recognize(input, revision: revision, previousFailures: [failure], recoveryNotes: notes)
+            } catch RecognitionError.unsupportedLanguage(let language) {
+                notes.append("Vision revision \(revision) was not executed: \(language). The requested languages were not replaced.")
+                if let request, let available = supportedLanguages[ObjectIdentifier(request)] {
+                    notes.append("Revision \(revision) reports these accurate languages: \(available.joined(separator: ", ")).")
+                }
+            } catch {
+                try checkCancellation()
+                guard case RecognitionError.nativeFailure(var next) = error else { throw error }
+                next.previousAttempts = [failure] + (next.previousAttempts ?? [])
+                failure = next
+            }
+        }
+        try checkCancellation()
+        failure.recoveryNotes = (failure.recoveryNotes ?? []) + notes
+        throw RecognitionError.nativeFailure(failure)
+    }
+
+    private func recognize(_ input: ImageInput, revision: Int?, previousFailures: [RecognitionFailure] = [],
+                           recoveryNotes: [String] = []) throws -> RecognitionResult {
+        try checkCancellation()
+        let stage = revision.map { "accurate.revision\($0)" } ?? "accurate"
+        let operation = makeRequest(stage: stage)
+        if let revision { operation.revision = revision }
+        else { initialRevision = operation.revision }
+        // Keeping the active request here also permits cancellation during a
+        // capability query, before the image handler starts its work.
+        try activate(operation)
         operation.recognitionLevel = .accurate
         operation.usesLanguageCorrection = false
-        operation.automaticallyDetectsLanguage = languages.isEmpty
-        let supported = try checked(stage: "accurate.supportedRecognitionLanguages", operation: operation) {
+        operation.automaticallyDetectsLanguage = languages.isEmpty && operation.revision >= VNRecognizeTextRequestRevision3
+        let supported = try checked(stage: stage + ".supportedRecognitionLanguages", operation: operation) {
             try operation.supportedRecognitionLanguages()
         }
-        let selected = try languages.map { hint -> String in
-            if let exact = supported.first(where: { $0.caseInsensitiveCompare(hint) == .orderedSame }) { return exact }
-            let code = hint.replacingOccurrences(of: "_", with: "-").split(separator: "-").first?.lowercased()
-            if let compatible = supported.first(where: { $0.split(separator: "-").first?.lowercased() == code }) { return compatible }
-            throw RecognitionError.unsupportedLanguage(hint)
-        }
+        supportedLanguages[ObjectIdentifier(operation)] = supported
+        let selected = try RecognitionRecoveryPolicy.selectedLanguages(languages, supported: supported)
+        try RecognitionRecoveryPolicy.validateLegacyLanguageGroup(selected, revision: operation.revision)
         if !selected.isEmpty { operation.recognitionLanguages = selected }
-        let primary = try performPass(operation, image: image, orientation: orientation, stage: "accurate")
+        let primary = try performPass(operation, image: input.image, orientation: input.orientation, stage: stage)
         try checkCancellation()
         // A strict ordering avoids inconsistent pairwise "same row" comparisons.
         // The original rectangles remain available for callers to review spatial layout.
@@ -203,12 +272,17 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             "On-device text recognition with language correction disabled.",
             "The primary text and its word-level rectangles come from Vision's accurate pass.",
             "Bounds are normalized image coordinates with a bottomLeft origin."
-        ] + primary.notes
-        var nativeFailures = primary.failures
+        ] + recoveryNotes + primary.notes
+        if revision != nil {
+            let languageMode = primary.operation.automaticallyDetectsLanguage ? "automatic language identification" : "explicit languages \(selected.joined(separator: ", "))"
+            notes.append("A previous accurate model failed. The completed accurate request uses the earlier runtime-supported revision \(primary.operation.revision), with \(languageMode). Its output is not presented as revision \(initialRevision ?? primary.operation.revision) recognition.")
+        }
+        var nativeFailures = previousFailures + primary.failures
         var layoutSource: RecognitionLayoutSource?
         var layoutCandidates: [RecognitionLayoutCandidate]?
         do {
-            let auxiliary = try recognizeLayout(image: image, orientation: orientation, selectedLanguages: selected)
+            let auxiliary = try recognizeLayout(image: input.image, orientation: input.orientation,
+                selectedLanguages: selected, revision: primary.operation.revision)
             layoutSource = auxiliary.source
             nativeFailures += auxiliary.failures
             layoutCandidates = try MathLayoutRecognition.candidates(from: auxiliary.source)
@@ -224,7 +298,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                                  languageHints: selected, notes: notes, imageByteCount: data.count,
                                  layoutSource: layoutSource, layoutCandidates: layoutCandidates,
                                  nativeFailures: nativeFailures.isEmpty ? nil : nativeFailures,
-                                 recognitionLevel: "accurate")
+                                 recognitionLevel: "accurate", requestConfiguration: configuration(for: primary.operation))
     }
 
     private struct TextPass {
@@ -259,6 +333,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             retry.minimumTextHeight = operation.minimumTextHeight
             retry.regionOfInterest = operation.regionOfInterest
             retry.preferBackgroundProcessing = operation.preferBackgroundProcessing
+            supportedLanguages[ObjectIdentifier(retry)] = supportedLanguages[ObjectIdentifier(operation)]
 
             let supported: [VNComputeStage: [MLComputeDevice]]
             do {
@@ -299,7 +374,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                 let stages = requested.keys.sorted().joined(separator: ", ")
                 return TextPass(operation: retry, failures: [initial], notes: [
                     "The Vision request with automatic compute selection failed during \(stage).perform; that actual failure is retained in nativeFailures.",
-                    "The same Vision revision and \(stage) recognition level completed after explicit CPU assignment to supported stages: \(stages)."
+                    "The same Vision revision and \(configuration(for: retry).recognitionLevel) recognition level completed after explicit CPU assignment to supported stages: \(stages)."
                 ])
             } catch {
                 try checkCancellation()
@@ -334,6 +409,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             var failure = RecognitionFailure(stage: stage,
                 engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)",
                 error: error, availableComputeDevices: devices)
+            failure.requestConfiguration = configuration(for: operation)
             if let record = completionRecords[ObjectIdentifier(operation)] {
                 let snapshot = record.snapshot()
                 failure.requestCompletionCount = snapshot.count
@@ -347,6 +423,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         let record = NativeRequestCompletion(stage: stage)
         let request = VNRecognizeTextRequest { completed, error in record.record(completed, error: error) }
         completionRecords[ObjectIdentifier(request)] = record
+        supportedLanguages.removeValue(forKey: ObjectIdentifier(request))
         return request
     }
 
@@ -356,8 +433,18 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         let snapshot = record.snapshot()
         if var failure = snapshot.errors.first {
             failure.requestCompletionCount = snapshot.count
+            failure.requestConfiguration = configuration(for: operation)
             throw RecognitionError.nativeFailure(failure)
         }
+    }
+
+    private func configuration(for operation: VNRecognizeTextRequest) -> RecognitionRequestConfiguration {
+        RecognitionRequestConfiguration(recognitionLevel: operation.recognitionLevel == .accurate ? "accurate" : "fast",
+            supportedRevisions: VNRecognizeTextRequest.supportedRevisions.map { String($0) }, languageHints: languages,
+            recognitionLanguages: operation.recognitionLanguages,
+            supportedRecognitionLanguages: supportedLanguages[ObjectIdentifier(operation)],
+            automaticallyDetectsLanguage: operation.automaticallyDetectsLanguage,
+            usesLanguageCorrection: operation.usesLanguageCorrection)
     }
 
     private static func deviceName(_ device: MLComputeDevice) -> String {
@@ -370,15 +457,18 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
     }
 
     private func recognizeLayout(image: CGImage, orientation: CGImagePropertyOrientation,
-                                 selectedLanguages: [String]) throws -> (source: RecognitionLayoutSource, failures: [RecognitionFailure]) {
+                                 selectedLanguages: [String], revision: Int) throws -> (source: RecognitionLayoutSource, failures: [RecognitionFailure]) {
         try checkCancellation()
         let operation = makeRequest(stage: "fast")
+        operation.revision = revision
         operation.recognitionLevel = .fast
         operation.usesLanguageCorrection = false
-        operation.automaticallyDetectsLanguage = selectedLanguages.isEmpty
+        // Automatic language identification is an accurate-only feature.
+        operation.automaticallyDetectsLanguage = false
         let supported = try checked(stage: "fast.supportedRecognitionLanguages", operation: operation) {
             try operation.supportedRecognitionLanguages()
         }
+        supportedLanguages[ObjectIdentifier(operation)] = supported
         for language in selectedLanguages where !supported.contains(where: { $0.caseInsensitiveCompare(language) == .orderedSame }) {
             throw RecognitionError.unsupportedLanguage("\(language) in Vision's fast character-layout pass")
         }
@@ -421,6 +511,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                      "Vision character rectangles are approximate. They are used only to propose reviewable relationships, never to assert correct mathematical transcription.",
                      "Confidence values belong to complete OCR observations, not individual glyphs or layout candidates.",
                      "Only recognized rule, root, or bracket glyphs can supply those structures; unrecognized strokes are not inferred from the image pixels."]
+        notes.append("The fast layout pass used revision \(pass.operation.revision) with languages \(pass.operation.recognitionLanguages.joined(separator: ", ")); it does not perform automatic language detection.")
         notes += pass.notes
         if omitted > 0 { notes.append("\(omitted) glyphs exceeded the 2048-token layout budget. The complete OCR observations are retained; proposals cover only retained tokens.") }
         if unavailable > 0 { notes.append("Vision supplied no usable character rectangle for \(unavailable) glyphs; they remain in the source observations but cannot participate in layout proposals.") }

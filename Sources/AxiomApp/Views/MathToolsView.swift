@@ -48,7 +48,7 @@ struct MathToolsView: View {
         ("solve", "求解方程"), ("solve.system", "求解方程组"), ("limit", "极限 / Limit"), ("series", "Taylor 展开"), ("series.analyze", "无穷级数 / Series"),
         ("ode", "常微分方程"), ("matrix", "矩阵与线性代数"), ("statistics", "统计与假设检验"),
         ("distribution", "概率分布"), ("regression.fit", "回归表达式"), ("regression", "数据回归拟合"), ("convert", "单位换算"),
-        ("natural", "自然语言")
+        ("natural", "自然语言"), ("natural.interpret", "自然语言指令预览")
     ]
 
     var body: some View {
@@ -71,15 +71,19 @@ struct MathToolsView: View {
                         }.pickerStyle(.segmented)
                     }
                     if usesExpression {
-                        FormulaEditor(source: $expression, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
-                        if operation == "natural" { Text("例如：求导 x^3，或 integrate x^2。解释器只接受可确定解析的指令。")
+                        if operation.hasPrefix("natural") {
+                            TextEditor(text: $expression).frame(minHeight: 72, maxHeight: 140).accessibilityLabel("自然语言数学指令")
+                        } else {
+                            FormulaEditor(source: $expression, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
+                        }
+                        if operation.hasPrefix("natural") { Text("例如：对 t^3 关于 t 求导；integrate x^2 from 0 to 1；mean of L。未指定自变量时使用下方设置。指令预览只显示解析结果，便于修改后计算。")
                             .font(.caption).foregroundStyle(.secondary) }
                         if operation == "regression.fit" {
                             Text("例如 y1 ~ m*x1+b；x1、y1 可来自文档中的列表或表格列。也可直接写入观测列表。仅已收敛且可识别的拟合会发布参数。")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    if ["factor", "differentiate", "integrate", "solve", "limit", "series", "ode"].contains(operation) {
+                    if ["factor", "differentiate", "integrate", "solve", "limit", "series", "ode", "natural", "natural.interpret"].contains(operation) {
                         HStack {
                             TextField("变量", text: $variable).frame(width: 130)
                             if operation == "limit" || operation == "series" { TextField("展开点／趋近点", text: $point).frame(width: 180) }
@@ -255,13 +259,13 @@ struct MathToolsView: View {
             let parameterSource = operation == "statistics" ? statisticsJSON : operation == "distribution" ? distributionJSON : extraParameters
             var arguments = form == nil ? try JSONDecoder().decode([String: JSONValue].self, from: Data(parameterSource.utf8)) : [:]
             arguments["document"] = try .from(workspace)
-            if operation == "evaluate", workspace.mode == .professional, workspace.settings.precision > 15 {
+            if ["evaluate", "natural", "natural.interpret"].contains(operation), workspace.mode == .professional, workspace.settings.precision > 15 {
                 arguments["digits"] = .number(Double(workspace.settings.precision))
             }
             if operation == "ode" {
                 arguments = try NativeMathToolRequests.odeArguments(arguments, scalarSource: expression, systemSelected: odeInput == "system")
                 if arguments["expressions"] != nil { odeInput = "system" }
-            } else if usesExpression { arguments[operation == "natural" ? "text" : "expression"] = .string(expression) }
+            } else if usesExpression { arguments[operation.hasPrefix("natural") ? "text" : "expression"] = .string(expression) }
             arguments["variable"] = .string(variable)
             if ["integrate", "solve", "ode"].contains(operation) {
                 if !lower.isEmpty { arguments[operation == "ode" ? "x0" : "lower"] = operation == "integrate" ? try NativeMathToolRequests.calculusEndpoint(lower, workspace: workspace) : .number(try numeric(lower)) }
