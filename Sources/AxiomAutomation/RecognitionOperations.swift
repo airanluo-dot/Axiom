@@ -1,17 +1,57 @@
 import Foundation
 import AxiomRecognition
 
-extension AutomationService {
-    func recognizeOperation(_ arguments: [String: JSONValue]) async throws -> JSONValue {
+enum RecognitionImageMode: String, Sendable { case text, formula }
+
+/// Decode all mode and budget constraints before reading a path, decoding image
+/// bytes or handing a drawing to a native recognizer.
+struct RecognitionOperationConfiguration: Sendable {
+    let source: String
+    let imageMode: RecognitionImageMode
+    let languages: [String]
+    let formulaOptions: FormulaRecognitionOptions?
+
+    init(_ arguments: [String: JSONValue]) throws {
         let sources = ["path", "imageBase64", "drawing"].filter { arguments[$0] != nil }
         guard sources.count == 1 else { throw AutomationError.invalidArgument("Choose exactly one recognition source: path, imageBase64 or drawing") }
-        let languages: [String]
+        source = sources[0]
+        guard arguments["modelDirectory"] == nil else {
+            throw AutomationError.invalidArgument("modelDirectory is not a recognition API parameter; formula recognition uses the verified local model pack")
+        }
+        guard let mode = RecognitionImageMode(rawValue: try arguments.string("imageMode", default: "text")) else {
+            throw AutomationError.invalidArgument("imageMode must be text or formula")
+        }
+        imageMode = mode
         if let input = arguments["languages"] {
-            guard let values = input.arrayValue, values.allSatisfy({ $0.stringValue != nil }) else { throw AutomationError.invalidArgument("languages must be an array of language identifiers; an empty array selects automatic recognition") }
+            guard let values = input.arrayValue, values.allSatisfy({ $0.stringValue != nil }) else {
+                throw AutomationError.invalidArgument("languages must be an array of language identifiers; an empty array selects automatic recognition")
+            }
             languages = values.compactMap(\.stringValue)
         } else { languages = [] }
+        let hasFormulaOptions = arguments["maxSteps"] != nil || arguments["timeoutSeconds"] != nil
+        if source == "drawing", mode == .formula || hasFormulaOptions {
+            throw AutomationError.invalidArgument("drawing does not accept formula image mode, maxSteps or timeoutSeconds")
+        }
+        if mode == .formula {
+            guard languages.isEmpty else { throw AutomationError.invalidArgument("Formula image recognition does not accept nonempty languages") }
+            let steps = try arguments.integer("maxSteps", default: 1024, range: 1...1024)
+            let seconds = try arguments.number("timeoutSeconds", default: 120)
+            guard seconds > 0, seconds <= 120 else {
+                throw AutomationError.invalidArgument("timeoutSeconds must be greater than 0 and at most 120")
+            }
+            formulaOptions = FormulaRecognitionOptions(maxSteps: steps, timeoutSeconds: seconds)
+        } else {
+            guard !hasFormulaOptions else { throw AutomationError.invalidArgument("maxSteps and timeoutSeconds require imageMode formula") }
+            formulaOptions = nil
+        }
+    }
+}
+
+extension AutomationService {
+    func recognizeOperation(_ arguments: [String: JSONValue]) async throws -> JSONValue {
+        let configuration = try RecognitionOperationConfiguration(arguments)
         if let drawing = arguments["drawing"] {
-            return try .from(await AxiomRecognitionEngine.recognizeStrokes(drawing.decode(StrokeDrawing.self), languages: languages))
+            return try .from(await AxiomRecognitionEngine.recognizeStrokes(drawing.decode(StrokeDrawing.self), languages: configuration.languages))
         }
         let data: Data
         if arguments["path"] != nil { data = try Data(contentsOf: resolvedURL(arguments.string("path"))) }
@@ -19,6 +59,9 @@ extension AutomationService {
             guard let decoded = Data(base64Encoded: try arguments.string("imageBase64")) else { throw AutomationError.invalidArgument("imageBase64 must contain valid base64 image data") }
             data = decoded
         }
-        return try .from(await AxiomRecognitionEngine.recognizeImage(data, languages: languages))
+        if let options = configuration.formulaOptions {
+            return try .from(await AxiomRecognitionEngine.recognizeFormulaImage(data, options: options, modelDirectory: nil))
+        }
+        return try .from(await AxiomRecognitionEngine.recognizeImage(data, languages: configuration.languages))
     }
 }

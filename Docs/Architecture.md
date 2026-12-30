@@ -11,9 +11,10 @@ algorithms.
 | AxiomPlot | Adaptive 2D curves, implicit contours/regions, 3D meshes and sections with cancellation |
 | AxiomGeometry | Construction graph, transformations, intersections, constraints and measurements |
 | AxiomDocument | Portable workspace data, validation, revisions, coordinated file saves and history |
-| AxiomRecognition | Open stroke data and native offline Vision/PencilKit adapters |
+| AxiomRecognition | Open stroke data, native Vision/PencilKit adapters and explicit offline Core ML image-to-LaTeX proposals |
 | AxiomAutomation | Typed requests, tool descriptions, workspace dependencies, sessions and format adapters |
 | AxiomVersion | The single release source and numerical SemVer/channel selection |
+| AxiomResources | Correct installed App/CLI/MCP resource roots, with SwiftPM fallback only for development products |
 | AxiomApp | SwiftUI document windows, AppKit editing, native graphics, accessibility and optional local explanations |
 
 ## Evaluation
@@ -90,7 +91,13 @@ alias. This choice applies to one call at a time, so nested user calls keep thei
 meaning. See `FormulaFunctionSemantics.md`.
 
 Recognition is asynchronous, cancellable and offline through Apple frameworks.
-Its results enter the same editable formula and evaluation path after correction.
+The explicit formula-image path loads the fixed compiled Core ML resources,
+serializes predictions on one actor and creates fresh decoder state per image.
+It returns raw LaTeX/tokens, stop status and model provenance, without evaluating
+them. Incomplete and explicitly separated multi-region outputs stay in the
+review inspector instead of automatically entering the calculation draft.
+Ordinary text and stroke recognition retain their existing contracts. Corrected
+formulas enter the same parser and evaluation path. See `FormulaImageRecognition.md`.
 Optional localhost language models receive computed results for explanation; they
 cannot provide substitute numeric answers to the math API. External redirects
 from the local explanation endpoint are rejected.
@@ -106,7 +113,7 @@ A complete release needs the 358-row scope ledger, actual native build and proto
 results, real installation artifacts and physical Mac evidence. Neither source
 presence, CI process launch nor a desired frame rate counts as measured acceptance.
 
-## Structural accessibility and recognition experiments
+## Structural accessibility and recognition evidence
 
 Composite formula selection is independent of each atomic NSTextView text range.
 AppKit help, custom actions and announcements expose the selected node without
@@ -114,9 +121,16 @@ replacing its real AX value/range; actions reuse the existing structural edit,
 clipboard and undo paths. See `FormulaAccessibility.md` for native test and
 physical acceptance boundaries.
 
-The PP-FormulaNet Core ML developer probe is outside all product targets. Its
-Python preparation script only acquires/verifies locked development assets; the
-separate Swift executable performs in-process model compilation and inference on
-Apple Silicon. It does not supply a runtime Python dependency or mark the existing
-Vision/PencilKit recognition path fixed. `CoreMLFormulaProbe.md` defines actual
-input/output evidence and the remaining preprocessing/native acceptance limits.
+The original PP-FormulaNet developer probe remains outside product targets and
+retains its actual Build48 output archive. Build49 separately integrates the
+selected model in AxiomRecognition; build-time Python only acquires/verifies and
+packages assets. Installed inference uses native Core ML in the requesting process.
+The normal build compiles models once, copies verified resources, and records
+the complete source/compiled inventory. Neither the probe nor product integration
+silently replaces failed Vision/PencilKit results or full acceptance evidence.
+
+All installed SwiftPM resources live in `Contents/Resources`. AxiomResources and
+the controlled SwiftMath resource adapter resolve that path for app and helper
+processes. Packaged processes never fall back to absolute development checkout
+paths. No resource symlinks are placed at the app root or in Helpers; the actual
+relocated executables exercise version, schema, native math and formula resources.

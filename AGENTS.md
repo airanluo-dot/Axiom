@@ -12,7 +12,8 @@ the first Beta into an MVP or turn internal module work into separate releases.
 - `AxiomPlot`: 2D sampling and 3D meshes; the UI and machine API share these algorithms.
 - `AxiomGeometry`: construction dependency graph, constraints and measurements.
 - `AxiomDocument`: open JSON documents, revisions, CSV/TSV, common file semantics.
-- `AxiomRecognition`: asynchronous offline OS recognition with open stroke sources.
+- `AxiomRecognition`: asynchronous offline OS text/stroke recognition and explicit Core ML formula-image proposals.
+- `AxiomResources`: shared installed-resource lookup for document and version modules.
 - `AxiomAutomation`: shared operation dispatcher, workspace evaluation and format adapters.
 - `AxiomApp`: macOS 27 SwiftUI/AppKit; use system controls and Liquid Glass.
 - `axiom` and `axiom-mcp`: adapters over the same dispatcher, never separate solvers.
@@ -26,12 +27,20 @@ Silicon Mac with Xcode 27 to build an actual app bundle and launch it. The Codex
 Run action points at that script. `./script/make_distribution.sh` builds real
 DMG/ZIP artifacts and their checksums. A Linux/source check is not a Mac build or
 physical acceptance result. CI launch proves only that a process launches.
+Native recognition and document-type tests need the actual compiled formula pack
+and built app. Follow `Docs/FormulaImageRecognition.md` for preparation and the
+four test-only `AXIOM_*` environment variables. They do not configure product
+model discovery. Preserve the Vision/PencilKit failure records when adding the
+separate formula mode; never substitute expected fixture formulas into inference.
 Use `python3 script/test_precision_reference.py` and
 `python3 script/test_linear_algebra_reference.py` for the fixed independent
 mathematical cases through the actual CLI and MCP. After native packaging, run
 `python3 script/test_native_bundle.py dist/Axiom.app` to verify relocated helpers
 and bundled library paths. Preserve its actual result; portable assertion checks
 are not a replacement for executing the relocated app on macOS.
+`script/test_formula_recognition_bundle.py dist/Axiom.app` separately checks the
+real relocated formula engine through packaged CLI/MCP. Core ML runs inside the
+calling process, using installed resources; no Python/process/network runtime.
 
 ## Native and offline requirements
 

@@ -956,9 +956,11 @@ class MTAtomTokenizer {
 
         // Add degree if present
         if radical.degree != nil {
-            // Use .script style (71% size) instead of .scriptOfScript (50% size)
-            // This matches TeX standard for radical degrees
-            let degree = MTTypesetter.createLineForMathList(radical.degree, font: font, style: .script)
+            // Axiom patch: the tokenization path expects a font already sized for
+            // its style. Preserve this version's script-style degree, but supply
+            // its actual scaled font; a style flag alone does not shrink glyphs.
+            let degreeFont = MTTypesetter.font(font, from: style, to: .script)
+            let degree = MTTypesetter.createLineForMathList(radical.degree, font: degreeFont, style: .script)
             display.setDegree(degree, fontMetrics: font.mathTable)
         }
 

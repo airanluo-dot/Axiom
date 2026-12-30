@@ -123,7 +123,7 @@ and https://modelcontextprotocol.io/specification/2025-11-25/server/tools.
 | Geometry | geometry document DAG; evaluate, constraints, residuals, move, append |
 | Files | document.create/open/save/edit/evaluate/search/list/action, import, export |
 | Live Agent workspace | session.open/list/get/edit/action/undo/redo/save/close, session.timer.start/stop |
-| Native recognition | recognize: one image path, imageBase64, or open stroke drawing; optional language hints |
+| Native recognition | recognize: one image path, imageBase64, or open stroke drawing; explicit text/formula image mode, bounded formula decoding, optional text/stroke language hints |
 | Convenience | convert units, documented bilingual natural commands, batch, capabilities, version |
 
 `solve` distinguishes finite solutions, identity, no solutions and undetermined.
@@ -195,6 +195,54 @@ engine provenance and `requiresCorrection:true`. It never directly overwrites
 a formula. Handwriting uses `Schema/strokes.schema.json`, retains the original
 samples and does not invent per-character confidence. See the accuracy and
 two-dimensional layout acceptance requirements before treating OCR as complete.
+
+### Explicit formula image recognition
+
+`recognize` accepts exactly one of `path`, `imageBase64`, or `drawing`.
+`imageMode` is `text` by default: images continue to use Vision, and open stroke
+drawings continue to use PencilKit. `languages` retains its existing array of
+language identifiers; an empty array selects automatic text/stroke recognition.
+
+For a formula image, explicitly set `imageMode:"formula"`. This calls the
+shared `AxiomRecognitionEngine.recognizeFormulaImage` with the verified local
+Core ML model pack. The machine API cannot select an arbitrary `modelDirectory`.
+Image paths pass through the same configured workspace-root authorization as
+other file operations. Missing or invalid model resources report the actual
+failure; formula mode does not silently substitute Vision text OCR.
+
+| Formula argument | Contract |
+| --- | --- |
+| `maxSteps` | Integer from 1 through 1024; default 1024 |
+| `timeoutSeconds` | Finite number strictly greater than 0 and at most 120; default 120 |
+| `languages` | Omit or supply `[]`; nonempty language hints are rejected in formula mode |
+| Source | An image `path` or `imageBase64`; `drawing` cannot select formula mode |
+
+`maxSteps` and `timeoutSeconds` require explicit formula mode and are rejected
+for ordinary text or stroke recognition. Mode, source-count and option checks
+run before reading an image file or decoding a drawing. The deadline is checked
+between synchronous native predictions; it is not a promise that an in-progress
+Core ML call can be interrupted at an exact wall-clock instant.
+
+```json
+{"operation":"recognize","arguments":{"path":"formula.png","imageMode":"formula","maxSteps":1024,"timeoutSeconds":120}}
+```
+
+Successful formula responses preserve the model's exact output in both `text`
+and the optional `formula.rawLaTeX`, with `requiresCorrection:true`. The
+`formula` object records actual token IDs/strings, termination, `isComplete`,
+`requiresRegionSelection` and its reasons, model revision/lock hash, image hash,
+native preprocessing, timings and any recorded native failure. Incomplete
+decoding retains its actual partial text and tokens. Ordinary text/stroke
+responses retain their existing fields and omit `formula`.
+
+Neither the shared recognition operation nor CLI/MCP parses or executes this
+LaTeX. A completed token stream is not a correctness guarantee. Explicit
+separators such as top-level `\\quad` or a multi-line formula environment require
+selecting or correcting a single region; separate formulas are never joined
+into a product or silently evaluated together. Retain the raw result, review
+the image and the candidate, then deliberately use `parse`/`evaluate` on the
+approved single expression. `isComplete:false` and
+`requiresRegionSelection:true` remain review states rather than accepted math.
 
 Statistical charts use width-based origin-aligned bins by default (`binWidth:1`,
 `alignment:center`). Histogram `scale` is `count`, `relative` or `density`;

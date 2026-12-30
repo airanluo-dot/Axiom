@@ -14,6 +14,13 @@ Use an Apple Silicon Mac, macOS 27 and Xcode 27:
 python3 script/version.py
 python3 script/build_native_math.py --check
 python3 script/verify_swiftmath.py
+python3 script/prepare_formula_model_probe.py
+python3 script/bundle_formula_model.py --output artifacts/formula-model/compiled
+./script/package_app.sh debug
+AXIOM_NATIVE_APP_BUNDLE=dist/Axiom.app \
+AXIOM_FORMULA_MODEL_DIRECTORY=artifacts/formula-model/compiled \
+AXIOM_FORMULA_FIXTURE_DIRECTORY=artifacts/formula-model-probe/fixtures \
+AXIOM_FORMULA_RESULT_OUTPUT=artifacts/formula-recognition \
 swift test --parallel
 python3 script/test_native_math.py
 python3 script/test_interfaces.py
@@ -52,6 +59,7 @@ release metadata. No Desmos API, account requirement or embedded browser is used
 - [Latest development continuation](Docs/DevelopmentProgress.md)
 - [Native math dependencies and actual verification](Docs/NativeMathLibraries.md)
 - [Native formula typesetting and fixed sources](Docs/FormulaTechnology.md)
+- [Offline formula-image recognition and native verification](Docs/FormulaImageRecognition.md)
 - [File formats and preservation](Docs/FileFormats.md)
 - [Open document schema](Schema/workspace.schema.json)
 - [Contributor/Agent instructions](AGENTS.md)

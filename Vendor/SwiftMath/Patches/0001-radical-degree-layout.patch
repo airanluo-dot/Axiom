@@ -1,0 +1,44 @@
+--- a/Sources/SwiftMath/MathRender/Tokenization/MTAtomTokenizer.swift
++++ b/Sources/SwiftMath/MathRender/Tokenization/MTAtomTokenizer.swift
+@@ -959,3 +959,5 @@
+-            // Use .script style (71% size) instead of .scriptOfScript (50% size)
+-            // This matches TeX standard for radical degrees
+-            let degree = MTTypesetter.createLineForMathList(radical.degree, font: font, style: .script)
++            // Axiom patch: the tokenization path expects a font already sized for
++            // its style. Preserve this version's script-style degree, but supply
++            // its actual scaled font; a style flag alone does not shrink glyphs.
++            let degreeFont = MTTypesetter.font(font, from: style, to: .script)
++            let degree = MTTypesetter.createLineForMathList(radical.degree, font: degreeFont, style: .script)
+--- a/Sources/SwiftMath/MathRender/MTMathListDisplay.swift
++++ b/Sources/SwiftMath/MathRender/MTMathListDisplay.swift
+@@ -438,0 +439,19 @@
++
++    // Axiom patch: super stores the radical body's metrics. The raised degree
++    // participates in the reported bounds, without moving the radical rule or
++    // feeding the expanded bounds back into a later setDegree call.
++    override var ascent: CGFloat {
++        get {
++            guard let degree = degree else { return super.ascent }
++            return max(super.ascent, _degreeRaise + degree.ascent)
++        }
++        set { super.ascent = newValue }
++    }
++
++    override var descent: CGFloat {
++        get {
++            guard let degree = degree else { return super.descent }
++            return max(super.descent, degree.descent - _degreeRaise)
++        }
++        set { super.descent = newValue }
++    }
+@@ -462,2 +481,2 @@
+-    // line-wrap adjustments). `raise` depends only on ascent/descent, which are fixed before
+-    // the degree is set, so caching it is safe.
++    // line-wrap adjustments). `raise` depends only on the radical body's metrics,
++    // not on the union of the body and degree.
+@@ -485 +504 @@
+-        let raise = fontMetrics!.radicalDegreeBottomRaisePercent * (self.ascent - self.descent);
++        let raise = fontMetrics!.radicalDegreeBottomRaisePercent * (super.ascent - super.descent);
+@@ -549 +568 @@
+-        let lineStart = CGPointMake(_radicalGlyph!.width, self.ascent - heightFromTop - self.lineThickness / 2); // subtract half the line thickness to center the line
++        let lineStart = CGPointMake(_radicalGlyph!.width, super.ascent - heightFromTop - self.lineThickness / 2); // body ascent keeps the rule attached to the radicand

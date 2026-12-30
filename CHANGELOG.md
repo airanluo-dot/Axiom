@@ -62,10 +62,21 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   accessibility results remain separate from the new implementation.
 - Added an isolated Swift/Core ML formula-model probe with fixed permitted model
   bytes, six original native images, runtime interface checks and raw prediction
-  receipts. Preparation passed; native inference and product selection are pending.
+  receipts. The isolated ARM64 probe completed all six original images; evidence
+  is preserved separately from product and broad recognition acceptance.
 - Locked the original 358 requirement identities/descriptions into a checked
   coverage baseline. Repository/release validation prevents silent removal or
   replacement and rejects accepted rows with recorded automated failures.
+- Added the selected offline Core ML formula-image backend with shared native
+  App/CLI/MCP/App Intents entry points, compiled installed resources, raw token
+  provenance and explicit correction of incomplete or separated outputs.
+- Accepted spaced LaTeX root indices and unambiguous braced two-column arrays
+  for piecewise functions while preserving conditions and user-function scope.
+- Corrected the pinned typesetter's actual root-index font size and vertical
+  extent with reversible, source-verified local patches and native ink tests.
+- Moved native resource lookup into Contents/Resources and registered the real
+  built app for document-type verification. Actual signing, relocation and
+  formula execution are verified by the native pipeline, not inferred from code.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

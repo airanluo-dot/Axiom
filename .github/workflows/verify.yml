@@ -45,6 +45,7 @@ jobs:
           python3 script/test_linear_algebra_reference.py
           python3 script/test_distribution_moments_reference.py
           python3 script/test_formula_context_reference.py
+          python3 script/test_recognized_latex_reference.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
@@ -58,6 +59,7 @@ jobs:
             artifacts/protocol/InterfaceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
+            artifacts/recognized-latex/ReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
@@ -65,7 +67,7 @@ jobs:
   native:
     needs: portable-core
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
@@ -91,9 +93,38 @@ jobs:
         with:
           path: .native-math
           key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        id: formula-cache
+        with:
+          path: artifacts/formula-model-probe/model
+          key: formula-model-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
+      - name: Prepare verified offline formula model
+        id: formula-model
+        run: |
+          python3 script/prepare_formula_model_probe.py
+          python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
+      - name: Save verified formula sources
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        if: ${{ steps.formula-model.outcome == 'success' && steps.formula-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: artifacts/formula-model-probe/model
+          key: ${{ steps.formula-cache.outputs.cache-primary-key }}
+      - name: Build actual Apple Silicon distribution
+        id: distribution
+        # Build before native tests so Launch Services can register the actual
+        # exported document type. Only test/build evidence is uploaded.
+        # Installer publication belongs to the fully accepted release workflow.
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: ./script/make_distribution.sh
       - name: Mathematical and document correctness
         id: native-tests
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         env:
+          AXIOM_NATIVE_APP_BUNDLE: dist/Axiom.app
+          AXIOM_FORMULA_MODEL_DIRECTORY: artifacts/formula-model/compiled
+          AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/formula-model-probe/fixtures
+          AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
           AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
           AXIOM_RENDER_FIXTURE_OUTPUT: artifacts/rendering
         run: |
@@ -107,13 +138,7 @@ jobs:
           python3 script/test_linear_algebra_reference.py
           python3 script/test_distribution_moments_reference.py
           python3 script/test_formula_context_reference.py
-      - name: Build actual Apple Silicon distribution
-        id: distribution
-        # Continue collecting real build evidence when an OS integration test
-        # fails. The job stays failed; only test/build evidence is uploaded.
-        # Installer publication belongs to the fully accepted release workflow.
-        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
-        run: ./script/make_distribution.sh
+          python3 script/test_recognized_latex_reference.py
       - name: Verify relocated native helpers
         id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
@@ -125,6 +150,9 @@ jobs:
           sleep 3
           pgrep -x Axiom
           pkill -x Axiom
+      - name: Verify relocated offline formula recognition
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
@@ -134,11 +162,16 @@ jobs:
             artifacts/recognition/
             artifacts/rendering/
             artifacts/native-bundle/
+            artifacts/formula-recognition/
+            artifacts/formula-recognition-bundle/
+            artifacts/formula-model-probe/preparation.json
+            artifacts/formula-model/compiled/Manifest.json
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/protocol/InterfaceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
+            artifacts/recognized-latex/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/

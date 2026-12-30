@@ -46,8 +46,7 @@ public class MTFont {
     }
     
     static var fontBundle:Bundle {
-        // Uses bundle for class so that this can be access by the unit tests.
-        Bundle(url: Bundle.module.url(forResource: "mathFonts", withExtension: "bundle")!)!
+        Bundle(url: MTResourceBundle.bundle.url(forResource: "mathFonts", withExtension: "bundle")!)!
     }
     
     /** Returns a copy of this font but with a different size. */

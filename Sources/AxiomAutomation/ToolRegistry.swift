@@ -121,7 +121,30 @@ public enum ToolRegistry {
         tool("session.slider.start", "Animate one slider using the shared resolved bounds, mode, direction and monotonic elapsed time. Resume retains phase while excluding paused time. Each play segment is one undo transaction; ordinary edits or failures stop it without publishing failed values.", properties: ["id": string, "blockID": string, "interval": .object(["type": .string("number"), "minimum": .number(0.02), "maximum": .number(86_400)]), "maximumTicks": integer(1, 1_000_000), "resume": boolean], required: ["id", "blockID"], writes: true),
         tool("session.slider.stop", "Pause the live slider and retain its actual phase/direction for resume. Ends the current play segment's single undo transaction.", properties: ["id": string], required: ["id"], writes: true)
     ]
-    public static let recognitionTools: [ToolDescriptor] = [
-        tool("recognize", "Recognize an image with native Vision, or open JSON handwriting strokes with macOS 27 PencilKit. Returns unverified text, available confidence/provenance and review information; recognition does not certify mathematical correctness.", properties: ["path": string, "imageBase64": string, "drawing": object, "languages": strings])
-    ]
+    public static let recognitionTools: [ToolDescriptor] = {
+        var descriptor = tool("recognize", "Recognize an image with Vision by default (imageMode text), an explicit formula image with the verified local Core ML model (imageMode formula), or open JSON strokes with PencilKit. Formula mode accepts maxSteps=1...1024 (default 1024) and 0<timeoutSeconds<=120 (default 120); it rejects nonempty languages and drawing input. Formula-only options require formula mode. Returns unverified raw text, available provenance and optional formula metadata; never evaluates LaTeX or joins separate formulas. Incomplete output or requiresRegionSelection must be reviewed. No arbitrary model directory is accepted.", properties: [
+            "path": string, "imageBase64": string, "drawing": object, "languages": strings,
+            "imageMode": .object(["type": .string("string"), "enum": .array([.string("text"), .string("formula")]), "default": .string("text")]),
+            "maxSteps": .object(["type": .string("integer"), "minimum": .number(1), "maximum": .number(1024), "default": .number(1024)]),
+            "timeoutSeconds": .object(["type": .string("number"), "exclusiveMinimum": .number(0), "maximum": .number(120), "default": .number(120)])
+        ], exactlyOne: ["path", "imageBase64", "drawing"])
+        var input = descriptor.inputSchema.objectValue ?? [:]
+        input["allOf"] = .array([
+            .object([
+                "if": .object(["required": .array([.string("imageMode")]),
+                               "properties": .object(["imageMode": enumeration(["formula"])])]),
+                "then": .object(["not": .object(["required": .array([.string("drawing")])]),
+                                 "properties": .object(["languages": .object(["maxItems": .number(0)])])])
+            ]),
+            .object([
+                "if": .object(["anyOf": .array(["maxSteps", "timeoutSeconds"].map {
+                    .object(["required": .array([.string($0)])])
+                })]),
+                "then": .object(["required": .array([.string("imageMode")]),
+                                 "properties": .object(["imageMode": enumeration(["formula"])])])
+            ])
+        ])
+        descriptor.inputSchema = .object(input)
+        return [descriptor]
+    }()
 }

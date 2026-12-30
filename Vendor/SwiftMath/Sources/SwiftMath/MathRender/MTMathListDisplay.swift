@@ -436,6 +436,25 @@ class MTRadicalDisplay : MTDisplay {
      to the parent is not treated as a sub-display.
      */
     public fileprivate(set) var degree:MTMathListDisplay?
+
+    // Axiom patch: super stores the radical body's metrics. The raised degree
+    // participates in the reported bounds, without moving the radical rule or
+    // feeding the expanded bounds back into a later setDegree call.
+    override var ascent: CGFloat {
+        get {
+            guard let degree = degree else { return super.ascent }
+            return max(super.ascent, _degreeRaise + degree.ascent)
+        }
+        set { super.ascent = newValue }
+    }
+
+    override var descent: CGFloat {
+        get {
+            guard let degree = degree else { return super.descent }
+            return max(super.descent, degree.descent - _degreeRaise)
+        }
+        set { super.descent = newValue }
+    }
     
     override var position: CGPoint {
         set {
@@ -459,8 +478,8 @@ class MTRadicalDisplay : MTDisplay {
     private var _radicalShift:CGFloat=0
     // Offset of the degree relative to the radical's origin. Cached so the degree can be
     // repositioned whenever the radical itself is moved (e.g. by inter-element spacing or
-    // line-wrap adjustments). `raise` depends only on ascent/descent, which are fixed before
-    // the degree is set, so caching it is safe.
+    // line-wrap adjustments). `raise` depends only on the radical body's metrics,
+    // not on the union of the body and degree.
     private var _degreeKernBefore:CGFloat=0
     private var _degreeRaise:CGFloat=0
     
@@ -482,7 +501,7 @@ class MTRadicalDisplay : MTDisplay {
         let degree = degree ?? MTMathListDisplay(withDisplays: [], range: NSMakeRange(0, 0))
         var kernBefore = fontMetrics!.radicalKernBeforeDegree;
         let kernAfter = fontMetrics!.radicalKernAfterDegree;
-        let raise = fontMetrics!.radicalDegreeBottomRaisePercent * (self.ascent - self.descent);
+        let raise = fontMetrics!.radicalDegreeBottomRaisePercent * (super.ascent - super.descent);
 
         // The layout is:
         // kernBefore, raise, degree, kernAfter, radical
@@ -546,7 +565,7 @@ class MTRadicalDisplay : MTDisplay {
 
         // draw the horizontal line with the given thickness
         let path = MTBezierPath()
-        let lineStart = CGPointMake(_radicalGlyph!.width, self.ascent - heightFromTop - self.lineThickness / 2); // subtract half the line thickness to center the line
+        let lineStart = CGPointMake(_radicalGlyph!.width, super.ascent - heightFromTop - self.lineThickness / 2); // body ascent keeps the rule attached to the radicand
         let lineEnd = CGPointMake(lineStart.x + self.radicand!.width, lineStart.y);
         path.move(to: lineStart)
         path.addLine(to: lineEnd)

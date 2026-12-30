@@ -17,14 +17,23 @@ jobs:
       - run: python3 script/check_repository.py
       - run: python3 script/build_native_math.py --check
       - run: python3 script/test_native_math.py
+      - run: python3 script/prepare_formula_model_probe.py
+      - run: python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
+      - run: ./script/make_distribution.sh
       - run: swift test --parallel
+        env:
+          AXIOM_NATIVE_APP_BUNDLE: dist/Axiom.app
+          AXIOM_FORMULA_MODEL_DIRECTORY: artifacts/formula-model/compiled
+          AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/formula-model-probe/fixtures
+          AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
       - run: python3 script/test_interfaces.py
       - run: python3 script/test_precision_reference.py
       - run: python3 script/test_linear_algebra_reference.py
       - run: python3 script/test_distribution_moments_reference.py
       - run: python3 script/test_formula_context_reference.py
-      - run: ./script/make_distribution.sh
+      - run: python3 script/test_recognized_latex_reference.py
       - run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
+      - run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
       - name: Full scope and evidence gate
         run: python3 script/release_gate.py
       - name: Publish new version and real assets

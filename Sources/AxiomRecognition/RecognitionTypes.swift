@@ -147,7 +147,10 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
     public var recognitionLevel: String?
     public var requestConfiguration: RecognitionRequestConfiguration?
     public var strokeLayout: HandwritingRecognitionLayout?
-    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil, recognitionLevel: String? = nil, requestConfiguration: RecognitionRequestConfiguration? = nil, strokeLayout: HandwritingRecognitionLayout? = nil) {
+    /// Present only for the explicit Core ML formula-image entry point. Ordinary
+    /// Vision OCR and PencilKit results retain their existing contracts.
+    public var formula: FormulaRecognitionResult?
+    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil, recognitionLevel: String? = nil, requestConfiguration: RecognitionRequestConfiguration? = nil, strokeLayout: HandwritingRecognitionLayout? = nil, formula: FormulaRecognitionResult? = nil) {
         self.text = text; self.lines = lines; self.source = source; self.engineVersion = engineVersion
         self.languageHints = languageHints; self.requiresCorrection = requiresCorrection; self.notes = notes
         self.sourceDrawing = sourceDrawing; self.imageByteCount = imageByteCount
@@ -156,6 +159,7 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
         self.recognitionLevel = recognitionLevel
         self.requestConfiguration = requestConfiguration
         self.strokeLayout = strokeLayout
+        self.formula = formula
     }
 }
 

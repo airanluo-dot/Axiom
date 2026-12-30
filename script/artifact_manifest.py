@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from version import ROOT, version
 from release_gate import source_fingerprint
+from bundle_formula_model import verify_bundle
 
 v = version()
 files = []
@@ -24,6 +25,8 @@ native_receipt = json.loads((app/'Contents/Resources/ThirdParty/BundledMathRecei
 for library in native_receipt['libraries']:
     assert hashlib.sha256((app/library['path']).read_bytes()).hexdigest() == library['sha256'], 'Bundled native library changed after relocation receipt'
 capabilities = json.loads(subprocess.check_output([str(app/'Contents/Helpers/axiom'), 'capabilities'], text=True))
+formula_lock = json.loads((ROOT/'ThirdParty/formula-model-probe.lock.json').read_text())
+formula_receipt = verify_bundle(app/'Contents/Resources/FormulaRecognition', formula_lock)
 data = {
     "release": v["semver"], "build": v["build"],
     "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -32,6 +35,7 @@ data = {
     "sourceFingerprint": source_fingerprint(),
     "nativeMath": capabilities['nativeMath'],
     "nativeDependencies": native_receipt,
+    "offlineFormulaModel": formula_receipt,
     "signature": signature,
     "notarized": notarized,
     "physicalMacAcceptance": "not-established-by-this-script", "files": files

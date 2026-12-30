@@ -1,4 +1,5 @@
 import Foundation
+import AxiomResources
 
 public enum UpdateChannel: String, Codable, Sendable, CaseIterable { case beta, stable }
 
@@ -74,7 +75,8 @@ public struct ReleaseVersion: Codable, Sendable {
     public let build: Int
     public let product: String
     public static let current: ReleaseVersion = {
-        guard let url = Bundle.module.url(forResource: "Version", withExtension: "json"),
+        guard let bundle = AxiomResourceBundle.module(named: "Axiom_AxiomVersion", development: { Bundle.module }),
+              let url = bundle.url(forResource: "Version", withExtension: "json"),
               let data = try? Data(contentsOf: url), let value = try? JSONDecoder().decode(ReleaseVersion.self, from: data) else {
             preconditionFailure("Canonical Version.json is missing or invalid")
         }

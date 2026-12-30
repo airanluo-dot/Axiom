@@ -43,12 +43,22 @@ for RESOURCE in "$BUILD_PATH"/*.bundle; do
   [[ -d "$RESOURCE" ]] || continue
   NAME="$(basename "$RESOURCE")"
   if [[ ! -d "$CONTENTS/Resources/$NAME" ]]; then cp -R "$RESOURCE" "$CONTENTS/Resources/"; fi
-  if [[ ! -e "$STAGE_DIR/Axiom.app/$NAME" ]]; then ln -s "Contents/Resources/$NAME" "$STAGE_DIR/Axiom.app/$NAME"; fi
-  if [[ ! -e "$CONTENTS/Helpers/$NAME" ]]; then ln -s "../Resources/$NAME" "$CONTENTS/Helpers/$NAME"; fi
 done
 cp -R Schema "$CONTENTS/Resources/Schema"
 cp -R Docs "$CONTENTS/Resources/Docs"
 python3 script/bundle_native_math.py "$STAGE_DIR/Axiom.app"
+FORMULA_CACHE="$ROOT_DIR/artifacts/formula-model-probe/model"
+FORMULA_COMPILED="$ROOT_DIR/artifacts/formula-model/compiled"
+if [[ ! -d "$FORMULA_CACHE" ]]; then
+  python3 script/prepare_formula_model_probe.py
+fi
+if [[ -d "$FORMULA_COMPILED" ]]; then
+  python3 script/bundle_formula_model.py --model-cache "$FORMULA_CACHE" \
+    --reuse-compiled "$FORMULA_COMPILED" --output "$CONTENTS/Resources/FormulaRecognition"
+else
+  python3 script/bundle_formula_model.py --model-cache "$FORMULA_CACHE" \
+    --output "$CONTENTS/Resources/FormulaRecognition"
+fi
 python3 - "$CONTENTS/Resources" <<'PY'
 from pathlib import Path
 import sys

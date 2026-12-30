@@ -35,7 +35,7 @@ struct ExecuteAxiomRequestIntent: AppIntent {
 }
 
 struct RecognizeAxiomImageIntent: AppIntent {
-    static let title: LocalizedStringResource = "使用 Axiom 识别公式图片"
+    static let title: LocalizedStringResource = "使用 Axiom 识别图片文字"
     static let description = IntentDescription("在本机识别图片文字，返回包含候选、位置、实际置信度和引擎版本的 JSON。二维公式布局需要校正，计算必须单独执行。")
     static let openAppWhenRun = false
 
@@ -46,6 +46,22 @@ struct RecognizeAxiomImageIntent: AppIntent {
         let access = url?.startAccessingSecurityScopedResource() ?? false
         defer { if access { url?.stopAccessingSecurityScopedResource() } }
         let result = try await AxiomRecognitionEngine.recognizeImage(input.data)
+        return .result(value: try JSONValue.from(result).json(pretty: true))
+    }
+}
+
+struct RecognizeAxiomFormulaImageIntent: AppIntent {
+    static let title: LocalizedStringResource = "使用 Axiom 识别公式图片"
+    static let description = IntentDescription("使用随应用提供的离线模型生成公式 LaTeX 候选。返回原始 token、完成状态、模型来源和校正提示的 JSON；多条公式需要选定区域，计算必须单独执行。")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "公式图片", supportedContentTypes: [.image]) var input: IntentFile
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let url = input.fileURL
+        let access = url?.startAccessingSecurityScopedResource() ?? false
+        defer { if access { url?.stopAccessingSecurityScopedResource() } }
+        let result = try await AxiomRecognitionEngine.recognizeFormulaImage(input.data)
         return .result(value: try JSONValue.from(result).json(pretty: true))
     }
 }

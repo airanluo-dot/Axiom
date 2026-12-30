@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-30T23:14:00.117480+00:00",
+  "build": 49,
+  "target": "v0.1.0-beta.1",
+  "branch": "main",
+  "sourceParent": "607dbbbfc39f52a0c87e8e58d08840061723e14a",
+  "sourceFingerprint": "211484d6807bf36679449316794fc44577a07b6e8e0a215450a21216b94623e9",
+  "XCTest": 728,
+  "XCTestFailures": 0,
+  "XCTestErrors": 0,
+  "XCTestSeconds": 44.497895563,
+  "SwiftTesting": 55,
+  "firstTestAttempt": "Compilation passed; Linux XCTest discovery aborted on three synchronous MainActor methods. Corrected to async entry points without changing assertions, original log retained.",
+  "actualExecutableReferences": {
+    "solver": 8,
+    "derivations": 7,
+    "precision": 57,
+    "matrix": 16,
+    "distributionMoments": 30,
+    "formulaBinding": 10,
+    "recognizedSingleFormulaImages": 4,
+    "recognizedLaTeXRequestsPerProtocol": 10,
+    "recognizedCLI": 10,
+    "recognizedMCP": 10
+  },
+  "nativeABI": {
+    "integer": 629,
+    "elementary": 15,
+    "polynomial": 6,
+    "interval": 21,
+    "binary64RationalAndSqrt": 34
+  },
+  "coverageGateChecks": 16,
+  "modelSourceFilesVerified": 10,
+  "modelSourceBytes": 184932894,
+  "originalModelImageFixturesVerified": 6,
+  "modelCompilationOnLinux": {
+    "exitCode": 1,
+    "nativeCompilationExecuted": false,
+    "compiledDirectoryCreated": false
+  },
+  "macOSProductExecution": "pending",
+  "nativeRadicalRasterTests": "pending",
+  "signingRelocationAndGUI": "pending",
+  "physicalAcceptance": "not-performed",
+  "separatelyObservedScopeFailures": [
+    "CAS-002",
+    "SCI-008",
+    "PLOT3-007",
+    "SCI-007",
+    "FILES-008",
+    "LIST-006",
+    "LIST-007",
+    "LIST-008"
+  ],
+  "scopeFailureRecords": [
+    "Docs/Evidence/Build49-Scope-Audit-1.json",
+    "Docs/Evidence/Build49-Scope-Audit-2.json",
+    "Docs/Evidence/Build49-Scope-Audit-3.json"
+  ],
+  "binarySHA256": {
+    "axiom": "05d595437709a3e9483afb7addf7defd7d73bf7f986ab5c62a6545adf168fd1f",
+    "axiom-mcp": "a562444905471b5a543c44ffb54cfc229c7eba0439848f7eb111942a9bde7beb"
+  },
+  "archive": {
+    "path": "Docs/Evidence/Build49-Validation.zip",
+    "bytes": 188322,
+    "sha256": "f2d5d01db68151ab192ed4e0c444f9727f2001adeeb0b68756cd330184855dba",
+    "memberCount": 23,
+    "allOriginalBytesVerified": true
+  },
+  "files": [
+    {
+      "path": "artifacts/build49/shared-tests-discovery-failure.log",
+      "bytes": 89068,
+      "sha256": "7a32cbba1048b71a75386a00114ec765bfe65a3e7a10445897946cd7c7bcfa33"
+    },
+    {
+      "path": "artifacts/build49/shared-tests-swift-testing.xml",
+      "bytes": 7703,
+      "sha256": "8eba8231ded1cf5afd5ad7c83a20c9c12ed798c672e79d445d902912ec52b91a"
+    },
+    {
+      "path": "artifacts/build49/shared-tests.log",
+      "bytes": 96564,
+      "sha256": "1a1bf16bc4db5e906d039b37772b5d5008a42dc8da408a9ea9322af2d07814ee"
+    },
+    {
+      "path": "artifacts/build49/shared-tests.xml",
+      "bytes": 116124,
+      "sha256": "7b49487d19b77af004d7286de073928e78bed9712dd6f8d33c4942679af6ec99"
+    },
+    {
+      "path": "artifacts/build49/test_coverage_gate.log",
+      "bytes": 187,
+      "sha256": "28ee8a52b07617029358332fc8247c1b2e555fbe1e841aa8be0ad57df99f7b4a"
+    },
+    {
+      "path": "artifacts/build49/test_distribution_moments_reference.log",
+      "bytes": 367,
+      "sha256": "7b3344c5c6fa5eaefd4903eadcc759a7db385bc3777b1029060d6d2a02dbedd9"
+    },
+    {
+      "path": "artifacts/build49/test_formula_context_reference.log",
+      "bytes": 364,
+      "sha256": "c7d3045f9036948293948e35a501c7c52968a27437d3111e9030e9987bf7be61"
+    },
+    {
+      "path": "artifacts/build49/test_interfaces.log",
+      "bytes": 485,
+      "sha256": "81088482b861be56840075dc9145abc3caa66a6463097b3bebafe4b545d7107a"
+    },
+    {
+      "path": "artifacts/build49/test_linear_algebra_reference.log",
+      "bytes": 342,
+      "sha256": "0052f4b61add131fac158f4b68e1f2924d44a718e19f8801ee099524bc2af4b6"
+    },
+    {
+      "path": "artifacts/build49/test_native_math.log",
+      "bytes": 698,
+      "sha256": "293776a7e2ce7752138eb1bd09d46a74d8631c2c7d8771c2d227921f0723a4f4"
+    },
+    {
+      "path": "artifacts/build49/test_precision_reference.log",
+      "bytes": 356,
+      "sha256": "666b3e1b2bf9a31725b6fa17708f9abc72e6263ab564bd3c91462013be4f3967"
+    },
+    {
+      "path": "artifacts/build49/test_recognized_latex_reference.log",
+      "bytes": 92,
+      "sha256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+    },
+    {
+      "path": "artifacts/build49/verification-commands.json",
+      "bytes": 1565,
+      "sha256": "17e02ac0db2dfad465c934c799914a35ccb5986dd4f5e4ccacef7937027ffdaa"
+    },
+    {
+      "path": "artifacts/coverage/CoverageGateResults.json",
+      "bytes": 13782,
+      "sha256": "876b7786e2c4aa7317533810ddb55d6f7c69ecf0cede8cf25f9bb0d597f10f79"
+    },
+    {
+      "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+      "bytes": 45034,
+      "sha256": "18c8a5b9a79e4d0ffe142e00cb5ac58629213d190f64b90390432b0b77263110"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1944562,
+      "sha256": "583bd3b8cbf0d62ae5e6621bca5b24464ed4576dde91130b2f599187e8fdda76"
+    },
+    {
+      "path": "artifacts/formula-model/linux-platform-check.json",
+      "bytes": 659,
+      "sha256": "da9edc65e8bdad372b97f66f4bb054a093ab97928441893d43a966665f29e7d3"
+    },
+    {
+      "path": "artifacts/formula-model/source-preparation.json",
+      "bytes": 9291,
+      "sha256": "965507ef448ae7a3142aa5c08b1359e511114e10ff6f5253324525073fc7e655"
+    },
+    {
+      "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "bytes": 25997,
+      "sha256": "0a380ca9d28edbe1e528f0a7d07ad85f876a688ae62909fdb739e80065f11d26"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 698,
+      "sha256": "293776a7e2ce7752138eb1bd09d46a74d8631c2c7d8771c2d227921f0723a4f4"
+    },
+    {
+      "path": "artifacts/precision/BoundaryReferenceResults.json",
+      "bytes": 71986,
+      "sha256": "c4f5058655b5d2491464e4a944fdfa3ce3294b27721fc6ad15c98177089e0773"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 115302,
+      "sha256": "fcdedbb244341c8b27bdcd585454b662a0e26140da36da00a9eb3e49f5e00789"
+    },
+    {
+      "path": "artifacts/recognized-latex/ReferenceResults.json",
+      "bytes": 31801,
+      "sha256": "014846cc87716a71fa54437ff15739d68cc1988f006e2eea3060b53bc87221cf"
+    }
+  ],
+  "acceptanceClaim": false
+}

@@ -12,7 +12,9 @@
   "changes": [
     "macOS-only package adapter; original Package.swift retained",
     "only unmodified Latin Modern Math font and metric resources retained",
-    "license copies, font manifest, source checksum manifest and Axiom provenance documentation added"
+    "license copies, font manifest, source checksum manifest and Axiom provenance documentation added",
+    "Use the actual script font for radical degrees and include raised degree bounds without moving the radical body or rule.",
+    "Locate the bundled math font resources in signed app Contents/Resources before the SwiftPM development accessor."
   ],
   "files": [
     {
@@ -23,13 +25,25 @@
     },
     {
       "path": "Package.swift",
-      "sha256": "d64b23de90ac26d187f41c32cf9cfa3570b4ded919f1a6c7be465ef1c5ca7db2",
+      "sha256": "de849fec55cfbad3db651f0d8e577b8e1c92772fbfe5936d99dfa9bc92c5538d",
+      "upstream_path": null,
+      "upstream_git_blob": null
+    },
+    {
+      "path": "Patches/0001-radical-degree-layout.patch",
+      "sha256": "73e6d86e303df35e1c3bf71295b4a131ddc53a810180fa45469be3a99ecc1124",
+      "upstream_path": null,
+      "upstream_git_blob": null
+    },
+    {
+      "path": "Patches/0002-app-resource-location.patch",
+      "sha256": "7de787fac06383496c2a7cfb41780b681164118a6fb0b52c7eb7afc5270788ac",
       "upstream_path": null,
       "upstream_git_blob": null
     },
     {
       "path": "README.axiom.md",
-      "sha256": "5a7139f01a5e08db24b29e140cf28c760d3202b13f2ce5b2aca20ae9038a6435",
+      "sha256": "cefad651555f0265100575df0f30dba7ca5fef952e209ac48e3e50d3ba32859c",
       "upstream_path": null,
       "upstream_git_blob": null
     },
@@ -46,10 +60,19 @@
       "upstream_git_blob": "c5c16a7a02eb45f2d85930ab106eca86b6be085d"
     },
     {
+      "path": "Sources/SwiftMath/MathBundle/MTResourceBundle.swift",
+      "sha256": "7a9c83b9595558d089eed0b616aa4b8c83bf8ddfd45334dad8ecd5ebdd849f73",
+      "upstream_path": null,
+      "upstream_git_blob": null,
+      "patch_id": "0002-app-resource-location"
+    },
+    {
       "path": "Sources/SwiftMath/MathBundle/MathFont.swift",
       "sha256": "7d900233043780f2632bda2affb6c9ab4d7e4d054dad3ea98cdf29f7e5591139",
       "upstream_path": "Sources/SwiftMath/MathBundle/MathFont.swift",
-      "upstream_git_blob": "89e264bb4b73bfcb2ddcc35b86cfe2a728637f05"
+      "upstream_git_blob": "89e264bb4b73bfcb2ddcc35b86cfe2a728637f05",
+      "patched_sha256": "d784eff9a93a305d78302015019e9fe1faab7342f2334727971413e829dd4935",
+      "patch_id": "0002-app-resource-location"
     },
     {
       "path": "Sources/SwiftMath/MathBundle/MathImage.swift",
@@ -79,7 +102,9 @@
       "path": "Sources/SwiftMath/MathRender/MTFont.swift",
       "sha256": "1cf11cbc734bbf8c8203bc0c275f54d86600b41548efe733373847122f3f4062",
       "upstream_path": "Sources/SwiftMath/MathRender/MTFont.swift",
-      "upstream_git_blob": "24a2d2a40830d06c7f848029d1b0fa7835ce80bd"
+      "upstream_git_blob": "24a2d2a40830d06c7f848029d1b0fa7835ce80bd",
+      "patched_sha256": "b908aa608eadf2eccc01d1eb8ae7892ec9651c3132476be0b295955c930ef84f",
+      "patch_id": "0002-app-resource-location"
     },
     {
       "path": "Sources/SwiftMath/MathRender/MTFontManager.swift",
@@ -127,7 +152,9 @@
       "path": "Sources/SwiftMath/MathRender/MTMathListDisplay.swift",
       "sha256": "e7d7ecb2a58ae862af77ef2d18a9e4f461165791abaaf87ac97de1d3d64e926f",
       "upstream_path": "Sources/SwiftMath/MathRender/MTMathListDisplay.swift",
-      "upstream_git_blob": "0792863e65c2a43206c134e1904449f1aa9cc6ce"
+      "upstream_git_blob": "0792863e65c2a43206c134e1904449f1aa9cc6ce",
+      "patched_sha256": "0367bea2434bd939b81ab891ead1479478ed4249d517307938b0d13fd04eb7c7",
+      "patch_id": "0001-radical-degree-layout"
     },
     {
       "path": "Sources/SwiftMath/MathRender/MTMathListIndex.swift",
@@ -169,7 +196,9 @@
       "path": "Sources/SwiftMath/MathRender/Tokenization/MTAtomTokenizer.swift",
       "sha256": "41870c24699b06902aacabdff46ac5337b7c83fa4fd40f974c41ad4a6e11a5ac",
       "upstream_path": "Sources/SwiftMath/MathRender/Tokenization/MTAtomTokenizer.swift",
-      "upstream_git_blob": "454f67230cf30ae8589048049e0b0845999fe3ee"
+      "upstream_git_blob": "454f67230cf30ae8589048049e0b0845999fe3ee",
+      "patched_sha256": "a65a3f2fe915904852e827d36c94dda3ad2d502bb1830f24620c799caacc4b0e",
+      "patch_id": "0001-radical-degree-layout"
     },
     {
       "path": "Sources/SwiftMath/MathRender/Tokenization/MTBreakableElement.swift",
@@ -248,6 +277,30 @@
       "sha256": "33f760bc73fece5cd8a249f1a56bff9c7cc5d78e90077105ab5ad81a0d9f21c8",
       "upstream_path": "Package.swift",
       "upstream_git_blob": "f878d747f394c9ee5f742581e4373fdbf76cd85c"
+    }
+  ],
+  "schemaVersion": 2,
+  "patches": [
+    {
+      "id": "0001-radical-degree-layout",
+      "path": "Patches/0001-radical-degree-layout.patch",
+      "description": "Use the actual script font for radical degrees and include raised degree bounds without moving the radical body or rule.",
+      "files": [
+        "Sources/SwiftMath/MathRender/Tokenization/MTAtomTokenizer.swift",
+        "Sources/SwiftMath/MathRender/MTMathListDisplay.swift"
+      ],
+      "format": "unified-zero-context"
+    },
+    {
+      "id": "0002-app-resource-location",
+      "path": "Patches/0002-app-resource-location.patch",
+      "description": "Locate the bundled math font resources in signed app Contents/Resources before the SwiftPM development accessor.",
+      "files": [
+        "Sources/SwiftMath/MathRender/MTFont.swift",
+        "Sources/SwiftMath/MathBundle/MathFont.swift",
+        "Sources/SwiftMath/MathBundle/MTResourceBundle.swift"
+      ],
+      "format": "unified-zero-context"
     }
   ]
 }

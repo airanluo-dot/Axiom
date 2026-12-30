@@ -14,6 +14,7 @@ struct RecognitionSheet: View {
     var insert: (String) -> Void
     @State private var image: NSImage?
     @State private var imageData: Data?
+    @State private var imageMode = NativeImageRecognitionMode.formula
     @State private var languageChoice = NativeRecognitionLanguageChoice.automatic
     @State private var customLanguages = ""
     @State private var recognized = ""
@@ -61,6 +62,14 @@ struct RecognitionSheet: View {
                     Button("取消") { cancelRecognition() }
                 }
             }
+            if !isDrawing {
+                Picker("图片内容", selection: $imageMode) {
+                    ForEach(NativeImageRecognitionMode.allCases, id: \.self) { mode in
+                        Text(mode.label).tag(mode)
+                    }
+                }.pickerStyle(.segmented).frame(maxWidth: 320).disabled(isRecognizing)
+            }
+            if isDrawing || imageMode == .text {
             HStack(alignment: .firstTextBaseline) {
                 Picker("识别语言", selection: $languageChoice) {
                     ForEach(NativeRecognitionLanguageChoice.allCases, id: \.self) { choice in
@@ -76,6 +85,10 @@ struct RecognitionSheet: View {
             }.disabled(isRecognizing)
             Text("语言由本机识别引擎验证。自动检测无法运行时，可选择原图实际使用的语言后重试；不会擅自替换为其他语言。")
                 .font(.caption).foregroundStyle(.secondary)
+            } else {
+                Text("选择正向、清晰的单条公式图片。模型在本机生成可校正的 LaTeX；识别完成不代表公式与原图完全一致。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Group {
                 if isDrawing { HandwritingCanvas(model: drawing, highlightedStrokeIDs: highlightedStrokeIDs).allowsHitTesting(!isRecognizing) }
                 else if let image { RecognitionImagePreview(image: image, highlighted: recognitionResult?.source == "vision-image" ? selectedLayout?.bounds : nil) }
@@ -97,6 +110,12 @@ struct RecognitionSheet: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(result.engineVersion).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                            if let formula = result.formula {
+                                Text("原始 LaTeX").font(.caption.bold())
+                                Text(formula.rawLaTeX).font(.system(.body, design: .monospaced)).textSelection(.enabled)
+                                Text("识别耗时：\(formula.elapsedMilliseconds, format: .number.precision(.fractionLength(0))) 毫秒；\(formula.isComplete ? "输出完整" : "输出未完成")")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                             if let configuration = result.requestConfiguration {
                                 Text(configuration.automaticallyDetectsLanguage ? "本次语言：自动检测" : "本次语言：" + configuration.recognitionLanguages.joined(separator: ", "))
                                     .font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
@@ -108,9 +127,11 @@ struct RecognitionSheet: View {
                                         Spacer()
                                         if let confidence = line.confidence { Text(confidence, format: .percent.precision(.fractionLength(0))).font(.caption).foregroundStyle(.secondary) }
                                         Button("使用") { recognized = line.text }.controlSize(.small)
+                                            .disabled(!NativeRecognitionReview.canAdoptWholeResult(result))
                                     }
                                     ForEach(Array(line.alternatives.enumerated()), id: \.offset) { _, alternative in
                                         Button(alternative) { recognized = alternative }.buttonStyle(.link)
+                                            .disabled(!NativeRecognitionReview.canAdoptWholeResult(result))
                                     }
                                 }
                             }
@@ -290,8 +311,12 @@ struct RecognitionSheet: View {
     private enum Source: Sendable { case image(Data), strokes(StrokeDrawing) }
 
     private func recognize(_ source: Source) {
+        let selectedImageMode = imageMode
         let languages: [String]
-        do { languages = try languageChoice.hints(custom: customLanguages) }
+        do {
+            if case .image = source, selectedImageMode == .formula { languages = [] }
+            else { languages = try languageChoice.hints(custom: customLanguages) }
+        }
         catch { notice = error.localizedDescription; return }
         recognitionTask?.cancel()
         isRecognizing = true
@@ -307,13 +332,18 @@ struct RecognitionSheet: View {
             do {
                 let result: RecognitionResult
                 switch source {
-                case .image(let data): result = try await AxiomRecognitionEngine.recognizeImage(data, languages: languages)
+                case .image(let data):
+                    if selectedImageMode == .formula { result = try await AxiomRecognitionEngine.recognizeFormulaImage(data) }
+                    else { result = try await AxiomRecognitionEngine.recognizeImage(data, languages: languages) }
                 case .strokes(let value): result = try await AxiomRecognitionEngine.recognizeStrokes(value, languages: languages)
                 }
                 guard !Task.isCancelled, recognitionToken == token else { return }
                 recognitionResult = result
-                recognized = result.text
-                if result.text.isEmpty, result.layoutSource?.tokens.isEmpty == false {
+                recognized = NativeRecognitionReview.initialExpression(result)
+                if let formula = result.formula {
+                    notice = NativeRecognitionReview.formulaNotice(formula)
+                    recognitionFailure = formula.nativeFailure
+                } else if result.text.isEmpty, result.layoutSource?.tokens.isEmpty == false {
                     notice = result.sourceDrawing != nil
                         ? "整段文字未返回，但有真实笔画分组结果。可查看二维候选或分组，手动校正后插入。"
                         : "主要文字识别没有返回文字，但辅助字符识别仍有结果。可查看二维候选并手动校正。"

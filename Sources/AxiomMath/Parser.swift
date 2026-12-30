@@ -22,7 +22,7 @@ enum MathInputNormalizer {
         ]
         let superscript: [Character: String] = ["⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+"]
 
-        func run(_ lower: Int, _ upper: Int, depth: Int) throws -> NormalizedSource {
+        func run(_ lower: Int, _ upper: Int, depth: Int, texGrouping: Bool = false) throws -> NormalizedSource {
             guard depth <= 128 else { throw MathError.resourceLimit("Formula nesting exceeds 128 levels") }
             var output = ""; var mapping: [SourceSpan] = []
             func append(_ text: String, _ sourceSpan: SourceSpan) { output += text; mapping += Array(repeating: sourceSpan, count: text.count) }
@@ -33,12 +33,162 @@ enum MathInputNormalizer {
                 guard position < upper, characters[position] == open else { throw MathError.syntax("Expected \(open)", span(min(position, upper), min(position + 1, upper))) }
                 var level = 1; let contentStart = position + 1; position += 1
                 while position < upper && level > 0 {
+                    if let token = control(at: position) { position = token.after; continue }
                     if characters[position] == open { level += 1 }
                     if characters[position] == close { level -= 1 }
                     position += 1
                 }
                 guard level == 0 else { throw MathError.syntax("Unclosed \(open)", span(start, upper)) }
-                return (try run(contentStart, position - 1, depth: depth + 1), position)
+                return (try run(contentStart, position - 1, depth: depth + 1, texGrouping: texGrouping), position)
+            }
+            func skippingWhitespace(_ start: Int) -> Int {
+                var position = start
+                while position < upper && characters[position].isWhitespace { position += 1 }
+                return position
+            }
+            func control(at start: Int) -> (name: String, after: Int)? {
+                guard start + 1 < upper, characters[start] == "\\" else { return nil }
+                var end = start + 1
+                if characters[end].isLetter {
+                    while end < upper && characters[end].isLetter { end += 1 }
+                } else { end += 1 }
+                return (String(characters[(start + 1)..<end]), end)
+            }
+            func braceRange(_ start: Int) throws -> (content: Range<Int>, after: Int) {
+                let opening = skippingWhitespace(start)
+                guard opening < upper, characters[opening] == "{" else {
+                    throw MathError.syntax("Expected {", span(opening, min(opening + 1, upper)))
+                }
+                var position = opening + 1, level = 1
+                while position < upper {
+                    if (position - opening) & 1023 == 0 { try Task.checkCancellation() }
+                    if let command = control(at: position) { position = command.after; continue }
+                    if characters[position] == "{" { level += 1 }
+                    if characters[position] == "}" {
+                        level -= 1
+                        if level == 0 { return ((opening + 1)..<position, position + 1) }
+                    }
+                    position += 1
+                }
+                throw MathError.syntax("Unclosed {", span(opening, upper))
+            }
+            func trimmed(_ range: Range<Int>) -> Range<Int> {
+                var lower = range.lowerBound, upper = range.upperBound
+                while lower < upper && characters[lower].isWhitespace { lower += 1 }
+                while upper > lower && characters[upper - 1].isWhitespace { upper -= 1 }
+                return lower..<upper
+            }
+            func isOtherwise(_ source: String) -> Bool {
+                let text = Array(source.lowercased())
+                var lower = 0, upper = text.count, wrappers = 0
+                while lower < upper {
+                    if text[lower].isWhitespace { lower += 1 }
+                    else if text[lower] == "(" { wrappers += 1; lower += 1 }
+                    else { break }
+                }
+                for _ in 0..<wrappers {
+                    while upper > lower && text[upper - 1].isWhitespace { upper -= 1 }
+                    guard upper > lower, text[upper - 1] == ")" else { return false }
+                    upper -= 1
+                }
+                while upper > lower && text[upper - 1].isWhitespace { upper -= 1 }
+                return String(text[lower..<upper]) == "otherwise"
+            }
+            // A braced, two-column array is standard piecewise notation. An
+            // unfenced array is deliberately not guessed to be a function or
+            // matrix. TeX groups and nested environments own their separators.
+            func appendBracedArray(afterLeft start: Int, sourceStart: Int) throws -> Int? {
+                let opening = skippingWhitespace(start)
+                guard let brace = control(at: opening), brace.name == "{" else { return nil }
+                let environmentStart = skippingWhitespace(brace.after)
+                guard let command = control(at: environmentStart), command.name == "begin" else { return nil }
+                let name = try braceRange(command.after)
+                guard String(characters[name.content]).trimmingCharacters(in: .whitespacesAndNewlines) == "array" else { return nil }
+                let alignment = try braceRange(name.after)
+                let columns = characters[alignment.content].filter { !$0.isWhitespace }
+                guard columns.allSatisfy({ "lcr|".contains($0) }),
+                      columns.filter({ $0 != "|" }).count == 2 else {
+                    throw MathError.syntax("A braced piecewise array requires two l/c/r columns", span(name.after, alignment.after))
+                }
+                var rows: [(Range<Int>, Range<Int>)] = []
+                var firstCell: Range<Int>?, cellStart = alignment.after
+                var cursor = alignment.after, groupDepth = 0
+                var environments: [String] = []
+                var afterEnvironment: Int?
+                func finishRow(at end: Int, allowEmpty: Bool) throws {
+                    let lastCell = trimmed(cellStart..<end)
+                    if allowEmpty, firstCell == nil, lastCell.isEmpty { return }
+                    guard let firstCell, !trimmed(firstCell).isEmpty, !lastCell.isEmpty else {
+                        throw MathError.syntax("Each piecewise array row needs a value and a condition", span(cellStart, end))
+                    }
+                    rows.append((trimmed(firstCell), lastCell))
+                }
+                while cursor < upper {
+                    if (cursor - alignment.after) & 1023 == 0 { try Task.checkCancellation() }
+                    if let token = control(at: cursor) {
+                        if token.name == "begin" || token.name == "end" {
+                            let nestedName = try braceRange(token.after)
+                            let environment = String(characters[nestedName.content]).trimmingCharacters(in: .whitespacesAndNewlines)
+                            if token.name == "begin" {
+                                guard environments.count < 128 else { throw MathError.resourceLimit("Formula nesting exceeds 128 levels") }
+                                environments.append(environment)
+                            } else if environments.isEmpty {
+                                guard environment == "array", groupDepth == 0 else {
+                                    throw MathError.syntax("Mismatched piecewise array environment or group", span(cursor, nestedName.after))
+                                }
+                                try finishRow(at: cursor, allowEmpty: true)
+                                afterEnvironment = nestedName.after; break
+                            } else if environments.removeLast() != environment {
+                                throw MathError.syntax("Mismatched nested TeX environment", span(cursor, nestedName.after))
+                            }
+                            cursor = nestedName.after; continue
+                        }
+                        if token.name == "\\", groupDepth == 0, environments.isEmpty {
+                            try finishRow(at: cursor, allowEmpty: false)
+                            firstCell = nil; cellStart = token.after
+                        }
+                        cursor = token.after; continue
+                    }
+                    if characters[cursor] == "{" { groupDepth += 1 }
+                    if characters[cursor] == "}" {
+                        guard groupDepth > 0 else { throw MathError.syntax("Unmatched TeX group", span(cursor, cursor + 1)) }
+                        groupDepth -= 1
+                    }
+                    if characters[cursor] == "&", groupDepth == 0, environments.isEmpty {
+                        guard firstCell == nil else {
+                            throw MathError.syntax("A piecewise array row has more than two columns", span(cursor, cursor + 1))
+                        }
+                        firstCell = cellStart..<cursor; cellStart = cursor + 1
+                    }
+                    cursor += 1
+                }
+                guard let afterEnvironment, !rows.isEmpty else {
+                    throw MathError.syntax("Unclosed or empty piecewise array", span(sourceStart, upper))
+                }
+                let closing = skippingWhitespace(afterEnvironment)
+                guard let right = control(at: closing), right.name == "right" else {
+                    throw MathError.syntax("Expected \\right. after a braced piecewise array", span(closing, min(closing + 1, upper)))
+                }
+                let invisibleDelimiter = skippingWhitespace(right.after)
+                guard invisibleDelimiter < upper, characters[invisibleDelimiter] == "." else {
+                    throw MathError.syntax("Expected an invisible right delimiter for a piecewise array", span(invisibleDelimiter, min(invisibleDelimiter + 1, upper)))
+                }
+                append("{", span(sourceStart, alignment.after))
+                for (index, row) in rows.enumerated() {
+                    let value = try run(row.0.lowerBound, row.0.upperBound, depth: depth + 1, texGrouping: true)
+                    let condition = try run(row.1.lowerBound, row.1.upperBound, depth: depth + 1, texGrouping: true)
+                    if index > 0 { append(",", span(row.0.lowerBound, row.1.upperBound)) }
+                    if isOtherwise(condition.text) {
+                        guard index == rows.count - 1 else {
+                            throw MathError.syntax("Otherwise must be the final piecewise branch", span(row.1.lowerBound, row.1.upperBound))
+                        }
+                    } else {
+                        appendPart(condition); append(":", span(row.0.lowerBound, row.1.upperBound))
+                    }
+                    appendPart(value)
+                }
+                append("}", span(closing, invisibleDelimiter + 1))
+                return invisibleDelimiter + 1
             }
             var i = lower
             while i < upper {
@@ -47,6 +197,7 @@ enum MathInputNormalizer {
                 if c == "{" {
                     var end = i + 1, nesting = 1
                     while end < upper && nesting > 0 {
+                        if let token = control(at: end) { end = token.after; continue }
                         if characters[end] == "{" { nesting += 1 }
                         if characters[end] == "}" { nesting -= 1 }
                         end += 1
@@ -62,6 +213,9 @@ enum MathInputNormalizer {
                               !["and", "or", "not", "for", "with"].contains(baseName) else { throw MathError.syntax("A grouped subscript base must be one identifier", span(i, end)) }
                         guard !indexName.isEmpty, indexName.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" }) else { throw MathError.syntax("A subscript identifier must contain letters or digits", span(suffix, after)) }
                         append(baseName, span(i, end)); append("_", span(suffix, suffix + 1)); append(indexName, span(suffix + 1, after)); i = after
+                    } else if texGrouping {
+                        let (body, after) = try group(i)
+                        append("(", span(i, i + 1)); appendPart(body); append(")", span(after - 1, after)); i = after
                     } else { append("{", span(i, i + 1)); i += 1 }
                 } else if c == "\\" {
                     let begin = i; i += 1; let commandStart = i
@@ -73,12 +227,15 @@ enum MathInputNormalizer {
                         append("((", span(begin, i)); appendPart(numerator); append(")/(", span(begin, i)); appendPart(denominator); append("))", span(begin, afterDenominator)); i = afterDenominator
                     } else if command == "sqrt" {
                         var index: NormalizedSource?
+                        i = skippingWhitespace(i)
                         if i < upper && characters[i] == "[" { let result = try group(i, open: "[", close: "]"); index = result.0; i = result.1 }
                         let (radicand, after) = try group(i)
                         let function = index == nil ? "sqrt" : "root"
                         append(customFunctions.contains(function) ? "builtin(\(function)," : "\(function)(", span(begin, i)); appendPart(radicand)
                         if let index { append(",", span(begin, i)); appendPart(index) }
                         append(")", span(begin, after)); i = after
+                    } else if command == "left", let after = try appendBracedArray(afterLeft: i, sourceStart: begin) {
+                        i = after
                     } else if ["operatorname", "mathrm", "text"].contains(command) {
                         let (body, after) = try group(i); appendPart(body); i = after
                     } else if command == "begin" {

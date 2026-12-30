@@ -1,5 +1,33 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
+## Build 49 formula recognition and resource integration checkpoint
+
+Prepared from `607dbbbfc39f52a0c87e8e58d08840061723e14a` on `main`; canonical
+numeric build **49**, target still unreleased `v0.1.0-beta.1`. Actual local shared
+compilation passed, followed by **728 XCTest with zero failures/errors** and
+**55 Swift Testing**. The initial Linux XCTest actor-discovery failure and its
+async-method correction are preserved in the validation archive; assertions
+were not removed. Actual CLI/MCP references passed 8 solver, 7 derivation,
+57 precision, 16 matrix, 30 moment and 10 function-binding cases. Four original
+single-formula model outputs passed 10 AST/value requests through each protocol.
+All six raw outputs are preserved; the two non-single inputs are not evaluated.
+Native ABI references and 16 coverage-gate checks also passed.
+
+Verified executable-reference source fingerprint:
+`211484d6807bf36679449316794fc44577a07b6e8e0a215450a21216b94623e9`.
+`Evidence/Build49-ReferenceResults.json` indexes actual commands, binaries and
+original logs/receipts in the unchanged 23-member validation ZIP, SHA256
+`f2d5d01db68151ab192ed4e0c444f9727f2001adeeb0b68756cd330184855dba`.
+Product Core ML compilation/inference, new radical raster tests, installed
+resource loading, signatures, relocation, GUI and physical checks are **pending**.
+They are not inferred from the earlier standalone probe.
+
+A separate actual-CLI scope audit found defects not covered by those passing
+suites. Its three raw transcripts and precise examples are preserved in
+`KnownLimits.md`; equation-system domains, tangent scaling, finite unit conversions,
+precision function coverage, table-header search and extreme-scale list statistics
+remain unresolved. No complete acceptance or installer publication is claimed.
+
 ## Build 48 accessibility and independent Core ML probe checkpoint
 
 Implementation `a5629aafde2b4f268e07ed038d50521d536dae20` follows

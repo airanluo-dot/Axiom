@@ -86,6 +86,8 @@ def main():
             copied = work / 'Axiom.app'
             receipt.update(relocatedBundle=str(copied), workingDirectory=str(work))
             run(['/usr/bin/ditto', source, copied], work)
+            require({path.name for path in copied.iterdir()} == {'Contents'},
+                    'A signed macOS app must keep resources inside Contents, not beside it.')
             for path in copied.rglob('*'):
                 if path.is_symlink():
                     require(path.resolve(strict=True).is_relative_to(copied),
@@ -175,6 +177,7 @@ def main():
 
             requests = [
                 ('version', {'operation': 'version', 'arguments': {}}),
+                ('schema', {'operation': 'schema', 'arguments': {'name': 'workspace'}}),
                 ('capabilities', {'operation': 'capabilities', 'arguments': {}}),
                 ('gmp', {'operation': 'evaluate', 'arguments': {'expression': '9999999999999999999999999999999999999999^2'}}),
                 ('mpfr', {'operation': 'evaluate', 'arguments': {'expression': 'sqrt(2)', 'digits': 80}}),
@@ -213,6 +216,9 @@ def main():
                 require(all(structured.get(k) == cli_results[name].get(k) for k in shared)
                         if name == 'capabilities' else structured == cli_results[name], 'CLI/MCP mismatch: ' + name)
             require(cli_results['version'] == canonical, 'Packaged version resource differs from the canonical source.')
+            require(cli_results['schema'] == json.loads((ROOT / 'Schema/workspace.schema.json').read_text()),
+                    'Relocated document schema resource differs from the canonical open format.')
+            receipt['documentSchemaResourceVerified'] = True
             native = cli_results['capabilities']['nativeMath']
             versions = {item['name']: item['version'] for item in lock['libraries']}
             require(native['integerLibrary'] == 'GMP' and native['integerVersion'] == versions['gmp'] and

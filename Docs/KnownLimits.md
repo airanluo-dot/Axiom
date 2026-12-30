@@ -3,6 +3,31 @@
 This supplements the complete requirements in `Coverage.json`; it is not an
 exhaustive scope list or permission to omit unfinished first-Beta capabilities.
 
+## Build 49 newly reproduced scope defects
+
+These are real read-only calls to the Build49 CLI, not hypothetical gaps inferred
+from the coverage status. The three unchanged transcripts are
+`Evidence/Build49-Scope-Audit-1.json`, `-2.json`, and `-3.json`. Each first requests
+the running version and records executable SHA256
+`05d595437709a3e9483afb7addf7defd7d73bf7f986ab5c62a6545adf168fd1f`.
+The shared 728 XCTest/55 Swift Testing and existing reference suites passed;
+they do not cover these newly discovered counterexamples. The affected coverage
+rows remain failed/pending until an actual correction and independent checks.
+
+| Scope | Reproduction and observed defect | Required correction |
+| --- | --- | --- |
+| Equation-system domains | With `f(t)=1`, `solve.system` for `f(1/x)=1, x+y=1` claims a complete infinite affine family including `(0,1)`. Direct `evaluate f(1/x)` correctly rejects `x=0`. | Preserve eager evaluation of every argument and the original domain over the whole solution family, not only one particular point. |
+| Tangent-plane scale invariance | At `(0,0,0)`, `1e-8*(z-1)=0` wrongly returns the plane `z=0`; `z-1=0` rejects that point. At the correct point `(0,0,1)`, scaling by `1e-20` wrongly reports zero gradient. | Remove coefficient-dependent absolute membership/gradient thresholds while retaining genuine singularity and original-domain checks. |
+| Unit conversion range | Identity conversions of finite `1e308` from `km` to `km` and `Wh` to `Wh` fail on an intermediate product. | Keep representable final values without intermediate overflow, including affine temperature conversions. |
+| High-precision function scope | `root(8,3)` at 80 decimal places returns a wrong unary-arity error; `cbrt` and `coth` are unsupported in that path. | Reuse the existing native precision/interval machinery, preserve domains and original function semantics, and add independent decimal references. |
+| Full-text table search | `document.search` finds a cell `1` but misses column headers `temperature` and `pressure` in the same in-memory table. | Use the same searchable table content in the native workspace and shared document operation. |
+| Standard deviation and variance | `stdevp([1e-200,3e-200])` returns zero and the scaled `1e200` case errors, although the standard deviations are representable. Summary variance also silently becomes zero. | Compute standard deviation before narrowing variance; distinguish true zero from an unrepresentable nonzero moment. |
+| Quantile parity | `evaluate quantile([-1e308,1e308],0.5)` errors, while the statistics operation and median return zero. | Reuse shared stable interpolation and preserve consistent exact/range semantics across entry points. |
+
+The audit created no user document and changed no source. These fixes remain
+part of this same first-Beta goal. No release or accepted feature status follows
+from the separately successful formula-image work.
+
 ## Exact roots of reducible higher-degree polynomials
 
 ### Historical observation

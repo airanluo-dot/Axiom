@@ -1,0 +1,113 @@
+{
+  "binary": "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+  "binarySHA256": "05d595437709a3e9483afb7addf7defd7d73bf7f986ab5c62a6545adf168fd1f",
+  "scope": "Build49 read-only statistics range/parity audit; no macOS/UI claim.",
+  "records": [
+    {
+      "request": {
+        "operation": "version",
+        "arguments": {}
+      },
+      "exitCode": 0,
+      "stdout": "{\"build\":49,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdevp([1e-200,3e-200])"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdevp([1e200,3e200])"
+        }
+      },
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}\n"
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdevp([1,3])"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1}}}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "varp([1e-200,3e-200])"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "quantile([-1e308,1e308],0.5)"
+        }
+      },
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}\n"
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "median([-1e308,1e308])"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"exact\":true,\"text\":\"0\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "quantile",
+          "data": [
+            -1e+308,
+            1e+308
+          ],
+          "probability": 0.5
+        }
+      },
+      "exitCode": 0,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "summary",
+          "data": [
+            1e-200,
+            3e-200
+          ]
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"count\":2,\"firstQuartile\":1.5e-200,\"maximum\":3e-200,\"mean\":2e-200,\"median\":2e-200,\"minimum\":1e-200,\"populationVariance\":0,\"sampleVariance\":0,\"sum\":4e-200,\"thirdQuartile\":2.5000000000000002e-200}\n",
+      "stderr": ""
+    }
+  ]
+}

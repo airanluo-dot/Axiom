@@ -1,0 +1,115 @@
+{
+  "binary": "/workspace/scratch/089b88c9dc40/Axiom/.build/debug/axiom",
+  "binarySHA256": "05d595437709a3e9483afb7addf7defd7d73bf7f986ab5c62a6545adf168fd1f",
+  "scope": "Build49 actual read-only API probes; no macOS/UI or release claim.",
+  "records": [
+    {
+      "request": {
+        "operation": "version",
+        "arguments": {}
+      },
+      "exitCode": 0,
+      "stdout": "{\"build\":49,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "solve.system",
+        "arguments": {
+          "equations": [
+            "f(1/x)=1",
+            "x+y=1"
+          ],
+          "unknowns": [
+            "x",
+            "y"
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "t"
+              ],
+              "expression": "1"
+            }
+          ]
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"arithmetic\":\"exact-rational\",\"equations\":[\"f(1/x)=1\",\"x+y=1\"],\"exact\":true,\"freeColumns\":[1],\"isComplete\":true,\"method\":\"Exact structural affine extraction and rational RREF\",\"nullspaceBasis\":[[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}]],\"particularSolution\":{\"list\":{\"_0\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}},\"pivotColumns\":[0],\"rank\":1,\"residuals\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}],\"rref\":{\"matrix\":{\"_0\":{\"values\":[[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}],[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]]}}},\"solution\":{\"x\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},\"y\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}},\"status\":\"infinite\",\"unknowns\":[\"x\",\"y\"]}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f(1/x)",
+          "variables": {
+            "x": 0
+          },
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "t"
+              ],
+              "expression": "1"
+            }
+          ]
+        }
+      },
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}\n"
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f(1/x)",
+          "variables": {
+            "x": 1
+          },
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "t"
+              ],
+              "expression": "1"
+            }
+          ]
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"exact\":true,\"text\":\"1\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": 1e+308,
+          "from": "km",
+          "to": "km"
+        }
+      },
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"operation_error\",\"message\":\"Unit conversion overflow\"}\n"
+    },
+    {
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": 1e+308,
+          "from": "Wh",
+          "to": "Wh"
+        }
+      },
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"operation_error\",\"message\":\"Unit conversion overflow\"}\n"
+    }
+  ]
+}

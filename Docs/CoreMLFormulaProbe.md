@@ -1,14 +1,15 @@
 # Isolated native Core ML formula probe
 
-Status on **2026-12-31**: the fixed model bytes and six original image fixtures
-have been acquired and verified. The Swift probe has been implemented and
-independently reviewed against actual model metadata and Apple API declarations.
-**It has not been compiled or executed on macOS in this development session.**
-No recognition accuracy, model-loading success, handwriting acceptance, physical
-device performance or product integration is claimed.
+Status on **2026-12-31**: Build48's fixed Swift probe actually compiled and ran
+on ARM64 macOS 27.0.1. All six original images completed with EOS: six encoder
+and 211 decoder calls. `CoreMLFormulaProbeResults.md` and the unchanged evidence
+ZIP retain complete outputs, timing, image review and downstream parser failures.
+This does not establish broad accuracy, handwriting, physical-device performance
+or product acceptance. Build49's separate product adapter is documented in
+`FormulaImageRecognition.md` and needs its own execution evidence.
 
-This experiment is separate from `AxiomRecognition` and from the normal app's
-dependencies. The original Vision/PencilKit failures remain unresolved until
+The original experiment is separate from `AxiomRecognition`; Build49 selects
+its fixed model for a distinct explicit formula-image operation. The original Vision/PencilKit failures remain unresolved until
 actual evidence establishes an effective implementation. The probe cannot
 satisfy the full recognition acceptance gate by itself.
 

@@ -3,10 +3,41 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **48**, exclusively sourced from
+- Existing branch: `main`; numeric build: **49**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 48**, `a5629aafde2b4f268e07ed038d50521d536dae20`,
+- Current implementation checkpoint: **Build 49**, based on
+  `607dbbbfc39f52a0c87e8e58d08840061723e14a` on `main`; implementation commit
+  identity is recorded after the source checkpoint is uploaded.
+  Shared compilation succeeded; **728 XCTest and 55 Swift Testing passed**.
+  An initial Linux discovery failure from three synchronous actor-isolated
+  XCTest methods was corrected by using the framework's async entry points;
+  all assertions remain and the original failure log is retained.
+  This build integrates the explicit Core ML formula-image operation, mode and
+  review UI, CLI/MCP input contract, separate App Intent, compiled model pack,
+  unchanged model-LaTeX parser references, controlled radical layout patches,
+  correct installed resource roots, and real App registration before type tests.
+  Product macOS model execution, radical raster tests, code signing and both
+  relocated-bundle harnesses are **pending**, not inherited from the probe.
+  See `FormulaImageRecognition.md`, `CoreMLFormulaRecognition.md`, and
+  `NativeRadicalLayout.md`. Native tests use a real built app and verified model;
+  all source acquisition occurs at development/build time, not in the product.
+  Actual CLI/MCP references also passed: 8 solver, 7 derivation, 57 precision,
+  16 matrix, 30 distribution moment and 10 function-binding cases, plus four
+  unchanged recognized single-formula outputs with 10 requests per protocol.
+  Native ABI and 16 scope-gate checks passed. All original local evidence is
+  indexed in `Evidence/Build49-ReferenceResults.json`, including the unchanged
+  23-member `Evidence/Build49-Validation.zip` (SHA256
+  `f2d5d01db68151ab192ed4e0c444f9727f2001adeeb0b68756cd330184855dba`).
+  A separate whole-scope review reproduced real system-domain, tangent scaling,
+  unit range, high-precision function, table-header search and list-statistics
+  defects. `KnownLimits.md` and three `Evidence/Build49-Scope-Audit-*.json`
+  transcripts preserve them; affected rows are explicitly failed/pending.
+  Next work: preserve original argument domains across whole affine solution
+  families; make tangent membership/normalization scale invariant; reuse native
+  precision for root functions and range-safe moments/units; include table
+  headers in shared search. These are internal checkpoints of the same Beta.
+- Previous implementation: **Build 48**, `a5629aafde2b4f268e07ed038d50521d536dae20`,
   based on `01fef1c49c9308a0d5e11ee7a6a98995edd5373c` on `main`.
   Portable CI passed **717 XCTest +49 Swift Testing**, all 16 coverage checks
   and every actual executable reference suite. Native CI completed **741 XCTest
