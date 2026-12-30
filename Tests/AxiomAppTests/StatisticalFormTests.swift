@@ -21,7 +21,9 @@ import AxiomAutomation
     #expect(request.arguments["summaryX"]?["sd"] == .number(3))
     #expect(request.arguments["sigmaY"] == .number(2) && request.arguments["summaryY"] == nil)
     let result = try AutomationService().execute(request)
-    #expect(abs((try #require(result["statistic"].numberValue)) - (12 - 7.5 - 1) / hypot(3 / sqrt(25), 2 / sqrt(4))) < 1e-12)
+    let actualStatistic = try #require(result["statistic"].numberValue)
+    let expectedStatistic: Double = 3.5 / Foundation.hypot(0.6, 1.0)
+    #expect(abs(actualStatistic - expectedStatistic) < 1e-12)
     #expect(result["nullValue"] == .number(1))
 }
 
@@ -83,7 +85,9 @@ import AxiomAutomation
     draft.seed = "18446744073709551615"
     let explicitRequest = try NativeStatisticalRequest.distribution(draft).request(in: WorkspaceDocument())
     #expect(explicitRequest.arguments["randomSeed"] == .string("18446744073709551615"))
-    #expect(try AutomationService().execute(documentRequest) == AutomationService().execute(explicitRequest))
+    let documentSamples = try AutomationService().execute(documentRequest)
+    let explicitSamples = try AutomationService().execute(explicitRequest)
+    #expect(documentSamples == explicitSamples)
     draft.seed = "18446744073709551616"
     #expect(throws: (any Error).self) { try draft.arguments(in: workspace) }
 }
