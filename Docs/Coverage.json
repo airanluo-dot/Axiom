@@ -4479,5 +4479,12 @@
       "acceptance": "pending",
       "evidence": []
     }
-  ]
+  ],
+  "developmentCheckpoint": {
+    "build": 40,
+    "branch": "main",
+    "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
+    "continuation": "Docs/DevelopmentProgress.md",
+    "validation": "Build 39 portable compilation failed before native tests; geometry seed dispatch corrected, new regression pending CI."
+  }
 }

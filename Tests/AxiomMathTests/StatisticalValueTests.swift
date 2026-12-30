@@ -105,4 +105,19 @@ final class StatisticalValueTests: XCTestCase {
         XCTAssertEqual(try engine.evaluate("f(1)"), values[0])
         XCTAssertEqual(try engine.evaluate("f(a)", bindings: ["a": .real(1)]), values[0])
     }
+
+    func testGeometryArgumentsRetainReproducibleFunctionSampling() throws {
+        var engine = MathEngine(randomSeed: 947)
+        try engine.defineAll([.init(name: "f", parameters: ["g"], expression: "random(8)")])
+        let line = MathValue.geometry(try MathGeometryObject(kind: .line,
+            parameters: [.integer(1), .integer(-1), .integer(0)]))
+        let movedLine = MathValue.geometry(try MathGeometryObject(kind: .line,
+            parameters: [.integer(1), .integer(-1), .integer(2)]))
+        let restored = try JSONDecoder().decode(MathValue.self, from: JSONEncoder().encode(line))
+        let samples = try engine.evaluate("f(g)", bindings: ["g": line])
+        XCTAssertEqual(try engine.evaluate("f(g)", bindings: ["g": restored]), samples)
+        XCTAssertNotEqual(try engine.evaluate("f(g)", bindings: ["g": movedLine]), samples)
+        XCTAssertEqual(try engine.evaluate("[g].random()", bindings: ["g": line]), line)
+        XCTAssertEqual(try engine.evaluate("shuffle([g])", bindings: ["g": line]), .list([line]))
+    }
 }
