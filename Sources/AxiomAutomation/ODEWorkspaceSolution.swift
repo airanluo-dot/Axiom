@@ -219,9 +219,14 @@ public struct ODEWorkspaceSolution: Sendable {
         }
         var blocks = [MathBlock(kind: .table, title: "ODE 实际采样点", table: TableData(columns: columns, rows: rows))]
         let statusColumns = ["method", "stop_reason", "success", "requested_end", "actual_final", "samples", "accepted_steps", "rejected_steps", "message"].map { prefix + "report_" + $0 }
-        let statusRow = [method, adaptive?.stopReason.rawValue ?? "notReported", adaptive.map { String($0.success) } ?? "notReported",
-                         String(requestedEndTime), String(finalTime), String(samples.count), adaptive.map { String($0.acceptedSteps) } ?? "notReported",
-                         adaptive.map { String($0.rejectedSteps) } ?? "notReported", adaptive?.message ?? "The fixed-step RK4 API returned samples without a stop status or error estimate."]
+        let stopDescription: String = adaptive?.stopReason.rawValue ?? "notReported"
+        let successDescription: String = adaptive.map { String($0.success) } ?? "notReported"
+        let acceptedDescription: String = adaptive.map { String($0.acceptedSteps) } ?? "notReported"
+        let rejectedDescription: String = adaptive.map { String($0.rejectedSteps) } ?? "notReported"
+        let messageDescription: String = adaptive?.message ?? "The fixed-step RK4 API returned samples without a stop status or error estimate."
+        let statusRow: [String] = [method, stopDescription, successDescription,
+                                  String(requestedEndTime), String(finalTime), String(samples.count),
+                                  acceptedDescription, rejectedDescription, messageDescription]
         blocks.append(MathBlock(kind: .table, title: "ODE 停止状态", table: TableData(columns: statusColumns, rows: [statusRow])))
         if let events = adaptive?.events, !events.isEmpty {
             let eventNames = (["event_id", "event_index", "event_time"] + stateNames.map { "event_state_" + $0 }

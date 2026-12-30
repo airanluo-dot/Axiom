@@ -12,8 +12,7 @@ extension AutomationService {
         guard calculation["document"] == nil, arguments["request"] == nil, arguments["result"] == nil else {
             throw AutomationError.invalidArgument("Supply one document context and calculation arguments; this operation computes its own ODE result")
         }
-        let document = try documentValue.decode(WorkspaceDocument.self)
-        try document.validate()
+        let document = try documentValue.decode(WorkspaceDocument.self).validated()
         if let value = arguments["fitBounds"], value.boolValue == nil {
             throw AutomationError.invalidArgument("fitBounds must be a boolean")
         }
