@@ -68,6 +68,7 @@ public struct AutomationService: Sendable {
         switch request.operation {
         case "recognize": throw AutomationError.notSupported("Native recognition is asynchronous. Use executeAsync, the CLI, or MCP.")
         case "version": return try .from(ReleaseVersion.current)
+        case "licenses": return .object(["text": .string(AxiomThirdPartyNotices.text)])
         case "schema":
             guard let name = DocumentSchemas.Name(rawValue: try a.string("name", default: "workspace")) else { throw AutomationError.invalidArgument("Unknown schema name") }
             return try JSONDecoder().decode(JSONValue.self, from: DocumentSchemas.data(for: name))
@@ -144,6 +145,7 @@ public struct AutomationService: Sendable {
         case "distribution": return try distributionOperation(a)
         case "regression": return try regressionOperation(a)
         case "plot2d": return try plot2DOperation(a)
+        case "plot.colors": return try plotColorsOperation(a)
         case "plot3d": return try plot3DOperation(a)
         case "geometry": return try geometryOperation(a)
         case "convert": return try UnitConversions.convert(a)

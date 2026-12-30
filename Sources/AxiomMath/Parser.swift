@@ -377,7 +377,15 @@ private struct PrattParser {
             return .call(keyword, arguments)
         case .operation("sqrt"): return .call("sqrt", [try expression(7)])
         case .leftParen:
-            let value = try expression(0); try expect(.rightParen, "Expected )"); return value
+            let value = try expression(0)
+            if current.kind != .comma { try expect(.rightParen, "Expected )"); return value }
+            var coordinates = [value]
+            while current.kind == .comma {
+                advance(); coordinates.append(try expression(0))
+                guard coordinates.count <= 3 else { throw MathError.syntax("A point has two or three coordinates; use [..] for a list", token.span) }
+            }
+            try expect(.rightParen, "Expected ) after point coordinates")
+            return .call("point", coordinates)
         case .bar:
             absoluteDepth += 1
             let value = try expression(0); try expect(.bar, "Expected closing absolute-value bar"); absoluteDepth -= 1

@@ -37,7 +37,8 @@ public struct MathEngine: Sendable {
         "if", "with", "for", "rangePattern", "slice", "derivative", "integral", "onDomain", "builtin", "erf", "gamma", "lgamma", "hypot", "clamp",
         "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice",
         "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist",
-        "ztest", "ttest", "pairedttest", "zproptest", "chisqtest", "chisqgof", "member", "random", "shuffle"
+        "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof", "member", "random", "shuffle",
+        "point", "rgb", "hsv", "okhsv", "oklab", "oklch"
     ]
     public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
     public var functionNames: Set<String> { Self.builtinFunctionNames.union(userFunctions.keys).union(nativeFunctions.keys) }
@@ -88,7 +89,7 @@ public struct MathEngine: Sendable {
         guard Set(names).count == names.count else { throw MathError.domain("A function definition batch contains duplicate names") }
         for definition in normalized {
             guard !definition.name.isEmpty, Set(definition.parameters).count == definition.parameters.count, !definition.parameters.contains(where: \.isEmpty) else { throw MathError.domain("Function names and unique parameters must be nonempty") }
-            guard !["onDomain", "builtin"].contains(definition.name) else { throw MathError.domain("\(definition.name) is a reserved calculation operation") }
+            guard !["onDomain", "builtin", "point"].contains(definition.name) else { throw MathError.domain("\(definition.name) is a reserved calculation operation") }
         }
         let parser = MathParser(knownFunctions: functionNames.union(names))
         let parsed = try normalized.map { definition in
@@ -244,7 +245,13 @@ private final class ExpressionEvaluator {
                 let values = try arguments.dropFirst(2).map { try evaluate($0, variables: variables, depth: depth + 1) }
                 if member.lowercased() == "random" { return try random(receiver: receiver, arguments: values) }
                 if member.lowercased() == "shuffle" { return try shuffled(receiver: receiver, arguments: values) }
+                if let value = try ColorFunctions.member(member, receiver: receiver, arguments: values) { return value }
                 return try engine.statisticalMember(member, receiver: receiver, arguments: values)
+            }
+            if name == "point" {
+                guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "two or three real coordinates", actual: arguments.count) }
+                let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
+                return try BuiltinFunctions.apply(name, values, options: engine.options)
             }
             if name == "if" {
                 guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
@@ -381,7 +388,7 @@ func checked(_ value: MathValue) throws -> MathValue {
     case .complex(let value): guard value.isFinite else { throw MathError.domain("Complex result is undefined or exceeds binary64 range") }
     case .exact(let value): guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact result exceeds 100000 digits") }
     case .list(let values): guard values.count <= 100_000 else { throw MathError.resourceLimit("List exceeds 100000 entries") }; for value in values { _ = try checked(value) }
-    case .matrix, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
+    case .matrix, .point, .color, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
     case .boolean: break
     }
     return value
@@ -396,6 +403,7 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         return .list(try left.map { try arithmetic(operation, $0, b, matrixBackend: matrixBackend) })
     }
     if case .list(let right) = b { return .list(try right.map { try arithmetic(operation, a, $0, matrixBackend: matrixBackend) }) }
+    if a.pointValue != nil || b.pointValue != nil { return try pointArithmetic(operation, a, b) }
     if a.matrixValue != nil || b.matrixValue != nil { return try matrixArithmetic(operation, a, b, backend: matrixBackend) }
     if ["=", "!=", "<", ">", "<=", ">="].contains(operation) {
         if case .exact(let left) = a, case .exact(let right) = b {

@@ -151,6 +151,14 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        },
+        "colorExpression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 65536,
+          "description": "Shared-engine color formula evaluated at real sample coordinates; missing or blank uses the fixed color."
         }
       },
       "required": [

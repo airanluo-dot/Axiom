@@ -27,4 +27,21 @@ import XCTest
             XCTAssertTrue(error is CancellationError)
         }
     }
+
+    func testCancellationDuringSurfaceContinuityProbesIsPropagated() async throws {
+        let operation = Task.detached { () throws -> (Int, Bool) in
+            var evaluations = 0
+            do {
+                _ = try MeshSampler3D.explicit(xRange: -1...1, yRange: -1...1, resolution: 4) { x, y in
+                    evaluations += 1
+                    if evaluations == 40 { withUnsafeCurrentTask { $0?.cancel() } }
+                    return x + y
+                }
+                return (evaluations, false)
+            } catch is CancellationError { return (evaluations, true) }
+        }
+        let result = try await operation.value
+        XCTAssertEqual(result.0, 40, "Cancellation occurs after the 25 grid vertices, during actual continuity probes.")
+        XCTAssertTrue(result.1)
+    }
 }

@@ -52,6 +52,11 @@ enum BuiltinFunctions {
         let name = originalName.lowercased()
         if MatrixBuiltins.names.contains(name) { return try MatrixBuiltins.apply(name, values, backend: matrixBackend) }
         if ListOperations.names.contains(name) { return try ListOperations.apply(name, values) }
+        if let color = try ColorFunctions.apply(name, values) { return color }
+        if name == "point" {
+            try arity(name, values, 2...3)
+            return try broadcastArguments(values) { .point(try MathPoint($0)) }
+        }
         if name.hasPrefix("log_"), let base = Double(name.dropFirst(4)) {
             try arity(name, values, 1...1)
             return try apply("log", [values[0], .real(base)], options: options)

@@ -1,0 +1,123 @@
+import Foundation
+import AxiomMath
+import AxiomDocument
+
+public struct ResolvedPlotColors: Codable, Sendable {
+    public let colors: [MathColor]
+    /// Final opacity, including style.opacity and any fixed #RRGGBBAA alpha.
+    public let opacities: [Double]
+    public let diagnostics: [String]
+    public let evaluationCount: Int
+}
+
+/// Native drawing, exports and machine tools all use this color evaluator.
+/// Coordinates are actual sampled positions, not synthetic t/u/v parameters.
+public enum PlotColorResolver {
+    public static func resolve(style: BlockStyle, document: WorkspaceDocument,
+                               coordinates: [[String: Double]], mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotColors {
+        guard style.lineWidth.isFinite, style.lineWidth > 0, style.opacity.isFinite, (0...1).contains(style.opacity), coordinates.count <= 1_000_000 else {
+            throw AutomationError.invalidArgument("Color rendering requires valid width/opacity and at most one million coordinate samples")
+        }
+        let positions = try coordinates.map { try WorkspaceEvaluator.canonicalVariables($0) }
+        guard positions.allSatisfy({ $0.values.allSatisfy(\.isFinite) }) else {
+            throw AutomationError.invalidArgument("Color coordinates must be finite")
+        }
+        let source = (style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        if source.isEmpty {
+            let fixed = try PlotRendering.RenderColor(style)
+            let color = try MathColor(space: .rgb, components: [fixed.red * 255, fixed.green * 255, fixed.blue * 255])
+            return .init(colors: Array(repeating: color, count: positions.count),
+                         opacities: Array(repeating: fixed.alpha, count: positions.count), diagnostics: [], evaluationCount: 0)
+        }
+        guard source.utf8.count <= 65_536 else { throw AutomationError.invalidArgument("Color formulas are limited to 65536 UTF-8 bytes") }
+        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        let expression = try engine.parse(source)
+        guard !positions.isEmpty else { return .init(colors: [], opacities: [], diagnostics: [], evaluationCount: 0) }
+        let coordinateNames = Set(positions.flatMap { $0.keys })
+        var functions = Set<String>()
+        func usesCoordinates(_ expression: MathExpression) -> Bool {
+            switch expression {
+            case .number, .real: return false
+            case .symbol(let name): return coordinateNames.contains(MathEngine.canonicalIdentifier(name))
+            case .unary(_, let value): return usesCoordinates(value)
+            case .binary(_, let lhs, let rhs): return usesCoordinates(lhs) || usesCoordinates(rhs)
+            case .list(let values): return values.contains(where: usesCoordinates)
+            case .piecewise(let branches, let otherwise):
+                return branches.contains { usesCoordinates($0.condition) || usesCoordinates($0.value) } || (otherwise.map(usesCoordinates) ?? false)
+            case .call(let name, let arguments):
+                if arguments.contains(where: usesCoordinates) { return true }
+                if functions.insert(name).inserted, let function = engine.userFunctions[name] { return usesCoordinates(function.expression) }
+                return false
+            }
+        }
+        let dependent = usesCoordinates(expression)
+        var colors: [MathColor] = [], evaluations = 0, inspectedValues = 0
+        func selectedColor(_ value: MathValue, index: Int) throws -> MathColor {
+            inspectedValues += value.listValue?.count ?? 1
+            guard inspectedValues <= 2_000_000 else { throw AutomationError.invalidArgument("Color-list evaluation exceeded two million inspected values; use a scalar coordinate color formula") }
+            if let color = value.colorValue { return color }
+            if let list = value.listValue {
+                guard list.count == 1 || list.count == positions.count else {
+                    throw AutomationError.invalidArgument("A color list must contain one color or exactly one color per requested coordinate")
+                }
+                guard let color = list[list.count == 1 ? 0 : index].colorValue else { throw AutomationError.invalidArgument("Every color-list entry must be a color value") }
+                return color
+            }
+            throw AutomationError.invalidArgument("A color formula must return a color or color list")
+        }
+        if dependent {
+            colors.reserveCapacity(positions.count)
+            for (index, position) in positions.enumerated() {
+                try Task.checkCancellation()
+                let value = try engine.evaluate(expression, variables: position)
+                evaluations += 1
+                colors.append(try selectedColor(value, index: index))
+            }
+        } else {
+            let value = try engine.evaluate(expression)
+            evaluations = 1
+            if let color = value.colorValue { colors = Array(repeating: color, count: positions.count) }
+            else {
+                guard let list = value.listValue, list.count == 1 || list.count == positions.count else {
+                    throw AutomationError.invalidArgument("A color formula must yield a color, a one-color list, or a list matching the coordinate count")
+                }
+                let decoded = try list.map { value -> MathColor in
+                    guard let color = value.colorValue else { throw AutomationError.invalidArgument("Every color-list entry must be a color value") }
+                    return color
+                }
+                colors = decoded.count == 1 ? Array(repeating: decoded[0], count: positions.count) : decoded
+            }
+        }
+        var notes: [String] = []
+        if colors.contains(where: \.wasInputClamped) { notes.append("Color inputs outside the documented component ranges were clamped; original inputs remain in the color values.") }
+        if colors.contains(where: \.wasHueWrapped) { notes.append("Color hues use degrees and wrap modulo 360, independently of the document angle mode.") }
+        if colors.contains(where: \.wasGamutClipped) { notes.append("Colors outside the sRGB display gamut were channel-clipped; extended values remain available in the structured result.") }
+        return .init(colors: colors, opacities: colors.map { style.opacity * $0.alpha }, diagnostics: notes, evaluationCount: evaluations)
+    }
+}
+
+extension AutomationService {
+    func plotColorsOperation(_ arguments: [String: JSONValue]) throws -> JSONValue {
+        var context = arguments
+        if arguments["document"] == nil, let path = arguments["path"] {
+            guard let text = path.stringValue else { throw AutomationError.invalidArgument("path must be a string") }
+            context["document"] = try .from(DocumentStore().load(from: resolvedURL(text)))
+        }
+        let document = try workspace(context)
+        let style: BlockStyle
+        if let value = arguments["style"] { style = try value.decode(BlockStyle.self) }
+        else if let id = arguments["blockID"]?.stringValue {
+            guard let block = document.blocks.first(where: { $0.id.uuidString.lowercased() == id.lowercased() }) else { throw AutomationError.invalidArgument("The color blockID was not found") }
+            style = block.style
+        } else { throw AutomationError.invalidArgument("plot.colors requires style or a document blockID") }
+        guard let points = arguments["coordinates"]?.arrayValue else { throw AutomationError.invalidArgument("coordinates must be an array of finite named coordinate objects") }
+        let coordinates = try points.map { point -> [String: Double] in
+            guard let values = point.objectValue else { throw AutomationError.invalidArgument("Each coordinate must be an object") }
+            return try values.mapValues { value in
+                guard let number = value.numberValue, number.isFinite else { throw AutomationError.invalidArgument("Coordinate values must be finite numbers") }
+                return number
+            }
+        }
+        return try .from(PlotColorResolver.resolve(style: style, document: document, coordinates: coordinates, mathModules: mathModules))
+    }
+}

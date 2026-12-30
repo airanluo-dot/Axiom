@@ -266,12 +266,22 @@ private final class NativeMathTypesetter {
                 rows.append(cells)
             }
             return fenced(grid(rows, size: size, centered: true), style: .square, size: size)
-        case .distribution, .inferenceTest, .confidenceInterval:
+        case .point(let point):
+            var boxes: [MathFormulaLayout] = []
+            for (index, value) in point.coordinates.enumerated() {
+                if index > 0 { boxes.append(text(", ", size)) }
+                boxes.append(try layout(value: value, size: size, precision: precision, depth: depth + 1))
+            }
+            return fenced(row(boxes), style: .parentheses, size: size)
+        case .color, .distribution, .inferenceTest, .confidenceInterval:
             return text(value.description, size)
         }
     }
 
     private func function(_ name: String, arguments: [MathExpression], size: CGFloat, depth: Int) throws -> MathFormulaLayout {
+        if name == "point", arguments.count == 2 || arguments.count == 3 {
+            return fenced(try argumentList(arguments, size: size, depth: depth), style: .parentheses, size: size)
+        }
         if (name == "sqrt" || name == "cbrt"), arguments.count == 1 {
             let body = try layout(arguments[0], size: size, depth: depth)
             return radical(body, index: name == "cbrt" ? text("3", smaller(size)) : nil, size: size)

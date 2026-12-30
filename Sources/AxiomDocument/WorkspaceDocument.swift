@@ -7,7 +7,11 @@ public struct BlockStyle: Codable, Equatable, Sendable {
     public var color: String
     public var lineWidth: Double
     public var opacity: Double
-    public init(color: String = "#0A84FF", lineWidth: Double = 2, opacity: Double = 1) { self.color = color; self.lineWidth = lineWidth; self.opacity = opacity }
+    /// Optional shared-engine color formula. Missing/blank uses the fixed color.
+    public var colorExpression: String?
+    public init(color: String = "#0A84FF", lineWidth: Double = 2, opacity: Double = 1, colorExpression: String? = nil) {
+        self.color = color; self.lineWidth = lineWidth; self.opacity = opacity; self.colorExpression = colorExpression
+    }
 }
 public struct TableData: Codable, Equatable, Sendable {
     public var columns: [String]
@@ -103,6 +107,7 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         for block in blocks {
             guard (0..<columns).contains(block.column ?? 0) else { throw DocumentError.invalid("A block's column must exist in the notebook layout") }
             guard block.style.lineWidth.isFinite, block.style.lineWidth > 0, block.style.opacity.isFinite, (0...1).contains(block.style.opacity) else { throw DocumentError.invalid("Invalid block style") }
+            if let expression = block.style.colorExpression, expression.utf8.count > 65_536 { throw DocumentError.invalid("A color formula may contain at most 65536 UTF-8 bytes") }
             if let table = block.table, !table.rows.allSatisfy({ $0.count == table.columns.count }) { throw DocumentError.invalid("Table rows have inconsistent column counts") }
             if let table = block.table, let chart = table.chart { _ = try chart.validated(columnCount: table.columns.count) }
             if let s = block.slider {

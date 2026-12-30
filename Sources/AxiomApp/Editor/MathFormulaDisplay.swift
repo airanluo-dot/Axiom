@@ -56,6 +56,9 @@ struct MathFormulaDisplay: View {
                 childView(right, grouped: needsGrouping(right, relativeTo: op, right: true))
             })
         case .call(let name, let arguments):
+            if name == "point", arguments.count == 2 || arguments.count == 3 {
+                return AnyView(HStack(spacing: 2) { text("("); argumentList(arguments); text(")") })
+            }
             if name == "member", arguments.count >= 2, case .symbol(let member) = arguments[1] {
                 return AnyView(HStack(spacing: 2) {
                     childView(arguments[0], grouped: true)

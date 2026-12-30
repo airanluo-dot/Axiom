@@ -13,6 +13,9 @@ struct GeometryEditor: View {
     @State private var tool = ConstructionTool.select
     @State private var message = "选择“点”后点击画布，或拖动已有的自由点。"
     @State private var dragging: String?
+    @State private var dragOriginalSource: String?
+    @State private var dragChanged = false
+    @State private var pendingDragScene: GeometryDocument?
     @State private var parameter = 1.0
     @State private var secondParameter = 0.0
     @State private var showsSource = false
@@ -65,6 +68,25 @@ struct GeometryEditor: View {
             }
             Text(message).font(.callout).foregroundStyle(.secondary)
             if let sourceError { Text(sourceError).font(.caption).foregroundStyle(.red).textSelection(.enabled) }
+            if pendingDragScene != nil {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(sourceError == nil ? "拖动期间源文档发生了另一项更改。当前画布显示文档版本，拖动版本已另行保留。" : "拖动期间源文档发生了另一项更改。当前源数据无法解析，拖动版本已另行保留。")
+                        .font(.caption).foregroundStyle(.secondary)
+                    HStack {
+                        Button("应用保留的拖动版本") {
+                            guard let preserved = pendingDragScene else { return }
+                            do {
+                                let checked = try preserved.evaluate()
+                                let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                                let saved = String(decoding: try encoder.encode(preserved), as: UTF8.self)
+                                scene = preserved; values = checked; sourceError = nil; pendingDragScene = nil; source = saved
+                                message = "已应用保留的拖动；可通过撤销恢复此前文档版本。"
+                            } catch { message = error.localizedDescription }
+                        }
+                        Button("保留当前文档版本") { pendingDragScene = nil }
+                    }.controlSize(.small)
+                }
+            }
             if !validViewport { Text("请先在检查器设置有限且递增的坐标范围。").font(.caption).foregroundStyle(.red) }
             HSplitView {
                 GeometryReader { geometry in
@@ -86,18 +108,30 @@ struct GeometryEditor: View {
                     .contentShape(Rectangle())
                     .gesture(SpatialTapGesture().onEnded { tap in clicked(tap.location, geometry.size) })
                     .simultaneousGesture(DragGesture(minimumDistance: 3).onChanged { drag in
-                        guard sourceError == nil, validViewport else { return }
-                        if dragging == nil { dragging = nearestPoint(drag.startLocation, geometry.size) }
+                        guard sourceError == nil, validViewport, pendingDragScene == nil else { return }
+                        if dragging == nil {
+                            dragging = nearestPoint(drag.startLocation, geometry.size)
+                            dragOriginalSource = source; dragChanged = false
+                        }
                         guard let dragging else { return }
+                        guard dragOriginalSource == source else { message = "文档在拖动期间改变；松开后可选择保留哪个版本。"; return }
                         do {
+                            let before = scene
                             try scene.movePoint(id: dragging, to: unproject(drag.location, geometry.size))
                             values = try scene.evaluate()
+                            if scene != before { dragChanged = true }
                             message = "拖动保持构造依赖与约束。"
                         } catch { message = error.localizedDescription }
                     }.onEnded { _ in
                         guard dragging != nil else { return }
+                        let original = dragOriginalSource, changed = dragChanged
                         dragging = nil
-                        commit()
+                        dragOriginalSource = nil; dragChanged = false
+                        if source != original {
+                            if changed { pendingDragScene = scene }
+                            load()
+                            message = changed ? "拖动与文档版本均已保留，请选择要应用的版本。" : "已载入更新后的文档。"
+                        } else if changed { commit() }
                     })
                     .accessibilityLabel("动态几何画布")
                     .accessibilityHint("几何对象与数值坐标也可在右侧对象列表编辑。")
@@ -158,13 +192,23 @@ struct GeometryEditor: View {
                 }.frame(minWidth: 180, idealWidth: 215, maxWidth: 300).disabled(sourceError != nil)
             }
             .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(nsColor: .separatorColor)))
+            if sourceError == nil {
+                GeometryClaimsPanel(document: scene, values: values, selection: selected, replace: applyGeometryChange)
+                    .disabled(dragging != nil || pendingDragScene != nil)
+            } else {
+                Text("画布保留上一有效版本。修正源数据后可重新检验几何命题。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             if showsSource {
                 TextEditor(text: $source).font(.system(.caption, design: .monospaced)).frame(minHeight: 150, maxHeight: 250)
                     .accessibilityLabel("可编辑的几何 JSON 数据")
             }
         }
         .onAppear { load() }
-        .onChange(of: source) { _, _ in if dragging == nil { load() } }
+        .onChange(of: source) { _, value in
+            if dragging == nil { load() }
+            else if value != dragOriginalSource { message = "文档在拖动期间改变；当前拖动将在松开后保留，尚未覆盖文档。" }
+        }
         .onChange(of: tool) { _, value in
             selected = []
             message = value == .point ? "点击画布放置点。" : value == .select ? "选择对象或拖动自由点；右侧可编辑坐标。" : "依次选择 \(value.required == 0 ? "多个" : String(value.required)) 个对象以构造\(value.rawValue)。"
@@ -189,6 +233,20 @@ struct GeometryEditor: View {
             let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             source = String(decoding: try encoder.encode(scene), as: UTF8.self)
         } catch { message = error.localizedDescription }
+    }
+
+    private func applyGeometryChange(_ replacement: GeometryDocument, expected: GeometryDocument) -> Bool {
+        guard sourceError == nil, dragging == nil, pendingDragScene == nil, scene == expected else {
+            message = "几何文档已改变；请检查当前对象后重新应用这项编辑。"; return false
+        }
+        do {
+            let checked = try replacement.evaluate()
+            let residual = try replacement.constraintResiduals().map(abs).max()
+            let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+            let saved = String(decoding: try encoder.encode(replacement), as: UTF8.self)
+            scene = replacement; values = checked; constraintResidual = residual; source = saved
+            return true
+        } catch { message = error.localizedDescription; return false }
     }
 
     private func clicked(_ location: CGPoint, _ size: CGSize) {

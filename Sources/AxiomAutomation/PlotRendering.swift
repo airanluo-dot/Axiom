@@ -10,8 +10,140 @@ import ImageIO
 import UniformTypeIdentifiers
 #endif
 
+public struct ClippedPlotSegment: Sendable {
+    public let start: Point2D
+    public let end: Point2D
+    public let startFraction: Double
+    public let endFraction: Double
+}
+
 public enum PlotRendering {
+    /// Clip real source geometry before native pixel conversion. Fractions
+    /// interpolate source vertex attributes, including colors and opacity.
+    public static func clipSegment(from first: Point2D, to last: Point2D, bounds: PlotBounds2D) throws -> ClippedPlotSegment? {
+        try Task.checkCancellation()
+        try bounds.validate()
+        guard first.isFinite, last.isFinite else { throw AutomationError.invalidArgument("Clipping requires finite source points") }
+        func code(_ point: Point2D) -> Int {
+            (point.x < bounds.xMin ? 1 : 0) | (point.x > bounds.xMax ? 2 : 0)
+                | (point.y < bounds.yMin ? 4 : 0) | (point.y > bounds.yMax ? 8 : 0)
+        }
+        let firstCode = code(first), lastCode = code(last)
+        if (firstCode | lastCode) == 0 {
+            return .init(start: first, end: last, startFraction: 0, endFraction: first == last ? 0 : 1)
+        }
+        if (firstCode & lastCode) != 0 { return nil }
+
+        // Only boundary-crossing segments need exact constructions. Interpret
+        // every input as its actual binary64 value, not its shortest decimal
+        // spelling. A rounded t can lose hundreds of orders of magnitude of
+        // boundary displacement, even when the intersection itself is small.
+        var powers: [Int: BigInteger] = [0: .one]
+        func powerOfTwo(_ exponent: Int) throws -> BigInteger {
+            if let cached = powers[exponent] { return cached }
+            let value = try BigInteger(2).power(exponent)
+            powers[exponent] = value
+            return value
+        }
+        func exact(_ value: Double) throws -> Rational {
+            let bits = value.bitPattern
+            let storedExponent = Int((bits >> 52) & 0x7ff)
+            var significand = bits & 0x000f_ffff_ffff_ffff
+            if storedExponent != 0 { significand |= 0x0010_0000_0000_0000 }
+            if significand == 0 { return Rational(0) }
+            var exponent = storedExponent == 0 ? -1074 : storedExponent - 1075
+            let trailing = significand.trailingZeroBitCount
+            significand >>= trailing; exponent += trailing
+            let magnitude = BigInteger(Int64(significand))
+            let numerator = bits >> 63 == 0 ? magnitude : -magnitude
+            if exponent >= 0 { return Rational(try numerator * powerOfTwo(exponent)) }
+            return try Rational(numerator, powerOfTwo(-exponent))
+        }
+
+        // Convert once, with an exact quotient/remainder and nearest-even
+        // rounding. This also covers subnormals without a decimal conversion
+        // or an overflowing intermediate numerator/denominator in Double.
+        func rounded(_ value: Rational) throws -> Double {
+            if value.isZero { return 0 }
+            let numerator = value.numerator.magnitude, denominator = value.denominator
+            var exponent = Int(floor(Double(numerator.decimalDigitCount - denominator.decimalDigitCount) * 3.321928094887362))
+            func belowPower(_ candidate: Int) throws -> Bool {
+                if candidate >= 0 {
+                    let boundary = try denominator * powerOfTwo(candidate)
+                    return numerator < boundary
+                }
+                let scaled = try numerator * powerOfTwo(-candidate)
+                return scaled < denominator
+            }
+            // The decimal-length estimate is only a starting bracket; all
+            // exponent decisions are checked with exact integer comparisons.
+            while try belowPower(exponent) { exponent -= 1 }
+            while !(try belowPower(exponent + 1)) { exponent += 1 }
+            let subnormal = exponent < -1022
+            let shift = subnormal ? 1074 : 52 - exponent
+            let scaledNumerator: BigInteger, scaledDenominator: BigInteger
+            if shift >= 0 {
+                scaledNumerator = try numerator * powerOfTwo(shift); scaledDenominator = denominator
+            } else {
+                scaledNumerator = numerator; scaledDenominator = try denominator * powerOfTwo(-shift)
+            }
+            let division = try scaledNumerator.quotientAndRemainder(dividingBy: scaledDenominator)
+            guard let integer = division.quotient.int64Value, integer >= 0, integer <= 9_007_199_254_740_992 else {
+                throw AutomationError.invalidArgument("Clipped coordinates exceed binary64 significand resolution")
+            }
+            var significand = UInt64(integer)
+            let twiceRemainder = division.remainder * BigInteger(2)
+            if twiceRemainder > scaledDenominator || (twiceRemainder == scaledDenominator && significand & 1 == 1) {
+                significand += 1
+            }
+            var bits: UInt64
+            if subnormal { bits = significand }
+            else {
+                if significand == 0x0020_0000_0000_0000 { significand >>= 1; exponent += 1 }
+                guard exponent <= 1023, significand >= 0x0010_0000_0000_0000 else {
+                    throw AutomationError.invalidArgument("Clipped coordinates exceed the finite binary64 range")
+                }
+                bits = (UInt64(exponent + 1023) << 52) | (significand - 0x0010_0000_0000_0000)
+            }
+            if value.numerator.isNegative { bits |= 0x8000_0000_0000_0000 }
+            return Double(bitPattern: bits)
+        }
+
+        let ax = try exact(first.x), ay = try exact(first.y)
+        let dx = try exact(last.x) - ax, dy = try exact(last.y) - ay
+        var enter = Rational(0), exit = Rational(1)
+        func constrain(origin: Rational, delta: Rational, lower: Double, upper: Double) throws -> Bool {
+            let low = try exact(lower), high = try exact(upper)
+            if delta.isZero { return low <= origin && origin <= high }
+            let firstCrossing = try (low - origin).divided(by: delta)
+            let lastCrossing = try (high - origin).divided(by: delta)
+            enter = max(enter, min(firstCrossing, lastCrossing))
+            exit = min(exit, max(firstCrossing, lastCrossing))
+            return enter <= exit
+        }
+        guard try constrain(origin: ax, delta: dx, lower: bounds.xMin, upper: bounds.xMax),
+              try constrain(origin: ay, delta: dy, lower: bounds.yMin, upper: bounds.yMax) else { return nil }
+        func point(at fraction: Rational) throws -> Point2D {
+            if fraction == Rational(0) { return first }
+            if fraction == Rational(1) { return last }
+            return try Point2D(x: rounded(ax + dx * fraction), y: rounded(ay + dy * fraction))
+        }
+        let start = try point(at: enter), end = try point(at: exit)
+        guard start.isFinite, end.isFinite, code(start) == 0, code(end) == 0 else {
+            throw AutomationError.invalidArgument("Clipped coordinates cannot be represented inside this viewport")
+        }
+        guard start != end || enter == exit else {
+            throw AutomationError.invalidArgument("The visible segment is smaller than binary64 coordinate resolution; adjust the viewport or source coordinates")
+        }
+        // Fractions are approximate vertex-attribute coordinates. At extreme
+        // scales both may round to the same Double; geometry was constructed
+        // independently and must never be reconstructed from these fractions.
+        return try .init(start: start, end: end, startFraction: rounded(enter), endFraction: rounded(exit))
+    }
     public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900, style: BlockStyle = .init(), mathModules: [any MathFunctionModule] = []) throws -> String {
+        if !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return try ColorPlotRendering.svg(expression: expression, document: document, bounds: bounds, width: width, height: height, style: style, mathModules: mathModules)
+        }
         try bounds.validate()
         guard (100...16_384).contains(width), (100...16_384).contains(height) else { throw AutomationError.invalidArgument("Export dimensions must be 100...16384 pixels") }
         let color = try RenderColor(style)
@@ -139,7 +271,7 @@ public enum PlotRendering {
     }
 
     /// Division before subtraction avoids overflow for finite points far from the viewport.
-    private static func normalized(_ point: Point2D, bounds: PlotBounds2D) throws -> Point2D {
+    static func normalized(_ point: Point2D, bounds: PlotBounds2D) throws -> Point2D {
         func coordinate(_ value: Double, lower: Double, upper: Double) -> Double {
             let span = upper - lower, difference = value - lower
             return difference.isFinite ? difference / span : value / span - lower / span
@@ -151,47 +283,26 @@ public enum PlotRendering {
 
     /// Clips each line segment before mapping to pixels, retaining true path breaks.
     /// Far-offscreen samples such as x^100 must not overflow a rendering transform.
-    private static func clipped(_ curve: Curve2D, bounds: PlotBounds2D) throws -> Curve2D {
+    static func clipped(_ curve: Curve2D, bounds: PlotBounds2D) throws -> Curve2D {
+        try Task.checkCancellation()
+        try bounds.validate()
         func code(_ p: Point2D) -> Int {
             (p.x < bounds.xMin ? 1 : 0) | (p.x > bounds.xMax ? 2 : 0) | (p.y < bounds.yMin ? 4 : 0) | (p.y > bounds.yMax ? 8 : 0)
         }
-        func crossing(_ a: Double, _ b: Double, at value: Double) throws -> Double {
-            let scale = max(abs(a), max(abs(b), abs(value)))
-            guard scale > 0, scale.isFinite else { throw AutomationError.invalidArgument("Invalid graph segment coordinates") }
-            let denominator = b / scale - a / scale
-            guard denominator != 0 else { throw AutomationError.invalidArgument("Graph clipping exceeds floating-point resolution") }
-            return min(1, max(0, (value / scale - a / scale) / denominator))
-        }
-        func edge(_ first: Point2D, _ last: Point2D) throws -> [Point2D]? {
-            guard first.isFinite, last.isFinite else { throw AutomationError.invalidArgument("A sampled graph contains nonfinite coordinates") }
-            var a = first, b = last
-            for _ in 0..<12 {
-                let ca = code(a), cb = code(b)
-                if (ca | cb) == 0 { return [a,b] }
-                if (ca & cb) != 0 { return nil }
-                let outside = ca != 0 ? ca : cb
-                let result: Point2D
-                if (outside & 12) != 0 {
-                    let y = (outside & 8) != 0 ? bounds.yMax : bounds.yMin, t = try crossing(a.y, b.y, at: y)
-                    result = Point2D(x: a.x * (1 - t) + b.x * t, y: y)
-                } else {
-                    let x = (outside & 2) != 0 ? bounds.xMax : bounds.xMin, t = try crossing(a.x, b.x, at: x)
-                    result = Point2D(x: x, y: a.y * (1 - t) + b.y * t)
-                }
-                guard result.isFinite else { throw AutomationError.invalidArgument("Graph clipping overflowed") }
-                if outside == ca { a = result } else { b = result }
-            }
-            throw AutomationError.invalidArgument("Graph clipping did not converge at the requested viewport precision")
-        }
         var segments: [[Point2D]] = []
         for segment in curve.segments {
-            if segment.count == 1, let p = segment.first, code(p) == 0 { segments.append([p]); continue }
+            try Task.checkCancellation()
+            if segment.count == 1, let p = segment.first {
+                guard p.isFinite else { throw AutomationError.invalidArgument("A sampled graph contains nonfinite coordinates") }
+                if code(p) == 0 { segments.append([p]) }
+                continue
+            }
             guard segment.count > 1 else { continue }
             var current: [Point2D] = []
             for index in 1..<segment.count {
-                if let pair = try edge(segment[index - 1], segment[index]) {
-                    if current.last == pair[0] { current.append(pair[1]) }
-                    else { if !current.isEmpty { segments.append(current) }; current = pair }
+                if let pair = try clipSegment(from: segment[index - 1], to: segment[index], bounds: bounds) {
+                    if current.last == pair.start { current.append(pair.end) }
+                    else { if !current.isEmpty { segments.append(current) }; current = [pair.start, pair.end] }
                 } else if !current.isEmpty { segments.append(current); current = [] }
             }
             if !current.isEmpty { segments.append(current) }
@@ -455,6 +566,11 @@ public enum PlotRendering {
         }
     }
     private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule]) throws {
+        if !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            try drawAxes(bounds: bounds, context: context, frame: frame)
+            try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules)
+            return
+        }
         let color = try RenderColor(style), map = mapper(bounds: bounds, frame: frame)
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         try drawAxes(bounds: bounds, context: context, frame: frame)
@@ -541,23 +657,63 @@ public enum PlotRendering {
         func projected(_ p: Point3D) -> CGPoint { CGPoint(x: frame.midX + (p.x - p.y) * sqrt(0.5) * scale, y: frame.midY + (p.z * sqrt(2.0 / 3) - (p.x + p.y) / sqrt(6)) * scale) }
         func depth(_ p: Point3D) -> Double { p.x + p.y + p.z }
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
+        let usesFormula = !(block.style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         if block.plotKind == "curve" {
             let curve = try WorkspacePlotter.curve3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, mathModules: mathModules)
+            if usesFormula {
+                let positions = Array(curve.segments.joined())
+                let result = try PlotColorResolver.resolve(style: block.style, document: document,
+                    coordinates: positions.map { ["x": $0.x, "y": $0.y, "z": $0.z] }, mathModules: mathModules)
+                let colors = zip(result.colors, result.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
+                var cursor = 0
+                for segment in curve.segments {
+                    defer { cursor += segment.count }
+                    if segment.count > 1 {
+                        for i in 1..<segment.count {
+                            try Task.checkCancellation()
+                            try ColorPlotRendering.drawLine(from: projected(normalized(segment[i - 1])), to: projected(normalized(segment[i])),
+                                first: colors[cursor + i - 1], second: colors[cursor + i], width: block.style.lineWidth, context: context)
+                        }
+                    } else if let point = segment.first {
+                        let p = try projected(normalized(point))
+                        context.setFillColor(colors[cursor].cgColor())
+                        context.fillEllipse(in: CGRect(x: p.x - 2, y: p.y - 2, width: 4, height: 4))
+                    }
+                }
+                return
+            }
             context.setStrokeColor(color.cgColor()); context.setLineWidth(block.style.lineWidth)
             for segment in curve.segments { context.addLines(between: try segment.map { projected(try normalized($0)) }); context.strokePath() }
             return
         }
         let mesh: Mesh3D
+        var interiorSamples: [Point3D] = []
         if let relation = WorkspacePlotter.relation(block.source), ["<","<=",">",">="].contains(relation.op) {
-            let region = try WorkspacePlotter.region3D(source: block.source, document: document, bounds: bounds, resolution: 20, mathModules: mathModules)
-            mesh = region.boundary; context.setFillColor(color.cgColor(alphaMultiplier: 0.12))
-            for p in region.interiorSamples { let point = projected(try normalized(p)); context.fillEllipse(in: CGRect(x: point.x - 1.2, y: point.y - 1.2, width: 2.4, height: 2.4)) }
+            let region = try WorkspacePlotter.region3D(source: block.source, document: document, bounds: bounds, resolution: 24, mathModules: mathModules)
+            mesh = region.boundary; interiorSamples = region.interiorSamples
         } else { mesh = try WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds, resolution: 40, mathModules: mathModules) }
+        let sampledColors: [PlotRGBA]?
+        if usesFormula {
+            let result = try PlotColorResolver.resolve(style: block.style, document: document,
+                coordinates: (mesh.vertices + interiorSamples).map { ["x": $0.x, "y": $0.y, "z": $0.z] }, mathModules: mathModules)
+            sampledColors = zip(result.colors, result.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
+        } else { sampledColors = nil }
+        for (index, p) in interiorSamples.enumerated() {
+            let point = projected(try normalized(p))
+            context.setFillColor(sampledColors.map { $0[mesh.vertices.count + index].cgColor(multiplier: 0.12) } ?? color.cgColor(alphaMultiplier: 0.12))
+            context.fillEllipse(in: CGRect(x: point.x - 1.2, y: point.y - 1.2, width: 2.4, height: 2.4))
+        }
         let vertices = try mesh.vertices.map(normalized)
         let triangles = mesh.triangles.sorted { depth(vertices[$0.a] + vertices[$0.b] + vertices[$0.c]) < depth(vertices[$1.a] + vertices[$1.b] + vertices[$1.c]) }
         for triangle in triangles {
+            try Task.checkCancellation()
             let a = vertices[triangle.a], b = vertices[triangle.b], c = vertices[triangle.c]
             let normal = (b - a).cross(c - a).normalized(), brightness = 0.42 + 0.58 * abs(normal.dot(Point3D(x: 0.3, y: -0.4, z: 0.8660254)))
+            if let sampledColors {
+                try ColorPlotRendering.drawTriangle([projected(a), projected(b), projected(c)],
+                    colors: [sampledColors[triangle.a], sampledColors[triangle.b], sampledColors[triangle.c]], brightness: brightness, context: context)
+                continue
+            }
             context.setFillColor(CGColor(red: color.red * brightness, green: color.green * brightness, blue: color.blue * brightness, alpha: color.alpha))
             context.addLines(between: [projected(a), projected(b), projected(c)]); context.closePath(); context.fillPath()
         }

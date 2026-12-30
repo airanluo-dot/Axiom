@@ -1,6 +1,7 @@
 #if os(macOS)
 import SwiftUI
 import AxiomVersion
+import AxiomMath
 
 struct AxiomSettingsView: View {
     @AppStorage("appearance") private var appearance = "system"
@@ -81,6 +82,7 @@ struct AxiomSettingsView: View {
 
 struct AboutAxiomView: View {
     @AppStorage("appearance") private var appearance = "system"
+    @State private var showsNotices = false
     var body: some View {
         VStack(spacing: 12) {
             Image(systemName: "function")
@@ -95,9 +97,17 @@ struct AboutAxiomView: View {
             LabeledContent("构建", value: ReleaseVersion.current.buildNumber)
                 .font(.caption).fixedSize()
             Link("项目与文档", destination: URL(string: "https://github.com/airanluo-dot/Axiom")!)
+            Button("第三方许可") { showsNotices = true }
         }
         .padding(36)
         .frame(width: 420)
+        .sheet(isPresented: $showsNotices) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("第三方许可").font(.title2)
+                ScrollView { Text(AxiomThirdPartyNotices.text).font(.system(.body, design: .monospaced)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
+                HStack { Spacer(); Button("完成") { showsNotices = false }.keyboardShortcut(.defaultAction) }
+            }.padding(24).frame(width: 680, height: 480)
+        }
         .preferredColorScheme(appearance == "dark" ? .dark : appearance == "light" ? .light : nil)
     }
 }

@@ -119,6 +119,8 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     case boolean(Bool)
     case list([MathValue])
     case matrix(MathMatrix)
+    case point(MathPoint)
+    case color(MathColor)
     case distribution(MathDistribution)
     case inferenceTest(MathInferenceTest)
     case confidenceInterval(MathConfidenceInterval)
@@ -134,6 +136,8 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     public var doubleValue: Double? { realValue }
     public var listValue: [MathValue]? { if case .list(let value) = self { return value }; return nil }
     public var matrixValue: MathMatrix? { if case .matrix(let value) = self { return value }; return nil }
+    public var pointValue: MathPoint? { if case .point(let value) = self { return value }; return nil }
+    public var colorValue: MathColor? { if case .color(let value) = self { return value }; return nil }
     public var distributionValue: MathDistribution? { if case .distribution(let value) = self { return value }; return nil }
     public var inferenceTestValue: MathInferenceTest? { if case .inferenceTest(let value) = self { return value }; return nil }
     public var confidenceIntervalValue: MathConfidenceInterval? { if case .confidenceInterval(let value) = self { return value }; return nil }
@@ -141,6 +145,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         switch self {
         case .exact: return true
         case .matrix(let matrix): return matrix.isExact
+        case .point(let point): return point.isExact
         case .list(let values): return values.allSatisfy(\.isExact)
         default: return false
         }
@@ -161,6 +166,8 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .boolean(let value): return value ? "true" : "false"
         case .list(let values): return "[" + values.map(\.description).joined(separator: ", ") + "]"
         case .matrix(let value): return value.description
+        case .point(let value): return value.description
+        case .color(let value): return value.description
         case .distribution(let value): return value.description
         case .inferenceTest(let value): return value.description
         case .confidenceInterval(let value): return value.description
@@ -247,6 +254,7 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
         case .unary(let operation, let value): return "\(operation)(\(value))"
         case .binary(let operation, let a, let b): return "(\(a) \(operation) \(b))"
         case .call(let name, let values):
+            if name == "point", values.count == 2 || values.count == 3 { return "(" + values.map(\.description).joined(separator: ", ") + ")" }
             if name == "member", values.count >= 2, case .symbol(let member) = values[1] {
                 let arguments = values.dropFirst(2).map(\.description).joined(separator: ", ")
                 return "(\(values[0])).\(member)" + (values.count == 2 ? "" : "(\(arguments))")

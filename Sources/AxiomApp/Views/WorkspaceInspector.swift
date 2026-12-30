@@ -77,7 +77,33 @@ struct WorkspaceInspector: View {
                     }
                 }
                 Section("样式") {
-                    ColorPicker("颜色", selection: colorBinding(index), supportsOpacity: false)
+                    ColorPicker("色板", selection: colorBinding(index), supportsOpacity: false)
+                        .disabled([.plot2D, .plot3D].contains(workspace.blocks[index].kind)
+                                  && !(workspace.blocks[index].style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    if [.plot2D, .plot3D].contains(workspace.blocks[index].kind) {
+                        TextField("颜色表达式", text: colorExpressionBinding(index), axis: .vertical)
+                            .font(.system(.body, design: .monospaced))
+                            .lineLimit(1...5)
+                            .accessibilityHint("留空时使用色板。颜色表达式可引用文档变量和真实采样坐标。")
+                        HStack {
+                            Menu("插入颜色表达式") {
+                                Button("RGB") { workspace.blocks[index].style.colorExpression = "rgb(10,132,255)" }
+                                Button("HSV") { workspace.blocks[index].style.colorExpression = "hsv(30*x,1,1)" }
+                                Button("OKHSV") { workspace.blocks[index].style.colorExpression = "okhsv(30*x,0.8,0.9)" }
+                                Button("OKLab") { workspace.blocks[index].style.colorExpression = "oklab(0.7,0.1,-0.1)" }
+                                Button("OKLCH") { workspace.blocks[index].style.colorExpression = "oklch(0.7,0.15,30*x)" }
+                            }
+                            if workspace.blocks[index].style.colorExpression != nil {
+                                Button("使用色板") { workspace.blocks[index].style.colorExpression = nil }
+                            }
+                        }
+                        Text(workspace.blocks[index].kind == .plot3D
+                             ? "可使用 x、y、z 和文档变量。颜色在原始数学坐标上计算，随后插值到网格；曲面受光照影响。"
+                             : "可使用 x、y 和文档变量。曲线在采样点上计算颜色并沿边插值；不等式区域在每个网格多边形中心取色。")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text("支持单个颜色或与采样数量一致的颜色列表。色相使用度数；当前不提供 t、u、v 参数。计算错误及色域调整显示在图形旁。")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     Slider(value: $workspace.blocks[index].style.opacity, in: 0...1) { Text("不透明度") }
                     Stepper("线宽：\(AxiomFormatting.number(workspace.blocks[index].style.lineWidth))", value: $workspace.blocks[index].style.lineWidth, in: 0.5...12, step: 0.5)
                 }
@@ -139,8 +165,17 @@ struct WorkspaceInspector: View {
 
     private func colorBinding(_ index: Int) -> Binding<Color> {
         Binding(get: { Color(axiomHex: workspace.blocks[index].style.color) }, set: { value in
-            guard let rgb = NSColor(value).usingColorSpace(.deviceRGB) else { return }
-            workspace.blocks[index].style.color = String(format: "#%02X%02X%02X", Int(rgb.redComponent * 255), Int(rgb.greenComponent * 255), Int(rgb.blueComponent * 255))
+            guard let rgb = NSColor(value).usingColorSpace(.sRGB) else { return }
+            let old = workspace.blocks[index].style.color
+            let alpha = old.count == 9 && old.first == "#" ? String(old.suffix(2)) : ""
+            func byte(_ value: CGFloat) -> Int { Int((max(0, min(1, value)) * 255).rounded()) }
+            workspace.blocks[index].style.color = String(format: "#%02X%02X%02X", byte(rgb.redComponent), byte(rgb.greenComponent), byte(rgb.blueComponent)) + alpha
+        })
+    }
+
+    private func colorExpressionBinding(_ index: Int) -> Binding<String> {
+        Binding(get: { workspace.blocks[index].style.colorExpression ?? "" }, set: { value in
+            workspace.blocks[index].style.colorExpression = value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : value
         })
     }
 

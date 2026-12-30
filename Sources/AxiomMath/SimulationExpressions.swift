@@ -23,7 +23,8 @@ enum SimulationSeed {
         case .boolean(let value): return value ? "b:1" : "b:0"
         case .list(let values): return "l:[" + (try values.map(key)).joined(separator: ";") + "]"
         case .matrix(let matrix): return "m:[" + (try matrix.values.map { try $0.map(key).joined(separator: ";") }).joined(separator: "/") + "]"
-        case .distribution, .inferenceTest, .confidenceInterval:
+        case .point(let point): return "p:(" + (try point.coordinates.map(key)).joined(separator: ";") + ")"
+        case .color, .distribution, .inferenceTest, .confidenceInterval:
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             return String(decoding: try encoder.encode(value), as: UTF8.self)
         }

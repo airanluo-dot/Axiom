@@ -273,7 +273,8 @@ or an invalid boundary is an error. Method assumptions remain asymptotic.
 Numerical method references:
 - https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.score_test_proportions_2indep.html
 - https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html
-# Null-distribution diagrams and regression slope inference
+
+## Null-distribution diagrams and regression slope inference
 
 `statistics.diagram` takes the same original data or sufficient summaries as a
 supported hypothesis test, plus a required `op`. It recalculates the test and
@@ -299,3 +300,31 @@ residual variation. Those fits remain available while a non-finite or undefined
 t statistic is rejected explicitly. Exact finite-sample t inference assumes
 independent normal errors of constant variance around a linear conditional mean.
 Reference: [SciPy linregress documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html).
+
+
+## Formula-driven plot colors
+
+`plot.colors` takes a document (or `path`), either `style` or a `blockID`, and
+`coordinates`, an array of named finite coordinate objects. It returns the same
+`colors`, final `opacities`, diagnostics and actual color-evaluation count used
+by native views and exports. A style's optional `colorExpression` is an editable
+mathematical source string. An empty source uses its existing fixed hex color.
+
+```json
+{"operation":"plot.colors","arguments":{"style":{"color":"#0A84FF","lineWidth":2,"opacity":0.75,"colorExpression":"hsv(120*(x+1),1,1)"},"coordinates":[{"x":-1,"y":-1},{"x":0,"y":0},{"x":1,"y":1}]}}
+```
+
+Color constructors `rgb`, `hsv`, `okhsv`, `oklab`, and `oklch` accept three
+components or a three-dimensional point and broadcast lists. Colors retain
+original/effective components, extended sRGB, gamut/input diagnostics, and their
+rendered RGB values. `.r/.g/.b` expose rendered RGB channels on the 0–255 scale.
+Hue is always degrees. See `RenderingColors.md` for the documented input and
+output behavior, sample mapping, and current parameter limitations.
+
+Coordinate-dependent formulas use real source positions before display
+normalization and clipping. Coordinate-free colors/lists evaluate once; a list
+must contain one color or exactly one color per original sample. An arbitrary
+scalar is not silently converted into a color. Final opacities already include
+style opacity and any fixed `#RRGGBBAA` alpha; consumers must not multiply again.
+`licenses` returns the embedded third-party notices offline, including the MIT
+notice for the adapted Okhsv reference implementation.

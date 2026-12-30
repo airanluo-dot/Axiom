@@ -43,9 +43,11 @@ final class PlotTests: XCTestCase {
         XCTAssertTrue(region.polygons.joined().allSatisfy { $0.x <= 1e-12 })
     }
     func testPolarAndParametricUseSameCoordinates() throws {
-        let circle = try PlotSampler2D.polar(range: 0...(2 * Double.pi), samples: 128) { _ in 2 }
+        var evaluations = 0
+        let circle = try PlotSampler2D.polar(range: 0...(2 * Double.pi), samples: 128) { _ in evaluations += 1; return 2 }
         for point in circle.segments.joined() { XCTAssertEqual(hypot(point.x, point.y), 2, accuracy: 1e-12) }
-        XCTAssertEqual(circle.evaluationCount, 129)
+        XCTAssertEqual(circle.evaluationCount, evaluations)
+        XCTAssertGreaterThan(evaluations, 129, "Continuity probes must be included in the actual callback count.")
     }
     func testParametricSurfaceNormalsAndHole() throws {
         let mesh = try MeshSampler3D.explicit(xRange: -1...1, yRange: -1...1, resolution: 12) { x, y in x + 2*y }

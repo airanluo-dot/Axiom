@@ -245,13 +245,13 @@ public enum WorkspaceEvaluator {
             case .number, .real: return false
             case .symbol(let spelling):
                 let name = MathEngine.canonicalIdentifier(spelling)
-                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
+                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.colorValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
                 guard visited.insert("variable:" + name).inserted, let source = definitions[name] else { return false }
                 return try usesCollections(engine.parse(source))
             case .unary(_, let child): return try usesCollections(child)
             case .binary(_, let left, let right): return try usesCollections(left) || usesCollections(right)
             case .call(let name, let arguments):
-                if ["matrix", "identity", "zeros", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
+                if ["matrix", "identity", "zeros", "point", "rgb", "hsv", "okhsv", "oklab", "oklch", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
                 for argument in arguments { if try usesCollections(argument) { return true } }
                 if visited.insert("function:" + name).inserted, let function = engine.userFunctions[name] { return try usesCollections(function.expression) }
                 return false
@@ -290,6 +290,7 @@ public enum WorkspaceEvaluator {
             if number.real == 0 { return real(number.imaginary) + "i" }
             return real(number.real) + (number.imaginary < 0 ? " - " : " + ") + real(abs(number.imaginary)) + "i"
         case .list(let values): return "[" + values.map { display($0, precision: digits) }.joined(separator: ", ") + "]"
+        case .point(let point): return "(" + point.coordinates.map { display($0, precision: digits) }.joined(separator: ", ") + ")"
         case .matrix(let matrix):
             let rows = matrix.values.map { "[" + $0.map { display($0, precision: digits) }.joined(separator: ", ") + "]" }
             return "matrix([" + rows.joined(separator: ", ") + "])"

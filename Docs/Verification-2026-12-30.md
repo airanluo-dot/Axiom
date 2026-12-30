@@ -112,3 +112,30 @@ their expectations were preserved and the complete suite ran successfully in 21.
 Build 22 adds construction claim certificates and numerical witnesses, actual
 null-distribution diagrams, and data-derived linear-regression slope inference.
 Those additions require their own run and are not covered by the build 21 pass.
+
+
+## Build 22: geometry claims, inference diagrams and regression uncertainty
+
+Commit `ddb9f4f4bfbc12225999955276fba8b2c33734ea` passed **274 XCTest
+cases and 17 Swift Testing cases**, followed by the actual CLI/MCP subprocess
+harness. New passing cases include eight construction-claim regressions, ten
+null-distribution diagram and machine-route cases, and six regression inference
+and form-input cases. Numerical geometry witnesses are distinguished from
+replayable construction certificates. Regression uncertainty uses paired data,
+residual degrees of freedom and independent reference values.
+
+[Run 52785704686](https://github.com/airanluo-dot/Axiom/actions/runs/52785704686),
+[portable xUnit artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52785704686/artifacts/18254518839).
+
+Build 21's native job and build 22's first native job were cancelled while still
+unassigned, with no native execution steps. Build 22's failed-job retry was
+queued at 00:19 Beijing on **31 December 2026**. The official `xcode-27` standard
+Apple Silicon label remains configured. These queue results establish neither a
+native source failure nor successful native acceptance. No installer or release
+has been published.
+
+Build 23 adds real color values, shared formula-driven plot rendering, geometric
+claim controls, precise clipping, and domain-aware sampling changes. Their new
+Swift cases are pending execution; Python reference checks and source review
+are not substituted for a Swift or macOS test result. Internal build numbers do
+not advance the target Beta number, which remains `v0.1.0-beta.1`.

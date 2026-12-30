@@ -8,6 +8,7 @@ import AxiomPlot
 private struct RenderedMesh: Sendable {
     var block: MathBlock
     var mesh: Mesh3D
+    var colors: NativePlotColorMapping
     var interior: [Point3D] = []
     var isRegion = false
     var strictBoundary = false
@@ -24,6 +25,7 @@ private struct PlotSnapshot3D: Sendable {
 private struct RenderedSpaceCurve: Sendable {
     var block: MathBlock
     var segments: [[Point3D]]
+    var colors: NativePlotColorMapping
 }
 
 private struct PlotCameraCommand {
@@ -70,10 +72,13 @@ struct Plot3DView: View {
                 .accessibilityHint("方向键旋转，或使用相机菜单中的旋转与缩放命令。图形数据可通过 Agent 接口读取。")
                 .overlay(alignment: .bottomLeading) {
                     if !snapshot.errors.isEmpty {
-                        VStack(alignment: .leading, spacing: 4) {
-                            ForEach(snapshot.errors, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 4) {
+                                ForEach(snapshot.errors, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
+                            }.padding(10)
                         }
-                        .padding(10).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8)).padding(10)
+                        .frame(maxHeight: 150)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8)).padding(10)
                     }
                 }
         }
@@ -95,20 +100,28 @@ struct Plot3DView: View {
             for block in document.blocks where block.enabled && block.kind == .plot3D && !block.source.isEmpty {
                 if Task.isCancelled { break }
                 do {
+                    var warnings: [String]
                     if block.plotKind == "curve" {
                         let curve = try WorkspacePlotter.curve3D(source: block.source, document: document, range: settings.xMin...settings.xMax)
+                        let colors = try NativePlotColors.curve3D(curve, style: block.style, document: document)
                         result.curves.append(RenderedSpaceCurve(block: block,
-                            segments: try curve.segments.map { try $0.map(space.point) }))
+                            segments: try curve.segments.map { try $0.map(space.point) }, colors: colors))
+                        warnings = curve.warnings + colors.diagnostics
                     } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
                         let region = try WorkspacePlotter.region3D(source: block.source, document: document, bounds: bounds)
-                        result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(region.boundary), interior: try region.interiorSamples.map(space.point),
+                        let colors = try NativePlotColors.mesh3D(region.boundary, interior: region.interiorSamples, style: block.style, document: document)
+                        result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(region.boundary), colors: colors, interior: try region.interiorSamples.map(space.point),
                                                           isRegion: true, strictBoundary: relation.op == "<" || relation.op == ">"))
+                        warnings = region.warnings + region.boundary.warnings + colors.diagnostics
                     } else {
-                        result.meshes.append(RenderedMesh(block: block,
-                            mesh: try space.mesh(WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds))))
+                        let mesh = try WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds)
+                        let colors = try NativePlotColors.mesh3D(mesh, style: block.style, document: document)
+                        result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(mesh), colors: colors))
+                        warnings = mesh.warnings + colors.diagnostics
                     }
-                    if let mesh = result.meshes.last, mesh.block.id == block.id {
-                        result.errors.append(contentsOf: mesh.mesh.warnings.map { "\(block.title.isEmpty ? block.source : block.title)：\($0)" })
+                    for warning in warnings {
+                        let message = "\(block.title.isEmpty ? block.source : block.title)：\(warning)"
+                        if !result.errors.contains(message) { result.errors.append(message) }
                     }
                 } catch { result.errors.append("\(block.title.isEmpty ? block.source : block.title)：\(error.localizedDescription)") }
             }
@@ -144,21 +157,33 @@ private struct NativeSurfaceView: NSViewRepresentable {
         if context.coordinator.snapshot != snapshot.id || context.coordinator.wireframe != wireframe {
             scene.rootNode.childNodes.filter { $0.name == "surface" || $0.name == "axes" }.forEach { $0.removeFromParentNode() }
             for item in snapshot.curves {
-                var vertices: [SCNVector3] = [], indices: [UInt32] = []
-                for segment in item.segments where segment.count > 1 {
+                var vertices: [SCNVector3] = [], indices: [UInt32] = [], isolated: [UInt32] = []
+                for segment in item.segments {
                     let start = vertices.count
                     vertices.append(contentsOf: segment.map { SCNVector3(Float($0.x), Float($0.z), Float(-$0.y)) })
-                    for index in 0..<(segment.count - 1) { indices.append(contentsOf: [UInt32(start + index), UInt32(start + index + 1)]) }
+                    if segment.count == 1 { isolated.append(UInt32(start)) }
+                    else if segment.count > 1 {
+                        for index in 0..<(segment.count - 1) { indices.append(contentsOf: [UInt32(start + index), UInt32(start + index + 1)]) }
+                    }
                 }
-                guard !indices.isEmpty else { continue }
+                guard !vertices.isEmpty else { continue }
                 let source = SCNGeometrySource(vertices: vertices)
-                let element = SCNGeometryElement(data: indices.withUnsafeBytes { Data($0) }, primitiveType: .line,
-                                                primitiveCount: indices.count / 2, bytesPerIndex: 4)
-                let geometry = SCNGeometry(sources: [source], elements: [element])
-                let material = SCNMaterial()
-                material.diffuse.contents = NSColor(Color(axiomHex: item.block.style.color))
-                material.transparency = item.block.style.opacity
-                material.lightingModel = .constant
+                let colors = Array(item.colors.groups.joined())
+                var elements: [SCNGeometryElement] = []
+                if !indices.isEmpty {
+                    elements.append(SCNGeometryElement(data: indices.withUnsafeBytes { Data($0) }, primitiveType: .line,
+                                                        primitiveCount: indices.count / 2, bytesPerIndex: MemoryLayout<UInt32>.size))
+                }
+                if !isolated.isEmpty {
+                    let points = SCNGeometryElement(data: isolated.withUnsafeBytes { Data($0) }, primitiveType: .point,
+                                                    primitiveCount: isolated.count, bytesPerIndex: MemoryLayout<UInt32>.size)
+                    points.pointSize = CGFloat(max(6, item.block.style.lineWidth * 2))
+                    points.minimumPointScreenSpaceRadius = 2
+                    points.maximumPointScreenSpaceRadius = 10
+                    elements.append(points)
+                }
+                let geometry = SCNGeometry(sources: [source, NativeSceneColors.source(colors)], elements: elements)
+                let material = NativeSceneColors.material(colors: colors)
                 geometry.materials = [material]
                 let node = SCNNode(geometry: geometry)
                 node.name = "surface"
@@ -174,11 +199,9 @@ private struct NativeSurfaceView: NSViewRepresentable {
                     element.pointSize = 3
                     element.minimumPointScreenSpaceRadius = 1
                     element.maximumPointScreenSpaceRadius = 4
-                    let geometry = SCNGeometry(sources: [source], elements: [element])
-                    let material = SCNMaterial()
-                    material.diffuse.contents = NSColor(Color(axiomHex: item.block.style.color))
-                    material.transparency = 0.25 * item.block.style.opacity
-                    material.lightingModel = .constant
+                    let colors = item.colors.additional
+                    let geometry = SCNGeometry(sources: [source, NativeSceneColors.source(colors, opacityScale: 0.25)], elements: [element])
+                    let material = NativeSceneColors.material(colors: colors, opacityScale: 0.25)
                     material.writesToDepthBuffer = false
                     geometry.materials = [material]
                     let node = SCNNode(geometry: geometry)
@@ -194,13 +217,13 @@ private struct NativeSurfaceView: NSViewRepresentable {
                                                 primitiveCount: item.mesh.triangles.count, bytesPerIndex: MemoryLayout<UInt32>.size)
                 var sources = [SCNGeometrySource(vertices: vertices)]
                 if normals.count == vertices.count { sources.append(SCNGeometrySource(normals: normals)) }
+                let colors = item.colors.groups[0]
+                let opacityScale = item.isRegion ? (item.strictBoundary ? 0.12 : 0.3) : 1.0
+                sources.append(NativeSceneColors.source(colors, opacityScale: opacityScale))
                 let geometry = SCNGeometry(sources: sources, elements: [element])
-                let material = SCNMaterial()
-                material.diffuse.contents = NSColor(Color(axiomHex: item.block.style.color))
-                material.transparency = item.block.style.opacity * (item.isRegion ? (item.strictBoundary ? 0.12 : 0.3) : 1)
+                let material = NativeSceneColors.material(colors: colors, opacityScale: opacityScale, lightingModel: .physicallyBased)
                 material.isDoubleSided = true
                 material.fillMode = wireframe ? .lines : .fill
-                material.lightingModel = .physicallyBased
                 material.roughness.contents = 0.75
                 material.metalness.contents = 0.0
                 geometry.materials = [material]

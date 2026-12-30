@@ -1132,11 +1132,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         "Sources/AxiomAutomation/InferenceDiagrams.swift",
-        "Tests/AxiomAutomationTests/InferenceDiagramTests.swift"
+        "Tests/AxiomAutomationTests/InferenceDiagramTests.swift",
+        {
+          "sourceCommit": "ddb9f4f4bfbc12225999955276fba8b2c33734ea",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52785704686",
+          "testSource": "Tests/AxiomAutomationTests/InferenceDiagramTests.swift",
+          "scope": "Selected portable construction certificate/witness or exact-distribution diagram cases passed; native controls and complete acceptance remain pending."
+        }
       ],
       "verificationScope": "Shared actual-null density and tail regions plus SVG/native Canvas; new code awaits its own CI and native rendering acceptance."
     },
@@ -1477,50 +1483,55 @@
       "requirement": "rgb",
       "module": "AxiomAutomation",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
+      "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [],
+      "implementationNotes": "Typed shared color constructors, explicit component/gamut behavior, native 2D/3D source paths, SVG/PDF color interpolation and machine resolver implemented. New Swift/native verification pending. Parameter u/v color sampling and complete public parity remain open."
     },
     {
       "id": "COLOR-002",
       "requirement": "hsv",
       "module": "AxiomAutomation",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
+      "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [],
+      "implementationNotes": "Typed shared color constructors, explicit component/gamut behavior, native 2D/3D source paths, SVG/PDF color interpolation and machine resolver implemented. New Swift/native verification pending. Parameter u/v color sampling and complete public parity remain open."
     },
     {
       "id": "COLOR-003",
       "requirement": "okhsv",
       "module": "AxiomAutomation",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
+      "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [],
+      "implementationNotes": "Typed shared color constructors, explicit component/gamut behavior, native 2D/3D source paths, SVG/PDF color interpolation and machine resolver implemented. New Swift/native verification pending. Parameter u/v color sampling and complete public parity remain open."
     },
     {
       "id": "COLOR-004",
       "requirement": "oklab",
       "module": "AxiomAutomation",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
+      "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [],
+      "implementationNotes": "Typed shared color constructors, explicit component/gamut behavior, native 2D/3D source paths, SVG/PDF color interpolation and machine resolver implemented. New Swift/native verification pending. Parameter u/v color sampling and complete public parity remain open."
     },
     {
       "id": "COLOR-005",
       "requirement": "oklch",
       "module": "AxiomAutomation",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
+      "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [],
+      "implementationNotes": "Typed shared color constructors, explicit component/gamut behavior, native 2D/3D source paths, SVG/PDF color interpolation and machine resolver implemented. New Swift/native verification pending. Parameter u/v color sampling and complete public parity remain open."
     },
     {
       "id": "PLOT3-001",
@@ -2113,11 +2124,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         "Sources/AxiomGeometry/GeometryProofAssistant.swift",
-        "Tests/AxiomGeometryTests/GeometryClaimTests.swift"
+        "Tests/AxiomGeometryTests/GeometryClaimTests.swift",
+        {
+          "sourceCommit": "ddb9f4f4bfbc12225999955276fba8b2c33734ea",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52785704686",
+          "testSource": "Tests/AxiomGeometryTests/GeometryClaimTests.swift",
+          "scope": "Selected portable construction certificate/witness or exact-distribution diagram cases passed; native controls and complete acceptance remain pending."
+        }
       ],
       "verificationScope": "Construction-DAG certificates and numerical witnesses are distinguished; new core code awaits CI and native integration acceptance."
     },

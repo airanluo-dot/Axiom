@@ -7,6 +7,8 @@ import AxiomPlot
 private struct RenderedCurve: Sendable {
     var block: MathBlock
     var curve: Curve2D
+    var colors: NativePlotColorMapping
+    var drawing: NativePlotDrawing2D
     var polygons: [[Point2D]] = []
     var strictBoundary = false
 }
@@ -14,6 +16,7 @@ private struct RenderedCurve: Sendable {
 private struct PlotSnapshot2D: Sendable {
     var curves: [RenderedCurve] = []
     var errors: [String] = []
+    var bounds: PlotBounds2D?
 }
 
 struct Plot2DView: View {
@@ -61,25 +64,17 @@ struct Plot2DView: View {
                     guard validViewport else { return }
                     context.clip(to: Path(CGRect(origin: .zero, size: size)))
                     drawGrid(&context, size: size)
-                    for item in snapshot.curves {
-                        for polygon in item.polygons where !polygon.isEmpty {
+                    for item in snapshot.curves where snapshot.bounds == bounds {
+                        for (index, polygon) in item.polygons.enumerated() where !polygon.isEmpty {
                             var fill = Path()
                             fill.move(to: project(polygon[0], size: size))
                             for point in polygon.dropFirst() { fill.addLine(to: project(point, size: size)) }
                             fill.closeSubpath()
-                            context.fill(fill, with: .color(Color(axiomHex: item.block.style.color).opacity(item.block.style.opacity * 0.18)))
+                            context.fill(fill, with: .color(item.colors.additional[index].color(opacityScale: 0.18)))
                         }
-                        var path = Path()
-                        for segment in item.curve.segments {
-                            guard let first = segment.first else { continue }
-                            path.move(to: project(first, size: size))
-                            for point in segment.dropFirst() { path.addLine(to: project(point, size: size)) }
-                        }
-                        context.stroke(path, with: .color(Color(axiomHex: item.block.style.color).opacity(item.block.style.opacity)),
-                                       style: StrokeStyle(lineWidth: item.block.style.lineWidth, lineCap: .round, lineJoin: .round,
-                                                          dash: item.strictBoundary ? [6, 5] : []))
+                        drawCurve(item, context: &context, size: size)
                     }
-                    if let trace {
+                    if let trace, contains(trace) {
                         let point = project(trace, size: size)
                         context.fill(Path(ellipseIn: CGRect(x: point.x - 4, y: point.y - 4, width: 8, height: 8)), with: .color(.primary))
                     }
@@ -90,16 +85,21 @@ struct Plot2DView: View {
                     if case .active(let location) = phase { updateTrace(location, size: geometry.size) }
                 }
                 .gesture(DragGesture(minimumDistance: 3)
-                    .onChanged { dragOffset = $0.translation }
+                    .onChanged { value in
+                        if value.translation.width.isFinite, value.translation.height.isFinite { dragOffset = value.translation }
+                    }
                     .onEnded { value in
                         guard validViewport, geometry.size.width > 0, geometry.size.height > 0 else { return }
                         let dx = -Double(value.translation.width / geometry.size.width) * (bounds.xMax - bounds.xMin)
                         let dy = Double(value.translation.height / geometry.size.height) * (bounds.yMax - bounds.yMin)
                         dragOffset = .zero
-                        setBounds(PlotBounds2D(xMin: bounds.xMin + dx, xMax: bounds.xMax + dx,
-                                               yMin: bounds.yMin + dy, yMax: bounds.yMax + dy), "平移图像")
+                        let next = PlotBounds2D(xMin: bounds.xMin + dx, xMax: bounds.xMax + dx,
+                                                yMin: bounds.yMin + dy, yMax: bounds.yMax + dy)
+                        if (try? next.validate()) != nil { setBounds(next, "平移图像") }
                     })
-                .simultaneousGesture(MagnifyGesture().onChanged { gestureScale = $0.magnification }
+                .simultaneousGesture(MagnifyGesture().onChanged { value in
+                    if value.magnification.isFinite { gestureScale = min(10_000, max(0.0001, value.magnification)) }
+                }
                     .onEnded { value in gestureScale = 1; zoom(1 / Double(value.magnification)) })
                 .onAppear { graphSize = geometry.size }
                 .onChange(of: geometry.size) { _, value in graphSize = value }
@@ -142,19 +142,30 @@ struct Plot2DView: View {
             var result = PlotSnapshot2D()
             do { try bounds.validate() }
             catch { result.errors.append(error.localizedDescription); return result }
+            result.bounds = bounds
             for block in document.blocks where block.enabled && block.kind == .plot2D && !block.source.isEmpty {
                 if Task.isCancelled { break }
                 do {
+                    let item: RenderedCurve
+                    var warnings: [String]
                     if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
                         let region = try WorkspacePlotter.region2D(source: block.source, document: document, bounds: bounds)
-                        result.curves.append(RenderedCurve(block: block, curve: region.boundary, polygons: region.polygons,
-                                                           strictBoundary: relation.op == "<" || relation.op == ">"))
+                        let colors = try NativePlotColors.curve2D(region.boundary, polygons: region.polygons, style: block.style, document: document)
+                        let drawing = try NativePlotColors.drawing2D(region.boundary, colors: colors, bounds: bounds)
+                        item = RenderedCurve(block: block, curve: region.boundary, colors: colors, drawing: drawing, polygons: region.polygons,
+                                             strictBoundary: relation.op == "<" || relation.op == ">")
+                        warnings = region.warnings + region.boundary.warnings + colors.diagnostics
                     } else {
-                        result.curves.append(RenderedCurve(block: block,
-                            curve: try WorkspacePlotter.curve2D(source: block.source, document: document, bounds: bounds)))
+                        let curve = try WorkspacePlotter.curve2D(source: block.source, document: document, bounds: bounds)
+                        let colors = try NativePlotColors.curve2D(curve, style: block.style, document: document)
+                        let drawing = try NativePlotColors.drawing2D(curve, colors: colors, bounds: bounds)
+                        item = RenderedCurve(block: block, curve: curve, colors: colors, drawing: drawing)
+                        warnings = curve.warnings + colors.diagnostics
                     }
-                    if let curve = result.curves.last, curve.block.id == block.id {
-                        result.errors.append(contentsOf: curve.curve.warnings.map { "\(block.title.isEmpty ? block.source : block.title)：\($0)" })
+                    result.curves.append(item)
+                    for warning in warnings {
+                        let message = "\(block.title.isEmpty ? block.source : block.title)：\(warning)"
+                        if !result.errors.contains(message) { result.errors.append(message) }
                     }
                 } catch { result.errors.append("\(block.title.isEmpty ? block.source : block.title)：\(error.localizedDescription)") }
             }
@@ -164,11 +175,54 @@ struct Plot2DView: View {
         if !Task.isCancelled { snapshot = result; isRendering = false }
     }
 
+    private func drawCurve(_ item: RenderedCurve, context: inout GraphicsContext, size: CGSize) {
+        let width = CGFloat(item.block.style.lineWidth)
+        for dot in item.drawing.dots {
+            let point = project(dot.point, size: size), diameter = max(6, width * 2)
+            let marker = Path(ellipseIn: CGRect(x: point.x - diameter / 2, y: point.y - diameter / 2,
+                                               width: diameter, height: diameter))
+            if item.strictBoundary { context.stroke(marker, with: .color(dot.color.color()), lineWidth: width) }
+            else { context.fill(marker, with: .color(dot.color.color())) }
+        }
+        for group in item.drawing.groups {
+            guard let first = group.first else { continue }
+            if group.allSatisfy({ $0.first == first.first && $0.second == first.first }) {
+                var path = Path()
+                path.move(to: project(first.start, size: size))
+                for edge in group { path.addLine(to: project(edge.end, size: size)) }
+                context.stroke(path, with: .color(first.first.color()),
+                               style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round,
+                                                  dash: item.strictBoundary ? [6, 5] : []))
+                continue
+            }
+            var traveled: CGFloat = 0
+            for line in group {
+                let from = project(line.start, size: size), to = project(line.end, size: size)
+                let length = hypot(to.x - from.x, to.y - from.y)
+                guard length.isFinite, length > 0 else { continue }
+                var edge = Path()
+                edge.move(to: from); edge.addLine(to: to)
+                // Carry the screen-space dash phase across sampled edges. A
+                // phase reset on every short edge would fill excluded borders.
+                context.stroke(edge, with: .linearGradient(AnyGradient(Gradient(colors: [line.first.color(), line.second.color()])),
+                                                           startPoint: from, endPoint: to),
+                               style: StrokeStyle(lineWidth: width, lineCap: .butt,
+                                                  dash: item.strictBoundary ? [6, 5] : [],
+                                                  dashPhase: traveled.truncatingRemainder(dividingBy: 11)))
+                traveled = (traveled + length).truncatingRemainder(dividingBy: 11)
+            }
+        }
+    }
+
     private func project(_ point: Point2D, size: CGSize) -> CGPoint {
         let x = CGFloat((point.x - bounds.xMin) / (bounds.xMax - bounds.xMin)) * size.width
         let y = CGFloat((bounds.yMax - point.y) / (bounds.yMax - bounds.yMin)) * size.height
         return CGPoint(x: (x - size.width / 2) * gestureScale + size.width / 2 + dragOffset.width,
                        y: (y - size.height / 2) * gestureScale + size.height / 2 + dragOffset.height)
+    }
+
+    private func contains(_ point: Point2D) -> Bool {
+        point.isFinite && validViewport && (bounds.xMin...bounds.xMax).contains(point.x) && (bounds.yMin...bounds.yMax).contains(point.y)
     }
 
     private func drawGrid(_ context: inout GraphicsContext, size: CGSize) {
@@ -179,12 +233,12 @@ struct Plot2DView: View {
             var grid = Path()
             for index in 0...20 {
                 let x = ceil(bounds.xMin / dx) * dx + Double(index) * dx
-                if x <= bounds.xMax {
+                if x.isFinite, x >= bounds.xMin, x <= bounds.xMax {
                     grid.move(to: project(Point2D(x: x, y: bounds.yMin), size: size))
                     grid.addLine(to: project(Point2D(x: x, y: bounds.yMax), size: size))
                 }
                 let y = ceil(bounds.yMin / dy) * dy + Double(index) * dy
-                if y <= bounds.yMax {
+                if y.isFinite, y >= bounds.yMin, y <= bounds.yMax {
                     grid.move(to: project(Point2D(x: bounds.xMin, y: y), size: size))
                     grid.addLine(to: project(Point2D(x: bounds.xMax, y: y), size: size))
                 }
@@ -203,14 +257,14 @@ struct Plot2DView: View {
         context.stroke(axes, with: .color(.secondary.opacity(0.7)), lineWidth: 1)
         for index in 0...20 {
             let x = ceil(bounds.xMin / dx) * dx + Double(index) * dx
-            if x <= bounds.xMax {
-                let location = project(Point2D(x: x, y: 0), size: size)
+            if x.isFinite, x >= bounds.xMin, x <= bounds.xMax {
+                let location = project(Point2D(x: x, y: min(bounds.yMax, max(bounds.yMin, 0))), size: size)
                 context.draw(Text(AxiomFormatting.number(x, digits: 5)).font(.caption2).foregroundStyle(.secondary),
                              at: CGPoint(x: location.x + 3, y: min(size.height - 12, max(12, location.y + 12))), anchor: .leading)
             }
             let y = ceil(bounds.yMin / dy) * dy + Double(index) * dy
-            if y <= bounds.yMax, abs(y) > dy * 1e-6 {
-                let location = project(Point2D(x: 0, y: y), size: size)
+            if y.isFinite, y >= bounds.yMin, y <= bounds.yMax, abs(y) > dy * 1e-6 {
+                let location = project(Point2D(x: min(bounds.xMax, max(bounds.xMin, 0)), y: y), size: size)
                 context.draw(Text(AxiomFormatting.number(y, digits: 5)).font(.caption2).foregroundStyle(.secondary),
                              at: CGPoint(x: min(size.width - 25, max(5, location.x + 6)), y: location.y), anchor: .leading)
             }
@@ -228,16 +282,16 @@ struct Plot2DView: View {
         guard factor.isFinite, factor > 0 else { return }
         guard validViewport else { return }
         let cx = bounds.xMin / 2 + bounds.xMax / 2, cy = bounds.yMin / 2 + bounds.yMax / 2
-        let rx = (bounds.xMax - bounds.xMin) * factor / 2, ry = (bounds.yMax - bounds.yMin) * factor / 2
-        guard rx > 1e-12, ry > 1e-12, rx < 1e150, ry < 1e150 else { return }
-        setBounds(PlotBounds2D(xMin: cx - rx, xMax: cx + rx, yMin: cy - ry, yMax: cy + ry), "缩放图像")
+        let rx = ((bounds.xMax - bounds.xMin) / 2) * factor, ry = ((bounds.yMax - bounds.yMin) / 2) * factor
+        let next = PlotBounds2D(xMin: cx - rx, xMax: cx + rx, yMin: cy - ry, yMax: cy + ry)
+        if (try? next.validate()) != nil { setBounds(next, "缩放图像") }
     }
 
     private func updateTrace(_ location: CGPoint, size: CGSize) {
-        guard validViewport else { return }
+        guard validViewport, snapshot.bounds == bounds else { return }
         var nearest: (Point2D, String, Double)?
         for curve in snapshot.curves {
-            for point in curve.curve.segments.joined() {
+            for point in curve.curve.segments.joined() where contains(point) {
                 let projected = project(point, size: size)
                 let distance = pow(projected.x - location.x, 2) + pow(projected.y - location.y, 2)
                 if nearest == nil || distance < nearest!.2 { nearest = (point, curve.block.title.isEmpty ? curve.block.source : curve.block.title, distance) }
@@ -247,8 +301,8 @@ struct Plot2DView: View {
     }
 
     private func moveTrace(_ step: Int) {
-        guard let curve = snapshot.curves.first else { return }
-        let points = Array(curve.curve.segments.joined())
+        guard snapshot.bounds == bounds, let curve = snapshot.curves.first else { return }
+        let points = curve.curve.segments.joined().filter(contains)
         guard !points.isEmpty else { return }
         traceIndex = max(0, min(points.count - 1, traceIndex + step))
         trace = points[traceIndex]
@@ -257,7 +311,7 @@ struct Plot2DView: View {
     }
 
     private func playTrace() {
-        guard audioEnabled, validViewport, let trace else { return }
+        guard audioEnabled, validViewport, let trace, contains(trace) else { return }
         do { try tone.play(normalizedY: (trace.y - bounds.yMin) / (bounds.yMax - bounds.yMin),
                            normalizedX: (trace.x - bounds.xMin) / (bounds.xMax - bounds.xMin)) }
         catch { snapshot.errors.append("声音追踪：\(error.localizedDescription)"); audioEnabled = false }

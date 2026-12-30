@@ -34,11 +34,14 @@ extension BlockKind {
 
 extension Color {
     init(axiomHex: String) {
-        let value = axiomHex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
-        if let number = UInt64(value, radix: 16), value.count == 6 {
-            self.init(.sRGB, red: Double((number >> 16) & 255) / 255,
-                      green: Double((number >> 8) & 255) / 255,
-                      blue: Double(number & 255) / 255, opacity: 1)
+        var value = axiomHex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        if value.count == 3 { value = value.map { String(repeating: String($0), count: 2) }.joined() }
+        if let number = UInt64(value, radix: 16), value.count == 6 || value.count == 8 {
+            let rgb = value.count == 8 ? number >> 8 : number
+            self.init(.sRGB, red: Double((rgb >> 16) & 255) / 255,
+                      green: Double((rgb >> 8) & 255) / 255,
+                      blue: Double(rgb & 255) / 255,
+                      opacity: value.count == 8 ? Double(number & 255) / 255 : 1)
         } else {
             self = .accentColor
         }
