@@ -112,20 +112,23 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
     public var notes: [String]
     public var sourceDrawing: StrokeDrawing?
     public var imageByteCount: Int?
-    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil) {
+    public var layoutSource: RecognitionLayoutSource?
+    public var layoutCandidates: [RecognitionLayoutCandidate]?
+    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil) {
         self.text = text; self.lines = lines; self.source = source; self.engineVersion = engineVersion
         self.languageHints = languageHints; self.requiresCorrection = requiresCorrection; self.notes = notes
         self.sourceDrawing = sourceDrawing; self.imageByteCount = imageByteCount
+        self.layoutSource = layoutSource; self.layoutCandidates = layoutCandidates
     }
 }
 
 public enum RecognitionError: Error, LocalizedError, Sendable {
-    case unsupportedPlatform, invalidImage, invalidDrawing(String), unsupportedLanguage(String), resourceLimit(String)
+    case unsupportedPlatform, invalidImage, invalidDrawing(String), invalidLayout(String), unsupportedLanguage(String), resourceLimit(String)
     public var errorDescription: String? {
         switch self {
         case .unsupportedPlatform: return "Native offline recognition requires macOS 27."
         case .invalidImage: return "The supplied data is not a readable image."
-        case .invalidDrawing(let message), .resourceLimit(let message): return message
+        case .invalidDrawing(let message), .invalidLayout(let message), .resourceLimit(let message): return message
         case .unsupportedLanguage(let language): return "The installed recognition engine does not support language hint \(language)."
         }
     }

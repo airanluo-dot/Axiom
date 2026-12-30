@@ -50,9 +50,19 @@ extension AutomationService {
         case "correlation": return .number(try Statistics.correlation(a.numbers("x"), a.numbers("y")))
         case "covariance": return .number(try Statistics.covariance(a.numbers("x"), a.numbers("y"), sample: a["sample"]?.boolValue ?? true))
         case "spearman": return .number(try Statistics.spearmanCorrelation(a.numbers("x"), a.numbers("y")))
-        case "histogram": return try .from(StatisticalPlots.histogram(a.numbers("data"), binCount: a.integer("bins", default: 10, range: 1...10000)))
-        case "dotplot": return try .from(StatisticalPlots.dotplot(a.numbers("data")))
-        case "boxplot": return try .from(StatisticalPlots.boxplot(a.numbers("data")))
+        case "histogram":
+            if a["bins"] != nil {
+                guard a["binWidth"] == nil, a["alignment"] == nil, a["scale"] == nil else { throw AutomationError.invalidArgument("Legacy bins count cannot be combined with binWidth, alignment or scale") }
+                return try .from(StatisticalPlots.histogram(a.numbers("data"), binCount: a.integer("bins", range: 1...100000)))
+            }
+            guard let alignment = StatisticalBinAlignment(rawValue: try a.string("alignment", default: "center")),
+                  let scale = HistogramScale(rawValue: try a.string("scale", default: "count")) else { throw AutomationError.invalidArgument("Invalid histogram alignment or scale") }
+            return try .from(StatisticalPlots.histogram(a.numbers("data"), binWidth: a.number("binWidth", default: 1), alignment: alignment, scale: scale))
+        case "dotplot":
+            guard let alignment = StatisticalBinAlignment(rawValue: try a.string("alignment", default: "center")),
+                  let position = DotPlotPosition(rawValue: try a.string("position", default: "exact")) else { throw AutomationError.invalidArgument("Invalid dot-plot alignment or position") }
+            return try .from(StatisticalPlots.dotplot(a.numbers("data"), binWidth: a.number("binWidth", default: 1), alignment: alignment, position: position))
+        case "boxplot": return try .from(StatisticalPlots.boxplot(a.numbers("data"), excludeOutliers: a["excludeOutliers"]?.boolValue ?? true, verticalOffset: a.number("verticalOffset", default: 1), boxHeight: a.number("boxHeight", default: 1)))
         case "ztest": return try .from(Statistics.zTest(a.numbers("data"), populationMean: a.number("null", default: 0), populationStandardDeviation: a.number("sigma"), alternative: alternative, confidence: confidence))
         case "ttest": return try .from(Statistics.tTest(a.numbers("data"), populationMean: a.number("null", default: 0), alternative: alternative, confidence: confidence))
         case "twoSampleT": return try .from(Statistics.twoSampleTTest(a.numbers("x"), a.numbers("y"), nullDifference: a.number("null", default: 0), equalVariances: a["equalVariances"]?.boolValue ?? false, alternative: alternative, confidence: confidence))

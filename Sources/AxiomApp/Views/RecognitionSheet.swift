@@ -1,6 +1,7 @@
 #if os(macOS)
 import SwiftUI
 import AppKit
+import ImageIO
 import UniformTypeIdentifiers
 import Observation
 import AxiomDocument
@@ -20,6 +21,7 @@ struct RecognitionSheet: View {
     @State private var recognitionToken = UUID()
     @State private var recognitionTask: Task<Void, Never>?
     @State private var recognitionResult: RecognitionResult?
+    @State private var selectedLayoutID: String?
     @State private var validation = ""
 
     var body: some View {
@@ -29,6 +31,8 @@ struct RecognitionSheet: View {
                 Spacer()
                 Button("完成") { dismiss() }.keyboardShortcut(.cancelAction)
             }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Button("打开图片…", systemImage: "photo") { chooseImage() }.disabled(isRecognizing)
                 Toggle("手写", isOn: $isDrawing).toggleStyle(.button).disabled(isRecognizing)
@@ -50,7 +54,7 @@ struct RecognitionSheet: View {
             }
             Group {
                 if isDrawing { HandwritingCanvas(model: drawing).allowsHitTesting(!isRecognizing) }
-                else if let image { Image(nsImage: image).resizable().scaledToFit() }
+                else if let image { RecognitionImagePreview(image: image, highlighted: selectedLayout?.bounds) }
                 else { ContentUnavailableView("导入公式图片", systemImage: "photo", description: Text("支持 PNG、JPEG、HEIC 等系统图片格式。")) }
             }
             .frame(maxWidth: .infinity, minHeight: 220, maxHeight: 280)
@@ -78,16 +82,25 @@ struct RecognitionSheet: View {
                                 Text("系统未提供笔迹文字的置信度。原始笔迹可保存为开放 JSON，并由 Agent 调用同一识别模块。")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
+                            ForEach(Array(result.notes.enumerated()), id: \.offset) { _, note in
+                                Text(note).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                            }
+                            Button("保存识别结果 JSON…") { saveRecognitionResult(result) }
                         }.frame(maxWidth: .infinity, alignment: .leading)
                     }.frame(maxHeight: 130)
                 }
+                if let candidates = result.layoutCandidates, !candidates.isEmpty {
+                    RecognitionLayoutReview(source: result.layoutSource, candidates: candidates, selectedID: $selectedLayoutID, recognized: $recognized)
+                }
             }
             Text("确认识别结果").font(.headline)
-            Text("文字识别可能丢失分数线、上下标和空间结构。请在插入前校正；计算结果由数学引擎独立验证。")
+            Text("文字与二维布局候选都需要校正。选用候选后请核对高亮区域、运算符及括号；数学引擎能计算表达式，但不能证明识别与原图一致。")
                 .font(.caption).foregroundStyle(.secondary)
             FormulaEditor(source: $recognized)
                 .padding(12)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(nsColor: .separatorColor)))
+                }
+            }
             HStack {
                 if !recognized.isEmpty { Text(validation).font(.callout).textSelection(.enabled) }
                 Spacer()
@@ -98,10 +111,14 @@ struct RecognitionSheet: View {
             }
         }
         .padding(24)
-        .frame(width: 760)
+        .frame(width: 760, height: 760)
         .task(id: recognized) { await validate() }
         .task(id: workspace.revision) { await validate() }
         .onDisappear { cancelRecognition() }
+    }
+
+    private var selectedLayout: RecognitionLayoutCandidate? {
+        recognitionResult?.layoutCandidates?.first { $0.id == selectedLayoutID }
     }
 
     private func validate() async {
@@ -129,9 +146,34 @@ struct RecognitionSheet: View {
                 let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
                 guard size <= 64 * 1024 * 1024 else { throw RecognitionError.resourceLimit("识别图片不能超过 64 MiB。") }
                 let data = try Data(contentsOf: url)
-                image = NSImage(data: data)
+                image = Self.orientedPreview(data)
                 isDrawing = false
                 recognize(.image(data))
+            } catch { notice = error.localizedDescription }
+        }
+    }
+
+    private static func orientedPreview(_ data: Data) -> NSImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let preview = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: 2_048
+              ] as CFDictionary) else { return nil }
+        return NSImage(cgImage: preview, size: NSSize(width: CGFloat(preview.width), height: CGFloat(preview.height)))
+    }
+
+    private func saveRecognitionResult(_ result: RecognitionResult) {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.json]
+        panel.nameFieldStringValue = "Axiom-Recognition.json"
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            do {
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                try encoder.encode(result).write(to: url, options: .atomic)
+                notice = "识别原文、真实位置、布局候选与推断依据已保存；原图片未嵌入此 JSON。"
             } catch { notice = error.localizedDescription }
         }
     }
@@ -175,6 +217,10 @@ struct RecognitionSheet: View {
     private func recognize(_ source: Source) {
         recognitionTask?.cancel()
         isRecognizing = true
+        recognitionResult = nil
+        selectedLayoutID = nil
+        recognized = ""
+        validation = ""
         let token = UUID()
         recognitionToken = token
         recognitionTask = Task {
@@ -203,6 +249,76 @@ struct RecognitionSheet: View {
         recognitionTask = nil
         if isRecognizing { notice = "识别已取消。" }
         isRecognizing = false
+    }
+}
+
+private struct RecognitionImagePreview: View {
+    var image: NSImage
+    var highlighted: RecognitionBounds?
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                Image(nsImage: image).resizable().scaledToFit().frame(width: proxy.size.width, height: proxy.size.height)
+                if let highlighted {
+                    Canvas { context, size in
+                        guard image.size.width > 0, image.size.height > 0 else { return }
+                        let scale = min(size.width / image.size.width, size.height / image.size.height)
+                        let width = image.size.width * scale, height = image.size.height * scale
+                        let frame = CGRect(x: (size.width - width) / 2, y: (size.height - height) / 2, width: width, height: height)
+                        let box = CGRect(x: frame.minX + CGFloat(highlighted.x) * frame.width,
+                                         y: frame.minY + CGFloat(1 - highlighted.y - highlighted.height) * frame.height,
+                                         width: CGFloat(highlighted.width) * frame.width, height: CGFloat(highlighted.height) * frame.height)
+                        context.fill(Path(box), with: .color(.accentColor.opacity(0.12)))
+                        context.stroke(Path(box), with: .color(.accentColor), style: StrokeStyle(lineWidth: 2, dash: [5, 3]))
+                    }.allowsHitTesting(false).accessibilityHidden(true)
+                }
+            }
+        }.clipped().accessibilityLabel("待识别公式图片；选中的布局候选区域以虚线框标记")
+    }
+}
+
+private struct RecognitionLayoutReview: View {
+    var source: RecognitionLayoutSource?
+    var candidates: [RecognitionLayoutCandidate]
+    @Binding var selectedID: String?
+    @Binding var recognized: String
+    @State private var expanded = true
+    var body: some View {
+        DisclosureGroup("二维布局候选（需校正）", isExpanded: $expanded) {
+            Text("候选只描述框选区域，可能只覆盖完整公式的一部分。字符布局来自独立的快速识别结果，不会自动替换上方原文。")
+                .font(.caption).foregroundStyle(.secondary)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 12) {
+                    ForEach(candidates) { candidate in
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack {
+                                Text(kindName(candidate.kind)).font(.headline)
+                                Spacer()
+                                Button("查看区域") { selectedID = candidate.id }.controlSize(.small)
+                                Button("采用候选并校正") { selectedID = candidate.id; recognized = candidate.expression }.controlSize(.small)
+                            }
+                            Text(candidate.expression).font(.system(.body, design: .monospaced)).textSelection(.enabled)
+                            DisclosureGroup("推断依据与原始文字") {
+                                VStack(alignment: .leading, spacing: 5) {
+                                    ForEach(Array(candidate.evidence.enumerated()), id: \.offset) { _, item in Text(item) }
+                                    ForEach(Array(candidate.limitations.enumerated()), id: \.offset) { _, item in Text(item).foregroundStyle(.secondary) }
+                                    if let source {
+                                        ForEach(candidate.sourceObservationIndices, id: \.self) { index in
+                                            if source.observations.indices.contains(index) { Text("字符识别原文：" + source.observations[index].text).textSelection(.enabled) }
+                                        }
+                                    }
+                                }.font(.caption)
+                            }
+                        }
+                        .padding(10)
+                        .background(selectedID == candidate.id ? Color.accentColor.opacity(0.08) : Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 7))
+                    }
+                }
+            }.frame(maxHeight: 190)
+        }
+    }
+    private func kindName(_ kind: String) -> String {
+        ["fraction": "可能的分数", "superscript": "可能的上标", "subscript": "可能的下标", "radical": "可能的根式", "matrix": "可能的矩阵"][kind] ?? kind
     }
 }
 

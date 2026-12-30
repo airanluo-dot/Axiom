@@ -160,11 +160,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             throw RecognitionError.unsupportedLanguage(hint)
         }
         if !selected.isEmpty { operation.recognitionLanguages = selected }
-        lock.lock()
-        request = operation
-        let alreadyCancelled = cancelled
-        lock.unlock()
-        if alreadyCancelled { operation.cancel(); throw CancellationError() }
+        try activate(operation)
         let handler = VNImageRequestHandler(data: data, orientation: orientation, options: [:])
         try handler.perform([operation])
         try checkCancellation()
@@ -183,13 +179,92 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                                                              unit: "normalized", origin: "bottomLeft"),
                                    alternatives: candidates.dropFirst().map(\.string))
         }
+        var notes = [
+            "On-device text recognition with language correction disabled.",
+            "The primary text and its word-level rectangles come from Vision's accurate pass.",
+            "Bounds are normalized image coordinates with a bottomLeft origin."
+        ]
+        var layoutSource: RecognitionLayoutSource?
+        var layoutCandidates: [RecognitionLayoutCandidate]?
+        do {
+            let auxiliary = try recognizeLayout(using: handler, selectedLanguages: selected)
+            layoutSource = auxiliary
+            layoutCandidates = try MathLayoutRecognition.candidates(from: auxiliary)
+            notes.append("An independent fast pass supplies approximate character rectangles for optional geometric layout proposals. Its text never replaces the primary text automatically.")
+        } catch {
+            try checkCancellation()
+            notes.append("The primary text was retained, but optional layout proposals are unavailable: \(error.localizedDescription)")
+        }
+        try checkCancellation()
         return RecognitionResult(text: lines.map(\.text).joined(separator: "\n"), lines: lines, source: "vision-image",
                                  engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)",
-                                 languageHints: selected, notes: [
-                                    "On-device text recognition with language correction disabled.",
-                                    "Reading order is sorted geometrically; fractions, superscripts, matrices and other two-dimensional mathematics require review.",
-                                    "Bounds are normalized image coordinates with a bottomLeft origin."
-                                 ], imageByteCount: data.count)
+                                 languageHints: selected, notes: notes, imageByteCount: data.count,
+                                 layoutSource: layoutSource, layoutCandidates: layoutCandidates)
+    }
+
+    private func activate(_ operation: VNRecognizeTextRequest) throws {
+        lock.lock()
+        request = operation
+        let alreadyCancelled = cancelled
+        lock.unlock()
+        if alreadyCancelled { operation.cancel(); throw CancellationError() }
+        try checkCancellation()
+    }
+
+    private func recognizeLayout(using handler: VNImageRequestHandler, selectedLanguages: [String]) throws -> RecognitionLayoutSource {
+        try checkCancellation()
+        let operation = VNRecognizeTextRequest()
+        operation.recognitionLevel = .fast
+        operation.usesLanguageCorrection = false
+        operation.automaticallyDetectsLanguage = selectedLanguages.isEmpty
+        let supported = try operation.supportedRecognitionLanguages()
+        for language in selectedLanguages where !supported.contains(where: { $0.caseInsensitiveCompare(language) == .orderedSame }) {
+            throw RecognitionError.unsupportedLanguage("\(language) in Vision's fast character-layout pass")
+        }
+        if !selectedLanguages.isEmpty { operation.recognitionLanguages = selectedLanguages }
+        try activate(operation)
+        try handler.perform([operation])
+        try checkCancellation()
+        let observations = (operation.results ?? []).sorted {
+            if $0.boundingBox.midY != $1.boundingBox.midY { return $0.boundingBox.midY > $1.boundingBox.midY }
+            return $0.boundingBox.minX < $1.boundingBox.minX
+        }
+        var lines: [RecognitionLine] = []
+        var tokens: [RecognitionLayoutToken] = []
+        var omitted = 0
+        var unavailable = 0
+        for observation in observations {
+            try checkCancellation()
+            let alternatives = observation.topCandidates(3)
+            guard let first = alternatives.first else { continue }
+            let lineIndex = lines.count
+            let box = observation.boundingBox
+            lines.append(RecognitionLine(text: first.string, confidence: Double(first.confidence),
+                bounds: RecognitionBounds(x: Double(box.minX), y: Double(box.minY), width: Double(box.width), height: Double(box.height), unit: "normalized", origin: "bottomLeft"),
+                alternatives: alternatives.dropFirst().map(\.string)))
+            let text = first.string
+            for index in text.indices where !text[index].isWhitespace {
+                guard tokens.count < 2_048 else { omitted += 1; continue }
+                let range = index..<text.index(after: index)
+                let rectangle: VNRectangleObservation?
+                do { rectangle = try first.boundingBox(for: range) }
+                catch { unavailable += 1; continue }
+                guard let rectangle, rectangle.boundingBox.width > 0, rectangle.boundingBox.height > 0 else { unavailable += 1; continue }
+                let bounds = rectangle.boundingBox
+                let utf16 = NSRange(range, in: text)
+                tokens.append(RecognitionLayoutToken(id: "fast-\(lineIndex)-\(utf16.location)", text: String(text[range]),
+                    observationIndex: lineIndex, rangeLocation: utf16.location, rangeLength: utf16.length,
+                    bounds: RecognitionBounds(x: Double(bounds.minX), y: Double(bounds.minY), width: Double(bounds.width), height: Double(bounds.height), unit: "normalized", origin: "bottomLeft")))
+            }
+        }
+        var notes = ["All token rectangles were returned by Vision.boundingBox(for:) at fast recognition level; no rectangle was fabricated by splitting a word box.",
+                     "Vision character rectangles are approximate. They are used only to propose reviewable relationships, never to assert correct mathematical transcription.",
+                     "Confidence values belong to complete OCR observations, not individual glyphs or layout candidates.",
+                     "Only recognized rule, root, or bracket glyphs can supply those structures; unrecognized strokes are not inferred from the image pixels."]
+        if omitted > 0 { notes.append("\(omitted) glyphs exceeded the 2048-token layout budget. The complete OCR observations are retained; proposals cover only retained tokens.") }
+        if unavailable > 0 { notes.append("Vision supplied no usable character rectangle for \(unavailable) glyphs; they remain in the source observations but cannot participate in layout proposals.") }
+        return RecognitionLayoutSource(engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)", recognitionLevel: "fast",
+            observations: lines, tokens: tokens, notes: notes)
     }
 }
 #endif

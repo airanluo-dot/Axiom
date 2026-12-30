@@ -122,8 +122,18 @@
       "additionalProperties": false,
       "allOf": [
         {
-          "if": { "required": ["timerInterval"] },
-          "then": { "properties": { "kind": { "const": "action" } } }
+          "if": {
+            "required": [
+              "timerInterval"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "action"
+              }
+            }
+          }
         }
       ]
     },
@@ -167,6 +177,9 @@
               "type": "string"
             }
           }
+        },
+        "chart": {
+          "$ref": "#/$defs/statisticalChart"
         }
       },
       "required": [
@@ -283,6 +296,71 @@
         "zMin",
         "zMax",
         "showGrid"
+      ],
+      "additionalProperties": false
+    },
+    "statisticalChart": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "histogram",
+            "dotplot",
+            "boxplot"
+          ]
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "binWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "center",
+            "left"
+          ]
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "count",
+            "relative",
+            "density"
+          ]
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "binned"
+          ]
+        },
+        "excludeOutliers": {
+          "type": "boolean"
+        },
+        "verticalOffset": {
+          "type": "number"
+        },
+        "boxHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "column",
+        "binWidth",
+        "alignment",
+        "scale",
+        "position",
+        "excludeOutliers",
+        "verticalOffset",
+        "boxHeight"
       ],
       "additionalProperties": false
     }

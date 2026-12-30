@@ -314,39 +314,3 @@ public enum Statistics {
         return RegressionResult(coefficients: coefficients, predicted: predicted, residuals: residuals, sumSquaredErrors: squared, rSquared: total > 0 ? 1 - squared / total : nil, residualStandardError: df > 0 ? sqrt(squared / Double(df)) : nil, iterations: iterations, converged: converged, method: method)
     }
 }
-
-public struct HistogramBin: Codable, Sendable { public let lower: Double; public let upper: Double; public let count: Int; public let density: Double }
-public struct DotCount: Codable, Sendable { public let value: Double; public let count: Int }
-public struct BoxPlot: Codable, Sendable {
-    public let firstQuartile: Double
-    public let median: Double
-    public let thirdQuartile: Double
-    public let lowerWhisker: Double
-    public let upperWhisker: Double
-    public let outliers: [Double]
-}
-public enum StatisticalPlots {
-    public static func histogram(_ data: [Double], binCount: Int = 10) throws -> [HistogramBin] {
-        let summary = try Statistics.summary(data)
-        guard binCount > 0, binCount <= 100_000 else { throw NumericsError.invalidArgument("Histogram bin count must be 1...100000.") }
-        let lower = summary.minimum == summary.maximum ? summary.minimum - 0.5 : summary.minimum
-        let upper = summary.minimum == summary.maximum ? summary.maximum + 0.5 : summary.maximum
-        let width = (upper - lower) / Double(binCount)
-        guard width > 0, width.isFinite else { throw NumericsError.nonFiniteResult }
-        var counts = Array(repeating: 0, count: binCount)
-        for value in data { counts[min(binCount - 1, max(0, Int((value - lower) / width)))] += 1 }
-        return (0..<binCount).map { i in HistogramBin(lower: lower + Double(i) * width, upper: lower + Double(i + 1) * width, count: counts[i], density: Double(counts[i]) / (Double(data.count) * width)) }
-    }
-    public static func dotplot(_ data: [Double]) throws -> [DotCount] {
-        _ = try Statistics.summary(data)
-        var counts: [Double: Int] = [:]
-        for value in data { counts[value, default: 0] += 1 }
-        return counts.keys.sorted().map { DotCount(value: $0, count: counts[$0]!) }
-    }
-    public static func boxplot(_ data: [Double]) throws -> BoxPlot {
-        let summary = try Statistics.summary(data), iqr = summary.thirdQuartile - summary.firstQuartile
-        let lower = summary.firstQuartile - 1.5 * iqr, upper = summary.thirdQuartile + 1.5 * iqr
-        let inliers = data.filter { $0 >= lower && $0 <= upper }
-        return BoxPlot(firstQuartile: summary.firstQuartile, median: summary.median, thirdQuartile: summary.thirdQuartile, lowerWhisker: inliers.min()!, upperWhisker: inliers.max()!, outliers: data.filter { $0 < lower || $0 > upper }.sorted())
-    }
-}

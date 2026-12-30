@@ -54,6 +54,8 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
       - name: Mathematical and document correctness
+        env:
+          AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
         run: |
           mkdir -p artifacts
           swift test --parallel --xunit-output artifacts/native-tests.xml
@@ -71,7 +73,9 @@ jobs:
         if: always()
         with:
           name: Axiom-native-evidence-${{ github.sha }}
-          path: artifacts/native-tests.xml
+          path: |
+            artifacts/native-tests.xml
+            artifacts/recognition/
           if-no-files-found: warn
           retention-days: 14
       - uses: actions/upload-artifact@v4

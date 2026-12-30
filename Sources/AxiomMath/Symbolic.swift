@@ -25,7 +25,13 @@ extension MathEngine {
     public func integrateSymbolically(_ expression: MathExpression, variable rawVariable: String = "x") throws -> MathExpression {
         let variable = Self.canonicalIdentifier(rawVariable)
         var remaining = 10_000
-        return try simplify(antiderivative(expression, variable: variable, remaining: &remaining))
+        let result = try simplify(antiderivative(expression, variable: variable, remaining: &remaining))
+        let conditions = algebraicDomainRestrictions(expression)
+        if let first = conditions.first {
+            let condition = conditions.dropFirst().reduce(first) { MathExpression.binary("and", $0, $1) }
+            return .piecewise([(condition, result)], otherwise: nil)
+        }
+        return result
     }
     public func substitute(_ expression: MathExpression, bindings rawBindings: [String: MathExpression]) -> MathExpression {
         let bindings = Self.canonicalBindings(rawBindings)
@@ -253,6 +259,8 @@ extension MathEngine {
             let coefficients = [Rational(0)] + (try polynomial.coefficients.enumerated().map { try $0.element.divided(by: Rational(Int64($0.offset + 1))) })
             return Polynomial(coefficients).expression(variable: variable)
         }
+        if let result = try rationalAntiderivative(expression, variable: variable) { return result }
+        if let result = try elementaryAntiderivative(expression, variable: variable, remaining: &remaining) { return result }
         switch expression {
         case .symbol(let name) where Self.canonicalIdentifier(name) == variable: return .binary("/", .binary("^", x, .number(2)), .number(2))
         case .unary("-", let value): return .unary("-", try antiderivative(value, variable: variable, remaining: &remaining))

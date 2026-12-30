@@ -133,6 +133,7 @@ public struct AutomationService: Sendable {
         case "analyze": return try analyze(a)
         case "matrix": return try matrixOperation(a)
         case "statistics": return try statisticsOperation(a)
+        case "statistics.chart": return try tableChartOperation(a)
         case "distribution": return try distributionOperation(a)
         case "regression": return try regressionOperation(a)
         case "plot2d": return try plot2DOperation(a)

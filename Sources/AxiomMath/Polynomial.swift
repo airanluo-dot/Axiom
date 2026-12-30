@@ -150,7 +150,7 @@ extension MathEngine {
         }
         return result
     }
-    private func algebraicDomainRestrictions(_ expression: MathExpression) -> [MathExpression] {
+    func algebraicDomainRestrictions(_ expression: MathExpression) -> [MathExpression] {
         switch expression {
         case .binary(let operation, let left, let right):
             var conditions = algebraicDomainRestrictions(left) + algebraicDomainRestrictions(right)
@@ -158,6 +158,7 @@ extension MathEngine {
             if operation == "^", case .number(let exponent) = right, exponent <= 0 { conditions.append(.binary("!=", left, .number(0))) }
             return conditions
         case .unary(_, let value): return algebraicDomainRestrictions(value)
+        case .call(_, let arguments), .list(let arguments): return arguments.flatMap { algebraicDomainRestrictions($0) }
         default: return []
         }
     }

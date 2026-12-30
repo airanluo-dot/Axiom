@@ -157,6 +157,6 @@ final class NumericsTests: XCTestCase {
         let bins = try StatisticalPlots.histogram([0,1,2,3,4], binCount: 2)
         XCTAssertEqual(bins.map(\.count), [2,3])
         XCTAssertEqual(bins.reduce(0) { $0 + $1.density * ($1.upper - $1.lower) }, 1, accuracy: 1e-14)
-        XCTAssertEqual(try StatisticalPlots.boxplot([1,2,3,4,100]).outliers, [100])
+        XCTAssertEqual(try StatisticalPlots.boxplot([1,2,3,4,5,6,100]).outliers, [100])
     }
 }

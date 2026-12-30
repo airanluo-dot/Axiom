@@ -1,0 +1,266 @@
+import Foundation
+
+public enum StatisticalBinAlignment: String, Codable, Sendable, CaseIterable { case center, left }
+public enum HistogramScale: String, Codable, Sendable, CaseIterable { case count, relative, density }
+public enum DotPlotPosition: String, Codable, Sendable, CaseIterable { case exact, binned }
+
+public struct HistogramBin: Codable, Sendable, Equatable {
+    public let lower: Double
+    public let upper: Double
+    public let center: Double
+    public let count: Int
+    public let relativeFrequency: Double
+    public let density: Double
+    /// The ordinate selected by HistogramPlot.scale.
+    public let height: Double
+}
+
+public struct HistogramPlot: Codable, Sendable, Equatable {
+    public let bins: [HistogramBin]
+    public let binWidth: Double
+    public let alignment: StatisticalBinAlignment
+    public let scale: HistogramScale
+    public let sampleCount: Int
+    public let boundaryRule: String
+}
+
+public struct DotCount: Codable, Sendable, Equatable {
+    public let value: Double
+    public let count: Int
+}
+
+public struct DotPlotPoint: Codable, Sendable, Equatable {
+    /// Zero-based position in the input data, retained after display sorting.
+    public let sourceIndex: Int
+    public let value: Double
+    public let x: Double
+    /// One-based vertical stack within the selected bin.
+    public let stack: Int
+    public let binIndex: Int
+}
+
+public struct DotPlot: Codable, Sendable, Equatable {
+    public let points: [DotPlotPoint]
+    public let binWidth: Double
+    public let alignment: StatisticalBinAlignment
+    public let position: DotPlotPosition
+    public let sampleCount: Int
+    public let boundaryRule: String
+    public let stackOrder: String
+}
+
+public struct BoxPlot: Codable, Sendable, Equatable {
+    public let minimum: Double
+    public let maximum: Double
+    public let firstQuartile: Double
+    public let median: Double
+    public let thirdQuartile: Double
+    public let lowerWhisker: Double
+    public let upperWhisker: Double
+    /// Observations to draw individually when excludeOutliers is enabled.
+    /// Whiskers reach the sample extrema and this list is empty otherwise.
+    public let outliers: [Double]
+    public let identifiedOutlierCount: Int
+    public let excludeOutliers: Bool
+    public let verticalOffset: Double
+    public let boxHeight: Double
+    public let sampleCount: Int
+    public let quartileMethod: String
+}
+
+/// Native, serializable plot data shared by the UI and automation adapters.
+/// The public feature conventions follow the Desmos Data Visualizations guide:
+/// https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations
+/// Axiom specifies half-open bins and stable stack order explicitly because the
+/// guide does not define edge ties or ordering of dots within a bin.
+public enum StatisticalPlots {
+    private static let maximumBins = 100_000
+    private static let boundaryRule = "[lower, upper); a value on a shared edge belongs to the bin on the right"
+
+    public static func histogram(_ data: [Double], binWidth: Double = 1, alignment: StatisticalBinAlignment = .center, scale: HistogramScale = .count) throws -> HistogramPlot {
+        try validateData(data)
+        let grid = try BinGrid(width: binWidth, alignment: alignment)
+        var indices: [Int] = []
+        indices.reserveCapacity(data.count)
+        for (offset, value) in data.enumerated() {
+            if offset % 1024 == 0 { try Task.checkCancellation() }
+            indices.append(try grid.index(for: value))
+        }
+        let first = indices.min()!, last = indices.max()!
+        let count = last - first + 1
+        guard count <= maximumBins else { throw NumericsError.invalidArgument("The histogram would require more than 100000 bins; increase binWidth.") }
+        var counts = Array(repeating: 0, count: count)
+        for index in indices { counts[index - first] += 1 }
+        var bins: [HistogramBin] = []
+        bins.reserveCapacity(count)
+        for offset in 0..<count {
+            if offset % 1024 == 0 { try Task.checkCancellation() }
+            let geometry = try grid.geometry(at: first + offset)
+            bins.append(try bin(lower: geometry.lower, upper: geometry.upper, center: geometry.center,
+                                count: counts[offset], sampleCount: data.count, width: binWidth, scale: scale))
+        }
+        return HistogramPlot(bins: bins, binWidth: binWidth, alignment: alignment, scale: scale, sampleCount: data.count, boundaryRule: boundaryRule)
+    }
+
+    /// Explicit compatibility mode: divide the observed extent into binCount
+    /// bins and include the maximum in the final bin. Omitting binCount selects
+    /// the width-based, origin-aligned API above, whose default binWidth is one.
+    public static func histogram(_ data: [Double], binCount: Int) throws -> [HistogramBin] {
+        try validateData(data)
+        guard binCount > 0, binCount <= maximumBins else { throw NumericsError.invalidArgument("Histogram bin count must be 1...100000.") }
+        let minimum = data.min()!, maximum = data.max()!
+        let lower = minimum == maximum ? minimum - 0.5 : minimum
+        let upper = minimum == maximum ? maximum + 0.5 : maximum
+        let span = upper - lower, width = span / Double(binCount)
+        guard span.isFinite, width.isFinite, width > 0 else { throw NumericsError.unsupported("The histogram extent cannot be represented at this bin count in binary64.") }
+        var counts = Array(repeating: 0, count: binCount)
+        for value in data {
+            let position = (value - lower) / width
+            guard position.isFinite else { throw NumericsError.nonFiniteResult }
+            let index = position <= 0 ? 0 : position >= Double(binCount) ? binCount - 1 : Int(position)
+            counts[index] += 1
+        }
+        var bins: [HistogramBin] = []
+        for index in 0..<binCount {
+            let a = lower + Double(index) * width
+            let b = index + 1 == binCount ? upper : lower + Double(index + 1) * width
+            guard a < b, a.isFinite, b.isFinite else { throw NumericsError.unsupported("Adjacent histogram edges cannot be distinguished in binary64.") }
+            bins.append(try bin(lower: a, upper: b, center: midpoint(a, b), count: counts[index], sampleCount: data.count, width: b - a, scale: .count))
+        }
+        return bins
+    }
+
+    public static func dotplot(_ data: [Double], binWidth: Double = 1, alignment: StatisticalBinAlignment = .center, position: DotPlotPosition = .exact) throws -> DotPlot {
+        try validateData(data)
+        let grid = try BinGrid(width: binWidth, alignment: alignment)
+        var grouped: [Int: [(sourceIndex: Int, value: Double)]] = [:]
+        for (index, value) in data.enumerated() {
+            if index % 1024 == 0 { try Task.checkCancellation() }
+            let binIndex = try grid.index(for: value)
+            grouped[binIndex, default: []].append((index, value))
+        }
+        var points: [DotPlotPoint] = []
+        points.reserveCapacity(data.count)
+        for binIndex in grouped.keys.sorted() {
+            try Task.checkCancellation()
+            let center = try grid.geometry(at: binIndex).center
+            let values = grouped[binIndex]!.sorted { a, b in a.value == b.value ? a.sourceIndex < b.sourceIndex : a.value < b.value }
+            for (stack, point) in values.enumerated() {
+                points.append(DotPlotPoint(sourceIndex: point.sourceIndex, value: point.value, x: position == .exact ? point.value : center,
+                                           stack: stack + 1, binIndex: binIndex))
+            }
+        }
+        return DotPlot(points: points, binWidth: binWidth, alignment: alignment, position: position, sampleCount: data.count,
+                       boundaryRule: boundaryRule, stackOrder: "ascending value within each bin; equal values retain input order")
+    }
+
+    /// Exact-value frequencies without geometric binning, for callers that only
+    /// need counts. Use dotplot for the complete plotted coordinates and stacks.
+    public static func dotCounts(_ data: [Double]) throws -> [DotCount] {
+        try validateData(data)
+        var counts: [Double: Int] = [:]
+        for value in data { counts[value, default: 0] += 1 }
+        return counts.keys.sorted().map { DotCount(value: $0, count: counts[$0]!) }
+    }
+
+    /// Moore–McCabe quartiles: split an even sample into halves; remove the
+    /// middle observation first for an odd sample. A singleton uses its sole
+    /// value for every entry. The R7 quantile API in Statistics is unchanged.
+    public static func boxplot(_ data: [Double], excludeOutliers: Bool = true, verticalOffset: Double = 1, boxHeight: Double = 1) throws -> BoxPlot {
+        try validateData(data)
+        guard verticalOffset.isFinite, boxHeight.isFinite, boxHeight > 0,
+              (verticalOffset - boxHeight / 2).isFinite, (verticalOffset + boxHeight / 2).isFinite else {
+            throw NumericsError.invalidArgument("Box-plot offset and positive height must produce finite display coordinates.")
+        }
+        let sorted = data.sorted(), n = sorted.count
+        let medianValue = median(sorted, from: 0, through: n)
+        let q1: Double, q3: Double
+        if n == 1 { q1 = sorted[0]; q3 = sorted[0] }
+        else {
+            q1 = median(sorted, from: 0, through: n / 2)
+            q3 = median(sorted, from: (n + 1) / 2, through: n)
+        }
+        let iqr = q3 - q1, lowerFence = q1 - 1.5 * iqr, upperFence = q3 + 1.5 * iqr
+        let scale = max(abs(sorted[0]), abs(sorted[n - 1]))
+        func isOutlier(_ value: Double) -> Bool {
+            if lowerFence.isFinite, upperFence.isFinite { return value < lowerFence || value > upperFence }
+            // Range/fence overflow must not make an otherwise finite box plot
+            // fail because a separate, unused variance or sum overflows.
+            let lower = q1 / scale, upper = q3 / scale, spread = upper - lower
+            let normalized = value / scale
+            return normalized < lower - 1.5 * spread || normalized > upper + 1.5 * spread
+        }
+        let identified = sorted.filter(isOutlier)
+        let inliers = excludeOutliers ? sorted.filter { !isOutlier($0) } : sorted
+        guard let lower = inliers.first, let upper = inliers.last else { throw NumericsError.notConverged("Box-plot whiskers could not be determined.") }
+        return BoxPlot(minimum: sorted[0], maximum: sorted[n - 1], firstQuartile: q1, median: medianValue, thirdQuartile: q3,
+                       lowerWhisker: lower, upperWhisker: upper, outliers: excludeOutliers ? identified : [], identifiedOutlierCount: identified.count,
+                       excludeOutliers: excludeOutliers, verticalOffset: verticalOffset, boxHeight: boxHeight, sampleCount: n,
+                       quartileMethod: "Moore–McCabe; medians of halves, excluding an odd-length sample's median")
+    }
+
+    private static func validateData(_ data: [Double]) throws {
+        guard !data.isEmpty else { throw NumericsError.invalidArgument("Statistical plots require at least one observation.") }
+        for (index, value) in data.enumerated() {
+            if index % 1024 == 0 { try Task.checkCancellation() }
+            guard value.isFinite else { throw NumericsError.invalidArgument("Statistical plot observations must be finite.") }
+        }
+    }
+
+    private static func midpoint(_ a: Double, _ b: Double) -> Double {
+        let sum = a + b
+        return sum.isFinite ? sum / 2 : a / 2 + b / 2
+    }
+
+    private static func median(_ sorted: [Double], from start: Int, through end: Int) -> Double {
+        let count = end - start, middle = start + count / 2
+        return count % 2 == 1 ? sorted[middle] : midpoint(sorted[middle - 1], sorted[middle])
+    }
+
+    private static func bin(lower: Double, upper: Double, center: Double, count: Int, sampleCount: Int, width: Double, scale: HistogramScale) throws -> HistogramBin {
+        let relative = Double(count) / Double(sampleCount)
+        let density = relative / width
+        guard density.isFinite, count == 0 || density > 0 else {
+            throw NumericsError.unsupported("Histogram density is outside binary64 range at this bin width.")
+        }
+        let height: Double
+        switch scale { case .count: height = Double(count); case .relative: height = relative; case .density: height = density }
+        return HistogramBin(lower: lower, upper: upper, center: center, count: count, relativeFrequency: relative, density: density, height: height)
+    }
+
+    private struct BinGrid {
+        let width: Double
+        let alignment: StatisticalBinAlignment
+        init(width: Double, alignment: StatisticalBinAlignment) throws {
+            guard width.isFinite, width > 0 else { throw NumericsError.invalidArgument("Bin width must be finite and positive.") }
+            self.width = width; self.alignment = alignment
+        }
+        func index(for value: Double) throws -> Int {
+            let unit = value / width, offset = alignment == .center ? 0.5 : 0.0
+            let candidate = floor(unit + offset)
+            guard candidate.isFinite, abs(candidate) <= 9_007_199_254_740_990 else {
+                throw NumericsError.unsupported("The origin-aligned bin index exceeds binary64's exact-integer range; increase binWidth.")
+            }
+            var index = Int(candidate)
+            // Correct quotient rounding at an actual represented edge. This is
+            // an edge comparison, not an epsilon that moves nearby observations.
+            for _ in 0..<4 {
+                let bin = try geometry(at: index)
+                if value < bin.lower { index -= 1 }
+                else if value >= bin.upper { index += 1 }
+                else { return index }
+            }
+            throw NumericsError.unsupported("This observation's bin is not distinguishable at binary64 precision.")
+        }
+        func geometry(at index: Int) throws -> (lower: Double, upper: Double, center: Double) {
+            let offset = alignment == .center ? 0.5 : 0.0
+            let lower = (Double(index) - offset) * width
+            let upper = (Double(index) + 1 - offset) * width
+            let center = alignment == .center ? Double(index) * width : StatisticalPlots.midpoint(lower, upper)
+            guard lower.isFinite, upper.isFinite, center.isFinite, lower < center, center < upper else {
+                throw NumericsError.unsupported("Adjacent bin boundaries and their center cannot be represented distinctly at this width and coordinate.")
+            }
+            return (lower, upper, center)
+        }
+    }
+}
