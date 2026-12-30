@@ -3,20 +3,28 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **44**, exclusively sourced from
+- Existing branch: `main`; numeric build: **45**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 44**, the source checkpoint containing this
+- Current implementation: **Build 45**, the source checkpoint containing this
   record. Resolve its exact commit with `git log -1 --format=%H -- Sources`.
-  Parent evidence checkpoint: `a43b0b5b8bca871c58bc3ce199b4ee5dc13127c3`.
-  Preceding implementation: Build 43
+  Parent implementation: Build 44
+  `b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9`.
+  [Build 44 CI 52832790995](https://github.com/airanluo-dot/Axiom/actions/runs/52832790995):
+  portable job `163546473313` passed 638 XCTest, 49 Swift Testing, original
+  executable checks, 40 precision and 16 matrix cases through each CLI/MCP.
+  Native job `163548220710` passed dependency/ABI and actual CLI/MCP checks,
+  including the 16 matrix references; its test step failed and app compilation
+  is still running. It predates the two compilation fixes below. Earlier implementation: Build 43
   `f6758c8734336124905c85d224525f78c988925f`.
   [Build 43 CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484):
   portable job `163534744243` passed 631 XCTest, 49 Swift Testing, original
   executable checks and all 40 precision cases through CLI/MCP. Native job
   `163537119635` passed locked dependency compilation/ABI verification; the native
-  test step failed, the actual CLI/MCP step passed, and distribution compilation
-  is still running. The full job log is needed to classify the test failure.
+  test compilation failed on a Swift Testing key-path macro expansion; app
+  compilation failed because `SCNNode` has no `userData` property. Actual native
+  CLI/MCP checks and all 40 precision cases passed. No native test executable or
+  complete app ran. Build 45 contains the two corrections, pending native CI.
 - Prior Build 42 is `fb7c5be73549d0eba8bec3501849e21e3fd0a34e`; its CI math
   passed but the precision receipt initially hit container ownership checks.
   Build 41 `51a4b30bfd8ae28340aba49ecb0d801c6aaef297` passed portable CI, but
@@ -61,8 +69,10 @@ Build 42 adds propagated real intervals for high precision and an explicit
 validated zero-exponent identity before SymEngine polynomial powers. See the
 correctness checkpoint below.
 
-Actual Build 44 local tests: **638 XCTest + 49 Swift Testing cases passed** on Linux
-Swift 6.2. Actual CLI/MCP transport passed. Independent ABI references: **629
+Actual Build 45 local tests: **654 XCTest + 49 Swift Testing cases passed** on Linux
+Swift 6.2. Actual CLI/MCP transport, all 8 solver regression calls, the 40 precision
+cases and the 16 matrix cases passed through both executables. Previously verified
+independent ABI references: **629
 integer, 15 MPFR, 6 SymEngine and 8 interval checks passed**. GMP upstream: **177 pass / 1 skip**;
 MPFR: **198 pass**. SymEngine full upstream tests were not run. SwiftMath's **39
 fixed files** passed hashes and mapped upstream byte comparisons.
@@ -147,9 +157,10 @@ The new Apple paths remain pending actual native execution.
 
 `test_native_bundle.py` now copies a real packaged app outside the checkout and
 checks actual native helper calculations, signatures, architecture and library
-paths. It is wired into verification and publishing; its receipt is uploaded
-and an unpassed relocation check prevents the unreleased package upload. Only
-its portable mathematical assertions and syntax have been verified so far;
+paths. It is wired into verification and publishing; its receipt is uploaded.
+Build 45 restricts ordinary verification uploads to test/build evidence;
+installers and their checksums are published only by the existing full-acceptance
+release workflow. Only its portable mathematical assertions and syntax have been verified so far;
 **macOS relocation has not run yet**. See `NativeBundleVerification.md`.
 
 CI now reruns for `Docs/ValidationCases/**` changes, while ordinary documentation
@@ -157,9 +168,39 @@ checkpoints remain excluded. The fixtures are also included in the source
 fingerprint. No reference-value change can be silently treated as a docs-only
 update by the new workflow.
 
+## Build 45 solver and native compilation checkpoint
+
+The equation solver now reuses the existing bounded exact rational-factor
+search before its linear/quadratic remainder. Repeated factors such as
+`(3*x+1)^3` produce one exact `-1/3` root. Unresolved higher-degree remainders
+still report incomplete results; the original coefficient search limit remains.
+
+Independent review and actual CLI calls exposed rounded-coordinate interval
+errors for quadratic roots and denominator exclusions. Exact rational/algebraic
+comparisons now decide membership before display rounding. The same review
+caught a product-scale change that could mask a near-pole residual elsewhere;
+scale expansion now requires both whole original sides to be globally defined
+polynomials. Original-domain, cancellation and near-pole validation remain.
+The original failures are retained in `Evidence/QuadraticInterval-Before.json`
+and `Evidence/PolynomialResidualScale-Before.json`.
+
+The final source passed **654 XCTest + 49 Swift Testing**, including all 16 new
+solver methods, **8 real solver cases through each CLI/MCP**, all 40 precision
+cases and all 16 matrix cases through each. Full solver responses, actual binary
+hashes, version and the common source fingerprint are in
+`Evidence/Solver-Build45-ReferenceResults.json`. `KnownLimits.md` retains the
+remaining unsupported cases rather than treating bounded searches as proofs.
+
+The native SceneKit identity now uses a retained main-actor-associated object,
+leaving node role names intact. The Swift Testing assertion uses an equivalent
+explicit closure. These correct the exact Build 43 compiler diagnostics; native
+execution still needs the next CI result. The workflow saves successfully built
+and independently checked dependency caches before UI compilation, preserving
+verification even when a later unrelated native step fails.
+
 ## Native/remaining blockers
 
-- Finish inspecting Build 43 and run Build 44 ARM64/macOS 27 CI. Syntax-only parsing is
+- Inspect Build 44 and run Build 45 ARM64/macOS 27 CI. Syntax-only parsing is
   not SDK type-checking, linking, resource loading or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
   architectures, SwiftMath bundles, moved-app execution and real signing state.
@@ -170,8 +211,10 @@ update by the new workflow.
   direct native Tesseract probe preserved all 60 runs: 30 ordinary printed-text
   cases were exact; 30 mathematical-image cases retained substantial errors.
   The reproducible archive is `Evidence/OCR-PrintedFallback-2026-12-31.tar.gz`.
-- `KnownLimits.md` records the real remaining reducible-cubic exact-root gap.
-  General coupled binary64 matrices also retain documented working-range limits;
+- `KnownLimits.md` preserves the original reducible-cubic exact-root gap and the
+  bounded factor-reuse correction. Higher-degree remainders outside that existing
+  search still lack complete root isolation. General coupled binary64 matrices
+  also retain documented working-range limits;
   the solver does not silently erase unresolved nonzero data.
 - All original coverage gaps remain. Continue source/test/evidence review per
   row; do not remove pending features or mark unsupported methods complete.
@@ -207,8 +250,9 @@ Apple Silicon macOS 27 / Xcode 27 uses `./script/build_and_run.sh` and
 `python3 script/release_gate.py` evidence gate.
 
 CI uploads portable/native XML, reference JSON, native build receipts/upstream
-logs and actual rendered fixtures. Native build artifacts are unreleased evidence,
-not approval to publish. Inspect `.github/workflows/verify.yml` for current paths.
+logs and actual rendered fixtures. Ordinary verification builds and relocates
+the package inside the runner without uploading an unaccepted DMG/ZIP or its
+checksums. Inspect `.github/workflows/verify.yml` for current evidence paths.
 
 ## Cross-thread persistence
 

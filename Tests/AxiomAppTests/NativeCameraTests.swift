@@ -141,6 +141,8 @@ private func expectVector(_ actual: CameraVector3, _ expected: CameraVector3, to
 
 @Test @MainActor func native3DHitIdentityRetainsNestedPathsAcrossGeometryChildren() {
     let parent = SCNNode(), child = SCNNode(), unrelated = SCNNode()
+    parent.name = "surface"
+    child.name = "curve-ribbon"
     parent.addChildNode(child)
     let first = NativePlotMemberID(blockID: UUID(), path: [3, 1])
     NativeSceneHitIdentity.attach(first, to: parent)
@@ -149,6 +151,11 @@ private func expectVector(_ actual: CameraVector3, _ expected: CameraVector3, to
     let second = NativePlotMemberID(blockID: first.blockID, path: [1, 7])
     NativeSceneHitIdentity.attach(second, to: child)
     #expect(NativeSceneHitIdentity.member(of: child) == second)
+    #expect(NativeSceneHitIdentity.member(of: parent) == first)
+    #expect(parent.name == "surface" && child.name == "curve-ribbon")
+    let replacement = NativePlotMemberID(blockID: UUID(), path: [])
+    NativeSceneHitIdentity.attach(replacement, to: child)
+    #expect(NativeSceneHitIdentity.member(of: child) == replacement)
     #expect(NativeSceneHitIdentity.member(of: parent) == first)
 }
 #endif

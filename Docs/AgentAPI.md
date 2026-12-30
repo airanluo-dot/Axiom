@@ -127,7 +127,22 @@ and https://modelcontextprotocol.io/specification/2025-11-25/server/tools.
 | Convenience | convert units, documented bilingual natural commands, batch, capabilities, version |
 
 `solve` distinguishes finite solutions, identity, no solutions and undetermined.
-A sampled interval search cannot establish global completeness. `analyze` reports
+Its `lower`/`upper` endpoints are the exact values of the supplied binary64
+numbers. Rational roots and quadratic algebraic roots are compared with those
+values before display rounding. `roots` contains approximate binary64 display
+coordinates; `exactRoots` retains available rational or algebraic expressions.
+Different exact roots may share a display coordinate, and a display approximation
+may lie just outside an endpoint that the exact root satisfies. Do not use the
+display array to reclassify exact interval membership or deduplicate exact roots.
+Original denominator and zero-power restrictions remain excluded.
+
+The solver reuses its bounded rational-factor search before a linear/quadratic
+remainder. For example, `(3*x+1)^3=0` returns the exact root `-1/3` once with
+`isComplete:true`. This flag applies to the requested interval; unresolved
+higher-degree remainders and unverified original-equation candidates remain
+incomplete. Failure to find a factor within the existing search budget does not
+prove irreducibility or absence of solutions. A sampled interval search cannot
+establish global completeness. `analyze` reports
 necessary structural domain conditions and bounded candidate points, not a
 universal theorem prover. Nonlinear regression and geometric constraints report
 local convergence/residuals. Approximate plot meshes carry sampling limitations.

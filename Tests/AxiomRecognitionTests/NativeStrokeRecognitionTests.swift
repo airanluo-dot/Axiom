@@ -44,7 +44,7 @@ private func handwrittenFraction() -> StrokeDrawing {
     #expect(result.sourceDrawing == drawing && result.source == "pencilkit-strokes")
     #expect(result.recognitionLevel == nil && result.lines.allSatisfy { $0.confidence == nil })
     let layout = try #require(result.strokeLayout)
-    #expect(layout.groups.allSatisfy(\.recognitionAttempted))
+    #expect(layout.groups.allSatisfy { $0.recognitionAttempted })
     #expect(Set(layout.groups.flatMap(\.strokeIDs)) == Set(drawing.strokes.map(\.id)))
     let source = try #require(result.layoutSource)
     #expect(source.recognitionLevel == "stroke-subsets")

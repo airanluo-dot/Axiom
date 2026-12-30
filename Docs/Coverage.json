@@ -1869,6 +1869,11 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "record": "Docs/CameraConfiguration.md",
+          "build": 45,
+          "scope": "Corrects actual Build43 SCNNode.userData compilation failure using a main-actor associated identity that preserves node names. Native compilation and identity test execution are pending; no physical acceptance claimed."
         }
       ]
     },
@@ -2342,6 +2347,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
           "testSource": "Tests/AxiomMathTests/LearningAlgebraTests.swift",
           "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 45,
+          "testSource": "Tests/AxiomMathTests/RationalFactorSolverTests.swift",
+          "result": "Docs/Evidence/Solver-Build45-ReferenceResults.json",
+          "scope": "654 XCTest +49 Swift Testing and 8 actual CLI/MCP solver cases passed; exact rational/quadratic interval and original-domain regressions covered. Bounded factor reuse does not establish complete higher-degree solving or full product acceptance."
         }
       ]
     },
@@ -2435,9 +2447,17 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 45,
+          "testSource": "Tests/AxiomMathTests/RationalFactorSolverTests.swift",
+          "result": "Docs/Evidence/Solver-Build45-ReferenceResults.json",
+          "scope": "654 XCTest +49 Swift Testing and 8 actual CLI/MCP solver cases passed; exact rational/quadratic interval and original-domain regressions covered. Bounded factor reuse does not establish complete higher-degree solving or full product acceptance."
+        }
+      ]
     },
     {
       "id": "CAS-007",
@@ -2589,6 +2609,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 45,
+          "testSource": "Tests/AxiomMathTests/RationalFactorSolverTests.swift",
+          "result": "Docs/Evidence/Solver-Build45-ReferenceResults.json",
+          "scope": "654 XCTest +49 Swift Testing and 8 actual CLI/MCP solver cases passed; exact rational/quadratic interval and original-domain regressions covered. Bounded factor reuse does not establish complete higher-degree solving or full product acceptance."
         }
       ]
     },
@@ -2606,6 +2633,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 45,
+          "testSource": "Tests/AxiomMathTests/RationalFactorSolverTests.swift",
+          "result": "Docs/Evidence/Solver-Build45-ReferenceResults.json",
+          "scope": "654 XCTest +49 Swift Testing and 8 actual CLI/MCP solver cases passed; exact rational/quadratic interval and original-domain regressions covered. Bounded factor reuse does not establish complete higher-degree solving or full product acceptance."
         }
       ]
     },
@@ -2640,6 +2674,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 45,
+          "testSource": "Tests/AxiomMathTests/RationalFactorSolverTests.swift",
+          "result": "Docs/Evidence/Solver-Build45-ReferenceResults.json",
+          "scope": "654 XCTest +49 Swift Testing and 8 actual CLI/MCP solver cases passed; exact rational/quadratic interval and original-domain regressions covered. Bounded factor reuse does not establish complete higher-degree solving or full product acceptance."
         }
       ]
     },
@@ -4585,14 +4626,14 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 44,
+    "build": 45,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build 44 local: 638 XCTest +49 Swift Testing, original CLI/MCP and 16/16 matrix plus40/40 precision references through each executable passed. New native LAPACK and bundle relocation checks are implemented but await macOS results.",
+    "validation": "Build45 local 654 XCTest +49 Swift Testing passed; original CLI/MCP, 8 solver, 40 precision and 16 matrix cases passed through both executables. Native compile corrections pending CI; all 358 full-scope acceptance rows remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "latestImplementationCommit": "f6758c8734336124905c85d224525f78c988925f",
-    "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/52829338484",
-    "previousImplementationCommit": "fb7c5be73549d0eba8bec3501849e21e3fd0a34e"
+    "latestImplementationCommit": "b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9",
+    "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/52832790995",
+    "previousImplementationCommit": "f6758c8734336124905c85d224525f78c988925f"
   }
 }

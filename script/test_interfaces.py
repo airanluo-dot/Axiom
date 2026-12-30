@@ -23,6 +23,33 @@ assert native_math['elementaryThreadLocalState'] is True
 assert native_math['polynomialLibrary'] == 'SymEngine' and native_math['polynomialVersion'] == locked_versions['symengine']
 assert call('evaluate', {'expression':'1/3+1/6'})['text'] == '1/2'
 assert call('solve.system', {'equations':['x+y=3','x-y=1'],'unknowns':['x','y']})['status'] == 'unique'
+# Exercise exact factor reuse through each real executable. The last case
+# deliberately retains an unresolved cubic; a discovered rational root must
+# not turn the remaining numerical isolation into a completeness claim.
+solver_cases = [
+    ('(3*x+1)^3=0', -2, 2, 'finite', ['-1/3'], 1, True),
+    ('(3*x+1)^3/(3*x+1)=0', -2, 2, 'none', [], 0, True),
+    ('(3*x+1)*(x^3-x-1)=0', -2, 2, 'finite', ['-1/3'], 2, False),
+    # This positive binary64 endpoint has an exact rational square below two.
+    # Both sqrt(2) and its negative are outside the interval, even if the
+    # current display approximation happens to equal that endpoint.
+    ('x^2-2=0', 0, 1.414213562373095, 'none', [], 0, True),
+    ('(3*x+1)*(x^2-2)=0', 0, 1.414213562373095, 'none', [], 0, True),
+    ('1/(x^2-2)=0', 0, 1.414213562373095, 'none', [], 0, True),
+    ('1/(3*x-1)=0', 0, 1/3, 'none', [], 0, True),
+    ('1e30*(x-1)*(x+1)-1e30*(x-1)*(x+1)+(x^2-1-2e-40)/(x^2-1-2e-40+1e-60)=0',
+     -2, 2, 'undetermined', [], 0, False),
+]
+solver_outputs = []
+for expression, lower, upper, status, exact, count, complete in solver_cases:
+    result = call('solve', {'expression':expression, 'lower':lower, 'upper':upper})
+    assert result['status'] == status and result['exactRoots'] == exact, result
+    assert len(result['roots']) == count and result['isComplete'] is complete, result
+    solver_outputs.append(result)
+assert abs(solver_outputs[0]['roots'][0] + 1/3) < 1e-15
+assert abs(solver_outputs[1]['excludedPoints'][0] + 1/3) < 1e-15
+assert abs(solver_outputs[2]['roots'][1] - 1.324717957244746) < 1e-8
+assert all(not result['excludedPoints'] for result in solver_outputs[3:7])
 assert 'statisticalChart' in call('schema', {'name':'workspace'})['$defs']
 assert call('evaluate', {'expression':'normaldist().cdf(0)'})['text'] == '0.5'
 assert call('evaluate', {'expression':'ztest([1,2,3],.5).null(2).p'})['text'] == '1'
@@ -100,9 +127,12 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
         {'jsonrpc':'2.0','id':9,'method':'tools/call','params':{'name':'analyze','arguments':{'expression':'(3*x-1)/(3*x-1+0.00000000000000000001)','lower':0,'upper':1,'compareExpressions':['0']}}},
         {'jsonrpc':'2.0','id':10,'method':'tools/call','params':{'name':'slider.resolve','arguments':{'path':'slider.axiom','blockID':slider_id}}},
     ]
+    messages.extend({'jsonrpc':'2.0', 'id':11+index, 'method':'tools/call',
+                     'params':{'name':'solve', 'arguments':{'expression':case[0], 'lower':case[1], 'upper':case[2]}}}
+                    for index, case in enumerate(solver_cases))
     process = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in messages)+'\n', text=True,capture_output=True,timeout=60,check=True)
     replies = [json.loads(line) for line in process.stdout.splitlines()]
-    assert len(replies) == 10 and not process.stderr.strip()
+    assert len(replies) == 10 + len(solver_cases) and not process.stderr.strip()
     by_id = {reply['id']:reply for reply in replies}
     assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
     assert len(by_id[2]['result']['tools']) >= 25
@@ -127,6 +157,11 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     assert resolved_slider['isError'] is False
     assert resolved_slider['structuredContent'] == advanced['slider']
     assert json.loads(resolved_slider['content'][0]['text']) == advanced['slider']
+    for index, expected in enumerate(solver_outputs):
+        actual = by_id[11+index]['result']
+        assert actual['isError'] is False
+        assert actual['structuredContent'] == expected
+        assert json.loads(actual['content'][0]['text']) == expected
     cancellation = messages[:2] + [
         {'jsonrpc':'2.0','id':'mesh','method':'tools/call','params':{'name':'plot3d','arguments':{'kind':'implicit','expression':'x^2+y^2+z^2=1','resolution':128}}},
         {'jsonrpc':'2.0','method':'notifications/cancelled','params':{'requestId':'mesh','reason':'Integration cancellation check'}},
@@ -135,5 +170,5 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     cancelled = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in cancellation)+'\n', text=True,capture_output=True,timeout=10,check=True)
     responses = [json.loads(line) for line in cancelled.stdout.splitlines()]
     assert {item['id'] for item in responses} == {1,'ping'} and not cancelled.stderr.strip()
-print('CLI, linked native libraries, actual decimal precision, typed disk actions, dynamic slider transport, plot families/primitives, original-domain analysis and MCP stdio interoperability passed.')
+print('CLI, linked native libraries, actual decimal precision, exact rational-factor roots and honest completeness, typed disk actions, dynamic slider transport, plot families/primitives, original-domain analysis and MCP stdio interoperability passed.')
 

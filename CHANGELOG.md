@@ -28,6 +28,12 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   executable references; native execution remains pending.
 - Added actual relocated-bundle verification and CI coverage for mathematical
   reference fixture changes.
+- Reused the existing bounded rational-factor algorithm in equation solving,
+  retaining original-domain holes, exact interval membership and incomplete
+  status for unresolved higher-degree remainders. Corrected quadratic algebraic
+  root and denominator-hole interval decisions at adjacent floating endpoints.
+- Corrected the actual SceneKit node-identity and Swift Testing compilation
+  failures; native verification remains recorded separately from these edits.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

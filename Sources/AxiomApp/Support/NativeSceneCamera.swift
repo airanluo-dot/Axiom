@@ -1,5 +1,6 @@
 #if os(macOS)
 import Foundation
+import ObjectiveC
 import SceneKit
 import AxiomDocument
 import AxiomAutomation
@@ -67,20 +68,28 @@ import AxiomAutomation
 }
 
 @MainActor enum NativeSceneHitIdentity {
+    // SceneKit has no userData property. Keep the identity attached to the
+    // node's lifetime without overwriting names used for scene roles.
+    private static var associationKey: UInt8 = 0
+
+    private final class StoredIdentity: NSObject {
+        let member: NativePlotMemberID
+
+        init(_ member: NativePlotMemberID) {
+            self.member = member
+            super.init()
+        }
+    }
+
     static func attach(_ identity: NativePlotMemberID, to node: SCNNode) {
-        let data = node.userData ?? NSMutableDictionary()
-        data["axiom.blockID"] = identity.blockID.uuidString
-        data["axiom.componentPath"] = identity.path
-        node.userData = data
+        objc_setAssociatedObject(node, &associationKey, StoredIdentity(identity), .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
     }
 
     static func member(of node: SCNNode) -> NativePlotMemberID? {
         var current: SCNNode? = node
         while let item = current {
-            if let text = item.userData?["axiom.blockID"] as? String,
-               let block = UUID(uuidString: text),
-               let path = item.userData?["axiom.componentPath"] as? [Int] {
-                return .init(blockID: block, path: path)
+            if let stored = objc_getAssociatedObject(item, &associationKey) as? StoredIdentity {
+                return stored.member
             }
             current = item.parent
         }

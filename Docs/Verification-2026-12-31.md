@@ -1,10 +1,71 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
+## Build 45 solver and native compilation checkpoint
+
+This source checkpoint follows
+`b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9` on `main`. The canonical version is
+still the unreleased `0.1.0-beta.1`, with numeric build 45. Resolve the resulting
+implementation commit with `git log -1 --format=%H -- Sources`.
+
+| Check | Actual result |
+| --- | --- |
+| Final full shared suite | 654 XCTest, zero failures/errors; 49 Swift Testing passed |
+| New solver regressions | All 16 methods included in that full suite |
+| Actual executable interoperability | Original checks plus 8 solver cases passed through both CLI and MCP |
+| Independent precision references | 40/40 through each CLI and MCP passed again |
+| Independent matrix references | 16/16 through each CLI and MCP passed again |
+| Repository/dependency/schema/workflow validation | Passed; all 358 requirements retained |
+| SceneKit and Testing compiler corrections | Implemented from the actual Build 43 failures; pending subsequent native compilation/execution |
+
+The final source fingerprint is
+`f82e448e5f43dc986b15e6fe2684e83a386632fb6722602621609f62e93122e2`.
+`Evidence/Solver-Build45-ReferenceResults.json` records full actual solver
+responses, binary hashes, version, test counts and the matching precision/matrix
+receipt hashes. The complete local test receipts are
+`artifacts/continuation/build45-verified-tests.xml` and its log; CI runs the same
+suite and preserves its independently generated receipts.
+
+The solver now reuses its existing bounded rational-factor search and exact
+division before the linear/quadratic remainder. It preserves original-domain
+holes, repeated-root uniqueness, exact interval decisions and truthful
+incompleteness for unresolved higher-degree or unverified candidates. No search
+bound was expanded and no general algebraic completeness claim was added.
+
+Independent review caught two additional problems during this implementation.
+First, the earlier quadratic path accepted a display coordinate when the exact
+root lay outside the interval; linear/quadratic denominator exclusions had the
+same issue. Four actual CLI failures remain in
+`Evidence/QuadraticInterval-Before.json`. Exact algebraic comparisons now decide
+membership before display projection. Second, a proposed local product scale
+could conceal a near-pole residual elsewhere in the original equation. Its
+actual response remains in `Evidence/PolynomialResidualScale-Before.json`.
+The scale extension now requires both entire original sides to be globally
+defined polynomials. The original-domain, cancellation and near-pole assertions
+were retained, including equivalent reciprocal and moved-side expressions.
+
+The initial 49/54 targeted and 648/653 full-suite passes were intermediate
+results; they did not establish the later fixes. Only the final 654-case suite
+and subsequent real executable checks above correspond to this checkpoint.
+
+The native workflow now saves a dependency cache immediately after the actual
+library build and ABI checks pass, so a later UI compile failure does not discard
+that verified cache. Cache-save failure alone is nonfatal; native compilation,
+mathematical assertions and relocation remain strict. Ordinary verification
+uploads test/build evidence only. DMG/ZIP files and their checksums are published
+only by the existing release workflow after complete acceptance.
+
 ## Build 44 mathematical and deployment verification
 
-Source checkpoint: Build 44, parent evidence revision
-`a43b0b5b8bca871c58bc3ce199b4ee5dc13127c3`; resolve the exact implementation
-revision using `git log -1 --format=%H -- Sources`.
+Source checkpoint: Build 44,
+`b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9`, parent evidence revision
+`a43b0b5b8bca871c58bc3ce199b4ee5dc13127c3`.
+[CI 52832790995](https://github.com/airanluo-dot/Axiom/actions/runs/52832790995)
+portable job `163546473313` also passed the full shared suite and actual
+CLI/MCP reference checks. Native job `163548220710` passed its dependency/ABI and
+actual CLI/MCP steps, including the 16 matrix references on Apple Silicon. Its
+test step failed and distribution compilation is still running; it predates
+the Build 45 native compilation fixes. The completed log is still needed to
+classify any additional native diagnostic.
 
 | Check | Actual result |
 | --- | --- |
@@ -32,7 +93,19 @@ remaining product requirements or physical Mac acceptance.
 
 ## Build 43 environment correction
 
-Implementation `f6758c8734336124905c85d224525f78c988925f`: [CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484), portable job `163534744243`, completed successfully. Its log records 631 XCTest, 49 Swift Testing, original executable checks, and all 40 independent precision cases through CLI and MCP. Native job `163537119635` has passed the locked dependency build/ABI and actual CLI/MCP steps. Its native test step failed and distribution compilation is still running; the completed log is required before classifying the failure.
+Implementation `f6758c8734336124905c85d224525f78c988925f`: [CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484), portable job `163534744243`, completed successfully. Its log records 631 XCTest, 49 Swift Testing, original executable checks, and all 40 independent precision cases through CLI and MCP. Native job `163537119635` completed with failure after passing the locked dependency build/ABI and actual CLI/MCP checks, including all 40 precision cases on ARM64.
+
+The actual native compiler was Swift 6.4 / Xcode 27.1 on macOS 27.0.1,
+Apple Silicon. Test compilation failed at
+`NativeStrokeRecognitionTests.swift:47`: Testing 2084 expanded the key-path
+`allSatisfy` assertion into a throwing closure without `try`. App compilation
+failed because `SCNNode` has no `userData` member in `NativeSceneCamera.swift`.
+The Build 45 source preserves the first assertion with an explicit nonthrowing
+closure and stores node identity in a main-actor-isolated Objective-C associated
+object, preserving scene role names. Neither correction is described as native
+verified until the subsequent job compiles and runs it. Build 43 did not run
+the native test executable, build a complete app, or launch it; it supplies no
+new OCR/SwiftMath/trackpad acceptance result.
 
 Build 42 CI (`52828171458`, portable job `163530784513`) passed all 631 XCTest,
 49 Swift Testing and original executable-interface checks. The newly added

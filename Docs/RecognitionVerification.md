@@ -24,6 +24,16 @@ or external recognition service.
   distribution and app launch were skipped. This run supplies no new OCR,
   SceneKit or formula-rendering result; the source-download failure must be
   resolved before those tests can execute.
+- [Build 43 native job](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484/job/163537119635)
+  passed native dependency and ABI checks, then stopped during test compilation.
+  Xcode 27.1 / Swift 6.4 / Testing 2084 expanded
+  `#expect(layout.groups.allSatisfy(\.recognitionAttempted))` at
+  `NativeStrokeRecognitionTests.swift:47` into a throwing closure without `try`.
+  The source now uses the equivalent explicit nonthrowing closure
+  `{ $0.recognitionAttempted }`; the assertion that every group attempted real
+  recognition is unchanged. No recognition test executed in Build 43, so it
+  supplies no new OCR accuracy or recovery result. A new native CI run must
+  compile the corrected assertion and execute the existing image/stroke cases.
 
 Both PNG cases failed during execution of Apple's accurate recognizer. The
 modern Swift API supplied this actual error:

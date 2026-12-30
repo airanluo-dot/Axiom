@@ -5,6 +5,8 @@ exhaustive scope list or permission to omit unfinished first-Beta capabilities.
 
 ## Exact roots of reducible higher-degree polynomials
 
+### Historical observation
+
 Observed on 2026-12-31 through the actual Build 42 Linux debug CLI while checking
 the native bundle verifier's mathematical assertions:
 
@@ -28,3 +30,98 @@ The packaging smoke check uses `(3*x+1)^2=0`, which actually returns exact root
 `-1/3` with `isComplete=true` and still invokes the native polynomial-power path.
 This keeps deployment verification within an existing verified operation without
 hiding the cubic limitation or changing the solver implementation.
+
+### Current source repair
+
+`NumericalCalculus.swift` now reuses the bounded exact `rationalRoot` search that
+already backs `factor`. After excluding all common factors with original
+denominator and zero-power restrictions, it verifies each rational candidate in
+the original equation and removes its linear factor with exact arithmetic,
+including repeated multiplicities. A remaining linear or quadratic polynomial
+uses the existing algebraic solver. These operations can establish a complete
+root set for examples such as `(3*x+1)^3=0`; a sampled coordinate alone cannot.
+
+Interval membership is checked against the exact rational values of the supplied
+binary64 interval endpoints, before projecting roots for display. Exact roots are
+deduplicated by rational value, so distinct fractions sharing one binary64
+coordinate remain distinct. Cancellation and resource failures propagate instead
+of becoming rejected candidates or no-solution results.
+
+Independent review then found that the pre-existing irrational quadratic branch
+still tested interval membership using its rounded display coordinate. The actual
+CLI incorrectly included `sqrt(2)` in `[0, 1.414213562373095]`, whose upper endpoint
+is strictly below that root. Both the direct quadratic and the new rational
+deflation path exhibited this error; the original responses are preserved in
+`Evidence/QuadraticInterval-Before.json`.
+
+That branch now compares the algebraic root
+`(-b ± sqrt(b²-4ac))/(2a)` directly with each exact rational endpoint. It classifies
+the signs before comparing the rational discriminant with a rational square and
+reverses the inequality for negative `a`; it does not approximate the square root
+for this decision. Only an exact membership proof can bypass the display
+coordinate's interval check. Original-equation domain and residual validation
+still run, and an unverified candidate still prevents a completeness claim.
+Distinct irrational roots sharing a display coordinate are independently checked
+against each endpoint.
+
+The shared low-degree polynomial root routine uses the same exact membership
+rules for `excludedPoints`, including linear roots, repeated quadratic roots and
+original zero-power holes. A high-degree numerical search may use those low-degree
+roots as critical sampling points; only when building that numerical sampling
+grid are their display coordinates clipped, sorted and deduplicated. This keeps
+the grid inside its interval without turning display coordinates into an
+algebraic membership proof or a completeness claim.
+
+Large polynomial products also exposed a scale limitation in original-equation
+residual validation. Only when **both entire original equation sides** are proven
+to be polynomials with no variable denominator or original domain hole does the
+validator allow the exact sum of absolute polynomial coefficient terms as a
+product's scale. The original expression is still evaluated first and the
+requested tolerance is unchanged. Any side with a variable denominator or
+reciprocal factor retains the stricter existing path for the whole equation;
+division and multiplication by an inverse near a pole remain unverified rather
+than acquiring a false complete result. The intermediate implementation's local
+subtree permission was insufficient: two large cancelling polynomial terms could
+mask an unrelated near-pole residual. Its actual failure is preserved in
+`Evidence/PolynomialResidualScale-Before.json`, and the regression includes the
+rational term on either equation side.
+
+The existing search bound has not changed: after clearing coefficient
+denominators, the absolute integer constant and leading coefficients must fit
+the bounded search (at most `1_000_000` each), except for its existing zero-root
+and linear special cases. Failure to find a bounded rational factor proves
+neither irreducibility nor absence of real roots. A remaining polynomial of
+degree greater than two stays numerical and `isComplete=false`; an unverifiable
+quadratic candidate near a pole also keeps the result incomplete. General exact
+algebraic root representation and complete isolation remain unfinished scope.
+
+`Tests/AxiomMathTests/RationalFactorSolverTests.swift` adds analytical regressions
+for repeated rational factors, a quadratic remainder, an unresolved cubic,
+original-domain holes, exact interval boundaries, coincident display coordinates,
+unverified irrational candidates, unchanged search bounds, resource errors and
+cancellation. The final coordinated Build 45 Linux Swift 6.2 run passed **654
+XCTest cases**, including all **16 new regression methods**, and **49 Swift
+Testing cases**, with zero failures or errors. The actual final receipts are
+`artifacts/continuation/build45-verified-tests.xml`,
+`artifacts/continuation/build45-verified-tests-swift-testing.xml` and the matching
+log. To reproduce the solver-focused subset after verifying the fixed native
+dependencies:
+
+```sh
+swift test --jobs 2 --filter 'RationalFactorSolverTests|RationalFactorSolverCancellationTests|SolverDomainPrecisionTests|SolverCancellationPropagationTests|MathEngineTests|NativeMathIntegrationTests'
+```
+
+This records portable mathematical validation. It does not establish macOS
+execution, the whole feature matrix or release acceptance; the full checkpoint
+and protocol evidence belongs in `DevelopmentProgress.md` and
+`Verification-2026-12-31.md`.
+
+Six additional boundary regression methods cover the direct and deflated
+quadratic paths, positive and negative roots and coefficients, neighboring
+binary64 endpoints, irrational roots sharing the display coordinate `1`, and
+coefficient scales of `1e-300` and `1e300`, plus denominator and zero-power domain
+exclusions and a mixed polynomial/rational residual. The existing near-pole test
+now also checks three equivalent inverse or division product arrangements. These
+additions are included in the final 654-case XCTest result above. Earlier
+49-case and 54-case targeted runs preceded the later repairs and do not serve as
+validation of the final source.

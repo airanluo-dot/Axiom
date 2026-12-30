@@ -61,7 +61,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        id: native-cache
         with:
           path: .native-math
           key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
@@ -76,6 +77,13 @@ jobs:
           python3 script/check_repository.py
           python3 script/build_native_math.py --check
           python3 script/test_native_math.py
+      - name: Save verified native dependencies
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        if: ${{ steps.native-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
       - name: Mathematical and document correctness
         id: native-tests
         env:
@@ -93,7 +101,8 @@ jobs:
       - name: Build actual Apple Silicon distribution
         id: distribution
         # Continue collecting real build evidence when an OS integration test
-        # fails. The job stays failed; these are unreleased CI artifacts only.
+        # fails. The job stays failed; only test/build evidence is uploaded.
+        # Installer publication belongs to the fully accepted release workflow.
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: ./script/make_distribution.sh
       - name: Verify relocated native helpers
@@ -122,16 +131,5 @@ jobs:
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
-          retention-days: 14
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
-        if: ${{ !cancelled() && steps.distribution.outcome == 'success' && steps.relocation.outcome == 'success' }}
-        with:
-          name: Axiom-unreleased-${{ github.sha }}
-          path: |
-            dist/*.dmg
-            dist/*.zip
-            dist/SHA256SUMS.txt
-            dist/BuildManifest.json
-          if-no-files-found: error
           retention-days: 14
 

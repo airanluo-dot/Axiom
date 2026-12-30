@@ -1,0 +1,47 @@
+{
+  "sourceParent": "b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9",
+  "sourceState": "Uncommitted Build 45 interval repair before original-equation-wide scale restriction",
+  "version": {
+    "build": "45",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": "2d22d39ffd4ab5f0c849c389db67e6d992a77b15fd6702a07121cab0a74df8d1",
+  "request": {
+    "operation": "solve",
+    "arguments": {
+      "expression": "1e30*(x-1)*(x+1)-1e30*(x-1)*(x+1)+(x^2-1-2e-40)/(x^2-1-2e-40+1e-60)=0",
+      "lower": -2,
+      "upper": 2
+    }
+  },
+  "actual": {
+    "exactRoots": [
+      "(-(0) - builtin(sqrt,5000000000000000000000000000000000000001/1250000000000000000000000000000000000000))/(2*(1))",
+      "(-(0) + builtin(sqrt,5000000000000000000000000000000000000001/1250000000000000000000000000000000000000))/(2*(1))"
+    ],
+    "excludedPoints": [
+      -1,
+      1
+    ],
+    "isComplete": true,
+    "method": "rational polynomial isolation with original-domain validation",
+    "notes": [
+      "Real solutions within [-2.0, 2.0].",
+      "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+      "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+    ],
+    "roots": [
+      -1,
+      1
+    ],
+    "status": "finite"
+  },
+  "expected": {
+    "isComplete": false,
+    "roots": [],
+    "exactRoots": [],
+    "status": "undetermined"
+  },
+  "reason": "At displayed coordinates +/-1 the two polynomial prefixes both evaluate to zero, while the near-pole rational term is approximately one. A polynomial-only normalizer must not conceal the unverified original rational equation."
+}

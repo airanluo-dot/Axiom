@@ -66,6 +66,11 @@ statically linked according to the current lock; no SymEngine dylib load trace
 is claimed. Python is a development verification harness, not an application
 calculation runtime.
 
+Ordinary verification retains the real test/render/relocation receipts. It
+builds installation archives inside the runner for validation but does not
+upload unaccepted DMG/ZIP files or their checksums. Publishing remains in the
+release workflow after the complete scope and physical-evidence gate passes.
+
 ## Evidence currently available
 
 On 2026-12-31 the script passed Python syntax inspection on Linux. The existing
@@ -81,7 +86,9 @@ That portable check validates the request assertions only. **No macOS relocation
 otool, codesign, copied helper or dyld execution has been performed by the Linux
 check.** A real ARM64 receipt is required before describing relocation as passed.
 The preliminary cubic solver expectation was rejected after observing the actual
-API; its unresolved exact-root limitation is recorded in `KnownLimits.md`.
+API; that historical failure and the later bounded-factor correction are
+recorded in `KnownLimits.md`. The bundle check keeps its independently valid
+quadratic case; equation-solver completeness is verified separately.
 
 Primary references for dependency diagnostics:
 

@@ -97,11 +97,25 @@ retain the original `(blockID, componentPath)` for hit testing; a click calls
 precondition. The native “图形动作” menu makes the same visible actions available
 to keyboard and VoiceOver users.
 
+Node identity uses a retained Objective-C associated object, isolated to the
+main actor. `SCNNode` does not expose `userData`; the identity must not replace
+the node's `name`, which also identifies surface and curve roles. Lookup walks
+parents for geometry children and prefers a child's own identity when present.
+
 Focused tests in `NativeCameraTests.swift` cover actual autosave revisions,
 one transaction over multiple samples, rejection after outside edits, the
 mathematical sampling key, active camera replacement, quaternion/projection
 roundtrip and nested object identity. The SceneKit tests require macOS and do
 not constitute physical trackpad, VoiceOver or frame-pacing acceptance.
+
+[Build 43 native CI](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484/job/163537119635)
+reached the actual Xcode app compilation after successfully building the math
+dependencies. It rejected the previous `SCNNode.userData` access in
+`NativeSceneCamera.swift` at lines 71 and 74. That compile defect is corrected by
+the associated-object storage above; the existing identity regression now also
+checks role names and replacement on a reused node. Build 43 did not execute
+SceneKit tests or launch the app. The corrected macOS compilation and tests
+still require a new native CI result.
 
 Primary API references:
 
@@ -109,3 +123,4 @@ Primary API references:
 - [Apple: actual point of view](https://developer.apple.com/documentation/scenekit/scnscenerenderer/pointofview)
 - [Apple: projection direction](https://developer.apple.com/documentation/scenekit/scncamera/projectiondirection)
 - [Apple: camera controller world-up](https://developer.apple.com/documentation/scenekit/scncameracontroller/worldup)
+- [Apple: Objective-C associated objects](https://developer.apple.com/documentation/objectivec/objc_setassociatedobject(_:_:_:_:))

@@ -1,0 +1,155 @@
+{
+  "recordedAt": "2026-12-30T20:38:35.999690+00:00",
+  "sourceParent": "b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9",
+  "sourceState": "Uncommitted Build 45 rational-factor prototype, before algebraic quadratic interval correction. Binary hash identifies the actual tested executable; no clean-commit correspondence claimed.",
+  "version": {
+    "build": "45",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": "5c615c59ebf941ad97476b4a2cccbd36f2fe71b7c603a373948346588b1f5597",
+  "reference": {
+    "upperExactBinary64": "1592262918131443/1125899906842624",
+    "upperSquaredMinusTwo": "-449514781148503/1267650600228229401496703205376",
+    "argument": "The upper endpoint is positive and its exact rational square is strictly less than two; sqrt(2) is outside this interval. The other roots are negative."
+  },
+  "cases": [
+    {
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(3*x+1)*(x^2-2)=0",
+          "lower": 0,
+          "upper": 1.414213562373095
+        }
+      },
+      "actual": {
+        "exactRoots": [
+          "(-(0) + builtin(sqrt,72))/(2*(3))"
+        ],
+        "excludedPoints": [],
+        "isComplete": true,
+        "method": "rational polynomial isolation with original-domain validation",
+        "notes": [
+          "Real solutions within [0.0, 1.414213562373095].",
+          "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+          "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.",
+          "1 rational linear factors, including multiplicities, were removed by exact division. The remaining polynomial has degree 2."
+        ],
+        "roots": [
+          1.414213562373095
+        ],
+        "status": "finite"
+      },
+      "expected": {
+        "status": "none",
+        "roots": [],
+        "exactRoots": [],
+        "isComplete": true
+      },
+      "passed": false
+    },
+    {
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-2=0",
+          "lower": 0,
+          "upper": 1.414213562373095
+        }
+      },
+      "actual": {
+        "exactRoots": [
+          "(-(0) + builtin(sqrt,8))/(2*(1))"
+        ],
+        "excludedPoints": [],
+        "isComplete": true,
+        "method": "rational polynomial isolation with original-domain validation",
+        "notes": [
+          "Real solutions within [0.0, 1.414213562373095].",
+          "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+          "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+        ],
+        "roots": [
+          1.414213562373095
+        ],
+        "status": "finite"
+      },
+      "expected": {
+        "status": "none",
+        "roots": [],
+        "exactRoots": [],
+        "isComplete": true
+      },
+      "passed": false
+    },
+    {
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1/(x^2-2)=0",
+          "lower": 0,
+          "upper": 1.414213562373095
+        }
+      },
+      "actual": {
+        "exactRoots": [],
+        "excludedPoints": [
+          1.414213562373095
+        ],
+        "isComplete": true,
+        "method": "rational polynomial isolation with original-domain validation",
+        "notes": [
+          "Real solutions within [0.0, 1.414213562373095].",
+          "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+          "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+        ],
+        "roots": [],
+        "status": "none"
+      },
+      "expected": {
+        "status": "none",
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [],
+        "isComplete": true
+      },
+      "reference": "The positive endpoint has exact square below two; neither denominator root is in the interval.",
+      "passed": false
+    },
+    {
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1/(3*x-1)=0",
+          "lower": 0,
+          "upper": 0.3333333333333333
+        }
+      },
+      "actual": {
+        "exactRoots": [],
+        "excludedPoints": [
+          0.3333333333333333
+        ],
+        "isComplete": true,
+        "method": "rational polynomial isolation with original-domain validation",
+        "notes": [
+          "Real solutions within [0.0, 0.3333333333333333].",
+          "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+          "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+        ],
+        "roots": [],
+        "status": "none"
+      },
+      "expected": {
+        "status": "none",
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [],
+        "isComplete": true
+      },
+      "reference": "The endpoint is the exact binary64 rational 6004799503160661/18014398509481984, strictly less than one third.",
+      "passed": false
+    }
+  ]
+}
