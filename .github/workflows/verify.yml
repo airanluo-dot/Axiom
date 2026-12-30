@@ -42,6 +42,8 @@ jobs:
           python3 script/test_interfaces.py
           python3 script/test_precision_reference.py
           python3 script/test_linear_algebra_reference.py
+          python3 script/test_distribution_moments_reference.py
+          python3 script/test_formula_context_reference.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
@@ -52,6 +54,8 @@ jobs:
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/protocol/InterfaceResults.json
+            artifacts/distribution-moments/MomentReferenceResults.json
+            artifacts/formula-context/FunctionContextReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
@@ -99,6 +103,8 @@ jobs:
           python3 script/test_interfaces.py
           python3 script/test_precision_reference.py
           python3 script/test_linear_algebra_reference.py
+          python3 script/test_distribution_moments_reference.py
+          python3 script/test_formula_context_reference.py
       - name: Build actual Apple Silicon distribution
         id: distribution
         # Continue collecting real build evidence when an OS integration test
@@ -129,6 +135,8 @@ jobs:
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/protocol/InterfaceResults.json
+            artifacts/distribution-moments/MomentReferenceResults.json
+            artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/

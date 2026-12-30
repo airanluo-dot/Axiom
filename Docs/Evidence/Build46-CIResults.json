@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-30 22:04:36 UTC",
+  "implementation": "8d4852983365914b7a448392412654f7dea841c8",
+  "build": 46,
+  "run": 52843701971,
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52843701971",
+  "jobs": [
+    {
+      "id": 163583541935,
+      "name": "Shared engine and protocol portability",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-30T21:29:05Z",
+      "completedAt": "2026-12-30T21:32:05Z",
+      "runnerName": "GitHub Actions 1000007843",
+      "steps": 13,
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "id": 163585240263,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "startedAt": "2026-12-30T21:32:06Z",
+      "completedAt": "2026-12-30T21:47:07Z",
+      "runnerName": "",
+      "steps": 0,
+      "labels": [
+        "xcode-27"
+      ]
+    },
+    {
+      "id": 163594379275,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "startedAt": "2026-12-30T21:48:51Z",
+      "completedAt": "2026-12-30T22:03:52Z",
+      "runnerName": "",
+      "steps": 0,
+      "labels": [
+        "xcode-27"
+      ]
+    },
+    {
+      "id": 163594381134,
+      "name": "Shared engine and protocol portability",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-30T21:29:05Z",
+      "completedAt": "2026-12-30T21:32:05Z",
+      "runnerName": "GitHub Actions 1000007843",
+      "steps": 13,
+      "labels": [
+        "ubuntu-24.04"
+      ]
+    }
+  ],
+  "interpretation": {
+    "portable": "The original shared job passed. The retry's shared entry has identical start/end timestamps and reuses that completed result; it is not claimed as a second test execution.",
+    "native": "Both native attempts were cancelled after 15 minutes and 1 second, with an empty runner name and zero steps. Neither provides a native compiler/test result for Build 46.",
+    "cancellationReason": "Not established by the available job metadata. No conclusion about source correctness or the underlying scheduling cause is inferred."
+  },
+  "portableLogVerification": {
+    "XCTest": 682,
+    "SwiftTesting": 49,
+    "solverCases": 8,
+    "derivationCases": 7,
+    "precisionCases": 40,
+    "matrixCases": 16,
+    "status": "passed",
+    "note": "Actual completed original job logs were read during this continuation; counts are not inferred from a green status alone."
+  }
+}

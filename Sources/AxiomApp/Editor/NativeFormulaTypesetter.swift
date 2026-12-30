@@ -21,7 +21,7 @@ import SwiftMath
     }
 
     static func image(_ expression: MathExpression, fontSize: CGFloat,
-                      textColor: NSColor, inline: Bool = false) throws -> NSImage {
+                      textColor: NSColor, inline: Bool = false, customFunctions: Set<String> = []) throws -> NSImage {
         // Copy the cached font before setting the Unicode fallback so that
         // rendering one size cannot change another formula's font instance.
         guard let font = MTFontManager.manager.latinModernFont(withSize: fontSize)?.copy(withSize: fontSize) else {
@@ -30,7 +30,7 @@ import SwiftMath
         let systemFont = NSFont.systemFont(ofSize: fontSize)
         font.fallbackFont = CTFontCreateWithName(systemFont.fontName as CFString, fontSize, nil)
         MTLayoutConventions.current = .tex
-        let renderer = MTMathImage(latex: MathMarkup.latex(expression), fontSize: fontSize,
+        let renderer = MTMathImage(latex: MathMarkup.latex(expression, customFunctions: customFunctions, purpose: .presentation), fontSize: fontSize,
                                    textColor: textColor, labelMode: inline ? .text : .display,
                                    textAlignment: .left)
         renderer.font = font

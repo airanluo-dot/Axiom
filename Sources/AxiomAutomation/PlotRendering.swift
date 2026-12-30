@@ -505,7 +505,7 @@ public enum PlotRendering {
             let box: MathFormulaLayout
             do {
                 let expression = try mathematics.expression(source)
-                box = try fitted(MathTypesetting.layout(expression, fontSize: size))
+                box = try fitted(MathTypesetting.layout(expression, fontSize: size, customFunctions: mathematics.customFunctionNames(for: source)))
             } catch is CancellationError { throw CancellationError() }
             catch {
                 try text("[Formula shown as source: \(error.localizedDescription)]", size: 12)
@@ -528,7 +528,7 @@ public enum PlotRendering {
                 do {
                     let expression = try mathematics.expression(token.expression)
                     let size: CGFloat = kind == .displayedFormula ? 22 : bodySize
-                    let formula = try MathTypesetting.layout(expression, fontSize: size)
+                    let formula = try MathTypesetting.layout(expression, fontSize: size, customFunctions: mathematics.customFunctionNames(for: token.expression))
                     if kind == .value {
                         let evaluated: MathTypesettingContext.RenderedValue
                         if let cached = values[token.expression] { evaluated = cached }

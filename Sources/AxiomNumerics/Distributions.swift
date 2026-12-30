@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 
 /// Deterministic simulation generator; deliberately not a security primitive.
 public struct SimulationRandom: RandomNumberGenerator, Sendable {
@@ -440,40 +441,105 @@ public enum Distribution: Codable, Sendable, Equatable {
 
     public func summary() throws -> DistributionSummary {
         try validate()
-        let mean: Double?, variance: Double?
+        try Task.checkCancellation()
+        // These existing closed forms use the exact values of the supplied
+        // binary64 parameters. GMP retains intermediate range; MPFR performs
+        // the final rounding and takes sqrt before any variance is narrowed.
+        let mean: Rational?, variance: Rational?
         var notes: [String] = []
+        func exact(_ value: Double) throws -> Rational { try Rational(exactBinary64: value) }
         switch self {
-        case .normal(let location, let sd): mean = location; variance = sd * sd
+        case .normal(let location, let sd):
+            mean = try exact(location); let scale = try exact(sd); variance = scale * scale
         case .studentT(let degrees):
-            mean = degrees > 1 ? 0 : nil; variance = degrees > 2 ? degrees / (degrees - 2) : nil
+            let d = try exact(degrees)
+            mean = degrees > 1 ? 0 : nil; variance = degrees > 2 ? try d.divided(by: d - 2) : nil
             if degrees <= 1 { notes.append("Mean is undefined for degrees of freedom <= 1.") }
             if degrees <= 2 { notes.append("Variance is not finite for degrees of freedom <= 2.") }
         case .studentTLocationScale(let degrees, let location, let scale):
-            let base = try Distribution.studentT(degreesOfFreedom: degrees).summary()
-            mean = base.mean == nil ? nil : location; variance = base.variance.map { $0 * scale * scale }; notes = base.notes
-        case .chiSquared(let degrees): mean = degrees; variance = 2 * degrees
-        case .uniform(let a, let b): mean = a / 2 + b / 2; variance = pow(b - a, 2) / 12
-        case .binomial(let n, let p): mean = Double(n) * p; variance = Double(n) * p * (1 - p)
-        case .poisson(let rate): mean = rate; variance = rate
+            let d = try exact(degrees), s = try exact(scale)
+            mean = degrees > 1 ? try exact(location) : nil
+            variance = degrees > 2 ? try (d * s * s).divided(by: d - 2) : nil
+            if degrees <= 1 { notes.append("Mean is undefined for degrees of freedom <= 1.") }
+            if degrees <= 2 { notes.append("Variance is not finite for degrees of freedom <= 2.") }
+        case .chiSquared(let degrees): let d = try exact(degrees); mean = d; variance = 2 * d
+        case .uniform(let a, let b):
+            let lower = try exact(a), upper = try exact(b), width = upper - lower
+            mean = try (lower + upper).divided(by: 2); variance = try (width * width).divided(by: 12)
+        case .binomial(let n, let p):
+            let trials = Rational(Int64(n)), probability = try exact(p)
+            mean = trials * probability; variance = trials * probability * (1 - probability)
+        case .poisson(let rate): mean = try exact(rate); variance = mean
         case .geometric(let p):
-            mean = p > 0 ? (1 - p) / p : nil; variance = p > 0 ? (1 - p) / (p * p) : nil
+            let probability = try exact(p)
+            mean = p > 0 ? try (1 - probability).divided(by: probability) : nil
+            variance = p > 0 ? try (1 - probability).divided(by: probability * probability) : nil
             if p == 0 { notes.append("Zero success probability places all mass at infinity; no finite mean, median or variance.") }
-        case .exponential(let rate): mean = 1 / rate; variance = 1 / (rate * rate)
-        case .gamma(let shape, let scale): mean = shape * scale; variance = shape * scale * scale
-        case .beta(let a, let b): mean = a / (a + b); variance = a * b / (pow(a + b, 2) * (a + b + 1))
+        case .exponential(let rate):
+            let r = try exact(rate); mean = try Rational(1).divided(by: r)
+            variance = try Rational(1).divided(by: r * r)
+        case .gamma(let shape, let scale):
+            let k = try exact(shape), theta = try exact(scale)
+            mean = k * theta; variance = k * theta * theta
+        case .beta(let a, let b):
+            let alpha = try exact(a), beta = try exact(b), sum = alpha + beta
+            mean = try alpha.divided(by: sum)
+            variance = try (alpha * beta).divided(by: sum * sum * (sum + 1))
         case .f(let d1, let d2):
-            mean = d2 > 2 ? d2 / (d2 - 2) : nil
-            variance = d2 > 4 ? 2 * d2 * d2 * (d1 + d2 - 2) / (d1 * pow(d2 - 2, 2) * (d2 - 4)) : nil
+            let numeratorDF = try exact(d1), denominatorDF = try exact(d2), shifted = denominatorDF - 2
+            mean = d2 > 2 ? try denominatorDF.divided(by: shifted) : nil
+            variance = d2 > 4 ? try (2 * denominatorDF * denominatorDF * (numeratorDF + denominatorDF - 2))
+                .divided(by: numeratorDF * shifted * shifted * (denominatorDF - 4)) : nil
             if d2 <= 2 { notes.append("Mean is not finite for denominator degrees of freedom <= 2.") }
             if d2 <= 4 { notes.append("Variance is not finite for denominator degrees of freedom <= 4.") }
         case .discrete(let values, let weights):
+            // Arbitrary weighted data retain the existing accumulation path;
+            // this change is limited to bounded closed-form distribution moments.
             let total = weights.reduce(0,+), center = zip(values, weights).reduce(0) { $0 + $1.0 * ($1.1 / total) }
-            mean = center; variance = zip(values, weights).reduce(0) { $0 + pow($1.0 - center, 2) * ($1.1 / total) }
+            let spread = zip(values, weights).reduce(0) { $0 + pow($1.0 - center, 2) * ($1.1 / total) }
+            let finiteMean = center.isFinite ? center : nil, finiteVariance = spread.isFinite ? spread : nil
+            if finiteMean == nil || finiteVariance == nil { notes.append("A moment overflowed binary64 and is omitted.") }
+            return DistributionSummary(mean: finiteMean, median: try summaryMedian(), variance: finiteVariance,
+                                       standardDeviation: finiteVariance.map(sqrt), notes: notes)
         }
-        let finiteMean = mean.flatMap { $0.isFinite ? $0 : nil }, finiteVariance = variance.flatMap { $0.isFinite ? $0 : nil }
-        if mean != nil && finiteMean == nil || variance != nil && finiteVariance == nil { notes.append("A moment overflowed binary64 and is omitted.") }
-        return DistributionSummary(mean: finiteMean, median: try? quantile(0.5), variance: finiteVariance, standardDeviation: finiteVariance.map(sqrt), notes: notes)
+        let roundedMean = try roundedSummaryMoment(mean, name: "mean", notes: &notes)
+        let roundedVariance = try roundedSummaryMoment(variance, name: "variance", notes: &notes)
+        let deviation = try roundedSummaryMoment(variance, name: "standard deviation", squareRoot: true, notes: &notes)
+        return DistributionSummary(mean: roundedMean, median: try summaryMedian(), variance: roundedVariance,
+                                   standardDeviation: deviation, notes: notes)
     }
+
+    private func summaryMedian() throws -> Double? {
+        do { return try quantile(0.5) }
+        catch is CancellationError { throw CancellationError() }
+        catch { return nil }
+    }
+}
+
+private enum SummaryBinary64Range {
+    static let least = try! Rational(exactBinary64: Double.leastNonzeroMagnitude)
+    static let greatest = try! Rational(exactBinary64: Double.greatestFiniteMagnitude)
+    static let leastSquared = least * least
+    static let greatestSquared = greatest * greatest
+}
+
+private func roundedSummaryMoment(_ exact: Rational?, name: String, squareRoot: Bool = false,
+                                  notes: inout [String]) throws -> Double? {
+    guard let exact else { return nil }
+    if exact.isZero { return 0 }
+    guard !squareRoot || exact > 0 else { throw NumericsError.nonFiniteResult }
+    let magnitude = exact < 0 ? -exact : exact
+    let least = squareRoot ? SummaryBinary64Range.leastSquared : SummaryBinary64Range.least
+    let greatest = squareRoot ? SummaryBinary64Range.greatestSquared : SummaryBinary64Range.greatest
+    if magnitude < least {
+        notes.append("The nonzero \(name) is below binary64's smallest nonzero magnitude and is omitted.")
+        return nil
+    }
+    if magnitude > greatest {
+        notes.append("The finite \(name) exceeds binary64's largest finite magnitude and is omitted.")
+        return nil
+    }
+    return try exact.roundedBinary64(squareRoot: squareRoot)
 }
 
 public struct DistributionSummary: Codable, Sendable {

@@ -49,9 +49,10 @@ extension FormulaTree {
 
     /// Selected text becomes the first operand. With a caret, an empty
     /// structure is inserted exactly there; neighboring text is not consumed.
-    mutating func insertTemplate(_ kind: Kind, at selection: FormulaTextSelection?, wrapping selectedNode: UUID? = nil) throws -> FormulaNavigationTarget {
+    mutating func insertTemplate(_ kind: Kind, at selection: FormulaTextSelection?, wrapping selectedNode: UUID? = nil,
+                                customFunctions: Set<String> = []) throws -> FormulaNavigationTarget {
         if let selectedNode {
-            guard node(id: selectedNode) != nil, let focus = wrap(id: selectedNode, kind: kind) else { throw FormulaEditError.staleSelection }
+            guard node(id: selectedNode) != nil, let focus = wrap(id: selectedNode, kind: kind, customFunctions: customFunctions) else { throw FormulaEditError.staleSelection }
             return FormulaNavigationTarget(id: focus, caret: .start)
         }
         let insertion: FormulaTextSelection
@@ -62,7 +63,7 @@ extension FormulaTree {
         }
         guard let current = node(id: insertion.id), current.kind == .atom else { throw FormulaEditError.staleSelection }
         let range = try Self.characterRange(insertion.range, in: current.text)
-        var template = FormulaTree.template(kind)
+        var template = FormulaTree.template(kind, customFunctions: customFunctions)
         let selected = String(current.text[range])
         if !selected.isEmpty {
             switch kind {

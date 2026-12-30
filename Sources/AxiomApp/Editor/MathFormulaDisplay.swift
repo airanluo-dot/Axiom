@@ -11,17 +11,18 @@ struct MathFormulaDisplay: View {
     var expression: MathExpression
     var size: CGFloat = 18
     var inline = false
+    var customFunctions: Set<String> = []
 
     var body: some View {
         Group {
             if let image = try? NativeFormulaTypesetter.image(expression, fontSize: size,
                                                               textColor: colorScheme == .dark ? .white : .black,
-                                                              inline: inline) {
+                                                              inline: inline, customFunctions: customFunctions) {
                 Image(nsImage: image).renderingMode(.original).fixedSize()
             } else {
                 // Preserve the established native representation for notation
                 // the external renderer does not support. Never alter source.
-                FallbackMathFormulaDisplay(expression: expression, size: size)
+                FallbackMathFormulaDisplay(expression: expression, size: size, customFunctions: customFunctions)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -33,6 +34,8 @@ private struct FallbackMathFormulaDisplay: View {
     var expression: MathExpression
     var size: CGFloat = 18
     var depth = 0
+    var customFunctions: Set<String> = []
+    var forceBuiltin = false
 
     var body: some View { rendered }
     private var rendered: AnyView {
@@ -80,6 +83,11 @@ private struct FallbackMathFormulaDisplay: View {
                 childView(right, grouped: needsGrouping(right, relativeTo: op, right: true))
             })
         case .call(let name, let arguments):
+            if name == "builtin", let first = arguments.first, case .symbol(let standard) = first,
+               ["sqrt", "matrix"].contains(standard) {
+                return AnyView(FallbackMathFormulaDisplay(expression: .call(standard, Array(arguments.dropFirst())), size: size,
+                                                          depth: depth, customFunctions: customFunctions, forceBuiltin: true))
+            }
             if name == "point", arguments.count == 2 || arguments.count == 3 {
                 return AnyView(HStack(spacing: 2) { text("("); argumentList(arguments); text(")") })
             }
@@ -90,7 +98,7 @@ private struct FallbackMathFormulaDisplay: View {
                     if arguments.count > 2 { text("("); argumentList(Array(arguments.dropFirst(2))); text(")") }
                 })
             }
-            if name == "matrix", arguments.count == 1, let rows = matrixRows(arguments[0]) {
+            if name == "matrix", (forceBuiltin || !customFunctions.contains(name)), arguments.count == 1, let rows = matrixRows(arguments[0]) {
                 return AnyView(HStack(spacing: 4) {
                     MatrixBracket(left: true).stroke(lineWidth: 1).frame(width: 5)
                     Grid(horizontalSpacing: 12, verticalSpacing: 6) {
@@ -101,7 +109,7 @@ private struct FallbackMathFormulaDisplay: View {
                     MatrixBracket(left: false).stroke(lineWidth: 1).frame(width: 5)
                 }.fixedSize())
             }
-            if name == "sqrt", arguments.count == 1 {
+            if name == "sqrt", (forceBuiltin || !customFunctions.contains(name)), arguments.count == 1 {
                 return AnyView(HStack(spacing: 0) {
                     text("√", scale: 1.35)
                     VStack(spacing: 1) {
@@ -111,8 +119,8 @@ private struct FallbackMathFormulaDisplay: View {
                 })
             }
             return AnyView(HStack(spacing: 2) {
-                text(name); text("(")
-                argumentList(arguments)
+                text(forceBuiltin ? "builtin" : name); text("(")
+                argumentList(forceBuiltin ? [MathExpression.symbol(name)] + arguments : arguments)
                 text(")")
             })
         case .list(let values):
@@ -148,7 +156,7 @@ private struct FallbackMathFormulaDisplay: View {
     private func childView(_ value: MathExpression, scale: CGFloat = 1, grouped: Bool = false) -> some View {
         HStack(spacing: 1) {
             if grouped { text("(") }
-            FallbackMathFormulaDisplay(expression: value, size: size * scale, depth: depth + 1)
+            FallbackMathFormulaDisplay(expression: value, size: size * scale, depth: depth + 1, customFunctions: customFunctions)
             if grouped { text(")") }
         }
     }

@@ -1,5 +1,11 @@
 # Recognition evidence and remaining native blocker
 
+Selected original Build 45 XML, image/stroke inputs and raw recognition
+responses are retained in `Evidence/Native-Build45-Fixtures.zip`, with member
+hashes in `Evidence/Native-Build45-Fixtures.json`. Each member was checked
+byte-for-byte against artifact `18278527208`; this preserves evidence beyond
+Actions retention without creating a new recognition result.
+
 This record keeps recognition failures distinct from implementation claims.
 The source uses the operating system's offline engines; it contains no supplied
 fixture transcript, lower-quality replacement disguised as accurate recognition,

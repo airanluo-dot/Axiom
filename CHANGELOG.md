@@ -46,6 +46,16 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   fixed or linked expressions, explicit angle units and preserved edit drafts.
 - Corrected the custom document type's App Intents input filter after actual
   Xcode metadata extraction rejected it; packaged verification remains pending.
+- Preserved user-function identity throughout literal mathematical input, native
+  formula display, structural edits and editable LaTeX/MathML interchange. Native
+  presentation no longer turns a named user function into a standard radical.
+- Reused GMP/MPFR for closed-form distribution moments with independent output
+  ranges and standard deviation computed before variance narrowing. Added native
+  high-precision inverse hyperbolic functions while retaining original domains.
+- Queued accepted import batches during active work and routed namespaced XML-only
+  MathML clipboard data through the existing strict importer.
+- Preserved full executable references, test XML/logs, actual format exports and
+  earlier native recognition/rendering fixtures in durable repository archives.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

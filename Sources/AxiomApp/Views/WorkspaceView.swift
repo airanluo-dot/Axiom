@@ -22,6 +22,8 @@ struct WorkspaceView: View {
     @State private var message: AxiomMessage?
     @State private var importing = false
     @State private var importTask: Task<Void, Never>?
+    @State private var importQueue = NativeImportQueue()
+    @State private var importCancellationRequested = false
     @State private var openingImportedDocument = false
     @State private var timerBlockID: UUID?
     @State private var timerToken: UUID?
@@ -81,7 +83,7 @@ struct WorkspaceView: View {
         } message: {
             Text("磁盘内容与当前未保存的编辑不同。选择要保留的版本；加载外部版本后仍可使用撤销恢复当前编辑。")
         }
-        .dropDestination(for: URL.self) { urls, _ in importURLs(urls); return !urls.isEmpty }
+        .dropDestination(for: URL.self) { urls, _ in importURLs(urls) }
         .task(id: document.workspace.revision) { await evaluate() }
         .task(id: evaluationToken) { await evaluate() }
         .task(id: timerToken) { await runActionTimer() }
@@ -92,7 +94,7 @@ struct WorkspaceView: View {
         }
         .onDisappear {
             stopActionTimer(); stopSliderAnimation()
-            if !openingImportedDocument { importTask?.cancel() }
+            if !openingImportedDocument { cancelImports() }
         }
         .onChange(of: workspace.blocks.map(\.id)) { _, ids in
             if let selectedID, !ids.contains(selectedID) { self.selectedID = ids.first }
@@ -138,18 +140,31 @@ struct WorkspaceView: View {
         .listStyle(.sidebar)
         .navigationSplitViewColumnWidth(min: 200, ideal: 260, max: 350)
         .safeAreaInset(edge: .bottom) {
-            HStack {
-                Text("\(workspace.blocks.count) 个内容块").font(.caption).foregroundStyle(.secondary)
-                Spacer()
+            VStack(alignment: .leading, spacing: 8) {
                 if importing {
-                    ProgressView().controlSize(.small)
-                    Button("取消导入") { importTask?.cancel() }.controlSize(.small)
-                }
-                Menu {
-                    ForEach(BlockKind.allCases, id: \.rawValue) { kind in
-                        Button(kind.displayName, systemImage: kind.symbol) { insertBlock(kind) }
+                    HStack {
+                        ProgressView().controlSize(.small).accessibilityLabel("文件导入")
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(importCancellationRequested ? "正在取消当前导入" : "正在导入")
+                            if importQueue.waitingFileCount > 0 {
+                                Text("另有 \(importQueue.waitingFileCount) 个文件排队").foregroundStyle(.secondary)
+                            }
+                        }
+                        .font(.caption)
+                        Spacer()
+                        Button("取消导入", action: cancelImports).controlSize(.small)
+                            .help("取消当前导入并清空等待队列；已完成的导入会保留。")
                     }
-                } label: { Image(systemName: "plus") }.menuStyle(.borderlessButton).fixedSize()
+                }
+                HStack {
+                    Text("\(workspace.blocks.count) 个内容块").font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                    Menu {
+                        ForEach(BlockKind.allCases, id: \.rawValue) { kind in
+                            Button(kind.displayName, systemImage: kind.symbol) { insertBlock(kind) }
+                        }
+                    } label: { Image(systemName: "plus") }.menuStyle(.borderlessButton).fixedSize()
+                }
             }
             .padding(12)
         }
@@ -551,7 +566,10 @@ struct WorkspaceView: View {
     }
 
     private func chooseImportFiles() {
-        guard !importing else { return }
+        guard !importing else {
+            message = AxiomMessage(title: "导入进行中", detail: "文件选择器将在当前导入完成后可用。继续拖入的文件会按顺序排队；取消导入会同时清空等待队列。")
+            return
+        }
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
@@ -559,64 +577,35 @@ struct WorkspaceView: View {
         panel.begin { response in if response == .OK { importURLs(panel.urls) } }
     }
 
-    private func importURLs(_ urls: [URL]) {
-        guard !urls.isEmpty, !importing else { return }
+    @discardableResult private func importURLs(_ urls: [URL]) -> Bool {
+        guard importQueue.enqueue(urls) else { return false }
+        startQueuedImports()
+        return true
+    }
+
+    private func cancelImports() {
+        importQueue.cancelWaiting()
+        importCancellationRequested = importing
+        importTask?.cancel()
+    }
+
+    private func startQueuedImports() {
+        guard !importing, importQueue.hasWaitingBatches else { return }
         importing = true
-        let initialRevision = workspace.revision
-        let canReplaceEmpty = urls.count == 1 && document.configuration.fileURL == nil && workspace.blocks.isEmpty && workspace.variables.isEmpty
+        importCancellationRequested = false
         importTask = Task {
-            defer { importing = false; importTask = nil }
-            var items: [(url: URL, kind: NativeImportKind, workspace: WorkspaceDocument)] = []
+            defer {
+                importing = false
+                importCancellationRequested = false
+                importTask = nil
+                // A drop arriving after cancellation is a new explicit request.
+                // Let the old task finish before starting that request.
+                startQueuedImports()
+            }
             var failures: [String] = []
-            for url in urls {
-                if Task.isCancelled { break }
-                let access = url.startAccessingSecurityScopedResource()
-                defer { if access { url.stopAccessingSecurityScopedResource() } }
-                do {
-                    let worker = Task.detached(priority: .userInitiated) {
-                        try Task.checkCancellation()
-                        return try NativeWorkspaceImport.read(url)
-                    }
-                    let imported = try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
-                    try Task.checkCancellation()
-                    items.append((url, imported.kind, imported.workspace))
-                } catch is CancellationError { break }
-                catch { failures.append("\(url.lastPathComponent)：\(error.localizedDescription)") }
-            }
-            let content = items.filter { $0.kind == .content }.map(\.workspace)
-            // Commit insertable content before opening other windows. The system may
-            // reuse an untouched untitled window when opening a native document.
-            if !content.isEmpty, !Task.isCancelled {
-                do {
-                    var changed = workspace
-                    let previousCount = changed.blocks.count
-                    let column = min(selectedBlock?.column ?? 0, (workspace.settings.notebookColumns ?? 1) - 1)
-                    for imported in content { changed = try NativeWorkspaceImport.insertingContent(imported, into: changed, column: column) }
-                    document.change("导入表格与图片", undoManager: undoManager) { $0 = changed }
-                    selectedID = changed.blocks.dropFirst(previousCount).first?.id
-                    presentation = "notebook"
-                } catch { failures.append(error.localizedDescription) }
-            }
-            for item in items where item.kind != .content {
-                if Task.isCancelled { break }
-                let access = item.url.startAccessingSecurityScopedResource()
-                defer { if access { item.url.stopAccessingSecurityScopedResource() } }
-                do {
-                    if item.kind == .nativeDocument {
-                        do { try await openImportedDocument(at: item.url) }
-                        catch {
-                            try Task.checkCancellation()
-                            try await openImportedCopy(item.workspace, from: item.url, reason: "系统未能直接打开此文件。可以将完整内容保存为 Axiom 副本后打开；原文件不会被修改。")
-                        }
-                    } else if canReplaceEmpty, workspace.revision == initialRevision, document.configuration.fileURL == nil {
-                        document.change("导入完整数学文档", undoManager: undoManager) { $0 = item.workspace }
-                        selectedID = item.workspace.blocks.first?.id
-                        presentation = "notebook"
-                    } else {
-                        try await openImportedCopy(item.workspace, from: item.url, reason: "将完整工作区转换为独立 Axiom 文档，保留变量、角度、精度、分栏和所有内容。")
-                    }
-                } catch is CancellationError { break }
-                catch { failures.append("\(item.url.lastPathComponent)：\(error.localizedDescription)") }
+            while !Task.isCancelled, let batch = importQueue.beginNext() {
+                failures.append(contentsOf: await importBatch(batch.urls))
+                importQueue.finish(batch.id)
             }
             if !failures.isEmpty {
                 let alert = NSAlert()
@@ -627,6 +616,64 @@ struct WorkspaceView: View {
                 else { _ = alert.runModal() }
             }
         }
+    }
+
+    private func importBatch(_ urls: [URL]) async -> [String] {
+        let initialRevision = workspace.revision
+        let canReplaceEmpty = urls.count == 1 && document.configuration.fileURL == nil && workspace.blocks.isEmpty && workspace.variables.isEmpty
+        var items: [(url: URL, kind: NativeImportKind, workspace: WorkspaceDocument)] = []
+        var failures: [String] = []
+        for url in urls {
+            if Task.isCancelled { break }
+            let access = url.startAccessingSecurityScopedResource()
+            defer { if access { url.stopAccessingSecurityScopedResource() } }
+            do {
+                let worker = Task.detached(priority: .userInitiated) {
+                    try Task.checkCancellation()
+                    return try NativeWorkspaceImport.read(url)
+                }
+                let imported = try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
+                try Task.checkCancellation()
+                items.append((url, imported.kind, imported.workspace))
+            } catch is CancellationError { break }
+            catch { failures.append("\(url.lastPathComponent)：\(error.localizedDescription)") }
+        }
+        let content = items.filter { $0.kind == .content }.map(\.workspace)
+        // Commit insertable content before opening other windows. The system may
+        // reuse an untouched untitled window when opening a native document.
+        if !content.isEmpty, !Task.isCancelled {
+            do {
+                var changed = workspace
+                let previousCount = changed.blocks.count
+                let column = min(selectedBlock?.column ?? 0, (workspace.settings.notebookColumns ?? 1) - 1)
+                for imported in content { changed = try NativeWorkspaceImport.insertingContent(imported, into: changed, column: column) }
+                document.change("导入表格与图片", undoManager: undoManager) { $0 = changed }
+                selectedID = changed.blocks.dropFirst(previousCount).first?.id
+                presentation = "notebook"
+            } catch { failures.append(error.localizedDescription) }
+        }
+        for item in items where item.kind != .content {
+            if Task.isCancelled { break }
+            let access = item.url.startAccessingSecurityScopedResource()
+            defer { if access { item.url.stopAccessingSecurityScopedResource() } }
+            do {
+                if item.kind == .nativeDocument {
+                    do { try await openImportedDocument(at: item.url) }
+                    catch {
+                        try Task.checkCancellation()
+                        try await openImportedCopy(item.workspace, from: item.url, reason: "系统未能直接打开此文件。可以将完整内容保存为 Axiom 副本后打开；原文件不会被修改。")
+                    }
+                } else if canReplaceEmpty, workspace.revision == initialRevision, document.configuration.fileURL == nil {
+                    document.change("导入完整数学文档", undoManager: undoManager) { $0 = item.workspace }
+                    selectedID = item.workspace.blocks.first?.id
+                    presentation = "notebook"
+                } else {
+                    try await openImportedCopy(item.workspace, from: item.url, reason: "将完整工作区转换为独立 Axiom 文档，保留变量、角度、精度、分栏和所有内容。")
+                }
+            } catch is CancellationError { break }
+            catch { failures.append("\(item.url.lastPathComponent)：\(error.localizedDescription)") }
+        }
+        return failures
     }
 
     private func openImportedDocument(at url: URL) async throws {

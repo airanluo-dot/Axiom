@@ -8,9 +8,19 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
     var kind: Kind
     var text = ""
     var children: [FormulaTree] = []
+    /// Structured notation must retain its original dispatch identity when a
+    /// document defines a function with the same name as a standard operation.
+    var functionName: String? = nil
+    var isBuiltinCall = false
 
     static func atom(_ text: String = "") -> FormulaTree { FormulaTree(kind: .atom, text: text) }
-    static func template(_ kind: Kind) -> FormulaTree {
+    static func template(_ kind: Kind, customFunctions: Set<String> = []) -> FormulaTree {
+        let function = [Kind.root: "sqrt", .indexedRoot: "root", .matrix: "matrix"][kind]
+        var result = unqualifiedTemplate(kind)
+        result.isBuiltinCall = function.map(customFunctions.contains) ?? false
+        return result
+    }
+    private static func unqualifiedTemplate(_ kind: Kind) -> FormulaTree {
         switch kind {
         case .atom: return .atom()
         case .row: return FormulaTree(kind: .row, children: [.atom(), .atom()])
@@ -26,16 +36,19 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
         case .atom: return text
         case .row: return children.map(\.source).joined()
         case .fraction: return "((\(child(0)))/(\(child(1))))"
-        case .root: return "sqrt(\(child(0)))"
-        case .indexedRoot: return "root(\(child(0)),\(child(1)))"
+        case .root: return call(functionName ?? "sqrt", [child(0)])
+        case .indexedRoot: return call(functionName ?? "root", [child(0), child(1)])
         case .power: return "((\(child(0)))^(\(child(1))))"
         case .subscripted: return "{\(child(0))}_{\(child(1))}"
-        case .matrix: return "matrix([" + children.map { "[" + $0.children.map(\.source).joined(separator: ",") + "]" }.joined(separator: ",") + "])"
+        case .matrix: return call("matrix", ["[" + children.map { "[" + $0.children.map(\.source).joined(separator: ",") + "]" }.joined(separator: ",") + "]"])
         case .cases: return "{" + children.map { $0.children.count == 1 ? $0.child(0) : "\($0.child(1)):\($0.child(0))" }.joined(separator: ",") + "}"
         }
     }
 
     private func child(_ index: Int) -> String { children.indices.contains(index) ? children[index].source : "" }
+    private func call(_ name: String, _ arguments: [String]) -> String {
+        (isBuiltinCall ? "builtin(\(name)," : "\(name)(") + arguments.joined(separator: ",") + ")"
+    }
 
     mutating func replace(id: UUID?, with replacement: FormulaTree) -> Bool {
         if id == self.id || id == nil {
@@ -55,10 +68,10 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
     }
 
     /// Inserting a structure retains the current operand instead of deleting its contents.
-    mutating func wrap(id target: UUID?, kind: Kind) -> UUID? {
+    mutating func wrap(id target: UUID?, kind: Kind, customFunctions: Set<String> = []) -> UUID? {
         if target == nil || target == id {
             let previous = self
-            self = .template(kind)
+            self = .template(kind, customFunctions: customFunctions)
             if !previous.source.isEmpty {
                 switch kind {
                 case .atom: self = previous
@@ -69,15 +82,16 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
             return firstEmptyAtomID ?? firstAtomID
         }
         for index in children.indices {
-            if let focus = children[index].wrap(id: target, kind: kind) { return focus }
+            if let focus = children[index].wrap(id: target, kind: kind, customFunctions: customFunctions) { return focus }
         }
         return nil
     }
 
     /// The layout parser only restructures written notation. It never resolves
     /// function calls or evaluates a value, and unsupported text stays intact.
-    static func fromSource(_ source: String, knownFunctions: Set<String> = MathEngine.builtinFunctionNames) -> FormulaTree {
-        FormulaPresentationParser.parse(source, knownFunctions: knownFunctions)
+    static func fromSource(_ source: String, knownFunctions: Set<String> = MathEngine.builtinFunctionNames,
+                           customFunctions: Set<String> = []) -> FormulaTree {
+        FormulaPresentationParser.parse(source, knownFunctions: knownFunctions, customFunctions: customFunctions)
     }
 
     /// Blank edge slots let the caret leave a complete fraction/matrix/root

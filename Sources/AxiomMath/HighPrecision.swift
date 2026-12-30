@@ -272,6 +272,9 @@ private final class DecimalEvaluator {
                 let result = try arithmetic.elementary(operation, x)
                 return engine.angleMode == .degrees ? try arithmetic.divide(arithmetic.multiplyInteger(result, 180), pi()) : result
             case "sinh", "cosh", "tanh": return try arithmetic.elementary(name, x)
+            case "asinh", "arcsinh": return try arithmetic.elementary("asinh", x)
+            case "acosh", "arccosh": return try arithmetic.elementary("acosh", x)
+            case "atanh", "arctanh": return try arithmetic.elementary("atanh", x)
             case "degrees": return try arithmetic.divide(arithmetic.multiplyInteger(x, 180), pi())
             case "radians": return try arithmetic.divideInteger(arithmetic.multiply(x, pi()), 180)
             case "floor", "ceil", "trunc", "round": return try arithmetic.rounded(x, operation: name)

@@ -219,13 +219,15 @@ final class DecimalArithmetic {
             }
             if operation == "log" && exact <= 0 { throw MathError.domain("High-precision real logarithm requires x > 0") }
             if ["asin", "acos"].contains(operation) && (exact < -1 || exact > 1) { throw MathError.domain("Inverse sine/cosine requires x in [-1,1]") }
+            if operation == "acosh" && exact < 1 { throw MathError.domain("Inverse hyperbolic cosine requires x >= 1") }
+            if operation == "atanh" && (exact <= -1 || exact >= 1) { throw MathError.domain("Inverse hyperbolic tangent requires -1 < x < 1") }
             if exact.isZero {
-                if ["sin", "atan", "asin", "sinh", "tanh", "sqrt"].contains(operation) { return zero }
+                if ["sin", "atan", "asin", "sinh", "tanh", "asinh", "atanh", "sqrt"].contains(operation) { return zero }
                 if ["cos", "exp", "cosh"].contains(operation) { return one }
                 if operation == "acos" { return try divideInteger(pi(), 2) }
             }
             if exact == 1 {
-                if operation == "log" || operation == "acos" { return zero }
+                if operation == "log" || operation == "acos" || operation == "acosh" { return zero }
                 if operation == "asin" { return try divideInteger(pi(), 2) }
                 if operation == "atan" { return try divideInteger(pi(), 4) }
             }

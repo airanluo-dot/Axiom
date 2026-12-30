@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-30T22:07:05.165020+00:00",
+  "sourceCommit": "68e4ce37793ac4611a960d98408f964575393432",
+  "sourceState": "Build 47 implementation working tree based on the recorded commit; the source fingerprint identifies all verified Sources/Tests/scripts/fixtures/workflows. Exact implementation commit is added in the next development checkpoint.",
+  "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "version": {
+    "build": "47",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": {
+    "axiom": "c1f6fda727dbae2ed18f6ae9a58baafdecc5c0cbc6e63aaefbc2cb519ec9c5cc",
+    "axiom-mcp": "7305afbed4f289522707d49635a5867eb53d998ab1414d1ca77b544b6b54725d"
+  },
+  "XCTest": {
+    "tests": 717,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 52.877740534000004
+  },
+  "SwiftTesting": {
+    "tests": 49,
+    "failures": 0,
+    "evidence": "artifacts/continuation/build47-full-tests.log"
+  },
+  "targetedXCTest": {
+    "tests": 74,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 1.6051480740000004
+  },
+  "references": {
+    "protocol": {
+      "archivePath": "artifacts/protocol/InterfaceResults.json",
+      "SHA256": "e55035fcaf923b70c36a4915bc67b067fdf4eedcfc314cab131bd3eb4036634c",
+      "solverCases": 8,
+      "derivationCases": 7,
+      "otherProtocolChecksPassed": true
+    },
+    "precision": {
+      "archivePath": "artifacts/precision/BoundaryReferenceResults.json",
+      "SHA256": "4cabbd31844e1da613c47179df0509d504d5cf40f55122e68a3fe47856835cf7",
+      "caseCount": 57,
+      "cliPassed": 57,
+      "mcpPassed": 57,
+      "fixture": "Docs/ValidationCases/HighPrecisionCancellation.json",
+      "fixtureSHA256": "046a3b45f2e48744f22883146614388d19c64ad220ef38d8f1c70201c477aa0d"
+    },
+    "matrix": {
+      "archivePath": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "SHA256": "bfc341a1e3eeaabb60082e768c4d49c15f821a56fa7ae4a5ed72f1f5890e368b",
+      "caseCount": 16,
+      "cliPassed": 16,
+      "mcpPassed": 16,
+      "fixture": "Docs/ValidationCases/LinearAlgebraScaling.json",
+      "fixtureSHA256": "f98c7522aa596d9f76921caa6c6c48b5e910fee00a518165a978fde1709ecd48"
+    },
+    "moments": {
+      "archivePath": "artifacts/distribution-moments/MomentReferenceResults.json",
+      "SHA256": "8106f71f4cb90f2d3136d8b632e24c421fb6e7067d4b7f947ca301e88b68c140",
+      "caseCount": 30,
+      "cliPassed": 30,
+      "mcpPassed": 30,
+      "fixture": "Docs/ValidationCases/DistributionMomentScaling.json",
+      "fixtureSHA256": "1ff5ec0753549ea3a1282b1d44d4538f3a255355bd04eae5abdae3bb9de8ff9e"
+    },
+    "formula": {
+      "archivePath": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "SHA256": "f916a28a29e0cdf6b5ff08d57fa774df71c42c8c26317eaa381b82bdb522b31a",
+      "caseCount": 10,
+      "cliPassed": 10,
+      "mcpPassed": 10,
+      "fixture": "Docs/ValidationCases/FormulaFunctionContext.json",
+      "fixtureSHA256": "058014363401fe0307ab8b0890f8d133ff24f1e7954ff40d1b8d50fcb60d8ca3"
+    }
+  },
+  "nativeABI": {
+    "record": "Docs/Evidence/NativeMathExtensions-ABI.json",
+    "SHA256": "340d477f8e085462d7e04b1745dc13645e3cac45dcc81202edd5a886d3a0f858",
+    "integer": 629,
+    "elementary": 15,
+    "polynomial": 6,
+    "interval": 21,
+    "rationalConversion": 34
+  },
+  "archive": {
+    "path": "Docs/Evidence/Build47-Validation.zip",
+    "bytes": 328901,
+    "SHA256": "1939180f471df6fcdf3f49b9e42f97132227543bec9ae59e624dc9fa5301f93f",
+    "members": [
+      {
+        "path": "Docs/Evidence/NativeMathExtensions-ABI.json",
+        "bytes": 2063,
+        "SHA256": "340d477f8e085462d7e04b1745dc13645e3cac45dcc81202edd5a886d3a0f858"
+      },
+      {
+        "path": "artifacts/continuation/build47-formula-schema-failure.json",
+        "bytes": 1956127,
+        "SHA256": "505c62219060328a7f4077688c84e42b1ee99d89eeaff6028e3cb61d88d07381"
+      },
+      {
+        "path": "artifacts/continuation/build47-full-tests.log",
+        "bytes": 92686,
+        "SHA256": "a541fe39683ea794f43708fa1c778173b7b2b5a84cb2e8b9fb5cd9c509290c79"
+      },
+      {
+        "path": "artifacts/continuation/build47-full-tests.xml",
+        "bytes": 114400,
+        "SHA256": "7924453532d669635515748e6db1cefe9370d78b475278d3bbce59c6026d6e72"
+      },
+      {
+        "path": "artifacts/continuation/build47-missing-dependency-failure.log",
+        "bytes": 1085,
+        "SHA256": "879bfc1383a85cd953c275041145df5a8e073b0178d3b4a15f54b4772fccf5cd"
+      },
+      {
+        "path": "artifacts/continuation/build47-module-tests.log",
+        "bytes": 10142,
+        "SHA256": "102205dee309ef782a59b701f0601a520983334ff8fb6a21b699ba80cd1bf81d"
+      },
+      {
+        "path": "artifacts/continuation/build47-module-tests.xml",
+        "bytes": 12218,
+        "SHA256": "8827c90b84dec73d219768ae034eb388b041e9a660665333cefaea8dc275e1d1"
+      },
+      {
+        "path": "artifacts/continuation/build47-numerics-build.log",
+        "bytes": 939,
+        "SHA256": "3509aca4415c8447d5731b864f4700ea323642433bd38e82efe46131559fe83a"
+      },
+      {
+        "path": "artifacts/continuation/build47-protocol-before-harness-correction.log",
+        "bytes": 1785,
+        "SHA256": "8a0ff5cc97a3b9a9c04e8945f7af6d66271f7fe4b9a522fd42e0fe66ed16b2f8"
+      },
+      {
+        "path": "artifacts/continuation/build47-protocol-references.log",
+        "bytes": 1242,
+        "SHA256": "7a5bb2ccfa88a0e93940dd268aa0f1affa0d7aa8d9242953d6ee32de646a8c3f"
+      },
+      {
+        "path": "artifacts/continuation/build47-test-serialization-failure.log",
+        "bytes": 131400,
+        "SHA256": "6c484b489fc37f4f446f8bbec693801a5d1410117283c98021bab46fa7c7592b"
+      },
+      {
+        "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+        "bytes": 45034,
+        "SHA256": "8106f71f4cb90f2d3136d8b632e24c421fb6e7067d4b7f947ca301e88b68c140"
+      },
+      {
+        "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+        "bytes": 1945150,
+        "SHA256": "f916a28a29e0cdf6b5ff08d57fa774df71c42c8c26317eaa381b82bdb522b31a"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/absolute-notation-binding.mathml",
+        "bytes": 4043,
+        "SHA256": "34374e16b8798428a6312ebb3439065d12572482396568ce22c4c19793f9968e"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/absolute-notation-binding.tex",
+        "bytes": 3004,
+        "SHA256": "8698c52e55ec5b0869096bfa6715ff6c9f6e51cd8b1f0141d894ea42d8a65ac3"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/indexed-tex-root.mathml",
+        "bytes": 3927,
+        "SHA256": "ed19b4a9cc388644d6376f618978442d875e97403236a5b70807ed170ddb9091"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/indexed-tex-root.tex",
+        "bytes": 2887,
+        "SHA256": "04f712a82dc8ff8b1866e11921c25b140f737ec2e770116c2de5f8dc23ae0187"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/matrix-notation.mathml",
+        "bytes": 4027,
+        "SHA256": "694a62be89236e90086c58bfb4de9b056798eb0112c19947be1b4dc90ff8d71b"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/matrix-notation.tex",
+        "bytes": 2962,
+        "SHA256": "a9a7dda24338a28bd689ff06f50b1f9b6857d58cd7aa266b00d94f0054676c2b"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/named-matrix.mathml",
+        "bytes": 3977,
+        "SHA256": "d1832c73b176c1113e42ab918cc00d1e237d3fc06a9e7ca9ae136decc347175c"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/named-matrix.tex",
+        "bytes": 2925,
+        "SHA256": "e44a27e87b6c0838c8a09a0946c598ad1abe79c1b56579c82697d29ef3db8881"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/named-sqrt.mathml",
+        "bytes": 3890,
+        "SHA256": "b1b2e7ae47b4d256ab670a9d012ee05f69204729b43c251e7cb693ddaf67bf79"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/named-sqrt.tex",
+        "bytes": 2860,
+        "SHA256": "34b0ee6b915f39a3795bcfbea0679973721e3328dcc6790bf531728e16934cc4"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/nested-builtin-user-call.mathml",
+        "bytes": 3962,
+        "SHA256": "f1d8b29526310b228eadfa620893b240dbb9c8a79f01642390782c90d3a767b1"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/nested-builtin-user-call.tex",
+        "bytes": 2942,
+        "SHA256": "4e6cd12035277bce964c73f16ec6ddf6005852bd064e91713c18f8649fad90ac"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/root-alias-binding.mathml",
+        "bytes": 4159,
+        "SHA256": "40beac98117f3b290e47b4dfe5a719ebf6e0b03bc638b6a564e6eb359ffb0076"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/cli/root-alias-binding.tex",
+        "bytes": 3077,
+        "SHA256": "7bc518992e64aa8a347db34ea9e4d2d1edcd5b00f1dd99443b3e4c212693af53"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/absolute-notation-binding.mathml",
+        "bytes": 4043,
+        "SHA256": "34374e16b8798428a6312ebb3439065d12572482396568ce22c4c19793f9968e"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/absolute-notation-binding.tex",
+        "bytes": 3004,
+        "SHA256": "8698c52e55ec5b0869096bfa6715ff6c9f6e51cd8b1f0141d894ea42d8a65ac3"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/indexed-tex-root.mathml",
+        "bytes": 3927,
+        "SHA256": "ed19b4a9cc388644d6376f618978442d875e97403236a5b70807ed170ddb9091"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/indexed-tex-root.tex",
+        "bytes": 2887,
+        "SHA256": "04f712a82dc8ff8b1866e11921c25b140f737ec2e770116c2de5f8dc23ae0187"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/matrix-notation.mathml",
+        "bytes": 4027,
+        "SHA256": "694a62be89236e90086c58bfb4de9b056798eb0112c19947be1b4dc90ff8d71b"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/matrix-notation.tex",
+        "bytes": 2962,
+        "SHA256": "a9a7dda24338a28bd689ff06f50b1f9b6857d58cd7aa266b00d94f0054676c2b"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/named-matrix.mathml",
+        "bytes": 3977,
+        "SHA256": "d1832c73b176c1113e42ab918cc00d1e237d3fc06a9e7ca9ae136decc347175c"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/named-matrix.tex",
+        "bytes": 2925,
+        "SHA256": "e44a27e87b6c0838c8a09a0946c598ad1abe79c1b56579c82697d29ef3db8881"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/named-sqrt.mathml",
+        "bytes": 3890,
+        "SHA256": "b1b2e7ae47b4d256ab670a9d012ee05f69204729b43c251e7cb693ddaf67bf79"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/named-sqrt.tex",
+        "bytes": 2860,
+        "SHA256": "34b0ee6b915f39a3795bcfbea0679973721e3328dcc6790bf531728e16934cc4"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/nested-builtin-user-call.mathml",
+        "bytes": 3962,
+        "SHA256": "f1d8b29526310b228eadfa620893b240dbb9c8a79f01642390782c90d3a767b1"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/nested-builtin-user-call.tex",
+        "bytes": 2942,
+        "SHA256": "4e6cd12035277bce964c73f16ec6ddf6005852bd064e91713c18f8649fad90ac"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/root-alias-binding.mathml",
+        "bytes": 4159,
+        "SHA256": "40beac98117f3b290e47b4dfe5a719ebf6e0b03bc638b6a564e6eb359ffb0076"
+      },
+      {
+        "path": "artifacts/formula-context/runs/d372465f403f4df8b25ee4ba9af2680d/mcp/root-alias-binding.tex",
+        "bytes": 3077,
+        "SHA256": "7bc518992e64aa8a347db34ea9e4d2d1edcd5b00f1dd99443b3e4c212693af53"
+      },
+      {
+        "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+        "bytes": 26585,
+        "SHA256": "bfc341a1e3eeaabb60082e768c4d49c15f821a56fa7ae4a5ed72f1f5890e368b"
+      },
+      {
+        "path": "artifacts/precision/BoundaryReferenceResults.json",
+        "bytes": 72574,
+        "SHA256": "4cabbd31844e1da613c47179df0509d504d5cf40f55122e68a3fe47856835cf7"
+      },
+      {
+        "path": "artifacts/protocol/InterfaceResults.json",
+        "bytes": 115302,
+        "SHA256": "e55035fcaf923b70c36a4915bc67b067fdf4eedcfc314cab131bd3eb4036634c"
+      }
+    ]
+  },
+  "preservedCorrections": [
+    "AxiomNumerics first failed to import the undeclared transitive C module; Package.swift now explicitly depends on AxiomMath.",
+    "An authored indexed-root assertion expected text 2 instead of the established real-value text 2.0; the corrected assertion requires exact numeric equality to 2 and retains binding checks.",
+    "The initial protocol harness decoded an internal enum shape instead of the public kind-tagged parse AST; only the harness decoding changed, independent expected ASTs/values and product code did not."
+  ],
+  "acceptanceScope": "Actual Linux compilation, shared tests, linked native ABI and CLI/MCP execution. This does not establish new macOS SDK compilation, native GUI behavior, OCR success, physical acceptance or a releasable installer."
+}

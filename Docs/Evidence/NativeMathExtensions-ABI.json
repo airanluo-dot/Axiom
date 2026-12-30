@@ -1,0 +1,33 @@
+{
+  "system": "Linux",
+  "architecture": "x86_64",
+  "versions": {
+    "bigint": "6.3.0",
+    "decimal": "4.2.2",
+    "polynomial": "0.16.1"
+  },
+  "integerReferenceChecks": 629,
+  "elementaryReferenceChecks": 15,
+  "polynomialReferenceChecks": 6,
+  "intervalBoundaryChecks": 21,
+  "rationalBinary64Checks": 34,
+  "reference": "Python arbitrary-precision integers, Fraction, math.gcd and Decimal at 300/600/2500 significant digits; exact binomial coefficients and logarithm identities",
+  "bridgePath": "/workspace/scratch/089b88c9dc40/Axiom/artifacts/native-math/libAxiomNativeTests.so",
+  "bridgeSHA256": "ce2f8d8109221808e7ce9532e4feff40180cc8b25a1b8c42aa10a91cabb8a8f3",
+  "result": "passed",
+  "implementationBase": "8d4852983365914b7a448392412654f7dea841c8",
+  "observedCheckoutCommit": "68e4ce37793ac4611a960d98408f964575393432",
+  "command": "python3 script/test_native_math.py",
+  "scope": "Actual C++ ABI library compiled from the listed sources; not a Swift, macOS App, or physical acceptance result.",
+  "sourceSHA256": {
+    "Sources/CNativeMath/BigInteger.cpp": "cd60cb8bc84a12c84b2fb104875f9ccafd838365f0b844b3910e37e0a0953d23",
+    "Sources/CNativeMath/Decimal.cpp": "a657e1e1b6b362ade1622243a53d28fd95dee9274bbc4e4f58e96c4f48297937",
+    "Sources/CNativeMath/NativeStatus.cpp": "afc45f27e10c906420efd2f8e2eae31b78b90cb83a1f5daaab92c4e96d979216",
+    "Sources/CNativeMath/Polynomial.cpp": "2df3c7ac83518adc501aea6e83f99d216a8c10625b0274f09bf3132b9a9053f1",
+    "Sources/CNativeMath/include/AxiomBigInteger.h": "237caf838d1944f5ce019b1f4762630463376acb64cbddafa79aa181c273718f",
+    "Sources/CNativeMath/include/AxiomDecimal.h": "b4ac986cec764f3dbfe09dc4c7ce9f6e83ede01204f1791bb5a9774c9a6222aa",
+    "Sources/CNativeMath/include/AxiomNativeStatus.h": "07922bcdec3fa943157a94c6ce7c1a9ac4e16985299af35f2de56b71b198dd55",
+    "Sources/CNativeMath/include/AxiomPolynomial.h": "f2df5f0bcfadc8f61789a00ae75cec7865931c2cf6e42606b19ec5691e6817c6",
+    "script/test_native_math.py": "2593d5a0caa898fbcd6fedb8589214fb2226ea18d049562e326247eaaccfedf2"
+  }
+}

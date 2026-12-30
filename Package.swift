@@ -28,7 +28,7 @@ let package = Package(
                                  .linkedLibrary("symengine"), .linkedLibrary("mpfr"), .linkedLibrary("gmp")]),
         .target(name: "AxiomVersion", resources: [.process("Resources")]),
         .target(name: "AxiomMath", dependencies: ["CNativeMath"]),
-        .target(name: "AxiomNumerics"),
+        .target(name: "AxiomNumerics", dependencies: ["AxiomMath"]),
         .target(name: "AxiomPlot"),
         .target(name: "AxiomGeometry", dependencies: ["AxiomNumerics"]),
         .target(name: "AxiomDocument", resources: [.process("Resources")]),

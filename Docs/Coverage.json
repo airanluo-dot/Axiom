@@ -53,9 +53,17 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        }
+      ]
     },
     {
       "id": "SCI-004",
@@ -125,6 +133,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52829338484",
           "build": 43,
           "scope": "Portable CI passed all 40 independent precision fixtures through actual CLI and MCP. Native and full mathematical acceptance remain pending."
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 57 independent precision cases passed through actual CLI and MCP, including inverse-hyperbolic aliases, amplified tiny arguments and real-domain boundaries. Fifteen new math XCTest and the recorded native ABI checks passed; complete mathematical/native acceptance remains pending."
         }
       ]
     },
@@ -193,6 +208,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
         }
       ]
     },
@@ -965,9 +987,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        }
+      ]
     },
     {
       "id": "DIST-002",
@@ -975,9 +1005,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        }
+      ]
     },
     {
       "id": "DIST-003",
@@ -985,9 +1023,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        }
+      ]
     },
     {
       "id": "DIST-004",
@@ -995,9 +1041,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        }
+      ]
     },
     {
       "id": "DIST-005",
@@ -1005,9 +1059,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        }
+      ]
     },
     {
       "id": "DIST-006",
@@ -1015,9 +1077,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        }
+      ]
     },
     {
       "id": "DIST-007",
@@ -1025,9 +1095,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        }
+      ]
     },
     {
       "id": "DIST-008",
@@ -3224,6 +3302,13 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
         }
       ]
     },
@@ -3262,6 +3347,13 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
         }
       ]
     },
@@ -3319,6 +3411,13 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
         }
       ]
     },
@@ -3370,6 +3469,13 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
         }
       ]
     },
@@ -3387,6 +3493,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
         }
       ]
     },
@@ -3839,9 +3952,17 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: all four portable import-queue XCTest passed, preserving accepted batches, URL order/repeats and cancellation/new-drop ownership. Actual native file/drop/save-panel/window interaction remains pending."
+        }
+      ]
     },
     {
       "id": "FILES-007",
@@ -3849,9 +3970,17 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: all four portable import-queue XCTest passed, preserving accepted batches, URL order/repeats and cancellation/new-drop ownership. Actual native file/drop/save-panel/window interaction remains pending."
+        }
+      ]
     },
     {
       "id": "FILES-008",
@@ -3933,9 +4062,17 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        }
+      ]
     },
     {
       "id": "FILES-015",
@@ -3950,6 +4087,13 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
         }
       ]
     },
@@ -3959,9 +4103,17 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        }
+      ]
     },
     {
       "id": "FILES-017",
@@ -3969,9 +4121,17 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 47,
+          "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+          "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
+          "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        }
+      ]
     },
     {
       "id": "FILES-018",
@@ -4870,16 +5030,19 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 46,
+    "build": 47,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build46 local and portable CI 682 XCTest +49 Swift Testing, 57 targeted cases, 8 CLI/MCP solver cases, 7 shared derivations, 40 precision and 16 matrix references passed. Build45 native677 XCTest and54 App cases passed;3 recognition tests and App Intents metadata failed. Build46 native CI and complete physical acceptance pending.",
+    "validation": "Build47 local 717 XCTest +49 Swift Testing, 74 targeted; actual CLI/MCP 8 solver,7 derivation,57 precision,16 matrix,30 moment and10 formula-binding cases passed. Build46 native attempts cancelled without runner/steps; Build45 remains the last executed native run with3 recognition failures and App Intents metadata failure. All358 full acceptance rows remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "latestImplementationCommit": "8d4852983365914b7a448392412654f7dea841c8",
-    "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/52843701971",
-    "previousImplementationCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
-    "portableJob": 163583541935,
-    "nativeJob": 163585240263
+    "previousImplementationCommit": "8d4852983365914b7a448392412654f7dea841c8",
+    "implementationParent": "68e4ce37793ac4611a960d98408f964575393432",
+    "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52843701971",
+    "previousNativeJobs": [
+      163585240263,
+      163594379275
+    ]
   }
 }

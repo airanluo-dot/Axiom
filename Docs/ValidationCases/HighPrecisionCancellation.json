@@ -21,6 +21,13 @@
       "input": "x = mp.mpf(\"1e-100\")",
       "rounding": "Decimal conversion at 1000 significant digits, quantized to 1e-20 with ROUND_HALF_UP. mpmath expressions were evaluated at 900 significant decimal digits.",
       "description": "Development-only reference calculation using mpmath 1.3.0. Cancellation-free equivalent expressions are used for 1-cos(x); x-sin(x) is resolved with 900 significant digits. The application and tests consume fixed expected strings and do not require Python or mpmath."
+    },
+    {
+      "id": "decimal-2400-inverse-hyperbolic",
+      "kind": "independent-computation",
+      "tool": "Python standard-library Decimal",
+      "significantDecimalDigits": 2400,
+      "description": "Independent real logarithm/square-root identities evaluated at 2400 decimal digits, then ROUND_HALF_UP to the requested fractional places. No Axiom or MPFR value is used as the oracle."
     }
   ],
   "cases": [
@@ -484,6 +491,193 @@
       "mathematicalBasis": "sin(pi)=0 exactly. The numerical result should round to zero at the requested absolute precision.",
       "referenceIds": [
         "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "asinh-log-identity",
+      "category": "inverse-hyperbolic",
+      "expression": "asinh(1)",
+      "digits": 80,
+      "expectedDecimal": "0.88137358701954302523260932497979230902816032826163541075329560865337718422202609",
+      "mathematicalBasis": "asinh(1)=ln(1+sqrt(2)).",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "arcsinh-alias-odd",
+      "category": "inverse-hyperbolic",
+      "expression": "arcsinh(-1)",
+      "digits": 80,
+      "expectedDecimal": "-0.88137358701954302523260932497979230902816032826163541075329560865337718422202609",
+      "mathematicalBasis": "asinh is odd; the published alias has the same value.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "acosh-log-identity",
+      "category": "inverse-hyperbolic",
+      "expression": "acosh(2)",
+      "digits": 80,
+      "expectedDecimal": "1.31695789692481670862504634730796844402698197146751647976847225692046018541644398",
+      "mathematicalBasis": "acosh(2)=ln(2+sqrt(3)).",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "arccosh-alias",
+      "category": "inverse-hyperbolic",
+      "expression": "arccosh(2)",
+      "digits": 80,
+      "expectedDecimal": "1.31695789692481670862504634730796844402698197146751647976847225692046018541644398",
+      "mathematicalBasis": "The arccosh alias preserves the principal nonnegative real value.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "atanh-log-identity",
+      "category": "inverse-hyperbolic",
+      "expression": "atanh(1/2)",
+      "digits": 80,
+      "expectedDecimal": "0.54930614433405484569762261846126285232374527891137472586734716681874714660930448",
+      "mathematicalBasis": "atanh(1/2)=ln(3)/2.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "arctanh-alias-odd",
+      "category": "inverse-hyperbolic",
+      "expression": "arctanh(-1/2)",
+      "digits": 80,
+      "expectedDecimal": "-0.54930614433405484569762261846126285232374527891137472586734716681874714660930448",
+      "mathematicalBasis": "atanh is odd; arctanh(-1/2)=-ln(3)/2.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "asinh-huge-finite",
+      "category": "inverse-hyperbolic",
+      "expression": "asinh(1e200)",
+      "digits": 80,
+      "expectedDecimal": "461.21016577936908211301552305833101808829579786011485046078626020300791555744019076",
+      "mathematicalBasis": "Real asinh has no finite positive input pole; the logarithmic identity is evaluated before final rounding.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "asinh-small-amplified",
+      "category": "inverse-hyperbolic",
+      "expression": "1e200*asinh(1e-200)",
+      "digits": 80,
+      "expectedDecimal": "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mathematicalBasis": "The small asinh value remains nonzero before amplification; asinh(x)/x approaches 1 from below.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "acosh-near-domain-amplified",
+      "category": "inverse-hyperbolic",
+      "expression": "1e80*acosh(1+1e-160)",
+      "digits": 80,
+      "expectedDecimal": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210704",
+      "mathematicalBasis": "acosh(1+epsilon) is positive; the exact rational perturbation must not be replaced by the boundary value 1.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "atanh-near-open-domain",
+      "category": "inverse-hyperbolic",
+      "expression": "atanh(1-1e-200)",
+      "digits": 80,
+      "expectedDecimal": "230.60508288968454105650776152916550904414789893005742523039313010150395777872009538",
+      "mathematicalBasis": "The exact argument is strictly inside (-1,1); atanh(x)=ln((1+x)/(1-x))/2.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "atanh-negative-near-open-domain",
+      "category": "inverse-hyperbolic",
+      "expression": "atanh(-1+1e-200)",
+      "digits": 80,
+      "expectedDecimal": "-230.60508288968454105650776152916550904414789893005742523039313010150395777872009538",
+      "mathematicalBasis": "The lower open-domain boundary is handled symmetrically by oddness.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "acosh-outside-near-domain",
+      "category": "inverse-hyperbolic-domain",
+      "expression": "acosh(1-1e-200)",
+      "digits": 80,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "acosh requires x>=1; atanh requires -1<x<1. Exact endpoint and outside values must be distinguished from unresolved intervals.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "atanh-outside-near-domain",
+      "category": "inverse-hyperbolic-domain",
+      "expression": "atanh(1+1e-200)",
+      "digits": 80,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "acosh requires x>=1; atanh requires -1<x<1. Exact endpoint and outside values must be distinguished from unresolved intervals.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "atanh-positive-endpoint",
+      "category": "inverse-hyperbolic-domain",
+      "expression": "atanh(1)",
+      "digits": 80,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "acosh requires x>=1; atanh requires -1<x<1. Exact endpoint and outside values must be distinguished from unresolved intervals.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "atanh-negative-endpoint",
+      "category": "inverse-hyperbolic-domain",
+      "expression": "atanh(-1)",
+      "digits": 80,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "acosh requires x>=1; atanh requires -1<x<1. Exact endpoint and outside values must be distinguished from unresolved intervals.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "acosh-exact-boundary",
+      "category": "inverse-hyperbolic",
+      "expression": "acosh(1)",
+      "digits": 80,
+      "expectedDecimal": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mathematicalBasis": "The principal acosh(1) is exactly zero.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "inverse-hyperbolic-exact-zeros",
+      "category": "inverse-hyperbolic",
+      "expression": "asinh(0)+atanh(0)",
+      "digits": 80,
+      "expectedDecimal": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mathematicalBasis": "Both odd inverse hyperbolic functions vanish exactly at zero.",
+      "referenceIds": [
+        "decimal-2400-inverse-hyperbolic"
       ]
     }
   ]

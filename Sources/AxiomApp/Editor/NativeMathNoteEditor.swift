@@ -2,6 +2,7 @@
 import SwiftUI
 import AppKit
 import AxiomMath
+import AxiomAutomation
 
 struct NativeMathNoteEditor: NSViewRepresentable {
     @Binding var source: String
@@ -10,6 +11,7 @@ struct NativeMathNoteEditor: NSViewRepresentable {
     var command: MathNoteCommand?
     var colorScheme: ColorScheme
     var undoManager: UndoManager?
+    var customFunctions: Set<String> = []
     var requestEdit: (MathNoteEdit) -> Void
     var reportMessage: (String) -> Void
 
@@ -59,7 +61,7 @@ struct NativeMathNoteEditor: NSViewRepresentable {
         guard let text = coordinator.textView else { return }
         text.documentUndoManager = undoManager
         if scroll.contentSize.width > 0 { text.setFrameSize(NSSize(width: scroll.contentSize.width, height: max(scroll.contentSize.height, text.frame.height))) }
-        if !text.hasMarkedText(), coordinator.lastSource != source || coordinator.lastValues != values || coordinator.lastFormulas != parsedFormulas || coordinator.lastScheme != colorScheme {
+        if !text.hasMarkedText(), coordinator.lastSource != source || coordinator.lastValues != values || coordinator.lastFormulas != parsedFormulas || coordinator.lastScheme != colorScheme || coordinator.lastCustomFunctions != customFunctions {
             coordinator.install(source: source, preserving: text.sourceRange(for: text.selectedRange()))
         }
         if let command, command.id != coordinator.lastCommand {
@@ -80,6 +82,7 @@ struct NativeMathNoteEditor: NSViewRepresentable {
         var lastSource = ""
         var lastValues: [String: MathNoteValue] = [:]
         var lastFormulas: [String: MathExpression] = [:]
+        var lastCustomFunctions: Set<String> = []
         var lastScheme = ColorScheme.light
         var lastCommand: UUID?
         private var installing = false
@@ -143,6 +146,7 @@ struct NativeMathNoteEditor: NSViewRepresentable {
             lastValues = parent.values
             lastFormulas = parent.parsedFormulas
             lastScheme = parent.colorScheme
+            lastCustomFunctions = parent.customFunctions
         }
 
         private func attachmentImage(_ run: MathNoteRun, value: MathNoteValue?) -> NSImage? {
@@ -155,7 +159,8 @@ struct NativeMathNoteEditor: NSViewRepresentable {
                     .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 4)))
             } else if let expression = parent.parsedFormulas[run.expression] {
                 content = AnyView(MathFormulaDisplay(expression: expression, size: run.kind == .displayedFormula ? 22 : 18,
-                                                    inline: run.kind == .inlineFormula)
+                                                    inline: run.kind == .inlineFormula,
+                                                    customFunctions: parent.customFunctions.union(WorkspaceEvaluator.declaredFunctionName(in: run.expression).map { [$0] } ?? []))
                     .padding(.horizontal, 3).padding(.vertical, 2))
             } else {
                 content = AnyView(Text(run.expression.isEmpty ? "□" : run.expression)

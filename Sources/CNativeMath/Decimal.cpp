@@ -6,6 +6,7 @@
 #include <new>
 #include <string>
 #include <algorithm>
+#include <cmath>
 
 namespace {
 struct Integer {
@@ -17,6 +18,15 @@ struct Real {
     mpfr_t value;
     explicit Real(mpfr_prec_t precision) { mpfr_init2(value, precision); }
     ~Real() { mpfr_clear(value); }
+};
+struct Fraction {
+    mpq_t value;
+    Fraction() { mpq_init(value); }
+    ~Fraction() { mpq_clear(value); }
+};
+struct SavedFlags {
+    mpfr_flags_t value = mpfr_flags_save();
+    ~SavedFlags() { mpfr_flags_restore(value, MPFR_FLAGS_ALL); }
 };
 }
 
@@ -134,6 +144,16 @@ extern "C" AxiomNativeStatus axiom_decimal_interval(
             mpfr_exp(result_lo.value, lo.value, MPFR_RNDD); mpfr_exp(result_hi.value, hi.value, MPFR_RNDU);
         } else if (std::strcmp(operation, "atan") == 0) {
             mpfr_atan(result_lo.value, lo.value, MPFR_RNDD); mpfr_atan(result_hi.value, hi.value, MPFR_RNDU);
+        } else if (std::strcmp(operation, "asinh") == 0) {
+            mpfr_asinh(result_lo.value, lo.value, MPFR_RNDD); mpfr_asinh(result_hi.value, hi.value, MPFR_RNDU);
+        } else if (std::strcmp(operation, "acosh") == 0) {
+            if (mpfr_cmp_ui(hi.value, 1) < 0) return AXIOM_NATIVE_DOMAIN;
+            if (mpfr_cmp_ui(lo.value, 1) < 0) return AXIOM_NATIVE_INDETERMINATE;
+            mpfr_acosh(result_lo.value, lo.value, MPFR_RNDD); mpfr_acosh(result_hi.value, hi.value, MPFR_RNDU);
+        } else if (std::strcmp(operation, "atanh") == 0) {
+            if (mpfr_cmp_si(hi.value, -1) <= 0 || mpfr_cmp_ui(lo.value, 1) >= 0) return AXIOM_NATIVE_DOMAIN;
+            if (mpfr_cmp_si(lo.value, -1) <= 0 || mpfr_cmp_ui(hi.value, 1) >= 0) return AXIOM_NATIVE_INDETERMINATE;
+            mpfr_atanh(result_lo.value, lo.value, MPFR_RNDD); mpfr_atanh(result_hi.value, hi.value, MPFR_RNDU);
         } else if (std::strcmp(operation, "asin") == 0 || std::strcmp(operation, "acos") == 0) {
             if (mpfr_cmp_si(hi.value, -1) < 0 || mpfr_cmp_ui(lo.value, 1) > 0) return AXIOM_NATIVE_DOMAIN;
             if (mpfr_cmp_si(lo.value, -1) < 0 || mpfr_cmp_ui(hi.value, 1) > 0) return AXIOM_NATIVE_INDETERMINATE;
@@ -185,6 +205,66 @@ extern "C" AxiomNativeStatus axiom_decimal_interval(
         mpz_get_str(low_buffer, 10, low_result.value); mpz_get_str(high_buffer, 10, high_result.value);
         *output_lower = low_buffer; *output_upper = high_buffer;
         return AXIOM_NATIVE_SUCCESS;
+    } catch (const std::bad_alloc &) { return AXIOM_NATIVE_ALLOCATION_FAILURE; }
+    catch (...) { return AXIOM_NATIVE_INTERNAL_FAILURE; }
+}
+
+extern "C" AxiomNativeStatus axiom_rational_binary64(
+    const char *numerator, size_t numerator_length,
+    const char *denominator, size_t denominator_length,
+    int32_t square_root, double *output) noexcept
+{
+    if (output) *output = 0;
+    if (!numerator || !denominator || !output || (square_root != 0 && square_root != 1))
+        return AXIOM_NATIVE_INVALID_ARGUMENT;
+    // This adapter serves bounded closed-form moments of binary64 inputs.
+    // It is deliberately not an unbounded arbitrary-size conversion endpoint.
+    if (numerator_length > 4096 || denominator_length > 4096)
+        return AXIOM_NATIVE_RESOURCE_LIMIT;
+    auto valid_integer = [](const char *value, size_t length) {
+        if (!length) return false;
+        const size_t start = value[0] == '-' || value[0] == '+' ? 1 : 0;
+        if (start == length) return false;
+        for (size_t i = start; i < length; ++i)
+            if (value[i] < '0' || value[i] > '9') return false;
+        return true;
+    };
+    if (!valid_integer(numerator, numerator_length) || !valid_integer(denominator, denominator_length))
+        return AXIOM_NATIVE_INVALID_ARGUMENT;
+    try {
+        SavedFlags flags;
+        Fraction exact;
+        auto set_integer = [](mpz_ptr result, const char *input, size_t length) {
+            const size_t skip = input[0] == '+' ? 1 : 0;
+            return mpz_set_str(result, std::string(input + skip, length - skip).c_str(), 10);
+        };
+        if (set_integer(mpq_numref(exact.value), numerator, numerator_length)
+            || set_integer(mpq_denref(exact.value), denominator, denominator_length))
+            return AXIOM_NATIVE_INVALID_ARGUMENT;
+        if (mpz_sgn(mpq_denref(exact.value)) <= 0) return AXIOM_NATIVE_DOMAIN;
+        if (square_root && mpq_sgn(exact.value) < 0) return AXIOM_NATIVE_DOMAIN;
+        mpq_canonicalize(exact.value);
+        // The two outward values may each round again when converted to a
+        // subnormal double. Agreement of both rounded bounds certifies the
+        // final IEEE nearest-even result and prevents double-rounding errors.
+        // No exponent range, default precision, or process rounding mode is
+        // changed; the caller's thread-local MPFR flags are also restored.
+        for (mpfr_prec_t precision = 128; precision <= 32768; precision *= 2) {
+            Real lower(precision), upper(precision);
+            mpfr_set_q(lower.value, exact.value, MPFR_RNDD);
+            mpfr_set_q(upper.value, exact.value, MPFR_RNDU);
+            if (square_root) {
+                mpfr_sqrt(lower.value, lower.value, MPFR_RNDD);
+                mpfr_sqrt(upper.value, upper.value, MPFR_RNDU);
+            }
+            const double lo = mpfr_get_d(lower.value, MPFR_RNDN);
+            const double hi = mpfr_get_d(upper.value, MPFR_RNDN);
+            if (lo == hi && (lo != 0 || std::signbit(lo) == std::signbit(hi))) {
+                *output = lo;
+                return AXIOM_NATIVE_SUCCESS;
+            }
+        }
+        return AXIOM_NATIVE_INDETERMINATE;
     } catch (const std::bad_alloc &) { return AXIOM_NATIVE_ALLOCATION_FAILURE; }
     catch (...) { return AXIOM_NATIVE_INTERNAL_FAILURE; }
 }

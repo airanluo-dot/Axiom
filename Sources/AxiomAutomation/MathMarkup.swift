@@ -5,10 +5,14 @@ import FoundationXML
 import AxiomMath
 
 public enum MathMarkup {
+    /// Presentation chooses mathematical glyphs; interchange retains explicit
+    /// binding/alias identity even when standard notation alone cannot carry it.
+    public enum Purpose: Equatable, Sendable { case interchange, presentation }
     public static func escapeXML(_ value: String) -> String {
         value.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;").replacingOccurrences(of: "\"", with: "&quot;").replacingOccurrences(of: "'", with: "&apos;")
     }
-    public static func latex(_ expression: MathExpression) -> String {
+    public static func latex(_ expression: MathExpression, customFunctions: Set<String> = [], purpose: Purpose = .interchange) -> String {
+        func render(_ value: MathExpression) -> String { latex(value, customFunctions: customFunctions, purpose: purpose) }
         switch expression {
         case .number(let value):
             let pieces = value.description.split(separator: "/")
@@ -21,32 +25,49 @@ public enum MathMarkup {
                 return base + "_{" + subscriptText.replacingOccurrences(of: "_", with: "\\_") + "}"
             }
             return name.replacingOccurrences(of: "_", with: "\\_")
-        case .unary(let op, let e): return op == "!" || op == "%" ? "\\left(\(latex(e))\\right)\(op == "%" ? "\\%" : op)" : "\(op)\\left(\(latex(e))\\right)"
-        case .binary("/", let a, let b): return "\\frac{\(latex(a))}{\(latex(b))}"
+        case .unary(let op, let e): return op == "!" || op == "%" ? "\\left(\(render(e))\\right)\(op == "%" ? "\\%" : op)" : "\(op)\\left(\(render(e))\\right)"
+        case .binary("/", let a, let b): return "\\frac{\(render(a))}{\(render(b))}"
         case .binary("^", let a, let b):
             // TeX braces only group tokens; they do not draw parentheses. A
             // negative base or an already powered base needs visible grouping
             // so (-2)^2 and (x^y)^z cannot be displayed as -2^2 or x^y^z.
-            let base = latex(a)
+            let base = render(a)
             let grouped = needsVisiblePowerGrouping(a) ? "\\left(\(base)\\right)" : base
             // Every compound base already has a complete TeX boundary (a
             // fraction, root, delimited expression, matrix/cases or call).
             // Extra {base} braces would reimport as Axiom's piecewise syntax.
-            return "\(grouped)^{\(latex(b))}"
-        case .binary(let op, let a, let b): return "\\left(\(latex(a))\(["*": "\\cdot ", "<=": "\\le ", ">=": "\\ge ", "!=": "\\ne ", "and": "\\land ", "or": "\\lor "][op] ?? op)\(latex(b))\\right)"
-        case .call("sqrt", let args) where args.count == 1: return "\\sqrt{\(latex(args[0]))}"
-        case .call(let name, let args) where ["root", "nthroot"].contains(name) && args.count == 2:
-            return "\\sqrt[\(latex(args[1]))]{\(latex(args[0]))}"
-        case .call("matrix", let args) where args.count == 1 && matrixRows(args[0]) != nil:
-            let rows = matrixRows(args[0]) ?? []
-            return "\\begin{bmatrix}" + rows.map { $0.map(latex).joined(separator: " & ") }.joined(separator: "\\\\") + "\\end{bmatrix}"
-        case .call(let name, let args): return "\\operatorname{\(name)}\\left(\(args.map(latex).joined(separator: ","))\\right)"
-        case .list(let values): return "\\left[\(values.map(latex).joined(separator: ","))\\right]"
+            return "\(grouped)^{\(render(b))}"
+        case .binary(let op, let a, let b): return "\\left(\(render(a))\(["*": "\\cdot ", "<=": "\\le ", ">=": "\\ge ", "!=": "\\ne ", "and": "\\land ", "or": "\\lor "][op] ?? op)\(render(b))\\right)"
+        case .call("builtin", let args) where purpose == .presentation && builtinName(args) != nil:
+            return latexCall(builtinName(args)!, Array(args.dropFirst()), customFunctions: customFunctions, purpose: purpose, forceBuiltin: true)
+        case .call(let name, let args):
+            return latexCall(name, args, customFunctions: customFunctions, purpose: purpose, forceBuiltin: false)
+        case .list(let values): return "\\left[\(values.map(render).joined(separator: ","))\\right]"
         case .piecewise(let branches, let otherwise):
-            var rows = branches.map { "\(latex($0.value)) & \(latex($0.condition))" }
-            if let otherwise { rows.append("\(latex(otherwise)) & \\text{otherwise}") }
+            var rows = branches.map { "\(render($0.value)) & \(render($0.condition))" }
+            if let otherwise { rows.append("\(render(otherwise)) & \\text{otherwise}") }
             return "\\begin{cases}" + rows.joined(separator: "\\\\") + "\\end{cases}"
         }
+    }
+    private static func builtinName(_ arguments: [MathExpression]) -> String? {
+        guard let first = arguments.first, case .symbol(let name) = first else { return nil }
+        return name
+    }
+    private static func latexCall(_ name: String, _ args: [MathExpression], customFunctions: Set<String>, purpose: Purpose, forceBuiltin: Bool) -> String {
+        // Force only this call. Its operands still use the document's original
+        // dispatch context, including same-named user/native overrides.
+        func render(_ value: MathExpression) -> String { latex(value, customFunctions: customFunctions, purpose: purpose) }
+        if forceBuiltin || !customFunctions.contains(name) {
+            if name == "sqrt", args.count == 1 { return "\\sqrt{\(render(args[0]))}" }
+            if ["root", "nthroot"].contains(name), args.count == 2 { return "\\sqrt[\(render(args[1]))]{\(render(args[0]))}" }
+            if name == "matrix", args.count == 1, let rows = matrixRows(args[0]) {
+                return "\\begin{bmatrix}" + rows.map { $0.map(render).joined(separator: " & ") }.joined(separator: "\\\\") + "\\end{bmatrix}"
+            }
+            if forceBuiltin, name == "abs", args.count == 1 { return "\\left|" + render(args[0]) + "\\right|" }
+        }
+        let displayedName = forceBuiltin ? "builtin" : name
+        let displayedArguments = forceBuiltin ? [MathExpression.symbol(name)] + args : args
+        return "\\operatorname{\(displayedName)}\\left(\(displayedArguments.map(render).joined(separator: ","))\\right)"
     }
     private static func needsVisiblePowerGrouping(_ expression: MathExpression) -> Bool {
         switch expression {
@@ -57,42 +78,66 @@ public enum MathMarkup {
         default: return false
         }
     }
-    public static func mathML(_ expression: MathExpression, annotationJSON: String? = nil) -> String {
+    public static func mathML(_ expression: MathExpression, annotationJSON: String? = nil, customFunctions: Set<String> = [], purpose: Purpose = .interchange) -> String {
+        mathMLBody(content(expression, customFunctions: customFunctions, purpose: purpose), annotationJSON: annotationJSON)
+    }
+    static func mathMLDocument(_ expressions: [(expression: MathExpression, customFunctions: Set<String>)], annotationJSON: String) -> String {
+        let representations = expressions.map { content($0.expression, customFunctions: $0.customFunctions) }
+        let primary = representations.count == 1 ? representations[0] : "<list>" + representations.joined() + "</list>"
+        return mathMLBody(primary, annotationJSON: annotationJSON)
+    }
+    private static func mathMLBody(_ primary: String, annotationJSON: String?) -> String {
         let body: String
-        if let annotationJSON { body = "<semantics>" + content(expression) + "<annotation encoding=\"application/vnd.axiom+json\">" + escapeXML(annotationJSON) + "</annotation></semantics>" }
-        else { body = content(expression) }
+        if let annotationJSON { body = "<semantics>" + primary + "<annotation encoding=\"application/vnd.axiom+json\">" + escapeXML(annotationJSON) + "</annotation></semantics>" }
+        else { body = primary }
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\">" + body + "</math>"
     }
-    private static func content(_ expression: MathExpression) -> String {
-        func apply(_ op: String, _ values: [MathExpression]) -> String { "<apply><\(op)/>" + values.map(content).joined() + "</apply>" }
+    private static func content(_ expression: MathExpression, customFunctions: Set<String>, purpose: Purpose = .interchange) -> String {
+        func render(_ value: MathExpression) -> String { content(value, customFunctions: customFunctions, purpose: purpose) }
+        func apply(_ op: String, _ values: [MathExpression]) -> String { "<apply><\(op)/>" + values.map(render).joined() + "</apply>" }
         switch expression {
         case .number(let r):
             let pieces = r.description.split(separator: "/")
             return pieces.count == 2 ? "<apply><divide/><cn>\(pieces[0])</cn><cn>\(pieces[1])</cn></apply>" : "<cn>\(r)</cn>"
         case .real(let n): return "<cn>\(n)</cn>"
         case .symbol(let name): return name == "pi" ? "<pi/>" : name == "e" ? "<exponentiale/>" : "<ci>\(escapeXML(name))</ci>"
-        case .unary("%", let e): return "<apply><divide/>" + content(e) + "<cn>100</cn></apply>"
+        case .unary("%", let e): return "<apply><divide/>" + render(e) + "<cn>100</cn></apply>"
         case .unary(let op, let e):
             if let name = ["-": "minus", "+": "plus", "!": "factorial", "not": "not"][op] { return apply(name, [e]) }
-            return "<apply><ci>" + escapeXML(op) + "</ci>" + content(e) + "</apply>"
+            return "<apply><ci>" + escapeXML(op) + "</ci>" + render(e) + "</apply>"
         case .binary(let op, let a, let b):
             if let name = ["+": "plus", "-": "minus", "*": "times", "/": "divide", "^": "power", "=": "eq", "==": "eq", "<": "lt", ">": "gt", "<=": "leq", ">=": "geq", "!=": "neq", "and": "and", "or": "or"][op] { return apply(name, [a,b]) }
-            return "<apply><ci>" + escapeXML(op) + "</ci>" + content(a) + content(b) + "</apply>"
-        case .call("sqrt", let args) where args.count == 1: return apply("root", args)
-        case .call("matrix", let args) where args.count == 1 && matrixRows(args[0]) != nil:
-            return "<matrix>" + (matrixRows(args[0]) ?? []).map { "<matrixrow>" + $0.map(content).joined() + "</matrixrow>" }.joined() + "</matrix>"
-        case .call(let name, let args) where ["root", "nthroot"].contains(name) && args.count == 2:
-            return "<apply><root/><degree>" + content(args[1]) + "</degree>" + content(args[0]) + "</apply>"
-        case .call("log", let args) where args.count == 2:
-            return "<apply><log/><logbase>" + content(args[1]) + "</logbase>" + content(args[0]) + "</apply>"
-        case .call("ceil", let args): return apply("ceiling", args)
+            return "<apply><ci>" + escapeXML(op) + "</ci>" + render(a) + render(b) + "</apply>"
+        case .call("builtin", let args) where purpose == .presentation && builtinName(args) != nil:
+            return contentCall(builtinName(args)!, Array(args.dropFirst()), customFunctions: customFunctions, purpose: purpose, forceBuiltin: true)
         case .call(let name, let args):
-            let standard = Set(["sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "exp", "ln", "log", "abs", "floor", "ceiling", "factorial"])
-            return "<apply>" + (standard.contains(name) ? "<\(name)/>" : "<ci>\(escapeXML(name))</ci>") + args.map(content).joined() + "</apply>"
-        case .list(let values): return "<list>" + values.map(content).joined() + "</list>"
+            return contentCall(name, args, customFunctions: customFunctions, purpose: purpose, forceBuiltin: false)
+        case .list(let values): return "<list>" + values.map(render).joined() + "</list>"
         case .piecewise(let branches, let otherwise):
-            return "<piecewise>" + branches.map { "<piece>\(content($0.value))\(content($0.condition))</piece>" }.joined() + (otherwise.map { "<otherwise>\(content($0))</otherwise>" } ?? "") + "</piecewise>"
+            return "<piecewise>" + branches.map { "<piece>\(render($0.value))\(render($0.condition))</piece>" }.joined() + (otherwise.map { "<otherwise>\(render($0))</otherwise>" } ?? "") + "</piecewise>"
         }
+    }
+    private static func contentCall(_ name: String, _ args: [MathExpression], customFunctions: Set<String>, purpose: Purpose, forceBuiltin: Bool) -> String {
+        func render(_ value: MathExpression) -> String { content(value, customFunctions: customFunctions, purpose: purpose) }
+        func apply(_ operation: String) -> String { "<apply><" + operation + "/>" + args.map(render).joined() + "</apply>" }
+        if forceBuiltin || !customFunctions.contains(name) {
+            if name == "sqrt", args.count == 1 { return apply("root") }
+            if name == "matrix", args.count == 1, let rows = matrixRows(args[0]) {
+                return "<matrix>" + rows.map { "<matrixrow>" + $0.map(render).joined() + "</matrixrow>" }.joined() + "</matrix>"
+            }
+            if ["root", "nthroot"].contains(name), args.count == 2 {
+                return "<apply><root/><degree>" + render(args[1]) + "</degree>" + render(args[0]) + "</apply>"
+            }
+            if name == "log", args.count == 2 {
+                return "<apply><log/><logbase>" + render(args[1]) + "</logbase>" + render(args[0]) + "</apply>"
+            }
+            if name == "ceil" { return apply("ceiling") }
+            let standard: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "exp", "ln", "log", "abs", "floor", "ceiling", "factorial"]
+            if standard.contains(name) { return apply(name) }
+        }
+        let displayedName = forceBuiltin ? "builtin" : name
+        let displayedArguments = forceBuiltin ? [MathExpression.symbol(name)] + args : args
+        return "<apply><ci>" + escapeXML(displayedName) + "</ci>" + displayedArguments.map(render).joined() + "</apply>"
     }
     private static func matrixRows(_ expression: MathExpression) -> [[MathExpression]]? {
         guard case .list(let rows) = expression, !rows.isEmpty else { return nil }
@@ -104,16 +149,16 @@ public enum MathMarkup {
         }
         return result
     }
-    private static func parsedRoot(_ text: String, knownFunctions: Set<String>? = nil) throws -> MathMLNode {
+    private static func parsedRoot(_ text: String, knownFunctions: Set<String>? = nil, customFunctions: Set<String> = []) throws -> MathMLNode {
         guard text.utf8.count <= 32_000_000 else { throw AutomationError.invalidArgument("MathML input exceeds 32 MB") }
         guard !text.contains("<!DOCTYPE") else { throw AutomationError.notSupported("MathML imports must be self-contained XML without a document type or external entities") }
         var engine = MathEngine(); NumericalFunctionBridge.install(into: &engine)
-        let delegate = MathMLReader(knownFunctions: knownFunctions ?? engine.functionNames); let parser = XMLParser(data: Data(text.utf8))
+        let delegate = MathMLReader(knownFunctions: knownFunctions ?? engine.functionNames, customFunctions: customFunctions); let parser = XMLParser(data: Data(text.utf8))
         parser.shouldResolveExternalEntities = false; parser.shouldProcessNamespaces = true; parser.delegate = delegate
         guard parser.parse(), delegate.failure == nil, let root = delegate.root, root.name == "math" else { throw AutomationError.invalidArgument("Invalid MathML XML: \(delegate.failure ?? parser.parserError?.localizedDescription ?? "expected a math root")") }
         return root
     }
-    public static func parseMathML(_ text: String, knownFunctions: Set<String>? = nil) throws -> String { try parsedRoot(text, knownFunctions: knownFunctions).expression() }
+    public static func parseMathML(_ text: String, knownFunctions: Set<String>? = nil, customFunctions: Set<String> = []) throws -> String { try parsedRoot(text, knownFunctions: knownFunctions, customFunctions: customFunctions).expression() }
     public static func embeddedAxiomJSON(in text: String) throws -> String? {
         let root = try parsedRoot(text)
         let matches = root.descendants.filter { $0.name == "annotation" && $0.attributes["encoding"] == "application/vnd.axiom+json" }
@@ -126,10 +171,15 @@ private final class MathMLNode {
     let name: String
     let attributes: [String: String]
     let knownFunctions: Set<String>
+    let customFunctions: Set<String>
     var text = ""
     var children: [MathMLNode] = []
     var descendants: [MathMLNode] { children + children.flatMap(\.descendants) }
-    init(_ name: String, attributes: [String: String] = [:], knownFunctions: Set<String>) { self.name = name; self.attributes = attributes; self.knownFunctions = knownFunctions }
+    init(_ name: String, attributes: [String: String] = [:], knownFunctions: Set<String>, customFunctions: Set<String>) { self.name = name; self.attributes = attributes; self.knownFunctions = knownFunctions; self.customFunctions = customFunctions }
+    private func standardCall(_ name: String, _ arguments: [String]) -> String {
+        let prefix = customFunctions.contains(name) ? "builtin(\(name)," : "\(name)("
+        return prefix + arguments.joined(separator: ",") + ")"
+    }
     private func requireIdentifier(_ text: String) throws -> String {
         guard let first = text.first, first.isLetter || first == "_", text.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" || $0 == "'" }) else { throw AutomationError.notSupported("MathML identifier cannot be represented without changing its meaning: \(text)") }
         return text
@@ -181,9 +231,9 @@ private final class MathMLNode {
                 let value = try values[0].expression()
                 if let qualifier = qualifiers.first {
                     guard qualifier.children.count == 1 else { throw AutomationError.invalidArgument("MathML degree/logbase needs one expression") }
-                    return try "\(operation.name == "root" ? "root" : "log")(\(value),\(qualifier.children[0].expression()))"
+                    return try standardCall(operation.name == "root" ? "root" : "log", [value, qualifier.children[0].expression()])
                 }
-                return "\(operation.name == "root" ? "sqrt" : "log")(\(value))"
+                return standardCall(operation.name == "root" ? "sqrt" : "log", [value])
             }
             let args = try operands.map { try $0.expression() }
             if let op = ["plus": "+", "minus": "-", "times": "*", "divide": "/", "power": "^", "eq": "=", "lt": "<", "gt": ">", "leq": "<=", "geq": ">=", "neq": "!=", "and": "and", "or": "or"][operation.name] {
@@ -203,12 +253,12 @@ private final class MathMLNode {
             let standardFunctions: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "sech", "csch", "coth", "arcsin", "arccos", "arctan", "arcsec", "arccsc", "arccot", "arcsinh", "arccosh", "arctanh", "exp", "ln", "abs", "floor", "ceiling", "factorial", "max", "min", "conjugate", "real", "imaginary", "gcd", "lcm"]
             guard operation.name == "ci" || standardFunctions.contains(operation.name) else { throw AutomationError.notSupported("Unsupported MathML operator: \(operation.name)") }
             guard knownFunctions.contains(function) else { throw AutomationError.notSupported("MathML function \(function) is not registered. Define or install it before importing; it will not be reinterpreted as multiplication.") }
-            return function + "(" + args.joined(separator: ",") + ")"
+            return operation.name == "ci" ? function + "(" + args.joined(separator: ",") + ")" : standardCall(function, args)
         case "list": return "[" + (try children.map { try $0.expression() }).joined(separator: ",") + "]"
         case "matrix", "mtable":
             guard !children.isEmpty, children.allSatisfy({ $0.name == "matrixrow" || $0.name == "mtr" }), let columns = children.first?.children.count,
                   columns > 0, children.allSatisfy({ $0.children.count == columns }) else { throw AutomationError.invalidArgument("A matrix must contain nonempty rows of equal length") }
-            return "matrix([" + (try children.map { try $0.expression() }).joined(separator:",") + "])"
+            return standardCall("matrix", ["[" + (try children.map { try $0.expression() }).joined(separator:",") + "]"])
         case "matrixrow", "mtr": return "[" + (try children.map { try $0.expression() }).joined(separator:",") + "]"
         case "mtd":
             guard !children.isEmpty else { throw AutomationError.invalidArgument("Empty MathML table cell") }
@@ -217,8 +267,8 @@ private final class MathMLNode {
         case "msup": guard children.count == 2 else { throw AutomationError.invalidArgument("msup needs two children") }; return try "(\(children[0].expression()))^(\(children[1].expression()))"
         case "msqrt":
             guard !children.isEmpty else { throw AutomationError.invalidArgument("msqrt cannot be empty") }
-            return "sqrt(" + (try children.map { try $0.expression() }).joined(separator:" ") + ")"
-        case "mroot": guard children.count == 2 else { throw AutomationError.invalidArgument("mroot needs two children") }; return try "root(\(children[0].expression()),\(children[1].expression()))"
+            return standardCall("sqrt", [(try children.map { try $0.expression() }).joined(separator:" ")])
+        case "mroot": guard children.count == 2 else { throw AutomationError.invalidArgument("mroot needs two children") }; return try standardCall("root", [children[0].expression(), children[1].expression()])
         case "msub":
             guard children.count == 2 else { throw AutomationError.invalidArgument("msub needs two children") }
             return try requireIdentifier(children[0].expression() + "_" + children[1].expression())
@@ -257,12 +307,13 @@ private final class MathMLReader: NSObject, XMLParserDelegate {
     private var nodeCount = 0
     private var textBytes = 0
     private let knownFunctions: Set<String>
-    init(knownFunctions: Set<String>) { self.knownFunctions = knownFunctions; super.init() }
+    private let customFunctions: Set<String>
+    init(knownFunctions: Set<String>, customFunctions: Set<String>) { self.knownFunctions = knownFunctions; self.customFunctions = customFunctions; super.init() }
     func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
         nodeCount += 1
         guard stack.count < 256, nodeCount <= 100_000 else { failure = "MathML structure exceeds the supported size or nesting depth"; parser.abortParsing(); return }
         guard namespaceURI == nil || namespaceURI == "" || namespaceURI == "http://www.w3.org/1998/Math/MathML" else { failure = "Unexpected namespace in MathML"; parser.abortParsing(); return }
-        let node = MathMLNode(elementName.components(separatedBy: ":").last ?? elementName, attributes: attributeDict, knownFunctions: knownFunctions)
+        let node = MathMLNode(elementName.components(separatedBy: ":").last ?? elementName, attributes: attributeDict, knownFunctions: knownFunctions, customFunctions: customFunctions)
         if node.name == "sep" { stack.last?.text += "\u{1F}" }
         if let parent = stack.last { parent.children.append(node) } else { root = node }; stack.append(node)
     }

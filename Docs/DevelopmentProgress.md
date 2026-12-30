@@ -3,17 +3,25 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **46**, exclusively sourced from
+- Existing branch: `main`; numeric build: **47**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 46**,
-  `8d4852983365914b7a448392412654f7dea841c8`, based on evidence revision
-  `14ecac63bbb9250bec9b611ffef17ce9caf99cc3`.
+- Current implementation: **Build 47**, this checkpoint on `main`, based on
+  `68e4ce37793ac4611a960d98408f964575393432`. Resolve its exact commit with
+  `git log -1 --format='%H %s' -- Sources`; the next evidence checkpoint records
+  that commit and CI run after publication to this branch.
+  Actual local results, executable hashes and the complete validation archive
+  are indexed by `Evidence/Build47-ReferenceResults.json`.
+- Previous implementation: **Build 46**,
+  `8d4852983365914b7a448392412654f7dea841c8`.
   [CI 52843701971](https://github.com/airanluo-dot/Axiom/actions/runs/52843701971)
   portable job `163583541935` passed 682 XCTest +49 Swift Testing and all actual
-  CLI/MCP solver/derivation/precision/matrix checks. Native job `163585240263` is
-  queued. Actual local results and executable
-  hashes are in `Evidence/Build46-ReferenceResults.json`.
+  executable references. Native jobs `163585240263` and retry `163594379275`
+  each cancelled after 15 minutes and 1 second with no assigned runner or steps.
+  They supply no Build 46 native test/build result. The underlying cancellation
+  reason is not established. Retry shared entry `163594381134` reuses the original
+  successful job timestamps, not a newly claimed execution. See
+  `Evidence/Build46-CIResults.json`.
 - Last completed native implementation run: **Build 45**,
   `67fbec61a188e167b0658f22d75001e2324423a6`.
   [Build 45 CI 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674):
@@ -87,14 +95,19 @@ Build 42 adds propagated real intervals for high precision and an explicit
 validated zero-exponent identity before SymEngine polynomial powers. See the
 correctness checkpoint below.
 
-Actual Build 46 local tests: **682 XCTest + 49 Swift Testing cases passed** on Linux
-Swift 6.2, after **57 targeted cases**. Actual CLI/MCP transport, all 8 solver
-regression calls, 7 shared derivations, the typed unsupported-derivation result,
-40 precision cases and 16 matrix cases passed through both executables. Previously verified
-independent ABI references: **629
-integer, 15 MPFR, 6 SymEngine and 8 interval checks passed**. GMP upstream: **177 pass / 1 skip**;
+Actual Build 47 local tests: **717 XCTest + 49 Swift Testing cases passed** on
+Linux Swift 6.2 after **74 targeted cases**. Actual CLI/MCP interoperability,
+8 solver regression calls, 7 shared derivations, typed unsupported derivation,
+**57 precision**, **16 matrix**, **30 distribution-moment** and **10 formula-binding**
+reference cases passed through both executables. Seven formula cases also passed
+complete editable LaTeX/MathML export/import, independent presentation identity
+checks and recomputation with their original function scope.
+
+The actual native ABI check passed **629 integer, 15 original elementary,
+6 polynomial, 21 interval and 34 rational-to-binary64/sqrt checks**. Its source
+hashes still match the integrated bridge. GMP upstream: **177 pass / 1 skip**;
 MPFR: **198 pass**. SymEngine full upstream tests were not run. SwiftMath's **39
-fixed files** passed hashes and mapped upstream byte comparisons.
+fixed files** retain their pinned hashes and mapped upstream byte comparisons.
 
 These results do not cover every possible expression. The independent numerical
 counterexamples below were discovered after the earlier Build 41 suite and are
@@ -267,11 +280,48 @@ reading and the custom output type. This is an implementation correction with a
 new native UTType conformance test; Xcode metadata extraction, relocated bundle
 and launch must still run before claiming it fixed in a packaged application.
 
+## Build 47 formula identity, moments and native import checkpoint
+
+A named user function can override `sqrt`, `root`, `matrix` or `abs`; literal
+radical/matrix/bar notation must still select the standard operation. The shared
+parser, structural editor, native typesetters, clipboard and document exporters
+now carry custom-function identities separately from the set of parseable names.
+Native presentation draws a forced builtin only at the current call; nested user
+calls keep their context. Interchange preserves explicit builtin/alias ASTs even
+when a plain mathematical glyph cannot encode that identity. Sixteen new portable
+formula XCTest passed; new native PDF/SwiftMath checks are still pending. See
+`FormulaFunctionSemantics.md` and the preserved Build 46 before responses.
+
+Closed-form distribution moments reuse exact GMP rational arithmetic and a
+narrow outward-rounded MPFR conversion. Mean, variance and standard deviation
+have independent range checks; the deviation is computed before narrowing the
+variance. Thirty independent Decimal2400 cases through CLI and MCP cover all
+11 affected distribution families, including genuine zeros and omitted moments.
+These checks do not validate CDF, quantile, median or weighted-data accumulation.
+High precision additionally supports inverse hyperbolic functions and aliases,
+with the existing domain, user-function, cancellation and resource semantics.
+See `DistributionMomentsAndInverseHyperbolic.md`.
+
+The native import adapter now queues accepted drops instead of silently losing
+requests received during an active import. Four portable queue-state tests passed,
+including cancellation followed by a new drop. XML-only, namespaced MathML is
+routed to the strict shared parser. Actual AppKit pasteboard and physical import
+interaction still require the native tests in `NativeImportInteraction.md`.
+
+The verified source fingerprint is
+`f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7`.
+`Evidence/Build47-Validation.zip` retains all final reference responses, actual
+exported files, test XML/logs and the separate corrected build/harness failures;
+`Evidence/Build47-ReferenceResults.json` indexes every archive member and hash.
+The earlier native recognition/rendering fixtures are also preserved in
+`Evidence/Native-Build45-Fixtures.zip`, beyond temporary Actions retention.
+
 ## Native/remaining blockers
 
-- Inspect Build 46 CI 52843701971 and its ARM64/macOS 27 result. Confirm
-  the actual App Intents metadata fix and new geometry UI compilation. Syntax-only parsing is
-  not SDK type-checking, linking, resource loading or actual app testing.
+- Run the Build 47 ARM64/macOS 27 CI after this implementation commit. Build 46
+  twice received no native runner and never executed. Confirm App Intents metadata,
+  geometry and formula UI compilation, actual native tests, relocation and launch.
+  Static source review is not SDK type-checking, linking or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
   architectures, SwiftMath bundles, moved-app execution and real signing state.
 - Build 45 native OCR again failed in Vision's accurate E5 compiler; PencilKit
@@ -285,6 +335,12 @@ and launch must still run before claiming it fixed in a packaged application.
   direct native Tesseract probe preserved all 60 runs: 30 ordinary printed-text
   cases were exact; 30 mathematical-image cases retained substantial errors.
   The reproducible archive is `Evidence/OCR-PrintedFallback-2026-12-31.tar.gz`.
+  `RecognitionAlternatives.md` identifies a pinned PP-FormulaNet Core ML candidate,
+  its model/code license boundary and published hashes. Only small config/license
+  files were fetched; weights, native inference and handwritten accuracy have not
+  been verified. A next probe must lock/download the permitted model files,
+  independently implement the in-process adapter and execute a real corpus on
+  macOS before any integration or recognition acceptance claim.
 - `KnownLimits.md` preserves the original reducible-cubic exact-root gap and the
   bounded factor-reuse correction. Higher-degree remainders outside that existing
   search still lack complete root isolation. General coupled binary64 matrices
@@ -292,6 +348,9 @@ and launch must still run before claiming it fixed in a packaged application.
   the solver does not silently erase unresolved nonzero data.
 - All original coverage gaps remain. Continue source/test/evidence review per
   row; do not remove pending features or mark unsupported methods complete.
+- The structural editor's atomic text-view accessibility selection does not yet
+  prove that composite fraction/root selection is represented to VoiceOver.
+  Preserve this source-level finding for a real accessibility correction/test.
 - Physical macOS 27: Chinese IME, keyboard/trackpad, VoiceOver, document conflicts,
   autosave, offline operation, recognition corpus, Shortcuts and measured
   performance. Neither CI process launch nor CPU timing substitutes for this.
@@ -313,6 +372,8 @@ swift test --jobs 2 --parallel --xunit-output artifacts/tests.xml
 python3 script/test_interfaces.py
 python3 script/test_precision_reference.py
 python3 script/test_linear_algebra_reference.py
+python3 script/test_distribution_moments_reference.py
+python3 script/test_formula_context_reference.py
 ```
 
 `build_native_math.py` accepts `--source-cache PATH` for already obtained locked

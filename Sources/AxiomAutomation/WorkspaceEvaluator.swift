@@ -65,6 +65,24 @@ public enum WorkspaceEvaluator {
         return engine.functionNames.union(declared)
     }
 
+    /// Dispatch identity is separate from the set of parseable names: defining
+    /// sqrt does not change builtinNames ∪ declaredNames. A disabled declaration
+    /// reserves its own name only while that declaration itself is displayed.
+    public static func customFunctionNames(in document: WorkspaceDocument, including source: String? = nil) -> Set<String> {
+        var engine = MathEngine()
+        NumericalFunctionBridge.install(into: &engine)
+        let declared = document.blocks.filter(\.enabled).compactMap(definition)
+            .filter { $0.parameters != nil }.map(\.name)
+        var names = engine.customFunctionNames.union(declared)
+        if let source, let name = declaredFunctionName(in: source) { names.insert(name) }
+        return names
+    }
+
+    public static func declaredFunctionName(in source: String) -> String? {
+        guard let declaration = definition(MathBlock(source: source)), declaration.parameters != nil else { return nil }
+        return declaration.name
+    }
+
     public static func sourceDefinitions(_ document: WorkspaceDocument) -> [String: String] {
         let grouped = Dictionary(grouping: document.blocks.filter(\.enabled).compactMap(definition), by: \.name)
         return grouped.compactMapValues { values in values.count == 1 && values[0].parameters == nil ? values[0].expression : nil }

@@ -23,12 +23,26 @@ AxiomNativeStatus axiom_decimal_elementary(const char *operation,
 /* Outward-rounded enclosure for a real input interval. Endpoints and outputs
  * use the same decimal fixed-point scale. An interval straddling a domain
  * boundary returns INDETERMINATE; an entirely invalid interval returns DOMAIN.
+ * Operations: sqrt, exp, log, atan, asin, acos, sin, cos, sinh, cosh, tanh,
+ * asinh, acosh, atanh and pi. acosh includes 1; atanh excludes both -1 and 1.
  * sin/cos use a global derivative bound, including interior extrema. */
 AxiomNativeStatus axiom_decimal_interval(const char *operation,
                                          const char *lower, size_t lower_length,
                                          const char *upper, size_t upper_length,
                                          uint32_t places, char **output_lower,
                                          char **output_upper)
+    AXIOM_NATIVE_NOEXCEPT;
+/* Convert an exact rational, or its nonnegative square root, to IEEE binary64
+ * round-to-nearest-even. Agreement of two outward MPFR bounds certifies the
+ * result, including subnormals, signed underflow zero and overflow infinity.
+ * The caller decides whether a nonzero value outside the finite/nonzero range
+ * can be represented by its application contract. The denominator is positive.
+ * Each input has at most 4096 bytes; precision is bounded by 32768 bits.
+ * Unresolved rounding returns INDETERMINATE. Failed calls clear *output.
+ * Per-call precision only; MPFR flags are restored and exponent bounds unchanged. */
+AxiomNativeStatus axiom_rational_binary64(const char *numerator, size_t numerator_length,
+                                         const char *denominator, size_t denominator_length,
+                                         int32_t square_root, double *output)
     AXIOM_NATIVE_NOEXCEPT;
 #ifdef __cplusplus
 }

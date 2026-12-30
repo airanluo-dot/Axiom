@@ -75,7 +75,8 @@ struct MathToolsView: View {
                         if operation.hasPrefix("natural") {
                             TextEditor(text: $expression).frame(minHeight: 72, maxHeight: 140).accessibilityLabel("自然语言数学指令")
                         } else {
-                            FormulaEditor(source: $expression, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
+                            FormulaEditor(source: $expression, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
+                          customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
                         }
                         if operation.hasPrefix("natural") { Text("例如：对 t^3 关于 t 求导；integrate x^2 from 0 to 1；mean of L。未指定自变量时使用下方设置。指令预览只显示解析结果，便于修改后计算。")
                             .font(.caption).foregroundStyle(.secondary) }
@@ -185,7 +186,7 @@ struct MathToolsView: View {
                             NativeODEResultView(value: result, request: resultRequest, workspace: workspace, insertBlocks: insertBlocks)
                         }
                         else if resultRequest?.operation == "series.analyze" {
-                            NativeSeriesResultView(value: result, precision: workspace.settings.precision)
+                            NativeSeriesResultView(value: result, customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace), precision: workspace.settings.precision)
                         }
                         else { StructuredResultView(value: result) }
                     }

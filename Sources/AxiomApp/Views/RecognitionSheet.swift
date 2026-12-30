@@ -137,7 +137,8 @@ struct RecognitionSheet: View {
             Text("确认识别结果").font(.headline)
             Text("文字与二维布局候选都需要校正。选用候选后请核对高亮区域、运算符及括号；数学引擎能计算表达式，但不能证明识别与原图一致。")
                 .font(.caption).foregroundStyle(.secondary)
-            FormulaEditor(source: $recognized, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
+            FormulaEditor(source: $recognized, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
+                          customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
                 .padding(12)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(nsColor: .separatorColor)))
                 }

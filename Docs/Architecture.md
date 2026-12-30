@@ -7,7 +7,7 @@ algorithms.
 | Component | Responsibility |
 |---|---|
 | AxiomMath | Parser and source spans; exact rationals and complex values; elementary high precision; symbolic and numerical calculus |
-| AxiomNumerics | Float64 linear algebra, distributions, inference, regression and reproducible simulation |
+| AxiomNumerics | Float64 linear algebra, distributions, inference, regression and reproducible simulation; exact closed-form moments through AxiomMath |
 | AxiomPlot | Adaptive 2D curves, implicit contours/regions, 3D meshes and sections with cancellation |
 | AxiomGeometry | Construction graph, transformations, intersections, constraints and measurements |
 | AxiomDocument | Portable workspace data, validation, revisions, coordinated file saves and history |
@@ -45,6 +45,13 @@ unresolved enclosures at the work limit produce `non_convergence`, not a guessed
 branch, zero or domain error. This controls rounding for the represented input;
 it does not add information to measured or previously rounded input data.
 
+AxiomNumerics depends on AxiomMath for exact closed-form distribution moments.
+GMP retains the supplied binary64 parameters and intermediate rational values;
+MPFR narrows each final moment independently. Standard deviation is computed
+from the original exact variance, so an unrepresentable Double variance does
+not discard a representable deviation. The existing weighted-data, CDF and
+quantile paths remain separate; see `DistributionMomentsAndInverseHyperbolic.md`.
+
 Native sources, versions, hashes and license choices are locked in
 `ThirdParty/native-math.lock.json`; build and installed-library receipts record
 actual toolchains, ABI checks and relocations. GMP/MPFR shared libraries and
@@ -74,6 +81,13 @@ Formula display and note attachments call the fixed native SwiftMath/Core Text
 typesetter. Its font sources and licenses are vendored, verified, and included
 with the native resources. Axiom retains its structural editor and shared AST;
 the typesetter performs no mathematical evaluation.
+
+Formula presentation carries the engine's custom-function identities separately
+from its set of known names. A user-defined `sqrt` displays as a named call;
+literal roots retain the standard operation. Native presentation can show an
+explicit builtin as a radical while interchange preserves its exact binding and
+alias. This choice applies to one call at a time, so nested user calls keep their
+meaning. See `FormulaFunctionSemantics.md`.
 
 Recognition is asynchronous, cancellable and offline through Apple frameworks.
 Its results enter the same editable formula and evaluation path after correction.

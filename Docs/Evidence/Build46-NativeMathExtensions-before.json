@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "description": "Actual preserved Build 46 CLI responses before the Beta-summary and inverse-hyperbolic precision changes.",
+  "implementationCommit": "8d4852983365914b7a448392412654f7dea841c8",
+  "observedCheckoutCommit": "68e4ce37793ac4611a960d98408f964575393432",
+  "recordedAtUTC": "2026-12-30T21:38:50.429002+00:00",
+  "binary": ".build/x86_64-unknown-linux-gnu/debug/axiom",
+  "binarySHA256": "7d0de8cfac0444aebb75fd7c8737dfe5b1554ac8e887cfa6ff09cd5437ed76a2",
+  "version": {
+    "build": "46",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "priorBuildEvidence": "Docs/Evidence/Build46-ReferenceResults.json",
+  "binaryHashAppearsInPriorBuildEvidence": true,
+  "worktreeChangesAtObservation": [
+    " M Docs/FormulaTechnology.md",
+    " M Docs/RecognitionVerification.md",
+    " M Sources/AxiomAutomation/MathMarkup.swift",
+    " M Sources/AxiomMath/FormulaNormalization.swift",
+    " M Sources/AxiomMath/MathEngine.swift",
+    " M Sources/AxiomMath/Parser.swift",
+    "?? Docs/Evidence/Build46-FunctionOverridePresentation-before.json",
+    "?? Docs/Evidence/Native-Build45-Fixtures.json",
+    "?? Docs/Evidence/Native-Build45-Fixtures.zip",
+    "?? Docs/RecognitionAlternatives.md"
+  ],
+  "sourceEditsCompiled": false,
+  "cases": [
+    {
+      "id": "beta-symmetric-overflow",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "op": "summary",
+          "alpha": 1e+308,
+          "beta": 1e+308
+        }
+      },
+      "expected": {
+        "mean": "1/2 exactly by symmetry",
+        "variance": "1 / (4 * (2 * exactBinary64(1e308) + 1)), approximately 1.25e-309, finite and representable"
+      },
+      "exitCode": 0,
+      "stdout": "{\"mean\":0,\"notes\":[\"A moment overflowed binary64 and is omitted.\"]}\n",
+      "stderr": "",
+      "response": {
+        "mean": 0,
+        "notes": [
+          "A moment overflowed binary64 and is omitted."
+        ]
+      }
+    },
+    {
+      "id": "beta-finite-variance-overflow",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "op": "summary",
+          "alpha": 1e+200,
+          "beta": 1e+200
+        }
+      },
+      "expected": {
+        "mean": "1/2 exactly by symmetry",
+        "variance": "1 / (4 * (2 * exactBinary64(1e200) + 1)), approximately 1.25e-201, finite and representable"
+      },
+      "exitCode": 0,
+      "stdout": "{\"mean\":0.5,\"notes\":[\"A moment overflowed binary64 and is omitted.\"]}\n",
+      "stderr": "",
+      "response": {
+        "mean": 0.5,
+        "notes": [
+          "A moment overflowed binary64 and is omitted."
+        ]
+      }
+    },
+    {
+      "id": "inverse-hyperbolic-precision",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "asinh(1)",
+          "digits": 80
+        }
+      },
+      "expected": {
+        "decimal": "0.88137358701954302523260932497979230902816032826163541075329560865337718422202609",
+        "reference": "asinh(1) = ln(1 + sqrt(2)), independently evaluated with Python Decimal at 900 decimal digits and rounded half away from zero to 80 places"
+      },
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"unsupported_operation\",\"message\":\"asinh has no arbitrary-decimal implementation; binary64 fallback is deliberately not used\"}\n"
+    },
+    {
+      "id": "additional-moment-0",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "mean": 0,
+          "sd": 1e+200,
+          "op": "summary"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"mean\":0,\"median\":0,\"notes\":[\"A moment overflowed binary64 and is omitted.\"]}\n",
+      "stderr": "",
+      "response": {
+        "mean": 0,
+        "median": 0,
+        "notes": [
+          "A moment overflowed binary64 and is omitted."
+        ]
+      }
+    },
+    {
+      "id": "additional-moment-1",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "mean": 0,
+          "sd": 1e-200,
+          "op": "summary"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"mean\":0,\"median\":0,\"notes\":[],\"standardDeviation\":0,\"variance\":0}\n",
+      "stderr": "",
+      "response": {
+        "mean": 0,
+        "median": 0,
+        "notes": [],
+        "standardDeviation": 0,
+        "variance": 0
+      }
+    },
+    {
+      "id": "additional-moment-2",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "rate": 1e+200,
+          "op": "summary"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"mean\":1e-200,\"median\":6.931471805599453e-201,\"notes\":[],\"standardDeviation\":0,\"variance\":0}\n",
+      "stderr": "",
+      "response": {
+        "mean": 1e-200,
+        "median": 6.931471805599453e-201,
+        "notes": [],
+        "standardDeviation": 0,
+        "variance": 0
+      }
+    },
+    {
+      "id": "additional-moment-3",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "rate": 1e-200,
+          "op": "summary"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"mean\":1e+200,\"median\":6.931471805599453e+199,\"notes\":[\"A moment overflowed binary64 and is omitted.\"]}\n",
+      "stderr": "",
+      "response": {
+        "mean": 1e+200,
+        "median": 6.931471805599453e+199,
+        "notes": [
+          "A moment overflowed binary64 and is omitted."
+        ]
+      }
+    },
+    {
+      "id": "additional-moment-5",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "df1": 1e+200,
+          "df2": 1e+200,
+          "op": "summary"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"mean\":1,\"notes\":[\"A moment overflowed binary64 and is omitted.\"]}\n",
+      "stderr": "",
+      "response": {
+        "mean": 1,
+        "notes": [
+          "A moment overflowed binary64 and is omitted."
+        ]
+      }
+    }
+  ]
+}

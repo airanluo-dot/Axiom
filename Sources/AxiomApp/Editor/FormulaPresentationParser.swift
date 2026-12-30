@@ -5,20 +5,21 @@ import AxiomMath
 /// operators and function names stay in their original order. Only notation
 /// with an explicit structural boundary becomes a layout node.
 enum FormulaPresentationParser {
-    static func parse(_ original: String, knownFunctions: Set<String> = MathEngine.builtinFunctionNames) -> FormulaTree {
+    static func parse(_ original: String, knownFunctions: Set<String> = MathEngine.builtinFunctionNames,
+                      customFunctions: Set<String> = []) -> FormulaTree {
         guard original.utf8.count <= 100_000 else { return .atom(original) }
         let needsNormalization = original.contains("\\") || original.contains(where: { "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺".contains($0) })
         let source: String
         if needsNormalization {
-            guard let normalized = try? MathParser.normalizedInput(original) else { return .atom(original) }
+            guard let normalized = try? MathParser.normalizedInput(original, customFunctions: customFunctions) else { return .atom(original) }
             source = normalized
         } else { source = original }
         let budget = Budget()
-        let candidate = build(source, depth: 0, budget: budget)
+        let candidate = build(source, depth: 0, budget: budget, customFunctions: customFunctions)
         // Implicit multiplication, call registration and domain syntax have
         // shared-kernel precedence. A visual rewrite must preserve that exact
         // AST, not merely agree at a few numeric sample points.
-        let parser = MathParser(knownFunctions: knownFunctions)
+        let parser = MathParser(knownFunctions: knownFunctions, customFunctions: customFunctions)
         let originalExpression = try? parser.parse(original)
         let displayedExpression = try? parser.parse(candidate.source)
         if let originalExpression {
@@ -29,12 +30,12 @@ enum FormulaPresentationParser {
 
     private final class Budget { var remaining = 1_024 }
 
-    private static func build(_ source: String, depth: Int, budget: Budget) -> FormulaTree {
+    private static func build(_ source: String, depth: Int, budget: Budget, customFunctions: Set<String>) -> FormulaTree {
         guard depth < 64, budget.remaining > 0 else { return .atom(source) }
         budget.remaining -= 1
         let value = source.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !value.isEmpty, balanced(value) else { return .atom(source) }
-        func child(_ text: String) -> FormulaTree { build(text, depth: depth + 1, budget: budget) }
+        func child(_ text: String) -> FormulaTree { build(text, depth: depth + 1, budget: budget, customFunctions: customFunctions) }
 
         if let (base, index) = subscriptParts(value) {
             return FormulaTree(kind: .subscripted, children: [child(base), .atom(index)])
@@ -61,15 +62,21 @@ enum FormulaPresentationParser {
             return FormulaTree(kind: .row, children: [left, .atom(op.text), right])
         }
 
-        if let arguments = callArguments(value, name: "sqrt"), arguments.count == 1 {
-            return FormulaTree(kind: .root, children: [child(arguments[0])])
+        let qualified = callArguments(value, name: "builtin")
+        let builtinName = qualified?.first?.trimmingCharacters(in: .whitespacesAndNewlines)
+        func standardArguments(_ name: String) -> [String]? {
+            if builtinName == name, let qualified { return Array(qualified.dropFirst()) }
+            return customFunctions.contains(name) ? nil : callArguments(value, name: name)
+        }
+        if let arguments = standardArguments("sqrt"), arguments.count == 1 {
+            return FormulaTree(kind: .root, children: [child(arguments[0])], isBuiltinCall: builtinName == "sqrt")
         }
         for name in ["root", "nthroot"] {
-            if let arguments = callArguments(value, name: name), arguments.count == 2 {
-                return FormulaTree(kind: .indexedRoot, children: arguments.map(child))
+            if let arguments = standardArguments(name), arguments.count == 2 {
+                return FormulaTree(kind: .indexedRoot, children: arguments.map(child), functionName: name, isBuiltinCall: builtinName == name)
             }
         }
-        if let arguments = callArguments(value, name: "matrix"), arguments.count == 1,
+        if let arguments = standardArguments("matrix"), arguments.count == 1,
            let contents = enclosed(arguments[0], open: "[", close: "]") {
             let rows = split(contents, at: ",")
             var cells: [[String]] = []
@@ -80,7 +87,7 @@ enum FormulaPresentationParser {
             guard let width = cells.first?.count, width > 0, cells.allSatisfy({ $0.count == width }) else { return .atom(source) }
             return FormulaTree(kind: .matrix, children: cells.map { row in
                 FormulaTree(kind: .row, children: row.map(child))
-            })
+            }, isBuiltinCall: builtinName == "matrix")
         }
         if let contents = enclosed(value, open: "{", close: "}") {
             let pieces = split(contents, at: ",")

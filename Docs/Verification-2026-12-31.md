@@ -1,5 +1,65 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
+## Build 47 formula binding, exact moments and import checkpoint
+
+This implementation follows `68e4ce37793ac4611a960d98408f964575393432` on `main`,
+with canonical numeric build **47** and unchanged unreleased target
+`0.1.0-beta.1`. Its exact implementation commit/CI is recorded after the branch
+checkpoint is created. Verified source fingerprint:
+`f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7`.
+
+| Check | Actual final result |
+| --- | --- |
+| Targeted shared tests | 74 XCTest, zero failures/errors |
+| Full shared suite | 717 XCTest, zero failures/errors; 49 Swift Testing passed |
+| Actual CLI/MCP interoperability | Existing document/plot/cancellation checks, 8 solver cases, 7 derivations and typed unsupported derivation passed |
+| Independent high precision | 57/57 cases through each CLI and MCP passed, including 17 new inverse-hyperbolic references |
+| Independent matrix references | 16/16 through each executable passed |
+| Independent distribution moments | 30/30 through each executable passed; nearest binary64 values and true zero/omission states agree |
+| Formula binding and interchange | 10/10 through each executable passed; 7 cases also complete both editable format round trips and independent presentation checks |
+| Actual C/C++ ABI | 629 integer, 15 elementary, 6 polynomial, 21 interval and 34 rational conversion/sqrt checks passed |
+| New macOS code and fixtures | Static API review completed; actual native compilation, PDF/SwiftMath/pasteboard tests and physical interaction remain pending |
+
+`Evidence/Build47-ReferenceResults.json` contains test counts, binary and reference
+hashes, and an index of the complete `Evidence/Build47-Validation.zip` archive.
+The archive contains 44 original result/log/export files with byte-for-byte
+verification, including every actual CLI/MCP formula transcript. It is test
+evidence, not an installation package. Its SHA256 is
+`1939180f471df6fcdf3f49b9e42f97132227543bec9ae59e624dc9fa5301f93f`.
+
+The new formula path preserves user/native overrides, literal notation, explicit
+builtin/alias identity, nested context and disabled-definition scope. Native
+presentation and interchange have explicit purposes so beautiful display does
+not silently change persistence semantics. All existing strict AST assertions
+remain. The import correction retains batches received while work is active and
+routes generic XML through the existing strict MathML parser.
+
+Distribution moments retain exact binary64 inputs in GMP rationals, then use
+outward MPFR bounds for each final field. Standard deviation is taken directly
+from exact variance. The independent reference covers 11 families; it does not
+validate their CDF, quantile, median or weighted-discrete branches. Omission
+checks establish an absent field plus a nonempty note, not semantic validation
+of every note's wording. Fifteen new mathematical XCTest and four import-queue
+XCTest passed; all sixteen new portable formula XCTest passed.
+
+Three corrected development failures are kept separately in the archive:
+AxiomNumerics initially lacked its newly required AxiomMath dependency; an indexed
+root test expected the string `2` while the established real value serializes as
+`2.0`; and the initial formula protocol harness expected the internal enum shape
+instead of the public `kind`-tagged AST. The corrections respectively declared
+the dependency, retained strict numeric equality to 2, and fixed only response
+decoding. No independent expected value/AST or product acceptance threshold was
+relaxed. Final results above were executed after those corrections.
+
+Build 46 native jobs `163585240263` and `163594379275` each cancelled after 15
+minutes and 1 second, with no runner and no executed steps. The exact metadata is
+`Evidence/Build46-CIResults.json`; no source failure or native success is inferred.
+The retry's shared job entry has the same original timestamps and is not counted
+as a second shared run. The latest actually executed native evidence remains
+Build 45, including its three recognition failures and App Intents packaging
+failure. Its original XML/rendering/recognition fixtures are now persisted in
+`Evidence/Native-Build45-Fixtures.zip` with a complete member manifest.
+
 ## Build 46 shared derivations and native geometry checkpoint
 
 Implementation `8d4852983365914b7a448392412654f7dea841c8` follows
@@ -7,7 +67,7 @@ Implementation `8d4852983365914b7a448392412654f7dea841c8` follows
 unreleased `0.1.0-beta.1`, numeric build 46.
 [CI 52843701971](https://github.com/airanluo-dot/Axiom/actions/runs/52843701971)
 portable job `163583541935` passed the complete shared suite and actual executable
-checks. Native job `163585240263` is queued; its results remain pending.
+checks. Native job `163585240263` and retry `163594379275` were both cancelled without a runner or executed steps; there is no Build 46 native result. See `Evidence/Build46-CIResults.json`.
 
 | Check | Actual result |
 | --- | --- |

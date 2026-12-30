@@ -20,6 +20,7 @@ final class FormulaKeyboardController {
     @ObservationIgnored var editGrid: ((FormulaGridEdit, UUID, UUID?) -> Void)?
     @ObservationIgnored var reportError: ((String) -> Void)?
     @ObservationIgnored var knownFunctions = MathEngine.builtinFunctionNames
+    @ObservationIgnored var customFunctions: Set<String> = []
 
     var currentSelection: FormulaTextSelection? {
         if let focusedID, let field = fields[focusedID]?.value {
@@ -122,7 +123,7 @@ final class FormulaKeyboardController {
 
     @discardableResult func replaceSelectedStructure(with text: String, from atom: UUID) -> Bool {
         guard let selectedStructureID, selectionOwner == atom else { return false }
-        insertContent?(.fromSource(text, knownFunctions: knownFunctions), nil, selectedStructureID)
+        insertContent?(.fromSource(text, knownFunctions: knownFunctions, customFunctions: customFunctions), nil, selectedStructureID)
         return true
     }
 
@@ -142,8 +143,8 @@ final class FormulaKeyboardController {
     @discardableResult func paste(_ text: String, format: FormulaClipboardFormat?, at selection: FormulaTextSelection) -> Bool {
         guard !isComposing else { return false }
         do {
-            let source = try FormulaClipboard.importedSource(text, format: format, knownFunctions: knownFunctions)
-            insertContent?(.fromSource(source, knownFunctions: knownFunctions), selection, selectedStructureID)
+            let source = try FormulaClipboard.importedSource(text, format: format, knownFunctions: knownFunctions, customFunctions: customFunctions)
+            insertContent?(.fromSource(source, knownFunctions: knownFunctions, customFunctions: customFunctions), selection, selectedStructureID)
         } catch { reportError?(error.localizedDescription) }
         return true
     }
@@ -344,7 +345,7 @@ final class FormulaKeyboardController {
     }
 
     override var readablePasteboardTypes: [NSPasteboard.PasteboardType] {
-        FormulaClipboard.mathMLTypes + super.readablePasteboardTypes
+        FormulaClipboard.mathMLTypes + [FormulaClipboard.xmlType] + super.readablePasteboardTypes
     }
 
     override func readSelection(from pasteboard: NSPasteboard, type: NSPasteboard.PasteboardType) -> Bool {
@@ -650,7 +651,7 @@ struct NativeFormulaField: NSViewRepresentable {
         view.onDeleteStructure = { [weak coordinator] in coordinator?.parent.keyboard.deleteSelectedStructure() ?? false }
         view.onCopyStructure = { [weak coordinator] pasteboard in
             guard let keyboard = coordinator?.parent.keyboard, keyboard.selectedStructureID != nil else { return false }
-            do { try FormulaClipboard.write(keyboard.selectedSource(fallback: ""), to: pasteboard, knownFunctions: keyboard.knownFunctions) }
+            do { try FormulaClipboard.write(keyboard.selectedSource(fallback: ""), to: pasteboard, knownFunctions: keyboard.knownFunctions, customFunctions: keyboard.customFunctions) }
             catch { keyboard.reportError?(error.localizedDescription) }
             return true
         }
@@ -682,6 +683,7 @@ struct NativeFormulaSourceEditor: NSViewRepresentable {
     var undoManager: UndoManager?
     var composing: (Bool) -> Void
     var knownFunctions = MathEngine.builtinFunctionNames
+    var customFunctions: Set<String> = []
     var reportError: (String) -> Void = { _ in }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -713,7 +715,7 @@ struct NativeFormulaSourceEditor: NSViewRepresentable {
         view.onPasteFormula = { [weak coordinator, weak view] text, format, range in
             guard let parent = coordinator?.parent, let view else { return false }
             do {
-                let source = try FormulaClipboard.importedSource(text, format: format, knownFunctions: parent.knownFunctions)
+                let source = try FormulaClipboard.importedSource(text, format: format, knownFunctions: parent.knownFunctions, customFunctions: parent.customFunctions)
                 view.insertText(source, replacementRange: range)
             } catch { parent.reportError(error.localizedDescription) }
             return true

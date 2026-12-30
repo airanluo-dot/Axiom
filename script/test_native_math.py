@@ -3,6 +3,7 @@
 import concurrent.futures
 import ctypes
 import decimal
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -43,6 +44,7 @@ def main():
     library.axiom_bigint_power.argtypes = [pointer, ctypes.c_uint32, size, pointer_to_pointer]
     library.axiom_decimal_elementary.argtypes = [ctypes.c_char_p, ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, ctypes.POINTER(size)]
     library.axiom_decimal_interval.argtypes = [ctypes.c_char_p, ctypes.c_char_p, size, ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, pointer_to_pointer]
+    library.axiom_rational_binary64.argtypes = [ctypes.c_char_p, size, ctypes.c_char_p, size, ctypes.c_int32, ctypes.POINTER(ctypes.c_double)]
     library.axiom_polynomial_power.argtypes = [ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, ctypes.POINTER(size)]
     versions = {}
     for kind in ("bigint", "decimal", "polynomial"):
@@ -193,9 +195,113 @@ for value in [b"0", b"1", b"2", b"1;2;3"]:
         assert library.axiom_decimal_interval(operation, lower, len(lower), upper, len(upper), 40, ctypes.byref(low_result), ctypes.byref(high_result)) == expected_status
         assert low_result.value is None and high_result.value is None
         interval_checks += 1
+    # Independent logarithm/square-root identities for the newly connected
+    # monotone MPFR functions. The endpoints have exact decimal encodings.
+    with decimal.localcontext() as context:
+        context.prec = 600
+        unit = decimal.Decimal(1)
+        scale = decimal.Decimal(10) ** 160
+
+        def inverse_hyperbolic(operation, x):
+            if operation == b"asinh":
+                magnitude = (abs(x) + (x*x + 1).sqrt()).ln()
+                return -magnitude if x < 0 else magnitude
+            if operation == b"acosh":
+                return (x + ((x-1)*(x+1)).sqrt()).ln()
+            return ((1+x).ln() - (1-x).ln()) / 2
+
+        for operation, low_value, high_value in (
+            (b"asinh", decimal.Decimal(-3), decimal.Decimal(4)),
+            (b"asinh", decimal.Decimal('-1e-100'), decimal.Decimal('1e-100')),
+            (b"asinh", decimal.Decimal('1e300'), decimal.Decimal('2e300')),
+            (b"acosh", unit, decimal.Decimal(5)),
+            (b"acosh", unit+decimal.Decimal('1e-100'), unit+decimal.Decimal('2e-100')),
+            (b"atanh", decimal.Decimal('-0.9'), decimal.Decimal('0.95')),
+            (b"atanh", unit-decimal.Decimal('2e-100'), unit-decimal.Decimal('1e-100')),
+        ):
+            lower, upper = str(int(low_value*scale)).encode(), str(int(high_value*scale)).encode()
+            low_result, high_result = pointer(), pointer()
+            assert library.axiom_decimal_interval(operation, lower, len(lower), upper, len(upper), 160, ctypes.byref(low_result), ctypes.byref(high_result)) == 0
+            try:
+                low, high = int(ctypes.string_at(low_result)), int(ctypes.string_at(high_result))
+                reference_low = int((inverse_hyperbolic(operation, low_value)*scale).to_integral_value(rounding=decimal.ROUND_FLOOR))
+                reference_high = int((inverse_hyperbolic(operation, high_value)*scale).to_integral_value(rounding=decimal.ROUND_CEILING))
+                assert reference_low-1 <= low <= reference_low, (operation, low_value, low, reference_low)
+                assert reference_high <= high <= reference_high+1, (operation, high_value, high, reference_high)
+            finally:
+                library.axiom_native_free(low_result); library.axiom_native_free(high_result)
+            interval_checks += 1
+        domain_scale = 10**40
+        for operation, low, high, expected_status in (
+            (b"acosh", domain_scale-2, domain_scale-1, 2),
+            (b"acosh", domain_scale-1, domain_scale+1, 8),
+            (b"atanh", domain_scale, domain_scale+1, 2),
+            (b"atanh", -domain_scale-1, -domain_scale, 2),
+            (b"atanh", domain_scale-1, domain_scale, 8),
+            (b"atanh", -domain_scale, -domain_scale+1, 8),
+        ):
+            lower, upper = str(low).encode(), str(high).encode()
+            low_result, high_result = pointer(1), pointer(1)
+            assert library.axiom_decimal_interval(operation, lower, len(lower), upper, len(upper), 40, ctypes.byref(low_result), ctypes.byref(high_result)) == expected_status
+            assert low_result.value is None and high_result.value is None
+            interval_checks += 1
+
+    def native_rational(value, square_root=False):
+        numerator, denominator = str(value.numerator).encode(), str(value.denominator).encode()
+        output = ctypes.c_double()
+        assert library.axiom_rational_binary64(numerator, len(numerator), denominator, len(denominator), square_root, ctypes.byref(output)) == 0
+        return output.value
+
+    rational_checks = 0
+    least = Fraction.from_float(math.ulp(0.0))
+    greatest = Fraction.from_float(sys.float_info.max)
+    midpoint = Fraction(1) + Fraction(1, 2**53)
+    next_midpoint = Fraction(1) + Fraction(3, 2**53)
+    epsilon = Fraction(1, 2**2000)
+    conversion_cases = [Fraction(0), Fraction(1, 3), Fraction(-1, 3), midpoint, next_midpoint,
+                        least, least/2, least*3/2, least/2-epsilon, least/2+epsilon,
+                        -least/2, -least/2-epsilon, greatest,
+                        greatest+2**970-epsilon, greatest+2**970, -greatest-2**970]
+    for value in conversion_cases:
+        try: expected = float(value)
+        except OverflowError: expected = math.inf if value > 0 else -math.inf
+        actual = native_rational(value)
+        assert actual == expected and (actual != 0 or math.copysign(1, actual) == math.copysign(1, expected)), (value, actual, expected)
+        rational_checks += 1
+    with decimal.localcontext() as context:
+        context.prec = 2500
+        for value in [greatest**2, least**2, midpoint**2, midpoint**2-epsilon, midpoint**2+epsilon,
+                      (least/2)**2, (least/2)**2-Fraction(1, 2**4000), (least/2)**2+Fraction(1, 2**4000),
+                      Fraction.from_float(1e-200)**2, Fraction(1, 10**600)]:
+            expected = float((decimal.Decimal(value.numerator)/decimal.Decimal(value.denominator)).sqrt())
+            actual = native_rational(value, square_root=True)
+            assert actual == expected, (value, actual, expected)
+            rational_checks += 1
+    for numerator, denominator, square_root, expected_status in (
+        (b"-1", b"1", 1, 2), (b"1", b"0", 0, 2), (b"1\0", b"2", 0, 1),
+        (b"1", b"1", 2, 1), (b"1"*4097, b"1", 0, 3),
+    ):
+        output = ctypes.c_double(123)
+        assert library.axiom_rational_binary64(numerator, len(numerator), denominator, len(denominator), square_root, ctypes.byref(output)) == expected_status
+        assert output.value == 0
+        rational_checks += 1
+    # The fixed MPFR 4.2.2 header defines six sticky flags (MPFR_FLAGS_ALL=63).
+    library.mpfr_flags_save.restype = ctypes.c_uint
+    library.mpfr_flags_set.argtypes = [ctypes.c_uint]
+    library.mpfr_flags_restore.argtypes = [ctypes.c_uint, ctypes.c_uint]
+    old_flags = library.mpfr_flags_save()
+    try:
+        for initial_flags in (0, 1, 63):
+            library.mpfr_flags_restore(initial_flags, 63)
+            native_rational(Fraction(2), square_root=True)
+            assert library.mpfr_flags_save() == initial_flags
+            rational_checks += 1
+    finally:
+        library.mpfr_flags_restore(old_flags, 63)
     receipt = {"system": platform.system(), "architecture": platform.machine(), "versions": versions,
                "integerReferenceChecks": checks, "elementaryReferenceChecks": decimal_checks, "polynomialReferenceChecks": 6, "intervalBoundaryChecks": interval_checks,
-               "reference": "Python arbitrary-precision integers, math.gcd and Decimal at 300 significant digits; exact binomial coefficients",
+               "rationalBinary64Checks": rational_checks,
+               "reference": "Python arbitrary-precision integers, Fraction, math.gcd and Decimal at 300/600/2500 significant digits; exact binomial coefficients and logarithm identities",
                "bridgePath": str(library_path), "bridgeSHA256": hashlib.sha256(library_path.read_bytes()).hexdigest(), "result": "passed"}
     (OUTPUT / "IndependentReferenceResults.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))

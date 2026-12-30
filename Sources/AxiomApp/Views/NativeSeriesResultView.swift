@@ -5,6 +5,7 @@ import AxiomAutomation
 
 struct NativeSeriesResultView: View {
     let value: JSONValue
+    var customFunctions: Set<String> = []
     var precision = 15
 
     var body: some View {
@@ -13,7 +14,7 @@ struct NativeSeriesResultView: View {
                 Text(title(result.convergence.rawValue)).font(.headline)
                 if let sum = result.exactSum {
                     Text("精确的级数和").font(.subheadline.bold())
-                    ScrollView(.horizontal) { MathFormulaDisplay(expression: sum, size: 23).padding(.vertical, 4) }
+                    ScrollView(.horizontal) { MathFormulaDisplay(expression: sum, size: 23, customFunctions: customFunctions).padding(.vertical, 4) }
                     Text(sum.description).font(.caption.monospaced()).textSelection(.enabled)
                 }
                 VStack(alignment: .leading, spacing: 5) {
@@ -26,7 +27,7 @@ struct NativeSeriesResultView: View {
                 }
                 if let bound = result.remainderBound {
                     Text("尚未相加部分的误差上界").font(.subheadline.bold())
-                    ScrollView(.horizontal) { MathFormulaDisplay(expression: bound.upperBound, size: 20).padding(.vertical, 4) }
+                    ScrollView(.horizontal) { MathFormulaDisplay(expression: bound.upperBound, size: 20, customFunctions: customFunctions).padding(.vertical, 4) }
                     Text("这个界约束级数尾部，不包含浮点运算的舍入误差。")
                         .font(.caption).foregroundStyle(.secondary)
                 }

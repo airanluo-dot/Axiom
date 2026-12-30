@@ -7,7 +7,7 @@ struct NormalizedSource {
 
 /// A small, explicit mathematical input normalizer. It never executes TeX.
 enum MathInputNormalizer {
-    static func normalize(_ source: String) throws -> NormalizedSource {
+    static func normalize(_ source: String, customFunctions: Set<String> = []) throws -> NormalizedSource {
         let characters = Array(source)
         var offsets = [0]
         for character in characters { offsets.append(offsets.last! + String(character).utf8.count) }
@@ -75,7 +75,8 @@ enum MathInputNormalizer {
                         var index: NormalizedSource?
                         if i < upper && characters[i] == "[" { let result = try group(i, open: "[", close: "]"); index = result.0; i = result.1 }
                         let (radicand, after) = try group(i)
-                        append(index == nil ? "sqrt(" : "root(", span(begin, i)); appendPart(radicand)
+                        let function = index == nil ? "sqrt" : "root"
+                        append(customFunctions.contains(function) ? "builtin(\(function)," : "\(function)(", span(begin, i)); appendPart(radicand)
                         if let index { append(",", span(begin, i)); appendPart(index) }
                         append(")", span(begin, after)); i = after
                     } else if ["operatorname", "mathrm", "text"].contains(command) {
@@ -92,7 +93,8 @@ enum MathInputNormalizer {
                             if characters[cursor] == "\\" && characters[cursor + 1] == "\\" { rows.append((start, cursor)); cursor += 2; start = cursor } else { cursor += 1 }
                         }
                         rows.append((start, contentEnd))
-                        append(environment.text == "cases" ? "{" : "matrix([", span(begin, afterName))
+                        let matrixStart = customFunctions.contains("matrix") ? "builtin(matrix,[" : "matrix(["
+                        append(environment.text == "cases" ? "{" : matrixStart, span(begin, afterName))
                         var rowCount = 0
                         for row in rows where !String(characters[row.0..<row.1]).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                             let content = try run(row.0, row.1, depth: depth + 1)
@@ -136,12 +138,16 @@ enum MathInputNormalizer {
 
 public struct MathParser: Sendable {
     public var knownFunctions: Set<String>
-    public init(knownFunctions: Set<String> = MathEngine.builtinFunctionNames) { self.knownFunctions = Set(knownFunctions.map(MathEngine.canonicalIdentifier)) }
+    public var customFunctions: Set<String>
+    public init(knownFunctions: Set<String> = MathEngine.builtinFunctionNames, customFunctions: Set<String> = []) {
+        self.knownFunctions = Set(knownFunctions.map(MathEngine.canonicalIdentifier))
+        self.customFunctions = Set(customFunctions.map(MathEngine.canonicalIdentifier))
+    }
     public func parse(_ source: String) throws -> MathExpression {
         try Task.checkCancellation()
         guard source.utf8.count <= 1_000_000 else { throw MathError.resourceLimit("Expression exceeds 1 MB") }
-        let normalized = try MathInputNormalizer.normalize(source)
-        var parser = PrattParser(source: normalized, originalLength: source.utf8.count, functions: knownFunctions)
+        let normalized = try MathInputNormalizer.normalize(source, customFunctions: customFunctions)
+        var parser = PrattParser(source: normalized, originalLength: source.utf8.count, functions: knownFunctions, customFunctions: customFunctions)
         return try parser.parse()
     }
 }
@@ -156,6 +162,7 @@ private struct PrattParser {
     let source: NormalizedSource
     let originalLength: Int
     let functions: Set<String>
+    let customFunctions: Set<String>
     var tokens: [Token] = []
     var cursor = 0
     var depth = 0
@@ -376,7 +383,9 @@ private struct PrattParser {
             }
             try expect(.rightParen, "Expected ) after \(keyword) arguments")
             return .call(keyword, arguments)
-        case .operation("sqrt"): return .call("sqrt", [try expression(7)])
+        case .operation("sqrt"):
+            let radicand = try expression(7)
+            return customFunctions.contains("sqrt") ? .call("builtin", [.symbol("sqrt"), radicand]) : .call("sqrt", [radicand])
         case .leftParen:
             let value = try expression(0)
             if current.kind != .comma { try expect(.rightParen, "Expected )"); return value }
@@ -390,7 +399,7 @@ private struct PrattParser {
         case .bar:
             absoluteDepth += 1
             let value = try expression(0); try expect(.bar, "Expected closing absolute-value bar"); absoluteDepth -= 1
-            return .call("abs", [value])
+            return customFunctions.contains("abs") ? .call("builtin", [.symbol("abs"), value]) : .call("abs", [value])
         case .leftBracket:
             var values: [MathExpression] = [], ellipses: [Bool] = []
             if current.kind != .rightBracket {

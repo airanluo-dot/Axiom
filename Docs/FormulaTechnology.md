@@ -2,6 +2,11 @@
 
 Checked on 2026-12-31 for the complete `0.1.0 Beta 1` target.
 
+All seven original Build 45 SwiftMath PNG fixtures are retained unchanged in
+`Evidence/Native-Build45-Fixtures.zip`; member hashes and the original artifact
+identity are in `Evidence/Native-Build45-Fixtures.json`. This is a copy of actual
+runner output, not a newly generated rendering or visual acceptance result.
+
 ## Choice and actual integration
 
 **SwiftMath 1.8.1**, commit

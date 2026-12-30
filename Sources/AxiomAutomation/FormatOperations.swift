@@ -63,12 +63,12 @@ extension AutomationService {
             if let json = try MathMarkup.embeddedAxiomJSON(in: text) {
                 let decoded = try DocumentCodec.decode(Data(json.utf8))
                 let parser = try DocumentTextFormats.parsingEngine(decoded, mathModules: mathModules)
-                let expression = try MathMarkup.parseMathML(text, knownFunctions: parser.knownFunctions)
+                let expression = try MathMarkup.parseMathML(text, knownFunctions: parser.knownFunctions, customFunctions: parser.customFunctions)
                 let generated = try DocumentTextFormats.mathML(decoded, mathModules: mathModules)
-                guard expression == (try MathMarkup.parseMathML(generated, knownFunctions: parser.knownFunctions)) else { throw AutomationError.invalidArgument("The MathML representation differs from its embedded Axiom source. Resolve the two edited versions before importing; neither has been discarded.") }
+                guard expression == (try MathMarkup.parseMathML(generated, knownFunctions: parser.knownFunctions, customFunctions: parser.customFunctions)) else { throw AutomationError.invalidArgument("The MathML representation differs from its embedded Axiom source. Resolve the two edited versions before importing; neither has been discarded.") }
                 document = decoded
             } else {
-                let parser = try engine([:]), expression = try MathMarkup.parseMathML(text, knownFunctions: parser.functionNames)
+                let parser = try engine([:]), expression = try MathMarkup.parseMathML(text, knownFunctions: parser.functionNames, customFunctions: parser.customFunctionNames)
                 _ = try parser.parse(expression)
                 document.blocks = [MathBlock(kind: .expression, source: expression)]
             }
@@ -123,8 +123,8 @@ extension AutomationService {
             representation = "LaTeX prose, tables and expressions; the complete editable document, including graph and image sources, is preserved in JSON comments"
         case "mathml", "mml":
             if let source = explicitExpression ?? selectedBlock?.source {
-                let parser = try DocumentTextFormats.parsingEngine(document, mathModules: mathModules)
-                data = Data(MathMarkup.mathML(try parser.parse(source)).utf8)
+                let parser = try DocumentTextFormats.parsingEngine(document, mathModules: mathModules, including: source)
+                data = Data(MathMarkup.mathML(try parser.parse(source), customFunctions: parser.customFunctions).utf8)
                 complete = false; scope = "expression"; included = selectedBlock.map { [$0.id.uuidString] } ?? []
                 representation = "One editable mathematical expression in Content MathML"
             } else {
@@ -167,7 +167,7 @@ enum DocumentTextFormats {
     static let latexMarker = "% AXIOM-DOCUMENT-BEGIN\n"
     static let latexEnd = "% AXIOM-DOCUMENT-END"
 
-    static func parsingEngine(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> MathParser {
+    static func parsingEngine(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], including source: String? = nil) throws -> MathParser {
         var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians)
         NumericalFunctionBridge.install(into: &engine)
         for module in mathModules { try module.install(into: &engine) }
@@ -175,7 +175,11 @@ enum DocumentTextFormats {
         // Parsing display formulas does not require evaluating table cells or resolving variables.
         // Reserve syntax without installing executable placeholders. One invalid function
         // body must not turn a different function application into implicit multiplication.
-        return MathParser(knownFunctions: engine.functionNames.union(functionNames))
+        let active = document.blocks.filter(\.enabled).compactMap(WorkspaceEvaluator.definition)
+            .filter { $0.parameters != nil }.map(\.name)
+        var customFunctions = engine.customFunctionNames.union(active)
+        if let source, let own = WorkspaceEvaluator.declaredFunctionName(in: source) { customFunctions.insert(own) }
+        return MathParser(knownFunctions: engine.functionNames.union(functionNames).union(customFunctions), customFunctions: customFunctions)
     }
 
     static func markdownBody(_ document: WorkspaceDocument) -> String {
@@ -231,7 +235,9 @@ enum DocumentTextFormats {
             switch block.kind {
             case .note: text += escapeTeX(block.source) + "\n\\par\n"
             case .expression:
-                if let expression = try? engine.parse(block.source) { text += "\\[" + MathMarkup.latex(expression) + "\\]\n" }
+                var scoped = engine
+                if let own = WorkspaceEvaluator.declaredFunctionName(in: block.source) { scoped.customFunctions.insert(own) }
+                if let expression = try? scoped.parse(block.source) { text += "\\[" + MathMarkup.latex(expression, customFunctions: scoped.customFunctions) + "\\]\n" }
                 else { text += "\\texttt{" + escapeTeX(block.source) + "}\n\\par\n" }
             case .table:
                 if let table = block.table, !table.columns.isEmpty {
@@ -285,8 +291,11 @@ enum DocumentTextFormats {
     }
     static func mathML(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> String {
         let engine = try parsingEngine(document, mathModules: mathModules)
-        let expressions = try document.blocks.filter { $0.kind == .expression && !$0.source.isEmpty }.map { try engine.parse($0.source) }
-        let expression: MathExpression = expressions.count == 1 ? expressions[0] : .list(expressions)
-        return MathMarkup.mathML(expression, annotationJSON: String(decoding: try DocumentCodec.encode(document), as: UTF8.self))
+        let expressions = try document.blocks.filter { $0.kind == .expression && !$0.source.isEmpty }.map { block in
+            var scoped = engine
+            if let own = WorkspaceEvaluator.declaredFunctionName(in: block.source) { scoped.customFunctions.insert(own) }
+            return (expression: try scoped.parse(block.source), customFunctions: scoped.customFunctions)
+        }
+        return MathMarkup.mathMLDocument(expressions, annotationJSON: String(decoding: try DocumentCodec.encode(document), as: UTF8.self))
     }
 }

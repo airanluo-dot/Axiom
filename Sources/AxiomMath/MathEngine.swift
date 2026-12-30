@@ -97,7 +97,7 @@ public struct MathEngine: Sendable {
             guard !definition.name.isEmpty, Set(definition.parameters).count == definition.parameters.count, !definition.parameters.contains(where: \.isEmpty) else { throw MathError.domain("Function names and unique parameters must be nonempty") }
             guard !["onDomain", "builtin", "point"].contains(definition.name) else { throw MathError.domain("\(definition.name) is a reserved calculation operation") }
         }
-        let parser = MathParser(knownFunctions: functionNames.union(names))
+        let parser = MathParser(knownFunctions: functionNames.union(names), customFunctions: customFunctionNames.union(names))
         let parsed = try normalized.map { definition in
             UserFunction(name: definition.name, parameters: definition.parameters, expression: try parser.parse(definition.expression))
         }
@@ -112,7 +112,7 @@ public struct MathEngine: Sendable {
     }
     public func parse(_ source: String) throws -> MathExpression {
         try Task.checkCancellation()
-        return try MathParser(knownFunctions: functionNames).parse(source)
+        return try MathParser(knownFunctions: functionNames, customFunctions: customFunctionNames).parse(source)
     }
     public func evaluate(_ source: String, variables: [String: Double] = [:]) throws -> MathValue {
         try evaluate(parse(source), variables: variables)

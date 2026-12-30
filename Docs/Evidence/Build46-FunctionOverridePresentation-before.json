@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "title": "Build 46 user-function override presentation mismatch before fix",
+  "checkoutCommit": "68e4ce37793ac4611a960d98408f964575393432",
+  "sourceFingerprint": "cc664644fbd8ec6fd1293a2c852d38d995681716f6bb03da34af933c816281c6",
+  "binary": {
+    "product": "axiom",
+    "platform": "Linux x86_64",
+    "version": {
+      "build": "46",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    },
+    "sha256": "7d0de8cfac0444aebb75fd7c8737dfe5b1554ac8e887cfa6ff09cd5437ed76a2"
+  },
+  "command": [
+    "axiom",
+    "serve"
+  ],
+  "stdin": {
+    "operation": "evaluate",
+    "arguments": {
+      "expression": "[sqrt(4),builtin(sqrt,4)]",
+      "functions": [
+        {
+          "name": "sqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ]
+    }
+  },
+  "exitCode": 0,
+  "stdout": {
+    "ok": true,
+    "result": {
+      "exact": true,
+      "text": "[5, 2]",
+      "value": {
+        "list": {
+          "_0": [
+            {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "5"
+                }
+              }
+            },
+            {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "stderr": "",
+  "observedAtUTC": "2026-12-30T21:35:27.642704+00:00",
+  "finding": {
+    "calculation": "The shared engine correctly distinguishes the user-defined sqrt(4)=5 from builtin(sqrt,4)=2.",
+    "presentationCode": "FormulaPresentationParser.build unconditionally maps sqrt to a radical. MathMarkup.latex/content unconditionally map sqrt to TeX sqrt/Content MathML root, without a function-resolution context.",
+    "verificationLimit": "The evaluator result was observed using the existing Build 46 binary, whose version and hash are recorded. The implementation commit and later documentation-only checkout commit are recorded separately. The presentation mismatch was established by source inspection; no macOS visual/VoiceOver acceptance is claimed."
+  },
+  "implementationCommit": "8d4852983365914b7a448392412654f7dea841c8",
+  "checkoutCommitRole": "Current main documentation-only checkpoint after the Build 46 implementation commit.",
+  "additionalNotationObservation": {
+    "stdin": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "[sqrt(4),\\sqrt{4},√4,builtin(sqrt,4)]",
+        "functions": [
+          {
+            "name": "sqrt",
+            "parameters": [
+              "t"
+            ],
+            "expression": "t+1"
+          }
+        ]
+      }
+    },
+    "exitCode": 0,
+    "stdout": {
+      "ok": true,
+      "result": {
+        "exact": true,
+        "text": "[5, 5, 5, 2]",
+        "value": {
+          "list": {
+            "_0": [
+              {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "5"
+                  }
+                }
+              },
+              {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "5"
+                  }
+                }
+              },
+              {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "5"
+                  }
+                }
+              },
+              {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "2"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "stderr": "",
+    "expectedText": "[5, 2, 2, 2]",
+    "mathematicalBasis": "A named sqrt call uses the declared function t+1. Literal TeX and Unicode radical notation denotes the standard square root, just as explicit builtin(sqrt,4) does.",
+    "sameBinarySHA256Confirmed": true
+  }
+}

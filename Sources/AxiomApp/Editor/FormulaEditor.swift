@@ -1,12 +1,14 @@
 #if os(macOS)
 import SwiftUI
 import AxiomMath
+import AxiomAutomation
 
 struct FormulaEditor: View {
     @Environment(\.undoManager) private var documentUndoManager
     @Binding var source: String
     var usesDocumentUndo = false
     var knownFunctions = MathEngine.builtinFunctionNames
+    var customFunctions: Set<String> = []
     @State private var tree = FormulaTree.atom()
     @State private var isSourceVisible = false
     @State private var lastRenderedSource = ""
@@ -14,6 +16,7 @@ struct FormulaEditor: View {
     @State private var sourceDraft = ""
     @State private var sourceIsComposing = false
     @State private var pendingExternalSource: String?
+    @State private var pendingContextRefresh = false
     @State private var keyboard = FormulaKeyboardController()
     @State private var history = FormulaDraftHistory()
     @State private var editingError: String?
@@ -59,7 +62,8 @@ struct FormulaEditor: View {
             .accessibilityLabel("结构化公式编辑器")
             if isSourceVisible {
                 NativeFormulaSourceEditor(text: Binding(get: { sourceDraft }, set: editSource), undoManager: activeUndoManager,
-                                          composing: { sourceIsComposing = $0 }, knownFunctions: knownFunctions, reportError: { editingError = $0 })
+                                          composing: { sourceIsComposing = $0 }, knownFunctions: knownFunctions,
+                                          customFunctions: effectiveCustomFunctions, reportError: { editingError = $0 })
                     .frame(minHeight: 64, idealHeight: 90, maxHeight: 160)
                     .padding(5)
                     .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(nsColor: .separatorColor)))
@@ -76,7 +80,10 @@ struct FormulaEditor: View {
                     Text("输入法组合期间文档发生了另一项更改。当前输入已保留，尚未覆盖文档版本。")
                         .font(.caption).foregroundStyle(.secondary)
                     HStack {
-                        Button("应用当前输入") { self.pendingExternalSource = nil; publish(sourceDraft) }
+                        Button("应用当前输入") {
+                            self.pendingExternalSource = nil; publish(sourceDraft)
+                            if pendingContextRefresh { refreshContext() }
+                        }
                         Button("载入文档版本") { self.pendingExternalSource = nil; installPresentation(pendingExternalSource) }
                     }.controlSize(.small).disabled(isComposing)
                 }
@@ -87,7 +94,10 @@ struct FormulaEditor: View {
             configureCommands()
             installPresentation(source)
         }
-        .onChange(of: knownFunctions) { _, _ in configureCommands() }
+        .onChange(of: [knownFunctions, effectiveCustomFunctions]) { _, _ in refreshContext() }
+        .onChange(of: isComposing) { _, composing in
+            if !composing, pendingContextRefresh, pendingExternalSource == nil { refreshContext() }
+        }
         .onChange(of: source) { _, value in
             guard value != lastAcceptedSource else { return }
             if !usesDocumentUndo { history.observeExternal(value) }
@@ -109,6 +119,16 @@ struct FormulaEditor: View {
 
     private var isComposing: Bool { keyboard.isComposing || sourceIsComposing }
     private var activeUndoManager: UndoManager? { usesDocumentUndo ? documentUndoManager : history.manager }
+    private var effectiveCustomFunctions: Set<String> {
+        guard let name = WorkspaceEvaluator.declaredFunctionName(in: source) else { return customFunctions }
+        return customFunctions.union([name])
+    }
+
+    private func refreshContext() {
+        configureCommands()
+        guard !isComposing, pendingExternalSource == nil else { pendingContextRefresh = true; return }
+        installPresentation(source)
+    }
 
     private func templateButton(_ title: String, symbol: String, kind: FormulaTree.Kind) -> some View {
         Button {
@@ -118,9 +138,10 @@ struct FormulaEditor: View {
 
     private func configureCommands() {
         keyboard.knownFunctions = knownFunctions
+        keyboard.customFunctions = effectiveCustomFunctions
         keyboard.reportError = { editingError = $0 }
         keyboard.insertTemplate = { kind, selection, selected in
-            applyEdit { try $0.insertTemplate(kind, at: selection, wrapping: selected) }
+            applyEdit { try $0.insertTemplate(kind, at: selection, wrapping: selected, customFunctions: effectiveCustomFunctions) }
         }
         keyboard.insertContent = { content, selection, selected in
             applyEdit { try $0.insert(content, at: selection, replacing: selected) }
@@ -148,26 +169,28 @@ struct FormulaEditor: View {
 
     private func copy(_ format: FormulaClipboardFormat) {
         do {
-            try FormulaClipboard.write(keyboard.selectedSource(fallback: sourceDraft), to: .general, format: format, knownFunctions: knownFunctions)
+            try FormulaClipboard.write(keyboard.selectedSource(fallback: sourceDraft), to: .general, format: format,
+                                       knownFunctions: knownFunctions, customFunctions: effectiveCustomFunctions)
             editingError = nil
         } catch { editingError = error.localizedDescription }
     }
 
     private func installPresentation(_ source: String) {
-        var presentation = FormulaTree.fromSource(source, knownFunctions: knownFunctions).withInsertionEdges
+        var presentation = FormulaTree.fromSource(source, knownFunctions: knownFunctions, customFunctions: effectiveCustomFunctions).withInsertionEdges
         presentation.reusePresentationIdentity(from: tree)
         // Loading a layout must not rewrite a saved document or create an undo entry.
         lastRenderedSource = presentation.source
         lastAcceptedSource = source
         sourceDraft = source
         editingError = nil
+        pendingContextRefresh = false
         tree = presentation
         keyboard.clearStructuralSelection()
         keyboard.configure(presentation)
     }
 
     private func editSource(_ value: String) {
-        var presentation = FormulaTree.fromSource(value, knownFunctions: knownFunctions).withInsertionEdges
+        var presentation = FormulaTree.fromSource(value, knownFunctions: knownFunctions, customFunctions: effectiveCustomFunctions).withInsertionEdges
         presentation.reusePresentationIdentity(from: tree)
         lastRenderedSource = presentation.source
         sourceDraft = value

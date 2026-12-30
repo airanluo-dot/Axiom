@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "title": "Independent closed-form distribution moments across binary64 scales",
+  "scope": "Mean, variance and standard deviation only. This does not validate CDF, quantile or median.",
+  "reference": {
+    "backend": "Python standard-library Decimal at 2400 significant decimal digits",
+    "inputs": "Exact Decimal.from_float values of the binary64 parameters sent to the actual CLI/MCP. Closed forms are recomputed independently; no Axiom output is an oracle.",
+    "rounding": "Representable finite moments must equal the nearest binary64 value. True zero remains present; mathematically undefined/infinite or nonzero magnitudes outside [leastNonzeroMagnitude,greatestFiniteMagnitude] must be omitted with a note.",
+    "primarySources": [
+      "https://itl.nist.gov/div898/handbook/eda/section3/eda366h.htm",
+      "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3665.htm"
+    ]
+  },
+  "cases": [
+    {
+      "id": "normal-huge-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "mean": 0,
+          "sd": 1e+200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "normal-tiny-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "mean": 0,
+          "sd": 1e-200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "normal-smallest-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "mean": 0,
+          "sd": 5e-324,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "normal-largest-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "mean": 0,
+          "sd": 1.7976931348623157e+308,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "exponential-tiny-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "rate": 1e+200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "exponential-huge-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "rate": 1e-200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "beta-overflowing-sum",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "alpha": 1e+308,
+          "beta": 1e+308,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "beta-overflowing-products",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "alpha": 1e+200,
+          "beta": 1e+200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "beta-small-symmetric-shapes",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "alpha": 1e-308,
+          "beta": 1e-308,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "beta-asymmetric-tiny-variance",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "alpha": 1,
+          "beta": 1e+308,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "beta-asymmetric-reversed",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "alpha": 1e+308,
+          "beta": 1,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "beta-underflowing-ratio-finite-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "alpha": 5e-324,
+          "beta": 10000000000.0,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "beta-subnormal-mean-variance",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "beta",
+          "alpha": 1e-300,
+          "beta": 10000000000.0,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "f-large-symmetric",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "df1": 1e+200,
+          "df2": 1e+200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "f-large-numerator-df",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "df1": 1e+308,
+          "df2": 8,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "f-large-denominator-df",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "df1": 2,
+          "df2": 1e+308,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "f-unrepresentable-variance-finite-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "df1": 1e-308,
+          "df2": 5,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "f-mathematically-divergent-variance",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "df1": 8,
+          "df2": 4,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "t-undefined-mean-and-variance",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "df": 1,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "t-scaled-huge-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "df": 3,
+          "scale": 1e+200,
+          "shift": 5,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "t-near-variance-boundary-tiny-scale",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "df": 2.0000000000000004,
+          "scale": 1e-200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "chi-square-overflowing-variance-finite-sd",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "chiSquare",
+          "df": 1e+308,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "poisson-true-zero-variance",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "poisson",
+          "rate": 0,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "binomial-true-zero-variance",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "binomial",
+          "trials": 10,
+          "probability": 1,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "gamma-compensating-scales",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "gamma",
+          "shape": 1e+308,
+          "scale": 1e-200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "uniform-overflowing-sum",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": 1e+308,
+          "maximum": 1.1e+308,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "uniform-opposite-extreme-bounds",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": -8e+307,
+          "maximum": 8e+307,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "geometric-tiny-probability",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "geometric",
+          "probability": 1e-200,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "geometric-true-zero-moments",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "geometric",
+          "probability": 1,
+          "op": "summary"
+        }
+      }
+    },
+    {
+      "id": "geometric-zero-success",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "geometric",
+          "probability": 0,
+          "op": "summary"
+        }
+      }
+    }
+  ]
+}

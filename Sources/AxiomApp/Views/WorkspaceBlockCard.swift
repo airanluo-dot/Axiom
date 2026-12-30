@@ -92,9 +92,11 @@ struct WorkspaceBlockCard: View {
     @ViewBuilder private var content: some View {
         switch block.kind {
         case .expression:
-            FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
+            FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
+                          customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
         case .plot2D, .plot3D:
-            FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
+            FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
+                          customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
             HStack {
                 Picker("图形类型", selection: Binding(get: { block.plotKind ?? (block.kind == .plot3D ? "surface" : "automatic") },
                                                     set: { block.plotKind = $0 == "automatic" ? nil : $0 })) {

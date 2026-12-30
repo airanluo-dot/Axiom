@@ -21,6 +21,8 @@ jobs:
       - run: python3 script/test_interfaces.py
       - run: python3 script/test_precision_reference.py
       - run: python3 script/test_linear_algebra_reference.py
+      - run: python3 script/test_distribution_moments_reference.py
+      - run: python3 script/test_formula_context_reference.py
       - run: ./script/make_distribution.sh
       - run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
       - name: Full scope and evidence gate

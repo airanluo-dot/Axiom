@@ -33,11 +33,17 @@ struct MathTypesettingContext {
         // disabled. Reserve syntax only; no placeholder function is installed.
         if let declaration = WorkspaceEvaluator.definition(MathBlock(source: source)), let parameters = declaration.parameters {
             let knownFunctions = parser.functionNames.union([declaration.name])
-            let body = try MathParser(knownFunctions: knownFunctions).parse(declaration.expression)
+            let body = try MathParser(knownFunctions: knownFunctions, customFunctions: customFunctionNames(for: source)).parse(declaration.expression)
             let arguments = parameters.map(MathExpression.symbol)
             return .binary("=", .call(declaration.name, arguments), body)
         }
         return try parser.parse(source)
+    }
+
+    func customFunctionNames(for source: String) -> Set<String> {
+        var names = parser?.customFunctionNames ?? []
+        if let own = WorkspaceEvaluator.declaredFunctionName(in: source) { names.insert(own) }
+        return names
     }
 
     func value(_ source: String) throws -> RenderedValue {
@@ -124,9 +130,9 @@ fileprivate indirect enum MathFormulaDrawing {
 }
 
 public enum MathTypesetting {
-    public static func layout(_ expression: MathExpression, fontSize: CGFloat = 22) throws -> MathFormulaLayout {
+    public static func layout(_ expression: MathExpression, fontSize: CGFloat = 22, customFunctions: Set<String> = []) throws -> MathFormulaLayout {
         try validateSize(fontSize)
-        return try NativeMathTypesetter().layout(expression, size: fontSize)
+        return try NativeMathTypesetter(customFunctions: customFunctions).layout(expression, size: fontSize)
     }
 
     public static func layout(value: MathValue, fontSize: CGFloat = 22, precision: Int = 15) throws -> MathFormulaLayout {
@@ -196,6 +202,8 @@ public enum MathTypesetting {
 
 private final class NativeMathTypesetter {
     private var remainingNodes = 20_000
+    private let customFunctions: Set<String>
+    init(customFunctions: Set<String> = []) { self.customFunctions = customFunctions }
     private func consume(_ depth: Int) throws {
         remainingNodes -= 1
         guard remainingNodes >= 0, depth <= 128 else { throw AutomationError.notSupported("Formula layout exceeds 20000 nodes or 128 nested levels") }
@@ -238,7 +246,11 @@ private final class NativeMathTypesetter {
                 result = row([lhs, text(symbols[op] ?? op, size), rhs], gap: size * 0.22)
             }
         case .call(let name, let arguments):
-            result = try function(name, arguments: arguments, size: size, depth: depth + 1)
+            if name == "builtin", let first = arguments.first, case .symbol(let standard) = first {
+                result = try function(standard, arguments: Array(arguments.dropFirst()), size: size, depth: depth + 1, forceBuiltin: true)
+            } else {
+                result = try function(name, arguments: arguments, size: size, depth: depth + 1)
+            }
         case .list(let values):
             result = fenced(try argumentList(values, size: size, depth: depth + 1), style: .square, size: size)
         case .piecewise(let branches, let otherwise):
@@ -299,7 +311,11 @@ private final class NativeMathTypesetter {
         }
     }
 
-    private func function(_ name: String, arguments: [MathExpression], size: CGFloat, depth: Int) throws -> MathFormulaLayout {
+    private func function(_ name: String, arguments: [MathExpression], size: CGFloat, depth: Int, forceBuiltin: Bool = false) throws -> MathFormulaLayout {
+        if !forceBuiltin, customFunctions.contains(name), name != "point" {
+            let values = try argumentList(arguments, size: size, depth: depth)
+            return row([symbol(name, size: size), fenced(values, style: .parentheses, size: size)], gap: size * 0.08)
+        }
         if name == "point", arguments.count == 2 || arguments.count == 3 {
             return fenced(try argumentList(arguments, size: size, depth: depth), style: .parentheses, size: size)
         }
@@ -333,8 +349,9 @@ private final class NativeMathTypesetter {
             guard !rows.isEmpty else { throw AutomationError.notSupported("An empty matrix cannot be typeset as a rectangular array") }
             return fenced(grid(rows, size: size, centered: true), style: .square, size: size)
         }
-        let arguments = try argumentList(arguments, size: size, depth: depth)
-        return row([symbol(name, size: size), fenced(arguments, style: .parentheses, size: size)], gap: size * 0.08)
+        let displayedArguments = forceBuiltin ? [MathExpression.symbol(name)] + arguments : arguments
+        let values = try argumentList(displayedArguments, size: size, depth: depth)
+        return row([symbol(forceBuiltin ? "builtin" : name, size: size), fenced(values, style: .parentheses, size: size)], gap: size * 0.08)
     }
 
     private func argumentList(_ arguments: [MathExpression], size: CGFloat, depth: Int) throws -> MathFormulaLayout {
