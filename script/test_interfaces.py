@@ -17,6 +17,11 @@ def call(operation, arguments=None):
 assert call('evaluate', {'expression':'1/3+1/6'})['text'] == '1/2'
 assert call('solve.system', {'equations':['x+y=3','x-y=1'],'unknowns':['x','y']})['status'] == 'unique'
 assert 'statisticalChart' in call('schema', {'name':'workspace'})['$defs']
+assert call('evaluate', {'expression':'normaldist().cdf(0)'})['text'] == '0.5'
+assert call('evaluate', {'expression':'ztest([1,2,3],.5).null(2).p'})['text'] == '1'
+ode = call('ode', {'expression':'y','y0':1,'upper':1})
+assert ode['success'] and abs(ode['finalState'][0] - 2.718281828459045) < 1e-7
+assert ode['acceptedSteps'] > 0 and ode['stopReason'] == 'reachedEnd'
 assert call('convert', {'value':180,'from':'deg','to':'rad'})['value'] > 3.14
 high = call('evaluate', {'expression':'sqrt(2)','digits':50})
 assert high['decimal'].startswith('1.4142135623730950488016887242096980785696718753769')

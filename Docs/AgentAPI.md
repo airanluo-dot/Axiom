@@ -169,3 +169,84 @@ document creation and document editing. Discoverability and permission handling
 must be verified in actual macOS Shortcuts before that acceptance row passes.
 The handlers call the same dispatcher; compilation alone is not discovery proof.
 
+
+## Typed probability and inference expressions
+
+Distribution constructors are values in the shared expression engine. For
+example, define `D=normaldist(3,2)`, then evaluate `D.cdf(1,5)`, `D.mean`,
+`D.var`, `D.stdev`, `D.inversecdf(.95)` or `D.random(20)`. Binomial, Poisson,
+geometric, weighted discrete, Student t (including location/scale), chi-square,
+uniform, exponential, gamma, beta and F distributions use the same numerical
+implementation as the `distribution` operation. Property arguments broadcast
+over lists. Discrete `.pdf(x)` uses nearest-integer input, with ties away from
+zero; `.pmf(x)` evaluates actual support points without rounding. Interval CDF
+includes both endpoints for discrete distributions. Undefined moments and
+unbounded quantiles return errors rather than NaN or made-up finite values.
+
+`ztest`, `ttest`, `pairedttest`, `zproptest`, `chisqtest` and `chisqgof` return
+serializable inference objects. `T.null(value)` recomputes the test from its
+retained observations or sufficient statistics. `T.conf(.9)` recomputes and
+returns a confidence interval with `.lower` and `.upper`. `.score`, `.p`,
+`.pleft`, `.pright`, `.estimate`, `.stderr` and `.dof` expose actual calculated
+fields where defined. Chi-square tests have no scalar `.null` or `.conf`.
+Intervals are explicitly two-sided; a one-sided test tail does not turn a finite
+two-sided confidence interval into a one-sided interval.
+
+Formula sample input contracts:
+
+- `ztest(data, sigma)` or `ztest(n, mean, sigma)`. Two samples concatenate these
+  argument groups; raw and summary input can be mixed.
+- `ttest(data)` or `ttest(n, mean, sampleSD)`. Two samples concatenate these
+  groups and use Welch's test. Summary input uses corrected sample SD.
+- `pairedttest(firstData, secondData)` requires actual equal-length paired data.
+- `zproptest(successes, trials)` or four counts for two independent proportions.
+- `chisqtest(column1, column2, ...)`, a typed matrix, or one nested row list.
+  `chisqgof(observed, expected)` defaults to equal expected counts when the second
+  list is omitted.
+
+The summary triplet order `n, mean, SD` is an explicit Axiom API convention.
+Numerical approximations and assumptions are included in the result's method;
+they are not arbitrary-precision statistical inference. Original observations
+are retained, not synthesized from summary statistics.
+
+A workspace stores `settings.randomSeed` as decimal UInt64 **text**; omission
+means zero. The common `randomSeed` request argument overrides it and also
+accepts an exactly representable nonnegative JSON integer. Formula simulations
+use deterministic streams derived from this seed and the actual call context;
+recalculation is stable, while changing the seed or arguments changes the
+stream. `distribution` sampling uses the selected seed directly in the numerical
+sampler and retains the legacy `seed` alias; specifying both aliases is an error.
+Different formula calls and the direct distribution operation need not return the
+same sequence. Full UInt64 seeds survive open-document JSON round trips.
+
+## Adaptive ordinary differential equations
+
+`ode` defaults to `method: "dormandPrince54"` (alias `"adaptive"`). Scalar input
+uses `expression`, `x0`, `y0`, `upper`, and an optional independent `variable`
+(default `x`); the dependent variable is `y`. A system uses `expressions`, unique
+`stateNames`, and matching `initialState`, without scalar `expression` or `y0`.
+Expressions and events use the same document variables and user functions.
+
+```json
+{"operation":"ode","arguments":{"variable":"t","expressions":["v","-u"],"stateNames":["u","v"],"initialState":[1,0],"upper":6.283185307179586,"relativeTolerance":1e-9,"maximumStep":0.1,"events":[{"id":"crossing","expression":"u","direction":"decreasing","terminal":true}]}}
+```
+
+Controls include `absoluteTolerance`, `relativeTolerance`, optional
+`componentAbsoluteTolerances`, `initialStep`, `minimumStep`, `maximumStep`,
+`maximumSteps`, `eventTimeTolerance`, `eventValueTolerance`, and
+`maximumEventIterations`. Event directions describe traversal along the chosen
+integration direction, including backward integration. Event location uses the
+accepted step's continuous interpolant and checks both bracket width and event
+residual. Multiple crossings or tangencies inside one accepted step can be
+missed; control `maximumStep` where those matter. The explicit method does not
+automatically solve stiffness.
+
+Results contain accepted solution samples, all attempted-step diagnostics,
+rejections, event brackets/residuals, evaluation counts, stop reason, actual
+final state/time, and `success`. Exhausted budgets and nonconvergence preserve
+finite partial results and do not report arrival at the requested endpoint.
+Local embedded error estimates are not rigorous global error bounds. Transport
+cancellation propagates as cancellation. Legacy scalar RK4 remains available
+with `method: "rk4"` or an explicit `steps` count and retains its point-array
+result; it rejects adaptive controls and event/system data instead of ignoring
+them.

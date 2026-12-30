@@ -107,8 +107,9 @@ extension AutomationService {
         case "quantile", "inversecdf": return .number(try distribution.quantile(a.number("p")))
         case "probability": return .number(try distribution.probability(from: a.number("lower"), through: a.number("upper")))
         case "sample":
-            let seed = try a.integer("seed", default: 0, range: 0...Int.max)
-            return try .from(distribution.sample(count: a.integer("count", default: 100, range: 1...100_000), seed: UInt64(seed)))
+            guard a["seed"] == nil || a["randomSeed"] == nil else { throw AutomationError.invalidArgument("Use randomSeed or legacy seed, not both") }
+            let seed = try a["seed"].map(Self.simulationSeed) ?? engine(a).randomSeed
+            return try .from(distribution.sample(count: a.integer("count", default: 100, range: 0...100_000), seed: seed))
         default: throw AutomationError.invalidArgument("Distribution op must be pdf, pmf, cdf, quantile, probability, summary or sample")
         }
     }

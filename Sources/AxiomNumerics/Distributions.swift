@@ -282,13 +282,14 @@ public enum Distribution: Codable, Sendable, Equatable {
         guard count >= 0, count <= 1_000_000 else { throw NumericsError.invalidArgument("Sample count must be between 0 and 1,000,000.") }
         try validate()
         var generator = SimulationRandom(seed: seed)
-        return try (0..<count).map { _ in try quantile(generator.uniform()) }
+        return try (0..<count).map { _ in try Task.checkCancellation(); return try quantile(generator.uniform()) }
     }
 
-    /// Compatibility entry point for calculators that round an input before evaluating an integer PMF.
+    /// Calculator-compatible PDF notation rounds discrete inputs to the nearest
+    /// integer, with ties away from zero. `pdf` itself preserves exact support.
     public func pdfRounded(_ x: Double) throws -> Double {
         switch self {
-        case .binomial, .poisson, .geometric: return try pdf(x.rounded(.toNearestOrAwayFromZero))
+        case .binomial, .poisson, .geometric, .discrete: return try pdf(x.rounded(.toNearestOrAwayFromZero))
         default: return try pdf(x)
         }
     }

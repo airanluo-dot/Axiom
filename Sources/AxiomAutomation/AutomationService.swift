@@ -135,8 +135,7 @@ public struct AutomationService: Sendable {
             return try .from(engine(a).limit(a.string("expression"), variable: a.string("variable", default: "x"), approaching: a.number("point"), side: side, tolerance: a.number("tolerance", default: 1e-8)))
         case "series":
             return try symbolic(engine(a).series(a.string("expression"), variable: a.string("variable", default: "x"), about: a.number("point", default: 0), order: a.integer("order", default: 5, range: 0...20)))
-        case "ode":
-            return try .from(engine(a).solveODE(a.string("expression"), initialX: a.number("x0", default: 0), initialY: a.number("y0"), endX: a.number("upper"), steps: a.integer("steps", default: 1000, range: 1...100_000)))
+        case "ode": return try odeOperation(a)
         case "analyze": return try analyze(a)
         case "matrix": return try matrixOperation(a)
         case "statistics": return try statisticsOperation(a)
@@ -175,6 +174,9 @@ public struct AutomationService: Sendable {
             for module in mathModules { try module.install(into: &engine) }
         }
         for (key, value) in try WorkspaceEvaluator.canonicalVariables(args.variables()) { engine.setVariable(name: key, value: .real(value)) }
+        if let input = args["randomSeed"] {
+            engine.randomSeed = try Self.simulationSeed(input)
+        }
         var definitions: [UserFunctionSource] = []
         if let functions = args["functions"]?.arrayValue {
             for item in functions {
@@ -187,6 +189,11 @@ public struct AutomationService: Sendable {
         }
         try engine.defineAll(definitions)
         return engine
+    }
+    static func simulationSeed(_ input: JSONValue) throws -> UInt64 {
+        if let text = input.stringValue, !text.isEmpty, text.utf8.allSatisfy({ (48...57).contains($0) }), let seed = UInt64(text) { return seed }
+        if let value = input.numberValue, value <= 9_007_199_254_740_991, let seed = UInt64(exactly: value) { return seed }
+        throw AutomationError.invalidArgument("A simulation seed must be decimal UInt64 text or an exactly representable nonnegative JSON integer")
     }
     func interval(_ a: [String: JSONValue], defaultLower: Double = -100, defaultUpper: Double = 100) throws -> ClosedRange<Double> {
         let lower = try a.number("lower", default: defaultLower), upper = try a.number("upper", default: defaultUpper)

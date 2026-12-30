@@ -1,5 +1,6 @@
 #if os(macOS)
 import Foundation
+import AxiomMath
 
 /// A presentation tree. It serializes to the shared parser's input; it never evaluates mathematics.
 struct FormulaTree: Equatable, Identifiable {
@@ -28,7 +29,7 @@ struct FormulaTree: Equatable, Identifiable {
         case .fraction: return "(\(child(0)))/(\(child(1)))"
         case .root: return "sqrt(\(child(0)))"
         case .power: return "(\(child(0)))^(\(child(1)))"
-        case .subscripted: return "\(child(0))_\(child(1))"
+        case .subscripted: return "{\(child(0))}_{\(child(1))}"
         case .matrix: return "matrix([" + children.map { "[" + $0.children.map(\.source).joined(separator: ",") + "]" }.joined(separator: ",") + "])"
         case .cases: return "{" + children.map { "\($0.child(1)):\($0.child(0))" }.joined(separator: ",") + "}"
         }
@@ -85,6 +86,9 @@ struct FormulaTree: Equatable, Identifiable {
             if split(inner, delimiter: ",").count > 1 { return .atom(source) }
             return .fromSource(inner)
         }
+        if let (base, index) = subscriptParts(value) {
+            return FormulaTree(kind: .subscripted, children: [.fromSource(base), .atom(index)])
+        }
         if let position = topLevelOperator(value, character: "/") {
             return FormulaTree(kind: .fraction, children: [
                 .fromSource(String(value[..<position])), .fromSource(String(value[value.index(after: position)...]))
@@ -129,6 +133,38 @@ struct FormulaTree: Equatable, Identifiable {
             if depth == 0 && offset < value.count - 1 { return false }
         }
         return depth == 0
+    }
+
+    private static func subscriptParts(_ value: String) -> (String, String)? {
+        var depth = 0
+        for index in value.indices {
+            let character = value[index]
+            if "([{".contains(character) { depth += 1 }
+            if ")]}".contains(character) { depth -= 1 }
+            guard character == "_", depth == 0 else { continue }
+            let base = String(value[..<index]).trimmingCharacters(in: .whitespacesAndNewlines)
+            let suffix = String(value[value.index(after: index)...]).trimmingCharacters(in: .whitespacesAndNewlines)
+            if let contents = bracedContents(suffix) {
+                if let groupedBase = bracedContents(base) { return (groupedBase, contents) }
+                if (try? MathEngine.validatedIdentifier(base)) != nil { return (base, contents) }
+            } else if !suffix.isEmpty, (try? MathEngine.validatedIdentifier(value)) != nil,
+                      (try? MathEngine.validatedIdentifier(base)) != nil {
+                return (base, suffix)
+            }
+            return nil
+        }
+        return nil
+    }
+
+    private static func bracedContents(_ value: String) -> String? {
+        guard value.first == "{", value.last == "}" else { return nil }
+        var depth = 0
+        for (index, character) in value.enumerated() {
+            if character == "{" { depth += 1 }
+            if character == "}" { depth -= 1 }
+            if depth == 0, index < value.count - 1 { return nil }
+        }
+        return depth == 0 ? String(value.dropFirst().dropLast()) : nil
     }
 
     private static func topLevelOperator(_ value: String, character: Character) -> String.Index? {

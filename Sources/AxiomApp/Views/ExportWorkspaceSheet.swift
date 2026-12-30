@@ -18,7 +18,7 @@ struct ExportWorkspaceSheet: View {
         ("axiom", "Axiom 文档 · 完整可编辑"), ("json", "JSON · 完整可编辑"),
         ("markdown", "Markdown · 含完整可编辑源数据"), ("latex", "LaTeX · 含完整可编辑源数据"),
         ("mathml", "MathML · 当前表达式"), ("csv", "CSV · 当前数据表"), ("tsv", "TSV · 当前数据表"),
-        ("svg", "SVG · 当前二维图形"), ("pdf", "PDF · 工作区或当前图形"), ("png", "PNG · 工作区或当前图形")
+        ("svg", "SVG · 当前二维图形或统计图"), ("pdf", "PDF · 工作区或当前图形"), ("png", "PNG · 工作区或当前图形")
     ]
 
     var body: some View {
@@ -40,6 +40,10 @@ struct ExportWorkspaceSheet: View {
             if needsExpression {
                 Text("当前表达式：\(renderExpression ?? "请先选择一条表达式或二维图像")")
                     .font(.system(.callout, design: .monospaced)).textSelection(.enabled)
+            }
+            if format == "svg", let chartTable {
+                Text("当前统计图：\(chartTable.title.isEmpty ? "数据表" : chartTable.title)")
+                    .font(.callout).foregroundStyle(.secondary)
             }
             if ["csv", "tsv"].contains(format) {
                 Text(exportTable.map { $0.title.isEmpty ? "当前表格：\($0.table?.rows.count ?? 0) 行" : "当前表格：\($0.title)" }
@@ -67,7 +71,7 @@ struct ExportWorkspaceSheet: View {
         return block.source
     }
     private var needsExpression: Bool {
-        ["svg", "mathml"].contains(format) || (["pdf", "png"].contains(format) && renderScope == "selection")
+        format == "mathml" || (format == "svg" && chartTable == nil) || (["pdf", "png"].contains(format) && renderScope == "selection")
     }
     private var renderBlockID: UUID? {
         guard needsExpression else { return nil }
@@ -82,6 +86,11 @@ struct ExportWorkspaceSheet: View {
         return block
     }
 
+    private var chartTable: MathBlock? {
+        guard let block = exportTable, block.table?.chart != nil else { return nil }
+        return block
+    }
+
     private func save() {
         let fileExtension = ["markdown":"md", "latex":"tex", "mathml":"mml"][format] ?? format
         let panel = NSSavePanel()
@@ -91,7 +100,7 @@ struct ExportWorkspaceSheet: View {
         panel.begin { response in
             guard response == .OK, let url = panel.url else { return }
             let snapshot = workspace, selectedFormat = format, expression = needsExpression ? renderExpression : nil
-            let blockID = ["csv", "tsv"].contains(format) ? exportTable?.id : renderBlockID
+            let blockID = ["csv", "tsv"].contains(format) ? exportTable?.id : format == "svg" && chartTable != nil ? chartTable?.id : renderBlockID
             exporting = true
             Task {
                 let access = url.startAccessingSecurityScopedResource()

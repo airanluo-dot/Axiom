@@ -119,6 +119,9 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     case boolean(Bool)
     case list([MathValue])
     case matrix(MathMatrix)
+    case distribution(MathDistribution)
+    case inferenceTest(MathInferenceTest)
+    case confidenceInterval(MathConfidenceInterval)
 
     public var realValue: Double? {
         switch self {
@@ -131,6 +134,9 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     public var doubleValue: Double? { realValue }
     public var listValue: [MathValue]? { if case .list(let value) = self { return value }; return nil }
     public var matrixValue: MathMatrix? { if case .matrix(let value) = self { return value }; return nil }
+    public var distributionValue: MathDistribution? { if case .distribution(let value) = self { return value }; return nil }
+    public var inferenceTestValue: MathInferenceTest? { if case .inferenceTest(let value) = self { return value }; return nil }
+    public var confidenceIntervalValue: MathConfidenceInterval? { if case .confidenceInterval(let value) = self { return value }; return nil }
     public var isExact: Bool {
         switch self {
         case .exact: return true
@@ -155,6 +161,9 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .boolean(let value): return value ? "true" : "false"
         case .list(let values): return "[" + values.map(\.description).joined(separator: ", ") + "]"
         case .matrix(let value): return value.description
+        case .distribution(let value): return value.description
+        case .inferenceTest(let value): return value.description
+        case .confidenceInterval(let value): return value.description
         }
     }
     public static func integer(_ value: Int64) -> MathValue { .exact(Rational(value)) }
@@ -194,6 +203,9 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
         case .unary(_, let child): return child.symbols
         case .binary(_, let left, let right): return left.symbols.union(right.symbols)
         case .call(let name, let arguments):
+            if name == "member", arguments.count >= 2 {
+                return ([arguments[0]] + arguments.dropFirst(2)).reduce(into: Set<String>()) { $0.formUnion($1.symbols) }
+            }
             if name == "with" || name == "for", arguments.count >= 3, arguments.count % 2 == 1 {
                 var result = arguments[0].symbols
                 for index in stride(from: 1, to: arguments.count, by: 2) { if case .symbol(let variable) = arguments[index] { result.remove(MathEngine.canonicalIdentifier(variable)) } }
@@ -231,7 +243,12 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
         case .unary("%", let value): return "(\(value))%"
         case .unary(let operation, let value): return "\(operation)(\(value))"
         case .binary(let operation, let a, let b): return "(\(a) \(operation) \(b))"
-        case .call(let name, let values): return name + "(" + values.map(\.description).joined(separator: ", ") + ")"
+        case .call(let name, let values):
+            if name == "member", values.count >= 2, case .symbol(let member) = values[1] {
+                let arguments = values.dropFirst(2).map(\.description).joined(separator: ", ")
+                return "(\(values[0])).\(member)" + (values.count == 2 ? "" : "(\(arguments))")
+            }
+            return name + "(" + values.map(\.description).joined(separator: ", ") + ")"
         case .list(let values): return "[" + values.map(\.description).joined(separator: ", ") + "]"
         case .piecewise(let pieces, let otherwise):
             let rows = pieces.map { "\($0.condition): \($0.value)" } + (otherwise.map { [$0.description] } ?? [])

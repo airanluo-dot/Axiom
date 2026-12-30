@@ -56,6 +56,13 @@ struct MathFormulaDisplay: View {
                 childView(right, grouped: needsGrouping(right, relativeTo: op, right: true))
             })
         case .call(let name, let arguments):
+            if name == "member", arguments.count >= 2, case .symbol(let member) = arguments[1] {
+                return AnyView(HStack(spacing: 2) {
+                    childView(arguments[0], grouped: true)
+                    text("." + member)
+                    if arguments.count > 2 { text("("); argumentList(Array(arguments.dropFirst(2))); text(")") }
+                })
+            }
             if name == "matrix", arguments.count == 1, let rows = matrixRows(arguments[0]) {
                 return AnyView(HStack(spacing: 4) {
                     MatrixBracket(left: true).stroke(lineWidth: 1).frame(width: 5)

@@ -1,0 +1,75 @@
+#if os(macOS)
+import Foundation
+
+enum FormulaNavigationDirection: Equatable { case left, right, up, down, next, previous }
+enum FormulaCaretPosition: Equatable { case start, end, offset(Int) }
+struct FormulaNavigationTarget: Equatable { var id: UUID; var caret: FormulaCaretPosition }
+
+extension FormulaTree {
+    var atomIDs: [UUID] { kind == .atom ? [id] : children.flatMap(\.atomIDs) }
+
+    func navigationTarget(from atom: UUID, direction: FormulaNavigationDirection, caretOffset: Int) -> FormulaNavigationTarget? {
+        let all = atomIDs
+        guard let index = all.firstIndex(of: atom) else { return nil }
+        switch direction {
+        case .left, .previous:
+            return index > 0 ? FormulaNavigationTarget(id: all[index - 1], caret: .end) : nil
+        case .right, .next:
+            return index + 1 < all.count ? FormulaNavigationTarget(id: all[index + 1], caret: .start) : nil
+        case .up, .down:
+            guard let path = path(to: atom) else { return nil }
+            let down = direction == .down
+            for depth in path.indices.reversed() {
+                guard let ancestor = node(at: Array(path.prefix(depth))) else { continue }
+                let branch = path[depth]
+                var target: FormulaTree?
+                switch ancestor.kind {
+                case .fraction, .subscripted:
+                    if down && branch == 0 { target = ancestor.children[safe: 1] }
+                    if !down && branch == 1 { target = ancestor.children[safe: 0] }
+                case .power:
+                    if !down && branch == 0 { target = ancestor.children[safe: 1] }
+                    if down && branch == 1 { target = ancestor.children[safe: 0] }
+                case .matrix, .cases:
+                    let row = branch + (down ? 1 : -1)
+                    if path.count > depth + 1, let destinationRow = ancestor.children[safe: row] {
+                        target = destinationRow.children[safe: path[depth + 1]]
+                    }
+                default: break
+                }
+                if let target, let destination = target.atomIDs.first {
+                    return FormulaNavigationTarget(id: destination, caret: .offset(caretOffset))
+                }
+            }
+            return nil
+        }
+    }
+
+    /// Reusing nodes prevents an external value/undo refresh from recreating
+    /// otherwise identical native text views and losing their selections.
+    mutating func reusePresentationIdentity(from previous: FormulaTree) {
+        guard kind == previous.kind else { return }
+        id = previous.id
+        for index in children.indices where previous.children.indices.contains(index) {
+            children[index].reusePresentationIdentity(from: previous.children[index])
+        }
+    }
+
+    private func path(to target: UUID) -> [Int]? {
+        if id == target { return [] }
+        for index in children.indices {
+            if let suffix = children[index].path(to: target) { return [index] + suffix }
+        }
+        return nil
+    }
+
+    private func node(at path: [Int]) -> FormulaTree? {
+        guard let first = path.first else { return self }
+        return children[safe: first]?.node(at: Array(path.dropFirst()))
+    }
+}
+
+private extension Array {
+    subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}
+#endif

@@ -45,6 +45,10 @@ extension MathEngine {
         case .unary(let op, let value): return .unary(op, substitute(value, bindings: bindings))
         case .binary(let op, let a, let b): return .binary(op, substitute(a, bindings: bindings), substitute(b, bindings: bindings))
         case .call(let name, let arguments):
+            if name == "member", arguments.count >= 2 {
+                let values = [substitute(arguments[0], bindings: bindings), arguments[1]] + arguments.dropFirst(2).map { substitute($0, bindings: bindings) }
+                return .call(name, values)
+            }
             if ["with", "for"].contains(name), arguments.count >= 3, arguments.count % 2 == 1 {
                 var bodyBindings = bindings
                 for index in stride(from: 1, to: arguments.count, by: 2) {

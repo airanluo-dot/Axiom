@@ -67,7 +67,7 @@ public enum WorkspaceEvaluator {
     }
 
     private static func build(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], evaluateScalarDefinitions: Bool = true) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: MathValue], diagnostics: [String], blockErrors: [UUID: BlockEvaluation]) {
-        var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians)
+        var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians, randomSeed: UInt64(document.settings.randomSeed ?? "0") ?? 0)
         NumericalFunctionBridge.install(into: &engine)
         var variables: [String: Double] = [:]
         var values: [UUID: MathValue] = [:]; var diagnostics: [String] = []
@@ -189,8 +189,8 @@ public enum WorkspaceEvaluator {
                     let source = definition(block)?.expression ?? block.source
                     if let value = try structuredValue(source, engine: state.engine, definitions: definitions) {
                         let note = value.isExact
-                            ? "Exact rational collection arithmetic; the decimal-place setting applies to scalar decimal calculations."
-                            : "Collection arithmetic uses binary64 for approximate entries; the decimal-place setting does not increase their precision."
+                            ? "Exact rational structured arithmetic; the decimal-place setting applies to scalar decimal calculations."
+                            : "Structured numerical and statistical values use binary64; the decimal-place setting does not increase their precision."
                         results[block.id] = .init(text: display(value), value: value, notes: [note])
                         state.engine.constants["ans"] = value
                         decimalBindings.removeValue(forKey: "ans")
@@ -245,13 +245,13 @@ public enum WorkspaceEvaluator {
             case .number, .real: return false
             case .symbol(let spelling):
                 let name = MathEngine.canonicalIdentifier(spelling)
-                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil { return true }
+                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
                 guard visited.insert("variable:" + name).inserted, let source = definitions[name] else { return false }
                 return try usesCollections(engine.parse(source))
             case .unary(_, let child): return try usesCollections(child)
             case .binary(_, let left, let right): return try usesCollections(left) || usesCollections(right)
             case .call(let name, let arguments):
-                if ["matrix", "identity", "zeros", "range", "sequence", "repeat"].contains(name) { return true }
+                if ["matrix", "identity", "zeros", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
                 for argument in arguments { if try usesCollections(argument) { return true } }
                 if visited.insert("function:" + name).inserted, let function = engine.userFunctions[name] { return try usesCollections(function.expression) }
                 return false

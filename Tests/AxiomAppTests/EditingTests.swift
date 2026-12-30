@@ -6,6 +6,7 @@ import Testing
 import AxiomDocument
 import AxiomMath
 import AxiomPlot
+import AxiomAutomation
 
 @Test func formulaPresentationPreservesTupleAndArithmeticMeaning() throws {
     let tuple = "(cos(t),sin(t))"
@@ -156,5 +157,17 @@ import AxiomPlot
     #expect(NativeTableEdits.replacing(ambiguous, preservingChartFrom: original).chart == nil)
     let removed = TableData(columns: ["z"], rows: [["6"]])
     #expect(NativeTableEdits.replacing(removed, preservingChartFrom: original).chart == nil)
+}
+
+@Test func systemODEParametersAreNeverOverwrittenByTheScalarEditorDraft() throws {
+    let input: [String: JSONValue] = ["expressions": .array([.string("v"), .string("-u")]), "stateNames": .array([.string("u"), .string("v")]),
+        "initialState": .array([.number(1), .number(0)]), "upper": .number(10)]
+    let output = try NativeMathToolRequests.odeArguments(input, scalarSource: "stale scalar expression", systemSelected: false)
+    #expect(output == input && output["expression"] == nil)
+    var conflict = input
+    conflict["expression"] = .string("y")
+    #expect(throws: (any Error).self) { try NativeMathToolRequests.odeArguments(conflict, scalarSource: "x", systemSelected: true) }
+    #expect(throws: (any Error).self) { try NativeMathToolRequests.odeArguments([:], scalarSource: "x", systemSelected: true) }
+    #expect(try NativeMathToolRequests.odeArguments(["y0": .number(1)], scalarSource: "x+y", systemSelected: false)["expression"] == .string("x+y"))
 }
 #endif

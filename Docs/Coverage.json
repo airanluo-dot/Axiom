@@ -816,9 +816,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomMathTests/ListSemanticsTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "LIST-019",
@@ -865,10 +872,17 @@
       "requirement": "for",
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomMathTests/ListSemanticsTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "LIST-024",
@@ -876,9 +890,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomMathTests/ListSemanticsTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "LIST-025",
@@ -2101,6 +2122,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomMathTests/LearningAlgebraTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
         }
       ]
     },
@@ -2110,9 +2137,16 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomAutomationTests/EquationSystemTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "CAS-003",
@@ -2120,9 +2154,16 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomMathTests/LearningAlgebraTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "CAS-004",
@@ -2130,9 +2171,16 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomMathTests/LearningAlgebraTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "CAS-005",
@@ -2148,6 +2196,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomMathTests/LearningAlgebraTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
         }
       ]
     },
@@ -2219,6 +2273,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomMathTests/ElementaryIntegrationTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
         }
       ]
     },
@@ -2654,50 +2714,85 @@
       "requirement": "notebook-columns",
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomDocumentTests/NotebookMetadataTests.swift",
+          "scope": "Portable document metadata/tokenization cases; native layout and editing acceptance remain pending"
+        }
+      ]
     },
     {
       "id": "WORK-013",
       "requirement": "inline-math",
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomDocumentTests/MathNoteTokenizerTests.swift",
+          "scope": "Portable document metadata/tokenization cases; native layout and editing acceptance remain pending"
+        }
+      ]
     },
     {
       "id": "WORK-014",
       "requirement": "styled-text",
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomDocumentTests/MathNoteTokenizerTests.swift",
+          "scope": "Portable document metadata/tokenization cases; native layout and editing acceptance remain pending"
+        }
+      ]
     },
     {
       "id": "WORK-015",
       "requirement": "headings",
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomDocumentTests/MathNoteTokenizerTests.swift",
+          "scope": "Portable document metadata/tokenization cases; native layout and editing acceptance remain pending"
+        }
+      ]
     },
     {
       "id": "WORK-016",
       "requirement": "variable-tokens",
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomDocumentTests/MathNoteTokenizerTests.swift",
+          "scope": "Portable document metadata/tokenization cases; native layout and editing acceptance remain pending"
+        }
+      ]
     },
     {
       "id": "INPUT-001",
@@ -3512,50 +3607,85 @@
       "requirement": "function-plugins",
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomAutomationTests/ExtensionHostTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "EXT-002",
       "requirement": "algorithm-plugins",
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomAutomationTests/SharedContextTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "EXT-003",
       "requirement": "plot-plugins",
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomAutomationTests/ExtensionHostTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "EXT-004",
       "requirement": "importer-plugins",
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomAutomationTests/ExtensionHostTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "EXT-005",
       "requirement": "tool-plugins",
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "12f0a8a43ca4bbab4574fe0d12662488addfc178",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
+          "testSource": "Tests/AxiomAutomationTests/SharedContextTests.swift",
+          "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        }
+      ]
     },
     {
       "id": "AGENT-001",

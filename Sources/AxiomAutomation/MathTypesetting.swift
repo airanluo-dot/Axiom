@@ -266,6 +266,8 @@ private final class NativeMathTypesetter {
                 rows.append(cells)
             }
             return fenced(grid(rows, size: size, centered: true), style: .square, size: size)
+        case .distribution, .inferenceTest, .confidenceInterval:
+            return text(value.description, size)
         }
     }
 

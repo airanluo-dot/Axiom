@@ -90,9 +90,9 @@ struct WorkspaceBlockCard: View {
     @ViewBuilder private var content: some View {
         switch block.kind {
         case .expression:
-            FormulaEditor(source: $block.source)
+            FormulaEditor(source: $block.source, usesDocumentUndo: true)
         case .plot2D, .plot3D:
-            FormulaEditor(source: $block.source)
+            FormulaEditor(source: $block.source, usesDocumentUndo: true)
             HStack {
                 if block.kind == .plot3D {
                     Picker("图形类型", selection: Binding(get: { block.plotKind ?? "surface" }, set: { block.plotKind = $0 })) {

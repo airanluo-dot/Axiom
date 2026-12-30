@@ -144,7 +144,7 @@ public struct MathParser: Sendable {
 }
 
 private struct Token {
-    enum Kind: Equatable { case number(String), identifier(String), operation(String), leftParen, rightParen, leftBracket, rightBracket, leftBrace, rightBrace, comma, semicolon, colon, bar, end }
+    enum Kind: Equatable { case number(String), identifier(String), operation(String), leftParen, rightParen, leftBracket, rightBracket, leftBrace, rightBrace, comma, semicolon, colon, bar, dot, end }
     var kind: Kind
     var span: SourceSpan
 }
@@ -181,7 +181,8 @@ private struct PrattParser {
                 var hasPoint = false
                 while i < characters.count {
                     if characters[i].isNumber { i += 1 }
-                    else if characters[i] == ".", !hasPoint, !(i + 1 < characters.count && characters[i + 1] == ".") { hasPoint = true; i += 1 }
+                    else if characters[i] == ".", !hasPoint,
+                            !(i + 1 < characters.count && (characters[i + 1] == "." || characters[i + 1].isLetter || characters[i + 1] == "_")) { hasPoint = true; i += 1 }
                     else { break }
                 }
                 if i < characters.count && (characters[i] == "e" || characters[i] == "E") {
@@ -214,6 +215,7 @@ private struct PrattParser {
             case "|": kind = .bar
             case "√": kind = .operation("sqrt")
             case "." where i + 1 < characters.count && characters[i] == "." && characters[i + 1] == ".": kind = .operation("..."); i += 2
+            case ".": kind = .dot
             case "+", "-", "*", "/", "^", "!", "%", "=", "<", ">":
                 var operation = String(c)
                 if i < characters.count && characters[i] == "=" && ["=", "!", "<", ">"].contains(c) { operation += "="; i += 1 }
@@ -235,6 +237,23 @@ private struct PrattParser {
         guard depth <= 256 else { throw MathError.resourceLimit("Expression nesting exceeds 256 levels") }
         var left = try prefix()
         while true {
+            if current.kind == .dot && minimum <= 10 {
+                advance()
+                guard case .identifier(let member) = current.kind else { throw MathError.syntax("Expected a property or method name after .", current.span) }
+                advance()
+                var arguments: [MathExpression] = [left, .symbol(member)]
+                if current.kind == .leftParen {
+                    advance()
+                    if current.kind != .rightParen {
+                        repeat {
+                            arguments.append(try expression(0))
+                            if current.kind != .comma && current.kind != .semicolon { break }; advance()
+                        } while true
+                    }
+                    try expect(.rightParen, "Expected ) after method arguments")
+                }
+                left = .call("member", arguments); continue
+            }
             if case .operation(let keyword) = current.kind, ["for", "with"].contains(keyword), minimum <= 0 {
                 advance()
                 var arguments = [left]

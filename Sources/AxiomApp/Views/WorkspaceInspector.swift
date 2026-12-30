@@ -11,6 +11,9 @@ struct WorkspaceInspector: View {
     @State private var analysis: JSONValue?
     @State private var analyzing = false
     @State private var analysisError: String?
+    @State private var seedDraft = "0"
+    @State private var seedError: String?
+    @FocusState private var seedFocused: Bool
     @AppStorage("showBilingualTerms") private var bilingual = true
 
     private var selectedIndex: Int? { workspace.blocks.firstIndex { $0.id == selectedID } }
@@ -45,6 +48,19 @@ struct WorkspaceInspector: View {
                      ? "标量高精度计算使用指定精度；不支持的运算会明确报告。绘图和数值算法使用二进制 64 位精度。"
                      : "整数与分数使用精确运算；数值算法与超越函数使用二进制 64 位精度。")
                     .font(.caption).foregroundStyle(.secondary)
+                TextField("随机种子", text: $seedDraft)
+                    .font(.system(.body, design: .monospaced))
+                    .focused($seedFocused).onSubmit(applySeed)
+                    .accessibilityHint("输入十进制非负整数，按 Return 应用。")
+                Button("生成新种子", systemImage: "dice") {
+                    var value = UInt64.random(in: UInt64.min...UInt64.max)
+                    if value == UInt64(workspace.settings.randomSeed ?? "0") { value &+= 1 }
+                    seedDraft = String(value)
+                    applySeed()
+                }
+                Text("种子作为整数文本随文档保存。相同调用在相同种子下可复现；默认种子为 0。")
+                    .font(.caption).foregroundStyle(.secondary)
+                if let seedError { Text("尚未应用：" + seedError).font(.caption).foregroundStyle(.red) }
             }
             Section("坐标范围") {
                 coordinateFields("x", minimum: $workspace.settings.xMin, maximum: $workspace.settings.xMax)
@@ -93,8 +109,23 @@ struct WorkspaceInspector: View {
             }
         }
         .formStyle(.grouped)
+        .onAppear { seedDraft = workspace.settings.randomSeed ?? "0" }
+        .onChange(of: workspace.settings.randomSeed) { _, seed in seedDraft = seed ?? "0"; seedError = nil }
+        .onChange(of: seedFocused) { _, focused in if !focused { applySeed() } }
         .task(id: workspace.revision) { await analyze() }
         .task(id: selectedID) { await analyze() }
+    }
+
+    private func applySeed() {
+        let text = seedDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, text.utf8.allSatisfy({ (48...57).contains($0) }), let value = UInt64(text) else {
+            seedError = "请输入 0 到 18446744073709551615 的十进制整数。"
+            return
+        }
+        let canonical = String(value)
+        if canonical != (workspace.settings.randomSeed ?? "0") { workspace.settings.randomSeed = canonical }
+        seedDraft = canonical
+        seedError = nil
     }
 
     private func coordinateFields(_ axis: String, minimum: Binding<Double>, maximum: Binding<Double>) -> some View {

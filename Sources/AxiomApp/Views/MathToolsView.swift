@@ -24,6 +24,9 @@ struct MathToolsView: View {
     @State private var computing = false
     @State private var showJSON = false
     @State private var showDerivation = true
+    @State private var odeInput = "scalar"
+    @State private var calculationTask: Task<Void, Never>?
+    @State private var calculationToken = UUID()
     @AppStorage("showBilingualTerms") private var bilingual = true
 
     private let tasks: [(String, String)] = [
@@ -40,6 +43,7 @@ struct MathToolsView: View {
             HStack {
                 Text("数学工具").font(.title2)
                 Spacer()
+                if computing { Button("取消计算") { cancelCalculation() } }
                 Button("完成") { dismiss() }.keyboardShortcut(.cancelAction)
             }
             Picker("运算", selection: $operation) {
@@ -47,27 +51,37 @@ struct MathToolsView: View {
             }.disabled(computing)
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    if operation == "ode" {
+                        Picker("方程形式", selection: $odeInput) {
+                            Text("单个方程 dy/dx").tag("scalar")
+                            Text("一阶方程组").tag("system")
+                        }.pickerStyle(.segmented)
+                    }
                     if usesExpression {
                         FormulaEditor(source: $expression)
                         if operation == "natural" { Text("例如：求导 x^3，或 integrate x^2。解释器只接受可确定解析的指令。")
                             .font(.caption).foregroundStyle(.secondary) }
                     }
-                    if ["factor", "differentiate", "integrate", "solve", "limit", "series"].contains(operation) {
+                    if ["factor", "differentiate", "integrate", "solve", "limit", "series", "ode"].contains(operation) {
                         HStack {
                             TextField("变量", text: $variable).frame(width: 130)
                             if operation == "limit" || operation == "series" { TextField("展开点／趋近点", text: $point).frame(width: 180) }
                             if operation == "series" { Stepper("阶数 \(order)", value: $order, in: 0...20) }
                         }.textFieldStyle(.roundedBorder)
                     }
-                    if operation == "differentiate", workspace.mode == .learning {
+                    if ["differentiate", "simplify", "expand", "factor", "solve"].contains(operation), workspace.mode == .learning {
                         Toggle("显示内核生成的逐步推导", isOn: $showDerivation)
+                        if operation == "solve", showDerivation {
+                            Text("逐步求解目前适用于精确的一次、二次实数方程。其他方程可关闭此选项，调用一般求解器。")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                     if ["integrate", "solve", "ode"].contains(operation) {
                         HStack {
                             TextField(operation == "ode" ? "初始 x" : "下限", text: $lower)
                             TextField(operation == "ode" ? "目标 x" : "上限", text: $upper)
                         }.textFieldStyle(.roundedBorder)
-                        Text(operation == "integrate" ? "上下限均留空时计算不定积分。" : operation == "solve" ? "数值搜索区间默认 −100 到 100；结果会注明是否证明完备。" : "在其他参数中填写 y0（初始 y），表达式表示 dy/dx。")
+                        Text(operation == "integrate" ? "上下限均留空时计算不定积分。" : operation == "solve" ? "数值搜索区间默认 −100 到 100；结果会注明是否证明完备。" : odeInput == "system" ? "在参数中填写 expressions、stateNames 和 initialState。每个表达式对应一个状态分量的导数。" : "在参数中填写 y0（初始 y），表达式表示 dy/dx；默认使用自适应步长。")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     if operation == "matrix" {
@@ -114,6 +128,7 @@ struct MathToolsView: View {
                         if showJSON {
                             Text((try? result.json(pretty: true)) ?? "").font(.system(.callout, design: .monospaced)).textSelection(.enabled)
                         } else if let derivation { DerivationResultView(derivation: derivation, bilingual: bilingual) }
+                        else if let equationDerivation { EquationDerivationResultView(derivation: equationDerivation, bilingual: bilingual) }
                         else { StructuredResultView(value: result) }
                     }
                 }
@@ -126,9 +141,10 @@ struct MathToolsView: View {
             method = newValue == "statistics" ? "summary" : "rref"
             result = nil; error = nil
         }
+        .onDisappear { cancelCalculation(showMessage: false) }
     }
 
-    private var usesExpression: Bool { !["statistics", "distribution", "regression", "convert", "solve.system"].contains(operation) }
+    private var usesExpression: Bool { !["statistics", "distribution", "regression", "convert", "solve.system"].contains(operation) && !(operation == "ode" && odeInput == "system") }
     private var matrixMethods: [(String, String)] {
         [("rref", "简化行阶梯形"), ("rank", "秩"), ("determinant", "行列式"), ("inverse", "逆矩阵"), ("transpose", "转置"),
          ("trace", "迹"), ("eigen", "一般矩阵特征分解"), ("eigenSymmetric", "对称矩阵特征分解"),
@@ -150,10 +166,10 @@ struct MathToolsView: View {
         case "solve.system": return "JSON 对象：equations 为方程字符串数组，unknowns 为未知数名称数组。非线性系统还需 initial 初值数组。可选 tolerance 与 maxIterations；结果会区分完整线性解集、已核验的局部候选和未定状态。"
         case "matrix": return "JSON 对象：otherExpression 为第二个矩阵表达式，scalarExpression 为倍数表达式，rhsExpression 为右端向量表达式，exponent 为整数幂；rhs、other、scalar 也可直接填写数值数据。"
         case "statistics": return "JSON 对象：x、y 为双样本列表；null 为零假设值；sigma 为已知标准差；confidence 为置信水平；alternative 可选 twoSided、less、greater。"
-        case "distribution": return "JSON 对象：name 选择 normal、t、chiSquare、uniform、binomial、poisson、geometric、exponential、gamma、beta、f 或 discrete；op 选择 pdf、cdf、quantile、probability 或 sample，并填写分布参数。"
+        case "distribution": return "JSON 对象：name 选择 normal、t、chiSquare、uniform、binomial、poisson、geometric、exponential、gamma、beta、f 或 discrete；op 选择 pdf、cdf、quantile、probability 或 sample，并填写分布参数。抽样默认采用文档种子；randomSeed 可填十进制 UInt64 字符串。"
         case "regression": return "JSON 对象：x、y 为数据列表，op 为 linear、polynomial 或 custom。多项式填 degree；自定义模型填 expression、parameters（参数名称）、initial（初值）。"
         case "convert": return "JSON 对象：value 为数值，from 与 to 为单位名称。"
-        default: return "JSON 对象：y0 为初始值，steps 为积分步数。"
+        default: return "JSON 对象：标量形式填写 y0；系统形式填写 expressions、stateNames、initialState，系统输入不会被上方的单个表达式覆盖。默认 method=dormandPrince54；absoluteTolerance、relativeTolerance 控制误差，events 可指定终止或记录事件。标量可显式选 method=rk4 与 steps 使用固定步长。"
         }
     }
 
@@ -164,7 +180,10 @@ struct MathToolsView: View {
             if operation == "evaluate", workspace.mode == .professional, workspace.settings.precision > 15 {
                 arguments["digits"] = .number(Double(workspace.settings.precision))
             }
-            if usesExpression { arguments[operation == "natural" ? "text" : "expression"] = .string(expression) }
+            if operation == "ode" {
+                arguments = try NativeMathToolRequests.odeArguments(arguments, scalarSource: expression, systemSelected: odeInput == "system")
+                if arguments["expressions"] != nil { odeInput = "system" }
+            } else if usesExpression { arguments[operation == "natural" ? "text" : "expression"] = .string(expression) }
             arguments["variable"] = .string(variable)
             if ["integrate", "solve", "ode"].contains(operation) {
                 if !lower.isEmpty { arguments[operation == "ode" ? "x0" : "lower"] = .number(try numeric(lower)) }
@@ -188,15 +207,36 @@ struct MathToolsView: View {
                     })
                 }
             }
-            let requestedOperation = operation == "differentiate" && workspace.mode == .learning && showDerivation ? "explain.differentiate" : operation
+            var requestedOperation = operation
+            if workspace.mode == .learning, showDerivation {
+                if operation == "differentiate" { requestedOperation = "explain.differentiate" }
+                if ["simplify", "expand", "factor"].contains(operation) { requestedOperation = "explain.algebra"; arguments["op"] = .string(operation) }
+                if operation == "solve" { requestedOperation = "explain.solve" }
+            }
             let request = AutomationRequest(operation: requestedOperation, arguments: arguments)
-            computing = true; error = nil
-            Task {
-                let response = await Task.detached(priority: .userInitiated) { Result { try AutomationService().execute(request) } }.value
+            calculationTask?.cancel()
+            let token = UUID(), revision = workspace.revision
+            calculationToken = token
+            computing = true; error = nil; result = nil
+            calculationTask = Task {
+                let worker = Task.detached(priority: .userInitiated) { Result { try AutomationService().execute(request) } }
+                let response = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+                guard !Task.isCancelled, calculationToken == token else { return }
+                guard workspace.revision == revision else { error = "文档的计算上下文已改变，请重新计算。"; computing = false; calculationTask = nil; return }
                 switch response { case .success(let value): result = value; case .failure(let failure): error = failure.localizedDescription }
                 computing = false
+                calculationTask = nil
             }
         } catch { self.error = error.localizedDescription }
+    }
+
+    private func cancelCalculation(showMessage: Bool = true) {
+        let wasComputing = computing
+        calculationToken = UUID()
+        calculationTask?.cancel()
+        calculationTask = nil
+        computing = false
+        if showMessage, wasComputing { error = "计算请求已取消。" }
     }
 
     private func numeric(_ source: String) throws -> Double {
@@ -209,6 +249,10 @@ struct MathToolsView: View {
         guard let result, result["steps"].arrayValue != nil else { return nil }
         return try? result.decode(SymbolicDerivation.self)
     }
+    private var equationDerivation: EquationDerivation? {
+        guard let result, result["solution"].objectValue != nil else { return nil }
+        return try? result.decode(EquationDerivation.self)
+    }
 }
 
 private struct DerivationResultView: View {
@@ -217,21 +261,48 @@ private struct DerivationResultView: View {
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 16) {
             Text(derivation.result.description).font(.system(.title3, design: .serif)).textSelection(.enabled)
-            ForEach(Array(derivation.steps.enumerated()), id: \.offset) { index, step in
+            VerifiedDerivationStepsView(steps: derivation.steps, domainNotes: derivation.domainNotes, bilingual: bilingual)
+        }
+    }
+}
+
+private struct EquationDerivationResultView: View {
+    var derivation: EquationDerivation
+    var bilingual: Bool
+    var body: some View {
+        LazyVStack(alignment: .leading, spacing: 16) {
+            Text("原方程：" + derivation.source).font(.system(.title3, design: .serif)).textSelection(.enabled)
+            if let solution = try? JSONValue.from(derivation.solution) { StructuredResultView(value: solution) }
+            VerifiedDerivationStepsView(steps: derivation.steps, domainNotes: derivation.domainNotes, bilingual: bilingual)
+        }
+    }
+}
+
+private struct VerifiedDerivationStepsView: View {
+    var steps: [DerivationStep]
+    var domainNotes: [String]
+    var bilingual: Bool
+    var body: some View {
+        LazyVStack(alignment: .leading, spacing: 16) {
+            ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("\(index + 1). \(step.rule)").font(.headline)
+                    Text("\(index + 1). \(ruleName(step.rule))").font(.headline)
                     Text(step.expression + "  →  " + step.result)
                         .font(.system(.body, design: .serif)).textSelection(.enabled)
                     Text(step.explanationChinese)
                     if bilingual { Text(step.explanationEnglish).foregroundStyle(.secondary) }
                 }.font(.callout)
             }
-            if !derivation.domainNotes.isEmpty {
+            if !domainNotes.isEmpty {
                 Divider()
                 Text("适用条件").font(.headline)
-                ForEach(derivation.domainNotes, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
+                ForEach(Array(domainNotes.enumerated()), id: \.offset) { _, note in Text(note).font(.caption).foregroundStyle(.secondary) }
             }
         }
+    }
+    private func ruleName(_ rule: String) -> String {
+        if rule.hasPrefix("chain-") { return "链式法则 · " + String(rule.dropFirst(6)) }
+        return ["constant": "常数求导", "variable": "自变量求导", "constant-parameter": "常数参数", "constant-factor": "常数因子", "sum-difference": "和差法则", "product": "乘积法则", "quotient": "商法则", "variable-power": "对数求导", "power-chain": "幂函数与链式法则", "list": "逐项求导", "piecewise-interior": "分段内部求导", "equal-subtraction": "等式两边同减", "collect-polynomial-terms": "合并同次幂", "identity": "恒等式", "contradiction": "矛盾等式", "isolate-linear-term": "分离一次项", "divide-nonzero-coefficient": "除以非零系数", "complete-square": "配方法", "negative-discriminant": "负判别式", "double-root": "重根", "both-square-root-signs": "保留正负平方根", "original-domain-and-interval-check": "原式与区间检验", "distributive-law": "分配律", "finite-integer-power": "非负整数幂展开", "exact-algebraic-identity": "精确代数恒等式", "factor-theorem-and-synthetic-division": "因式定理与综合除法"][rule] ?? rule
     }
 }
 

@@ -69,8 +69,12 @@ public struct WorkspaceSettings: Codable, Equatable, Sendable {
     public var zMax: Double
     public var showGrid: Bool
     public var notebookColumns: Int?
-    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true, notebookColumns: Int? = nil) {
+    /// Decimal UInt64 text preserves the seed through JSON tools that use Double.
+    /// Missing means zero; recalculation does not silently reseed a simulation.
+    public var randomSeed: String?
+    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true, notebookColumns: Int? = nil, randomSeed: String? = nil) {
         self.angleMode = angleMode; self.precision = precision; self.xMin = xMin; self.xMax = xMax; self.yMin = yMin; self.yMax = yMax; self.zMin = zMin; self.zMax = zMax; self.showGrid = showGrid; self.notebookColumns = notebookColumns
+        self.randomSeed = randomSeed
     }
 }
 public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
@@ -90,6 +94,9 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         guard Set(blocks.map(\.id)).count == blocks.count else { throw DocumentError.invalid("Block identifiers must be unique") }
         guard [settings.xMin, settings.xMax, settings.yMin, settings.yMax, settings.zMin, settings.zMax].allSatisfy(\.isFinite), settings.xMin < settings.xMax, settings.yMin < settings.yMax, settings.zMin < settings.zMax else { throw DocumentError.invalid("Plot bounds must be finite and ordered") }
         guard (1...256).contains(settings.precision), ["radians", "degrees"].contains(settings.angleMode) else { throw DocumentError.invalid("Precision must be 1...256 and angleMode radians or degrees") }
+        if let seed = settings.randomSeed {
+            guard !seed.isEmpty, seed.utf8.allSatisfy({ (48...57).contains($0) }), UInt64(seed) != nil else { throw DocumentError.invalid("randomSeed must be decimal UInt64 text") }
+        }
         guard variables.values.allSatisfy(\.isFinite) else { throw DocumentError.invalid("Variables must be finite") }
         let columns = settings.notebookColumns ?? 1
         guard (1...4).contains(columns) else { throw DocumentError.invalid("Notebook columns must be 1...4") }

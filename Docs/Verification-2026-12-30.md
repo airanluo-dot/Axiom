@@ -54,3 +54,22 @@ is covered. Implementation and acceptance remain separate. Native interactions,
 general two-dimensional math recognition, accessibility, actual frame pacing,
 Shortcuts discovery and physical Mac acceptance have not been established by
 these portable tests. No Beta release or installer has been published.
+
+## Builds 15 and 16
+
+- Build 15, commit `28932b6361bcc43a3b2ecdf91998dcb7fa8d19a6`, passed 179 XCTest
+  and 11 Swift Testing cases, plus the actual CLI/MCP harness.
+  [Run 52775188451](https://github.com/airanluo-dot/Axiom/actions/runs/52775188451),
+  [portable artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52775188451/artifacts/18251945007).
+- Build 16, commit `12f0a8a43ca4bbab4574fe0d12662488addfc178`, passed 197 XCTest
+  and 11 Swift Testing cases, plus the actual CLI/MCP harness. Added verified
+  cases include exact stepped ranges and comprehensions, cooperative math
+  cancellation, algebra/linear/quadratic derivations, statistical SVG scenes,
+  and bundled schema lookup.
+  [Run 52777591556](https://github.com/airanluo-dot/Axiom/actions/runs/52777591556),
+  [portable artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52777591556/artifacts/18252102990).
+- Native jobs for earlier queued builds, including build 15, were cancelled
+  without native execution. At 23:21 Beijing on 30 December, build 16's native
+  job was still queued. It has not established native acceptance or an installer.
+- Newer typed statistical objects, adaptive ODEs and native IME changes require
+  their own CI results and are not counted in the above passing cases.

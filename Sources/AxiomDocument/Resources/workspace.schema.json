@@ -284,6 +284,11 @@
           "minimum": 1,
           "maximum": 4,
           "description": "Number of notebook columns. Missing means 1."
+        },
+        "randomSeed": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$",
+          "description": "Unsigned 64-bit decimal simulation seed. Missing means 0. Text preserves every bit through generic JSON tools."
         }
       },
       "required": [

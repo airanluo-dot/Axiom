@@ -12,16 +12,22 @@ public struct MathEngine: Sendable {
     var nativeFunctions: [String: NativeMathFunction]
     var nativeBroadcasts: [String: FunctionBroadcast]
     var matrixBackend: MatrixBackend?
+    var distributionBackend: DistributionBackend?
+    var inferenceBackend: InferenceBackend?
+    /// Persist this seed in the owning document to reproduce simulation results.
+    public var randomSeed: UInt64
     public var angleMode: AngleMode {
         get { options.angleUnit }
         set { options.angleUnit = newValue }
     }
-    public init(angleMode: AngleMode = .radians) {
+    public init(angleMode: AngleMode = .radians, randomSeed: UInt64 = 0) {
         options = EvaluationOptions(angleUnit: angleMode)
         constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
+        distributionBackend = nil; inferenceBackend = nil; self.randomSeed = randomSeed
     }
-    public init(options: EvaluationOptions) {
+    public init(options: EvaluationOptions, randomSeed: UInt64 = 0) {
         self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
+        distributionBackend = nil; inferenceBackend = nil; self.randomSeed = randomSeed
     }
     public static let builtinFunctionNames: Set<String> = [
         "sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "atan2", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot",
@@ -29,7 +35,9 @@ public struct MathEngine: Sendable {
         "sqrt", "root", "nthroot", "cbrt", "exp", "ln", "log", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "round", "trunc", "mod", "remainder", "factorial", "nCr", "nPr", "ncr", "npr", "gcd", "lcm",
         "real", "imag", "imaginary", "conj", "arg", "complex", "polar", "degrees", "radians", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "join", "sort", "reverse", "unique", "repeat", "range", "sequence", "at", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr",
         "if", "with", "for", "rangePattern", "slice", "derivative", "integral", "erf", "gamma", "lgamma", "hypot", "clamp",
-        "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice"
+        "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice",
+        "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist",
+        "ztest", "ttest", "pairedttest", "zproptest", "chisqtest", "chisqgof", "member", "random", "shuffle"
     ]
     public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
     public var functionNames: Set<String> { Self.builtinFunctionNames.union(userFunctions.keys).union(nativeFunctions.keys) }
@@ -112,7 +120,7 @@ public struct MathEngine: Sendable {
         guard options.maximumSteps > 0, options.maximumRecursionDepth > 0 else { throw MathError.resourceLimit("Evaluation limits must be positive") }
         var variables = Self.canonicalBindings(constants)
         variables.merge(Self.canonicalBindings(bindings)) { _, new in new }
-        let evaluator = ExpressionEvaluator(engine: self, globalBindings: variables)
+        let evaluator = ExpressionEvaluator(engine: self, globalBindings: variables, randomSource: expression.description)
         return try evaluator.evaluate(expression, variables: variables, depth: 0)
     }
     public func evaluateReal(_ source: String, variables: [String: Double] = [:]) throws -> Double {
@@ -127,7 +135,41 @@ private final class ExpressionEvaluator {
     let engine: MathEngine
     var globalBindings: [String: MathValue]
     var steps = 0
-    init(engine: MathEngine, globalBindings: [String: MathValue]) { self.engine = engine; self.globalBindings = globalBindings }
+    var randomFrameSeed: UInt64
+    var randomOrdinal: UInt64 = 0
+    init(engine: MathEngine, globalBindings: [String: MathValue], randomSource: String = "") {
+        self.engine = engine; self.globalBindings = globalBindings
+        randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["expression", randomSource])
+    }
+    func nextRandomSeed(_ operation: String, values: [MathValue]) throws -> UInt64 {
+        let ordinal = randomOrdinal; randomOrdinal &+= 1
+        return SimulationSeed.derive(randomFrameSeed, components: [operation, String(ordinal)] + (try values.map(SimulationSeed.key)))
+    }
+    func random(receiver: MathValue?, arguments: [MathValue]) throws -> MathValue {
+        try BuiltinFunctions.arity("random", arguments, 0...2)
+        var remaining = 100_000
+        return try broadcastArguments(arguments) { values in
+            let count = values.isEmpty ? 1 : try BuiltinFunctions.integer(values[0])
+            guard count >= 0, count <= remaining else { throw MathError.resourceLimit("One random call may produce at most 100000 samples, including broadcast results") }
+            remaining -= count
+            if values.count == 2 { try SimulationSeed.validateExtraSeed(values[1]) }
+            let seed = try nextRandomSeed("random", values: (receiver.map { [$0] } ?? []) + values)
+            let result = try SimulationExpressions.sample(receiver: receiver, count: count, seed: seed, engine: engine)
+            return values.isEmpty ? result[0] : .list(result)
+        }
+    }
+    func shuffled(receiver: MathValue, arguments: [MathValue]) throws -> MathValue {
+        try BuiltinFunctions.arity("shuffle", arguments, 0...1)
+        let count = try receiver.requireList().count
+        var remaining = 100_000
+        return try broadcastArguments(arguments) { values in
+            guard count <= remaining else { throw MathError.resourceLimit("One shuffle call may produce at most 100000 elements, including broadcast results") }
+            remaining -= count
+            if let extraSeed = values.first { try SimulationSeed.validateExtraSeed(extraSeed) }
+            let seed = try nextRandomSeed("shuffle", values: [receiver] + values)
+            return try SimulationExpressions.shuffle(receiver, seed: seed)
+        }
+    }
     func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> MathValue {
         steps += 1
         if steps == 1 || steps & 255 == 0 { try Task.checkCancellation() }
@@ -175,6 +217,14 @@ private final class ExpressionEvaluator {
             return try arithmetic(operation, a, b, matrixBackend: engine.matrixBackend)
         case .call(let originalName, let arguments):
             let name = MathEngine.canonicalIdentifier(originalName)
+            if name == "member" {
+                guard arguments.count >= 2, case .symbol(let member) = arguments[1] else { throw MathError.domain("A member call requires a receiver and a property name") }
+                let receiver = try evaluate(arguments[0], variables: variables, depth: depth + 1)
+                let values = try arguments.dropFirst(2).map { try evaluate($0, variables: variables, depth: depth + 1) }
+                if member.lowercased() == "random" { return try random(receiver: receiver, arguments: values) }
+                if member.lowercased() == "shuffle" { return try shuffled(receiver: receiver, arguments: values) }
+                return try engine.statisticalMember(member, receiver: receiver, arguments: values)
+            }
             if name == "if" {
                 guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
                 let condition = try evaluate(arguments[0], variables: variables, depth: depth + 1)
@@ -274,8 +324,18 @@ private final class ExpressionEvaluator {
                 // Caller parameters are not free variables of another function.
                 var local = globalBindings
                 for (parameter, value) in zip(function.parameters, values) { local[parameter] = value }
+                let savedSeed = randomFrameSeed, savedOrdinal = randomOrdinal
+                randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["function", name] + (try values.map(SimulationSeed.key)))
+                randomOrdinal = 0
+                defer { randomFrameSeed = savedSeed; randomOrdinal = savedOrdinal }
                 return try evaluate(function.expression, variables: local, depth: depth + 1)
             }
+            if name.lowercased() == "random" { return try random(receiver: nil, arguments: values) }
+            if name.lowercased() == "shuffle" {
+                try BuiltinFunctions.arity(name, values, 1...2)
+                return try shuffled(receiver: values[0], arguments: Array(values.dropFirst()))
+            }
+            if let result = try StatisticalConstructors.apply(name, values, engine: engine) { return result }
             if name.hasSuffix("'") {
                 let base = String(name.prefix { $0 != "'" })
                 let order = name.count - base.count
@@ -310,7 +370,7 @@ func checked(_ value: MathValue) throws -> MathValue {
     case .complex(let value): guard value.isFinite else { throw MathError.domain("Complex result is undefined or exceeds binary64 range") }
     case .exact(let value): guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact result exceeds 100000 digits") }
     case .list(let values): guard values.count <= 100_000 else { throw MathError.resourceLimit("List exceeds 100000 entries") }; for value in values { _ = try checked(value) }
-    case .matrix: break // MathMatrix validates scalar entries, shape and bounds at construction/decoding.
+    case .matrix, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
     case .boolean: break
     }
     return value

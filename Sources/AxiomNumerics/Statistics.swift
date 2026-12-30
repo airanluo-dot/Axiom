@@ -167,36 +167,20 @@ public enum Statistics {
     }
 
     public static func zTest(_ sample: [Double], populationMean: Double, populationStandardDeviation: Double, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        let s = try summary(sample); try validateConfidence(confidence)
-        guard populationMean.isFinite, populationStandardDeviation > 0, populationStandardDeviation.isFinite else { throw NumericsError.invalidArgument("The null mean must be finite and the known standard deviation positive.") }
-        let se = populationStandardDeviation / sqrt(Double(s.count)), statistic = (s.mean - populationMean) / se
-        let distribution = Distribution.normal(mean: 0, standardDeviation: 1)
-        return HypothesisTestResult(statistic: statistic, pValue: try pValue(statistic, distribution: distribution, alternative: alternative), degreesOfFreedom: nil, standardError: se, alternative: alternative, estimate: s.mean, nullValue: populationMean, confidenceInterval: try symmetricInterval(estimate: s.mean, standardError: se, distribution: distribution, confidence: confidence, method: "Known-sigma normal interval"), method: "One-sample z test; known population standard deviation")
+        let summary = try inferenceMoments(sample, standardDeviation: false)
+        return try zTest(count: summary.count, mean: summary.mean, populationMean: populationMean, populationStandardDeviation: populationStandardDeviation, alternative: alternative, confidence: confidence)
     }
 
     public static func tTest(_ sample: [Double], populationMean: Double, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        let s = try summary(sample); try validateConfidence(confidence)
-        guard let variance = s.sampleVariance, variance > 0, populationMean.isFinite else { throw NumericsError.invalidArgument("A t test needs at least two observations, positive sample variance and a finite null mean.") }
-        let se = sqrt(variance / Double(s.count)), df = Double(s.count - 1), statistic = (s.mean - populationMean) / se
-        let distribution = Distribution.studentT(degreesOfFreedom: df)
-        return HypothesisTestResult(statistic: statistic, pValue: try pValue(statistic, distribution: distribution, alternative: alternative), degreesOfFreedom: df, standardError: se, alternative: alternative, estimate: s.mean, nullValue: populationMean, confidenceInterval: try symmetricInterval(estimate: s.mean, standardError: se, distribution: distribution, confidence: confidence, method: "Student t mean interval"), method: "One-sample Student t test")
+        let summary = try inferenceMoments(sample, standardDeviation: true)
+        guard let deviation = summary.standardDeviation else { throw NumericsError.invalidArgument("A t test requires at least two observations.") }
+        return try tTest(count: summary.count, mean: summary.mean, sampleStandardDeviation: deviation, populationMean: populationMean, alternative: alternative, confidence: confidence)
     }
 
     public static func twoSampleTTest(_ first: [Double], _ second: [Double], nullDifference: Double = 0, equalVariances: Bool = false, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        let a = try summary(first), b = try summary(second); try validateConfidence(confidence)
-        guard let va = a.sampleVariance, let vb = b.sampleVariance, va + vb > 0, nullDifference.isFinite else { throw NumericsError.invalidArgument("Two-sample t tests need at least two observations in each sample and positive combined variance.") }
-        let na = Double(a.count), nb = Double(b.count), se: Double, df: Double
-        if equalVariances {
-            df = na + nb - 2
-            let pooled = ((na - 1) * va + (nb - 1) * vb) / df
-            se = sqrt(pooled * (1 / na + 1 / nb))
-        } else {
-            let xa = va / na, xb = vb / nb
-            se = sqrt(xa + xb); df = pow(xa + xb, 2) / (xa * xa / (na - 1) + xb * xb / (nb - 1))
-        }
-        let estimate = a.mean - b.mean, statistic = (estimate - nullDifference) / se
-        let distribution = Distribution.studentT(degreesOfFreedom: df)
-        return HypothesisTestResult(statistic: statistic, pValue: try pValue(statistic, distribution: distribution, alternative: alternative), degreesOfFreedom: df, standardError: se, alternative: alternative, estimate: estimate, nullValue: nullDifference, confidenceInterval: try symmetricInterval(estimate: estimate, standardError: se, distribution: distribution, confidence: confidence, method: equalVariances ? "Pooled Student t difference interval" : "Welch t difference interval"), method: equalVariances ? "Pooled two-sample t test" : "Welch two-sample t test")
+        let a = try inferenceMoments(first, standardDeviation: true), b = try inferenceMoments(second, standardDeviation: true)
+        guard let firstSD = a.standardDeviation, let secondSD = b.standardDeviation else { throw NumericsError.invalidArgument("Two-sample t tests require at least two observations in each sample.") }
+        return try twoSampleTTest(firstCount: a.count, firstMean: a.mean, firstSampleSD: firstSD, secondCount: b.count, secondMean: b.mean, secondSampleSD: secondSD, nullDifference: nullDifference, equalVariances: equalVariances, alternative: alternative, confidence: confidence)
     }
 
     public static func pairedTTest(_ first: [Double], _ second: [Double], nullDifference: Double = 0, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
@@ -205,11 +189,8 @@ public enum Statistics {
     }
 
     public static func twoSampleZTest(_ first: [Double], _ second: [Double], firstPopulationSD: Double, secondPopulationSD: Double, nullDifference: Double = 0, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        let a = try summary(first), b = try summary(second); try validateConfidence(confidence)
-        guard firstPopulationSD > 0, secondPopulationSD > 0, firstPopulationSD.isFinite, secondPopulationSD.isFinite, nullDifference.isFinite else { throw NumericsError.invalidArgument("Known population standard deviations must be finite and positive.") }
-        let se = sqrt(firstPopulationSD * firstPopulationSD / Double(a.count) + secondPopulationSD * secondPopulationSD / Double(b.count))
-        let estimate = a.mean - b.mean, statistic = (estimate - nullDifference) / se, distribution = Distribution.normal(mean: 0, standardDeviation: 1)
-        return HypothesisTestResult(statistic: statistic, pValue: try pValue(statistic, distribution: distribution, alternative: alternative), degreesOfFreedom: nil, standardError: se, alternative: alternative, estimate: estimate, nullValue: nullDifference, confidenceInterval: try symmetricInterval(estimate: estimate, standardError: se, distribution: distribution, confidence: confidence, method: "Known-sigma normal difference interval"), method: "Two-sample z test; independent samples and known population standard deviations")
+        let a = try inferenceMoments(first, standardDeviation: false), b = try inferenceMoments(second, standardDeviation: false)
+        return try twoSampleZTest(firstCount: a.count, firstMean: a.mean, firstPopulationSD: firstPopulationSD, secondCount: b.count, secondMean: b.mean, secondPopulationSD: secondPopulationSD, nullDifference: nullDifference, alternative: alternative, confidence: confidence)
     }
 
     public static func proportionZTest(successes: Int, trials: Int, nullProportion: Double, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
@@ -287,24 +268,27 @@ public enum Statistics {
         try validate(x); try validate(y)
         guard x.count == y.count else { throw NumericsError.dimensionMismatch("Paired lists must have the same length.") }
     }
-    private static func validateConfidence(_ confidence: Double) throws {
+    static func validateConfidence(_ confidence: Double) throws {
         guard confidence > 0, confidence < 1 else { throw NumericsError.invalidArgument("Confidence must be strictly between zero and one.") }
     }
     private static func validateProportion(successes: Int, trials: Int) throws {
         guard trials > 0, successes >= 0, successes <= trials else { throw NumericsError.invalidArgument("Require 0 <= successes <= trials and trials > 0.") }
     }
-    private static func pValue(_ statistic: Double, distribution: Distribution, alternative: TestAlternative) throws -> Double {
-        let cdf = try distribution.cdf(statistic)
+    static func pValue(_ statistic: Double, distribution: Distribution, alternative: TestAlternative) throws -> Double {
         switch alternative {
-        case .less: return cdf
+        case .less: return try distribution.cdf(statistic)
         case .greater: return try distribution.cdf(-statistic)
         case .twoSided: return min(1, 2 * (try distribution.cdf(-abs(statistic))))
         }
     }
-    private static func symmetricInterval(estimate: Double, standardError: Double, distribution: Distribution, confidence: Double, method: String) throws -> ConfidenceInterval {
+    static func symmetricInterval(estimate: Double, standardError: Double, distribution: Distribution, confidence: Double, method: String) throws -> ConfidenceInterval {
         let critical = try -distribution.quantile((1 - confidence) / 2)
-        let lower = estimate - critical * standardError, upper = estimate + critical * standardError
+        let radius = critical * standardError
+        let lower = estimate - radius, upper = estimate + radius
         guard lower.isFinite, upper.isFinite else { throw NumericsError.nonFiniteResult }
+        if standardError > 0 && (critical <= 0 || radius == 0 || lower >= estimate || upper <= estimate) {
+            throw NumericsError.unsupported("This nonzero confidence interval cannot be resolved at the estimate's binary64 scale; change units or use higher precision.")
+        }
         return ConfidenceInterval(lower: lower, upper: upper, confidence: confidence, method: method + "; two-sided")
     }
     private static func regressionResult(coefficients: [Double], predicted: [Double], observed: [Double], iterations: Int, converged: Bool, method: String) throws -> RegressionResult {
