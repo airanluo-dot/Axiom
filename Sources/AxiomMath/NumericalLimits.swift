@@ -183,8 +183,13 @@ public enum NumericalLimits {
                     } else { stable = 0; previousEstimate = nil }
 
                     let sign = values[0].sign
-                    let consistentlyGrowing = zip(values, prior).allSatisfy { current, earlier in
-                        current != 0 && earlier != 0 && current.sign == sign && earlier.sign == sign && abs(current) / abs(earlier) >= 1.1
+                    let consistentlyGrowing: Bool = zip(values, prior).allSatisfy { pair in
+                        let current: Double = pair.0
+                        let earlier: Double = pair.1
+                        guard current != 0.0, earlier != 0.0 else { return false }
+                        guard current.sign == sign, earlier.sign == sign else { return false }
+                        let ratio: Double = abs(current) / abs(earlier)
+                        return ratio >= 1.1
                     }
                     growth = consistentlyGrowing ? growth + 1 : 0
                     let threshold = max(1e6, 1 / sqrt(max(Double.leastNormalMagnitude, max(options.absoluteTolerance, options.relativeTolerance))))
