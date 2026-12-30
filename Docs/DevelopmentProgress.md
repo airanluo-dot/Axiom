@@ -6,8 +6,10 @@
 - Existing branch: `main`; numeric build: **41**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Last synchronized parent: `b19d07e694f0f09d7d312a28446509ea024a1623`
-  (Build 40); [its CI](https://github.com/airanluo-dot/Axiom/actions/runs/52822453260).
+- Latest implementation commit: `51a4b30bfd8ae28340aba49ecb0d801c6aaef297`
+  (Build 41); [CI 52825307412](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412).
+  Its portable job `163521055677` passed; native job `163524624586` is queued.
+  Prior Build 40 is `b19d07e694f0f09d7d312a28446509ea024a1623`.
 - The implementation checkpoint containing this file adds the native dependency
   integration and repairs below. Resolve current source with
   `git log -1 --format='%H %s'` and the latest implementation revision with
@@ -63,7 +65,11 @@ zero for an exact zero when two insufficient-precision passes agree. This is an
 **open release blocker**. Preserve its reproduction and exact-zero controls;
 implement appropriate precision escalation/uncertainty, rather than lowering
 assertions or rewriting just this one expression. Two independent agents/root
-have reproduced it. The mature MPFR primitive is actually invoked; the issue is
+have reproduced it. `ValidationCases/HighPrecisionCancellation.json` now records
+40 independent analytic/900-digit reference cases. Actual Build 41 CLI and MCP
+each passed 16 and failed 24; full before-fix results are retained in
+`Evidence/HighPrecision-Build41-Counterexamples.json`. The interval-propagation
+repair is in development and must pass these cases before this blocker closes. The mature MPFR primitive is actually invoked; the issue is
 how the enclosing evaluator propagates precision and predicates.
 
 ## Native/remaining blockers
@@ -75,7 +81,10 @@ how the enclosing evaluator propagates precision and predicates.
 - Previous native OCR failed in Vision's accurate E5 compiler. The failed image
   fixtures remain enabled. See `RecognitionVerification.md`; no complete 2D
   formula/handwriting accuracy claim has been made. Native printed-text fallback
-  candidates are being evaluated separately and are not yet dependencies.
+  candidates were evaluated separately and are not product dependencies. The
+  direct native Tesseract probe preserved all 60 runs: 30 ordinary printed-text
+  cases were exact; 30 mathematical-image cases retained substantial errors.
+  The reproducible archive is `Evidence/OCR-PrintedFallback-2026-12-31.tar.gz`.
 - All original coverage gaps remain. Continue source/test/evidence review per
   row; do not remove pending features or mark unsupported methods complete.
 - Physical macOS 27: Chinese IME, keyboard/trackpad, VoiceOver, document conflicts,

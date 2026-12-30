@@ -3,7 +3,8 @@
 ## Scope and source
 
 The current implementation checkpoint is Build 41 of unreleased
-`0.1.0-beta.1`, on the existing `main` history. Its parent is
+`0.1.0-beta.1`, on the existing `main` history. Its implementation commit is
+`51a4b30bfd8ae28340aba49ecb0d801c6aaef297`, with parent
 `b19d07e694f0f09d7d312a28446509ea024a1623` (Build 40). Resolve the exact
 implementation commit with `git log -1 --format=%H -- Sources/CNativeMath`.
 This record does not establish complete Beta acceptance.
@@ -35,6 +36,10 @@ The latest native ABI reference library SHA256 recorded locally is
 Python is used only as a development-time reference, not by any application
 calculation path.
 
+The same 624 XCTest + 49 Swift Testing cases and executable checks also passed
+in [Build 41 portable CI](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412),
+job `163521055677`. Native job `163524624586` is queued, not yet passed.
+
 ## Open correctness defect found after the suite
 
 Independent review and a second actual CLI reproduction found a gap in the
@@ -52,7 +57,11 @@ the difference is of order `1e-200`. Agreement of two insufficient-precision
 runs cannot certify zero or a branch predicate. This is a release-blocking
 correctness issue, not a reason to loosen the tests. Fix cancellation-aware
 precision requirements or bounded/uncertain predicate evaluation, then add the
-reproductions and exact-zero controls before accepting this capability.
+reproductions and exact-zero controls before accepting this capability. The expanded independent fixture contains
+40 cases; actual CLI and MCP each passed 16 and failed 24 on Build 41. Raw
+results and precise version/source identity are in
+`Evidence/HighPrecision-Build41-Counterexamples.json`; the fixed expected values
+and analytic basis are in `ValidationCases/HighPrecisionCancellation.json`.
 
 ## Previously failing fixtures and the preserved contracts
 

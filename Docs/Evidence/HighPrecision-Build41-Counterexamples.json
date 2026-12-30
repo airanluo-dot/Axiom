@@ -1,0 +1,1096 @@
+{
+  "sourceCommit": "51a4b30bfd8ae28340aba49ecb0d801c6aaef297",
+  "version": {
+    "build": "41",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "fixture": "Docs/ValidationCases/HighPrecisionCancellation.json",
+  "caseCount": 40,
+  "cliPassed": 16,
+  "mcpPassed": 16,
+  "failedCases": [
+    "cosine-nonzero-branch",
+    "cosine-positive-branch",
+    "absolute-nonzero",
+    "exponential-cancellation",
+    "sine-cubic-cancellation",
+    "atan-cubic-cancellation",
+    "negative-radicand",
+    "outside-asin-domain",
+    "round-near-half",
+    "floor-near-integer",
+    "ceil-near-integer",
+    "trunc-near-integer",
+    "noninteger-factorial",
+    "noninteger-negative-base",
+    "nonzero-base-zero-exponent",
+    "reciprocal-cancellation",
+    "tan-near-pole-cancellation",
+    "cubic-reciprocal",
+    "ln-small-positive",
+    "tanh-cubic-inequality",
+    "amplified-square-root",
+    "amplified-cubic-square-root",
+    "inverse-cos-boundary",
+    "inverse-sin-boundary"
+  ],
+  "results": [
+    {
+      "id": "cosine-nonzero-branch",
+      "expression": "if(1-cos(1e-100)=0,1,2)",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "cosine-positive-branch",
+      "expression": "if(1-cos(1e-100)>0,2,1)",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "absolute-nonzero",
+      "expression": "if(abs(1-cos(1e-100))=0,1,2)",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "exponential-cancellation",
+      "expression": "if(exp(1e-100)-1-1e-100=0,1,2)",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "sine-cubic-cancellation",
+      "expression": "if(sin(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "atan-cubic-cancellation",
+      "expression": "if(atan(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "negative-radicand",
+      "expression": "sqrt(cos(1e-100)-1)",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "outside-asin-domain",
+      "expression": "asin(1+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.57079632679489661923",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.57079632679489661923",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "round-near-half",
+      "expression": "round(0.5+(sin(1e-100)-1e-100))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "floor-near-integer",
+      "expression": "floor(1+(sin(1e-100)-1e-100))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "ceil-near-integer",
+      "expression": "ceil(1+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "trunc-near-integer",
+      "expression": "trunc(-1+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "noninteger-factorial",
+      "expression": "(1+(1-cos(1e-100)))!",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "noninteger-negative-base",
+      "expression": "(-1)^(2+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "nonzero-base-zero-exponent",
+      "expression": "(1-cos(1e-100))^0",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Zero to a nonpositive power is undefined"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "Zero to a nonpositive power is undefined"
+        }
+      }
+    },
+    {
+      "id": "reciprocal-cancellation",
+      "expression": "1/(1-cos(1e-100))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        }
+      }
+    },
+    {
+      "id": "true-exact-cancellation",
+      "expression": "if(sqrt(2)-sqrt(2)=0,1,2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 84
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 84
+      }
+    },
+    {
+      "id": "domain-before-cancellation",
+      "expression": "sqrt(-1)-sqrt(-1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "High-precision real square root requires a nonnegative argument"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "High-precision real square root requires a nonnegative argument"
+        }
+      }
+    },
+    {
+      "id": "lazy-valid-branch",
+      "expression": "if(0=0,1,1/0)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 84
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 84
+      }
+    },
+    {
+      "id": "tan-right-near-pole",
+      "expression": "tan(pi/2+1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "tan-left-near-pole",
+      "expression": "tan(pi/2-1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "sec-right-near-pole",
+      "expression": "sec(pi/2+1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "csc-small-nonzero",
+      "expression": "csc(1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "cot-small-nonzero",
+      "expression": "cot(1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "tan-near-pole-cancellation",
+      "expression": "tan(pi/2+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole at the requested precision"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole at the requested precision"
+        }
+      }
+    },
+    {
+      "id": "cubic-reciprocal",
+      "expression": "1/(1e-100-sin(1e-100))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        }
+      }
+    },
+    {
+      "id": "ln-small-positive",
+      "expression": "ln(1-cos(1e-100))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "High-precision real logarithm requires x > 0"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "High-precision real logarithm requires x > 0"
+        }
+      }
+    },
+    {
+      "id": "tanh-cubic-inequality",
+      "expression": "if(tanh(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "tan-exact-pole",
+      "expression": "tan(pi/2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole at the requested precision"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole at the requested precision"
+        }
+      }
+    },
+    {
+      "id": "cot-exact-pole",
+      "expression": "cot(0)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole at the requested precision"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole at the requested precision"
+        }
+      }
+    },
+    {
+      "id": "tiny-exp-positive",
+      "expression": "if(exp(-1000)>0,2,1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 608
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 608
+      }
+    },
+    {
+      "id": "exact-round-half",
+      "expression": "round(0.5)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 84
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 84
+      }
+    },
+    {
+      "id": "exact-round-negative-half",
+      "expression": "round(-0.5)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 84
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 84
+      }
+    },
+    {
+      "id": "factorial-exact-expression",
+      "expression": "(sqrt(4))!",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 84
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 84
+      }
+    },
+    {
+      "id": "amplified-square-root",
+      "expression": "1e100*sqrt(1-cos(1e-100))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "amplified-cubic-square-root",
+      "expression": "1e150*sqrt(1e-100-sin(1e-100))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 253
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 253
+      }
+    },
+    {
+      "id": "inverse-cos-boundary",
+      "expression": "1e100*acos(cos(1e-100))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "inverse-sin-boundary",
+      "expression": "1e100*(pi/2-asin(cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 191
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 191
+      }
+    },
+    {
+      "id": "normal-exact-zero-result",
+      "expression": "sqrt(2)-sqrt(2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 84
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 84
+      }
+    },
+    {
+      "id": "nontrivial-exact-zero-result",
+      "expression": "sin(pi)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+          "notes": [
+            "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+          ],
+          "workingDigits": 84
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP fixed-point arithmetic with MPFR elementary functions",
+        "notes": [
+          "All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."
+        ],
+        "workingDigits": 84
+      }
+    }
+  ]
+}

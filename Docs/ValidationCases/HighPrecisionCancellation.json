@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "title": "High-precision cancellation, domains, discontinuities and absolute accuracy",
+  "operation": "MathEngine.highPrecision / evaluate with digits",
+  "angleMode": "radians",
+  "rounding": "Nearest decimal with ties away from zero; digits counts fractional decimal places.",
+  "acceptance": "Each case must return exactly expectedDecimal or the exact expectedError code. A stability note, an uncertainty error or a domain error cannot replace a required finite value.",
+  "discoveredAgainstCommit": "51a4b30",
+  "references": [
+    {
+      "id": "real-analysis-identities",
+      "kind": "analytic",
+      "description": "Exact identities, strict inequalities, real domains and elementary Taylor expansions are stated separately for each case. They are independent of Axiom fixed-point/MPFR implementation."
+    },
+    {
+      "id": "mpmath-900",
+      "kind": "independent-computation",
+      "tool": "mpmath",
+      "version": "1.3.0",
+      "significantDecimalDigits": 900,
+      "input": "x = mp.mpf(\"1e-100\")",
+      "rounding": "Decimal conversion at 1000 significant digits, quantized to 1e-20 with ROUND_HALF_UP. mpmath expressions were evaluated at 900 significant decimal digits.",
+      "description": "Development-only reference calculation using mpmath 1.3.0. Cancellation-free equivalent expressions are used for 1-cos(x); x-sin(x) is resolved with 900 significant digits. The application and tests consume fixed expected strings and do not require Python or mpmath."
+    }
+  ],
+  "cases": [
+    {
+      "id": "cosine-nonzero-branch",
+      "category": "condition",
+      "expression": "if(1-cos(1e-100)=0,1,2)",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "For x=10^-100, 1-cos(x)=2 sin(x/2)^2 is strictly positive. Equality with zero must therefore be false.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "cosine-positive-branch",
+      "category": "condition",
+      "expression": "if(1-cos(1e-100)>0,2,1)",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "For 0<x<pi, 1-cos(x)>0. A rounded zero may not reverse this strict inequality.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "absolute-nonzero",
+      "category": "condition",
+      "expression": "if(abs(1-cos(1e-100))=0,1,2)",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "The strictly positive value 1-cos(10^-100) remains strictly positive under abs.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "exponential-cancellation",
+      "category": "condition",
+      "expression": "if(exp(1e-100)-1-1e-100=0,1,2)",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "For x>0, exp(x)>1+x, so exp(x)-1-x is strictly positive even when its first nonzero term is x^2/2.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "sine-cubic-cancellation",
+      "category": "condition",
+      "expression": "if(sin(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "For 0<x<pi/2, sin(x)<x; their difference begins with -x^3/6.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "atan-cubic-cancellation",
+      "category": "condition",
+      "expression": "if(atan(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "For x>0, atan(x)<x because its derivative 1/(1+x^2) is strictly below 1 away from zero.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "negative-radicand",
+      "category": "domain",
+      "expression": "sqrt(cos(1e-100)-1)",
+      "digits": 20,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "For 0<x<pi, cos(x)-1<0. The high-precision real square root must reject the negative argument.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "outside-asin-domain",
+      "category": "domain",
+      "expression": "asin(1+(1-cos(1e-100)))",
+      "digits": 20,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "For 0<x<pi, 1+(1-cos(x))>1, outside the real asin domain [-1,1].",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "round-near-half",
+      "category": "integer",
+      "expression": "round(0.5+(sin(1e-100)-1e-100))",
+      "digits": 20,
+      "expectedDecimal": "0.00000000000000000000",
+      "mathematicalBasis": "For x=10^-100, -1/2<sin(x)-x<0. The argument is strictly between 0 and 1/2, so rounding to the nearest integer gives 0.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "floor-near-integer",
+      "category": "integer",
+      "expression": "floor(1+(sin(1e-100)-1e-100))",
+      "digits": 20,
+      "expectedDecimal": "0.00000000000000000000",
+      "mathematicalBasis": "For x=10^-100, -1<sin(x)-x<0. The argument is strictly between 0 and 1, whose floor is 0.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "ceil-near-integer",
+      "category": "integer",
+      "expression": "ceil(1+(1-cos(1e-100)))",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "For x=10^-100, 0<1-cos(x)<1. The argument is strictly between 1 and 2, whose ceil is 2.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "trunc-near-integer",
+      "category": "integer",
+      "expression": "trunc(-1+(1-cos(1e-100)))",
+      "digits": 20,
+      "expectedDecimal": "0.00000000000000000000",
+      "mathematicalBasis": "For x=10^-100, 0<1-cos(x)<1. The argument is strictly between -1 and 0, whose truncation toward zero is 0.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "noninteger-factorial",
+      "category": "domain",
+      "expression": "(1+(1-cos(1e-100)))!",
+      "digits": 20,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "For x=10^-100, 1+(1-cos(x)) lies strictly between 1 and 2. The real high-precision factorial API accepts nonnegative integers only.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "noninteger-negative-base",
+      "category": "domain",
+      "expression": "(-1)^(2+(1-cos(1e-100)))",
+      "digits": 20,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "For x=10^-100, the exponent 2+(1-cos(x)) lies strictly between 2 and 3. It cannot be rounded to an integer to bypass the high-precision real-power domain check for a negative base.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "nonzero-base-zero-exponent",
+      "category": "power",
+      "expression": "(1-cos(1e-100))^0",
+      "digits": 20,
+      "expectedDecimal": "1.00000000000000000000",
+      "mathematicalBasis": "The base 1-cos(10^-100)=2 sin(10^-100/2)^2 is strictly positive; any nonzero base raised to zero equals 1.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "reciprocal-cancellation",
+      "category": "magnitude",
+      "expression": "1/(1-cos(1e-100))",
+      "digits": 20,
+      "expectedDecimal": "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.16666666666666666667",
+      "mathematicalBasis": "Use 1/[2 sin(x/2)^2] to avoid subtracting nearly equal values. For x=10^-100 its expansion is 2/x^2+1/6+x^2/120+O(x^4); the 1/6 term must remain in the fractional digits.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "1 / (2 * sin(x / 2)**2)"
+    },
+    {
+      "id": "true-exact-cancellation",
+      "category": "control",
+      "expression": "if(sqrt(2)-sqrt(2)=0,1,2)",
+      "digits": 20,
+      "expectedDecimal": "1.00000000000000000000",
+      "mathematicalBasis": "Both occurrences of sqrt(2) denote the same defined real value. Their difference is exactly zero, so the equality branch is true.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "domain-before-cancellation",
+      "category": "control",
+      "expression": "sqrt(-1)-sqrt(-1)",
+      "digits": 20,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "sqrt(-1) has no value in this real high-precision API. Identical invalid subexpressions may not be cancelled into zero.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "lazy-valid-branch",
+      "category": "control",
+      "expression": "if(0=0,1,1/0)",
+      "digits": 20,
+      "expectedDecimal": "1.00000000000000000000",
+      "mathematicalBasis": "The condition 0=0 is exactly true. The selected branch is 1, and the unselected 1/0 branch must not be evaluated.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "tan-right-near-pole",
+      "category": "pole",
+      "expression": "tan(pi/2+1e-100)",
+      "digits": 20,
+      "expectedDecimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+      "mathematicalBasis": "tan(pi/2+x)=-cot(x). For x=10^-100 the value is -1/x+x/3+O(x^3), so all 20 fractional digits round to zero with a negative integer part.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "-1 / tan(x)"
+    },
+    {
+      "id": "tan-left-near-pole",
+      "category": "pole",
+      "expression": "tan(pi/2-1e-100)",
+      "digits": 20,
+      "expectedDecimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+      "mathematicalBasis": "tan(pi/2-x)=cot(x). For x=10^-100 the value is 1/x-x/3+O(x^3), which rounds to the specified positive integer at 20 fractional digits.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "1 / tan(x)"
+    },
+    {
+      "id": "sec-right-near-pole",
+      "category": "pole",
+      "expression": "sec(pi/2+1e-100)",
+      "digits": 20,
+      "expectedDecimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+      "mathematicalBasis": "sec(pi/2+x)=-csc(x). For x=10^-100 the value is -1/x-x/6+O(x^3), finite and negative.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "-1 / sin(x)"
+    },
+    {
+      "id": "csc-small-nonzero",
+      "category": "pole",
+      "expression": "csc(1e-100)",
+      "digits": 20,
+      "expectedDecimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+      "mathematicalBasis": "For x=10^-100, csc(x)=1/x+x/6+O(x^3). Its argument is nonzero and the displayed fractional digits round to zero.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "1 / sin(x)"
+    },
+    {
+      "id": "cot-small-nonzero",
+      "category": "pole",
+      "expression": "cot(1e-100)",
+      "digits": 20,
+      "expectedDecimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+      "mathematicalBasis": "For x=10^-100, cot(x)=1/x-x/3+O(x^3). Its argument is nonzero and the displayed fractional digits round to zero.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "1 / tan(x)"
+    },
+    {
+      "id": "tan-near-pole-cancellation",
+      "category": "pole",
+      "expression": "tan(pi/2+(1-cos(1e-100)))",
+      "digits": 20,
+      "expectedDecimal": "-200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.16666666666666666667",
+      "mathematicalBasis": "Put d=2 sin(x/2)^2>0. Then tan(pi/2+d)=-cot(d)=-1/d+O(d), so the fractional 1/6 term of 1/d remains visible after negation.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "-1 / tan(2 * sin(x / 2)**2)"
+    },
+    {
+      "id": "cubic-reciprocal",
+      "category": "magnitude",
+      "expression": "1/(1e-100-sin(1e-100))",
+      "digits": 20,
+      "expectedDecimal": "6000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+      "mathematicalBasis": "For x=10^-100, x-sin(x)>0 and 1/(x-sin(x))=6/x^3+3/(10x)+11x/1400+O(x^3). The second term is a large nonzero integer contribution.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "1 / (x - sin(x))"
+    },
+    {
+      "id": "ln-small-positive",
+      "category": "magnitude",
+      "expression": "ln(1-cos(1e-100))",
+      "digits": 20,
+      "expectedDecimal": "-461.21016577936908211302",
+      "mathematicalBasis": "The argument d=2 sin(x/2)^2 is strictly positive. Evaluate ln(d) using the stable identity, avoiding 1-cos(x) cancellation.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "log(2 * sin(x / 2)**2)"
+    },
+    {
+      "id": "tanh-cubic-inequality",
+      "category": "condition",
+      "expression": "if(tanh(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "For x>0, tanh(x)<x because its derivative sech(x)^2 is strictly below 1 away from zero.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "tan-exact-pole",
+      "category": "control",
+      "expression": "tan(pi/2)",
+      "digits": 20,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "cos(pi/2)=0 exactly, so real tan(pi/2) is undefined. An interval containing the pole is not evidence of a nearby finite value.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "cot-exact-pole",
+      "category": "control",
+      "expression": "cot(0)",
+      "digits": 20,
+      "expectedError": "domain_error",
+      "mathematicalBasis": "sin(0)=0 exactly, so real cot(0) is undefined.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "tiny-exp-positive",
+      "category": "control",
+      "expression": "if(exp(-1000)>0,2,1)",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "The exponential is strictly positive for every finite real input, including exp(-1000). A displayed zero must not become an exact zero in a condition.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "exact-round-half",
+      "category": "control",
+      "expression": "round(0.5)",
+      "digits": 20,
+      "expectedDecimal": "1.00000000000000000000",
+      "mathematicalBasis": "The specified rounding rule is nearest integer with ties away from zero; the exact value 1/2 rounds to 1.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "exact-round-negative-half",
+      "category": "control",
+      "expression": "round(-0.5)",
+      "digits": 20,
+      "expectedDecimal": "-1.00000000000000000000",
+      "mathematicalBasis": "The specified rounding rule is nearest integer with ties away from zero; the exact value -1/2 rounds to -1.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "factorial-exact-expression",
+      "category": "control",
+      "expression": "(sqrt(4))!",
+      "digits": 20,
+      "expectedDecimal": "2.00000000000000000000",
+      "mathematicalBasis": "The principal real sqrt(4) is exactly 2, and 2! is exactly 2. Certified noninteger rejection must preserve exact integers produced by functions.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "amplified-square-root",
+      "category": "magnitude",
+      "expression": "1e100*sqrt(1-cos(1e-100))",
+      "digits": 20,
+      "expectedDecimal": "0.70710678118654752440",
+      "mathematicalBasis": "For x=10^-100>0, 10^100 sqrt(1-cos(x))=10^100 sqrt(2) sin(x/2). The next correction to 1/sqrt(2) is of order 10^-200.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "10**100 * sqrt(2) * sin(x / 2)"
+    },
+    {
+      "id": "amplified-cubic-square-root",
+      "category": "magnitude",
+      "expression": "1e150*sqrt(1e-100-sin(1e-100))",
+      "digits": 20,
+      "expectedDecimal": "0.40824829046386301637",
+      "mathematicalBasis": "For x=10^-100, 10^150 sqrt(x-sin(x))=1/sqrt(6)+O(10^-200). The nonzero scaled result must retain all requested digits.",
+      "referenceIds": [
+        "real-analysis-identities",
+        "mpmath-900"
+      ],
+      "referenceExpression": "10**150 * sqrt(x - sin(x))"
+    },
+    {
+      "id": "inverse-cos-boundary",
+      "category": "magnitude",
+      "expression": "1e100*acos(cos(1e-100))",
+      "digits": 20,
+      "expectedDecimal": "1.00000000000000000000",
+      "mathematicalBasis": "For 0<=x<=pi, acos(cos(x))=x exactly. With x=10^-100, multiplication by 10^100 gives exactly 1.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "inverse-sin-boundary",
+      "category": "magnitude",
+      "expression": "1e100*(pi/2-asin(cos(1e-100)))",
+      "digits": 20,
+      "expectedDecimal": "1.00000000000000000000",
+      "mathematicalBasis": "For 0<=x<=pi, asin(cos(x))=pi/2-x exactly. With x=10^-100, the displayed expression equals exactly 1.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "normal-exact-zero-result",
+      "category": "control",
+      "expression": "sqrt(2)-sqrt(2)",
+      "digits": 20,
+      "expectedDecimal": "0.00000000000000000000",
+      "mathematicalBasis": "sqrt(2) is defined and identical in both occurrences, so their difference is exactly zero.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    },
+    {
+      "id": "nontrivial-exact-zero-result",
+      "category": "control",
+      "expression": "sin(pi)",
+      "digits": 20,
+      "expectedDecimal": "0.00000000000000000000",
+      "mathematicalBasis": "sin(pi)=0 exactly. The numerical result should round to zero at the requested absolute precision.",
+      "referenceIds": [
+        "real-analysis-identities"
+      ]
+    }
+  ]
+}
