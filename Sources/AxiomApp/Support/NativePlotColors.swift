@@ -29,6 +29,19 @@ struct NativePlotColor: Sendable, Equatable {
                                opacity: opacity * (1 - t) + other.opacity * t)
     }
 
+    /// Spatial vertex attributes interpolate in the renderer's linear-light
+    /// space. Cropping a ribbon must preserve that same gradient and alpha.
+    func interpolatedLinear(to other: NativePlotColor, fraction: Double) -> NativePlotColor {
+        let t = max(0, min(1, fraction))
+        if t == 0 { return self }
+        if t == 1 { return other }
+        func linear(_ channel: Double) -> Double { channel <= 0.04045 ? channel / 12.92 : pow((channel + 0.055) / 1.055, 2.4) }
+        func encoded(_ channel: Double) -> Double { channel <= 0.0031308 ? 12.92 * channel : 1.055 * pow(channel, 1 / 2.4) - 0.055 }
+        func mixed(_ first: Double, _ last: Double) -> Double { encoded(linear(first) * (1 - t) + linear(last) * t) }
+        return NativePlotColor(red: mixed(red, other.red), green: mixed(green, other.green), blue: mixed(blue, other.blue),
+                               opacity: opacity * (1 - t) + other.opacity * t)
+    }
+
     /// SceneKit's floating-point vertex attributes participate in linear-light
     /// shading. Unlike NSColor material properties, a raw buffer has no profile.
     func linearRGBA(opacityScale: Double = 1) -> [Float] {

@@ -144,6 +144,7 @@ final class FormatPreservationTests: XCTestCase {
             MathBlock(kind: .note, source: "END_NOTE_AFTER_GRAPH")
         ])
         let data = try PlotRendering.rasterOrPDF(format: "pdf", document: document, expression: nil, bounds: .init())
+        try NativePDFTestEvidence.record(data, name: #function)
         let pdf = try XCTUnwrap(PDFDocument(data: data)), text = try XCTUnwrap(pdf.string)
         XCTAssertGreaterThan(pdf.pageCount, 1)
         for marker in ["START_NOTE", "END_LONG_LINE", "TEXT_ROW_54", "END_NOTE_AFTER_GRAPH"] { XCTAssertTrue(text.contains(marker), "Missing PDF text: \(marker)") }

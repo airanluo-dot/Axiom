@@ -135,6 +135,7 @@ public enum Statistics {
         var parameters = initialParameters, predicted = try prediction(initialParameters)
         var error = squaredError(predicted), damping = 1e-3, converged = false, iterations = 0
         for iteration in 0..<maxIterations {
+            try Task.checkCancellation()
             iterations = iteration + 1
             var jacobian = Array(repeating: Array(repeating: 0.0, count: parameters.count), count: x.count)
             for j in parameters.indices {
@@ -153,7 +154,10 @@ public enum Statistics {
             let solution = try Matrix(regularized).solve(gradient)
             guard let step = solution.particular, solution.kind == .unique else { damping *= 10; continue }
             let candidate = zip(parameters, step).map { $0.0 + $0.1 }
-            guard let candidatePrediction = try? prediction(candidate) else { damping *= 10; continue }
+            let candidatePrediction: [Double]
+            do { candidatePrediction = try prediction(candidate) }
+            catch is CancellationError { throw CancellationError() }
+            catch { damping *= 10; continue }
             let nextError = squaredError(candidatePrediction)
             if nextError < error {
                 let improvement = error - nextError

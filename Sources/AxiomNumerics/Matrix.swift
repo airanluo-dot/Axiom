@@ -155,11 +155,18 @@ public struct Matrix: Codable, Equatable, Sendable {
 
     /// Householder QR; overdetermined full-column-rank real least squares.
     public func leastSquares(_ rhs: [Double], tolerance: Double = 1e-12) throws -> [Double] {
+        try leastSquaresFactorization(rhs, tolerance: tolerance).solution
+    }
+
+    /// The same QR factorization also supplies its triangular factor for
+    /// regression uncertainty, without forming the squared-condition X'X.
+    func leastSquaresFactorization(_ rhs: [Double], tolerance: Double = 1e-12) throws -> (solution: [Double], upper: [[Double]]) {
         try validateTolerance(tolerance)
         guard rowCount >= columnCount, rhs.count == rowCount, rhs.allSatisfy(\.isFinite) else { throw NumericsError.dimensionMismatch("Least squares requires rows >= columns and one finite response per row.") }
         var a = values, b = rhs
         let scale = values.joined().map(abs).max() ?? 0
         for k in 0..<columnCount {
+            try Task.checkCancellation()
             let norm = (k..<rowCount).reduce(0.0) { hypot($0, a[$1][k]) }
             guard norm > tolerance * scale else { throw NumericsError.singularMatrix }
             let alpha = a[k][k] >= 0 ? -norm : norm
@@ -182,7 +189,8 @@ public struct Matrix: Codable, Equatable, Sendable {
             x[i] = remainder / a[i][i]
         }
         guard x.allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
-        return x
+        let upper = (0..<columnCount).map { i in (0..<columnCount).map { j in j < i ? 0 : a[i][j] } }
+        return (x, upper)
     }
 
     /// Jacobi rotations for real symmetric matrices. Eigenvectors are matrix columns.

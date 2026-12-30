@@ -95,7 +95,7 @@ extension MathEngine {
     }
 
     private var integrationAngleFactor: MathExpression {
-        angleMode == .degrees ? .binary("/", .symbol("pi"), .number(180)) : .number(1)
+        angleMode == .degrees ? .binary("/", .call("builtin", [.symbol("pi")]), .number(180)) : .number(1)
     }
 
     private func integrationConstantRatio(_ a: MathExpression, _ b: MathExpression, variable: String) throws -> MathExpression? {

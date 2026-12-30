@@ -41,6 +41,12 @@ struct Plot3DView: View {
     @State private var wireframe = false
     @State private var resetCamera = UUID()
     @State private var cameraCommand: PlotCameraCommand?
+    @State private var renderingDiagnostics: [String] = []
+
+    private var displayedDiagnostics: [String] {
+        var seen = Set<String>()
+        return (snapshot.errors + renderingDiagnostics).filter { seen.insert($0).inserted }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -61,7 +67,8 @@ struct Plot3DView: View {
                 Button("重置相机", systemImage: "scope") { resetCamera = UUID() }.labelStyle(.iconOnly)
             }.padding(10)
             Divider()
-            NativeSurfaceView(snapshot: snapshot, wireframe: wireframe, resetCamera: resetCamera, cameraCommand: cameraCommand)
+            NativeSurfaceView(snapshot: snapshot, wireframe: wireframe, resetCamera: resetCamera, cameraCommand: cameraCommand,
+                              onRibbonDiagnostics: { renderingDiagnostics = $0 })
                 .focusable()
                 .onKeyPress(.leftArrow) { cameraCommand = PlotCameraCommand(kind: .left); return .handled }
                 .onKeyPress(.rightArrow) { cameraCommand = PlotCameraCommand(kind: .right); return .handled }
@@ -71,10 +78,10 @@ struct Plot3DView: View {
                 .accessibilityValue("\(snapshot.meshes.count) 个曲面，\(snapshot.curves.count) 条空间曲线，\(snapshot.meshes.reduce(0) { $0 + $1.mesh.triangles.count }) 个三角面")
                 .accessibilityHint("方向键旋转，或使用相机菜单中的旋转与缩放命令。图形数据可通过 Agent 接口读取。")
                 .overlay(alignment: .bottomLeading) {
-                    if !snapshot.errors.isEmpty {
+                    if !displayedDiagnostics.isEmpty {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 4) {
-                                ForEach(snapshot.errors, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
+                                ForEach(displayedDiagnostics, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
                             }.padding(10)
                         }
                         .frame(maxHeight: 150)
@@ -137,11 +144,12 @@ private struct NativeSurfaceView: NSViewRepresentable {
     var wireframe: Bool
     var resetCamera: UUID
     var cameraCommand: PlotCameraCommand?
+    var onRibbonDiagnostics: ([String]) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
-    func makeNSView(context: Context) -> SCNView {
-        let view = SCNView(frame: .zero, options: [SCNView.Option.preferredRenderingAPI.rawValue: SCNRenderingAPI.metal.rawValue])
+    func makeNSView(context: Context) -> NativePlotSceneView {
+        let view = NativePlotSceneView(frame: .zero, options: [SCNView.Option.preferredRenderingAPI.rawValue: SCNRenderingAPI.metal.rawValue])
         view.scene = SCNScene()
         view.allowsCameraControl = true
         view.autoenablesDefaultLighting = true
@@ -152,43 +160,16 @@ private struct NativeSurfaceView: NSViewRepresentable {
         return view
     }
 
-    func updateNSView(_ view: SCNView, context: Context) {
+    func updateNSView(_ view: NativePlotSceneView, context: Context) {
+        view.onRibbonDiagnostics = onRibbonDiagnostics
         guard let scene = view.scene else { return }
         if context.coordinator.snapshot != snapshot.id || context.coordinator.wireframe != wireframe {
             scene.rootNode.childNodes.filter { $0.name == "surface" || $0.name == "axes" }.forEach { $0.removeFromParentNode() }
-            for item in snapshot.curves {
-                var vertices: [SCNVector3] = [], indices: [UInt32] = [], isolated: [UInt32] = []
-                for segment in item.segments {
-                    let start = vertices.count
-                    vertices.append(contentsOf: segment.map { SCNVector3(Float($0.x), Float($0.z), Float(-$0.y)) })
-                    if segment.count == 1 { isolated.append(UInt32(start)) }
-                    else if segment.count > 1 {
-                        for index in 0..<(segment.count - 1) { indices.append(contentsOf: [UInt32(start + index), UInt32(start + index + 1)]) }
-                    }
-                }
-                guard !vertices.isEmpty else { continue }
-                let source = SCNGeometrySource(vertices: vertices)
-                let colors = Array(item.colors.groups.joined())
-                var elements: [SCNGeometryElement] = []
-                if !indices.isEmpty {
-                    elements.append(SCNGeometryElement(data: indices.withUnsafeBytes { Data($0) }, primitiveType: .line,
-                                                        primitiveCount: indices.count / 2, bytesPerIndex: MemoryLayout<UInt32>.size))
-                }
-                if !isolated.isEmpty {
-                    let points = SCNGeometryElement(data: isolated.withUnsafeBytes { Data($0) }, primitiveType: .point,
-                                                    primitiveCount: isolated.count, bytesPerIndex: MemoryLayout<UInt32>.size)
-                    points.pointSize = CGFloat(max(6, item.block.style.lineWidth * 2))
-                    points.minimumPointScreenSpaceRadius = 2
-                    points.maximumPointScreenSpaceRadius = 10
-                    elements.append(points)
-                }
-                let geometry = SCNGeometry(sources: [source, NativeSceneColors.source(colors)], elements: elements)
-                let material = NativeSceneColors.material(colors: colors)
-                geometry.materials = [material]
-                let node = SCNNode(geometry: geometry)
-                node.name = "surface"
-                scene.rootNode.addChildNode(node)
-            }
+            view.setCurves(snapshot.curves.map { item in
+                NativeSpaceCurveSource(id: item.block.id, title: item.block.title.isEmpty ? item.block.source : item.block.title,
+                    segments: item.segments.map { $0.map { Point3D(x: $0.x, y: $0.z, z: -$0.y) } },
+                    colors: item.colors.groups, lineWidth: item.block.style.lineWidth)
+            })
             for item in snapshot.meshes {
                 if !item.interior.isEmpty {
                     let points = item.interior.map { SCNVector3(Float($0.x), Float($0.z), Float(-$0.y)) }
@@ -243,7 +224,13 @@ private struct NativeSurfaceView: NSViewRepresentable {
             moveCamera(cameraCommand.kind, in: view)
             context.coordinator.command = cameraCommand.id
         }
+        view.refreshCurveGeometry()
         view.setNeedsDisplay(view.bounds)
+    }
+
+    static func dismantleNSView(_ view: NativePlotSceneView, coordinator: Coordinator) {
+        view.stopCurveUpdates()
+        view.onRibbonDiagnostics = nil
     }
 
     private func reset(_ view: SCNView, scene: SCNScene) {

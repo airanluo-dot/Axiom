@@ -139,3 +139,34 @@ claim controls, precise clipping, and domain-aware sampling changes. Their new
 Swift cases are pending execution; Python reference checks and source review
 are not substituted for a Swift or macOS test result. Internal build numbers do
 not advance the target Beta number, which remains `v0.1.0-beta.1`.
+
+
+## Build 24: color, clipping and sampling cases verified
+
+Commit `dd00f7a9b640249b35f24b46d848c01001892f35` passed **308 XCTest
+cases and 22 Swift Testing cases**, followed by the actual CLI/MCP subprocess
+harness. This runs the unchanged color reference values, huge-coordinate and
+subnormal clipping cases, curve/surface pole and jump exclusions, large finite
+continuous controls, independent color-list mapping and original parametric
+syntax integration. Build 23 stopped during compilation because a test's raw
+JSON string delimiter collided with its hex-color text; build 24 fixes only
+that delimiter and advances the internal build number.
+
+[Run 52791205764](https://github.com/airanluo-dot/Axiom/actions/runs/52791205764),
+[portable xUnit artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52791205764/artifacts/18255769941).
+At 00:31 Beijing on 31 December its native job remained queued.
+
+## Build 22: actual native retry exposed failures
+
+The retried native job **163396132306** eventually ran on the official
+`xcode-27-arm64` image, Xcode 27.1 and Apple Swift 6.4 targeting macOS 27. It
+compiled the native modules and executed their tests. Four PDF tests failed on
+text preservation or script-position checks; two native image fixtures and one
+IME undo test also failed. Consequently, CLI/MCP verification, distribution
+packaging and process-launch steps for this native job were skipped.
+
+[Actual native job](https://github.com/airanluo-dot/Axiom/actions/runs/52785704686/job/163396132306).
+This is native execution evidence, not native acceptance. Later fixes need a new
+run. PDF output, extracted character bounds and preview images are now retained
+by the workflow to distinguish actual rendering defects from measurement errors.
+No native tests are removed and no failed mathematical reference is loosened.

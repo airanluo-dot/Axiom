@@ -29,14 +29,24 @@ extension MathEngine {
     public func integrateSymbolically(_ expression: MathExpression, variable rawVariable: String = "x") throws -> MathExpression {
         try Task.checkCancellation()
         let variable = Self.canonicalIdentifier(rawVariable)
+        let expanded = try integrationSource(expression, variable: variable)
+        // All user calls have been expanded with lexical scope; opaque native
+        // calls were rejected. Rule matching now uses only standard functions,
+        // retaining the original scalar bindings and typed numerical backends.
+        var rules = MathEngine(options: options, randomSeed: randomSeed)
+        rules.constants = constants
+        rules.matrixBackend = matrixBackend; rules.distributionBackend = distributionBackend; rules.inferenceBackend = inferenceBackend
         var remaining = 10_000
-        let result = try simplify(antiderivative(expression, variable: variable, remaining: &remaining))
-        let conditions = algebraicDomainRestrictions(expression)
+        let primitive = try rules.simplify(rules.antiderivative(expanded, variable: variable, remaining: &remaining))
+        var result = qualifyIntegrationBuiltins(primitive)
+        let conditions = rules.algebraicDomainRestrictions(expanded)
         if let first = conditions.first {
             let condition = conditions.dropFirst().reduce(first) { MathExpression.binary("and", $0, $1) }
-            return .piecewise([(condition, result)], otherwise: nil)
+            result = .piecewise([(qualifyIntegrationBuiltins(condition), result)], otherwise: nil)
         }
-        return result
+        // Eager call arguments, function-body restrictions, roots/logarithms
+        // and prior derivative domains must survive expansion/cancellation.
+        return .call("onDomain", [expression, result])
     }
     public func substitute(_ expression: MathExpression, bindings rawBindings: [String: MathExpression]) -> MathExpression {
         let bindings = Self.canonicalBindings(rawBindings)
@@ -345,7 +355,7 @@ extension MathEngine {
         case .call(let name, let arguments) where arguments.count == 1:
             let argument = arguments[0]
             if let slope = try linearSlope(argument, variable: variable), slope != .number(0) {
-                let angle = angleMode == .degrees ? MathExpression.binary("/", .symbol("pi"), .number(180)) : one
+                let angle = angleMode == .degrees ? MathExpression.binary("/", .call("builtin", [.symbol("pi")]), .number(180)) : one
                 switch name {
                 case "sin": return .binary("/", .unary("-", .call("cos", [argument])), .binary("*", slope, angle))
                 case "cos": return .binary("/", .call("sin", [argument]), .binary("*", slope, angle))

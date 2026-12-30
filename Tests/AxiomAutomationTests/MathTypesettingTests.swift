@@ -65,9 +65,10 @@ final class MathTypesettingTests: XCTestCase {
     }
 
     #if os(macOS)
-    private func pdf(_ blocks: [MathBlock], title: String = "Formula fixture") throws -> PDFDocument {
+    private func pdf(_ blocks: [MathBlock], title: String = "Formula fixture", evidenceName: String = #function) throws -> PDFDocument {
         let document = WorkspaceDocument(title: title, blocks: blocks)
         let data = try PlotRendering.rasterOrPDF(format: "pdf", document: document, expression: nil, bounds: .init())
+        try NativePDFTestEvidence.record(data, name: evidenceName)
         return try XCTUnwrap(PDFDocument(data: data))
     }
 

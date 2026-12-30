@@ -55,6 +55,7 @@ jobs:
       - name: Mathematical and document correctness
         env:
           AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
+          AXIOM_RENDER_FIXTURE_OUTPUT: artifacts/rendering
         run: |
           mkdir -p artifacts
           swift test --parallel --xunit-output artifacts/native-tests.xml
@@ -75,6 +76,7 @@ jobs:
           path: |
             artifacts/native-tests.xml
             artifacts/recognition/
+            artifacts/rendering/
           if-no-files-found: warn
           retention-days: 14
       - uses: actions/upload-artifact@v4
