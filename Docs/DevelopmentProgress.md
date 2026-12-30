@@ -6,10 +6,13 @@
 - Existing branch: `main`; numeric build: **46**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current verified working checkpoint: **Build 46**, based on evidence revision
-  `14ecac63bbb9250bec9b611ffef17ce9caf99cc3`. The implementation commit containing
-  this checkpoint is resolved with `git log -1 --format='%H %s' -- Sources`.
-  Its native CI result is not yet available. Actual local results and executable
+- Current implementation: **Build 46**,
+  `8d4852983365914b7a448392412654f7dea841c8`, based on evidence revision
+  `14ecac63bbb9250bec9b611ffef17ce9caf99cc3`.
+  [CI 52843701971](https://github.com/airanluo-dot/Axiom/actions/runs/52843701971)
+  portable job `163583541935` passed 682 XCTest +49 Swift Testing and all actual
+  CLI/MCP solver/derivation/precision/matrix checks. Native job `163585240263` is
+  queued. Actual local results and executable
   hashes are in `Evidence/Build46-ReferenceResults.json`.
 - Last completed native implementation run: **Build 45**,
   `67fbec61a188e167b0658f22d75001e2324423a6`.
@@ -266,7 +269,7 @@ and launch must still run before claiming it fixed in a packaged application.
 
 ## Native/remaining blockers
 
-- Submit this Build 46 checkpoint and inspect its ARM64/macOS 27 CI. Confirm
+- Inspect Build 46 CI 52843701971 and its ARM64/macOS 27 result. Confirm
   the actual App Intents metadata fix and new geometry UI compilation. Syntax-only parsing is
   not SDK type-checking, linking, resource loading or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only

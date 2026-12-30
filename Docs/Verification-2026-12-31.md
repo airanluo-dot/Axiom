@@ -2,10 +2,12 @@
 
 ## Build 46 shared derivations and native geometry checkpoint
 
-This verified working tree follows `14ecac63bbb9250bec9b611ffef17ce9caf99cc3`
-on `main`; the target remains unreleased `0.1.0-beta.1`, numeric build 46.
-Resolve its implementation revision with `git log -1 --format=%H -- Sources`.
-Native CI for this source is pending.
+Implementation `8d4852983365914b7a448392412654f7dea841c8` follows
+`14ecac63bbb9250bec9b611ffef17ce9caf99cc3` on `main`; the target remains
+unreleased `0.1.0-beta.1`, numeric build 46.
+[CI 52843701971](https://github.com/airanluo-dot/Axiom/actions/runs/52843701971)
+portable job `163583541935` passed the complete shared suite and actual executable
+checks. Native job `163585240263` is queued; its results remain pending.
 
 | Check | Actual result |
 | --- | --- |
