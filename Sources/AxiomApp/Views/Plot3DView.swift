@@ -281,9 +281,9 @@ private struct NativeSurfaceView: NSViewRepresentable {
         case .nearer: radius = max(0.01, radius / 1.25)
         case .farther: radius = min(500, radius * 1.25)
         }
-        camera.position = SCNVector3(target.x + Float(radius * cos(elevation) * cos(azimuth)),
-                                     target.y + Float(radius * sin(elevation)),
-                                     target.z + Float(radius * cos(elevation) * sin(azimuth)))
+        camera.position = SCNVector3(Double(target.x) + radius * cos(elevation) * cos(azimuth),
+                                     Double(target.y) + radius * sin(elevation),
+                                     Double(target.z) + radius * cos(elevation) * sin(azimuth))
         camera.look(at: target)
     }
 

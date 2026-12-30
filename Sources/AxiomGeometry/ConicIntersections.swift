@@ -187,7 +187,14 @@ private struct ConicPolynomial {
         return result
     }
     private static func subtract(_ a: [Double], _ b: [Double]) -> [Double] {
-        (0..<max(a.count,b.count)).map { ($0 < a.count ? a[$0] : 0) - ($0 < b.count ? b[$0] : 0) }
+        let count: Int = max(a.count, b.count)
+        var result: [Double] = Array(repeating: 0.0, count: count)
+        for index in 0..<count {
+            let left: Double = index < a.count ? a[index] : 0.0
+            let right: Double = index < b.count ? b[index] : 0.0
+            result[index] = left - right
+        }
+        return result
     }
     static func refine(_ initial: GeometryPoint, first: Self, second: Self) -> GeometryPoint? {
         var point = initial
