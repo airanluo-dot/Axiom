@@ -186,6 +186,31 @@ enum BuiltinFunctions {
         guard scalarNames.contains(name) else { throw MathError.unknownFunction(originalName) }
         try arity(name, values, 1...1)
         let value = values[0]
+        if case .exact(let rational) = value {
+            if name == "abs" { return .exact(rational.numerator.isNegative ? -rational : rational) }
+            if name == "sign" || name == "sgn" { return .integer(rational.isZero ? 0 : (rational.numerator.isNegative ? -1 : 1)) }
+            if name == "arg" {
+                guard !rational.isZero else { throw MathError.domain("arg(0) is undefined") }
+                return .real(rational.numerator.isNegative ? (options.angleUnit == .degrees ? 180 : .pi) : 0)
+            }
+            if ["floor", "ceil", "trunc"].contains(name) {
+                let division = try rational.numerator.quotientAndRemainder(dividingBy: rational.denominator)
+                var integer = division.quotient
+                if !division.remainder.isZero {
+                    if name == "floor" && rational.numerator.isNegative { integer = integer - .one }
+                    if name == "ceil" && !rational.numerator.isNegative { integer = integer + .one }
+                }
+                return .exact(Rational(integer))
+            }
+            if ["ln", "log10", "log2"].contains(name) {
+                guard !rational.isZero else { throw MathError.domain("Logarithm of zero is undefined") }
+                let baseLog = name == "log10" ? log(10.0) : (name == "log2" ? log(2.0) : 1)
+                if rational.numerator.isNegative {
+                    return .complex(ComplexNumber(real: rational.logarithmicMagnitude / baseLog, imaginary: .pi / baseLog))
+                }
+                return .real(rational.logarithmicMagnitude / baseLog)
+            }
+        }
         if ["real", "imag", "imaginary", "conj", "arg", "abs"].contains(name) {
             guard let complex = value.complexValue else { throw MathError.domain("\(name) requires a numeric value") }
             switch name {
@@ -197,9 +222,11 @@ enum BuiltinFunctions {
             }
         }
         if name == "sqrt" {
-            if case .exact(let rational) = value, !rational.numerator.isNegative {
+            if case .exact(let rational) = value {
+                if rational.numerator.isNegative { return .complex(ComplexNumber(real: 0, imaginary: try (-rational).squareRootApproximation())) }
                 let n = try rational.numerator.squareRoot(), d = try rational.denominator.squareRoot()
                 if n.remainder.isZero && d.remainder.isZero { return .exact(try Rational(n.root, d.root)) }
+                return .real(try rational.squareRootApproximation())
             }
             guard let complex = value.complexValue else { throw MathError.domain("sqrt requires a number") }
             let result = complex.squareRoot()

@@ -56,13 +56,19 @@ public enum Distribution: Codable, Sendable, Equatable {
         try validate()
         guard !x.isNaN else { throw NumericsError.invalidArgument("The argument cannot be NaN.") }
         if !x.isFinite { return 0 }
+        let value = try density(x)
+        guard value.isFinite, value >= 0 else { throw NumericsError.nonFiniteResult }
+        return value
+    }
+
+    private func density(_ x: Double) throws -> Double {
         switch self {
         case .normal(let mean, let sd):
-            let z = (x - mean) / sd
-            return exp(-0.5 * z * z) / (sd * sqrt(2 * .pi))
+            let z = standardized(x, location: mean, scale: sd)
+            return exp(-0.5 * z * z) / sqrt(2 * .pi) / sd
         case .studentT(let nu):
             return exp(SpecialFunctions.logGamma((nu + 1) / 2) - SpecialFunctions.logGamma(nu / 2) - 0.5 * log(nu * .pi) - (nu + 1) / 2 * log1p(x * x / nu))
-        case .studentTLocationScale(let degrees, let location, let scale): return try Distribution.studentT(degreesOfFreedom: degrees).pdf((x - location) / scale) / scale
+        case .studentTLocationScale(let degrees, let location, let scale): return try Distribution.studentT(degreesOfFreedom: degrees).pdf(standardized(x, location: location, scale: scale)) / scale
         case .chiSquared(let nu): return try Distribution.gamma(shape: nu / 2, scale: 2).pdf(x)
         case .uniform(let a, let b): return x >= a && x <= b ? 1 / (b - a) : 0
         case .binomial(let n, let p):
@@ -115,12 +121,32 @@ public enum Distribution: Codable, Sendable, Equatable {
         if x == -.infinity { return 0 }; if x == .infinity { return 1 }
         let result: Double
         switch self {
-        case .normal(let mean, let sd): result = 0.5 * erfc(-(x - mean) / (sd * sqrt(2)))
+        case .normal(let mean, let sd): result = 0.5 * erfc(-standardized(x, location: mean, scale: sd) / sqrt(2))
         case .studentT(let nu):
             if x == 0 { return 0.5 }
-            let halfTail = 0.5 * (try SpecialFunctions.regularizedBeta(nu / (nu + x * x), a: nu / 2, b: 0.5))
-            result = x > 0 ? 1 - halfTail : halfTail
-        case .studentTLocationScale(let degrees, let location, let scale): result = try Distribution.studentT(degreesOfFreedom: degrees).cdf((x - location) / scale)
+            let magnitude = abs(x)
+            if nu == 1 {
+                if magnitude <= 1 { return 0.5 + atan(x) / .pi }
+                let tail = atan(1 / magnitude) / .pi
+                return x > 0 ? 1 - tail : tail
+            }
+            let logT = log(magnitude) - 0.5 * log(nu)
+            if logT <= 0 {
+                let squared = exp(2 * logT)
+                let area = 0.5 * (try SpecialFunctions.regularizedBeta(squared / (1 + squared), a: 0.5, b: nu / 2))
+                result = x > 0 ? 0.5 + area : 0.5 - area
+            } else {
+                let reciprocalSquared = exp(-2 * logT), halfTail: Double
+                if reciprocalSquared < 1e-15 {
+                    // DLMF 8.17.7: the omitted incomplete-beta terms are O(z), below 1e-15 here.
+                    // https://dlmf.nist.gov/8.17#E7
+                    // Keeping log(z) avoids losing representable heavy tails when z underflows.
+                    let a = nu / 2, logZ = -2 * logT - log1p(reciprocalSquared)
+                    halfTail = exp(a * logZ - log(a) - SpecialFunctions.logBeta(a, 0.5) - log(2))
+                } else { halfTail = 0.5 * (try SpecialFunctions.regularizedBeta(reciprocalSquared / (1 + reciprocalSquared), a: nu / 2, b: 0.5)) }
+                result = x > 0 ? 1 - halfTail : halfTail
+            }
+        case .studentTLocationScale(let degrees, let location, let scale): result = try Distribution.studentT(degreesOfFreedom: degrees).cdf(standardized(x, location: location, scale: scale))
         case .chiSquared(let nu): result = x <= 0 ? 0 : try SpecialFunctions.regularizedGammaP(nu / 2, x / 2)
         case .uniform(let a, let b): result = (x - a) / (b - a)
         case .binomial(let n, let p):
@@ -133,9 +159,14 @@ public enum Distribution: Codable, Sendable, Equatable {
             result = try SpecialFunctions.regularizedGammaQ(floor(x) + 1, lambda)
         case .geometric(let p): result = x < 0 || p == 0 ? 0 : (p == 1 ? 1 : -expm1((floor(x) + 1) * log1p(-p)))
         case .exponential(let rate): result = x <= 0 ? 0 : -expm1(-rate * x)
-        case .gamma(let shape, let scale): result = x <= 0 ? 0 : try SpecialFunctions.regularizedGammaP(shape, x / scale)
+        case .gamma(let shape, let scale): result = x <= 0 ? 0 : x / scale == .infinity ? 1 : try SpecialFunctions.regularizedGammaP(shape, x / scale)
         case .beta(let a, let b): result = x <= 0 ? 0 : x >= 1 ? 1 : try SpecialFunctions.regularizedBeta(x, a: a, b: b)
-        case .f(let d1, let d2): result = x <= 0 ? 0 : try SpecialFunctions.regularizedBeta(d1 * x / (d1 * x + d2), a: d1 / 2, b: d2 / 2)
+        case .f(let d1, let d2):
+            if x <= 0 { return 0 }
+            // Logistic evaluation of d1*x/(d1*x+d2) avoids inf/inf in the tail.
+            let logarithm = log(d1) + log(x) - log(d2)
+            let ratio = logarithm >= 0 ? 1 / (1 + exp(-logarithm)) : exp(logarithm) / (1 + exp(logarithm))
+            result = try SpecialFunctions.regularizedBeta(ratio, a: d1 / 2, b: d2 / 2)
         case .discrete(let values, let weights): result = zip(values, weights).filter { $0.0 <= x }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
         }
         guard result.isFinite else { throw NumericsError.nonFiniteResult }
@@ -159,7 +190,7 @@ public enum Distribution: Codable, Sendable, Equatable {
         try validate()
         guard p.isFinite, p >= 0, p <= 1 else { throw NumericsError.invalidArgument("Probability must be between zero and one.") }
         switch self {
-        case .uniform(let a, let b): return a + p * (b - a)
+        case .uniform(let a, let b): return a * (1 - p) + b * p
         case .discrete(let values, let weights):
             let ordered = zip(values, weights).filter { $0.1 > 0 }.sorted { $0.0 < $1.0 }
             let target = p * weights.reduce(0, +)
@@ -176,26 +207,44 @@ public enum Distribution: Codable, Sendable, Equatable {
             if p == 0 || probability == 1 { return 0 }
             if probability == 0 { throw NumericsError.invalidArgument("With zero success probability, the first success never occurs and positive quantiles are unbounded.") }
             if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
-            return max(0, ceil(log1p(-p) / log1p(-probability)) - 1)
+            let value = max(0, ceil(log1p(-p) / log1p(-probability)) - 1)
+            guard value.isFinite, value <= 9_007_199_254_740_991 else { throw NumericsError.unsupported("This geometric quantile exceeds binary64's exact integer range.") }
+            return value
         case .exponential(let rate):
             if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
-            return -log1p(-p) / rate
+            return try finiteQuantile(-log1p(-p) / rate)
         case .beta:
             if p == 0 { return 0 }; if p == 1 { return 1 }
         case .poisson(let rate):
             if rate == 0 || p == 0 { return 0 }
             if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
-            var lo = 0.0, hi = max(1, ceil(rate + 10 * sqrt(rate) + 10))
-            while try cdf(hi) < p { hi *= 2; if !hi.isFinite || hi > 9e15 { throw NumericsError.notConverged("Could not bracket the discrete quantile.") } }
-            while lo < hi { let mid = floor((lo + hi) / 2); if try cdf(mid) >= p { hi = mid } else { lo = mid + 1 } }
-            return lo
-        case .chiSquared, .gamma, .f:
+            let initial = max(1, ceil(rate + 10 * sqrt(rate) + 10)), largest = 9_007_199_254_740_991.0
+            guard initial.isFinite, initial <= largest else { throw NumericsError.unsupported("This Poisson quantile cannot be bracketed within binary64's exact integer range.") }
+            var lo = 0, hi = Int(initial)
+            while try cdf(Double(hi)) < p {
+                let next = Double(hi) * 2
+                guard next <= largest else { throw NumericsError.notConverged("Could not bracket the discrete quantile within binary64's exact integer range.") }
+                hi = Int(next)
+            }
+            while lo < hi { let mid = lo + (hi - lo) / 2; if try cdf(Double(mid)) >= p { hi = mid } else { lo = mid + 1 } }
+            return Double(lo)
+        case .chiSquared(let degrees): return try Distribution.gamma(shape: degrees / 2, scale: 2).quantile(p)
+        case .gamma(let shape, let scale):
+            if p == 0 { return 0 }
+            if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
+            if scale != 1 { return try finiteQuantile(scale * Distribution.gamma(shape: shape, scale: 1).quantile(p)) }
+        case .f:
             if p == 0 { return 0 }
             if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
         case .studentTLocationScale(let degrees, let location, let scale):
-            return try location + scale * Distribution.studentT(degreesOfFreedom: degrees).quantile(p)
-        case .normal, .studentT:
+            return try finiteQuantile(location + scale * Distribution.studentT(degreesOfFreedom: degrees).quantile(p))
+        case .normal(let mean, let deviation):
             if p == 0 || p == 1 { throw NumericsError.invalidArgument("Endpoint quantiles for this distribution are unbounded.") }
+            if p == 0.5 { return mean }
+            if mean != 0 || deviation != 1 { return try finiteQuantile(mean + deviation * Distribution.normal(mean: 0, standardDeviation: 1).quantile(p)) }
+        case .studentT:
+            if p == 0 || p == 1 { throw NumericsError.invalidArgument("Endpoint quantiles for this distribution are unbounded.") }
+            if p == 0.5 { return 0 }
         }
         var lower = -1.0, upper = 1.0
         if case .beta = self { lower = 0; upper = 1 }
@@ -209,13 +258,24 @@ public enum Distribution: Codable, Sendable, Equatable {
                 guard upper.isFinite else { throw NumericsError.notConverged("Could not bracket the quantile.") }
             }
         }
-        for _ in 0..<220 {
+        // Binary64 spans more than 1000 binary exponents. An absolute 1e-13
+        // stopping rule gives completely wrong quantiles for tiny positive tails.
+        for _ in 0..<1100 {
             let mid = lower / 2 + upper / 2
             if mid == lower || mid == upper { return mid }
             if try cdf(mid) < p { lower = mid } else { upper = mid }
-            if upper - lower <= 2e-13 * max(1, abs(mid)) { break }
+            if upper - lower <= 2e-13 * max(Double.leastNonzeroMagnitude, abs(mid)) { break }
         }
         return lower / 2 + upper / 2
+    }
+
+    private func standardized(_ x: Double, location: Double, scale: Double) -> Double {
+        let difference = x - location
+        return difference.isFinite ? difference / scale : x / scale - location / scale
+    }
+    private func finiteQuantile(_ value: Double) throws -> Double {
+        guard value.isFinite else { throw NumericsError.nonFiniteResult }
+        return value
     }
 
     public func sample(count: Int, seed: UInt64) throws -> [Double] {
@@ -296,8 +356,8 @@ public enum SpecialFunctions {
         guard a > 0, b > 0, a.isFinite, b.isFinite, x >= 0, x <= 1 else { throw NumericsError.invalidArgument("Incomplete beta requires positive parameters and 0 <= x <= 1.") }
         if x == 0 { return 0 }; if x == 1 { return 1 }
         let factor = exp(a * log(x) + b * log1p(-x) - logBeta(a, b))
-        if x < (a + 1) / (a + b + 2) { return try factor * betaFraction(x, a: a, b: b) / a }
-        return try 1 - factor * betaFraction(1 - x, a: b, b: a) / b
+        if x < (a + 1) / (a + b + 2) { return try checkedProbability(factor * betaFraction(x, a: a, b: b) / a) }
+        return try checkedProbability(1 - factor * betaFraction(1 - x, a: b, b: a) / b)
     }
 
     private static func betaFraction(_ x: Double, a: Double, b: Double) throws -> Double {
@@ -333,7 +393,7 @@ public enum SpecialFunctions {
         var term = 1 / a, sum = term
         for n in 1...100000 {
             term *= x / (a + Double(n)); sum += term
-            if abs(term) <= abs(sum) * 3e-14 { return min(1, max(0, sum * exp(-x + a * log(x) - logGamma(a)))) }
+            if abs(term) <= abs(sum) * 3e-14 { return try checkedProbability(sum * exp(-x + a * log(x) - logGamma(a))) }
         }
         throw NumericsError.notConverged("Incomplete gamma series did not converge.")
     }
@@ -346,8 +406,13 @@ public enum SpecialFunctions {
             let index = Double(i), numerator = -index * (index - a)
             b += 2; d = 1 / nonzero(numerator * d + b); c = nonzero(b + numerator / c)
             let delta = d * c; result *= delta
-            if abs(delta - 1) <= 3e-14 { return min(1, max(0, exp(-x + a * log(x) - logGamma(a)) * result)) }
+            if abs(delta - 1) <= 3e-14 { return try checkedProbability(exp(-x + a * log(x) - logGamma(a)) * result) }
         }
         throw NumericsError.notConverged("Incomplete gamma continued fraction did not converge.")
+    }
+
+    private static func checkedProbability(_ value: Double) throws -> Double {
+        guard value.isFinite else { throw NumericsError.nonFiniteResult }
+        return min(1, max(0, value))
     }
 }

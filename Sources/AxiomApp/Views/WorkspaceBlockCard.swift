@@ -3,6 +3,7 @@ import SwiftUI
 import AppKit
 import AxiomDocument
 import AxiomAutomation
+import AxiomMath
 
 struct WorkspaceBlockCard: View {
     @Binding var block: MathBlock
@@ -16,7 +17,6 @@ struct WorkspaceBlockCard: View {
     var showTools: () -> Void
     var duplicate: () -> Void
     var remove: () -> Void
-    @State private var previewNote = false
     @State private var explanation: String?
     @State private var explaining = false
     @State private var explanationTask: Task<Void, Never>?
@@ -44,6 +44,7 @@ struct WorkspaceBlockCard: View {
                 if let error = result.error {
                     Label(error, systemImage: "exclamationmark.circle")
                         .foregroundStyle(.red).font(.callout).textSelection(.enabled)
+                    if let range = result.sourceRange { SourceErrorFragment(source: block.source, range: range) }
                 } else if !result.text.isEmpty {
                     HStack(alignment: .top) {
                         Text("=").foregroundStyle(.secondary)
@@ -107,14 +108,7 @@ struct WorkspaceBlockCard: View {
         case .table:
             DataTableEditor(table: Binding(get: { block.table ?? TableData() }, set: { block.table = $0 }))
         case .note:
-            Toggle("预览 Markdown", isOn: $previewNote).toggleStyle(.button).controlSize(.small)
-            if previewNote {
-                Text((try? AttributedString(markdown: block.source, options: .init(interpretedSyntax: .full))) ?? AttributedString(block.source))
-                    .frame(maxWidth: .infinity, alignment: .leading).textSelection(.enabled)
-            } else {
-                TextEditor(text: $block.source).font(.body).frame(minHeight: 120)
-                    .scrollContentBackground(.hidden).accessibilityLabel("数学笔记 Markdown")
-            }
+            MathNoteEditor(source: $block.source, workspace: workspace)
         case .image:
             if let asset = block.asset, let image = NSImage(data: asset.data) {
                 Image(nsImage: image).resizable().scaledToFit().frame(maxHeight: 440)
@@ -171,6 +165,29 @@ struct WorkspaceBlockCard: View {
         explanationTask?.cancel()
         explanationTask = nil
         explaining = false
+    }
+}
+
+private struct SourceErrorFragment: View {
+    var source: String
+    var range: SourceSpan
+    var body: some View {
+        if let fragment {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("原始输入中的错误位置").font(.caption).foregroundStyle(.secondary)
+                (Text(fragment.0) + Text(fragment.1).foregroundColor(.red).underline() + Text(fragment.2))
+                    .font(.system(.callout, design: .monospaced)).textSelection(.enabled)
+            }
+        }
+    }
+    private var fragment: (String, String, String)? {
+        let bytes = Array(source.utf8)
+        guard range.start >= 0, range.end >= range.start, range.end <= bytes.count else { return nil }
+        let prefix = String(decoding: bytes[..<range.start], as: UTF8.self)
+        let selected = String(decoding: bytes[range.start..<range.end], as: UTF8.self)
+        let suffix = String(decoding: bytes[range.end...], as: UTF8.self)
+        return ((prefix.count > 50 ? "…" : "") + String(prefix.suffix(50)), selected.isEmpty ? "▏" : selected,
+                String(suffix.prefix(50)) + (suffix.count > 50 ? "…" : ""))
     }
 }
 

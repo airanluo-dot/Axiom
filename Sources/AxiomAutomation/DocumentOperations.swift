@@ -31,11 +31,11 @@ extension AutomationService {
             let revision = document.revision
             if let expected = suppliedRevision, expected != revision { throw DocumentError.conflict(expected: expected, actual: revision) }
             if request.operation == "document.evaluate" {
-                let evaluated = WorkspaceEvaluator.evaluate(document)
+                let evaluated = WorkspaceEvaluator.evaluate(document, mathModules: mathModules)
                 return .object(["results": .object(try Dictionary(uniqueKeysWithValues: evaluated.results.map { ($0.key.uuidString, try JSONValue.from($0.value)) })), "variables": try .from(evaluated.variables), "diagnostics": try .from(evaluated.diagnostics)])
             }
             if request.operation == "document.search" { return try .from(document.search(a.string("query"))) }
-            if request.operation == "document.action" { document = try WorkspaceEvaluator.performAction(a.string("expression"), in: document) }
+            if request.operation == "document.action" { document = try WorkspaceEvaluator.performAction(a.string("expression"), in: document, mathModules: mathModules) }
             else {
                 switch try a.string("action") {
                 case "append":

@@ -51,8 +51,10 @@ public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
     public var plotKind: String?
     /// An action's interval in seconds. Documents store configuration, never an automatically running timer.
     public var timerInterval: Double?
-    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil) {
-        self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind; self.timerInterval = timerInterval
+    /// Zero-based notebook column. Missing values place the block in the first column.
+    public var column: Int?
+    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil) {
+        self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind; self.timerInterval = timerInterval; self.column = column
     }
 }
 public struct WorkspaceSettings: Codable, Equatable, Sendable {
@@ -65,8 +67,9 @@ public struct WorkspaceSettings: Codable, Equatable, Sendable {
     public var zMin: Double
     public var zMax: Double
     public var showGrid: Bool
-    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true) {
-        self.angleMode = angleMode; self.precision = precision; self.xMin = xMin; self.xMax = xMax; self.yMin = yMin; self.yMax = yMax; self.zMin = zMin; self.zMax = zMax; self.showGrid = showGrid
+    public var notebookColumns: Int?
+    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true, notebookColumns: Int? = nil) {
+        self.angleMode = angleMode; self.precision = precision; self.xMin = xMin; self.xMax = xMax; self.yMin = yMin; self.yMax = yMax; self.zMin = zMin; self.zMax = zMax; self.showGrid = showGrid; self.notebookColumns = notebookColumns
     }
 }
 public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
@@ -87,7 +90,10 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         guard [settings.xMin, settings.xMax, settings.yMin, settings.yMax, settings.zMin, settings.zMax].allSatisfy(\.isFinite), settings.xMin < settings.xMax, settings.yMin < settings.yMax, settings.zMin < settings.zMax else { throw DocumentError.invalid("Plot bounds must be finite and ordered") }
         guard (1...256).contains(settings.precision), ["radians", "degrees"].contains(settings.angleMode) else { throw DocumentError.invalid("Precision must be 1...256 and angleMode radians or degrees") }
         guard variables.values.allSatisfy(\.isFinite) else { throw DocumentError.invalid("Variables must be finite") }
+        let columns = settings.notebookColumns ?? 1
+        guard (1...4).contains(columns) else { throw DocumentError.invalid("Notebook columns must be 1...4") }
         for block in blocks {
+            guard (0..<columns).contains(block.column ?? 0) else { throw DocumentError.invalid("A block's column must exist in the notebook layout") }
             guard block.style.lineWidth.isFinite, block.style.lineWidth > 0, block.style.opacity.isFinite, (0...1).contains(block.style.opacity) else { throw DocumentError.invalid("Invalid block style") }
             if let table = block.table, !table.rows.allSatisfy({ $0.count == table.columns.count }) { throw DocumentError.invalid("Table rows have inconsistent column counts") }
             if let s = block.slider {

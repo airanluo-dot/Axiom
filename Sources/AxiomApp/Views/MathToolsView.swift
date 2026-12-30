@@ -158,6 +158,9 @@ struct MathToolsView: View {
         do {
             var arguments = try JSONDecoder().decode([String: JSONValue].self, from: Data(extraParameters.utf8))
             arguments["document"] = try .from(workspace)
+            if operation == "evaluate", workspace.mode == .professional, workspace.settings.precision > 15 {
+                arguments["digits"] = .number(Double(workspace.settings.precision))
+            }
             if usesExpression { arguments[operation == "natural" ? "text" : "expression"] = .string(expression) }
             arguments["variable"] = .string(variable)
             if ["integrate", "solve", "ode"].contains(operation) {
@@ -204,7 +207,7 @@ struct MathToolsView: View {
         try WorkspaceEvaluator.makeEngine(workspace).0.evaluateReal(source)
     }
     private func insertable(_ value: JSONValue) -> String? {
-        derivation?.result.description ?? value["expression"].stringValue ?? value["text"].stringValue ?? value.numberValue.map { String($0) }
+        derivation?.result.description ?? value["expression"].stringValue ?? value["text"].stringValue ?? value["decimal"].stringValue ?? value.numberValue.map { String($0) }
     }
     private var derivation: SymbolicDerivation? {
         guard let result, result["steps"].arrayValue != nil else { return nil }

@@ -33,6 +33,7 @@ let package = Package(
         .testTarget(name: "AxiomGeometryTests", dependencies: ["AxiomGeometry"]),
         .testTarget(name: "AxiomDocumentTests", dependencies: ["AxiomDocument"]),
         .testTarget(name: "AxiomAutomationTests", dependencies: ["AxiomAutomation"]),
+        .testTarget(name: "AxiomAppTests", dependencies: ["AxiomApp", "AxiomDocument", "AxiomAutomation"]),
         .testTarget(name: "AxiomVersionTests", dependencies: ["AxiomVersion"])
     ],
     swiftLanguageModes: [.v6]

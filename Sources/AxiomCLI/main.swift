@@ -20,7 +20,7 @@ do {
         root = URL(fileURLWithPath: arguments[index + 1], isDirectory: true)
         arguments.removeSubrange(index...(index + 1))
     }
-    let service = AutomationService(rootURL: root)
+    let service = AutomationService(rootURL: root, sessions: arguments.first == "serve" ? WorkspaceSessionRegistry() : nil)
     guard let command = arguments.first else {
         print("""
         \(ReleaseVersion.current.displayName)

@@ -76,7 +76,11 @@ public struct ComplexNumber: Codable, Hashable, Sendable, CustomStringConvertibl
         // quotients are not lost to overflowing intermediate numerators.
         let scale = max(abs(b.real), abs(b.imaginary))
         let br = b.real / scale, bi = b.imaginary / scale, denominator = br * br + bi * bi
-        let ar = (real / denominator) / scale, ai = (imaginary / denominator) / scale
+        func normalized(_ value: Double) -> Double {
+            let scaled = value / scale
+            return scaled.isFinite ? scaled / denominator : (value / denominator) / scale
+        }
+        let ar = normalized(real), ai = normalized(imaginary)
         return ComplexNumber(real: ar * br + ai * bi, imaginary: ai * br - ar * bi)
     }
     public func exponential() -> ComplexNumber {
@@ -145,7 +149,12 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     public static func integer(_ value: Int64) -> MathValue { .exact(Rational(value)) }
     public func requireReal() throws -> Double {
         guard let value = realValue, value.isFinite else { throw MathError.notReal("A finite real number is required, received \(description)") }
+        if binary64Underflows { throw MathError.resourceLimit("A nonzero exact value is below binary64 range; use high-precision arithmetic") }
         return value
+    }
+    var binary64Underflows: Bool {
+        if case .exact(let value) = self { return !value.isZero && value.doubleValue == 0 }
+        return false
     }
     public func requireList() throws -> [MathValue] {
         guard let value = listValue else { throw MathError.domain("A list is required") }

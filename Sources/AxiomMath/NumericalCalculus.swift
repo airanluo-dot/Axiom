@@ -168,14 +168,37 @@ extension MathEngine {
             default: return abs((try? evaluateReal(expression, variables: [variable: root])) ?? 0)
             }
         }
+        func exactScale(_ expression: MathExpression, point: Rational) -> Rational? {
+            switch expression {
+            case .binary(let op, let a, let b) where op == "+" || op == "-":
+                guard let left = exactScale(a, point: point), let right = exactScale(b, point: point) else { return nil }; return left + right
+            case .unary(_, let child): return exactScale(child, point: point)
+            default:
+                guard let value = try? evaluate(expression, bindings: [variable: .exact(point)]), case .exact(let rational) = value else { return nil }
+                return rational.numerator.isNegative ? -rational : rational
+            }
+        }
         func valid(_ root: Double) -> Bool {
-            guard interval.contains(root), let a = try? evaluateReal(lhs, variables: [variable: root]), let b = try? evaluateReal(rhs, variables: [variable: root]) else { return false }
+            guard interval.contains(root) else { return false }
+            if let point = try? Rational(decimal: String(root)),
+               let a = try? evaluate(lhs, bindings: [variable: .exact(point)]),
+               let b = try? evaluate(rhs, bindings: [variable: .exact(point)]),
+               case .exact(let left) = a, case .exact(let right) = b,
+               let threshold = try? Rational(decimal: String(tolerance * 10)) {
+                let difference = left - right
+                let magnitude = difference.numerator.isNegative ? -difference : difference
+                let scale = max(Rational(1), exactScale(lhs, point: point) ?? (left.numerator.isNegative ? -left : left), exactScale(rhs, point: point) ?? (right.numerator.isNegative ? -right : right))
+                return magnitude <= scale * threshold
+            }
+            guard let a = try? evaluateReal(lhs, variables: [variable: root]), let b = try? evaluateReal(rhs, variables: [variable: root]) else { return false }
             let normalization = max(1, scale(lhs, root: root), scale(rhs, root: root))
             return abs(a - b) / normalization <= tolerance * 10
         }
         var excluded = try excludedRoots(lhs, variable: variable, interval: interval, tolerance: tolerance) + excludedRoots(rhs, variable: variable, interval: interval, tolerance: tolerance)
         excluded = uniqueRoots(excluded, tolerance: tolerance)
-        if let form = try rationalPolynomial(residual, variable: variable) {
+        var algebraicForm = try rationalPolynomial(residual, variable: variable)
+        if algebraicForm == nil, let simplified = try? simplify(residual) { algebraicForm = try rationalPolynomial(simplified, variable: variable) }
+        if let form = algebraicForm {
             if form.denominator.isZero { return EquationSolution(status: .none, roots: [], excludedPoints: excluded, method: "exact rational polynomial", notes: ["The equation is undefined for every value of the variable."], isComplete: true) }
             excluded = uniqueRoots(excluded + (try polynomialRoots(form.denominator, interval: interval, tolerance: tolerance)), tolerance: tolerance)
             if form.numerator.isZero {
@@ -201,11 +224,8 @@ extension MathEngine {
                     let root = try (-b).divided(by: Rational(2) * a)
                     if valid(root.doubleValue) { exact.append(root.description) }
                 } else if discriminant > 0 {
-                    let radical = sqrt(discriminant.doubleValue), q = -0.5 * (b.doubleValue + (b.numerator.isNegative ? -radical : radical))
-                    for sign in [-1.0, 1.0] {
-                        let useQ = (sign < 0) != b.numerator.isNegative
-                        let root = useQ ? q / a.doubleValue : c.doubleValue / q
-                        if valid(root) { exact.append("(-\(b.description) \(sign < 0 ? "-" : "+") sqrt(\(discriminant.description)))/(2*(\(a.description)))") }
+                    for pair in try quadraticRootValues(a: a, b: b, c: c) {
+                        if valid(pair.root) { exact.append("(-\(b.description) \(pair.sign < 0 ? "-" : "+") sqrt(\(discriminant.description)))/(2*(\(a.description)))") }
                     }
                     exact = Array(Set(exact)).sorted()
                 }
@@ -215,15 +235,20 @@ extension MathEngine {
         func f(_ x: Double) -> Double? { try? evaluateReal(residual, variables: [variable: x]) }
         let count = 2048, width = interval.upperBound - interval.lowerBound
         var roots: [Double] = [], previous: (Double, Double)?, beforePrevious: (Double, Double)?
+        var unresolvedZeroRegion = false
         for index in 0...count {
             let x = interval.lowerBound + width * Double(index) / Double(count)
             guard let y = f(x), y.isFinite else { previous = nil; beforePrevious = nil; continue }
             if y == 0 && valid(x) { roots.append(x) }
             if let previous {
+                if previous.1 == 0 && y == 0, f(previous.0 + (x - previous.0) / 2) == 0 { unresolvedZeroRegion = true }
                 if previous.1.sign != y.sign, let root = bisect(lower: previous.0, upper: x, tolerance: tolerance, function: f), valid(root) { roots.append(root) }
                 if let beforePrevious, abs(previous.1) < abs(beforePrevious.1), abs(previous.1) < abs(y), let root = newton(initial: previous.0, interval: interval, tolerance: tolerance, function: f), valid(root) { roots.append(root) }
             }
             beforePrevious = previous; previous = (x, y)
+        }
+        if unresolvedZeroRegion {
+            return EquationSolution(status: .undetermined, roots: [], excludedPoints: excluded, method: "numerical zero-region detection", notes: ["The residual vanishes at neighboring sample points. This may indicate a continuum of solutions, an identity, or numerical cancellation; a finite solution list is not established."], isComplete: false)
         }
         roots = uniqueRoots(roots.filter(valid), tolerance: tolerance)
         return EquationSolution(status: roots.isEmpty ? .undetermined : .finite, roots: roots, excludedPoints: excluded, method: "sampled brackets and safeguarded Newton with original-domain validation", notes: ["The search is limited to the requested interval; completeness is not established.", roots.isEmpty ? "No root was confirmed. This does not prove that no solution exists." : "Every returned root was checked in the original equation."], isComplete: false)
@@ -261,24 +286,17 @@ extension MathEngine {
     }
     private func polynomialRoots(_ polynomial: Polynomial, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
         if polynomial.degree == 0 { return [] }
-        let coefficients = polynomial.coefficients.map(\.doubleValue)
-        guard coefficients.allSatisfy(\.isFinite), coefficients.last != 0 else { throw MathError.resourceLimit("Polynomial coefficients cannot be represented reliably in binary64") }
         if polynomial.degree == 1 {
-            let root = -coefficients[0] / coefficients[1]
-            return root.isFinite && interval.contains(root) ? [root] : []
+            let exact = try (-polynomial.coefficients[0]).divided(by: polynomial.coefficients[1])
+            let root = try representableRoot(exact)
+            return interval.contains(root) ? [root] : []
         }
         if polynomial.degree == 2 {
             let a = polynomial.coefficients[2], b = polynomial.coefficients[1], c = polynomial.coefficients[0]
-            let discriminant = b * b - Rational(4) * a * c
-            if discriminant < 0 { return [] }
-            if discriminant.isZero { let root = -b.doubleValue / (2 * a.doubleValue); return interval.contains(root) ? [root] : [] }
-            let radical = sqrt(discriminant.doubleValue)
-            guard radical.isFinite else { throw MathError.resourceLimit("Quadratic discriminant exceeds binary64 range") }
-            let q = -0.5 * (b.doubleValue + (b.numerator.isNegative ? -radical : radical))
-            // A positive exact discriminant establishes two distinct roots even
-            // when their separation is below an absolute numerical tolerance.
-            return [q / a.doubleValue, c.doubleValue / q].filter { $0.isFinite && interval.contains($0) }.sorted()
+            return try quadraticRootValues(a: a, b: b, c: c).map(\.root).filter { interval.contains($0) }.sorted()
         }
+        let coefficients = polynomial.coefficients.map(\.doubleValue)
+        guard coefficients.allSatisfy(\.isFinite), zip(coefficients, polynomial.coefficients).allSatisfy({ $0.0 != 0 || $0.1.isZero }) else { throw MathError.resourceLimit("Polynomial coefficients cannot be represented reliably in binary64") }
         let repeated = try Polynomial.gcd(polynomial, polynomial.derivative)
         if repeated.degree > 0 {
             let quotient = try polynomial.divided(by: repeated).quotient
@@ -306,6 +324,28 @@ private func uniqueRoots(_ values: [Double], tolerance: Double) -> [Double] {
         result.append(value)
     }
     return result
+}
+
+private func representableRoot(_ value: Rational) throws -> Double {
+    let root = value.doubleValue
+    guard root.isFinite, root != 0 || value.isZero else { throw MathError.resourceLimit("A real root is outside binary64 range; retain the exact equation or use decimal arithmetic") }
+    return root
+}
+
+private func quadraticRootValues(a: Rational, b: Rational, c: Rational) throws -> [(root: Double, sign: Int)] {
+    let discriminant = b * b - Rational(4) * a * c
+    if discriminant < 0 { return [] }
+    if discriminant.isZero { return [(try representableRoot((-b).divided(by: Rational(2) * a)), 0)] }
+    let magnitude = max(a.numerator.isNegative ? -a : a, b.numerator.isNegative ? -b : b, c.numerator.isNegative ? -c : c)
+    let normalizedA = try a.divided(by: magnitude), normalizedB = try b.divided(by: magnitude), normalizedC = try c.divided(by: magnitude)
+    let normalizedDiscriminant = normalizedB * normalizedB - Rational(4) * normalizedA * normalizedC
+    let radical = try normalizedDiscriminant.squareRootApproximation()
+    let q = -0.5 * normalizedB.doubleValue - 0.5 * (b.numerator.isNegative ? -radical : radical)
+    guard q.isFinite, q != 0 else { throw MathError.resourceLimit("Quadratic roots exceed the supported binary64 representation") }
+    let exactQ = try Rational(decimal: String(q))
+    let first = try representableRoot(exactQ.divided(by: normalizedA))
+    let second = try representableRoot(normalizedC.divided(by: exactQ))
+    return [(first, b.numerator.isNegative ? 1 : -1), (second, b.numerator.isNegative ? -1 : 1)]
 }
 
 private func bisect(lower: Double, upper: Double, tolerance: Double, function: (Double) -> Double?) -> Double? {

@@ -106,6 +106,7 @@ struct WorkspaceView: View {
                         }
                     }
                     .tag(block.id)
+                    .draggable(block.id.uuidString)
                     .contextMenu {
                         Button("复制", systemImage: "plus.square.on.square") { duplicate(block.id) }
                         Button("删除", systemImage: "trash", role: .destructive) { remove(block.id) }
@@ -169,34 +170,77 @@ struct WorkspaceView: View {
                     Plot3DView(workspace: workspace)
                 }
             default:
-                ScrollViewReader { reader in
-                    ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 16) {
-                            if let diagnostics = evaluation?.diagnostics, !diagnostics.isEmpty {
-                                VStack(alignment: .leading, spacing: 5) {
-                                    ForEach(diagnostics, id: \.self) { Label($0, systemImage: "exclamationmark.triangle").font(.callout) }
-                                }.foregroundStyle(.orange)
-                            }
-                            ForEach(filteredBlocks) { block in
-                                card(block)
-                                    .id(block.id)
-                                    .onTapGesture { selectedID = block.id }
-                                    .overlay(alignment: .leading) {
-                                        if selectedID == block.id {
-                                            RoundedRectangle(cornerRadius: 2).fill(.tint).frame(width: 3).padding(.vertical, 12)
-                                        }
-                                    }
+                notebook
+            }
+        }
+    }
+
+    private var notebook: some View {
+        GeometryReader { geometry in
+            let columns = workspace.settings.notebookColumns ?? 1
+            let available = max(340, geometry.size.width - 44)
+            let width = columns == 1 ? min(1100, available) : max(340, (available - CGFloat(columns - 1) * 16) / CGFloat(columns))
+            ScrollViewReader { reader in
+                ScrollView([.horizontal, .vertical]) {
+                    VStack(alignment: .leading, spacing: 16) {
+                        if let diagnostics = evaluation?.diagnostics, !diagnostics.isEmpty {
+                            VStack(alignment: .leading, spacing: 5) {
+                                ForEach(diagnostics, id: \.self) { Label($0, systemImage: "exclamationmark.triangle").font(.callout) }
+                            }.foregroundStyle(.orange)
+                        }
+                        HStack(alignment: .top, spacing: 16) {
+                            ForEach(0..<columns, id: \.self) { column in
+                                notebookColumn(column, width: width, showHeader: columns > 1)
                             }
                         }
-                        .padding(22)
-                        .frame(maxWidth: 1100)
-                        .frame(maxWidth: .infinity)
                     }
-                    .onChange(of: selectedID) { _, id in
-                        if let id { withAnimation(.easeInOut(duration: 0.2)) { reader.scrollTo(id, anchor: .top) } }
-                    }
+                    .padding(22)
+                    .frame(minWidth: geometry.size.width, alignment: .top)
+                }
+                .onChange(of: selectedID) { _, id in
+                    if let id { withAnimation(.easeInOut(duration: 0.2)) { reader.scrollTo(id, anchor: .top) } }
                 }
             }
+        }
+    }
+
+    private func notebookColumn(_ column: Int, width: CGFloat, showHeader: Bool) -> some View {
+        LazyVStack(alignment: .leading, spacing: 16) {
+            if showHeader {
+                HStack {
+                    Text("第 \(column + 1) 栏").font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                    Menu {
+                        ForEach(BlockKind.allCases, id: \.rawValue) { kind in
+                            Button(kind.displayName, systemImage: kind.symbol) { insertBlock(kind, inColumn: column) }
+                        }
+                    } label: { Image(systemName: "plus") }.fixedSize().menuStyle(.borderlessButton)
+                    .accessibilityLabel("在第 \(column + 1) 栏插入内容")
+                }
+            }
+            ForEach(filteredBlocks.filter { ($0.column ?? 0) == column }) { block in
+                card(block)
+                    .id(block.id)
+                    .onTapGesture { selectedID = block.id }
+                    .overlay(alignment: .leading) {
+                        if selectedID == block.id {
+                            RoundedRectangle(cornerRadius: 2).fill(.tint).frame(width: 3).padding(.vertical, 12)
+                        }
+                    }
+            }
+        }
+        .frame(width: width)
+        .frame(minHeight: 160, alignment: .top)
+        .contentShape(Rectangle())
+        .dropDestination(for: String.self) { identifiers, _ in
+            let ids = Set(identifiers.compactMap(UUID.init(uuidString:)))
+            guard workspace.blocks.contains(where: { ids.contains($0.id) }) else { return false }
+            document.change("移动到第 \(column + 1) 栏", undoManager: undoManager) { workspace in
+                for index in workspace.blocks.indices where ids.contains(workspace.blocks[index].id) {
+                    workspace.blocks[index].column = column
+                }
+            }
+            return true
         }
     }
 
@@ -211,6 +255,22 @@ struct WorkspaceView: View {
             .frame(width: 240)
         }
         ToolbarItemGroup(placement: .primaryAction) {
+            Menu {
+                ForEach(1...4, id: \.self) { columns in
+                    Button {
+                        document.change("更改笔记分栏", undoManager: undoManager) { workspace in
+                            workspace.settings.notebookColumns = columns
+                            for index in workspace.blocks.indices {
+                                workspace.blocks[index].column = min(columns - 1, workspace.blocks[index].column ?? 0)
+                            }
+                        }
+                        presentation = "notebook"
+                    } label: {
+                        if (workspace.settings.notebookColumns ?? 1) == columns { Label("\(columns) 栏", systemImage: "checkmark") }
+                        else { Text("\(columns) 栏") }
+                    }
+                }
+            } label: { Label("笔记分栏", systemImage: "rectangle.split.3x1") }
             Menu {
                 ForEach(BlockKind.allCases, id: \.rawValue) { kind in
                     Button(kind.displayName, systemImage: kind.symbol) { insertBlock(kind) }
@@ -245,8 +305,12 @@ struct WorkspaceView: View {
     }
 
     private func insertBlock(_ kind: BlockKind) {
+        insertBlock(kind, inColumn: selectedBlock?.column ?? 0)
+    }
+
+    private func insertBlock(_ kind: BlockKind, inColumn column: Int) {
         let block = MathBlock(kind: kind, table: kind == .table ? TableData() : nil,
-                              slider: kind == .slider ? SliderConfiguration() : nil)
+                              slider: kind == .slider ? SliderConfiguration() : nil, column: column)
         document.change("插入\(kind.displayName)", undoManager: undoManager) { $0.blocks.append(block) }
         selectedID = block.id
         if kind == .plot2D { presentation = "2d" }
@@ -256,7 +320,7 @@ struct WorkspaceView: View {
     }
 
     private func insertExpression(_ source: String) {
-        let block = MathBlock(kind: .expression, source: source)
+        let block = MathBlock(kind: .expression, source: source, column: selectedBlock?.column ?? 0)
         document.change("插入表达式", undoManager: undoManager) { $0.blocks.append(block) }
         selectedID = block.id; presentation = "notebook"
     }
@@ -363,7 +427,11 @@ struct WorkspaceView: View {
                 }.value
                 switch result {
                 case .success(let imported):
-                    blocks.append(contentsOf: imported.blocks.map { block in var copy = block; copy.id = UUID(); return copy })
+                    blocks.append(contentsOf: imported.blocks.map { block in
+                        var copy = block; copy.id = UUID()
+                        copy.column = min(copy.column ?? 0, (workspace.settings.notebookColumns ?? 1) - 1)
+                        return copy
+                    })
                 case .failure(let error): failures.append("\(url.lastPathComponent)：\(error.localizedDescription)")
                 }
             }

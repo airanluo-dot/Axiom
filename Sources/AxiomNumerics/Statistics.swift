@@ -81,9 +81,24 @@ public enum Statistics {
         return result
     }
     public static func correlation(_ x: [Double], _ y: [Double]) throws -> Double {
-        let sx = try summary(x), sy = try summary(y)
-        guard let vx = sx.sampleVariance, let vy = sy.sampleVariance, vx > 0, vy > 0 else { throw NumericsError.invalidArgument("Correlation requires nonconstant samples with at least two observations.") }
-        return min(1, max(-1, try covariance(x, y) / sqrt(vx * vy)))
+        try validatePair(x, y)
+        guard x.count >= 2 else { throw NumericsError.invalidArgument("Correlation requires at least two paired observations.") }
+        func scaledOffsets(_ values: [Double]) -> [Double] {
+            let scale = values.map(abs).max() ?? 0, origin = values[0]
+            if scale == 0 { return Array(repeating: 0, count: values.count) }
+            return values.map { value in
+                let difference = value - origin
+                return difference.isFinite ? difference / scale : value / scale - origin / scale
+            }
+        }
+        let a = scaledOffsets(x), b = scaledOffsets(y)
+        let am = a.reduce(0, +) / Double(a.count), bm = b.reduce(0, +) / Double(b.count)
+        var aa = 0.0, bb = 0.0, ab = 0.0
+        for (u, v) in zip(a, b) { let du = u - am, dv = v - bm; aa += du * du; bb += dv * dv; ab += du * dv }
+        guard aa > 0, bb > 0 else { throw NumericsError.invalidArgument("Correlation requires two nonconstant samples.") }
+        let result = ab / sqrt(aa) / sqrt(bb)
+        guard result.isFinite else { throw NumericsError.nonFiniteResult }
+        return min(1, max(-1, result))
     }
     public static func spearmanCorrelation(_ x: [Double], _ y: [Double]) throws -> Double {
         try validatePair(x, y)
@@ -208,7 +223,7 @@ public enum Statistics {
     public static func twoProportionZTest(firstSuccesses: Int, firstTrials: Int, secondSuccesses: Int, secondTrials: Int, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
         try validateProportion(successes: firstSuccesses, trials: firstTrials); try validateProportion(successes: secondSuccesses, trials: secondTrials); try validateConfidence(confidence)
         let n1 = Double(firstTrials), n2 = Double(secondTrials), p1 = Double(firstSuccesses) / n1, p2 = Double(secondSuccesses) / n2
-        let pooled = Double(firstSuccesses + secondSuccesses) / (n1 + n2), se = sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))
+        let pooled = (Double(firstSuccesses) + Double(secondSuccesses)) / (n1 + n2), se = sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))
         guard se > 0 else { throw NumericsError.invalidArgument("The pooled proportion must be between zero and one.") }
         let estimate = p1 - p2, statistic = estimate / se
         let intervalSE = sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
@@ -218,7 +233,7 @@ public enum Statistics {
 
     public static func proportionInterval(successes: Int, trials: Int, confidence: Double = 0.95) throws -> ConfidenceInterval {
         try validateProportion(successes: successes, trials: trials); try validateConfidence(confidence)
-        let n = Double(trials), p = Double(successes) / n, z = try Distribution.normal(mean: 0, standardDeviation: 1).quantile((1 + confidence) / 2)
+        let n = Double(trials), p = Double(successes) / n, z = try -Distribution.normal(mean: 0, standardDeviation: 1).quantile((1 - confidence) / 2)
         let denominator = 1 + z * z / n, center = (p + z * z / (2 * n)) / denominator
         let radius = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denominator
         return ConfidenceInterval(lower: max(0, center - radius), upper: min(1, center + radius), confidence: confidence, method: "Wilson score interval")
@@ -240,11 +255,11 @@ public enum Statistics {
         guard matrix.rowCount >= 2, matrix.columnCount >= 2, counts.joined().allSatisfy({ $0 >= 0 }) else { throw NumericsError.invalidArgument("Independence testing requires a nonnegative contingency table with at least two rows and columns.") }
         let rowTotals = counts.map { $0.reduce(0, +) }, total = rowTotals.reduce(0, +)
         let columnTotals = (0..<matrix.columnCount).map { column in counts.reduce(0) { $0 + $1[column] } }
-        guard total > 0, rowTotals.allSatisfy({ $0 > 0 }), columnTotals.allSatisfy({ $0 > 0 }) else { throw NumericsError.invalidArgument("Contingency table row and column totals must be positive.") }
+        guard total > 0, total.isFinite, rowTotals.allSatisfy({ $0 > 0 && $0.isFinite }), columnTotals.allSatisfy({ $0 > 0 && $0.isFinite }) else { throw NumericsError.invalidArgument("Contingency table row and column totals must be finite and positive.") }
         var statistic = 0.0
         for i in 0..<matrix.rowCount { for j in 0..<matrix.columnCount {
-            let expected = rowTotals[i] * columnTotals[j] / total
-            statistic += pow(counts[i][j] - expected, 2) / expected
+            let expected = rowTotals[i] * (columnTotals[j] / total)
+            statistic += pow((counts[i][j] - expected) / sqrt(expected), 2)
         } }
         let df = Double((matrix.rowCount - 1) * (matrix.columnCount - 1))
         return HypothesisTestResult(statistic: statistic, pValue: try SpecialFunctions.regularizedGammaQ(df / 2, statistic / 2), degreesOfFreedom: df, standardError: nil, alternative: .greater, estimate: nil, nullValue: nil, confidenceInterval: nil, method: "Pearson chi-square independence test; no continuity correction; asymptotic")
@@ -287,8 +302,10 @@ public enum Statistics {
         }
     }
     private static func symmetricInterval(estimate: Double, standardError: Double, distribution: Distribution, confidence: Double, method: String) throws -> ConfidenceInterval {
-        let critical = try distribution.quantile((1 + confidence) / 2)
-        return ConfidenceInterval(lower: estimate - critical * standardError, upper: estimate + critical * standardError, confidence: confidence, method: method + "; two-sided")
+        let critical = try -distribution.quantile((1 - confidence) / 2)
+        let lower = estimate - critical * standardError, upper = estimate + critical * standardError
+        guard lower.isFinite, upper.isFinite else { throw NumericsError.nonFiniteResult }
+        return ConfidenceInterval(lower: lower, upper: upper, confidence: confidence, method: method + "; two-sided")
     }
     private static func regressionResult(coefficients: [Double], predicted: [Double], observed: [Double], iterations: Int, converged: Bool, method: String) throws -> RegressionResult {
         let residuals = zip(observed, predicted).map { $0.0 - $0.1 }, squared = residuals.reduce(0) { $0 + $1 * $1 }

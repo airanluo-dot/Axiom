@@ -6,9 +6,33 @@ import AxiomDocument
 
 extension AutomationService {
     func workspace(_ a: [String: JSONValue]) throws -> WorkspaceDocument {
-        if let value = a["document"] { return try value.decode(WorkspaceDocument.self).validated() }
-        var document = WorkspaceDocument(variables: try a.variables())
-        document.settings.angleMode = try a.string("angleMode", default: "radians")
+        var document = try a["document"]?.decode(WorkspaceDocument.self).validated() ?? WorkspaceDocument()
+        let variables = try a.variables()
+        document.variables.merge(variables) { _, new in new }
+        document.blocks.removeAll { block in
+            guard let definition = WorkspaceEvaluator.definition(block), definition.parameters == nil else { return false }
+            return variables[definition.name] != nil
+        }
+        for index in document.blocks.indices {
+            if let slider = document.blocks[index].slider, let value = variables[slider.variable] { document.blocks[index].slider?.value = value }
+        }
+        if a["angleMode"] != nil { document.settings.angleMode = try a.string("angleMode") }
+        var functions: [UserFunctionSource] = []
+        if let input = a["functions"] {
+            guard let array = input.arrayValue else { throw AutomationError.invalidArgument("functions must be an array") }
+            functions += try array.map { try $0.decode(UserFunctionSource.self) }
+        }
+        if let input = a["plugins"] {
+            guard let array = input.arrayValue else { throw AutomationError.invalidArgument("plugins must be an array") }
+            for plugin in array { functions += try plugin.decode(FunctionPluginManifest.self).validatedFunctions() }
+        }
+        let names = Set(functions.map(\.name))
+        guard names.count == functions.count else { throw AutomationError.invalidArgument("Duplicate supplied function definition") }
+        document.blocks.removeAll { block in
+            guard let definition = WorkspaceEvaluator.definition(block), definition.parameters != nil else { return false }
+            return names.contains(definition.name)
+        }
+        document.blocks += functions.map { MathBlock(source: "\($0.name)(\($0.parameters.joined(separator: ",")))=\($0.expression)") }
         return try document.validated()
     }
     func bounds2D(_ a: [String: JSONValue]) throws -> PlotBounds2D {
@@ -24,22 +48,22 @@ extension AutomationService {
         let relation = WorkspacePlotter.relation(expression)
         let isInequality = relation.map { ["<", "<=", ">", ">="].contains($0.op) } ?? false
         if isInequality {
-            return .object(["kind": .string("region"), "strict": .bool(relation?.op == "<" || relation?.op == ">"), "region": try .from(WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 96, range: 8...512))), "bounds": try .from(bounds)])
+            return .object(["kind": .string("region"), "strict": .bool(relation?.op == "<" || relation?.op == ">"), "region": try .from(WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 96, range: 8...512), mathModules: mathModules)), "bounds": try .from(bounds)])
         }
-        let curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: a.integer("samples", default: 256, range: 16...8192))
+        let curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: a.integer("samples", default: 256, range: 16...8192), mathModules: mathModules)
         return .object(["kind": .string("curve"), "curve": try .from(curve), "bounds": try .from(bounds)])
     }
     func plot3DOperation(_ a: [String: JSONValue]) throws -> JSONValue {
         let document = try workspace(a), expression = try a.string("expression"), bounds = try bounds3D(a)
         let kind = try a.string("kind", default: "surface")
-        if kind == "curve" { return .object(["kind": .string(kind), "curve": try .from(WorkspacePlotter.curve3D(source: expression, document: document, range: interval(a, defaultLower: 0, defaultUpper: 2 * .pi), samples: a.integer("samples", default: 512, range: 2...8192)))]) }
-        if kind == "region" { return .object(["kind": .string(kind), "region": try .from(WorkspacePlotter.region3D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 24, range: 4...64)))]) }
+        if kind == "curve" { return .object(["kind": .string(kind), "curve": try .from(WorkspacePlotter.curve3D(source: expression, document: document, range: interval(a, defaultLower: 0, defaultUpper: 2 * .pi), samples: a.integer("samples", default: 512, range: 2...8192), mathModules: mathModules))]) }
+        if kind == "region" { return .object(["kind": .string(kind), "region": try .from(WorkspacePlotter.region3D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 24, range: 4...64), mathModules: mathModules))]) }
         if ["tangent", "section", "revolution"].contains(kind) {
-            let (engine, variables) = try WorkspaceEvaluator.makeEngine(document)
+            let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
             let residual = WorkspacePlotter.relation(expression).map(WorkspacePlotter.residual) ?? expression
             let parsed = try engine.parse(kind == "revolution" ? expression : residual)
             let evaluate: (Double, Double, Double) throws -> Double = { x, y, z in
-                var v = variables; v["x"] = x; v["y"] = y; v["z"] = z; return try engine.evaluateReal(parsed, variables: v)
+                var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; v["z"] = z; return try engine.evaluateReal(parsed, variables: v)
             }
             switch kind {
             case "tangent":
@@ -55,7 +79,7 @@ extension AutomationService {
             }
         }
         guard ["surface", "implicit", "parametric"].contains(kind) else { throw AutomationError.invalidArgument("Unknown 3D plot kind") }
-        return .object(["kind": .string("mesh"), "mesh": try .from(WorkspacePlotter.mesh3D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 40, range: 4...128)))])
+        return .object(["kind": .string("mesh"), "mesh": try .from(WorkspacePlotter.mesh3D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 40, range: 4...128), mathModules: mathModules))])
     }
     func geometryOperation(_ a: [String: JSONValue]) throws -> JSONValue {
         let op = try a.string("op", default: "evaluate")

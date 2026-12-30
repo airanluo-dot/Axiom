@@ -82,10 +82,13 @@ public struct DocumentHistory: Sendable {
     public init(_ document: WorkspaceDocument) { current = document }
     public var canUndo: Bool { !past.isEmpty }
     public var canRedo: Bool { !future.isEmpty }
-    public mutating func replace(with document: WorkspaceDocument) {
-        guard document != current else { return }; past.append(current); future.removeAll(); current = document
+    public mutating func replace(with document: WorkspaceDocument, recordUndo: Bool = true) {
+        guard document != current else { return }
+        if recordUndo { past.append(current) }
+        future.removeAll(); current = document
     }
-    public mutating func undo() { guard let previous = past.popLast() else { return }; future.append(current); current = previous }
-    public mutating func redo() { guard let next = future.popLast() else { return }; past.append(current); current = next }
+    public mutating func undo(renewRevision: Bool = false) { guard let previous = past.popLast() else { return }; future.append(current); current = previous; if renewRevision { current.revision = UUID() } }
+    public mutating func redo(renewRevision: Bool = false) { guard let next = future.popLast() else { return }; past.append(current); current = next; if renewRevision { current.revision = UUID() } }
+    public mutating func acknowledgeSave(revision: UUID) { current.revision = revision }
 }
 

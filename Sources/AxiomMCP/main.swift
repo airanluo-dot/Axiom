@@ -19,7 +19,7 @@ if !arguments.isEmpty {
     }
     root = URL(fileURLWithPath: arguments[1], isDirectory: true)
 }
-var connection = MCPConnection(service: AutomationService(rootURL: root))
+var connection = MCPConnection(service: AutomationService(rootURL: root, sessions: WorkspaceSessionRegistry()))
 while let line = readLine() {
     let response: JSONValue?
     do { response = connection.handle(try JSONDecoder().decode(JSONValue.self, from: Data(line.utf8))) }

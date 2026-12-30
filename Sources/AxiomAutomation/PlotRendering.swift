@@ -1,6 +1,8 @@
 import Foundation
+import AxiomMath
 import AxiomDocument
 import AxiomPlot
+import AxiomGeometry
 #if os(macOS)
 import CoreGraphics
 import CoreText
@@ -9,70 +11,115 @@ import UniformTypeIdentifiers
 #endif
 
 public enum PlotRendering {
-    public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900) throws -> String {
+    public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900, style: BlockStyle = .init(), mathModules: [any MathFunctionModule] = []) throws -> String {
         try bounds.validate()
-        guard width >= 100, height >= 100 else { throw AutomationError.invalidArgument("Export dimensions must be at least 100 pixels") }
+        guard (100...16_384).contains(width), (100...16_384).contains(height) else { throw AutomationError.invalidArgument("Export dimensions must be 100...16384 pixels") }
+        let color = try RenderColor(style)
         let w = Double(width), h = Double(height)
-        func point(_ p: Point2D) -> String { "\((p.x - bounds.xMin) / (bounds.xMax - bounds.xMin) * w),\((bounds.yMax - p.y) / (bounds.yMax - bounds.yMin) * h)" }
+        func point(_ p: Point2D) throws -> String {
+            let n = try normalized(p, bounds: bounds)
+            return "\(n.x * w),\((1 - n.y) * h)"
+        }
         let relation = WorkspacePlotter.relation(expression)
         let inequality = relation.map { ["<", "<=", ">", ">="].contains($0.op) } ?? false
         var content = "<rect width=\"100%\" height=\"100%\" fill=\"white\"/>"
-        if bounds.xMin <= 0 && bounds.xMax >= 0 { content += "<line x1=\"\(-bounds.xMin / (bounds.xMax - bounds.xMin) * w)\" y1=\"0\" x2=\"\(-bounds.xMin / (bounds.xMax - bounds.xMin) * w)\" y2=\"\(h)\" stroke=\"#8e8e93\"/>" }
-        if bounds.yMin <= 0 && bounds.yMax >= 0 { content += "<line x1=\"0\" y1=\"\(bounds.yMax / (bounds.yMax - bounds.yMin) * h)\" x2=\"\(w)\" y2=\"\(bounds.yMax / (bounds.yMax - bounds.yMin) * h)\" stroke=\"#8e8e93\"/>" }
+        if bounds.xMin <= 0 && bounds.xMax >= 0 {
+            let x = try normalized(Point2D(x: 0, y: bounds.yMin), bounds: bounds).x * w
+            content += "<line x1=\"\(x)\" y1=\"0\" x2=\"\(x)\" y2=\"\(h)\" stroke=\"#8e8e93\"/>"
+        }
+        if bounds.yMin <= 0 && bounds.yMax >= 0 {
+            let y = (1 - (try normalized(Point2D(x: bounds.xMin, y: 0), bounds: bounds)).y) * h
+            content += "<line x1=\"0\" y1=\"\(y)\" x2=\"\(w)\" y2=\"\(y)\" stroke=\"#8e8e93\"/>"
+        }
         let curve: Curve2D
         if inequality {
-            let region = try WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds)
+            let region = try WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds, mathModules: mathModules)
             curve = region.boundary
-            content += region.polygons.map { "<polygon points=\"" + $0.map(point).joined(separator: " ") + "\" fill=\"#0a84ff\" fill-opacity=\"0.18\"/>" }.joined()
-        } else { curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: 1024) }
+            for polygon in region.polygons { content += "<polygon points=\"" + (try polygon.map(point)).joined(separator: " ") + "\" fill=\"\(color.hex)\" fill-opacity=\"\(0.18 * color.alpha)\"/>" }
+        } else { curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules) }
         let dash = relation?.op == "<" || relation?.op == ">" ? " stroke-dasharray=\"7 5\"" : ""
-        content += curve.segments.map { "<polyline points=\"" + $0.map(point).joined(separator: " ") + "\" fill=\"none\" stroke=\"#0a84ff\" stroke-width=\"2\"\(dash)/>" }.joined()
-        return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(width)\" height=\"\(height)\" viewBox=\"0 0 \(width) \(height)\" role=\"img\"><title>\(MathMarkup.escapeXML(expression))</title><desc>Axiom rendered graph; editable source remains in the .axiom document.</desc><defs><clipPath id=\"viewport\"><rect width=\"\(width)\" height=\"\(height)\"/></clipPath></defs><g clip-path=\"url(#viewport)\">\(content)</g></svg>"
+        for segment in try clipped(curve, bounds: bounds).segments where !segment.isEmpty {
+            if let first = segment.first, segment.allSatisfy({ $0 == first }) {
+                let p = try normalized(first, bounds: bounds)
+                content += "<circle cx=\"\(p.x * w)\" cy=\"\((1 - p.y) * h)\" r=\"\(max(3, style.lineWidth * 1.8))\" fill=\"\(color.hex)\" fill-opacity=\"\(color.alpha)\"/>"
+            } else {
+                content += "<polyline points=\"" + (try segment.map(point)).joined(separator: " ") + "\" fill=\"none\" stroke=\"\(color.hex)\" stroke-width=\"\(style.lineWidth)\" stroke-opacity=\"\(color.alpha)\"\(dash)/>"
+            }
+        }
+        return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(width)\" height=\"\(height)\" viewBox=\"0 0 \(width) \(height)\" role=\"img\"><title>\(MathMarkup.escapeXML(expression))</title><desc>Axiom sampled graph; editable source and viewport remain in the .axiom document. Finite sampling is an approximation.</desc><defs><clipPath id=\"viewport\"><rect width=\"\(width)\" height=\"\(height)\"/></clipPath></defs><g clip-path=\"url(#viewport)\">\(content)</g></svg>"
     }
 
-    public static func rasterOrPDF(format: String, document: WorkspaceDocument, expression: String?, bounds: PlotBounds2D) throws -> Data {
+    public static func rasterOrPDF(format: String, document: WorkspaceDocument, expression: String?, bounds: PlotBounds2D, blockID: UUID? = nil, mathModules: [any MathFunctionModule] = []) throws -> Data {
+        guard format == "pdf" || format == "png" else { throw AutomationError.invalidArgument("Native rendering format must be png or pdf") }
+        _ = try document.validated(); try bounds.validate()
+        let selected = blockID.flatMap { id in document.blocks.first { $0.id == id } }
+        guard blockID == nil || selected != nil else { throw AutomationError.invalidArgument("Selected render block does not exist") }
         #if os(macOS)
         let width = 1200, height = 900
-        let output = NSMutableData()
-        let context: CGContext
+        let output = NSMutableData(), context: CGContext
         if format == "pdf" {
-            var mediaBox = CGRect(x: 0, y: 0, width: width, height: height)
-            guard let consumer = CGDataConsumer(data: output), let c = CGContext(consumer: consumer, mediaBox: &mediaBox, nil) else { throw AutomationError.invalidArgument("Cannot create PDF context") }
+            var mediaBox = CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height))
+            guard let consumer = CGDataConsumer(data: output as CFMutableData), let c = CGContext(consumer: consumer, mediaBox: &mediaBox, nil) else { throw AutomationError.invalidArgument("Cannot create PDF context") }
             context = c; context.beginPDFPage(nil)
         } else {
             guard let c = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { throw AutomationError.invalidArgument("Cannot create image context") }
             context = c
         }
-        let page = CGRect(x: 0, y: 0, width: width, height: height)
-        context.setFillColor(CGColor(gray: 1, alpha: 1)); context.fill(page)
-        drawText(document.title, in: context, at: CGPoint(x: 48, y: 844), size: 26)
-        if let source = expression ?? document.blocks.first(where: { $0.kind == .plot2D })?.source {
-            drawText(source, in: context, at: CGPoint(x: 48, y: 802), size: 18)
-            try drawGraph(source, document: document, bounds: bounds, context: context, frame: CGRect(x: 60, y: 70, width: 1080, height: 690))
+        let layout = PageLayout(context: context, isPDF: format == "pdf", page: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
+        try layout.text(document.title, size: 26)
+        layout.y -= 12
+        if let expression {
+            try layout.text(expression, size: 18)
+            let style = selected?.style ?? document.blocks.first(where: { $0.source == expression && [.expression, .plot2D].contains($0.kind) })?.style ?? .init()
+            let frame = try layout.frame(height: 600)
+            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules)
         } else {
-            var y = 800.0
-            for block in document.blocks {
-                let lines: [String]
-                if let table = block.table { lines = [table.columns.joined(separator: "   │   ")] + table.rows.map { $0.joined(separator: "   │   ") } }
-                else { lines = (block.title.isEmpty ? "" : block.title + "\n").appending(block.source).components(separatedBy: .newlines) }
-                for line in lines {
-                    if y < 60 {
-                        if format == "pdf" { context.endPDFPage(); context.beginPDFPage(nil); context.setFillColor(CGColor(gray: 1, alpha: 1)); context.fill(page); y = 830 }
-                        else { throw AutomationError.invalidArgument("Document is too long for one PNG. Export PDF or a selected graph.") }
+            for block in selected.map({ [$0] }) ?? document.blocks {
+                if !block.title.isEmpty { try layout.text(block.title, size: 20) }
+                if !block.enabled { try layout.text("[disabled]", size: 12) }
+                switch block.kind {
+                case .table:
+                    guard let table = block.table else { throw AutomationError.invalidArgument("A table block has no table data") }
+                    if table.columns.isEmpty { try layout.text("[empty table]", size: 16) }
+                    else {
+                        try layout.text(table.columns.joined(separator: "  │  "), size: 17)
+                        for (index, row) in table.rows.enumerated() {
+                            // Repeated column names keep wrapped and multipage rows unambiguous.
+                            let values = zip(table.columns, row).map { "\($0.0): \($0.1)" }.joined(separator: "  │  ")
+                            try layout.text("\(index + 1). " + values, size: 16)
+                        }
                     }
-                    drawText(line, in: context, at: CGPoint(x: 48, y: y), size: 18); y -= 28
+                case .plot2D:
+                    try layout.text(block.source, size: 17)
+                    let frame = try layout.frame(height: 430)
+                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules)
+                case .plot3D:
+                    try layout.text(block.source + "  [default isometric view]", size: 17)
+                    let frame = try layout.frame(height: 430)
+                    try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules)
+                case .geometry:
+                    let geometry = try JSONDecoder().decode(GeometryDocument.self, from: Data(block.source.utf8))
+                    let frame = try layout.frame(height: 430)
+                    try drawGeometry(geometry, bounds: bounds, style: block.style, context: context, frame: frame)
+                case .image:
+                    if !block.source.isEmpty { try layout.text(block.source, size: 16) }
+                    guard let asset = block.asset else { throw AutomationError.invalidArgument("An image block has no embedded asset") }
+                    try layout.text(asset.name, size: 14)
+                    try drawAsset(asset, layout: layout)
+                case .slider:
+                    guard let slider = block.slider else { throw AutomationError.invalidArgument("A slider block has no configuration") }
+                    try layout.text("\(slider.variable) = \(slider.value), range [\(slider.minimum), \(slider.maximum)], step \(slider.step), period \(slider.period) s", size: 17)
+                    if !block.source.isEmpty { try layout.text(block.source, size: 16) }
+                case .action:
+                    try layout.text(block.source, size: 17)
+                    if let interval = block.timerInterval { try layout.text("Timer interval: \(interval) s", size: 14) }
+                case .expression, .note: try layout.text(block.source, size: 18)
                 }
-                if let asset = block.asset, let source = CGImageSourceCreateWithData(asset.data as CFData, nil), let image = CGImageSourceCreateImageAtIndex(source, 0, nil) {
-                    let renderedHeight = min(260, Double(image.height) * 1000 / Double(image.width))
-                    if y - renderedHeight < 60 && format == "pdf" { context.endPDFPage(); context.beginPDFPage(nil); y = 830 }
-                    if y - renderedHeight < 60 { throw AutomationError.invalidArgument("Image does not fit this PNG page") }
-                    context.draw(image, in: CGRect(x: 48, y: y - renderedHeight, width: renderedHeight * Double(image.width) / Double(image.height), height: renderedHeight)); y -= renderedHeight + 20
-                }
-                y -= 16
+                layout.y -= 18
             }
         }
         if format == "pdf" { context.endPDFPage(); context.closePDF(); return output as Data }
-        guard let image = context.makeImage(), let destination = CGImageDestinationCreateWithData(output, UTType.png.identifier as CFString, 1, nil) else { throw AutomationError.invalidArgument("Cannot encode PNG") }
+        guard let image = context.makeImage(), let destination = CGImageDestinationCreateWithData(output as CFMutableData, UTType.png.identifier as CFString, 1, nil) else { throw AutomationError.invalidArgument("Cannot encode PNG") }
         CGImageDestinationAddImage(destination, image, nil)
         guard CGImageDestinationFinalize(destination) else { throw AutomationError.invalidArgument("PNG encoding failed") }
         return output as Data
@@ -81,29 +128,270 @@ public enum PlotRendering {
         #endif
     }
 
-    #if os(macOS)
-    private static func drawText(_ text: String, in context: CGContext, at point: CGPoint, size: CGFloat) {
-        let font = CTFontCreateUIFontForLanguage(.system, size, "zh-Hans" as CFString)!
-        let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
-        let line = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, text as CFString, attributes))
-        context.textPosition = point; CTLineDraw(line, context)
+    /// Division before subtraction avoids overflow for finite points far from the viewport.
+    private static func normalized(_ point: Point2D, bounds: PlotBounds2D) throws -> Point2D {
+        func coordinate(_ value: Double, lower: Double, upper: Double) -> Double {
+            let span = upper - lower, difference = value - lower
+            return difference.isFinite ? difference / span : value / span - lower / span
+        }
+        let mapped = Point2D(x: coordinate(point.x, lower: bounds.xMin, upper: bounds.xMax), y: coordinate(point.y, lower: bounds.yMin, upper: bounds.yMax))
+        guard mapped.isFinite, abs(mapped.x) <= 1e12, abs(mapped.y) <= 1e12 else { throw AutomationError.invalidArgument("Graph coordinates exceed this viewport's rendering range. Adjust the bounds; original numerical data has not been truncated.") }
+        return mapped
     }
-    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, context: CGContext, frame: CGRect) throws {
-        func map(_ p: Point2D) -> CGPoint { CGPoint(x: frame.minX + (p.x - bounds.xMin) / (bounds.xMax - bounds.xMin) * frame.width, y: frame.minY + (p.y - bounds.yMin) / (bounds.yMax - bounds.yMin) * frame.height) }
-        context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
+
+    /// Clips each line segment before mapping to pixels, retaining true path breaks.
+    /// Far-offscreen samples such as x^100 must not overflow a rendering transform.
+    private static func clipped(_ curve: Curve2D, bounds: PlotBounds2D) throws -> Curve2D {
+        func code(_ p: Point2D) -> Int {
+            (p.x < bounds.xMin ? 1 : 0) | (p.x > bounds.xMax ? 2 : 0) | (p.y < bounds.yMin ? 4 : 0) | (p.y > bounds.yMax ? 8 : 0)
+        }
+        func crossing(_ a: Double, _ b: Double, at value: Double) throws -> Double {
+            let scale = max(abs(a), max(abs(b), abs(value)))
+            guard scale > 0, scale.isFinite else { throw AutomationError.invalidArgument("Invalid graph segment coordinates") }
+            let denominator = b / scale - a / scale
+            guard denominator != 0 else { throw AutomationError.invalidArgument("Graph clipping exceeds floating-point resolution") }
+            return min(1, max(0, (value / scale - a / scale) / denominator))
+        }
+        func edge(_ first: Point2D, _ last: Point2D) throws -> [Point2D]? {
+            guard first.isFinite, last.isFinite else { throw AutomationError.invalidArgument("A sampled graph contains nonfinite coordinates") }
+            var a = first, b = last
+            for _ in 0..<12 {
+                let ca = code(a), cb = code(b)
+                if (ca | cb) == 0 { return [a,b] }
+                if (ca & cb) != 0 { return nil }
+                let outside = ca != 0 ? ca : cb
+                let result: Point2D
+                if (outside & 12) != 0 {
+                    let y = (outside & 8) != 0 ? bounds.yMax : bounds.yMin, t = try crossing(a.y, b.y, at: y)
+                    result = Point2D(x: a.x * (1 - t) + b.x * t, y: y)
+                } else {
+                    let x = (outside & 2) != 0 ? bounds.xMax : bounds.xMin, t = try crossing(a.x, b.x, at: x)
+                    result = Point2D(x: x, y: a.y * (1 - t) + b.y * t)
+                }
+                guard result.isFinite else { throw AutomationError.invalidArgument("Graph clipping overflowed") }
+                if outside == ca { a = result } else { b = result }
+            }
+            throw AutomationError.invalidArgument("Graph clipping did not converge at the requested viewport precision")
+        }
+        var segments: [[Point2D]] = []
+        for segment in curve.segments {
+            if segment.count == 1, let p = segment.first, code(p) == 0 { segments.append([p]); continue }
+            guard segment.count > 1 else { continue }
+            var current: [Point2D] = []
+            for index in 1..<segment.count {
+                if let pair = try edge(segment[index - 1], segment[index]) {
+                    if current.last == pair[0] { current.append(pair[1]) }
+                    else { if !current.isEmpty { segments.append(current) }; current = pair }
+                } else if !current.isEmpty { segments.append(current); current = [] }
+            }
+            if !current.isEmpty { segments.append(current) }
+        }
+        return Curve2D(segments: segments, evaluationCount: curve.evaluationCount, warnings: curve.warnings)
+    }
+
+    private struct RenderColor {
+        let red: Double, green: Double, blue: Double, alpha: Double
+        let hex: String
+        init(_ style: BlockStyle) throws {
+            var text = style.color
+            guard text.first == "#" else { throw AutomationError.invalidArgument("Render colors must be #RGB, #RRGGBB or #RRGGBBAA") }
+            text.removeFirst()
+            if text.count == 3 { text = text.map { String(repeating: String($0), count: 2) }.joined() }
+            guard [6, 8].contains(text.count), let encoded = UInt32(text, radix: 16), style.lineWidth.isFinite, style.lineWidth > 0, style.opacity.isFinite, (0...1).contains(style.opacity) else { throw AutomationError.invalidArgument("Invalid render color, width or opacity") }
+            let rgb = text.count == 8 ? encoded >> 8 : encoded
+            red = Double((rgb >> 16) & 255) / 255; green = Double((rgb >> 8) & 255) / 255; blue = Double(rgb & 255) / 255
+            alpha = style.opacity * (text.count == 8 ? Double(encoded & 255) / 255 : 1)
+            hex = String(format: "#%06X", rgb)
+        }
+        #if os(macOS)
+        func cgColor(alphaMultiplier: Double = 1) -> CGColor { CGColor(red: red, green: green, blue: blue, alpha: alpha * alphaMultiplier) }
+        #endif
+    }
+
+    #if os(macOS)
+    private final class PageLayout {
+        let context: CGContext, isPDF: Bool, page: CGRect
+        var y: CGFloat
+        var contentWidth: CGFloat { page.width - 96 }
+        init(context: CGContext, isPDF: Bool, page: CGRect) {
+            self.context = context; self.isPDF = isPDF; self.page = page; y = page.maxY - 48
+            whitePage()
+        }
+        func whitePage() { context.setFillColor(CGColor(gray: 1, alpha: 1)); context.fill(page) }
+        func ensureSpace(_ height: CGFloat) throws {
+            guard height.isFinite, height > 0, height <= page.height - 96 else { throw AutomationError.invalidArgument("Rendered item does not fit a page") }
+            if y - height < 48 {
+                guard isPDF else { throw AutomationError.invalidArgument("The entire document does not fit one PNG. Export PDF for multiple pages, or select a single block/graph.") }
+                context.endPDFPage(); context.beginPDFPage(nil); whitePage(); y = page.maxY - 48
+            }
+        }
+        func frame(height: CGFloat) throws -> CGRect {
+            try ensureSpace(height)
+            y -= height
+            let frame = CGRect(x: 48, y: y, width: contentWidth, height: height)
+            y -= 12
+            return frame
+        }
+        func text(_ text: String, size: CGFloat) throws {
+            let font = CTFontCreateUIFontForLanguage(.system, size, nil) ?? CTFontCreateWithName("Helvetica" as CFString, size, nil)
+            let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
+            let normalized = text.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+            let attributed = CFAttributedStringCreate(nil, normalized as CFString, attributes)!
+            let typesetter = CTTypesetterCreateWithAttributedString(attributed), length = CFAttributedStringGetLength(attributed)
+            let lineHeight = max(size * 1.45, CTFontGetAscent(font) + CTFontGetDescent(font) + CTFontGetLeading(font) + 3)
+            var start = 0
+            while start < length {
+                var count = CTTypesetterSuggestLineBreak(typesetter, start, Double(contentWidth))
+                if count == 0 { count = CTTypesetterSuggestClusterBreak(typesetter, start, Double(contentWidth)) }
+                guard count > 0 else { throw AutomationError.invalidArgument("A text cluster exceeds the printable page width") }
+                try ensureSpace(lineHeight)
+                let line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
+                context.textMatrix = .identity; context.textPosition = CGPoint(x: 48, y: y - CTFontGetAscent(font)); CTLineDraw(line, context)
+                y -= lineHeight; start += count
+            }
+            if length == 0 { try ensureSpace(lineHeight); y -= lineHeight }
+        }
+    }
+    private static func drawLabel(_ text: String, context: CGContext, at position: CGPoint) {
+        let font = CTFontCreateUIFontForLanguage(.system, 13, nil) ?? CTFontCreateWithName("Helvetica" as CFString, 13, nil)
+        let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
+        let line = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, text as CFString, attributes)!)
+        context.textMatrix = .identity; context.textPosition = position; CTLineDraw(line, context)
+    }
+    private static func mapper(bounds: PlotBounds2D, frame: CGRect) -> (Point2D) throws -> CGPoint {
+        { point in
+            let n = try normalized(point, bounds: bounds)
+            return CGPoint(x: frame.minX + n.x * frame.width, y: frame.minY + n.y * frame.height)
+        }
+    }
+    private static func drawAxes(bounds: PlotBounds2D, context: CGContext, frame: CGRect) throws {
+        let map = mapper(bounds: bounds, frame: frame)
         context.setStrokeColor(CGColor(gray: 0.7, alpha: 1)); context.setLineWidth(1)
-        context.move(to: map(Point2D(x: bounds.xMin, y: 0))); context.addLine(to: map(Point2D(x: bounds.xMax, y: 0)))
-        context.move(to: map(Point2D(x: 0, y: bounds.yMin))); context.addLine(to: map(Point2D(x: 0, y: bounds.yMax))); context.strokePath()
-        let relation = WorkspacePlotter.relation(expression)
-        let curve: Curve2D
-        if let r = relation, ["<", "<=", ">", ">="].contains(r.op) {
-            let region = try WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds); curve = region.boundary
-            context.setFillColor(CGColor(red: 0.04, green: 0.52, blue: 1, alpha: 0.18))
-            for polygon in region.polygons { context.addLines(between: polygon.map(map)); context.closePath(); context.fillPath() }
-            if r.op == "<" || r.op == ">" { context.setLineDash(phase: 0, lengths: [7, 5]) }
-        } else { curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: 1024) }
-        context.setStrokeColor(CGColor(red: 0.04, green: 0.52, blue: 1, alpha: 1)); context.setLineWidth(2)
-        for segment in curve.segments { context.addLines(between: segment.map(map)); context.strokePath() }
+        if bounds.yMin <= 0 && bounds.yMax >= 0 {
+            context.move(to: try map(Point2D(x: bounds.xMin, y: 0))); context.addLine(to: try map(Point2D(x: bounds.xMax, y: 0)))
+        }
+        if bounds.xMin <= 0 && bounds.xMax >= 0 {
+            context.move(to: try map(Point2D(x: 0, y: bounds.yMin))); context.addLine(to: try map(Point2D(x: 0, y: bounds.yMax)))
+        }
+        context.strokePath()
+    }
+    private static func drawCurve(_ curve: Curve2D, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect) throws {
+        let color = try RenderColor(style), map = mapper(bounds: bounds, frame: frame)
+        context.setStrokeColor(color.cgColor()); context.setFillColor(color.cgColor()); context.setLineWidth(style.lineWidth)
+        for segment in try clipped(curve, bounds: bounds).segments where !segment.isEmpty {
+            if let first = segment.first, segment.allSatisfy({ $0 == first }) {
+                let p = try map(first), radius = max(3, style.lineWidth * 1.8)
+                context.fillEllipse(in: CGRect(x: p.x - radius, y: p.y - radius, width: 2 * radius, height: 2 * radius))
+            } else { context.addLines(between: try segment.map(map)); context.strokePath() }
+        }
+    }
+    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule]) throws {
+        let color = try RenderColor(style), map = mapper(bounds: bounds, frame: frame)
+        context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
+        try drawAxes(bounds: bounds, context: context, frame: frame)
+        let relation = WorkspacePlotter.relation(expression), curve: Curve2D
+        if let relation, ["<", "<=", ">", ">="].contains(relation.op) {
+            let region = try WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds, mathModules: mathModules); curve = region.boundary
+            context.setFillColor(color.cgColor(alphaMultiplier: 0.18))
+            for polygon in region.polygons { context.addLines(between: try polygon.map(map)); context.closePath(); context.fillPath() }
+            if relation.op == "<" || relation.op == ">" { context.setLineDash(phase: 0, lengths: [7, 5]) }
+        } else { curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules) }
+        try drawCurve(curve, bounds: bounds, style: style, context: context, frame: frame)
+    }
+    private static func drawAsset(_ asset: DocumentAsset, layout: PageLayout) throws {
+        let context = layout.context
+        if asset.mimeType.lowercased() == "application/pdf" {
+            guard let provider = CGDataProvider(data: asset.data as CFData), let pdf = CGPDFDocument(provider), (1...1024).contains(pdf.numberOfPages) else { throw AutomationError.invalidArgument("Embedded PDF is unreadable or has more than 1024 pages") }
+            guard !pdf.isEncrypted || pdf.isUnlocked else { throw AutomationError.invalidArgument("Embedded PDF is locked") }
+            for index in 1...pdf.numberOfPages {
+                guard let page = pdf.page(at: index) else { throw AutomationError.invalidArgument("Embedded PDF page is unreadable") }
+                let box = page.getBoxRect(.mediaBox)
+                guard box.width > 0, box.height > 0 else { throw AutomationError.invalidArgument("Embedded PDF page has invalid bounds") }
+                let height = min(640, layout.contentWidth * box.height / box.width)
+                let frame = try layout.frame(height: max(24, height))
+                context.saveGState(); context.clip(to: frame)
+                context.concatenate(page.getDrawingTransform(.mediaBox, rect: frame, rotate: 0, preserveAspectRatio: true)); context.drawPDFPage(page); context.restoreGState()
+            }
+            return
+        }
+        guard let source = CGImageSourceCreateWithData(asset.data as CFData, nil), (1...1024).contains(CGImageSourceGetCount(source)) else { throw AutomationError.notSupported("The native image renderer cannot decode \(asset.name) (\(asset.mimeType)). Its original bytes remain available in editable document exports.") }
+        let options = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 2400, kCGImageSourceCreateThumbnailWithTransform: true] as CFDictionary
+        for index in 0..<CGImageSourceGetCount(source) {
+            guard let image = CGImageSourceCreateThumbnailAtIndex(source, index, options), image.width > 0, image.height > 0 else { throw AutomationError.invalidArgument("Embedded image frame \(index + 1) cannot be decoded") }
+            let height = min(CGFloat(600), layout.contentWidth * CGFloat(image.height) / CGFloat(image.width))
+            let frame = try layout.frame(height: max(24, height))
+            let scale = min(frame.width / CGFloat(image.width), frame.height / CGFloat(image.height))
+            let rendered = CGRect(x: frame.minX, y: frame.minY, width: CGFloat(image.width) * scale, height: CGFloat(image.height) * scale)
+            context.draw(image, in: rendered)
+        }
+    }
+    private static func drawGeometry(_ document: GeometryDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect) throws {
+        let scene = try document.evaluate(), map = mapper(bounds: bounds, frame: frame)
+        context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
+        try drawAxes(bounds: bounds, context: context, frame: frame)
+        func point(_ p: GeometryPoint) -> Point2D { Point2D(x: p.x, y: p.y) }
+        func curve(_ points: [GeometryPoint]) -> Curve2D { Curve2D(segments: [points.map(point)], evaluationCount: points.count) }
+        for node in document.nodes {
+            guard let value = scene[node.id] else { throw GeometryError.missingObject(node.id) }
+            let sampled: Curve2D
+            switch value {
+            case .point(let p):
+                sampled = curve([p])
+                if (bounds.xMin...bounds.xMax).contains(p.x), (bounds.yMin...bounds.yMax).contains(p.y) {
+                    let position = try map(point(p))
+                    drawLabel(node.label.isEmpty ? node.id : node.label, context: context, at: CGPoint(x: position.x + 6, y: position.y + 6))
+                }
+            case .segment(let segment): sampled = curve([segment.start, segment.end])
+            case .ray(let ray):
+                let span = hypot(bounds.xMax - bounds.xMin, bounds.yMax - bounds.yMin)
+                let center = GeometryPoint(x: bounds.xMin / 2 + bounds.xMax / 2, y: bounds.yMin / 2 + bounds.yMax / 2)
+                let distance = max(0, (center - ray.origin).dot(ray.direction)) + span
+                sampled = curve([ray.origin, ray.origin + ray.direction * distance])
+            case .line(let line): sampled = try PlotSampler2D.implicit(bounds: bounds, resolution: 96) { x, y in line.a * x + line.b * y + line.c }
+            case .circle(let circle): sampled = curve((0...256).map { circle.point(at: Double($0) * 2 * .pi / 256) })
+            case .arc(let arc): sampled = curve((0...256).map { arc.point(at: Double($0) / 256) })
+            case .polygon(let vertices): sampled = curve(vertices + (vertices.first.map { [$0] } ?? []))
+            case .conic(let conic): sampled = try PlotSampler2D.implicit(bounds: bounds, resolution: 192) { x, y in conic.value(at: GeometryPoint(x: x, y: y)) }
+            }
+            try drawCurve(sampled, bounds: bounds, style: style, context: context, frame: frame)
+        }
+    }
+    private static func draw3D(_ block: MathBlock, document: WorkspaceDocument, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule]) throws {
+        let settings = document.settings
+        let bounds = PlotBounds3D(xMin: settings.xMin, xMax: settings.xMax, yMin: settings.yMin, yMax: settings.yMax, zMin: settings.zMin, zMax: settings.zMax)
+        try bounds.validate()
+        let center = Point3D(x: bounds.xMin / 2 + bounds.xMax / 2, y: bounds.yMin / 2 + bounds.yMax / 2, z: bounds.zMin / 2 + bounds.zMax / 2)
+        let span = max(bounds.xMax - bounds.xMin, max(bounds.yMax - bounds.yMin, bounds.zMax - bounds.zMin))
+        let scale = min(frame.width, frame.height) * 0.8, color = try RenderColor(block.style)
+        func normalized(_ p: Point3D) throws -> Point3D {
+            func coordinate(_ v: Double, _ origin: Double) -> Double { let difference = v - origin; return difference.isFinite ? difference / span : v / span - origin / span }
+            let n = Point3D(x: coordinate(p.x, center.x), y: coordinate(p.y, center.y), z: coordinate(p.z, center.z))
+            guard n.isFinite, [n.x,n.y,n.z].allSatisfy({ abs($0) <= 1e12 }) else { throw AutomationError.invalidArgument("3D coordinates exceed this viewport's rendering range") }
+            return n
+        }
+        func projected(_ p: Point3D) -> CGPoint { CGPoint(x: frame.midX + (p.x - p.y) * sqrt(0.5) * scale, y: frame.midY + (p.z * sqrt(2.0 / 3) - (p.x + p.y) / sqrt(6)) * scale) }
+        func depth(_ p: Point3D) -> Double { p.x + p.y + p.z }
+        context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
+        if block.plotKind == "curve" {
+            let curve = try WorkspacePlotter.curve3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, mathModules: mathModules)
+            context.setStrokeColor(color.cgColor()); context.setLineWidth(block.style.lineWidth)
+            for segment in curve.segments { context.addLines(between: try segment.map { projected(try normalized($0)) }); context.strokePath() }
+            return
+        }
+        let mesh: Mesh3D
+        if let relation = WorkspacePlotter.relation(block.source), ["<","<=",">",">="].contains(relation.op) {
+            let region = try WorkspacePlotter.region3D(source: block.source, document: document, bounds: bounds, resolution: 20, mathModules: mathModules)
+            mesh = region.boundary; context.setFillColor(color.cgColor(alphaMultiplier: 0.12))
+            for p in region.interiorSamples { let point = projected(try normalized(p)); context.fillEllipse(in: CGRect(x: point.x - 1.2, y: point.y - 1.2, width: 2.4, height: 2.4)) }
+        } else { mesh = try WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds, resolution: 40, mathModules: mathModules) }
+        let vertices = try mesh.vertices.map(normalized)
+        let triangles = mesh.triangles.sorted { depth(vertices[$0.a] + vertices[$0.b] + vertices[$0.c]) < depth(vertices[$1.a] + vertices[$1.b] + vertices[$1.c]) }
+        for triangle in triangles {
+            let a = vertices[triangle.a], b = vertices[triangle.b], c = vertices[triangle.c]
+            let normal = (b - a).cross(c - a).normalized(), brightness = 0.42 + 0.58 * abs(normal.dot(Point3D(x: 0.3, y: -0.4, z: 0.8660254)))
+            context.setFillColor(CGColor(red: color.red * brightness, green: color.green * brightness, blue: color.blue * brightness, alpha: color.alpha))
+            context.addLines(between: [projected(a), projected(b), projected(c)]); context.closePath(); context.fillPath()
+        }
     }
     #endif
 }

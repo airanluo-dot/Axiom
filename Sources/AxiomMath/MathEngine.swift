@@ -236,6 +236,7 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue) throws -> M
             }
         }
         if operation == "=" || operation == "!=" {
+            if a.binary64Underflows || b.binary64Underflows { return .boolean(operation == "!=") }
             let equal: Bool
             if let left = a.complexValue, let right = b.complexValue { equal = left == right } else { equal = a == b }
             return .boolean(operation == "=" ? equal : !equal)
@@ -256,6 +257,7 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue) throws -> M
         default: break
         }
     }
+    if a.binary64Underflows || b.binary64Underflows { throw MathError.resourceLimit("A nonzero exact operand is below binary64 range; use high-precision arithmetic") }
     if let left = a.realValue, let right = b.realValue, operation != "^" || left >= 0 || right.rounded() == right {
         let result: Double
         switch operation {

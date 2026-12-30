@@ -36,14 +36,14 @@ public enum WorkspacePlotter {
     static func residual(_ r: (lhs: String, op: String, rhs: String)) -> String {
         r.op.hasPrefix(">") ? "(\(r.rhs))-(\(r.lhs))" : "(\(r.lhs))-(\(r.rhs))"
     }
-    public static func curve2D(source: String, document: WorkspaceDocument, bounds: PlotBounds2D, samples: Int = 256) throws -> Curve2D {
+    public static func curve2D(source: String, document: WorkspaceDocument, bounds: PlotBounds2D, samples: Int = 256, mathModules: [any MathFunctionModule] = []) throws -> Curve2D {
         try bounds.validate()
-        let (engine, variables) = try WorkspaceEvaluator.makeEngine(document)
+        let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
         let text = source.trimmingCharacters(in: .whitespacesAndNewlines)
         if let tuple = tuple(text), tuple.count == 2 {
             let a = try engine.parse(tuple[0]), b = try engine.parse(tuple[1])
             return try PlotSampler2D.parametric(range: bounds.xMin...bounds.xMax, samples: samples) { t in
-                var v = variables; v["t"] = t
+                var v: [String: Double] = [:]; v["t"] = t
                 return Point2D(x: try engine.evaluateReal(a, variables: v), y: try engine.evaluateReal(b, variables: v))
             }
         }
@@ -52,7 +52,7 @@ public enum WorkspacePlotter {
             if r.lhs == "r" {
                 let e = try engine.parse(r.rhs)
                 return try PlotSampler2D.polar(range: 0...(2 * .pi), samples: samples) { theta in
-                    var v = variables; v["theta"] = theta
+                    var v: [String: Double] = [:]; v["theta"] = document.settings.angleMode == "degrees" ? theta * 180 / .pi : theta
                     return try engine.evaluateReal(e, variables: v)
                 }
             }
@@ -60,35 +60,35 @@ public enum WorkspacePlotter {
                 let e = try engine.parse(r.rhs)
                 if !e.symbols.contains("y") {
                     return try PlotSampler2D.explicit(bounds: bounds, samples: samples) { x in
-                        var v = variables; v["x"] = x; return try engine.evaluateReal(e, variables: v)
+                        var v: [String: Double] = [:]; v["x"] = x; return try engine.evaluateReal(e, variables: v)
                     }
                 }
             }
             let e = try engine.parse(residual(r))
             return try PlotSampler2D.implicit(bounds: bounds, resolution: min(256, max(16, samples / 2))) { x, y in
-                var v = variables; v["x"] = x; v["y"] = y; return try engine.evaluateReal(e, variables: v)
+                var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; return try engine.evaluateReal(e, variables: v)
             }
         }
         let e = try engine.parse(text)
         return try PlotSampler2D.explicit(bounds: bounds, samples: samples) { x in
-            var v = variables; v["x"] = x; return try engine.evaluateReal(e, variables: v)
+            var v: [String: Double] = [:]; v["x"] = x; return try engine.evaluateReal(e, variables: v)
         }
     }
-    public static func region2D(source: String, document: WorkspaceDocument, bounds: PlotBounds2D, resolution: Int = 96) throws -> Region2D {
+    public static func region2D(source: String, document: WorkspaceDocument, bounds: PlotBounds2D, resolution: Int = 96, mathModules: [any MathFunctionModule] = []) throws -> Region2D {
         guard let relation = relation(source), ["<", "<=", ">", ">="].contains(relation.op) else { throw AutomationError.invalidArgument("Expected a two-dimensional inequality") }
-        let (engine, variables) = try WorkspaceEvaluator.makeEngine(document)
+        let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
         let e = try engine.parse(residual(relation))
         return try PlotSampler2D.inequality(bounds: bounds, resolution: resolution) { x, y in
-            var v = variables; v["x"] = x; v["y"] = y; return try engine.evaluateReal(e, variables: v)
+            var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; return try engine.evaluateReal(e, variables: v)
         }
     }
-    public static func mesh3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D, resolution: Int = 40) throws -> Mesh3D {
+    public static func mesh3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D, resolution: Int = 40, mathModules: [any MathFunctionModule] = []) throws -> Mesh3D {
         try bounds.validate()
-        let (engine, variables) = try WorkspaceEvaluator.makeEngine(document)
+        let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
         if let tuple = tuple(source), tuple.count == 3 {
             let e = try tuple.map { try engine.parse($0) }
             return try MeshSampler3D.parametric(uRange: bounds.xMin...bounds.xMax, vRange: bounds.yMin...bounds.yMax, resolution: resolution) { u, v in
-                var values = variables; values["u"] = u; values["v"] = v
+                var values: [String: Double] = [:]; values["u"] = u; values["v"] = v
                 return Point3D(x: try engine.evaluateReal(e[0], variables: values), y: try engine.evaluateReal(e[1], variables: values), z: try engine.evaluateReal(e[2], variables: values))
             }
         }
@@ -98,28 +98,28 @@ public enum WorkspacePlotter {
             let e = try engine.parse(r?.rhs ?? source)
             if !e.symbols.contains("z") {
                 return try MeshSampler3D.explicit(xRange: bounds.xMin...bounds.xMax, yRange: bounds.yMin...bounds.yMax, resolution: resolution) { x, y in
-                    var v = variables; v["x"] = x; v["y"] = y; return try engine.evaluateReal(e, variables: v)
+                    var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; return try engine.evaluateReal(e, variables: v)
                 }
             }
         }
         let e = try engine.parse(r.map(residual) ?? source)
         return try MeshSampler3D.implicit(bounds: bounds, resolution: min(64, resolution)) { x, y, z in
-            var v = variables; v["x"] = x; v["y"] = y; v["z"] = z; return try engine.evaluateReal(e, variables: v)
+            var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; v["z"] = z; return try engine.evaluateReal(e, variables: v)
         }
     }
-    public static func region3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D, resolution: Int = 24) throws -> SpatialRegion {
+    public static func region3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D, resolution: Int = 24, mathModules: [any MathFunctionModule] = []) throws -> SpatialRegion {
         guard let r = relation(source), ["<", "<=", ">", ">="].contains(r.op) else { throw AutomationError.invalidArgument("Expected a three-dimensional inequality") }
-        let (engine, variables) = try WorkspaceEvaluator.makeEngine(document); let e = try engine.parse(residual(r))
+        let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules); let e = try engine.parse(residual(r))
         return try MeshSampler3D.inequality(bounds: bounds, resolution: resolution) { x, y, z in
-            var v = variables; v["x"] = x; v["y"] = y; v["z"] = z; return try engine.evaluateReal(e, variables: v)
+            var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; v["z"] = z; return try engine.evaluateReal(e, variables: v)
         }
     }
-    public static func curve3D(source: String, document: WorkspaceDocument, range: ClosedRange<Double> = 0...(2 * Double.pi), samples: Int = 512) throws -> Curve3D {
+    public static func curve3D(source: String, document: WorkspaceDocument, range: ClosedRange<Double> = 0...(2 * Double.pi), samples: Int = 512, mathModules: [any MathFunctionModule] = []) throws -> Curve3D {
         guard let components = tuple(source), components.count == 3 else { throw AutomationError.invalidArgument("3D curve syntax: (x(t), y(t), z(t))") }
-        let (engine, variables) = try WorkspaceEvaluator.makeEngine(document)
+        let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
         let expressions = try components.map { try engine.parse($0) }
         return try MeshSampler3D.curve(range: range, samples: samples) { t in
-            var v = variables; v["t"] = t
+            var v: [String: Double] = [:]; v["t"] = t
             return Point3D(x: try engine.evaluateReal(expressions[0], variables: v), y: try engine.evaluateReal(expressions[1], variables: v), z: try engine.evaluateReal(expressions[2], variables: v))
         }
     }

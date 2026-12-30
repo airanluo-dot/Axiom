@@ -69,14 +69,16 @@ public enum MathMarkup {
             return "<piecewise>" + branches.map { "<piece>\(content($0.value))\(content($0.condition))</piece>" }.joined() + (otherwise.map { "<otherwise>\(content($0))</otherwise>" } ?? "") + "</piecewise>"
         }
     }
-    private static func parsedRoot(_ text: String) throws -> MathMLNode {
+    private static func parsedRoot(_ text: String, knownFunctions: Set<String>? = nil) throws -> MathMLNode {
         guard text.utf8.count <= 32_000_000 else { throw AutomationError.invalidArgument("MathML input exceeds 32 MB") }
-        let delegate = MathMLReader(); let parser = XMLParser(data: Data(text.utf8))
+        guard !text.contains("<!DOCTYPE") else { throw AutomationError.notSupported("MathML imports must be self-contained XML without a document type or external entities") }
+        var engine = MathEngine(); NumericalFunctionBridge.install(into: &engine)
+        let delegate = MathMLReader(knownFunctions: knownFunctions ?? engine.functionNames); let parser = XMLParser(data: Data(text.utf8))
         parser.shouldResolveExternalEntities = false; parser.shouldProcessNamespaces = true; parser.delegate = delegate
         guard parser.parse(), delegate.failure == nil, let root = delegate.root, root.name == "math" else { throw AutomationError.invalidArgument("Invalid MathML XML: \(delegate.failure ?? parser.parserError?.localizedDescription ?? "expected a math root")") }
         return root
     }
-    public static func parseMathML(_ text: String) throws -> String { try parsedRoot(text).expression() }
+    public static func parseMathML(_ text: String, knownFunctions: Set<String>? = nil) throws -> String { try parsedRoot(text, knownFunctions: knownFunctions).expression() }
     public static func embeddedAxiomJSON(in text: String) throws -> String? {
         let root = try parsedRoot(text)
         let matches = root.descendants.filter { $0.name == "annotation" && $0.attributes["encoding"] == "application/vnd.axiom+json" }
@@ -88,10 +90,11 @@ public enum MathMarkup {
 private final class MathMLNode {
     let name: String
     let attributes: [String: String]
+    let knownFunctions: Set<String>
     var text = ""
     var children: [MathMLNode] = []
     var descendants: [MathMLNode] { children + children.flatMap(\.descendants) }
-    init(_ name: String, attributes: [String: String] = [:]) { self.name = name; self.attributes = attributes }
+    init(_ name: String, attributes: [String: String] = [:], knownFunctions: Set<String>) { self.name = name; self.attributes = attributes; self.knownFunctions = knownFunctions }
     private func requireIdentifier(_ text: String) throws -> String {
         guard let first = text.first, first.isLetter || first == "_", text.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" || $0 == "'" }) else { throw AutomationError.notSupported("MathML identifier cannot be represented without changing its meaning: \(text)") }
         return text
@@ -134,6 +137,7 @@ private final class MathMLNode {
         case "true", "false": return name
         case "apply":
             guard let operation = children.first else { throw AutomationError.invalidArgument("Empty MathML apply") }
+            guard operation.children.isEmpty, operation.name == "ci" || operation.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AutomationError.invalidArgument("A MathML operator cannot contain ignored text or nested operands") }
             let operands = Array(children.dropFirst())
             if operation.name == "root" || operation.name == "log" {
                 let qualifierName = operation.name == "root" ? "degree" : "logbase"
@@ -159,7 +163,11 @@ private final class MathMLNode {
                 return args.count == 1 && op == "-" ? "-(\(args[0]))" : "(" + args.joined(separator: " \(op) ") + ")"
             }
             if operation.name == "not" { guard args.count == 1 else { throw AutomationError.invalidArgument("MathML not needs one operand") }; return "not (\(args[0]))" }
-            let function = operation.name == "ci" ? try requireIdentifier(operation.text.trimmingCharacters(in: .whitespacesAndNewlines)) : operation.name == "ceiling" ? "ceil" : operation.name
+            let aliases = ["ceiling": "ceil", "conjugate": "conj", "imaginary": "imag"]
+            let function = operation.name == "ci" ? try requireIdentifier(operation.text.trimmingCharacters(in: .whitespacesAndNewlines)) : aliases[operation.name] ?? operation.name
+            let standardFunctions: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "sech", "csch", "coth", "arcsin", "arccos", "arctan", "arcsec", "arccsc", "arccot", "arcsinh", "arccosh", "arctanh", "exp", "ln", "abs", "floor", "ceiling", "factorial", "max", "min", "conjugate", "real", "imaginary", "gcd", "lcm"]
+            guard operation.name == "ci" || standardFunctions.contains(operation.name) else { throw AutomationError.notSupported("Unsupported MathML operator: \(operation.name)") }
+            guard knownFunctions.contains(function) else { throw AutomationError.notSupported("MathML function \(function) is not registered. Define or install it before importing; it will not be reinterpreted as multiplication.") }
             return function + "(" + args.joined(separator: ",") + ")"
         case "list": return "[" + (try children.map { try $0.expression() }).joined(separator: ",") + "]"
         case "matrix", "mtable":
@@ -206,11 +214,13 @@ private final class MathMLReader: NSObject, XMLParserDelegate {
     var failure: String?
     private var nodeCount = 0
     private var textBytes = 0
+    private let knownFunctions: Set<String>
+    init(knownFunctions: Set<String>) { self.knownFunctions = knownFunctions; super.init() }
     func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
         nodeCount += 1
         guard stack.count < 256, nodeCount <= 100_000 else { failure = "MathML structure exceeds the supported size or nesting depth"; parser.abortParsing(); return }
         guard namespaceURI == nil || namespaceURI == "" || namespaceURI == "http://www.w3.org/1998/Math/MathML" else { failure = "Unexpected namespace in MathML"; parser.abortParsing(); return }
-        let node = MathMLNode(elementName.components(separatedBy: ":").last ?? elementName, attributes: attributeDict)
+        let node = MathMLNode(elementName.components(separatedBy: ":").last ?? elementName, attributes: attributeDict, knownFunctions: knownFunctions)
         if node.name == "sep" { stack.last?.text += "\u{1F}" }
         if let parent = stack.last { parent.children.append(node) } else { root = node }; stack.append(node)
     }
@@ -219,5 +229,14 @@ private final class MathMLReader: NSObject, XMLParserDelegate {
         guard textBytes <= 32_000_000 else { failure = "Expanded MathML text exceeds 32 MB"; parser.abortParsing(); return }
         stack.last?.text += string
     }
-    func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) { _ = stack.popLast() }
+    func parser(_ parser: XMLParser, foundCDATA CDATABlock: Data) {
+        guard let text = String(data: CDATABlock, encoding: .utf8) else { failure = "MathML CDATA is not UTF-8"; parser.abortParsing(); return }
+        self.parser(parser, foundCharacters: text)
+    }
+    func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) {
+        if let node = stack.last, !["ci", "mi", "cn", "mn", "mo", "annotation", "mtext"].contains(node.name), !node.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            failure = "Unexpected text in MathML \(node.name)"; parser.abortParsing()
+        }
+        _ = stack.popLast()
+    }
 }

@@ -9,6 +9,10 @@ final class MathEngineTests: XCTestCase {
         XCTAssertEqual(try engine.evaluate("(10^80+7)-10^80").description, "7")
         XCTAssertEqual(try engine.evaluate("nCr(100,50)").description, "100891344545564193334812497256")
         XCTAssertEqual(try engine.evaluate("sqrt(81/100)").description, "9/10")
+        XCTAssertThrowsError(try engine.evaluateReal("1e-400"))
+        XCTAssertEqual(try engine.evaluateReal("sqrt(2e-400)"), sqrt(2) * 1e-200, accuracy: 1e-212)
+        XCTAssertEqual(try engine.evaluateReal("ln(1e-400)"), -400 * log(10), accuracy: 1e-12)
+        XCTAssertEqual(try engine.evaluate("sign(-1e-400)").description, "-1")
     }
 
     func testSignedBigIntegerDivisionAndSquareRoots() throws {
@@ -83,6 +87,9 @@ final class MathEngineTests: XCTestCase {
         let large = ComplexNumber(real: 1.7e308, imaginary: 1.7e308)
         XCTAssertEqual(try large.logarithm().real, log(1.7e308) + log(2) / 2, accuracy: 1e-12)
         XCTAssertTrue(large.squareRoot().isFinite)
+        let subnormal = try ComplexNumber(real: Double.leastNonzeroMagnitude).divided(by: ComplexNumber(real: 1e-308, imaginary: 1e-308))
+        XCTAssertGreaterThan(subnormal.real, 0)
+        XCTAssertEqual(subnormal.real, Double.leastNonzeroMagnitude / 1e-308 / 2, accuracy: 1e-30)
     }
 
     func testDegreesAndRadianConversions() throws {
@@ -204,6 +211,9 @@ final class MathEngineTests: XCTestCase {
         XCTAssertEqual(try engine.solve("(x-1e-12)/x=0", interval: -1...1).roots.first!, 1e-12, accuracy: 1e-24)
         XCTAssertEqual(try engine.solve("x^0=1").status, .identity)
         XCTAssertEqual(try engine.solve("(0/x)^0=1").status, .none)
+        XCTAssertEqual(try engine.solve("sin(x)^2+cos(x)^2=1").status, .identity)
+        XCTAssertEqual(try engine.solve("sin(x)=sin(x)+1e-300").status, .none)
+        XCTAssertEqual(try engine.solve("{x<0:0,x}=0", interval: -1...1).status, .undetermined)
     }
 
     func testRepeatedRootsAndNearZeroNonRoot() throws {
@@ -217,6 +227,11 @@ final class MathEngineTests: XCTestCase {
         let conditioned = try engine.solve("x^2+1e16*x+1=0", interval: -2e16...1)
         XCTAssertEqual(conditioned.roots.count, 2)
         XCTAssertEqual(conditioned.roots.last!, -1e-16, accuracy: 1e-30)
+        let tiny = try engine.solve("x^2-1e-400=0", interval: -1...1)
+        XCTAssertEqual(tiny.roots.count, 2)
+        XCTAssertEqual(tiny.roots[0], -1e-200, accuracy: 1e-212)
+        XCTAssertEqual(tiny.roots[1], 1e-200, accuracy: 1e-212)
+        XCTAssertThrowsError(try engine.solve("x^2-1e-1000=0", interval: -1...1))
     }
 
     func testDefiniteQuadratureAndSingularities() throws {
@@ -258,6 +273,10 @@ final class MathEngineTests: XCTestCase {
         let scoped = try engine.highPrecision("f(3)", digits: 20, definitions: ["x": "2", "a": "x^2"])
         XCTAssertEqual(scoped.decimal, "7.00000000000000000000")
         XCTAssertThrowsError(try engine.highPrecision("a", definitions: ["a": "b+1", "b": "a+1"]))
+        XCTAssertEqual(try engine.highPrecision("1+1", digits: 20, definitions: ["unused": "("]).decimal, "2.00000000000000000000")
+        XCTAssertThrowsError(try engine.highPrecision("unused", definitions: ["unused": "("])) { error in
+            XCTAssertTrue(error.localizedDescription.contains("Definition unused"))
+        }
     }
 
     func testASTRoundTripKeepsPiecewiseAndExactValues() throws {

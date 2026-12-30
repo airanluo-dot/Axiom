@@ -103,6 +103,12 @@
           "minimum": 0.02,
           "maximum": 86400,
           "description": "Action interval in seconds. Opening a document never starts its timers."
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Zero-based notebook column; must be smaller than settings.notebookColumns (default 1). Missing means 0."
         }
       },
       "required": [
@@ -259,6 +265,12 @@
         },
         "showGrid": {
           "type": "boolean"
+        },
+        "notebookColumns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Number of notebook columns. Missing means 1."
         }
       },
       "required": [

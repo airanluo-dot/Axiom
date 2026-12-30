@@ -12,12 +12,13 @@ struct ExportWorkspaceSheet: View {
     @State private var format = "axiom"
     @State private var exporting = false
     @State private var message: String?
+    @State private var renderScope = "workspace"
 
     private let formats: [(String, String)] = [
         ("axiom", "Axiom 文档 · 完整可编辑"), ("json", "JSON · 完整可编辑"),
-        ("markdown", "Markdown · 含完整可编辑源数据"), ("latex", "LaTeX · 数学表达式"),
+        ("markdown", "Markdown · 含完整可编辑源数据"), ("latex", "LaTeX · 含完整可编辑源数据"),
         ("mathml", "MathML · 当前表达式"), ("csv", "CSV · 当前数据表"), ("tsv", "TSV · 当前数据表"),
-        ("svg", "SVG · 当前二维图形"), ("pdf", "PDF · 当前二维图形"), ("png", "PNG · 当前二维图形")
+        ("svg", "SVG · 当前二维图形"), ("pdf", "PDF · 工作区或当前图形"), ("png", "PNG · 工作区或当前图形")
     ]
 
     var body: some View {
@@ -26,11 +27,17 @@ struct ExportWorkspaceSheet: View {
             Picker("格式", selection: $format) {
                 ForEach(formats, id: \.0) { Text($0.1).tag($0.0) }
             }
+            if ["pdf", "png"].contains(format) {
+                Picker("导出范围", selection: $renderScope) {
+                    Text("完整工作区").tag("workspace")
+                    Text("当前二维图形").tag("selection")
+                }.pickerStyle(.segmented)
+            }
             Text(["svg", "pdf", "png"].contains(format)
                  ? "图形输出用于展示和打印，不保留可计算的文档结构。请同时保存 Axiom 或 JSON 文档以继续编辑。"
-                 : "通用格式的范围显示在格式名称中。Axiom、JSON 和带源数据的 Markdown 可保留完整工作区。")
+                 : "通用格式的范围显示在格式名称中。Axiom、JSON 和带源数据的 Markdown、LaTeX 可保留完整工作区。")
                 .font(.callout).foregroundStyle(.secondary)
-            if ["svg", "pdf", "png", "mathml"].contains(format) {
+            if needsExpression {
                 Text("当前表达式：\(renderExpression ?? "请先选择一条表达式或二维图像")")
                     .font(.system(.callout, design: .monospaced)).textSelection(.enabled)
             }
@@ -46,7 +53,7 @@ struct ExportWorkspaceSheet: View {
                 if exporting { ProgressView().controlSize(.small) }
                 Button("选择保存位置…") { save() }
                     .buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
-                    .disabled(exporting || (["svg", "pdf", "png", "mathml"].contains(format) && renderExpression == nil)
+                    .disabled(exporting || (needsExpression && renderExpression == nil)
                               || (["csv", "tsv"].contains(format) && exportTable == nil))
             }
         }
@@ -58,6 +65,14 @@ struct ExportWorkspaceSheet: View {
         guard workspace.blocks.count == 1, let block = workspace.blocks.first,
               [.expression, .plot2D].contains(block.kind), !block.source.isEmpty else { return nil }
         return block.source
+    }
+    private var needsExpression: Bool {
+        ["svg", "mathml"].contains(format) || (["pdf", "png"].contains(format) && renderScope == "selection")
+    }
+    private var renderBlockID: UUID? {
+        guard needsExpression else { return nil }
+        if let block = selectedBlock, [.expression, .plot2D].contains(block.kind), !block.source.isEmpty { return block.id }
+        return workspace.blocks.count == 1 ? workspace.blocks.first?.id : nil
     }
 
     private var exportTable: MathBlock? {
@@ -75,7 +90,8 @@ struct ExportWorkspaceSheet: View {
         panel.canCreateDirectories = true
         panel.begin { response in
             guard response == .OK, let url = panel.url else { return }
-            let snapshot = workspace, selectedFormat = format, expression = renderExpression, tableID = exportTable?.id
+            let snapshot = workspace, selectedFormat = format, expression = needsExpression ? renderExpression : nil
+            let blockID = ["csv", "tsv"].contains(format) ? exportTable?.id : renderBlockID
             exporting = true
             Task {
                 let access = url.startAccessingSecurityScopedResource()
@@ -87,7 +103,7 @@ struct ExportWorkspaceSheet: View {
                             "bounds": .object(["xMin": .number(snapshot.settings.xMin), "xMax": .number(snapshot.settings.xMax),
                                                "yMin": .number(snapshot.settings.yMin), "yMax": .number(snapshot.settings.yMax)])]
                         if ["svg", "pdf", "png", "mathml"].contains(selectedFormat), let expression { arguments["expression"] = .string(expression) }
-                        if ["csv", "tsv"].contains(selectedFormat), let tableID { arguments["blockID"] = .string(tableID.uuidString) }
+                        if let blockID { arguments["blockID"] = .string(blockID.uuidString) }
                         return try AutomationService().execute(AutomationRequest(operation: "export", arguments: arguments))
                     }
                 }.value

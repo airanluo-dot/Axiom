@@ -23,7 +23,7 @@ extension MathEngine {
         var local: [String: BigInteger] = [:]
         for (name, value) in bindings { local[name] = try evaluator.arithmetic.from(Rational(decimal: value)) }
         evaluator.globalBindings = local
-        evaluator.definitions = try definitions.mapValues { try parse($0) }
+        evaluator.definitionSources = definitions
         let raw = try evaluator.evaluate(parse(source), variables: local, depth: 0)
         let decimal = try Rational(raw, evaluator.arithmetic.scale).decimalString(places: digits)
         return HighPrecisionResult(decimal: decimal, digits: digits, workingDigits: digits + 24, method: "arbitrary-integer fixed-point elementary functions", notes: ["Computed with 24 guard digits; displayed digits are not a certified error bound."] + evaluator.notes.sorted())
@@ -149,6 +149,7 @@ private final class DecimalEvaluator {
     var steps = 0
     var cachedPi: BigInteger?
     var globalBindings: [String: BigInteger] = [:]
+    var definitionSources: [String: String] = [:]
     var definitions: [String: MathExpression] = [:]
     var resolvedDefinitions: [String: BigInteger] = [:]
     var resolvingDefinitions = Set<String>()
@@ -184,10 +185,16 @@ private final class DecimalEvaluator {
         case .real(let real): return try value(.real(real), name: "literal")
         case .symbol(let name):
             if let value = variables[name] { return value }
-            if let definition = definitions[name] {
+            if let source = definitionSources[name] {
                 if let cached = resolvedDefinitions[name] { return cached }
                 guard resolvingDefinitions.insert(name).inserted else { throw MathError.domain("Circular high-precision variable dependency at \(name)") }
                 defer { resolvingDefinitions.remove(name) }
+                let definition: MathExpression
+                if let cached = definitions[name] { definition = cached }
+                else {
+                    do { definition = try engine.parse(source); definitions[name] = definition }
+                    catch MathError.syntax(let message, let span) { throw MathError.syntax("Definition \(name): \(message)", span) }
+                }
                 let result = try evaluate(definition, variables: globalBindings, depth: depth + 1)
                 resolvedDefinitions[name] = result
                 return result

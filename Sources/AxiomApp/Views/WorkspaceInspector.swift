@@ -33,7 +33,7 @@ struct WorkspaceInspector: View {
                     Text("弧度 / Radians").tag("radians")
                     Text("角度 / Degrees").tag("degrees")
                 }
-                Stepper("有效数字：\(workspace.settings.precision)", value: $workspace.settings.precision, in: workspace.mode == .professional ? 1...256 : 1...15)
+                Stepper("\(workspace.mode == .professional && workspace.settings.precision > 15 ? "小数位数" : "显示有效位数")：\(workspace.settings.precision)", value: $workspace.settings.precision, in: workspace.mode == .professional ? 1...256 : 1...15)
                 if workspace.mode == .professional {
                     Menu("常用精度") {
                         ForEach([15, 30, 50, 100, 256], id: \.self) { digits in
@@ -53,6 +53,13 @@ struct WorkspaceInspector: View {
                 Toggle("显示网格", isOn: $workspace.settings.showGrid)
             }
             if let index = selectedIndex {
+                Section("页面布局") {
+                    Picker("所在栏", selection: Binding(get: { workspace.blocks[index].column ?? 0 }, set: { workspace.blocks[index].column = $0 })) {
+                        ForEach(0..<(workspace.settings.notebookColumns ?? 1), id: \.self) { column in
+                            Text("第 \(column + 1) 栏").tag(column)
+                        }
+                    }
+                }
                 Section("样式") {
                     ColorPicker("颜色", selection: colorBinding(index), supportsOpacity: false)
                     Slider(value: $workspace.blocks[index].style.opacity, in: 0...1) { Text("不透明度") }

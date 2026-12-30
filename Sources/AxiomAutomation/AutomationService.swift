@@ -17,18 +17,22 @@ public struct AutomationService: Sendable {
     public let rootURL: URL?
     private let modules: [String: any AlgorithmModule]
     let mathModules: [any MathFunctionModule]
-    public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = [], mathModules: [any MathFunctionModule] = []) {
+    let sessions: WorkspaceSessionRegistry?
+    public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = [], mathModules: [any MathFunctionModule] = [], sessions: WorkspaceSessionRegistry? = nil) {
         self.rootURL = rootURL?.standardizedFileURL.resolvingSymlinksInPath()
         self.modules = Dictionary(modules.map { ($0.descriptor.name, $0) }, uniquingKeysWith: { _, last in last })
         self.mathModules = mathModules
+        self.sessions = sessions
     }
     public var toolDescriptors: [ToolDescriptor] {
         let names = Set(modules.keys)
-        return ToolRegistry.tools.filter { !names.contains($0.name) } + modules.values.map(\.descriptor).sorted { $0.name < $1.name }
+        let builtins = ToolRegistry.tools + (sessions == nil ? [] : ToolRegistry.sessionTools)
+        return builtins.filter { !names.contains($0.name) } + modules.values.map(\.descriptor).sorted { $0.name < $1.name }
     }
     public func execute(_ request: AutomationRequest) throws -> JSONValue {
         let a = request.arguments
         if let module = modules[request.operation] { return try module.execute(arguments: a) }
+        if request.operation.hasPrefix("session.") { return try sessionOperation(request) }
         switch request.operation {
         case "version": return try .from(ReleaseVersion.current)
         case "capabilities":
@@ -54,7 +58,9 @@ public struct AutomationService: Sendable {
             }
             guard a["definitions"] == nil && a["decimalBindings"] == nil else { throw AutomationError.invalidArgument("Decimal bindings and definitions require digits=1...256") }
             let value = try engine.evaluate(source, variables: a.variables())
-            return .object(["value": try .from(value), "text": .string(value.description), "exact": .bool({ if case .exact = value { return true }; return false }())])
+            let documentPrecision = try a["document"]?.decode(WorkspaceDocument.self).settings.precision ?? 15
+            let precision = try a.integer("displayPrecision", default: min(15, documentPrecision), range: 1...15)
+            return .object(["value": try .from(value), "text": .string(WorkspaceEvaluator.display(value, precision: precision)), "exact": .bool({ if case .exact = value { return true }; return false }())])
         case "parse": return try .from(engine(a).parse(a.string("expression")))
         case "simplify": return try symbolic(engine(a).simplify(a.string("expression")))
         case "expand": return try symbolic(engine(a).expand(a.string("expression")))
@@ -107,7 +113,7 @@ public struct AutomationService: Sendable {
     }
     func engine(_ args: [String: JSONValue]) throws -> MathEngine {
         var engine: MathEngine
-        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated(), mathModules: mathModules).0 }
+        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated(), mathModules: mathModules, deferScalarDefinitions: args["digits"] != nil).0 }
         else {
             let angle = try args.string("angleMode", default: "radians")
             guard ["radians", "degrees"].contains(angle) else { throw AutomationError.invalidArgument("angleMode must be radians or degrees") }

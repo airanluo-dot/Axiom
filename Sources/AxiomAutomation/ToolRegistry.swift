@@ -31,7 +31,7 @@ public enum ToolRegistry {
     public static let tools: [ToolDescriptor] = [
         tool("version", "Read the single-source Axiom release and build metadata."),
         tool("capabilities", "List real operations, input schemas and precision semantics."),
-        tool("evaluate", "Evaluate exact rational/complex functions, or supply digits=1...256 for actual arbitrary-decimal scalar computation. Decimal definitions retain source precision across dependencies.", properties: ["digits": number, "decimalBindings": object, "definitions": object], required: ["expression"], math: true),
+        tool("evaluate", "Evaluate exact rational/complex functions, or supply digits=1...256 for actual arbitrary-decimal scalar computation. Decimal definitions retain source precision across dependencies.", properties: ["digits": number, "displayPrecision": number, "decimalBindings": object, "definitions": object], required: ["expression"], math: true),
         tool("parse", "Parse supported Unicode/LaTeX to a serializable expression AST with errors located in the source.", required: ["expression"], math: true),
         tool("simplify", "Simplify using implemented algebraic rules, preserving undefined subexpressions.", required: ["expression"], math: true),
         tool("expand", "Distribute products and bounded nonnegative integer powers.", required: ["expression"], math: true),
@@ -64,5 +64,19 @@ public enum ToolRegistry {
         tool("export", "Export editable or presentation formats; PNG/PDF/SVG are rendered results. Existing destinations require overwrite=true.", properties: ["path": string, "document": object, "destination": string, "format": string, "overwrite": boolean, "blockID": string, "expression": string, "bounds": object], required: ["destination", "format"], writes: true),
         tool("natural", "Interpret documented Chinese/English offline command phrases, then execute with verified math.", properties: ["text": string], required: ["text"]),
         tool("batch", "Run up to 1000 requests in order and return independent successes/errors. Batch is not a filesystem transaction.", properties: ["requests": .object(["type": .string("array"), "maxItems": .number(1000), "items": object])], required: ["requests"], writes: true)
+    ]
+    /// Only long-lived hosts advertise process-local history and live timer tools.
+    public static let sessionTools: [ToolDescriptor] = [
+        tool("session.open", "Open a process-local editable workspace from a file or document. Sessions survive requests within axiom serve or one MCP process; save before closing the host.", properties: ["path": string, "document": object, "title": string], writes: true),
+        tool("session.list", "List currently open Agent workspaces with document, timer, revision and undo state."),
+        tool("session.get", "Read a live Agent workspace and its current timer state.", properties: ["id": string], required: ["id"]),
+        tool("session.edit", "Edit the shared document with undo history. The edit stops its active timer. expectedRevision can enforce an optimistic state precondition.", properties: ["id": string, "expectedRevision": string, "action": enumeration(["append", "replace", "remove", "move", "rename", "setVariable", "settings"]), "block": object, "from": number, "to": number, "title": string, "name": string, "value": number, "settings": object, "blockID": string], required: ["id", "action"], writes: true),
+        tool("session.action", "Perform a simultaneous action using the same workspace engine and record undo history.", properties: ["id": string, "expectedRevision": string, "expression": string], required: ["id", "expression"], writes: true),
+        tool("session.undo", "Undo one workspace edit or one complete timer run; stop the timer before undoing.", properties: ["id": string], required: ["id"], writes: true),
+        tool("session.redo", "Redo the most recently undone workspace edit or timer run.", properties: ["id": string], required: ["id"], writes: true),
+        tool("session.save", "Save atomically with the last observed disk revision. A new workspace requires path; expectedDiskRevision explicitly selects the revision for Save As over an existing file.", properties: ["id": string, "path": string, "expectedDiskRevision": string], required: ["id"], writes: true),
+        tool("session.close", "Close the Agent workspace, stopping its timer. Unsaved edits require save or explicit discardUnsaved=true.", properties: ["id": string, "discardUnsaved": boolean], required: ["id"], writes: true),
+        tool("session.timer.start", "Execute the same action periodically in the live workspace. Stops on a computation error or maximumTicks, and forms one undo transaction. Changes remain in memory until session.save.", properties: ["id": string, "expression": string, "interval": number, "maximumTicks": number], required: ["id", "expression"], writes: true),
+        tool("session.timer.stop", "Stop an Agent workspace timer and return its final document and actual tick count.", properties: ["id": string], required: ["id"], writes: true)
     ]
 }

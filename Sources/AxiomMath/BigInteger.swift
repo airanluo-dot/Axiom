@@ -253,6 +253,21 @@ public struct Rational: Sendable, Hashable, Comparable, Codable, CustomStringCon
         let scale = (ns.count - min(ns.count, 16)) - (ds.count - min(ds.count, 16))
         return (numerator.isNegative ? -1 : 1) * leadingN / leadingD * Foundation.pow(10, Double(scale))
     }
+    var logarithmicMagnitude: Double {
+        if numerator.isZero { return -.infinity }
+        let n = numerator.magnitude.description, d = denominator.description
+        let nCount = min(n.count, 16), dCount = min(d.count, 16)
+        let leadingN = Double(n.prefix(nCount))!, leadingD = Double(d.prefix(dCount))!
+        return log(leadingN / leadingD) + Double((n.count - nCount) - (d.count - dCount)) * log(10)
+    }
+    func squareRootApproximation() throws -> Double {
+        guard !numerator.isNegative else { throw MathError.domain("Real square root requires a nonnegative value") }
+        if isZero { return 0 }
+        let value = doubleValue
+        let result = value > 0 && value.isFinite ? sqrt(value) : exp(logarithmicMagnitude / 2)
+        guard result.isFinite, result != 0 else { throw MathError.resourceLimit("Square root is outside binary64 range; use high-precision or exact arithmetic") }
+        return result
+    }
     public var description: String { isInteger ? numerator.description : "\(numerator)/\(denominator)" }
     private enum CodingKeys: String, CodingKey { case numerator, denominator }
     public init(from decoder: Decoder) throws {

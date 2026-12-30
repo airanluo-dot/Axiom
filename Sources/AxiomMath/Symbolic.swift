@@ -56,7 +56,17 @@ extension MathEngine {
                 if case .exact(let value) = try arithmetic(op, .exact(x), .exact(y)) { return .number(value) }
             }
             if op == "+" { if b.isZero { return a }; if a.isZero { return b }; if a == b { return .binary("*", .number(2), a) } }
-            if op == "-" { if b.isZero { return a }; if a.isZero { return .unary("-", b) }; if a == b && a.isEverywhereDefined { return .number(0) } }
+            if op == "-" {
+                if b.isZero { return a }; if a.isZero { return .unary("-", b) }; if a == b && a.isEverywhereDefined { return .number(0) }
+                if case .binary(let inner, let first, let second) = b, first == a, a.isEverywhereDefined {
+                    if inner == "+" { return .unary("-", second) }; if inner == "-" { return second }
+                }
+                if case .binary(let inner, let first, let second) = a, first == b, b.isEverywhereDefined {
+                    if inner == "+" { return second }; if inner == "-" { return .unary("-", second) }
+                }
+            }
+            if op == "+", case .binary("^", .call(let f, let u), .number(2)) = a, case .binary("^", .call(let g, let v), .number(2)) = b,
+               Set([f, g]) == Set(["sin", "cos"]), u == v, u.count == 1, u[0].isEverywhereDefined { return .number(1) }
             if op == "*" {
                 if a.isOne { return b }; if b.isOne { return a }
                 if a.isZero && b.isEverywhereDefined || b.isZero && a.isEverywhereDefined { return .number(0) }
@@ -68,6 +78,11 @@ extension MathEngine {
             return .binary(op, a, b)
         case .call(let name, let arguments):
             let values = try arguments.map { try simplifyNode($0, remaining: &remaining) }
+            if values == [.number(0)] {
+                if ["sin", "tan", "sinh", "tanh", "asin", "arcsin", "atan", "arctan", "asinh", "arcsinh"].contains(name) { return .number(0) }
+                if ["cos", "cosh", "exp"].contains(name) { return .number(1) }
+            }
+            if values == [.number(1)], ["ln", "log", "log10", "log2"].contains(name) { return .number(0) }
             if values.allSatisfy({ if case .number = $0 { return true }; return false }), ["abs", "sign", "floor", "ceil", "factorial", "gcd", "lcm", "nCr", "nPr"].contains(name), case .exact(let value) = try evaluate(.call(name, values)) { return .number(value) }
             return .call(name, values)
         case .list(let values): return .list(try values.map { try simplifyNode($0, remaining: &remaining) })

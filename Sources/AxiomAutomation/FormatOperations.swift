@@ -5,10 +5,12 @@ import AxiomPlot
 
 extension AutomationService {
     func importOperation(_ a: [String: JSONValue]) throws -> JSONValue {
-        let path = a["path"]?.stringValue
+        func optionalString(_ key: String) throws -> String? { a[key] == nil ? nil : try a.string(key) }
+        let path = try optionalString("path"), suppliedText = try optionalString("text")
+        guard path == nil || suppliedText == nil else { throw AutomationError.invalidArgument("Choose one import source: path or text") }
         let format = try a.string("format", default: path.map { URL(fileURLWithPath: $0).pathExtension.lowercased() } ?? "markdown").lowercased()
         let data: Data
-        if let text = a["text"]?.stringValue { data = Data(text.utf8) }
+        if let suppliedText { data = Data(suppliedText.utf8) }
         else if let path { data = try Data(contentsOf: resolvedURL(path)) }
         else { throw AutomationError.invalidArgument("import requires text or path") }
         let title = try a.string("title", default: path.map { URL(fileURLWithPath: $0).deletingPathExtension().lastPathComponent } ?? "Imported")
@@ -21,83 +23,244 @@ extension AutomationService {
             document.blocks = [MathBlock(kind: .table, title: title, table: try DelimitedText.decode(text, delimiter: format == "csv" ? "," : "\t"))]
         case "md", "markdown":
             guard let text else { throw AutomationError.invalidArgument("Markdown must use UTF-8") }
-            if let start = text.range(of: "```axiom-json\n"), let end = text[start.upperBound...].range(of: "\n```") {
-                document = try DocumentCodec.decode(Data(text[start.upperBound..<end.lowerBound].utf8))
-            } else {
-                let chunks = text.components(separatedBy: "$$")
-                for (index, chunk) in chunks.enumerated() where !chunk.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    document.blocks.append(MathBlock(kind: index % 2 == 0 ? .note : .expression, source: chunk.trimmingCharacters(in: .whitespacesAndNewlines)))
-                }
+            let normalized = text.replacingOccurrences(of: "\r\n", with: "\n")
+            if let decoded = try DocumentTextFormats.readMarkdown(normalized) { document = decoded }
+            else {
+                let chunks = normalized.components(separatedBy: "$$")
                 guard chunks.count % 2 == 1 else { throw AutomationError.invalidArgument("Unclosed display-math delimiter in Markdown") }
+                for (index, chunk) in chunks.enumerated() where !chunk.isEmpty {
+                    document.blocks.append(MathBlock(kind: index % 2 == 0 ? .note : .expression, source: chunk))
+                }
             }
         case "tex", "latex":
             guard let text else { throw AutomationError.invalidArgument("LaTeX must use UTF-8") }
-            let regex = try NSRegularExpression(pattern: #"\\\[(.*?)\\\]"#, options: .dotMatchesLineSeparators)
-            let matches = regex.matches(in: text, range: NSRange(text.startIndex..., in: text))
-            let sources = matches.isEmpty ? [text] : matches.compactMap { Range($0.range(at: 1), in: text).map { String(text[$0]) } }
-            document.blocks = try sources.map { source in
-                let parsed = try MathEngine().parse(source)
-                return MathBlock(kind: .expression, source: parsed.description)
-            }
+            let normalized = text.replacingOccurrences(of: "\r\n", with: "\n")
+            if let decoded = try DocumentTextFormats.readLaTeX(normalized, mathModules: mathModules) { document = decoded }
+            else { document.blocks = try DocumentTextFormats.importForeignLaTeX(normalized, engine: engine([:])) }
         case "mathml", "mml", "xml":
             guard let text else { throw AutomationError.invalidArgument("MathML must use UTF-8") }
-            let expression = try MathMarkup.parseMathML(text); _ = try MathEngine().parse(expression)
-            document.blocks = [MathBlock(kind: .expression, source: expression)]
+            if let json = try MathMarkup.embeddedAxiomJSON(in: text) {
+                let decoded = try DocumentCodec.decode(Data(json.utf8))
+                let parser = try DocumentTextFormats.parsingEngine(decoded, mathModules: mathModules)
+                let expression = try MathMarkup.parseMathML(text, knownFunctions: parser.functionNames)
+                let generated = try DocumentTextFormats.mathML(decoded, mathModules: mathModules)
+                guard expression == (try MathMarkup.parseMathML(generated, knownFunctions: parser.functionNames)) else { throw AutomationError.invalidArgument("The MathML representation differs from its embedded Axiom source. Resolve the two edited versions before importing; neither has been discarded.") }
+                document = decoded
+            } else {
+                let parser = try engine([:]), expression = try MathMarkup.parseMathML(text, knownFunctions: parser.functionNames)
+                _ = try parser.parse(expression)
+                document.blocks = [MathBlock(kind: .expression, source: expression)]
+            }
         case "png", "jpg", "jpeg", "tiff", "pdf", "svg":
             let mime = ["png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "tiff": "image/tiff", "pdf": "application/pdf", "svg": "image/svg+xml"][format]!
             document.blocks = [MathBlock(kind: .image, title: title, asset: .init(name: path.map { URL(fileURLWithPath: $0).lastPathComponent } ?? title + "." + format, mimeType: mime, data: data))]
         default: throw AutomationError.notSupported("Unsupported import format: \(format)")
         }
-        if let path = a["destination"]?.stringValue { document = try DocumentStore().save(document, to: resolvedURL(path)) }
+        if let destination = try optionalString("destination") { document = try DocumentStore().save(document, to: resolvedURL(destination)) }
         return try .from(document.validated())
     }
 
     func exportOperation(_ a: [String: JSONValue]) throws -> JSONValue {
+        func optionalString(_ key: String) throws -> String? { a[key] == nil ? nil : try a.string(key) }
         let format = try a.string("format").lowercased(), destination = try resolvedURL(a.string("destination"))
+        let explicitExpression = try optionalString("expression"), path = try optionalString("path")
+        guard a["document"] == nil || path == nil else { throw AutomationError.invalidArgument("Choose one document source: document or path") }
         let document: WorkspaceDocument
         if let data = a["document"] { document = try data.decode(WorkspaceDocument.self).validated() }
-        else if let path = a["path"]?.stringValue { document = try DocumentStore().load(from: resolvedURL(path)) }
-        else if let expression = a["expression"]?.stringValue { document = WorkspaceDocument(blocks: [MathBlock(kind: .expression, source: expression)]) }
+        else if let path { document = try DocumentStore().load(from: resolvedURL(path)) }
+        else if let explicitExpression { document = WorkspaceDocument(blocks: [MathBlock(kind: .expression, source: explicitExpression)]) }
         else { throw AutomationError.invalidArgument("Provide document, path or expression") }
+        let selectedBlock: MathBlock?
+        if let text = try optionalString("blockID") {
+            guard let id = UUID(uuidString: text), let block = document.blocks.first(where: { $0.id == id }) else { throw AutomationError.invalidArgument("blockID must identify a block in the document") }
+            selectedBlock = block
+        } else { selectedBlock = nil }
+        if let overwrite = a["overwrite"], overwrite.boolValue == nil { throw AutomationError.invalidArgument("overwrite must be a boolean") }
         if FileManager.default.fileExists(atPath: destination.path), a["overwrite"]?.boolValue != true { throw DocumentError.exists(destination.path) }
+        let bounds = a["bounds"] == nil ? PlotBounds2D(xMin: document.settings.xMin, xMax: document.settings.xMax, yMin: document.settings.yMin, yMax: document.settings.yMax) : try bounds2D(a)
         let data: Data
-        var editable = true
+        var editable = true, complete = true, scope = "document"
+        var included = document.blocks.map { $0.id.uuidString }
+        var representation = "Complete editable Axiom document"
         switch format {
         case "axiom", "json": data = try DocumentCodec.encode(document)
         case "csv", "tsv":
-            guard let table = document.blocks.compactMap(\.table).first else { throw AutomationError.invalidArgument("The document has no table to export") }
-            data = Data(DelimitedText.encode(table, delimiter: format == "csv" ? "," : "\t").utf8)
+            let block = selectedBlock ?? (document.blocks.count == 1 ? document.blocks.first : nil)
+            guard let block, block.kind == .table, let table = block.table else { throw AutomationError.invalidArgument("CSV/TSV exports one table. Supply its blockID for a document containing multiple blocks.") }
+            if table.columns.isEmpty {
+                guard table.rows.isEmpty else { throw AutomationError.notSupported("A table with zero columns and nonzero rows cannot be represented losslessly as CSV/TSV") }
+                data = Data()
+            } else { data = Data(DelimitedText.encode(table, delimiter: format == "csv" ? "," : "\t").utf8) }
+            complete = false; scope = "block"; included = [block.id.uuidString]
+            representation = "Selected table cells and headers; document settings and block metadata are not included"
         case "md", "markdown":
-            var markdown = "# " + document.title + "\n\n"
-            for block in document.blocks {
-                switch block.kind {
-                case .note: markdown += block.source + "\n\n"
-                case .expression, .plot2D, .plot3D: markdown += "$$\n" + block.source + "\n$$\n\n"
-                case .table: if let table = block.table { markdown += "```csv\n" + DelimitedText.encode(table) + "```\n\n" }
-                default: markdown += (block.title.isEmpty ? block.kind.rawValue : block.title) + "\n\n"
-                }
-            }
-            markdown += "## Editable Axiom source\n\n```axiom-json\n" + String(decoding: try DocumentCodec.encode(document), as: UTF8.self) + "\n```\n"
-            data = Data(markdown.utf8)
+            data = Data(try DocumentTextFormats.markdown(document).utf8)
+            representation = "Markdown with readable content and the complete editable document in an axiom-json source block"
         case "latex", "tex":
-            let (engine, _) = try WorkspaceEvaluator.makeEngine(document)
-            let expressions = try document.blocks.filter { $0.kind == .expression && !$0.source.isEmpty }.map { "\\[" + MathMarkup.latex(try engine.parse($0.source)) + "\\]" }
-            data = Data(("\\documentclass{article}\n\\usepackage{amsmath,amssymb}\n\\begin{document}\n" + expressions.joined(separator: "\n") + "\n\\end{document}\n").utf8)
+            data = Data(try DocumentTextFormats.latex(document, mathModules: mathModules).utf8)
+            representation = "LaTeX prose, tables and expressions; the complete editable document, including graph and image sources, is preserved in JSON comments"
         case "mathml", "mml":
-            let source = a["expression"]?.stringValue ?? document.blocks.first(where: { $0.kind == .expression })?.source
-            guard let source else { throw AutomationError.invalidArgument("MathML export needs an expression") }
-            let (engine, _) = try WorkspaceEvaluator.makeEngine(document)
-            data = Data(MathMarkup.mathML(try engine.parse(source)).utf8)
+            if let source = explicitExpression ?? selectedBlock?.source {
+                let parser = try DocumentTextFormats.parsingEngine(document, mathModules: mathModules)
+                data = Data(MathMarkup.mathML(try parser.parse(source)).utf8)
+                complete = false; scope = "expression"; included = selectedBlock.map { [$0.id.uuidString] } ?? []
+                representation = "One editable mathematical expression in Content MathML"
+            } else {
+                data = Data(try DocumentTextFormats.mathML(document, mathModules: mathModules).utf8)
+                representation = "Content MathML expressions with the complete editable document in an application/vnd.axiom+json annotation"
+            }
+            guard data.count <= 32_000_000 else { throw AutomationError.invalidArgument("MathML output exceeds the 32 MB import limit; export JSON for large embedded assets") }
         case "svg":
-            let source = a["expression"]?.stringValue ?? document.blocks.first(where: { $0.kind == .plot2D || $0.kind == .expression })?.source
-            guard let source else { throw AutomationError.invalidArgument("SVG export needs a 2D expression") }
-            data = Data(try PlotRendering.svg(expression: source, document: document, bounds: bounds2D(a)).utf8); editable = false
+            let block = selectedBlock ?? (document.blocks.count == 1 ? document.blocks.first : nil)
+            guard let source = explicitExpression ?? block?.source, !source.isEmpty else { throw AutomationError.invalidArgument("SVG exports one 2D graph. Supply expression or select its blockID.") }
+            guard explicitExpression != nil || block?.kind == .expression || block?.kind == .plot2D else { throw AutomationError.invalidArgument("SVG graph export requires a 2D expression block") }
+            data = Data(try PlotRendering.svg(expression: source, document: document, bounds: bounds, style: block?.style ?? .init(), mathModules: mathModules).utf8)
+            editable = false; complete = false; scope = "graph"; included = block.map { [$0.id.uuidString] } ?? []
+            representation = "Rendered 2D graph; save an editable format to preserve mathematical source"
         case "png", "pdf":
-            data = try PlotRendering.rasterOrPDF(format: format, document: document, expression: a["expression"]?.stringValue, bounds: bounds2D(a)); editable = false
+            if let selectedBlock { included = [selectedBlock.id.uuidString]; scope = "block" }
+            if explicitExpression != nil { scope = "graph"; included = selectedBlock.map { [$0.id.uuidString] } ?? [] }
+            data = try PlotRendering.rasterOrPDF(format: format, document: document, expression: explicitExpression, bounds: bounds, blockID: selectedBlock?.id, mathModules: mathModules)
+            editable = false; complete = false
+            representation = "Rendered \(scope); save an editable format to preserve mathematical source, assets and settings"
         default: throw AutomationError.notSupported("Unsupported export format: \(format)")
         }
         try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
         try data.write(to: destination, options: .atomic)
-        return .object(["path": .string(destination.path), "format": .string(format), "bytes": .number(Double(data.count)), "editableMathematicalSource": .bool(editable)])
+        return .object(["path": .string(destination.path), "format": .string(format), "bytes": .number(Double(data.count)), "editableMathematicalSource": .bool(editable), "completeDocument": .bool(complete), "scope": .string(scope), "includedBlockIDs": .array(included.map(JSONValue.string)), "representation": .string(representation)])
+    }
+}
+
+/// Standard formats retain readable presentations and a documented, plain JSON source.
+/// The importer refuses conflicting edits instead of silently replacing either version.
+enum DocumentTextFormats {
+    static let markdownMarker = "## Editable Axiom source\n\n```axiom-json\n"
+    static let latexMarker = "% AXIOM-DOCUMENT-BEGIN\n"
+    static let latexEnd = "% AXIOM-DOCUMENT-END"
+
+    static func parsingEngine(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> MathEngine {
+        var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians)
+        NumericalFunctionBridge.install(into: &engine)
+        for module in mathModules { try module.install(into: &engine) }
+        let functions = document.blocks.compactMap(WorkspaceEvaluator.definition).compactMap { definition -> UserFunctionSource? in
+            guard let parameters = definition.parameters else { return nil }
+            return UserFunctionSource(name: definition.name, parameters: parameters, expression: definition.expression)
+        }
+        // Parsing display formulas does not require evaluating table cells or resolving variables.
+        // Invalid function definitions remain intact in the embedded JSON and visible source.
+        try? engine.defineAll(functions)
+        return engine
+    }
+
+    static func markdownBody(_ document: WorkspaceDocument) -> String {
+        var text = "# " + document.title + "\n\n"
+        for block in document.blocks {
+            if !block.title.isEmpty { text += "### " + block.title + "\n\n" }
+            switch block.kind {
+            case .note: text += block.source + "\n\n"
+            case .expression, .plot2D, .plot3D: text += "$$\n" + block.source + "\n$$\n\n"
+            case .table:
+                if let table = block.table { text += "```csv\n" + DelimitedText.encode(table).replacingOccurrences(of: "\r\n", with: "\n") + "```\n\n" }
+            case .slider:
+                if let slider = block.slider { text += "\(slider.variable) = \(slider.value), range [\(slider.minimum), \(slider.maximum)], step \(slider.step), period \(slider.period) s\n\n" }
+            case .image:
+                if let asset = block.asset { text += "Image: \(asset.name) (\(asset.mimeType), \(asset.data.count) bytes; original data in editable source)\n\n" }
+                if !block.source.isEmpty { text += block.source + "\n\n" }
+            default: text += block.kind.rawValue + ": " + block.source + "\n\n"
+            }
+        }
+        return text.replacingOccurrences(of: "\r\n", with: "\n")
+    }
+    static func markdown(_ document: WorkspaceDocument) throws -> String {
+        markdownBody(document) + markdownMarker + String(decoding: try DocumentCodec.encode(document), as: UTF8.self) + "\n```\n"
+    }
+    static func readMarkdown(_ text: String) throws -> WorkspaceDocument? {
+        guard let start = text.range(of: markdownMarker, options: .backwards) else {
+            guard !text.contains("```axiom-json") else { throw AutomationError.invalidArgument("Incomplete editable Axiom source block in Markdown") }
+            return nil
+        }
+        guard let end = text[start.upperBound...].range(of: "\n```"), text[end.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AutomationError.invalidArgument("Malformed Axiom source block or unmerged content after it") }
+        let document = try DocumentCodec.decode(Data(text[start.upperBound..<end.lowerBound].utf8))
+        guard String(text[..<start.lowerBound]) == markdownBody(document) else { throw AutomationError.invalidArgument("The Markdown presentation differs from its embedded Axiom source. Resolve the two edited versions, or remove the source section to import the edited Markdown as new blocks.") }
+        return document
+    }
+    static func escapeTeX(_ text: String) -> String {
+        text.map { character -> String in
+            switch character {
+            case "\\": return "\\textbackslash{}"
+            case "{", "}", "#", "$", "%", "&", "_": return "\\" + String(character)
+            case "~": return "\\textasciitilde{}"
+            case "^": return "\\textasciicircum{}"
+            case "\n", "\r\n": return "\\newline{}\n"
+            case "\r": return ""
+            default: return String(character)
+            }
+        }.joined()
+    }
+    static func latexBody(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> String {
+        let engine = try parsingEngine(document, mathModules: mathModules)
+        var text = "\\documentclass[UTF8]{ctexart}\n\\usepackage{amsmath,amssymb,longtable}\n\\begin{document}\n\\section*{" + escapeTeX(document.title) + "}\n"
+        for block in document.blocks {
+            if !block.title.isEmpty { text += "\\subsection*{" + escapeTeX(block.title) + "}\n" }
+            switch block.kind {
+            case .note: text += escapeTeX(block.source) + "\n\\par\n"
+            case .expression:
+                if let expression = try? engine.parse(block.source) { text += "\\[" + MathMarkup.latex(expression) + "\\]\n" }
+                else { text += "\\texttt{" + escapeTeX(block.source) + "}\n\\par\n" }
+            case .table:
+                if let table = block.table, !table.columns.isEmpty {
+                    let width = 0.9 / Double(table.columns.count)
+                    text += "\\begin{longtable}{" + Array(repeating: "p{\(width)\\linewidth}", count: table.columns.count).joined() + "}\n"
+                    for row in [table.columns] + table.rows { text += row.map(escapeTeX).joined(separator: " & ") + " \\\\" + "\n" }
+                    text += "\\end{longtable}\n"
+                } else { text += "Empty table.\\par\n" }
+            case .image:
+                if let asset = block.asset { text += escapeTeX("Image: \(asset.name) (\(asset.mimeType), \(asset.data.count) bytes; original data in editable source comments)") + "\\par\n" }
+                if !block.source.isEmpty { text += escapeTeX(block.source) + "\\par\n" }
+            case .slider:
+                if let slider = block.slider { text += escapeTeX("\(slider.variable) = \(slider.value), range [\(slider.minimum), \(slider.maximum)], step \(slider.step), period \(slider.period) s") + "\\par\n" }
+            default: text += "\\texttt{" + escapeTeX(block.kind.rawValue + ": " + block.source) + "}\\par\n"
+            }
+        }
+        return text + "\\end{document}\n"
+    }
+    static func latex(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> String {
+        let json = String(decoding: try DocumentCodec.encode(document), as: UTF8.self)
+        return try latexBody(document, mathModules: mathModules) + latexMarker + json.components(separatedBy: "\n").map { "% " + $0 }.joined(separator: "\n") + "\n" + latexEnd + "\n"
+    }
+    static func readLaTeX(_ text: String, mathModules: [any MathFunctionModule] = []) throws -> WorkspaceDocument? {
+        guard let start = text.range(of: latexMarker, options: .backwards) else { return nil }
+        guard let end = text[start.upperBound...].range(of: "\n" + latexEnd), text[end.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AutomationError.invalidArgument("Malformed editable Axiom source comments in LaTeX") }
+        let lines = text[start.upperBound..<end.lowerBound].components(separatedBy: "\n")
+        guard lines.allSatisfy({ $0.hasPrefix("% ") }) else { throw AutomationError.invalidArgument("Malformed JSON source comment in LaTeX") }
+        let json = lines.map { String($0.dropFirst(2)) }.joined(separator: "\n")
+        let document = try DocumentCodec.decode(Data(json.utf8))
+        guard String(text[..<start.lowerBound]) == (try latexBody(document, mathModules: mathModules)) else { throw AutomationError.invalidArgument("The LaTeX presentation differs from its embedded Axiom source. Resolve both edited versions, or remove the source comments to import the edited TeX without discarding them.") }
+        return document
+    }
+    static func importForeignLaTeX(_ text: String, engine: MathEngine) throws -> [MathBlock] {
+        let regex = try NSRegularExpression(pattern: #"\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$"#)
+        let matches = regex.matches(in: text, range: NSRange(text.startIndex..., in: text))
+        if matches.isEmpty {
+            if let parsed = try? engine.parse(text) { return [MathBlock(kind: .expression, source: parsed.description)] }
+            return text.isEmpty ? [] : [MathBlock(kind: .note, title: "LaTeX source", source: text)]
+        }
+        var blocks: [MathBlock] = [], cursor = text.startIndex
+        for match in matches {
+            guard let full = Range(match.range, in: text), let inner = Range(match.range(at: match.range(at: 1).location == NSNotFound ? 2 : 1), in: text) else { continue }
+            if cursor < full.lowerBound { blocks.append(MathBlock(kind: .note, source: String(text[cursor..<full.lowerBound]))) }
+            let source = String(text[inner])
+            if let parsed = try? engine.parse(source) { blocks.append(MathBlock(kind: .expression, source: parsed.description)) }
+            else { blocks.append(MathBlock(kind: .note, title: "Unparsed LaTeX display source", source: String(text[full]))) }
+            cursor = full.upperBound
+        }
+        if cursor < text.endIndex { blocks.append(MathBlock(kind: .note, source: String(text[cursor...]))) }
+        return blocks
+    }
+    static func mathML(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> String {
+        let engine = try parsingEngine(document, mathModules: mathModules)
+        let expressions = try document.blocks.filter { $0.kind == .expression && !$0.source.isEmpty }.map { try engine.parse($0.source) }
+        let expression: MathExpression = expressions.count == 1 ? expressions[0] : .list(expressions)
+        return MathMarkup.mathML(expression, annotationJSON: String(decoding: try DocumentCodec.encode(document), as: UTF8.self))
     }
 }

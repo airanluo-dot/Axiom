@@ -1,4 +1,5 @@
 import XCTest
+import AxiomMath
 @testable import AxiomAutomation
 
 final class NumericalIntegrationTests: XCTestCase {
@@ -30,11 +31,11 @@ final class NumericalIntegrationTests: XCTestCase {
         let shifted = try service.execute(.init(operation:"evaluate",arguments:["expression":.string("tcdf(5,7,5,3)")]))
         XCTAssertEqual(shifted["text"].stringValue,"0.5")
         let determinant = try service.execute(.init(operation:"evaluate",arguments:["expression":.string("det([[0,2,1],[1,1,0],[2,0,1]])")]))
-        XCTAssertEqual(determinant["text"].stringValue,"-4.0")
+        XCTAssertEqual(try determinant["value"].decode(MathValue.self).realValue, -4)
         let rows = try service.execute(.init(operation:"evaluate",arguments:["expression":.string("rows([[1,2],[3,4]])")]))
-        XCTAssertEqual(rows["text"].stringValue,"[[[1.0, 2.0]], [[3.0, 4.0]]]")
+        XCTAssertEqual(try rows["value"].decode(MathValue.self), .list([.list([.list([.real(1), .real(2)])]), .list([.list([.real(3), .real(4)])])]))
         let columns = try service.execute(.init(operation:"evaluate",arguments:["expression":.string("columns([[1,2],[3,4]])")]))
-        XCTAssertEqual(columns["text"].stringValue,"[[[1.0], [3.0]], [[2.0], [4.0]]]")
+        XCTAssertEqual(try columns["value"].decode(MathValue.self), .list([.list([.list([.real(1)]), .list([.real(3)])]), .list([.list([.real(2)]), .list([.real(4)])])]))
     }
 
     func testAgentDragPreservesGliderAndRejectsDerivedPoint() throws {

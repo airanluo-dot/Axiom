@@ -12,6 +12,19 @@ concurrency:
   group: axiom-verify-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  portable-core:
+    name: Shared engine and protocol portability
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and exercise shared offline modules
+        run: |
+          swift --version
+          swift test --parallel
+      - name: Exercise actual CLI and MCP binaries
+        run: python3 script/test_interfaces.py
   native:
     runs-on: xcode-27
     timeout-minutes: 30

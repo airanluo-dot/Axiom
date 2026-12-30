@@ -7,7 +7,7 @@ public struct MCPConnection: Sendable {
     private var initialized = false
     private var ready = false
     private let service: AutomationService
-    public init(service: AutomationService = .init()) { self.service = service }
+    public init(service: AutomationService = .init(sessions: WorkspaceSessionRegistry())) { self.service = service }
 
     public mutating func handle(_ request: JSONValue) -> JSONValue? {
         let id = request.objectValue?["id"]
