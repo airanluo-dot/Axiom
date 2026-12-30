@@ -42,20 +42,43 @@ private func recognitionFixture(twoDimensional: Bool) throws -> Data {
     return encoded as Data
 }
 
-private func retainFixture(_ name: String, image: Data, result: RecognitionResult) throws {
-    guard let path = ProcessInfo.processInfo.environment["AXIOM_RECOGNITION_FIXTURE_OUTPUT"], !path.isEmpty else { return }
+private func fixtureOutputDirectory() throws -> URL? {
+    guard let path = ProcessInfo.processInfo.environment["AXIOM_RECOGNITION_FIXTURE_OUTPUT"], !path.isEmpty else { return nil }
     let directory = URL(fileURLWithPath: path, isDirectory: true)
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-    try image.write(to: directory.appendingPathComponent(name + ".png"), options: .atomic)
+    return directory
+}
+
+private func recognizeFixture(_ name: String, image: Data) async throws -> RecognitionResult {
+    let directory = try fixtureOutputDirectory()
+    // Retain the exact input even when the first operating-system request fails.
+    if let directory { try image.write(to: directory.appendingPathComponent(name + ".png"), options: .atomic) }
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-    try encoder.encode(result).write(to: directory.appendingPathComponent(name + ".json"), options: .atomic)
+    do {
+        let result = try await AxiomRecognitionEngine.recognizeImage(image, languages: ["en-US"])
+        if let directory {
+            try encoder.encode(result).write(to: directory.appendingPathComponent(name + ".json"), options: .atomic)
+        }
+        return result
+    } catch {
+        let failure: RecognitionFailure
+        if case RecognitionError.nativeFailure(let detail) = error { failure = detail }
+        else { failure = RecognitionFailure(stage: "fixture", engineVersion: "AxiomRecognitionEngine", error: error) }
+        if let directory {
+            do {
+                try encoder.encode(failure).write(to: directory.appendingPathComponent(name + ".failure.json"), options: .atomic)
+            } catch {
+                Issue.record("Could not retain native recognition failure evidence: \(error)")
+            }
+        }
+        throw error
+    }
 }
 
 @Test func nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance() async throws {
     let image = try recognitionFixture(twoDimensional: false)
-    let result = try await AxiomRecognitionEngine.recognizeImage(image, languages: ["en-US"])
-    try retainFixture("printed-text", image: image, result: result)
+    let result = try await recognizeFixture("printed-text", image: image)
     #expect(result.text.contains("12345"))
     #expect(result.text == result.lines.map(\.text).joined(separator: "\n"))
     #expect(result.source == "vision-image" && result.requiresCorrection)
@@ -70,8 +93,7 @@ private func retainFixture(_ name: String, image: Data, result: RecognitionResul
 
 @Test func nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence() async throws {
     let image = try recognitionFixture(twoDimensional: true)
-    let result = try await AxiomRecognitionEngine.recognizeImage(image, languages: ["en-US"])
-    try retainFixture("printed-two-dimensional", image: image, result: result)
+    let result = try await recognizeFixture("printed-two-dimensional", image: image)
     #expect(!result.text.isEmpty)
     let source = try #require(result.layoutSource)
     let known = Set(source.tokens.map(\.id))

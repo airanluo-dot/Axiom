@@ -170,3 +170,48 @@ This is native execution evidence, not native acceptance. Later fixes need a new
 run. PDF output, extracted character bounds and preview images are now retained
 by the workflow to distinguish actual rendering defects from measurement errors.
 No native tests are removed and no failed mathematical reference is loosened.
+
+## Build 25: shared regressions and screen geometry verified
+
+Commit `704a0a82b872c0e8fd835f9510342413fb111695` passed **322 XCTest
+cases and 28 Swift Testing cases**, followed by the actual CLI/MCP subprocess
+harness. New passing cases cover function redefinition during symbolic
+integration (eight kernel and two automation cases), four independent linear
+model design/offset/uncertainty cases, and six portable screen-space ribbon
+geometry cases. Native SceneKit projection and pixel fixtures still require
+their separate macOS execution.
+
+[Run 52792790155](https://github.com/airanluo-dot/Axiom/actions/runs/52792790155),
+[portable xUnit artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/artifacts/18257692681).
+At 00:46 Beijing on 31 December, build 24's native job had been cancelled while
+unassigned and build 25's native job was still queued. Build 25 includes PDF
+diagnostic output collection while retaining the original failed assertions.
+Uncommitted regression-expression, typed calculus, IME, Vision and ODE changes
+are not covered by this passing run. The first release target remains unchanged.
+
+### Build 25 native execution and retained artifacts
+
+Native job **163411040253** subsequently ran on the official macOS 27 arm64
+image and completed its native compilation. Its xUnit report contains 337
+XCTest cases: 333 passed and four PDF cases failed. The Swift Testing output
+also retains two failing real-image recognition cases and one failing IME undo
+case. This native job failed overall; its packaging and app-launch steps were
+therefore skipped.
+
+The new native SceneKit camera/resize projection tests and the real color/alpha
+rendering fixture passed. This is automated renderer evidence, not physical
+trackpad, VoiceOver or display-frame-pacing acceptance.
+
+[Native run](https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253),
+[native evidence archive](https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/artifacts/18258144691).
+The downloaded archive's SHA256 was independently checked against GitHub's
+reported digest: `c1d192e55593e8dd0f1c5c00a1744a7b1b28b87016478a6e8d7afb56d7cae767`.
+
+Actual previews show complete underscore markers and correctly lowered
+subscripts. PDFKit extraction reordered underscore glyphs onto separate lines,
+which affects reusable/accessibility text and requires a production fix.
+For the script fixture, actual character bounds place the base R at midY
+688.8587 and the subscript 7 at 677.0228; the failed test instead measured the
+same line-selection rectangle for both. Its measurement needs correction while
+retaining the original script-position requirement. These observations do not
+make the failed run a pass, and subsequent repairs require another native run.

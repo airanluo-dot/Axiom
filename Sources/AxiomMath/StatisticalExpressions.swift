@@ -6,12 +6,15 @@ enum StatisticalConstructors {
 
     static func apply(_ rawName: String, _ values: [MathValue], engine: MathEngine) throws -> MathValue? {
         let name = rawName.lowercased()
-        if let kind = inferenceNames[name] {
+        let selectedKind: InferenceKind? = name == "ttest" && values.count == 1 && values[0].regressionParameterValue != nil
+            ? .regressionCoefficientTTest : inferenceNames[name]
+        if let kind = selectedKind {
             let counts: ClosedRange<Int>
             switch kind {
             case .zTest: counts = 2...6
             case .tTest: counts = 1...6
             case .pairedTTest, .regressionSlopeTTest: counts = 2...2
+            case .regressionCoefficientTTest: counts = 1...1
             case .proportionZTest: counts = 2...4
             case .chiSquareIndependence: counts = 1...1024
             case .chiSquareGoodnessOfFit: counts = 1...2

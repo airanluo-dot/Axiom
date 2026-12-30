@@ -64,7 +64,7 @@ public enum DistributionOperation: String, Codable, Sendable {
 public typealias DistributionBackend = @Sendable (DistributionOperation, MathDistribution, [MathValue]) throws -> MathValue
 
 public enum InferenceKind: String, Codable, Sendable {
-    case zTest, tTest, pairedTTest, regressionSlopeTTest, proportionZTest, chiSquareIndependence, chiSquareGoodnessOfFit
+    case zTest, tTest, pairedTTest, regressionSlopeTTest, regressionCoefficientTTest, proportionZTest, chiSquareIndependence, chiSquareGoodnessOfFit
 }
 public enum InferenceAlternative: String, Codable, Sendable { case twoSided, less, greater }
 
@@ -79,6 +79,11 @@ public struct MathInferenceSpecification: Codable, Sendable, Equatable {
     public init(kind: InferenceKind, arguments: [MathValue], nullValue: Double? = nil, alternative: InferenceAlternative = .twoSided, confidence: Double = 0.95) throws {
         guard !arguments.isEmpty, arguments.count <= 1024, nullValue?.isFinite != false, confidence.isFinite, confidence > 0, confidence < 1 else { throw MathError.domain("Invalid inference specification") }
         for argument in arguments { _ = try checked(argument) }
+        if kind == .regressionCoefficientTTest {
+            guard arguments.count == 1, let parameter = arguments[0].regressionParameterValue, parameter.hasOLSProvenance else {
+                throw MathError.unsupported("A coefficient t test requires the original source of an identified linear least-squares coefficient")
+            }
+        }
         self.kind = kind; self.arguments = arguments; self.nullValue = nullValue; self.alternative = alternative; self.confidence = confidence
     }
     private enum CodingKeys: String, CodingKey { case kind, arguments, nullValue, alternative, confidence }

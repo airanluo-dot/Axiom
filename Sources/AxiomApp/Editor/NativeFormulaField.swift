@@ -155,32 +155,32 @@ final class FormulaKeyboardController {
         guard string != value else { return }
         let selected = selectedRange()
         applyingModel = true
-        string = value
-        let length = (value as NSString).length
-        let start = validCaretBoundary(min(selected.location == NSNotFound ? length : selected.location, length))
-        let end = validCaretBoundary(min(length, start + min(selected.length, length - start)))
-        setSelectedRange(NSRange(location: start, length: max(0, end - start)))
+        performAppKitEdit {
+            string = value
+            let length = (value as NSString).length
+            let start = validCaretBoundary(min(selected.location == NSNotFound ? length : selected.location, length))
+            let end = validCaretBoundary(min(length, start + min(selected.length, length - start)))
+            setSelectedRange(NSRange(location: start, length: max(0, end - start)))
+        }
         applyingModel = false
         invalidateIntrinsicContentSize()
     }
 
     override func setMarkedText(_ string: Any, selectedRange: NSRange, replacementRange: NSRange) {
-        inputDepth += 1
-        super.setMarkedText(string, selectedRange: selectedRange, replacementRange: replacementRange)
-        inputDepth -= 1
+        performAppKitEdit {
+            super.setMarkedText(string, selectedRange: selectedRange, replacementRange: replacementRange)
+        }
         reportComposition()
         invalidateIntrinsicContentSize()
     }
 
     override func insertText(_ insertString: Any, replacementRange: NSRange) {
-        inputDepth += 1
-        super.insertText(insertString, replacementRange: replacementRange)
-        inputDepth -= 1
+        performAppKitEdit { super.insertText(insertString, replacementRange: replacementRange) }
         publishCompletedEdit()
     }
 
     override func unmarkText() {
-        super.unmarkText()
+        performAppKitEdit { super.unmarkText() }
         publishCompletedEdit()
     }
 
@@ -188,6 +188,57 @@ final class FormulaKeyboardController {
         super.didChangeText()
         invalidateIntrinsicContentSize()
         publishCompletedEdit()
+    }
+
+    /// The document records the completed edit. AppKit may still perform
+    /// internal marked-text/selection bookkeeping when allowsUndo is false,
+    /// so exclude only this synchronous storage mutation from that history.
+    /// Re-enable registration before publishing the one model transaction.
+    private func performAppKitEdit(_ edit: () -> Void) {
+        var managers: [UndoManager] = []
+        for manager in [sharedUndoManager, super.undoManager, window?.undoManager].compactMap({ $0 }) {
+            if manager.isUndoRegistrationEnabled, !managers.contains(where: { $0 === manager }) {
+                managers.append(manager)
+                manager.disableUndoRegistration()
+            }
+        }
+        inputDepth += 1
+        defer {
+            inputDepth -= 1
+            for manager in managers.reversed() { manager.enableUndoRegistration() }
+        }
+        edit()
+    }
+
+    /// NSTextView's own text undo is disabled. These standard responder-chain
+    /// actions therefore target the shared document/draft history explicitly.
+    @objc(undo:) func undoFormulaEdit(_ sender: Any?) {
+        guard !hasMarkedText(), inputDepth == 0, let manager = undoManager, manager.canUndo else { return }
+        manager.undo()
+    }
+
+    @objc(redo:) func redoFormulaEdit(_ sender: Any?) {
+        guard !hasMarkedText(), inputDepth == 0, let manager = undoManager, manager.canRedo else { return }
+        manager.redo()
+    }
+
+    override func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if let allowed = validateHistoryAction(menuItem.action) { return allowed }
+        return super.validateMenuItem(menuItem)
+    }
+
+    override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
+        if let allowed = validateHistoryAction(item.action) { return allowed }
+        return super.validateUserInterfaceItem(item)
+    }
+
+    private func validateHistoryAction(_ action: Selector?) -> Bool? {
+        guard let action else { return nil }
+        switch NSStringFromSelector(action) {
+        case "undo:": return !hasMarkedText() && inputDepth == 0 && (undoManager?.canUndo ?? false)
+        case "redo:": return !hasMarkedText() && inputDepth == 0 && (undoManager?.canRedo ?? false)
+        default: return nil
+        }
     }
 
     override func becomeFirstResponder() -> Bool {

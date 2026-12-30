@@ -14,6 +14,7 @@ public struct MathEngine: Sendable {
     var matrixBackend: MatrixBackend?
     var distributionBackend: DistributionBackend?
     var inferenceBackend: InferenceBackend?
+    var regressionBackend: RegressionBackend?
     /// Persist this seed in the owning document to reproduce simulation results.
     public var randomSeed: UInt64
     public var angleMode: AngleMode {
@@ -23,11 +24,11 @@ public struct MathEngine: Sendable {
     public init(angleMode: AngleMode = .radians, randomSeed: UInt64 = 0) {
         options = EvaluationOptions(angleUnit: angleMode)
         constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
-        distributionBackend = nil; inferenceBackend = nil; self.randomSeed = randomSeed
+        distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; self.randomSeed = randomSeed
     }
     public init(options: EvaluationOptions, randomSeed: UInt64 = 0) {
         self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
-        distributionBackend = nil; inferenceBackend = nil; self.randomSeed = randomSeed
+        distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; self.randomSeed = randomSeed
     }
     public static let builtinFunctionNames: Set<String> = [
         "sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "atan2", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot",
@@ -210,6 +211,10 @@ private final class ExpressionEvaluator {
             default: throw MathError.unsupported("Unary operator \(operation)")
             }
         case .binary(let operation, let left, let right):
+            if operation == "~" {
+                guard variables == globalBindings else { throw MathError.unsupported("A regression relation requires a standalone global scope; publish its coefficients before using them inside a function or comprehension") }
+                return .regression(try engine.regression(expression, bindings: variables))
+            }
             let a = try evaluate(left, variables: variables, depth: depth + 1)
             if operation == "^", case .symbol("T") = right, let matrix = a.matrixValue { return .matrix(try matrix.transposed()) }
             if operation == "and", try !truth(a) { return .boolean(false) }
@@ -246,6 +251,7 @@ private final class ExpressionEvaluator {
                 if member.lowercased() == "random" { return try random(receiver: receiver, arguments: values) }
                 if member.lowercased() == "shuffle" { return try shuffled(receiver: receiver, arguments: values) }
                 if let value = try ColorFunctions.member(member, receiver: receiver, arguments: values) { return value }
+                if let value = try RegressionExpressions.member(member, receiver: receiver, arguments: values) { return value }
                 return try engine.statisticalMember(member, receiver: receiver, arguments: values)
             }
             if name == "point" {
@@ -388,7 +394,7 @@ func checked(_ value: MathValue) throws -> MathValue {
     case .complex(let value): guard value.isFinite else { throw MathError.domain("Complex result is undefined or exceeds binary64 range") }
     case .exact(let value): guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact result exceeds 100000 digits") }
     case .list(let values): guard values.count <= 100_000 else { throw MathError.resourceLimit("List exceeds 100000 entries") }; for value in values { _ = try checked(value) }
-    case .matrix, .point, .color, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
+    case .matrix, .point, .color, .regression, .regressionParameter, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
     case .boolean: break
     }
     return value

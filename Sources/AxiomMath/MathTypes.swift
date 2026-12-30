@@ -121,6 +121,8 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     case matrix(MathMatrix)
     case point(MathPoint)
     case color(MathColor)
+    case regression(MathRegressionFit)
+    case regressionParameter(MathRegressionParameter)
     case distribution(MathDistribution)
     case inferenceTest(MathInferenceTest)
     case confidenceInterval(MathConfidenceInterval)
@@ -130,6 +132,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .exact(let value): return value.doubleValue
         case .real(let value): return value
         case .complex(let value): return value.imaginary == 0 ? value.real : nil
+        case .regressionParameter(let value): return value.estimate
         default: return nil
         }
     }
@@ -138,6 +141,8 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     public var matrixValue: MathMatrix? { if case .matrix(let value) = self { return value }; return nil }
     public var pointValue: MathPoint? { if case .point(let value) = self { return value }; return nil }
     public var colorValue: MathColor? { if case .color(let value) = self { return value }; return nil }
+    public var regressionValue: MathRegressionFit? { if case .regression(let value) = self { return value }; return nil }
+    public var regressionParameterValue: MathRegressionParameter? { if case .regressionParameter(let value) = self { return value }; return nil }
     public var distributionValue: MathDistribution? { if case .distribution(let value) = self { return value }; return nil }
     public var inferenceTestValue: MathInferenceTest? { if case .inferenceTest(let value) = self { return value }; return nil }
     public var confidenceIntervalValue: MathConfidenceInterval? { if case .confidenceInterval(let value) = self { return value }; return nil }
@@ -155,6 +160,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .exact(let value): return ComplexNumber(real: value.doubleValue)
         case .real(let value): return ComplexNumber(real: value)
         case .complex(let value): return value
+        case .regressionParameter(let value): return ComplexNumber(real: value.estimate)
         default: return nil
         }
     }
@@ -168,6 +174,8 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .matrix(let value): return value.description
         case .point(let value): return value.description
         case .color(let value): return value.description
+        case .regression(let value): return value.description
+        case .regressionParameter(let value): return value.description
         case .distribution(let value): return value.description
         case .inferenceTest(let value): return value.description
         case .confidenceInterval(let value): return value.description

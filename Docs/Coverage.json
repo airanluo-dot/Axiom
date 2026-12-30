@@ -1522,6 +1522,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomMathTests/ColorPointTests.swift; Tests/AxiomAutomationTests/PlotColorTests.swift; Tests/AxiomAppTests/NativePlotColorTests.swift",
           "scope": "Portable color models, point/list dispatch, shared renderer mapping and SVG passed. macOS pixel fixtures, general parameter provenance and full parity are not established."
+        },
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativePlotColorTests.swift",
+          "scope": "Native Metal/SceneKit color and alpha fixture passed. This does not establish all formula/parameter-color semantics."
         }
       ],
       "implementationNotes": "Typed shared color constructors and explicit component/gamut policy, color source paths and portable cases passed in build24. Native pixel/render acceptance and parameter t/u/v provenance remain open."
@@ -1540,6 +1546,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomMathTests/ColorPointTests.swift; Tests/AxiomAutomationTests/PlotColorTests.swift; Tests/AxiomAppTests/NativePlotColorTests.swift",
           "scope": "Portable color models, point/list dispatch, shared renderer mapping and SVG passed. macOS pixel fixtures, general parameter provenance and full parity are not established."
+        },
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativePlotColorTests.swift",
+          "scope": "Native Metal/SceneKit color and alpha fixture passed. This does not establish all formula/parameter-color semantics."
         }
       ],
       "implementationNotes": "Typed shared color constructors and explicit component/gamut policy, color source paths and portable cases passed in build24. Native pixel/render acceptance and parameter t/u/v provenance remain open."
@@ -1558,6 +1570,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomMathTests/ColorPointTests.swift; Tests/AxiomAutomationTests/PlotColorTests.swift; Tests/AxiomAppTests/NativePlotColorTests.swift",
           "scope": "Portable color models, point/list dispatch, shared renderer mapping and SVG passed. macOS pixel fixtures, general parameter provenance and full parity are not established."
+        },
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativePlotColorTests.swift",
+          "scope": "Native Metal/SceneKit color and alpha fixture passed. This does not establish all formula/parameter-color semantics."
         }
       ],
       "implementationNotes": "Typed shared color constructors and explicit component/gamut policy, color source paths and portable cases passed in build24. Native pixel/render acceptance and parameter t/u/v provenance remain open."
@@ -1576,6 +1594,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomMathTests/ColorPointTests.swift; Tests/AxiomAutomationTests/PlotColorTests.swift; Tests/AxiomAppTests/NativePlotColorTests.swift",
           "scope": "Portable color models, point/list dispatch, shared renderer mapping and SVG passed. macOS pixel fixtures, general parameter provenance and full parity are not established."
+        },
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativePlotColorTests.swift",
+          "scope": "Native Metal/SceneKit color and alpha fixture passed. This does not establish all formula/parameter-color semantics."
         }
       ],
       "implementationNotes": "Typed shared color constructors and explicit component/gamut policy, color source paths and portable cases passed in build24. Native pixel/render acceptance and parameter t/u/v provenance remain open."
@@ -1594,6 +1618,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomMathTests/ColorPointTests.swift; Tests/AxiomAutomationTests/PlotColorTests.swift; Tests/AxiomAppTests/NativePlotColorTests.swift",
           "scope": "Portable color models, point/list dispatch, shared renderer mapping and SVG passed. macOS pixel fixtures, general parameter provenance and full parity are not established."
+        },
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativePlotColorTests.swift",
+          "scope": "Native Metal/SceneKit color and alpha fixture passed. This does not establish all formula/parameter-color semantics."
         }
       ],
       "implementationNotes": "Typed shared color constructors and explicit component/gamut policy, color source paths and portable cases passed in build24. Native pixel/render acceptance and parameter t/u/v provenance remain open."
@@ -1612,6 +1642,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomPlotTests/PlotDomainCorrectnessTests.swift; Tests/AxiomAutomationTests/PlotClippingTests.swift",
           "scope": "Selected pole, finite jump, zero-field, small component, large-coordinate and exact clipping regressions passed; finite sampling remains non-exhaustive and physical rendering is pending."
+        },
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativeCurveRibbonTests.swift",
+          "scope": "Native SceneKit projection, camera movement, viewport resize and pixel fixture passed on official xcode-27 arm64 runner. Physical display/frame pacing remains unverified."
         }
       ]
     },
@@ -1781,9 +1817,16 @@
       "module": "AxiomPlot",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativeCurveRibbonTests.swift",
+          "scope": "Native SceneKit projection, camera movement, viewport resize and pixel fixture passed on official xcode-27 arm64 runner. Physical display/frame pacing remains unverified."
+        }
+      ]
     },
     {
       "id": "PLOT3-013",
@@ -2798,7 +2841,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -2806,6 +2849,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
+          "scope": "Native IME composition/undo fixture failed. Shared portable document history cases remain passing; AppKit undo fix needs its own native run."
         }
       ]
     },
@@ -2815,7 +2864,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -2823,6 +2872,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
+          "scope": "Native IME composition/undo fixture failed. Shared portable document history cases remain passing; AppKit undo fix needs its own native run."
         }
       ]
     },
@@ -3051,9 +3106,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomRecognitionTests/NativeImageRecognitionTests.swift",
+          "scope": "Two real image fixtures threw nilError in native Vision path; no OCR acceptance claimed. Additional staged diagnostics/fixes were not in this commit."
+        }
+      ]
     },
     {
       "id": "INPUT-013",
@@ -3288,9 +3350,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAppTests/NativeCurveRibbonTests.swift",
+          "scope": "Native SceneKit projection, camera movement, viewport resize and pixel fixture passed on official xcode-27 arm64 runner. Physical display/frame pacing remains unverified."
+        }
+      ]
     },
     {
       "id": "NATIVE-009",
@@ -3695,9 +3764,16 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "704a0a82b872c0e8fd835f9510342413fb111695",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
+          "testSource": "Tests/AxiomAutomationTests/MathTypesettingTests.swift",
+          "scope": "Actual PDF previews retain visible text and lowered subscripts. Four PDF tests failed: PDFKit extraction reordered underscore glyphs, and selection-line bounds did not measure individual script glyphs. Production text extraction and test measurement repairs require another native run."
+        }
+      ]
     },
     {
       "id": "FILES-028",

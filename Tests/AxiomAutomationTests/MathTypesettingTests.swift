@@ -75,7 +75,22 @@ final class MathTypesettingTests: XCTestCase {
     private func bounds(of text: String, in document: PDFDocument) throws -> CGRect {
         let selection = try XCTUnwrap(document.findString(text, withOptions: []).first, "Missing selectable PDF text: \(text)")
         let page = try XCTUnwrap(selection.pages.first)
-        return selection.bounds(for: page)
+        let lineBox = selection.bounds(for: page)
+        // PDFSelection.bounds is a line highlight, not the actual glyph ink:
+        // macOS 27 merges R and its lower 7 into one vertical highlight. Also,
+        // page.string inserts line breaks that are absent from the glyph-index
+        // sequence. Use the selection's horizontal interval and actual indexed
+        // character geometry, never NSString offsets from extracted text.
+        let glyphs = (0..<page.numberOfCharacters).map { page.characterBounds(at: $0) }.filter { box in
+            box.width > 0 && box.height > 0 && !box.isNull && !box.isInfinite &&
+            box.midX >= lineBox.minX - 0.25 && box.midX <= lineBox.maxX + 0.25 && box.intersects(lineBox)
+        }
+        // These geometry fixtures deliberately use separate ASCII glyphs.
+        // Requiring the exact glyph count prevents an adjacent script or row
+        // from making a wrong position look correct.
+        XCTAssertEqual(glyphs.count, text.utf16.count, "Ambiguous glyph geometry for \(text): \(glyphs)")
+        let first = try XCTUnwrap(glyphs.first, "No visible PDF glyph for \(text)")
+        return glyphs.dropFirst().reduce(first) { $0.union($1) }
     }
 
     func testPDFPlacesFractionAndScriptsAtMathematicalPositions() throws {
@@ -133,6 +148,16 @@ final class MathTypesettingTests: XCTestCase {
         XCTAssertTrue(text.contains("shown as source"))
         XCTAssertTrue(text.contains("LAST_MATRIX_ENTRY"))
         XCTAssertTrue(text.contains("AFTER_LARGE_FORMULA"))
+    }
+
+    func testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder() throws {
+        let original = "alpha_beta Γ_2 中文_公式 A_B_C"
+        let document = try pdf([MathBlock(kind: .note, source: original)])
+        let text = try XCTUnwrap(document.string)
+        XCTAssertTrue(text.contains(original), "Visible Unicode source must remain extractable in the same logical order: \(text)")
+        for token in ["alpha_beta", "Γ_2", "中文_公式", "A_B_C"] {
+            XCTAssertEqual(document.findString(token, withOptions: []).count, 1, "Search must find one real occurrence of \(token)")
+        }
     }
 
     func testPNGEncodesVectorTypesettingAndDynamicMatrixNote() throws {

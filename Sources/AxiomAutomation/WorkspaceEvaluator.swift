@@ -46,7 +46,9 @@ public enum WorkspaceEvaluator {
     }
 
     public static func makeEngine(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], deferScalarDefinitions: Bool = false) throws -> (MathEngine, [String: Double]) {
+        try Task.checkCancellation()
         let built = build(document, mathModules: mathModules, evaluateScalarDefinitions: !deferScalarDefinitions)
+        try Task.checkCancellation()
         if let diagnostic = built.diagnostics.first { throw AutomationError.invalidArgument(diagnostic) }
         return (built.engine, built.variables)
     }
@@ -147,30 +149,10 @@ public enum WorkspaceEvaluator {
                 blockErrors[definition.blockID] = .init(text: "", error: "Function definitions could not be registered: " + error.localizedDescription)
             }
         }
-        var pending = evaluateScalarDefinitions ? definitions.filter { $0.parameters == nil } : []
-        while !pending.isEmpty {
-            var remaining: [Definition] = []; var progressed = false
-            for d in pending {
-                do {
-                    let value = try engine.evaluate(d.expression)
-                    engine.constants[d.name] = value; values[d.blockID] = value
-                    if let real = try? value.requireReal() { variables[d.name] = real }
-                    progressed = true
-                } catch MathError.undefinedSymbol { remaining.append(d) }
-                catch {
-                    diagnostics.append("\(d.name): \(error.localizedDescription)")
-                    blockErrors[d.blockID] = .init(text: "", error: error.localizedDescription)
-                    progressed = true
-                }
-            }
-            if !progressed {
-                let message = "Unresolved or cyclic definitions: " + remaining.map(\.name).joined(separator: ", ")
-                diagnostics.append(message)
-                for d in remaining { blockErrors[d.blockID] = .init(text: "", error: message) }
-                break
-            }
-            pending = remaining
-        }
+        let reservedNames = Set(allDefinitions.map(\.name)).union(groupedColumns.keys).union(variables.keys)
+        WorkspaceRegressions.resolve(document, definitions: definitions, reservedNames: reservedNames,
+            evaluateScalarDefinitions: evaluateScalarDefinitions, engine: &engine, variables: &variables,
+            values: &values, diagnostics: &diagnostics, blockErrors: &blockErrors)
         return (engine, variables, values, diagnostics, blockErrors)
     }
 
@@ -178,13 +160,22 @@ public enum WorkspaceEvaluator {
         let useDecimal = document.mode == .professional && document.settings.precision > 15
         var state = build(document, mathModules: mathModules, evaluateScalarDefinitions: !useDecimal)
         var results: [UUID: BlockEvaluation] = [:]
+        if Task.isCancelled { return .init(results: results, variables: state.variables, diagnostics: state.diagnostics + ["Evaluation cancelled."]) }
         let definitions = sourceDefinitions(document)
         var decimalBindings: [String: String] = [:]
         for block in document.blocks where block.enabled {
+            if Task.isCancelled { return .init(results: results, variables: state.variables, diagnostics: state.diagnostics + ["Evaluation cancelled."]) }
             if let error = state.blockErrors[block.id] { results[block.id] = error; continue }
             if let d = definition(block), d.parameters != nil { results[block.id] = .init(text: block.source); continue }
             guard block.kind == .expression, !block.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
             do {
+                if let value = state.definitions[block.id], let fit = value.regressionValue {
+                    results[block.id] = .init(text: display(value, precision: document.settings.precision), value: value,
+                        notes: fit.notes + ["Fitting and parameter uncertainty use binary64 numerical algorithms; extra decimal places do not increase their precision."])
+                    state.engine.constants["ans"] = value
+                    decimalBindings.removeValue(forKey: "ans")
+                    continue
+                }
                 if document.mode == .professional && document.settings.precision > 15 {
                     let source = definition(block)?.expression ?? block.source
                     if let value = try structuredValue(source, engine: state.engine, definitions: definitions) {
@@ -245,11 +236,13 @@ public enum WorkspaceEvaluator {
             case .number, .real: return false
             case .symbol(let spelling):
                 let name = MathEngine.canonicalIdentifier(spelling)
-                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.colorValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
+                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.colorValue != nil || value.regressionValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
                 guard visited.insert("variable:" + name).inserted, let source = definitions[name] else { return false }
                 return try usesCollections(engine.parse(source))
             case .unary(_, let child): return try usesCollections(child)
-            case .binary(_, let left, let right): return try usesCollections(left) || usesCollections(right)
+            case .binary(let operation, let left, let right):
+                if operation == "~" { return true }
+                return try usesCollections(left) || usesCollections(right)
             case .call(let name, let arguments):
                 if ["matrix", "identity", "zeros", "point", "rgb", "hsv", "okhsv", "oklab", "oklch", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
                 for argument in arguments { if try usesCollections(argument) { return true } }
@@ -285,6 +278,11 @@ public enum WorkspaceEvaluator {
         func real(_ number: Double) -> String { String(format: "%.*g", locale: Locale(identifier: "en_US_POSIX"), digits, number) }
         switch value {
         case .real(let number): return real(number)
+        case .regressionParameter(let coefficient): return real(coefficient.estimate)
+        case .regression(let fit):
+            let coefficients = zip(fit.specification.parameterNames, fit.estimates).map { pair in pair.0 + " = " + real(pair.1) }.joined(separator: ", ")
+            let status = fit.isPublishable ? (fit.specification.design == nil ? "local fit" : "linear fit") : "unpublished candidate"
+            return coefficients + "; SSE = " + real(fit.sumSquaredErrors) + "; " + status
         case .complex(let number):
             if number.imaginary == 0 { return real(number.real) }
             if number.real == 0 { return real(number.imaginary) + "i" }

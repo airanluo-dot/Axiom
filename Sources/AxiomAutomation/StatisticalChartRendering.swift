@@ -164,7 +164,7 @@ struct StatisticalChartScene {
     }
 
     #if os(macOS)
-    func draw(in context: CGContext, frame: CGRect, color: PlotRendering.RenderColor, lineWidth: Double) throws {
+    func draw(in context: CGContext, frame: CGRect, color: PlotRendering.RenderColor, lineWidth: Double, pdfTaggedText: Bool = false) throws {
         func point(_ p: Point) -> CGPoint { CGPoint(x: frame.minX + CGFloat(p.x), y: frame.maxY - CGFloat(p.y)) }
         context.saveGState()
         defer { context.restoreGState() }
@@ -198,7 +198,7 @@ struct StatisticalChartScene {
                 context.saveGState()
                 context.translateBy(x: baseline.x, y: baseline.y)
                 context.scaleBy(x: horizontalScale, y: 1)
-                context.textMatrix = .identity; context.textPosition = .zero; CTLineDraw(line, context)
+                MathTypesetting.drawTextLine(line, actualText: text, in: context, at: .zero, pdfTaggedText: pdfTaggedText)
                 context.restoreGState()
             }
         }

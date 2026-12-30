@@ -2,6 +2,7 @@ import Foundation
 #if os(macOS)
 import AppKit
 import Vision
+import CoreML
 import PencilKit
 import ImageIO
 #endif
@@ -20,7 +21,9 @@ public enum AxiomRecognitionEngine {
         guard !data.isEmpty else { throw RecognitionError.invalidImage }
         guard data.count <= 64 * 1024 * 1024 else { throw RecognitionError.resourceLimit("Recognition images must be at most 64 MiB") }
         let operation = ImageRecognitionOperation(data: data, languages: languages)
-        let worker = Task.detached(priority: .userInitiated) { try operation.perform() }
+        let worker = Task.detached(priority: .userInitiated) {
+            try autoreleasepool { try operation.perform() }
+        }
         return try await withTaskCancellationHandler {
             try Task.checkCancellation()
             let result = try await worker.value
@@ -148,11 +151,18 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         }
         let orientationValue = (properties[kCGImagePropertyOrientation] as? NSNumber)?.uint32Value ?? 1
         let orientation = CGImagePropertyOrientation(rawValue: orientationValue) ?? .up
+        // Decode once after validating the pixel budget, and give both Vision
+        // passes the same concrete image and original EXIF orientation.
+        guard let image = CGImageSourceCreateImageAtIndex(source, 0,
+            [kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else { throw RecognitionError.invalidImage }
+        try checkCancellation()
         let operation = VNRecognizeTextRequest()
         operation.recognitionLevel = .accurate
         operation.usesLanguageCorrection = false
         operation.automaticallyDetectsLanguage = languages.isEmpty
-        let supported = try operation.supportedRecognitionLanguages()
+        let supported = try checked(stage: "accurate.supportedRecognitionLanguages", operation: operation) {
+            try operation.supportedRecognitionLanguages()
+        }
         let selected = try languages.map { hint -> String in
             if let exact = supported.first(where: { $0.caseInsensitiveCompare(hint) == .orderedSame }) { return exact }
             let code = hint.replacingOccurrences(of: "_", with: "-").split(separator: "-").first?.lowercased()
@@ -161,8 +171,8 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         }
         if !selected.isEmpty { operation.recognitionLanguages = selected }
         try activate(operation)
-        let handler = VNImageRequestHandler(data: data, orientation: orientation, options: [:])
-        try handler.perform([operation])
+        let handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
+        try checked(stage: "accurate.perform", operation: operation) { try handler.perform([operation]) }
         try checkCancellation()
         // A strict ordering avoids inconsistent pairwise "same row" comparisons.
         // The original rectangles remain available for callers to review spatial layout.
@@ -211,19 +221,42 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         try checkCancellation()
     }
 
+    private func checked<T>(stage: String, operation: VNRecognizeTextRequest, _ action: () throws -> T) throws -> T {
+        do { return try action() }
+        catch {
+            // Cancellation must retain its cancellation semantics instead of
+            // turning into an engine failure after VNRequest.cancel().
+            try checkCancellation()
+            if error is CancellationError { throw error }
+            let devices = MLComputeDevice.allComputeDevices.map { device in
+                switch device {
+                case .cpu: return "cpu"
+                case .gpu: return "gpu"
+                case .neuralEngine: return "neuralEngine"
+                @unknown default: return "unknown"
+                }
+            }
+            throw RecognitionError.nativeFailure(RecognitionFailure(stage: stage,
+                engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)",
+                error: error, availableComputeDevices: devices))
+        }
+    }
+
     private func recognizeLayout(using handler: VNImageRequestHandler, selectedLanguages: [String]) throws -> RecognitionLayoutSource {
         try checkCancellation()
         let operation = VNRecognizeTextRequest()
         operation.recognitionLevel = .fast
         operation.usesLanguageCorrection = false
         operation.automaticallyDetectsLanguage = selectedLanguages.isEmpty
-        let supported = try operation.supportedRecognitionLanguages()
+        let supported = try checked(stage: "fast.supportedRecognitionLanguages", operation: operation) {
+            try operation.supportedRecognitionLanguages()
+        }
         for language in selectedLanguages where !supported.contains(where: { $0.caseInsensitiveCompare(language) == .orderedSame }) {
             throw RecognitionError.unsupportedLanguage("\(language) in Vision's fast character-layout pass")
         }
         if !selectedLanguages.isEmpty { operation.recognitionLanguages = selectedLanguages }
         try activate(operation)
-        try handler.perform([operation])
+        try checked(stage: "fast.perform", operation: operation) { try handler.perform([operation]) }
         try checkCancellation()
         let observations = (operation.results ?? []).sorted {
             if $0.boundingBox.midY != $1.boundingBox.midY { return $0.boundingBox.midY > $1.boundingBox.midY }

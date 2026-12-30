@@ -4,7 +4,8 @@ import AxiomPlot
 import AxiomDocument
 
 /// Axiom's common plot grammar: ordinary expressions, relations, polar r=,
-/// and comma-separated parametric tuples. No transport implements another parser.
+/// comma-separated parametric tuples, typed point data and explicit polyline
+/// connections. No transport implements another parser.
 public enum WorkspacePlotter {
     static func tuple(_ source: String) -> [String]? {
         let s = source.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -40,14 +41,19 @@ public enum WorkspacePlotter {
         try bounds.validate()
         let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
         let text = source.trimmingCharacters(in: .whitespacesAndNewlines)
-        if let tuple = tuple(text), tuple.count == 2 {
-            let a = try engine.parse(tuple[0]), b = try engine.parse(tuple[1])
-            return try PlotSampler2D.parametric(range: bounds.xMin...bounds.xMax, samples: samples) { t in
-                var v: [String: Double] = [:]; v["t"] = t
-                return Point2D(x: try engine.evaluateReal(a, variables: v), y: try engine.evaluateReal(b, variables: v))
+        let relationValue = relation(text)
+        if relationValue == nil {
+            let expression = try engine.parse(text)
+            if let data = try PlotDataSource.evaluate(expression, engine: engine) { return try data.curve2D() }
+            if case .call("point", let coordinates) = expression {
+                guard coordinates.count == 2 else { throw PlotError.invalidArgument("A 2D parametric curve requires two coordinates") }
+                return try PlotSampler2D.parametric(range: bounds.xMin...bounds.xMax, samples: samples) { t in
+                    let v = ["t": t]
+                    return Point2D(x: try engine.evaluateReal(coordinates[0], variables: v), y: try engine.evaluateReal(coordinates[1], variables: v))
+                }
             }
         }
-        if let r = relation(text) {
+        if let r = relationValue {
             if r.op != "=" && r.op != "==" { throw AutomationError.invalidArgument("Use region2D for an inequality; a boundary alone is not its filled solution set") }
             if r.lhs == "r" {
                 let e = try engine.parse(r.rhs)
@@ -115,9 +121,12 @@ public enum WorkspacePlotter {
         }
     }
     public static func curve3D(source: String, document: WorkspaceDocument, range: ClosedRange<Double> = 0...(2 * Double.pi), samples: Int = 512, mathModules: [any MathFunctionModule] = []) throws -> Curve3D {
-        guard let components = tuple(source), components.count == 3 else { throw AutomationError.invalidArgument("3D curve syntax: (x(t), y(t), z(t))") }
         let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
-        let expressions = try components.map { try engine.parse($0) }
+        let expression = try engine.parse(source)
+        if let data = try PlotDataSource.evaluate(expression, engine: engine) { return try data.curve3D() }
+        guard case .call("point", let expressions) = expression, expressions.count == 3 else {
+            throw AutomationError.invalidArgument("3D curve syntax: (x(t), y(t), z(t)), a typed point/list, or polyline(point-list)")
+        }
         return try MeshSampler3D.curve(range: range, samples: samples) { t in
             var v: [String: Double] = [:]; v["t"] = t
             return Point3D(x: try engine.evaluateReal(expressions[0], variables: v), y: try engine.evaluateReal(expressions[1], variables: v), z: try engine.evaluateReal(expressions[2], variables: v))

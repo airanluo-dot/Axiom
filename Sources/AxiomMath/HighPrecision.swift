@@ -228,6 +228,9 @@ private final class DecimalEvaluator {
             guard real.isFinite else { throw MathError.domain("Nonfinite decimal binding") }
             notes.insert("Binding \(name) originated as binary64; extra displayed digits cannot recover lost input precision.")
             return try arithmetic.from(Rational(decimal: String(real)))
+        case .regressionParameter(let parameter):
+            notes.insert("Binding \(name) is a binary64 fitted coefficient; extra decimal places do not improve the fit's precision or statistical uncertainty.")
+            return try arithmetic.from(Rational(decimal: String(parameter.estimate)))
         default: throw MathError.unsupported("High-precision evaluation currently requires real scalar bindings")
         }
     }

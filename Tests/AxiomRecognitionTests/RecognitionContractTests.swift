@@ -41,6 +41,22 @@ import AxiomRecognition
     #expect(decoded.sourceDrawing == source)
 }
 
+@Test func nativeRecognitionFailureRetainsStageAndUnderlyingErrorIdentity() throws {
+    let underlying = NSError(domain: "fixture.device", code: 47, userInfo: [NSLocalizedDescriptionKey: "Fixture device unavailable"])
+    let original = NSError(domain: "fixture.request", code: 23,
+        userInfo: [NSLocalizedDescriptionKey: "Fixture request failed", NSUnderlyingErrorKey: underlying])
+    let failure = RecognitionFailure(stage: "accurate.perform", engineVersion: "fixture revision 9", error: original,
+        availableComputeDevices: ["cpu"])
+    #expect(failure.domain == "fixture.request" && failure.code == 23)
+    #expect(failure.stage == "accurate.perform" && failure.engineVersion == "fixture revision 9")
+    #expect(failure.underlyingErrors.count == 1 && failure.underlyingErrors[0].contains("fixture.device (47)"))
+    #expect(failure.availableComputeDevices == ["cpu"])
+    #expect(!failure.rawError.isEmpty && !failure.osVersion.isEmpty)
+    let decoded = try JSONDecoder().decode(RecognitionFailure.self, from: JSONEncoder().encode(failure))
+    #expect(decoded == failure)
+    #expect(RecognitionError.nativeFailure(failure).localizedDescription.contains("accurate.perform"))
+}
+
 #if os(macOS)
 @Test func invalidImageIsRejectedBeforeRecognition() async throws {
     do {
@@ -58,6 +74,17 @@ import AxiomRecognition
     do {
         _ = try await task.value
         Issue.record("Cancelled recognition returned a result")
+    } catch is CancellationError { }
+}
+
+@Test func alreadyCancelledImageRequestDoesNotDecodeOrStartRecognition() async throws {
+    let task = Task {
+        withUnsafeCurrentTask { $0?.cancel() }
+        return try await AxiomRecognitionEngine.recognizeImage(Data("not an image".utf8))
+    }
+    do {
+        _ = try await task.value
+        Issue.record("Cancelled image recognition returned a result")
     } catch is CancellationError { }
 }
 #else

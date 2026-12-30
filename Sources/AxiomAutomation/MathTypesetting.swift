@@ -71,15 +71,16 @@ public struct MathFormulaLayout {
         self.minimumFontSize = minimumFontSize; self.drawing = drawing
     }
 
-    public func draw(in context: CGContext, atBaseline position: CGPoint) {
+    /// `pdfTaggedText` is opt-in because PDF marked-content operations are not
+    /// valid on bitmap/window contexts. ActualText belongs to the exact visible
+    /// text run; it preserves logical Unicode order without invisible copies.
+    public func draw(in context: CGContext, atBaseline position: CGPoint, pdfTaggedText: Bool = false) {
         context.saveGState()
         defer { context.restoreGState() }
         context.translateBy(x: position.x, y: position.y)
         switch drawing {
-        case .text(let line):
-            context.textMatrix = .identity
-            context.textPosition = .zero
-            CTLineDraw(line, context)
+        case .text(let line, let actualText):
+            MathTypesetting.drawTextLine(line, actualText: actualText, in: context, at: .zero, pdfTaggedText: pdfTaggedText)
         case .path(let path, let lineWidth):
             context.setStrokeColor(CGColor(gray: 0.12, alpha: 1))
             context.setLineWidth(lineWidth)
@@ -92,7 +93,7 @@ public struct MathFormulaLayout {
                 context.saveGState()
                 context.translateBy(x: placement.x, y: placement.y)
                 context.scaleBy(x: placement.scale, y: placement.scale)
-                placement.layout.draw(in: context, atBaseline: .zero)
+                placement.layout.draw(in: context, atBaseline: .zero, pdfTaggedText: pdfTaggedText)
                 context.restoreGState()
             }
         }
@@ -117,7 +118,7 @@ fileprivate struct MathFormulaPlacement {
 }
 
 fileprivate indirect enum MathFormulaDrawing {
-    case text(CTLine)
+    case text(CTLine, actualText: String?)
     case path(CGPath, CGFloat)
     case group([MathFormulaPlacement])
 }
@@ -133,16 +134,35 @@ public enum MathTypesetting {
         return try NativeMathTypesetter().layout(value: value, size: fontSize, precision: precision)
     }
 
+    /// PDF readers otherwise infer text order from glyph outlines. In fonts
+    /// whose underscore sits below the baseline, that can move an underscore
+    /// to a separate extracted line even though the visible CTLine is correct.
+    /// ActualText describes this visible run in logical order. Keep each Span
+    /// local to the related text rather than adding duplicate invisible text.
+    /// https://developer.apple.com/documentation/coregraphics/cgpdfcontextbegintag(_:_:_:)
+    /// https://pdfa.org/understanding-pdf-accessibility-techniques/
+    static func drawTextLine(_ line: CTLine, actualText: String?, in context: CGContext, at position: CGPoint, pdfTaggedText: Bool) {
+        let tagged = pdfTaggedText && actualText?.isEmpty == false
+        if tagged, let actualText {
+            let properties = [CGPDFTagProperty.actualText.rawValue as String: actualText] as CFDictionary
+            CGPDFContextBeginTag(context, .span, properties)
+        }
+        context.textMatrix = .identity
+        context.textPosition = position
+        CTLineDraw(line, context)
+        if tagged { CGPDFContextEndTag(context) }
+    }
+
     static func text(_ source: String, fontSize: CGFloat, serif: Bool = true) -> MathFormulaLayout {
         let font: CTFont = serif
             ? CTFontCreateWithName("TimesNewRomanPSMT" as CFString, fontSize, nil)
             : CTFontCreateUIFontForLanguage(.system, fontSize, nil) ?? CTFontCreateWithName("Helvetica" as CFString, fontSize, nil)
         let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
         let attributed = CFAttributedStringCreate(nil, source as CFString, attributes)!
-        return line(CTLineCreateWithAttributedString(attributed), fontSize: fontSize)
+        return line(CTLineCreateWithAttributedString(attributed), fontSize: fontSize, actualText: source)
     }
 
-    static func line(_ line: CTLine, fontSize: CGFloat) -> MathFormulaLayout {
+    static func line(_ line: CTLine, fontSize: CGFloat, actualText: String? = nil) -> MathFormulaLayout {
         var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
         let width = CGFloat(CTLineGetTypographicBounds(line, &ascent, &descent, &leading))
         // Include ink overhangs (for example italic or combining glyphs), while
@@ -151,7 +171,7 @@ public enum MathTypesetting {
         let left = ink.isNull ? CGFloat(0) : max(0, -ink.minX)
         let right = ink.isNull ? width : max(width, ink.maxX)
         let glyph = MathFormulaLayout(width: max(0, right), ascent: max(ascent, ink.isNull ? 0 : ink.maxY),
-                                      descent: max(descent, ink.isNull ? 0 : -ink.minY), minimumFontSize: fontSize, drawing: .text(line))
+                                      descent: max(descent, ink.isNull ? 0 : -ink.minY), minimumFontSize: fontSize, drawing: .text(line, actualText: actualText))
         if left == 0 { return glyph }
         return MathFormulaLayout(width: right + left, ascent: glyph.ascent, descent: glyph.descent, minimumFontSize: fontSize,
                                  drawing: .group([.init(layout: glyph, x: left, y: 0)]))
@@ -243,6 +263,7 @@ private final class NativeMathTypesetter {
         switch value {
         case .exact(let number): return try layout(.number(number), size: size, depth: depth + 1)
         case .real: return text(WorkspaceEvaluator.display(value, precision: precision), size)
+        case .regressionParameter: return text(WorkspaceEvaluator.display(value, precision: precision), size)
         case .complex(let number):
             if number.imaginary == 0 { return text(WorkspaceEvaluator.display(.real(number.real), precision: precision), size) }
             let coefficient = abs(number.imaginary) == 1 ? "" : WorkspaceEvaluator.display(.real(abs(number.imaginary)), precision: precision)
@@ -273,7 +294,7 @@ private final class NativeMathTypesetter {
                 boxes.append(try layout(value: value, size: size, precision: precision, depth: depth + 1))
             }
             return fenced(row(boxes), style: .parentheses, size: size)
-        case .color, .distribution, .inferenceTest, .confidenceInterval:
+        case .color, .regression, .distribution, .inferenceTest, .confidenceInterval:
             return text(value.description, size)
         }
     }

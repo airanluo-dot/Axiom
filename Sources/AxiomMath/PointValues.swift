@@ -10,7 +10,7 @@ public struct MathPoint: Codable, Sendable, Equatable, CustomStringConvertible {
         guard coordinates.count == 2 || coordinates.count == 3 else { throw MathError.dimensionMismatch("A point has two or three coordinates") }
         for coordinate in coordinates {
             switch coordinate {
-            case .exact, .real: _ = try checked(coordinate)
+            case .exact, .real, .regressionParameter: _ = try checked(coordinate)
             case .complex(let number) where number.imaginary == 0: _ = try checked(coordinate)
             default: throw MathError.notReal("Point coordinates must be real scalars")
             }

@@ -9,12 +9,16 @@ struct MathToolsView: View {
     var workspace: WorkspaceDocument
     var initialExpression: String
     var insertExpression: (String) -> Void
+    var insertBlocks: (NativeODEInsertion) throws -> Void
     @State private var operation = "evaluate"
     @State private var expression = ""
     @State private var variable = "x"
     @State private var lower = ""
     @State private var upper = ""
     @State private var point = "0"
+    @State private var limitSide = "both"
+    @State private var calculusAbsoluteTolerance = "1e-9"
+    @State private var calculusRelativeTolerance = "1e-9"
     @State private var order = 5
     @State private var method = "rref"
     @State private var extraParameters = "{}"
@@ -40,7 +44,7 @@ struct MathToolsView: View {
         ("differentiate", "求导 / Derivative"), ("integrate", "积分 / Integral"),
         ("solve", "求解方程"), ("solve.system", "求解方程组"), ("limit", "极限 / Limit"), ("series", "Taylor 展开"),
         ("ode", "常微分方程"), ("matrix", "矩阵与线性代数"), ("statistics", "统计与假设检验"),
-        ("distribution", "概率分布"), ("regression", "回归拟合"), ("convert", "单位换算"),
+        ("distribution", "概率分布"), ("regression.fit", "回归表达式"), ("regression", "数据回归拟合"), ("convert", "单位换算"),
         ("natural", "自然语言")
     ]
 
@@ -67,12 +71,29 @@ struct MathToolsView: View {
                         FormulaEditor(source: $expression)
                         if operation == "natural" { Text("例如：求导 x^3，或 integrate x^2。解释器只接受可确定解析的指令。")
                             .font(.caption).foregroundStyle(.secondary) }
+                        if operation == "regression.fit" {
+                            Text("例如 y1 ~ m*x1+b；x1、y1 可来自文档中的列表或表格列。也可直接写入观测列表。仅已收敛且可识别的拟合会发布参数。")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                     if ["factor", "differentiate", "integrate", "solve", "limit", "series", "ode"].contains(operation) {
                         HStack {
                             TextField("变量", text: $variable).frame(width: 130)
                             if operation == "limit" || operation == "series" { TextField("展开点／趋近点", text: $point).frame(width: 180) }
                             if operation == "series" { Stepper("阶数 \(order)", value: $order, in: 0...20) }
+                        }.textFieldStyle(.roundedBorder)
+                    }
+                    if operation == "limit" {
+                        Picker("趋近方向", selection: $limitSide) {
+                            Text("两侧").tag("both"); Text("左侧").tag("left"); Text("右侧").tag("right")
+                        }.pickerStyle(.segmented)
+                        Text("趋近点支持有限表达式与 +∞ / −∞。代数结论与数值迹象会分别标明。")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    if operation == "limit" || (operation == "integrate" && (!lower.isEmpty || !upper.isEmpty)) {
+                        HStack {
+                            TextField("绝对误差目标", text: $calculusAbsoluteTolerance)
+                            TextField("相对误差目标", text: $calculusRelativeTolerance)
                         }.textFieldStyle(.roundedBorder)
                     }
                     if ["differentiate", "simplify", "expand", "factor", "solve"].contains(operation), workspace.mode == .learning {
@@ -87,7 +108,7 @@ struct MathToolsView: View {
                             TextField(operation == "ode" ? "初始 x" : "下限", text: $lower)
                             TextField(operation == "ode" ? "目标 x" : "上限", text: $upper)
                         }.textFieldStyle(.roundedBorder)
-                        Text(operation == "integrate" ? "上下限均留空时计算不定积分。" : operation == "solve" ? "数值搜索区间默认 −100 到 100；结果会注明是否证明完备。" : odeInput == "system" ? "在参数中填写 expressions、stateNames 和 initialState。每个表达式对应一个状态分量的导数。" : "在参数中填写 y0（初始 y），表达式表示 dy/dx；默认使用自适应步长。")
+                        Text(operation == "integrate" ? "上下限均留空时计算不定积分。定积分支持 +∞ / −∞ 和端点奇点；内部奇点可在参数中用 breakpoints 明确分隔。" : operation == "solve" ? "数值搜索区间默认 −100 到 100；结果会注明是否证明完备。" : odeInput == "system" ? "在参数中填写 expressions、stateNames 和 initialState。每个表达式对应一个状态分量的导数。" : "在参数中填写 y0（初始 y），表达式表示 dy/dx；默认使用自适应步长。")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     if operation == "matrix" {
@@ -99,7 +120,7 @@ struct MathToolsView: View {
                     }
                     if operation == "statistics" { statisticsInputs }
                     if operation == "distribution" { distributionInputs }
-                    if ["matrix", "regression", "convert", "ode", "solve.system"].contains(operation) {
+                    if ["matrix", "regression", "regression.fit", "convert", "ode", "solve.system", "integrate", "limit"].contains(operation) {
                         DisclosureGroup("其他参数") {
                             Text(parameterHelp).font(.caption).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -115,7 +136,7 @@ struct MathToolsView: View {
                         if computing { ProgressView().controlSize(.small) }
                         Spacer()
                         if let result, let value = insertable(result) {
-                            Button("将结果插入文档", systemImage: "plus") { insertExpression(value) }
+                            Button(regressionResult == nil ? "将结果插入文档" : "将回归模型插入文档", systemImage: "plus") { insertExpression(value) }
                         }
                     }
                     if let error { Label(error, systemImage: "exclamationmark.circle").foregroundStyle(.red).textSelection(.enabled) }
@@ -132,6 +153,13 @@ struct MathToolsView: View {
                         else if let equationDerivation { EquationDerivationResultView(derivation: equationDerivation, bilingual: bilingual) }
                         else if let resultRequest, ["statistics", "distribution"].contains(resultRequest.operation) {
                             NativeStatisticalResultView(value: result, request: resultRequest, precision: min(15, workspace.settings.precision))
+                        }
+                        else if let fit = regressionResult { NativeRegressionResultView(fit: fit, precision: workspace.settings.precision) }
+                        else if let resultRequest, ["limit.analyze", "integrate.improper"].contains(resultRequest.operation) {
+                            NativeCalculusResultView(result: result, operation: resultRequest.operation, precision: workspace.settings.precision)
+                        }
+                        else if let resultRequest, resultRequest.operation == "ode" {
+                            NativeODEResultView(value: result, request: resultRequest, workspace: workspace, insertBlocks: insertBlocks)
                         }
                         else { StructuredResultView(value: result) }
                     }
@@ -194,6 +222,9 @@ struct MathToolsView: View {
         case "statistics": return "JSON 对象：op 指定方法；data 为单样本列表，x、y 为双样本列表；均值检验可用 summary 或 summaryX/summaryY（count、mean、sd）替代对应列表。null 为零假设值；confidence 为置信水平；alternative 可选 twoSided、less、greater。z 检验汇总中的 sd 是已知总体标准差。"
         case "distribution": return "JSON 对象：name 选择 normal、t、chiSquare、uniform、binomial、poisson、geometric、exponential、gamma、beta、f 或 discrete；op 选择 pdf、pmf、cdf、quantile、probability、summary 或 sample，并填写分布参数。抽样默认采用文档种子；randomSeed 可填十进制 UInt64 字符串。"
         case "regression": return "JSON 对象：x、y 为数据列表，op 为 linear、polynomial 或 custom。多项式填 degree；自定义模型填 expression、parameters（参数名称）、initial（初值）。"
+        case "regression.fit": return "可选参数：parameters 为拟合参数名数组，initial 为参数名到初值的对象，maxIterations 和 tolerance 控制非线性局部求解。列表、表格列和已定义函数取自当前文档。"
+        case "limit": return "可选参数：maxIterations、maximumEvaluations 与 initialScale 控制数值采样预算和初始尺度。有限采样不会被标记为一般极限的证明。"
+        case "integrate": return "定积分可用 breakpoints 指定内部奇点。maximumRefinements、maximumEvaluations、initialScale 与 useExtrapolation 控制计算。每个单侧分段独立检查收敛，不使用主值抵消。"
         case "convert": return "JSON 对象：value 为数值，from 与 to 为单位名称。"
         default: return "JSON 对象：标量形式填写 y0；系统形式填写 expressions、stateNames、initialState，系统输入不会被上方的单个表达式覆盖。默认 method=dormandPrince54；absoluteTolerance、relativeTolerance 控制误差，events 可指定终止或记录事件。标量可显式选 method=rk4 与 steps 使用固定步长。"
         }
@@ -214,10 +245,11 @@ struct MathToolsView: View {
             } else if usesExpression { arguments[operation == "natural" ? "text" : "expression"] = .string(expression) }
             arguments["variable"] = .string(variable)
             if ["integrate", "solve", "ode"].contains(operation) {
-                if !lower.isEmpty { arguments[operation == "ode" ? "x0" : "lower"] = .number(try numeric(lower)) }
-                if !upper.isEmpty { arguments["upper"] = .number(try numeric(upper)) }
+                if !lower.isEmpty { arguments[operation == "ode" ? "x0" : "lower"] = operation == "integrate" ? try NativeMathToolRequests.calculusEndpoint(lower, workspace: workspace) : .number(try numeric(lower)) }
+                if !upper.isEmpty { arguments["upper"] = operation == "integrate" ? try NativeMathToolRequests.calculusEndpoint(upper, workspace: workspace) : .number(try numeric(upper)) }
             }
-            if operation == "limit" || operation == "series" { arguments["point"] = .number(try numeric(point)) }
+            if operation == "limit" { arguments["point"] = try NativeMathToolRequests.calculusEndpoint(point, workspace: workspace); arguments["side"] = .string(limitSide) }
+            if operation == "series" { arguments["point"] = .number(try numeric(point)) }
             if operation == "series" { arguments["order"] = .number(Double(order)) }
             if operation == "matrix" {
                 // The shared adapter chooses exact or numerical algorithms. Keep
@@ -225,6 +257,12 @@ struct MathToolsView: View {
                 arguments["op"] = .string(method)
             }
             var requestedOperation = operation
+            if operation == "limit" { requestedOperation = "limit.analyze" }
+            if operation == "integrate", arguments["lower"] != nil || arguments["upper"] != nil { requestedOperation = "integrate.improper" }
+            if ["limit.analyze", "integrate.improper"].contains(requestedOperation) {
+                arguments["absoluteTolerance"] = .number(try numeric(calculusAbsoluteTolerance))
+                arguments["relativeTolerance"] = .number(try numeric(calculusRelativeTolerance))
+            }
             if workspace.mode == .learning, showDerivation {
                 if operation == "differentiate" { requestedOperation = "explain.differentiate" }
                 if ["simplify", "expand", "factor"].contains(operation) { requestedOperation = "explain.algebra"; arguments["op"] = .string(operation) }
@@ -293,8 +331,19 @@ struct MathToolsView: View {
         try WorkspaceEvaluator.makeEngine(workspace).0.evaluateReal(source)
     }
     private func insertable(_ value: JSONValue) -> String? {
+        if let fit = regressionResult { return fit.isPublishable ? fit.specification.source : nil }
+        if let operation = resultRequest?.operation, ["limit.analyze", "integrate.improper"].contains(operation) {
+            guard value["converged"].boolValue == true else { return nil }
+            if value["classification"].stringValue == "finite", let exact = value["exactValue"].stringValue { return exact }
+            guard let number = value["value"].numberValue, number.isFinite else { return nil }
+            return String(number)
+        }
         if let values = value.arrayValue, values.allSatisfy({ $0.numberValue != nil }) { return try? value.json() }
         return derivation?.result.description ?? value["expression"].stringValue ?? value["text"].stringValue ?? value["decimal"].stringValue ?? value.numberValue.map { String($0) }
+    }
+    private var regressionResult: MathRegressionFit? {
+        guard resultRequest?.operation == "regression.fit", let result else { return nil }
+        return try? result.decode(MathRegressionFit.self)
     }
     private var derivation: SymbolicDerivation? {
         guard let result, result["steps"].arrayValue != nil else { return nil }

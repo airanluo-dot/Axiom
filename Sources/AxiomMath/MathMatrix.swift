@@ -19,7 +19,7 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
             if index & 63 == 0 { try Task.checkCancellation() }
             for value in row {
                 switch value {
-                case .exact, .real, .complex: _ = try checked(value)
+                case .exact, .real, .complex, .regressionParameter: _ = try checked(value)
                 default: throw MathError.domain("Matrix entries must be numeric scalars")
                 }
             }
@@ -69,7 +69,7 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
         try mappingScalars(scalar, operation: "/")
     }
     private func mappingScalars(_ scalar: MathValue, operation: String) throws -> MathMatrix {
-        switch scalar { case .exact, .real, .complex: break; default: throw MathError.domain("A numeric scalar is required") }
+        switch scalar { case .exact, .real, .complex, .regressionParameter: break; default: throw MathError.domain("A numeric scalar is required") }
         return try MathMatrix(values.map { row in
             try Task.checkCancellation()
             return try row.map { try arithmetic(operation, $0, scalar) }

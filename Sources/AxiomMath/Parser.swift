@@ -13,10 +13,10 @@ enum MathInputNormalizer {
         for character in characters { offsets.append(offsets.last! + String(character).utf8.count) }
         func span(_ lower: Int, _ upper: Int) -> SourceSpan { SourceSpan(start: offsets[lower], end: offsets[upper]) }
         let replacements: [String: String] = [
-            "cdot": "*", "times": "*", "div": "/", "pi": "pi", "theta": "theta", "alpha": "alpha", "beta": "beta", "gamma": "gamma", "phi": "phi", "tau": "tau", "infty": "inf", "prime": "'", "le": "<=", "leq": "<=", "ge": ">=", "geq": ">=", "ne": "!=", "neq": "!=", "land": " and ", "lor": " or ", "lvert": "|", "rvert": "|", "vert": "|", "left": "", "right": "", "quad": " ", "qquad": " "
+            "cdot": "*", "times": "*", "div": "/", "sim": "~", "pi": "pi", "theta": "theta", "alpha": "alpha", "beta": "beta", "gamma": "gamma", "phi": "phi", "tau": "tau", "infty": "inf", "prime": "'", "le": "<=", "leq": "<=", "ge": ">=", "geq": ">=", "ne": "!=", "neq": "!=", "land": " and ", "lor": " or ", "lvert": "|", "rvert": "|", "vert": "|", "left": "", "right": "", "quad": " ", "qquad": " "
         ]
         let unicode: [Character: String] = [
-            "−": "-", "–": "-", "×": "*", "·": "*", "÷": "/", "≤": "<=", "≥": ">=", "≠": "!=", "∞": "inf", "∧": " and ", "∨": " or ", "…": "...", "％": "%", "′": "'", "″": "''", "‴": "'''",
+            "−": "-", "–": "-", "×": "*", "·": "*", "÷": "/", "∼": "~", "≤": "<=", "≥": ">=", "≠": "!=", "∞": "inf", "∧": " and ", "∨": " or ", "…": "...", "％": "%", "′": "'", "″": "''", "‴": "'''",
             "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "ζ": "zeta", "η": "eta", "θ": "theta", "ι": "iota", "κ": "kappa", "λ": "lambda", "μ": "mu", "ν": "nu", "ξ": "xi", "ο": "omicron", "π": "pi", "ρ": "rho", "σ": "sigma", "τ": "tau", "υ": "upsilon", "φ": "phi", "χ": "chi", "ψ": "psi", "ω": "omega",
             "Γ": "Gamma", "Δ": "Delta", "Θ": "Theta", "Λ": "Lambda", "Ξ": "Xi", "Π": "Pi", "Σ": "Sigma", "Υ": "Upsilon", "Φ": "Phi", "Ψ": "Psi", "Ω": "Omega"
         ]
@@ -219,7 +219,7 @@ private struct PrattParser {
             case "√": kind = .operation("sqrt")
             case "." where i + 1 < characters.count && characters[i] == "." && characters[i + 1] == ".": kind = .operation("..."); i += 2
             case ".": kind = .dot
-            case "+", "-", "*", "/", "^", "!", "%", "=", "<", ">":
+            case "+", "-", "*", "/", "^", "!", "%", "=", "<", ">", "~":
                 var operation = String(c)
                 if i < characters.count && characters[i] == "=" && ["=", "!", "<", ">"].contains(c) { operation += "="; i += 1 }
                 if operation == "==" { operation = "=" }
@@ -298,6 +298,7 @@ private struct PrattParser {
             if case .operation(let operation) = current.kind {
                 op = operation; implicit = false
                 switch operation {
+                case "~": binding = 0
                 case "or": binding = 1
                 case "and": binding = 2
                 case "=", "!=", "<", ">", "<=", ">=": binding = 3

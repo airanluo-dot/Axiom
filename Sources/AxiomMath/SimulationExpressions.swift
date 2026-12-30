@@ -24,7 +24,8 @@ enum SimulationSeed {
         case .list(let values): return "l:[" + (try values.map(key)).joined(separator: ";") + "]"
         case .matrix(let matrix): return "m:[" + (try matrix.values.map { try $0.map(key).joined(separator: ";") }).joined(separator: "/") + "]"
         case .point(let point): return "p:(" + (try point.coordinates.map(key)).joined(separator: ";") + ")"
-        case .color, .distribution, .inferenceTest, .confidenceInterval:
+        case .regressionParameter(let parameter): return try key(.real(parameter.estimate))
+        case .color, .regression, .distribution, .inferenceTest, .confidenceInterval:
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             return String(decoding: try encoder.encode(value), as: UTF8.self)
         }
@@ -35,6 +36,7 @@ enum SimulationSeed {
         case .exact: _ = try checked(value)
         case .real(let number) where number.isFinite: break
         case .complex(let number) where number.isFinite && number.imaginary == 0: break
+        case .regressionParameter: _ = try checked(value)
         default: throw MathError.domain("An additional random seed must be a finite real number")
         }
     }

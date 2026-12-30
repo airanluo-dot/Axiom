@@ -122,14 +122,57 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
     }
 }
 
+/// A recorded operating-system failure, with no invented OCR output. Keeping
+/// the request stage and NSError identity also preserves Objective-C failures
+/// that Swift otherwise reports only as `_GenericObjCError.nilError`.
+public struct RecognitionFailure: Codable, Equatable, Sendable {
+    public var stage: String
+    public var engineVersion: String
+    public var osVersion: String
+    public var domain: String
+    public var code: Int
+    public var message: String
+    public var rawError: String
+    public var underlyingErrors: [String]
+    /// Devices reported by Core ML; this is not a claim that Vision used them.
+    public var availableComputeDevices: [String]
+
+    public init(stage: String, engineVersion: String, error: any Error, availableComputeDevices: [String] = []) {
+        let native = error as NSError
+        self.stage = stage
+        self.engineVersion = engineVersion
+        osVersion = ProcessInfo.processInfo.operatingSystemVersionString
+        domain = native.domain
+        code = native.code
+        message = native.localizedDescription
+        rawError = String(reflecting: error)
+        self.availableComputeDevices = availableComputeDevices
+        underlyingErrors = []
+        var current = native
+        // NSError chains can contain cycles or arbitrary objects; retain only
+        // a bounded sequence of actual underlying errors.
+        for _ in 0..<4 {
+            guard let underlying = current.userInfo[NSUnderlyingErrorKey] as? NSError else { break }
+            underlyingErrors.append("\(underlying.domain) (\(underlying.code)): \(underlying.localizedDescription)")
+            current = underlying
+        }
+    }
+
+    public var summary: String {
+        "\(engineVersion) failed during \(stage): \(domain) (\(code)): \(message) [\(rawError)]"
+    }
+}
+
 public enum RecognitionError: Error, LocalizedError, Sendable {
     case unsupportedPlatform, invalidImage, invalidDrawing(String), invalidLayout(String), unsupportedLanguage(String), resourceLimit(String)
+    case nativeFailure(RecognitionFailure)
     public var errorDescription: String? {
         switch self {
         case .unsupportedPlatform: return "Native offline recognition requires macOS 27."
         case .invalidImage: return "The supplied data is not a readable image."
         case .invalidDrawing(let message), .invalidLayout(let message), .resourceLimit(let message): return message
         case .unsupportedLanguage(let language): return "The installed recognition engine does not support language hint \(language)."
+        case .nativeFailure(let failure): return failure.summary
         }
     }
 }

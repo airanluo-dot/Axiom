@@ -22,6 +22,12 @@ assert call('evaluate', {'expression':'ztest([1,2,3],.5).null(2).p'})['text'] ==
 ode = call('ode', {'expression':'y','y0':1,'upper':1})
 assert ode['success'] and abs(ode['finalState'][0] - 2.718281828459045) < 1e-7
 assert ode['acceptedSteps'] > 0 and ode['stopReason'] == 'reachedEnd'
+fit = call('regression.fit', {'expression':'[1,2.2,2.9,4.2,5.1]~b+m*[0,1,2,3,4]', 'parameters':['b','m']})
+assert fit['converged'] and fit['rank'] == 2
+assert fit['specification']['observed'] == [1,2.2,2.9,4.2,5.1]
+assert all(value is not None for value in fit['standardErrors'])
+improper = call('integrate.improper', {'expression':'1/x', 'lower':-1, 'upper':1, 'breakpoints':[0], 'maximumRefinements':12})
+assert not improper['converged'] and improper.get('value') is None
 assert call('convert', {'value':180,'from':'deg','to':'rad'})['value'] > 3.14
 high = call('evaluate', {'expression':'sqrt(2)','digits':50})
 assert high['decimal'].startswith('1.4142135623730950488016887242096980785696718753769')
@@ -41,16 +47,22 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
         {'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'document.open','arguments':{'path':'workspace.axiom'}}},
         {'jsonrpc':'2.0','id':4,'method':'tools/call','params':{'name':'evaluate','arguments':{'expression':'sin(pi/2)'}}},
         {'jsonrpc':'2.0','id':5,'method':'tools/call','params':{'name':'evaluate','arguments':{'expression':'1/0'}}},
+        {'jsonrpc':'2.0','id':6,'method':'tools/call','params':{'name':'limit.analyze','arguments':{'expression':'(3*x^2+1)/(2*x^2-7)','point':{'kind':'positiveInfinity'}}}},
     ]
     process = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in messages)+'\n', text=True,capture_output=True,timeout=60,check=True)
     replies = [json.loads(line) for line in process.stdout.splitlines()]
-    assert len(replies) == 5 and not process.stderr.strip()
+    assert len(replies) == 6 and not process.stderr.strip()
     by_id = {reply['id']:reply for reply in replies}
     assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
     assert len(by_id[2]['result']['tools']) >= 25
+    tool_names = {tool['name'] for tool in by_id[2]['result']['tools']}
+    assert {'regression.fit', 'limit.analyze', 'integrate.improper'} <= tool_names
     assert by_id[3]['result']['structuredContent']['variables']['a'] == 3
     assert by_id[4]['result']['isError'] is False
     assert by_id[5]['result']['isError'] is True
+    assert by_id[6]['result']['isError'] is False
+    limit = by_id[6]['result']['structuredContent']
+    assert limit['exactValue'] == '3/2' and limit['isProven'] and limit['classification'] == 'finite'
     cancellation = messages[:2] + [
         {'jsonrpc':'2.0','id':'mesh','method':'tools/call','params':{'name':'plot3d','arguments':{'kind':'implicit','expression':'x^2+y^2+z^2=1','resolution':128}}},
         {'jsonrpc':'2.0','method':'notifications/cancelled','params':{'requestId':'mesh','reason':'Integration cancellation check'}},

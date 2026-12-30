@@ -116,10 +116,14 @@ import AxiomMath
     defer { window.close(); history.finish() }
     view.setSelectedRange(NSRange(location: 1, length: 0))
     let current = NSRange(location: NSNotFound, length: 0)
-    history.manager.beginUndoGrouping()
+    #expect(!history.manager.canUndo)
     view.setMarkedText("ni", selectedRange: NSRange(location: 2, length: 0), replacementRange: current)
+    #expect(!history.manager.canUndo && model == "a")
     view.setMarkedText("你", selectedRange: NSRange(location: 1, length: 0), replacementRange: current)
     #expect(!history.manager.canUndo && model == "a")
+    // Open the fixture's manual group only for a committed edit, keeping empty
+    // test groups out of the assertion that composition records no history.
+    history.manager.beginUndoGrouping()
     view.insertText("你", replacementRange: current)
     history.manager.endUndoGrouping()
     #expect(model == "a你" && history.manager.canUndo)
@@ -127,6 +131,57 @@ import AxiomMath
     #expect(model == "a" && view.string == "a" && !history.manager.canUndo)
     #expect(view.tryToPerform(NSSelectorFromString("redo:"), with: nil))
     #expect(model == "a你" && view.string == "a你")
+}
+
+@Test @MainActor func nativeFormulaUndoPreservesEarlierEditsAndRealDeletion() {
+    _ = NSApplication.shared
+    let history = FormulaDraftHistory()
+    history.manager.groupsByEvent = false
+    let view = NativeFormulaTextView(frame: NSRect(x: 0, y: 0, width: 500, height: 90))
+    view.configure(fontSize: 22)
+    view.sharedUndoManager = history.manager
+    view.applyModelText("a")
+    var model = "a"
+    history.configure(value: model) { value in model = value; view.applyModelText(value) }
+    view.onCommittedText = { history.replace(with: $0) }
+    let window = FormulaUndoTestWindow(contentRect: view.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.testManager = history.manager
+    window.contentView = view
+    _ = window.makeFirstResponder(view)
+    defer { window.close(); history.finish() }
+    let current = NSRange(location: NSNotFound, length: 0)
+    let undo = NSMenuItem(title: "Undo", action: NSSelectorFromString("undo:"), keyEquivalent: "z")
+    let redo = NSMenuItem(title: "Redo", action: NSSelectorFromString("redo:"), keyEquivalent: "Z")
+    view.setSelectedRange(NSRange(location: 1, length: 0))
+    history.manager.beginUndoGrouping()
+    view.insertText("b", replacementRange: current)
+    history.manager.endUndoGrouping()
+    #expect(model == "ab" && view.validateMenuItem(undo))
+    view.setMarkedText("ni", selectedRange: NSRange(location: 2, length: 0), replacementRange: current)
+    #expect(model == "ab" && !view.validateMenuItem(undo))
+    view.setMarkedText("你", selectedRange: NSRange(location: 1, length: 0), replacementRange: current)
+    history.manager.beginUndoGrouping()
+    view.insertText("你", replacementRange: current)
+    history.manager.endUndoGrouping()
+    #expect(model == "ab你" && view.validateMenuItem(undo))
+    #expect(NSApp.sendAction(undo.action!, to: view, from: undo))
+    #expect(model == "ab" && view.string == "ab" && view.validateMenuItem(undo))
+    #expect(NSApp.sendAction(undo.action!, to: view, from: undo))
+    #expect(model == "a" && view.string == "a" && !history.manager.canUndo)
+    #expect(view.validateMenuItem(redo))
+    #expect(NSApp.sendAction(redo.action!, to: view, from: redo))
+    #expect(model == "ab" && view.string == "ab")
+    #expect(NSApp.sendAction(redo.action!, to: view, from: redo))
+    #expect(model == "ab你" && view.string == "ab你" && !history.manager.canRedo)
+    view.setSelectedRange(NSRange(location: 3, length: 0))
+    history.manager.beginUndoGrouping()
+    view.deleteBackward(nil)
+    history.manager.endUndoGrouping()
+    #expect(model == "ab" && view.string == "ab")
+    #expect(NSApp.sendAction(undo.action!, to: view, from: undo))
+    #expect(model == "ab你" && view.string == "ab你")
+    #expect(history.manager.isUndoRegistrationEnabled)
 }
 
 @MainActor private final class FormulaUndoTestWindow: NSWindow {

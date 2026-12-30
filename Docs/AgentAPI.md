@@ -328,3 +328,150 @@ scalar is not silently converted into a color. Final opacities already include
 style opacity and any fixed `#RRGGBBAA` alpha; consumers must not multiply again.
 `licenses` returns the embedded third-party notices offline, including the MIT
 notice for the adapted Okhsv reference implementation.
+
+
+## Inline regression and coefficient provenance
+
+`regression.fit` evaluates an observation-list `~` model expression through the
+same backend that handles expression blocks in a workspace. Its `expression`
+can use document table columns, lists, functions and fixed variables. Optional
+`parameters` specifies the free coefficient names, `initial` maps names to
+finite starting values, and `maxIterations`/`tolerance` control local nonlinear
+optimization. The original observation vector is retained; it is not rebuilt
+from predictions or marginal summaries.
+
+```json
+{"operation":"regression.fit","arguments":{"expression":"[1,2.2,2.9,4.2,5.1]~b+m*[0,1,2,3,4]","parameters":["b","m"]}}
+```
+
+An affine-in-parameter model supplies a real design and known additive offset
+to unweighted least squares. Straight lines use the existing centered/scaled
+line algorithm; other full-rank linear models use the shared Householder QR
+with column scaling and intercept centering. Standard errors use its triangular
+factor, without forming normal equations. Numerical rank is a tolerance-based
+decision. An unidentified or underdetermined fit does not silently choose and
+publish arbitrary coefficients. Residual variation below the QR calculation's
+resolution does not produce a fabricated t statistic.
+
+Nonlinear models use the existing local Levenberg–Marquardt solver and a real
+finite-difference local-rank check. They retain partial fit diagnostics without
+claiming a global optimum. Unconverged or unidentified candidates do not publish
+parameters. Nonlinear coefficient values do not receive OLS t-test provenance.
+
+A document regression publishes all its identified coefficients together into
+its ordinary dependency graph. Explicit definitions, sliders and numeric table
+columns are reserved first; an unresolved data dependency is not guessed to be
+a free parameter. Duplicate producers and cycles are errors. Persist the original
+regression expression and data to retain recalculation, rather than pasting
+rounded coefficient numbers.
+
+`ttest(m)` accepts a coefficient only when `m` is a typed parameter from a valid
+linear regression. The inference bridge recomputes its coefficient and uncertainty
+from the retained design/observations/offset. A cached standard error is not
+trusted. A direct alias preserves the source; ordinary arithmetic such as `m+1`
+returns a numerical value without inheriting coefficient uncertainty. This avoids
+silently applying the original standard error to a transformed statistic.
+
+The native regression view displays coefficients, standard errors, observation
+count, residual degrees of freedom, SSE, R² and convergence/rank diagnostics.
+Inserting a successful fit inserts its original source expression, so later
+edits to document data recalculate the same model.
+
+Method references: [NIST least squares](https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm),
+[statsmodels OLS fit documentation](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.fit.html).
+
+## Typed limit evidence and improper integration
+
+`limit.analyze` takes an expression, variable, point and optional `side`
+(`left`, `right`, `both`). A finite point can be an ordinary JSON number.
+Infinity is an explicit string (`+∞`, `-∞`, `inf`, `-inf`) or a tagged endpoint:
+`{"kind":"positiveInfinity"}`, `{"kind":"negativeInfinity"}` or
+`{"kind":"finite","value":0}`. Nonfinite JSON numbers are never required.
+
+```json
+{"operation":"limit.analyze","arguments":{"expression":"(x^2-1)/(x-1)","point":1}}
+{"operation":"limit.analyze","arguments":{"expression":"1/x","point":0,"side":"both"}}
+{"operation":"limit.analyze","arguments":{"expression":"(3*x^2+1)/(2*x^2-7)","point":{"kind":"positiveInfinity"}}}
+```
+
+Results classify finite, positive/negative infinite, does-not-exist or
+undetermined outcomes. They retain separate one-sided evidence, sampled
+coordinates, actual evaluation counts, stopping reasons and diagnostics.
+`isProven` distinguishes exact rational polynomial-order analysis from numerical
+sampling. A finite numerical trace is never a proof of a general limit. A failed
+budget or unresolved oscillation remains undetermined. `exactValue` can retain a
+finite rational result outside binary64's range while its numeric `value` is
+absent. The old finite-Double `limit` route remains available for compatibility.
+
+Numerical controls are `absoluteTolerance`, `relativeTolerance`, `maxIterations`
+(8–512), `maximumEvaluations` (1–100000), and positive `initialScale`. Tolerances
+are nonnegative with at least one positive. Infinite points have one asymptotic
+direction; the finite-point side selector does not create a second infinity.
+
+`integrate.improper` uses the same endpoint representation for `lower` and
+`upper`. Optional `breakpoints` supplies up to 128 known finite internal
+singularities. Each side and infinite tail is checked independently through the
+shared finite quadrature engine. An unresolved component suppresses the total
+`value`; positive and negative divergences cannot cancel into a claimed ordinary
+integral. Cauchy principal values are not this operation's semantics.
+
+```json
+{"operation":"integrate.improper","arguments":{"expression":"exp(-x)","lower":0,"upper":{"kind":"positiveInfinity"}}}
+{"operation":"integrate.improper","arguments":{"expression":"1/x","lower":-1,"upper":1,"breakpoints":[0]}}
+```
+
+The result contains component bounds, convergence status, finite truncation
+estimates, omitted-tail estimates, estimated error, refinement history and actual
+evaluation counts. Error estimates are numerical evidence, not certified global
+bounds. Narrow features, remote mass and unresolved oscillation can require
+explicit partitioning or remain unsupported at the requested accuracy.
+Controls are positive `absoluteTolerance`, nonnegative `relativeTolerance`,
+`maximumRefinements` (8–256), `maximumEvaluations` (1–2000000), positive
+`initialScale`, and boolean `useExtrapolation`. Cancellation propagates through
+the shared callback budget. The native math panel sends these same operations,
+accepts infinity and document expressions as endpoints, displays evidence, and
+only inserts a finite converged numeric result into an expression block.
+
+## ODE result documents and sampled trajectories
+
+`ode.document` runs an actual `ode` calculation and uses the same public
+`ODEWorkspaceSolution` builder as the native result panel to create editable
+tables and optional graphs. Its arguments are `document`, `calculation` (the
+ordinary `ode` arguments, without another nested document), optional `plot`,
+and boolean `fitBounds` (default false). A plot is one of:
+
+```json
+{"kind":"none"}
+{"kind":"timeSeries","states":[0,1]}
+{"kind":"phase2D","x":0,"y":1}
+{"kind":"phase3D","x":0,"y":1,"z":2}
+```
+
+State indices are zero-based in the returned `stateNames` order. The response
+contains `document`, `baseRevision`, `generatedBlockIDs`, the original `request`
+and actual `result`. This operation returns an in-memory value; persist it with
+`document.save`, using the original disk revision for its conflict check. It
+does not accept caller-provided results as a fresh calculation.
+
+Every returned sample and state component is retained with round-trip numeric
+text, including partial solutions and terminal events. Separate status and
+event tables preserve the actual stopping reason, requested/actual endpoints,
+step counts, event state and localization brackets. A note retains the complete
+original request/result JSON and document context. Stored columns get unique
+names so they do not silently rebind existing variables. One shared value
+transition validates the calculation revision and optionally applies finite
+viewport bounds. The native app commits it as one undoable document change.
+
+Point plots use actual typed `(x,y)` or `(x,y,z)` values and same-dimension point
+lists; coordinate lists use the mathematical engine's existing broadcasting.
+The plot-only top-level `polyline(point-list)` connects supplied samples in
+order. It adds no new solver samples and does not extrapolate an unfinished
+solution to the requested endpoint. An existing user-defined `polyline`
+function retains its own mathematical meaning. These rules are shared by
+native views, `plot2d`/`plot3d`, and document exports.
+
+Point-list plotting supports up to 100000 supplied points per expression. Larger
+ODE outputs can still be retained in complete tables and original records;
+requesting an unsupported oversized plot is an explicit error, not silent
+downsampling. Time/phase plots use the selected actual columns, and data edits
+therefore update the saved graph through the normal document engine.

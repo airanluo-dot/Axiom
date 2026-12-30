@@ -70,6 +70,7 @@ public enum NumericalFunctionBridge {
     }
     public static func install(into engine: inout MathEngine) {
         StatisticalValueBridge.install(into: &engine)
+        RegressionFunctionBridge.install(into: &engine)
         // Named matrix functions and exact arithmetic belong to AxiomMath. The
         // composition layer supplies only the approximate decomposition backend,
         // so installing numerical functions never overwrites exact determinants,

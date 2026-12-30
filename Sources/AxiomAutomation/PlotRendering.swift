@@ -227,7 +227,7 @@ public enum PlotRendering {
                         let result = try TableChartEvaluator.evaluate(table)
                         let frame = try layout.frame(height: 430)
                         let scene = try StatisticalChartScene(result: result, title: "", width: Double(frame.width), height: Double(frame.height))
-                        try scene.draw(in: context, frame: frame, color: RenderColor(block.style), lineWidth: block.style.lineWidth)
+                        try scene.draw(in: context, frame: frame, color: RenderColor(block.style), lineWidth: block.style.lineWidth, pdfTaggedText: layout.isPDF)
                     }
                 case .plot2D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
@@ -241,7 +241,7 @@ public enum PlotRendering {
                 case .geometry:
                     let geometry = try JSONDecoder().decode(GeometryDocument.self, from: Data(block.source.utf8))
                     let frame = try layout.frame(height: 430)
-                    try drawGeometry(geometry, bounds: bounds, style: block.style, context: context, frame: frame)
+                    try drawGeometry(geometry, bounds: bounds, style: block.style, context: context, frame: frame, pdfTaggedText: layout.isPDF)
                 case .image:
                     if !block.source.isEmpty { try layout.text(block.source, size: 16) }
                     guard let asset = block.asset else { throw AutomationError.invalidArgument("An image block has no embedded asset") }
@@ -362,6 +362,7 @@ public enum PlotRendering {
             let font = CTFontCreateUIFontForLanguage(.system, size, nil) ?? CTFontCreateWithName("Helvetica" as CFString, size, nil)
             let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
             let normalized = text.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+            let original = normalized as NSString
             let attributed = CFAttributedStringCreate(nil, normalized as CFString, attributes)!
             let typesetter = CTTypesetterCreateWithAttributedString(attributed), length = CFAttributedStringGetLength(attributed)
             let lineHeight = max(size * 1.45, CTFontGetAscent(font) + CTFontGetDescent(font) + CTFontGetLeading(font) + 3)
@@ -372,17 +373,17 @@ public enum PlotRendering {
                 if count == 0 { count = CTTypesetterSuggestClusterBreak(typesetter, start, Double(contentWidth)) }
                 guard count > 0 else { throw AutomationError.invalidArgument("A text cluster exceeds the printable page width") }
                 var line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
-                var box = MathTypesetting.line(line, fontSize: size)
+                var box = MathTypesetting.line(line, fontSize: size, actualText: original.substring(with: NSRange(location: start, length: count)))
                 if box.width > contentWidth + 0.01 {
                     count = CTTypesetterSuggestClusterBreak(typesetter, start, Double(contentWidth))
                     guard count > 0 else { throw AutomationError.invalidArgument("A text cluster exceeds the printable page width") }
                     line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
-                    box = MathTypesetting.line(line, fontSize: size)
+                    box = MathTypesetting.line(line, fontSize: size, actualText: original.substring(with: NSRange(location: start, length: count)))
                     guard box.width <= contentWidth + 0.01 else { throw AutomationError.invalidArgument("A text cluster exceeds the printable page width") }
                 }
                 let height = max(lineHeight, box.height + 3)
                 try ensureSpace(height)
-                box.draw(in: context, atBaseline: CGPoint(x: 48, y: y - max(box.ascent, CTFontGetAscent(font))))
+                box.draw(in: context, atBaseline: CGPoint(x: 48, y: y - max(box.ascent, CTFontGetAscent(font))), pdfTaggedText: isPDF)
                 y -= height; start += count
             }
             if length == 0 { try ensureSpace(lineHeight); y -= lineHeight }
@@ -467,7 +468,7 @@ public enum PlotRendering {
             let height = max(bodySize * 1.4, box.height + 12)
             try ensureSpace(height)
             let x: CGFloat = centered ? 48 + (contentWidth - box.width) / 2 : 48
-            box.draw(in: context, atBaseline: CGPoint(x: x, y: y - box.ascent - 6))
+            box.draw(in: context, atBaseline: CGPoint(x: x, y: y - box.ascent - 6), pdfTaggedText: isPDF)
             y -= height
         }
 
@@ -485,7 +486,7 @@ public enum PlotRendering {
             let height = max(bodySize * 1.45, ascent + descent + bodySize * 0.22)
             try ensureSpace(height)
             let baseline = y - ascent
-            for item in inlineBoxes { item.box.draw(in: context, atBaseline: CGPoint(x: 48 + item.x, y: baseline)) }
+            for item in inlineBoxes { item.box.draw(in: context, atBaseline: CGPoint(x: 48 + item.x, y: baseline), pdfTaggedText: isPDF) }
             y -= height
             inlineBoxes.removeAll(keepingCapacity: true)
             inlineWidth = 0
@@ -501,6 +502,7 @@ public enum PlotRendering {
         }
 
         private func appendTextLine(_ source: String) throws {
+            let original = source as NSString
             let font = CTFontCreateUIFontForLanguage(.system, bodySize, nil) ?? CTFontCreateWithName("Helvetica" as CFString, bodySize, nil)
             let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
             let attributed = CFAttributedStringCreate(nil, source as CFString, attributes)!
@@ -518,13 +520,13 @@ public enum PlotRendering {
                 }
                 guard count > 0 else { throw AutomationError.invalidArgument("A note text cluster exceeds the printable page width") }
                 var line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
-                var box = MathTypesetting.line(line, fontSize: bodySize)
+                var box = MathTypesetting.line(line, fontSize: bodySize, actualText: original.substring(with: NSRange(location: start, length: count)))
                 if box.width > available + 0.01 {
                     if !inlineBoxes.isEmpty { try flushInline(); continue }
                     count = CTTypesetterSuggestClusterBreak(typesetter, start, Double(contentWidth))
                     guard count > 0 else { throw AutomationError.invalidArgument("A note text cluster exceeds the printable page width") }
                     line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
-                    box = MathTypesetting.line(line, fontSize: bodySize)
+                    box = MathTypesetting.line(line, fontSize: bodySize, actualText: original.substring(with: NSRange(location: start, length: count)))
                 }
                 try append(box)
                 start += count
@@ -532,11 +534,11 @@ public enum PlotRendering {
             }
         }
     }
-    private static func drawLabel(_ text: String, context: CGContext, at position: CGPoint) {
+    private static func drawLabel(_ text: String, context: CGContext, at position: CGPoint, pdfTaggedText: Bool) {
         let font = CTFontCreateUIFontForLanguage(.system, 13, nil) ?? CTFontCreateWithName("Helvetica" as CFString, 13, nil)
         let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
         let line = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, text as CFString, attributes)!)
-        context.textMatrix = .identity; context.textPosition = position; CTLineDraw(line, context)
+        MathTypesetting.drawTextLine(line, actualText: text, in: context, at: position, pdfTaggedText: pdfTaggedText)
     }
     private static func mapper(bounds: PlotBounds2D, frame: CGRect) -> (Point2D) throws -> CGPoint {
         { point in
@@ -610,7 +612,7 @@ public enum PlotRendering {
             context.draw(image, in: rendered)
         }
     }
-    private static func drawGeometry(_ document: GeometryDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect) throws {
+    private static func drawGeometry(_ document: GeometryDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, pdfTaggedText: Bool) throws {
         let scene = try document.evaluate(), map = mapper(bounds: bounds, frame: frame)
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         try drawAxes(bounds: bounds, context: context, frame: frame)
@@ -624,7 +626,7 @@ public enum PlotRendering {
                 sampled = curve([p])
                 if (bounds.xMin...bounds.xMax).contains(p.x), (bounds.yMin...bounds.yMax).contains(p.y) {
                     let position = try map(point(p))
-                    drawLabel(node.label.isEmpty ? node.id : node.label, context: context, at: CGPoint(x: position.x + 6, y: position.y + 6))
+                    drawLabel(node.label.isEmpty ? node.id : node.label, context: context, at: CGPoint(x: position.x + 6, y: position.y + 6), pdfTaggedText: pdfTaggedText)
                 }
             case .segment(let segment): sampled = curve([segment.start, segment.end])
             case .ray(let ray):

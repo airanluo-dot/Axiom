@@ -47,6 +47,8 @@ struct WorkspaceBlockCard: View {
                     Label(error, systemImage: "exclamationmark.circle")
                         .foregroundStyle(.red).font(.callout).textSelection(.enabled)
                     if let range = result.sourceRange { SourceErrorFragment(source: block.source, range: range) }
+                } else if let fit = result.value?.regressionValue {
+                    NativeRegressionResultView(fit: fit, precision: workspace.settings.precision)
                 } else if !result.text.isEmpty {
                     HStack(alignment: .top) {
                         Text("=").foregroundStyle(.secondary)

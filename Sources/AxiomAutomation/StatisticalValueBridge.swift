@@ -143,6 +143,19 @@ public enum StatisticalValueBridge {
         case .regressionSlopeTTest:
             guard arguments.count == 2 else { throw MathError.functionArity("slopetest", expected: "2 paired x/y lists", actual: arguments.count) }
             result = try Statistics.regressionSlopeTest(x: realList(arguments[0]), y: realList(arguments[1]), nullSlope: specification.nullValue ?? 0, alternative: alternative, confidence: specification.confidence)
+        case .regressionCoefficientTTest:
+            guard arguments.count == 1, case .regressionParameter(let parameter) = arguments[0],
+                  parameter.fit.isPublishable, let design = parameter.fit.specification.design else {
+                throw MathError.domain("Coefficient inference requires a parameter with complete linear-regression data provenance")
+            }
+            let source = parameter.fit.specification
+            result = try Statistics.regressionCoefficientTest(design: design, observed: source.observed,
+                offset: source.offset, coefficientIndex: parameter.index, nullValue: specification.nullValue ?? 0,
+                alternative: alternative, confidence: specification.confidence)
+            guard let estimate = result.estimate,
+                  abs(estimate - parameter.estimate) <= 64 * Double.ulpOfOne * max(1, abs(estimate), abs(parameter.estimate)) else {
+                throw MathError.domain("The stored regression parameter is inconsistent with its original data; recalculate the fit")
+            }
         case .proportionZTest:
             guard arguments.count == 2 || arguments.count == 4 else { throw MathError.functionArity("zproptest", expected: "successes, trials for one or two samples", actual: arguments.count) }
             let counts = try arguments.map { try integer($0, name: "proportion count", maximum: 9_007_199_254_740_991) }

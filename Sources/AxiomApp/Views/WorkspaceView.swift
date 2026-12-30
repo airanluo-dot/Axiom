@@ -59,7 +59,8 @@ struct WorkspaceView: View {
             recognize: { recognitionVisible = true }, toggleInspector: { inspectorVisible.toggle() },
             showTools: { toolsVisible = true }, importFiles: chooseImportFiles, exportFile: { exportVisible = true }))
         .sheet(isPresented: $toolsVisible) {
-            MathToolsView(workspace: workspace, initialExpression: selectedBlock?.source ?? "", insertExpression: insertExpression)
+            MathToolsView(workspace: workspace, initialExpression: selectedBlock?.source ?? "",
+                          insertExpression: insertExpression, insertBlocks: insertODEResult)
         }
         .sheet(isPresented: $recognitionVisible) { RecognitionSheet(workspace: workspace, insert: insertExpression) }
         .sheet(isPresented: $exportVisible) { ExportWorkspaceSheet(workspace: workspace, selectedBlock: selectedBlock) }
@@ -351,6 +352,13 @@ struct WorkspaceView: View {
         let block = MathBlock(kind: .expression, source: source, column: selectedBlock?.column ?? 0)
         document.change("插入表达式", undoManager: undoManager) { $0.blocks.append(block) }
         selectedID = block.id; presentation = "notebook"
+    }
+
+    private func insertODEResult(_ insertion: NativeODEInsertion) throws {
+        let replacement = try insertion.applying(to: workspace)
+        document.change("插入微分方程解", undoManager: undoManager) { $0 = replacement }
+        selectedID = insertion.blocks.first?.id
+        presentation = "notebook"
     }
 
     private func duplicate(_ id: UUID) {
