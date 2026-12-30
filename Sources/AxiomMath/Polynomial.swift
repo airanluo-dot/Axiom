@@ -14,9 +14,15 @@ struct Polynomial: Sendable {
     static let variable = Polynomial([0, 1])
     static prefix func - (value: Polynomial) -> Polynomial { Polynomial(value.coefficients.map { -$0 }) }
     static func + (a: Polynomial, b: Polynomial) -> Polynomial {
-        Polynomial((0..<max(a.coefficients.count, b.coefficients.count)).map {
-            ($0 < a.coefficients.count ? a.coefficients[$0] : 0) + ($0 < b.coefficients.count ? b.coefficients[$0] : 0)
-        })
+        let count = max(a.coefficients.count, b.coefficients.count)
+        var result: [Rational] = []
+        result.reserveCapacity(count)
+        for index in 0..<count {
+            let left: Rational = index < a.coefficients.count ? a.coefficients[index] : Rational(0)
+            let right: Rational = index < b.coefficients.count ? b.coefficients[index] : Rational(0)
+            result.append(left + right)
+        }
+        return Polynomial(result)
     }
     static func - (a: Polynomial, b: Polynomial) -> Polynomial { a + (-b) }
     static func * (a: Polynomial, b: Polynomial) -> Polynomial {
