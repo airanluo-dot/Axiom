@@ -239,12 +239,24 @@ final class RationalFactorSolverTests: XCTestCase {
     }
 
     func testExistingBoundedSearchDoesNotBecomeAnIrreducibilityProof() throws {
-        // The integer leading coefficient 1001^3 is beyond the existing
-        // rationalRoot search bound. This task does not broaden that bound.
-        let result = try MathEngine().solve("(1001*x+1)^3=0", interval: -1...1)
+        // This cubic is square-free: its real linear factor has no zero in
+        // common with x²+1. Its leading coefficient remains beyond the existing
+        // search bound, so repeated-factor reduction cannot bypass that bound.
+        let result = try MathEngine().solve("(1000001*x+333333)*(x^2+1)=0", interval: -1...1, tolerance: 1e-12)
         XCTAssertEqual(result.status, .finite)
         XCTAssertFalse(result.isComplete)
         XCTAssertTrue(result.exactRoots.isEmpty)
+        XCTAssertEqual(result.roots.count, 1)
+        XCTAssertEqual(result.roots[0], -333333.0 / 1000001.0, accuracy: 1e-12)
+    }
+
+    func testRepeatedLinearRootOutsideSearchBoundUsesExistingExactGCDReduction() throws {
+        // The old bounded-search example now has a legitimate exact path:
+        // remove repeated factors and solve the remaining linear equation.
+        let result = try MathEngine().solve("(1001*x+1)^3=0", interval: -1...1)
+        XCTAssertEqual(result.status, .finite)
+        XCTAssertTrue(result.isComplete)
+        XCTAssertEqual(result.exactRoots, ["-1/1001"])
         XCTAssertEqual(result.roots.count, 1)
         XCTAssertEqual(result.roots[0], -1.0 / 1001.0, accuracy: 1e-12)
     }

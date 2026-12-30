@@ -25,7 +25,8 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
 - Repaired symmetric eigensystem and least-squares scaling at extreme finite
   magnitudes while preserving previously valid diagonal cases, numerical rank
   and regression uncertainty. Added native DSYEV/QR paths and independent
-  executable references; native execution remains pending.
+  executable references; actual ARM64 references also passed, with deployment
+  and physical acceptance tracked separately.
 - Added actual relocated-bundle verification and CI coverage for mathematical
   reference fixture changes.
 - Reused the existing bounded rational-factor algorithm in equation solving,
@@ -34,6 +35,17 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   root and denominator-hole interval decisions at adjacent floating endpoints.
 - Corrected the actual SceneKit node-identity and Swift Testing compilation
   failures; native verification remains recorded separately from these edits.
+- Connected learning derivations to the actual shared solve trace, including
+  original-domain exclusions, rational factors and unresolved remainders. The
+  native learning panel retains actual numerical solutions when a verified
+  explanation is unavailable, without hiding other errors.
+- Reused existing exact polynomial GCD reduction for repeated irrational roots;
+  kept zero-set equivalence distinct from polynomial identity, exact interval
+  checks and the original bounded factor search.
+- Added native geometry parameter/name controls and conic/glider creation with
+  fixed or linked expressions, explicit angle units and preserved edit drafts.
+- Corrected the custom document type's App Intents input filter after actual
+  Xcode metadata extraction rejected it; packaged verification remains pending.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

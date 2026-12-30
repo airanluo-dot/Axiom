@@ -79,3 +79,62 @@ native tests, Xcode bundle build and relocated-app font-loading check must be
 recorded in the main development/CI evidence before claiming native acceptance.
 Physical keyboard/IME, VoiceOver, Retina and interaction performance remain
 part of the existing full-product acceptance requirements.
+
+## Recorded macOS evidence: Build 45
+
+The later [native job 163564471107](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107)
+executed commit `67fbec61a188e167b0658f22d75001e2324423a6` on ARM64 macOS
+27.0.1, Xcode 27.1 and Swift 6.4. Its actual App Swift Testing log records all
+54 App tests passing, including:
+
+- `nativeFormulaTypesetterLoadsBundledFontAndDrawsStructuredFormulas`
+- `nativeFormulaFractionHasSeparatedNumeratorBarAndDenominator`
+- `nativeFormulaRenderingSurvivesSwiftUIImageRendererForNotes`
+- `nativeFormulaColorsAndInlineStyleArePreserved`
+
+These results establish that this CI execution loaded the bundled typesetter
+resources, produced nonempty fraction/root/script/matrix/case/Unicode images,
+passed the fraction-band and size assertions, rendered the SwiftUI note path,
+and preserved the tested light/dark ink and inline/display distinctions.
+The 54 App tests are Swift Testing results in the job log; they are not the
+separate 677 XCTest results in `artifacts/native-tests.xml`.
+
+The original rendering files are in artifact `18278527208`,
+`Axiom-native-evidence-67fbec61a188e167b0658f22d75001e2324423a6`, from
+[run 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674).
+The downloaded ZIP is 857602 bytes with SHA256
+`314d7971edad400aae31aae4ef7c888fa434c155ffa47294d8aad262fcbc8e75`.
+The following original files were individually opened and their bytes checked;
+none was regenerated, resized, recolored or combined with another image.
+
+| File within `artifacts/rendering/` | Pixels | Bytes | SHA256 |
+| --- | --- | ---: | --- |
+| `swiftmath-fraction.png` | 53 × 130 | 1755 | `b7b294f27d5e0f97a760b09edae41682670f792f62304849b7000a120765834a` |
+| `swiftmath-matrix.png` | 198 × 122 | 4267 | `1e956d06ca429f21dbca40b254a1bc10bf820aa636f6bd992ba013ed1c72ab77` |
+| `swiftmath-cases.png` | 483 × 140 | 15295 | `653c75f32eedd288681e1f0832e158a8795f09673f311f1bf6df346813a3344f` |
+| `swiftmath-indexed-root.png` | 102 × 71 | 3647 | `c991d044963671d1d22cddc25ac8da93ada844a5cb94a9820490f70993ddf970` |
+
+**Visual-review limitation:** these are transparent RGBA PNGs with black RGB
+channels. All four alpha channels range from 0 to 255; they contain respectively
+558, 1852, 3344 and 775 pixels with alpha greater than 220. The current
+`view_image` preview displayed their black glyphs against black, so the reviewer
+could not reliably read the fraction, matrix entries, cases or root index.
+A separate white-page preview of the unchanged files was attempted, but the
+cloud browser rejected the local `file:` URL under its protocol security policy.
+That route was stopped. No security setting was changed and no substitute
+image was treated as original evidence. These observations verify preserved,
+nonempty raster files; they do **not** establish manual glyph/layout acceptance.
+An alpha-aware viewer on a light background is still needed for that inspection.
+
+Earlier failures are retained: Build 41 native dependency downloads timed out;
+Builds 43 and 44 could not run the native test executable because of the Swift
+Testing key-path compilation error, and their App compilation failed on
+`SCNNode.userData`. Build 45 subsequently passed the actual formula tests, but
+its overall native correctness step still failed on three recognition cases.
+Its App build reached App Intents metadata extraction and failed there, so it
+did not establish packaging, relocated-app font loading or GUI-launch success.
+See [DevelopmentProgress.md](DevelopmentProgress.md) and
+[RecognitionVerification.md](RecognitionVerification.md) for the separate
+failures and their original CI identifiers. The portable implementation-time
+checks above and this later native test evidence are distinct from the complete
+product's physical acceptance gate.

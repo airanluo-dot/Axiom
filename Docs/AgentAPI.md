@@ -239,6 +239,22 @@ document creation and document editing. Discoverability and permission handling
 must be verified in actual macOS Shortcuts before that acceptance row passes.
 The handlers call the same dispatcher; compilation alone is not discovery proof.
 
+The document-editing parameter uses the framework's `UTType.json` filter. The
+exported `io.github.airanluo-dot.axiom.workspace` type conforms to `public.json`
+in both `NativeWorkspaceDocument.swift` and the generated Info.plist, so `.axiom`
+documents remain eligible through that parent type. The handler still decodes
+the input with `DocumentCodec`, uses the input file's security-scoped access,
+and returns the edited file with the specific workspace type. A generic JSON
+file is not accepted as a valid workspace unless it passes the document decoder.
+
+Build 45's native source compilation and linking succeeded, but Xcode's App
+Intents metadata exporter rejected the custom type in `supportedContentTypes`
+([run 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674)).
+The filter correction and the native
+`nativeIntentDocumentTypeConformsToFrameworkJSONFilter` test are pending the next
+actual macOS build at this change checkpoint. Metadata export and an actual
+Shortcuts file handoff remain separate verification requirements.
+
 
 ## Typed probability and inference expressions
 
@@ -602,6 +618,29 @@ ODE outputs can still be retained in complete tables and original records;
 requesting an unsupported oversized plot is an explicit error, not silent
 downsampling. Time/phase plots use the selected actual columns, and data edits
 therefore update the saved graph through the normal document engine.
+
+## Verified equation derivations
+
+`explain.solve` accepts the same expression, variable, interval and document
+context as `solve`. For recognized exact rational-polynomial forms it returns
+`EquationDerivation`, including the actual shared solver's `solution`, bilingual
+rule steps and retained domain notes. Steps observe one solver execution;
+they are not an independent root finder or generated post-hoc proof.
+
+Rational-factor steps preserve every zero-product branch. Repeated-factor
+reduction by the existing exact `gcd(P,P′)` records equivalence of distinct zero
+sets, never an identity between P and its quotient. Remaining higher-degree
+polynomials retain numerical candidates and `isComplete=false`. `exactRoots`
+describes an exact subset of the same accepted roots represented in `roots`;
+the arrays must not be paired by index, and distinct exact roots can share a
+binary64 display coordinate. Original-domain and exact interval checks remain.
+
+Unsupported derivations return `unsupported_operation` rather than invented
+steps. The native learning panel can separately request `solve` and display an
+explanation-unavailable notice; CLI/MCP retain the explicit requested-operation
+contract. Domain, resource and cancellation errors are not fallback triggers.
+See [LearningDerivations.md](LearningDerivations.md) and
+[NativeLearningSolve.md](NativeLearningSolve.md).
 
 ## Automatic function information
 

@@ -26,6 +26,17 @@ public struct EquationSolution: Codable, Sendable, Equatable {
     }
 }
 
+/// Internal observations of operations actually performed by the shared solver.
+/// They do not provide a second root search or alter the public result schema.
+enum PolynomialSolveEvent: Sendable {
+    case emptyOriginalDomain
+    case rationalForm(numerator: Polynomial, denominator: Polynomial)
+    case excludedFactor(before: Polynomial, factor: Polynomial, after: Polynomial, condition: Polynomial)
+    case rationalFactor(before: Polynomial, root: Rational, after: Polynomial)
+    case squareFreeReduction(before: Polynomial, repeated: Polynomial, after: Polynomial)
+    case remainder(Polynomial)
+}
+
 public struct ODEPoint: Codable, Sendable, Equatable {
     public var x: Double
     public var y: Double
@@ -137,6 +148,13 @@ extension MathEngine {
     /// Real equation solving with validation against the original unsimplified equation.
     /// Numerical root finding reference: https://dlmf.nist.gov/3.8
     public func solve(_ equation: String, variable rawVariable: String = "x", interval: ClosedRange<Double> = -100...100, tolerance: Double = 1e-9) throws -> EquationSolution {
+        try solveRecordingPolynomialSteps(equation, variable: rawVariable, interval: interval,
+            tolerance: tolerance, polynomialOnly: false, record: nil)
+    }
+
+    func solveRecordingPolynomialSteps(_ equation: String, variable rawVariable: String,
+                                      interval: ClosedRange<Double>, tolerance: Double,
+                                      polynomialOnly: Bool, record: ((PolynomialSolveEvent) -> Void)?) throws -> EquationSolution {
         let variable = Self.canonicalIdentifier(rawVariable)
         guard interval.lowerBound.isFinite, interval.upperBound.isFinite, interval.lowerBound < interval.upperBound,
               (interval.upperBound - interval.lowerBound).isFinite, tolerance > 0, tolerance.isFinite else {
@@ -151,6 +169,7 @@ extension MathEngine {
         var rightDomainEmpty = false
         if !leftDomainEmpty { rightDomainEmpty = try rationalArithmeticHasEmptyDomain(rhs, variable: variable, remaining: &domainBudget) }
         if leftDomainEmpty || rightDomainEmpty {
+            record?(.emptyOriginalDomain)
             return .init(status: .none, roots: [], method: "exact original arithmetic-domain analysis",
                 notes: ["An original eager arithmetic subexpression is undefined throughout the requested interval. A later inversion or cancellation cannot turn it into an identity."], isComplete: true)
         }
@@ -235,11 +254,14 @@ extension MathEngine {
         }
         if let form = algebraicForm {
             if form.denominator.isZero {
+                record?(.emptyOriginalDomain)
                 return EquationSolution(status: .none, roots: [], excludedPoints: excluded, method: "exact rational polynomial",
                     notes: ["The equation is undefined for every value of the variable."], isComplete: true)
             }
             excluded = uniqueRoots(excluded + (try polynomialRoots(form.denominator, interval: interval, tolerance: tolerance)), tolerance: tolerance)
+            record?(.rationalForm(numerator: form.numerator, denominator: form.denominator))
             if form.numerator.isZero {
+                record?(.remainder(form.numerator))
                 return EquationSolution(status: .identity, roots: [], excludedPoints: excluded, method: "exact rational polynomial identity",
                     notes: ["Every value in the requested interval where the original equation is defined is a solution.", "Excluded points are retained from the original denominators."], isComplete: true)
             }
@@ -254,7 +276,9 @@ extension MathEngine {
                 while allowedNumerator.degree > 0 {
                     let common = try Polynomial.gcd(allowedNumerator, condition)
                     if common.degree == 0 { break }
-                    allowedNumerator = try allowedNumerator.divided(by: common).quotient
+                    let quotient = try allowedNumerator.divided(by: common).quotient
+                    record?(.excludedFactor(before: allowedNumerator, factor: common, after: quotient, condition: condition))
+                    allowedNumerator = quotient
                 }
             }
             var accepted: [(coordinate: Double, exact: String?)] = []
@@ -271,16 +295,34 @@ extension MathEngine {
             // This is performed after original denominator factors are removed;
             // every candidate still passes substitution in the original source.
             var rationalFactorsRemoved = 0
+            var removedRepeatedFactors = false
             while allowedNumerator.degree > 2 {
                 try Task.checkCancellation()
-                guard let root = try rationalRoot(allowedNumerator) else { break }
+                guard let root = try rationalRoot(allowedNumerator) else {
+                    // Reuse the existing exact polynomial GCD only after the
+                    // bounded rational search stops. For rational-coefficient P,
+                    // P/gcd(P,P') preserves distinct zeros; it is not equal to P.
+                    let repeated = try Polynomial.gcd(allowedNumerator, allowedNumerator.derivative)
+                    guard repeated.degree > 0 else { break }
+                    let division = try allowedNumerator.divided(by: repeated)
+                    guard division.remainder.isZero, division.quotient.degree < allowedNumerator.degree else {
+                        throw MathError.nonConvergence("Exact repeated-factor reduction could not be verified")
+                    }
+                    record?(.squareFreeReduction(before: allowedNumerator, repeated: repeated, after: division.quotient))
+                    allowedNumerator = division.quotient
+                    removedRepeatedFactors = true
+                    continue
+                }
                 try acceptExact(root)
                 repeat {
                     try Task.checkCancellation()
-                    allowedNumerator = allowedNumerator.dividedByLinearRoot(root)
+                    let quotient = allowedNumerator.dividedByLinearRoot(root)
+                    record?(.rationalFactor(before: allowedNumerator, root: root, after: quotient))
+                    allowedNumerator = quotient
                     rationalFactorsRemoved += 1
                 } while allowedNumerator.degree > 0 && allowedNumerator.value(at: root).isZero
             }
+            record?(.remainder(allowedNumerator))
             if allowedNumerator.degree == 1 {
                 try acceptExact((-allowedNumerator.coefficients[0]).divided(by: allowedNumerator.coefficients[1]))
             } else if allowedNumerator.degree == 2 {
@@ -332,12 +374,18 @@ extension MathEngine {
             if rationalFactorsRemoved > 0 {
                 notes.append("\(rationalFactorsRemoved) rational linear factors, including multiplicities, were removed by exact division. The remaining polynomial has degree \(allowedNumerator.degree).")
             }
+            if removedRepeatedFactors {
+                notes.append("Exact gcd(P,P′) reduction removed repeated polynomial factors while preserving distinct real zeros. Multiplicities do not create additional solutions; original-domain and interval checks still apply.")
+            }
             if allowedNumerator.degree > 2 {
                 notes.append("The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established.")
             }
             if unverifiedCandidate { notes.append("Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.") }
             return EquationSolution(status: status, roots: roots, exactRoots: exact, excludedPoints: excluded,
                 method: "rational polynomial isolation with original-domain validation", notes: notes, isComplete: complete)
+        }
+        if polynomialOnly {
+            throw MathError.unsupported("Equation derivations require a recognized exact rational-polynomial equation; no verified algebraic trace is available for this form")
         }
         func f(_ x: Double) throws -> Double? { try solverAttempt { try evaluateReal(residual, variables: [variable: x]) } }
         let count = 2048, width = interval.upperBound - interval.lowerBound

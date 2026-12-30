@@ -1,5 +1,42 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
+## Build 46 shared derivations and native geometry checkpoint
+
+This verified working tree follows `14ecac63bbb9250bec9b611ffef17ce9caf99cc3`
+on `main`; the target remains unreleased `0.1.0-beta.1`, numeric build 46.
+Resolve its implementation revision with `git log -1 --format=%H -- Sources`.
+Native CI for this source is pending.
+
+| Check | Actual result |
+| --- | --- |
+| Focused modules and domain boundaries | 57 XCTest passed, zero failures/errors |
+| Full shared suite | 682 XCTest passed, zero failures/errors; 49 Swift Testing passed |
+| Actual CLI and MCP | Existing interoperability plus 8 solver cases, 7 derivations and typed unsupported derivation passed |
+| Independent precision references | 40/40 through each executable passed |
+| Independent matrix references | 16/16 through each executable passed |
+| Native geometry integration | 8 actual shared-API regressions passed on Linux; macOS View type-checking/interaction pending |
+| App Intents metadata correction | Framework-defined `.json` input filter implemented; native conformance test and real Xcode packaging pending |
+
+`Evidence/Build46-ReferenceResults.json` preserves full CLI/MCP responses,
+analytic expectations, binary hashes, test XML hash, reference receipt hashes
+and source fingerprint
+`cc664644fbd8ec6fd1293a2c852d38d995681716f6bb03da34af933c816281c6`.
+CI now uploads its independently generated `artifacts/protocol/InterfaceResults.json`.
+
+The shared solver records its actual rational-form/domain/factor/remainder
+operations for learning mode. A reused exact `gcd(P,P′)` reduction reaches the
+existing quadratic path for repeated irrational factors, while retaining
+original restrictions and unresolved higher-degree status. The before cases are
+`Evidence/LearningSolve-Before.json` and `Evidence/RepeatedQuadratic-Before.json`.
+`NativeGeometryEditing.md`, `NativeLearningSolve.md` and `LearningDerivations.md`
+describe the real native adapters and their limits.
+
+The first learning-only compilation attempt found a property-name typo in the
+new geometry helper (`angleUnit` versus the existing `angleMode`). It is retained
+in `artifacts/continuation/build46-learning-compile-failure.log`. The corrected
+42-case learning run preceded the final 57-case and 682-case runs; it is not
+claimed as verification of the subsequently added repeated-root/geometry cases.
+
 ## Build 45 solver and native compilation checkpoint
 
 Implementation `67fbec61a188e167b0658f22d75001e2324423a6` follows
@@ -7,7 +44,21 @@ Implementation `67fbec61a188e167b0658f22d75001e2324423a6` follows
 still the unreleased `0.1.0-beta.1`, with numeric build 45.
 [CI 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674)
 portable job `163563047029` passed the shared suite and actual executable checks.
-Native job `163564471107` is running; its result remains pending.
+Native job `163564471107` completed with failed recognition and App Intents
+metadata extraction. The actual native XCTest XML records **677 tests, zero
+failures/errors**. Separate Swift Testing processes passed **54 App tests** and
+**1 Document test**; Recognition ran **29 tests, with 3 failures**. Thus 81/84
+Swift Testing cases passed; native verification as a whole did not pass.
+
+The SceneKit identity/camera and four actual SwiftMath typesetter tests passed.
+Both accurate Vision image fixtures still failed, and PencilKit returned nil
+for the whole drawing and its three real subsets. App Swift compilation passed
+but metadata extraction rejected `UTType.axiomWorkspace` at AxiomIntents.swift:93.
+The distribution step exited 65, so relocation and launch were skipped.
+Artifact `18278527208` contains original XML, rendering and recognition evidence;
+ZIP SHA256 is `314d7971edad400aae31aae4ef7c888fa434c155ffa47294d8aad262fcbc8e75`.
+See `Evidence/Native-Build45-Log-Excerpts.txt`, `RecognitionVerification.md` and
+`FormulaTechnology.md`. This does not establish physical Mac acceptance.
 
 | Check | Actual result |
 | --- | --- |
@@ -17,7 +68,7 @@ Native job `163564471107` is running; its result remains pending.
 | Independent precision references | 40/40 through each CLI and MCP passed again |
 | Independent matrix references | 16/16 through each CLI and MCP passed again |
 | Repository/dependency/schema/workflow validation | Passed; all 358 requirements retained |
-| SceneKit and Testing compiler corrections | Implemented from the actual Build 43 failures; pending subsequent native compilation/execution |
+| SceneKit and Testing compiler corrections | Actual native Build 45 compilation and relevant tests passed; separate recognition/metadata failures remain |
 
 The final source fingerprint is
 `f82e448e5f43dc986b15e6fe2684e83a386632fb6722602621609f62e93122e2`.

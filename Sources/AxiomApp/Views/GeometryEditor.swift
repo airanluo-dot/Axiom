@@ -17,7 +17,8 @@ struct GeometryEditor: View {
     @State private var renderings: [String: SpatialPrimitiveRenderResult] = [:]
     @State private var renderErrors: [String: String] = [:]
     @State private var expressionSource = ""
-    @State private var symbolDrafts: [String: String] = [:]
+    @State private var geometryCreation: NativeGeometryCreationKind?
+    @State private var creationSelection: [String] = []
     @State private var selected: [String] = []
     @State private var tool = ConstructionTool.select
     @State private var message = "选择“点”后点击画布，或拖动已有的自由点。"
@@ -64,6 +65,10 @@ struct GeometryEditor: View {
                 if tool == .polygon {
                     Button("完成多边形") { construct() }.disabled(selected.count < 3)
                 }
+                Menu("添加") {
+                    Button("圆锥曲线…") { beginCreation(.conic) }
+                    Button("滑动点…") { beginCreation(.glider) }
+                }.fixedSize().disabled(sourceError != nil || dragging != nil || pendingDragScene != nil)
                 Spacer()
                 Menu("约束") {
                     Button("水平") { addConstraint(GeometryConstraint.horizontal) }.disabled(selected.count != 2)
@@ -166,7 +171,7 @@ struct GeometryEditor: View {
                                 }.buttonStyle(.plain)
                                 if let value = values[node.id] {
                                     Text(measurement(typedValues[node.id])).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
-                                    if case .point(let point) = value, selected.contains(node.id) {
+                                    if case .point(let point) = value, selected.contains(node.id), node.parameterExpressions?.isEmpty != false {
                                         HStack {
                                             TextField("x", value: pointBinding(node.id, point, x: true), format: .number)
                                             TextField("y", value: pointBinding(node.id, point, x: false), format: .number)
@@ -175,10 +180,13 @@ struct GeometryEditor: View {
                                 }
                                 if let error = renderErrors[node.id] { Text(error).font(.caption).foregroundStyle(.orange) }
                                 if selected.contains(node.id) {
-                                    HStack {
-                                        TextField("表达式中的名称", text: Binding(get: { symbolDrafts[node.id] ?? node.symbol ?? "" }, set: { symbolDrafts[node.id] = $0 }))
-                                            .textFieldStyle(.roundedBorder).onSubmit { publishSymbol(node) }
-                                        Button("应用") { publishSymbol(node) }.controlSize(.small)
+                                    NativeGeometryObjectInspector(node: node, geometry: scene, source: source,
+                                        values: values, workspace: workspace, blockID: blockID,
+                                        submit: submitInspectorChange)
+                                        .disabled(dragging != nil || pendingDragScene != nil)
+                                    if case .point? = values[node.id], node.parameterExpressions?.isEmpty == false {
+                                        Text("位置由参数表达式控制；修改参数或文档变量可移动此点。")
+                                            .font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
                             }
@@ -210,7 +218,7 @@ struct GeometryEditor: View {
                             }
                         }
                     }.padding(10)
-                }.frame(minWidth: 180, idealWidth: 215, maxWidth: 300).disabled(sourceError != nil)
+                }.frame(minWidth: 220, idealWidth: 280, maxWidth: 360).disabled(sourceError != nil)
             }
             .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(nsColor: .separatorColor)))
             if sourceError == nil {
@@ -239,6 +247,10 @@ struct GeometryEditor: View {
         .onChange(of: tool) { _, value in
             selected = []
             message = value == .point ? "点击画布放置点。" : value == .select ? "选择对象或拖动自由点；右侧可编辑坐标。" : "依次选择 \(value.required == 0 ? "多个" : String(value.required)) 个对象以构造\(value.rawValue)。"
+        }
+        .sheet(item: $geometryCreation) { kind in
+            NativeGeometryCreationSheet(kind: kind, geometry: scene, source: source, values: values,
+                workspace: workspace, selection: creationSelection, submit: appendCreatedNode)
         }
     }
 
@@ -274,6 +286,26 @@ struct GeometryEditor: View {
             scene = replacement; install(snapshot); constraintResidual = residual; source = saved
             return true
         } catch { message = error.localizedDescription; return false }
+    }
+
+    private func beginCreation(_ kind: NativeGeometryCreationKind) {
+        creationSelection = selected
+        tool = .select
+        geometryCreation = kind
+    }
+
+    private func submitInspectorChange(_ replacement: GeometryDocument, _ expected: GeometryDocument) throws {
+        guard applyGeometryChange(replacement, expected: expected) else { throw GeometryError.invalid(message) }
+        message = "已应用几何参数；此次提交可一次撤销。"
+    }
+
+    private func appendCreatedNode(_ node: GeometryNode, _ expectedSource: String, _ expected: GeometryDocument) throws {
+        try NativeGeometryDraft(text: "", originalSource: expectedSource).check(currentSource: source)
+        guard scene == expected else { throw GeometryError.invalid("几何对象已改变，请先检查当前文档。") }
+        let replacement = try NativeGeometryEditing.appending(node, to: scene, workspace: workspace, blockID: blockID)
+        guard applyGeometryChange(replacement, expected: expected) else { throw GeometryError.invalid(message) }
+        selected = [node.id]
+        message = "已创建\(node.label.isEmpty ? "几何对象" : node.label)；可在右侧编辑参数表达式。"
     }
 
     private func clicked(_ location: CGPoint, _ size: CGSize) {
@@ -423,19 +455,14 @@ struct GeometryEditor: View {
         }
         renderings = sampled; renderErrors = errors
     }
-    private func publishSymbol(_ node: GeometryNode) {
-        var replacement = scene
-        guard let index = replacement.nodes.firstIndex(where: { $0.id == node.id }) else { return }
-        let text = (symbolDrafts[node.id] ?? node.symbol ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        replacement.nodes[index].symbol = text.isEmpty ? nil : text
-        if applyGeometryChange(replacement, expected: scene) { symbolDrafts[node.id] = nil }
-    }
     private func addExpression() {
         let expression = expressionSource.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !expression.isEmpty else { return }
-        var replacement = scene
-        replacement.nodes.append(GeometryNode(label: "\(scene.nodes.count + 1)", construction: .expression(expression)))
-        if applyGeometryChange(replacement, expected: scene) { expressionSource = ""; message = "已通过共享计算引擎添加构造。" }
+        do {
+            let node = GeometryNode(label: "\(scene.nodes.count + 1)", construction: .expression(expression))
+            let replacement = try NativeGeometryEditing.appending(node, to: scene, workspace: workspace, blockID: blockID)
+            if applyGeometryChange(replacement, expected: scene) { expressionSource = ""; message = "已通过共享计算引擎添加构造。" }
+        } catch { message = error.localizedDescription }
     }
     private func draw(_ value: SpatialPrimitiveRenderResult, label: String, selected: Bool, context: inout GraphicsContext, size: CGSize) {
         let color: Color = selected ? .orange : .accentColor

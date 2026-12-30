@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+  "sourceFingerprint": "f82e448e5f43dc986b15e6fe2684e83a386632fb6722602621609f62e93122e2",
+  "binarySHA256": "0d73b4eefdb93eafb8950a1ad2eb8f8bd6eff73b4fd2fc2ade4c9ad09aa1b559",
+  "version": {
+    "build": "45",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "observation": "Actual shared CLI requests. The native MathToolsView learning default routes solve to explain.solve; that routing is source evidence, not a physical UI observation.",
+  "results": [
+    {
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(3*x+1)^3=0"
+        }
+      },
+      "exitCode": 0,
+      "stdout": {
+        "exactRoots": [
+          "-1/3"
+        ],
+        "excludedPoints": [],
+        "isComplete": true,
+        "method": "rational polynomial isolation with original-domain validation",
+        "notes": [
+          "Real solutions within [-100.0, 100.0].",
+          "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+          "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.",
+          "3 rational linear factors, including multiplicities, were removed by exact division. The remaining polynomial has degree 0."
+        ],
+        "roots": [
+          -0.3333333333333333
+        ],
+        "status": "finite"
+      },
+      "stderr": null
+    },
+    {
+      "request": {
+        "operation": "explain.solve",
+        "arguments": {
+          "expression": "(3*x+1)^3=0"
+        }
+      },
+      "exitCode": 1,
+      "stdout": null,
+      "stderr": {
+        "code": "unsupported_operation",
+        "message": "Equation derivations currently require an exact real linear or quadratic polynomial"
+      }
+    }
+  ]
+}

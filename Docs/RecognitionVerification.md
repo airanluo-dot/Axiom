@@ -32,8 +32,53 @@ or external recognition service.
   The source now uses the equivalent explicit nonthrowing closure
   `{ $0.recognitionAttempted }`; the assertion that every group attempted real
   recognition is unchanged. No recognition test executed in Build 43, so it
-  supplies no new OCR accuracy or recovery result. A new native CI run must
-  compile the corrected assertion and execute the existing image/stroke cases.
+  supplies no new OCR accuracy or recovery result. A new native CI run was
+  required to compile the corrected assertion and execute the existing
+  image/stroke cases; Build 45's actual results are recorded below.
+
+## Build 45: executed native results
+
+[Run 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674),
+[native job 163564471107](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107),
+executed commit `67fbec61a188e167b0658f22d75001e2324423a6` on ARM64 macOS
+27.0.1 (26A434), Xcode 27.1 (27A9275), Swift 6.4. The corrected stroke assertion
+compiled, and the original native recognition tests actually ran.
+
+| Recorded test scope | Executed | Passed | Failed | Evidence |
+| --- | ---: | ---: | ---: | --- |
+| XCTest across the package | 677 | 677 | 0 | `artifacts/native-tests.xml`; no failures, errors or skipped cases |
+| AxiomApp Swift Testing | 54 | 54 | 0 | Native job log; includes the actual camera and SwiftMath cases |
+| AxiomDocument Swift Testing | 1 | 1 | 0 | Native job log |
+| AxiomRecognition Swift Testing | 29 | 26 | 3 | Native job log and original recognition result/failure JSON |
+
+The 84 Swift Testing cases are separate from the 677 XCTest cases in the XML.
+An XML report with zero XCTest failures does **not** make the complete native
+correctness step pass: its three recognition failures remain real failures.
+App compilation and linking also reached App Intents metadata extraction, which
+failed separately; packaging, relocated-bundle execution and launch were not
+verified by this run.
+
+Artifact `18278527208`, named
+`Axiom-native-evidence-67fbec61a188e167b0658f22d75001e2324423a6`, was downloaded
+from the run and inspected without rerunning recognition. The ZIP was 857602
+bytes, SHA256
+`314d7971edad400aae31aae4ef7c888fa434c155ffa47294d8aad262fcbc8e75`.
+The compact [native result record](Evidence/Recognition-Build45-NativeResults.json)
+retains the artifact API URL, every recognition-file size/SHA256, XML counts,
+actual job-log summary lines, and the observed result fields. It is a derived
+evidence summary, not a new execution receipt or a replacement transcript.
+
+The two image failures were:
+
+- `nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance`
+- `nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence`
+
+Their separate failure JSON files were byte-identical, each with SHA256
+`c2ec369bb852e68442afbe149b1fb58d0762b4998e432483cbef9a2ef0efe5c2`.
+Each records seven actual calls: Objective-C Vision revision 3 automatic/CPU,
+Swift Vision revision 3, revision 2 automatic/CPU, and revision 1 automatic/CPU.
+All retained accurate quality and disabled language correction. Requested
+`en-US` was retained, with the Swift API reporting its corresponding `en` code.
 
 Both PNG cases failed during execution of Apple's accurate recognizer. The
 modern Swift API supplied this actual error:
@@ -50,6 +95,24 @@ previous errors. The recorded Core ML inventory contained `gpu` and `cpu`, with
 no `neuralEngine` entry. This inventory is not proof that either device executed
 the failed recognition successfully, nor sufficient proof that virtualization
 caused the error.
+
+The third failure was
+`nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection`.
+Its real `PencilKit.PKStrokeRecognizer 9` result recorded actual language priority
+`en`, `wholeTextReturned:false`, and three geometric ink groups with
+`recognitionAttempted:true`. Each group query returned nil; `text` was empty,
+`lines` and `layoutCandidates` were empty. All three original stroke IDs and
+point samples were preserved exactly in `sourceDrawing`. The fraction-candidate
+requirement at `NativeStrokeRecognitionTests.swift:52` failed, so the subsequent
+explicit-correction and shared-engine evaluation checks did **not** execute.
+
+The original result, `artifacts/recognition/handwriting-fraction.result.json`,
+has SHA256 `c4da6020dd4abe2cb478919d78f291921e42be22b215da4ca98a8ad103c3efd5`;
+the original input, `handwriting-fraction.strokes.json`, has SHA256
+`1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf`.
+This establishes a native nil-result blocker, not its cause. It does not prove
+that the input contains no handwriting or that recognition would fail on every
+physical Mac.
 
 ## Source audit
 
@@ -74,6 +137,51 @@ Primary references checked on 2026-12-31:
 - [Apple: supportedComputeStageDevices](https://developer.apple.com/documentation/vision/vnrequest/supportedcomputestagedevices)
 - [Apple: setComputeDevice](https://developer.apple.com/documentation/vision/vnrequest/setcomputedevice(_:for:))
 - [Apple: completionHandler](https://developer.apple.com/documentation/vision/vnrequest/completionhandler)
+
+## PencilKit call audit after Build 45
+
+The read-only review checked `AxiomRecognitionEngine.recognizeStrokes`,
+`NativeStrokeRecognition.recognize`, language selection and Apple's published
+API on 2026-12-31. No additional native call was executed for this review.
+
+| Requirement or behavior | Existing call path and conclusion |
+| --- | --- |
+| Language availability and priority | Reads `PKStrokeRecognizer.supportedLanguages`, chooses a compatible supported language, and passes `preferredLanguages`. The result records actual `recognizer.languages` as `en`; the language parameter was not omitted. |
+| Drawing submission | Awaits `updateDrawing(native)` before the whole-drawing query. |
+| Lifetime and ordering | One recognizer is strongly retained by the worker through every awaited call. The original drawing and the same actor remain available for the later subset queries. |
+| Stroke subsets | Actual input UUIDs become native `PKStroke.id` values and are passed back as the requested subsets. No fabricated character IDs replace them. |
+| Nil handling | The optional result is retained as nil in group evidence. No transcript, confidence, model error or successful correction is invented. |
+
+Apple's [recognition article](https://developer.apple.com/documentation/pencilkit/recognizing-handwriting-and-converting-to-text)
+requires submitting the current drawing before requesting text and recommends
+keeping a recognizer with an open interactive drawing. This request's strong
+lifetime covers all its queries. The [WWDC26 example](https://developer.apple.com/videos/play/wwdc2026/203/)
+directly creates the recognizer, awaits `updateDrawing`, then awaits the text.
+No required extra start, prepare, model-download call or fixed delay was found
+in the reviewed API and examples. The existing point-to-Bézier-to-PencilKit
+conversion is an officially supported input route, but that does not establish
+recognition accuracy for these particular pen paths.
+
+The [initializer](https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer/init(preferredlanguages:))
+honors languages on a best-effort basis; the
+[actual-language property](https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer/languages)
+is therefore retained as evidence. The
+[text method](https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer/recognizedtext(strokeids:))
+returns `String?`, without a confidence or diagnostic error. A nil response alone
+does not distinguish input shape, conversion, model limitations or environment.
+
+Apple says the offline model is included in the OS. Its statement about
+Simulator supporting Latin-script languages does not identify this macOS
+runner's cause. The physical Apple Pencil requirement belongs to Apple's
+[iOS/iPadOS sample project](https://developer.apple.com/documentation/pencilkit/building-a-handwriting-recognition-experience-with-pencilkit);
+the [recognizer API](https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer)
+itself lists macOS 27 availability. Neither statement proves a VM or missing
+Neural Engine explanation for this result.
+
+**Decision:** keep the nil result as an unresolved native recognition blocker.
+The review identified no evidence-supported call correction. Do not add
+unverified waits/retries, supply the known fraction answer, or relax the
+fraction-candidate assertion.
 
 ## Mature native fallback assessment
 
@@ -193,6 +301,34 @@ RAM, OS and Xcode versions together. A successful physical run is needed before
 attributing the CI failure to its runner environment. If the same model compiler
 error recurs physically, retain a minimal standalone Vision reproduction and
 system diagnostic report for investigation; do not manufacture a transcript.
+
+For the Build 45 stroke blocker, first run the unchanged fixture on a physical
+Apple Silicon Mac, preferably matching macOS 27.0.1 (26A434) and Xcode 27.1.
+Prepare the pinned dependencies according to `AGENTS.md`, keep the source commit
+explicit, and capture the original strict test and its exit status:
+
+```sh
+mkdir -p artifacts/recognition-physical
+git rev-parse HEAD > artifacts/recognition-physical/source-commit.txt
+sw_vers > artifacts/recognition-physical/environment.txt
+xcodebuild -version >> artifacts/recognition-physical/environment.txt
+swift --version >> artifacts/recognition-physical/environment.txt
+uname -m >> artifacts/recognition-physical/environment.txt
+recognition_status=0
+AXIOM_RECOGNITION_FIXTURE_OUTPUT=artifacts/recognition-physical \
+  swift test --filter nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection \
+  > artifacts/recognition-physical/test.log 2>&1 || recognition_status=$?
+printf '%s\n' "$recognition_status" > artifacts/recognition-physical/exit-status.txt
+test "$recognition_status" -eq 0
+```
+
+Also record a short independently handwritten English word or digits through
+the same backend, retaining the real source paths and output as a health
+control. This does not replace the fraction fixture. If the unchanged fixture
+passes physically but fails in CI, record the environment correlation without
+assigning a VM/ANE cause. If real handwriting succeeds while the fixture fails,
+investigate input shape, path conversion and model limits separately. Both
+comparisons remain unexecuted at this evidence checkpoint.
 
 Recognition of general printed and handwritten fractions, matrices, cases and
 roots still needs a labeled corpus, measured expression accuracy, and the actual

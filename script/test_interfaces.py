@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
 """End-to-end executable protocol checks, distinct from kernel unit tests."""
 import json
+import hashlib
+import math
 import pathlib
+import platform
 import subprocess
 import tempfile
 import uuid
+from datetime import datetime, timezone
+from release_gate import source_fingerprint
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+fingerprint = source_fingerprint()
 subprocess.run(['swift', 'build', '--jobs', '2', '--product', 'axiom'], cwd=ROOT, check=True)
 subprocess.run(['swift', 'build', '--jobs', '2', '--product', 'axiom-mcp'], cwd=ROOT, check=True)
 binary = pathlib.Path(subprocess.check_output(['swift', 'build', '--show-bin-path'], cwd=ROOT, text=True).strip())
 cli = binary / 'axiom'
+binary_hashes = {name: hashlib.sha256((binary/name).read_bytes()).hexdigest() for name in ('axiom', 'axiom-mcp')}
 def call(operation, arguments=None):
     payload = json.dumps({'operation':operation,'arguments':arguments or {}})
     output = subprocess.check_output([str(cli), 'request', payload], text=True, timeout=30)
@@ -50,6 +57,53 @@ assert abs(solver_outputs[0]['roots'][0] + 1/3) < 1e-15
 assert abs(solver_outputs[1]['excludedPoints'][0] + 1/3) < 1e-15
 assert abs(solver_outputs[2]['roots'][1] - 1.324717957244746) < 1e-8
 assert all(not result['excludedPoints'] for result in solver_outputs[3:7])
+# The derivation is transported as a structured shared-engine result. Compare
+# its solution to the real solve operation, and retain the rules actually
+# observed during that execution. New exact GCD paths have independent roots.
+learning_cases = [
+    {'expression':solver_cases[0][0], 'lower':-2, 'upper':2,
+     'rules':['factor-theorem-and-synthetic-division', 'zero-product-branches'],
+     'rootCount':1, 'exactCount':1, 'complete':True},
+    {'expression':solver_cases[1][0], 'lower':-2, 'upper':2,
+     'rules':['divide-domain-excluded-factor'], 'rootCount':0, 'exactCount':0, 'complete':True},
+    {'expression':solver_cases[2][0], 'lower':-2, 'upper':2,
+     'rules':['unresolved-polynomial-remainder'], 'rootCount':2, 'exactCount':1, 'complete':False},
+    {'expression':solver_cases[4][0], 'lower':0, 'upper':1.414213562373095,
+     'rules':['both-square-root-signs'], 'rootCount':0, 'exactCount':0, 'complete':True},
+    {'expression':'(x^2-2)^2=0', 'lower':-3, 'upper':3,
+     'rules':['square-free-distinct-roots', 'complete-square'],
+     'rootCount':2, 'exactCount':2, 'complete':True, 'expectedRoots':[-math.sqrt(2), math.sqrt(2)]},
+    {'expression':'(x^2-2)^2*(x^2-3)^2/(x^2-2)=0', 'lower':-2, 'upper':2,
+     'rules':['divide-domain-excluded-factor', 'square-free-distinct-roots'],
+     'rootCount':2, 'exactCount':2, 'complete':True, 'expectedRoots':[-math.sqrt(3), math.sqrt(3)],
+     'expectedExclusions':[-math.sqrt(2), math.sqrt(2)]},
+    {'expression':'(x^3-x-1)^2=0', 'lower':-2, 'upper':2,
+     'rules':['square-free-distinct-roots', 'unresolved-polynomial-remainder'],
+     'rootCount':1, 'exactCount':0, 'complete':False, 'expectedRoots':[1.324717957244746]},
+]
+learning_outputs = []
+for case in learning_cases:
+    arguments = {key:case[key] for key in ('expression', 'lower', 'upper')}
+    derivation = call('explain.solve', arguments)
+    solution = call('solve', arguments)
+    assert derivation['solution'] == solution
+    assert len(solution['roots']) == case['rootCount'] and len(solution['exactRoots']) == case['exactCount']
+    assert solution['isComplete'] is case['complete']
+    rules = [step['rule'] for step in derivation['steps']]
+    assert all(rule in rules for rule in case['rules']) and rules[-1] == 'original-domain-and-interval-check'
+    for field, expected in [('roots', case.get('expectedRoots')), ('excludedPoints', case.get('expectedExclusions'))]:
+        if expected is not None:
+            assert len(solution[field]) == len(expected)
+            assert all(abs(actual-wanted) <= 1e-8 for actual, wanted in zip(solution[field], expected))
+    learning_outputs.append(derivation)
+assert [step['rule'] for step in learning_outputs[0]['steps']].count('factor-theorem-and-synthetic-division') == 3
+assert all(step['rule'] != 'square-free-distinct-roots' for step in learning_outputs[0]['steps'])
+unsupported_arguments = {'expression':'sin(x)=0', 'lower':2, 'upper':4}
+unsupported_cli = subprocess.run([str(cli), 'request', json.dumps({'operation':'explain.solve', 'arguments':unsupported_arguments})],
+                                 text=True, capture_output=True, timeout=30)
+assert unsupported_cli.returncode != 0 and not unsupported_cli.stdout.strip()
+unsupported_error = json.loads(unsupported_cli.stderr)
+assert unsupported_error['code'] == 'unsupported_operation'
 assert 'statisticalChart' in call('schema', {'name':'workspace'})['$defs']
 assert call('evaluate', {'expression':'normaldist().cdf(0)'})['text'] == '0.5'
 assert call('evaluate', {'expression':'ztest([1,2,3],.5).null(2).p'})['text'] == '1'
@@ -130,9 +184,14 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     messages.extend({'jsonrpc':'2.0', 'id':11+index, 'method':'tools/call',
                      'params':{'name':'solve', 'arguments':{'expression':case[0], 'lower':case[1], 'upper':case[2]}}}
                     for index, case in enumerate(solver_cases))
+    messages.extend({'jsonrpc':'2.0', 'id':'learning-'+str(index), 'method':'tools/call',
+                     'params':{'name':'explain.solve', 'arguments':{key:case[key] for key in ('expression','lower','upper')}}}
+                    for index, case in enumerate(learning_cases))
+    messages.append({'jsonrpc':'2.0', 'id':'unsupported-learning', 'method':'tools/call',
+                     'params':{'name':'explain.solve', 'arguments':unsupported_arguments}})
     process = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in messages)+'\n', text=True,capture_output=True,timeout=60,check=True)
     replies = [json.loads(line) for line in process.stdout.splitlines()]
-    assert len(replies) == 10 + len(solver_cases) and not process.stderr.strip()
+    assert len(replies) == 11 + len(solver_cases) + len(learning_cases) and not process.stderr.strip()
     by_id = {reply['id']:reply for reply in replies}
     assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
     assert len(by_id[2]['result']['tools']) >= 25
@@ -162,6 +221,14 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
         assert actual['isError'] is False
         assert actual['structuredContent'] == expected
         assert json.loads(actual['content'][0]['text']) == expected
+    for index, expected in enumerate(learning_outputs):
+        actual = by_id['learning-'+str(index)]['result']
+        assert actual['isError'] is False and actual['structuredContent'] == expected
+        assert json.loads(actual['content'][0]['text']) == expected
+    unsupported_mcp = by_id['unsupported-learning']['result']
+    assert unsupported_mcp['isError'] is True
+    assert unsupported_mcp['structuredContent']['error'] == unsupported_error
+    assert json.loads(unsupported_mcp['content'][0]['text']) == unsupported_error
     cancellation = messages[:2] + [
         {'jsonrpc':'2.0','id':'mesh','method':'tools/call','params':{'name':'plot3d','arguments':{'kind':'implicit','expression':'x^2+y^2+z^2=1','resolution':128}}},
         {'jsonrpc':'2.0','method':'notifications/cancelled','params':{'requestId':'mesh','reason':'Integration cancellation check'}},
@@ -170,5 +237,30 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     cancelled = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in cancellation)+'\n', text=True,capture_output=True,timeout=10,check=True)
     responses = [json.loads(line) for line in cancelled.stdout.splitlines()]
     assert {item['id'] for item in responses} == {1,'ping'} and not cancelled.stderr.strip()
-print('CLI, linked native libraries, actual decimal precision, exact rational-factor roots and honest completeness, typed disk actions, dynamic slider transport, plot families/primitives, original-domain analysis and MCP stdio interoperability passed.')
+if source_fingerprint() != fingerprint:
+    raise RuntimeError('Source changed during protocol verification')
+if any(hashlib.sha256((binary/name).read_bytes()).hexdigest() != value for name,value in binary_hashes.items()):
+    raise RuntimeError('A protocol binary changed during verification')
+receipt = {
+    'schemaVersion':1, 'recordedAt':datetime.now(timezone.utc).isoformat(),
+    'sourceCommit':subprocess.check_output(['git','-c','safe.directory='+str(ROOT),'rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+    'sourceFingerprint':fingerprint, 'system':platform.system(), 'architecture':platform.machine(),
+    'version':json.loads(subprocess.check_output([str(cli),'--version'],text=True)),
+    'binarySHA256':binary_hashes, 'solverCaseCount':len(solver_cases), 'learningCaseCount':len(learning_cases),
+    'solverCases':[{'request':{'operation':'solve','arguments':{'expression':case[0],'lower':case[1],'upper':case[2]}},
+                    'expected':{'status':case[3],'exactRoots':case[4],'rootCount':case[5],'isComplete':case[6]},
+                    'CLI':result,'MCP':by_id[11+index]['result']['structuredContent'],'passed':True}
+                   for index,(case,result) in enumerate(zip(solver_cases,solver_outputs))],
+    'learningCases':[{'request':{'operation':'explain.solve','arguments':{key:case[key] for key in ('expression','lower','upper')}},
+                      'expected':{key:value for key,value in case.items() if key not in ('expression','lower','upper')},
+                      'CLI':result,'MCP':by_id['learning-'+str(index)]['result']['structuredContent'],'passed':True}
+                     for index,(case,result) in enumerate(zip(learning_cases,learning_outputs))],
+    'unsupportedDerivation':{'arguments':unsupported_arguments,'CLI':unsupported_error,
+                             'MCP':unsupported_mcp['structuredContent']['error'],'passed':True},
+    'otherProtocolChecksPassed':True,
+}
+receipt_path = ROOT/'artifacts/protocol/InterfaceResults.json'
+receipt_path.parent.mkdir(parents=True,exist_ok=True)
+receipt_path.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+print('CLI/MCP interoperability passed: linked libraries, precision, 8 solver cases, 7 shared derivations, typed unsupported derivation, documents/sliders, plotting and cancellation. Receipt: artifacts/protocol/InterfaceResults.json')
 

@@ -51,6 +51,7 @@ jobs:
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
+            artifacts/protocol/InterfaceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
@@ -127,6 +128,7 @@ jobs:
             artifacts/native-bundle/
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
+            artifacts/protocol/InterfaceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/

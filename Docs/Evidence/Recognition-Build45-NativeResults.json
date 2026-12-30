@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "kind": "summary-of-downloaded-native-evidence",
+  "recordedDate": "2026-12-31",
+  "recordedTimeZone": "Asia/Shanghai",
+  "scope": "Derived from original Build45 artifact JSON/XML and the actual native job log. No recognition call or native test was rerun while creating this summary.",
+  "build": 45,
+  "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+  "workflow": {
+    "runID": 52837681674,
+    "jobID": 163564471107,
+    "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674",
+    "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107"
+  },
+  "artifact": {
+    "id": 18278527208,
+    "name": "Axiom-native-evidence-67fbec61a188e167b0658f22d75001e2324423a6",
+    "downloadAPI": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18278527208/zip",
+    "downloadedZIPFilename": "Axiom-Build45-native-evidence.zip",
+    "bytes": 857602,
+    "sha256": "314d7971edad400aae31aae4ef7c888fa434c155ffa47294d8aad262fcbc8e75",
+    "files": [
+      {
+        "path": "artifacts/native-tests.xml",
+        "bytes": 107558,
+        "sha256": "f6a1f0941cc86da06b8ec1cac511b2dea4e8a22f318c31015cee321f1cdc4074"
+      },
+      {
+        "path": "artifacts/recognition/handwriting-fraction.result.json",
+        "bytes": 8126,
+        "sha256": "c4da6020dd4abe2cb478919d78f291921e42be22b215da4ca98a8ad103c3efd5"
+      },
+      {
+        "path": "artifacts/recognition/handwriting-fraction.strokes.json",
+        "bytes": 2885,
+        "sha256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf"
+      },
+      {
+        "path": "artifacts/recognition/printed-text.failure.json",
+        "bytes": 12152,
+        "sha256": "c2ec369bb852e68442afbe149b1fb58d0762b4998e432483cbef9a2ef0efe5c2"
+      },
+      {
+        "path": "artifacts/recognition/printed-text.png",
+        "bytes": 24689,
+        "sha256": "05334433d1ba305e35ed2c2b47e4ce0134aba754458002d71593a36c9bb5cc1b"
+      },
+      {
+        "path": "artifacts/recognition/printed-two-dimensional.failure.json",
+        "bytes": 12152,
+        "sha256": "c2ec369bb852e68442afbe149b1fb58d0762b4998e432483cbef9a2ef0efe5c2"
+      },
+      {
+        "path": "artifacts/recognition/printed-two-dimensional.png",
+        "bytes": 21719,
+        "sha256": "8dc82cc50fb3b01423b4d2b3a6de5878eb5feb5bdfb4942fb7ede13dfd273ef7"
+      }
+    ]
+  },
+  "environment": {
+    "os": "macOS",
+    "osVersion": "27.0.1",
+    "osBuild": "26A434",
+    "runnerImage": "xcode-27-arm64",
+    "runnerImageVersion": "20261216.0451.1",
+    "architecture": "arm64",
+    "xcodeVersion": "27.1",
+    "xcodeBuild": "27A9275",
+    "swiftVersion": "6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "pencilKitRecognitionVersion": 9,
+    "physicalDeviceAcceptancePerformed": false
+  },
+  "nativeTests": {
+    "xctest": {
+      "source": "artifacts/native-tests.xml",
+      "tests": 677,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "swiftTesting": {
+      "source": "native job log; these results are not included in native-tests.xml",
+      "recognition": {
+        "tests": 29,
+        "passed": 26,
+        "failed": 3
+      },
+      "app": {
+        "tests": 54,
+        "passed": 54,
+        "failed": 0
+      },
+      "document": {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "total": {
+        "tests": 84,
+        "passed": 81,
+        "failed": 3
+      }
+    },
+    "logSummaryLines": [
+      "2026-12-30T21:07:42.6462100Z ✘ Test nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection() failed after 0.213 seconds with 1 issue.",
+      "2026-12-30T21:07:42.6568680Z ✘ Test nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence() failed after 1.530 seconds with 1 issue.",
+      "2026-12-30T21:07:44.4931940Z ✘ Test nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance() failed after 1.640 seconds with 1 issue.",
+      "2026-12-30T21:07:44.4932940Z ✘ Test run with 29 tests in 0 suites failed after 1.641 seconds with 3 issues.",
+      "2026-12-30T21:07:44.4944580Z ✔ Test run with 1 test in 0 suites passed after 0.004 seconds.",
+      "2026-12-30T21:07:44.5544360Z ✔ Test run with 54 tests in 0 suites passed after 1.091 seconds."
+    ],
+    "overallNativeCorrectness": "failed; XCTest and App Swift Testing passes do not override the three executed recognition failures"
+  },
+  "imageFailures": {
+    "testNames": [
+      "nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance",
+      "nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence"
+    ],
+    "failureFiles": [
+      "artifacts/recognition/printed-text.failure.json",
+      "artifacts/recognition/printed-two-dimensional.failure.json"
+    ],
+    "failurePayloadsIdentical": true,
+    "recordedCallsPerImage": 7,
+    "attempts": [
+      {
+        "stage": "accurate.perform",
+        "engineVersion": "Vision.VNRecognizeTextRequest revision 3",
+        "rawError": "Foundation._GenericObjCError.nilError",
+        "recognitionLevel": "accurate",
+        "recognitionLanguages": [
+          "en-US"
+        ],
+        "usesLanguageCorrection": false,
+        "requestedComputeDevices": null,
+        "requestCompletionCount": 1
+      },
+      {
+        "stage": "accurate.cpu.perform",
+        "engineVersion": "Vision.VNRecognizeTextRequest revision 3",
+        "rawError": "Foundation._GenericObjCError.nilError",
+        "recognitionLevel": "accurate",
+        "recognitionLanguages": [
+          "en-US"
+        ],
+        "usesLanguageCorrection": false,
+        "requestedComputeDevices": {
+          "VNComputeStageMain": "cpu"
+        },
+        "requestCompletionCount": 1
+      },
+      {
+        "stage": "swift.accurate.perform",
+        "engineVersion": "Vision.RecognizeTextRequest revision3",
+        "rawError": "TextRecognition.CRImageReaderError.e5rtError(\"e5rt_e5_compiler_compile call failed\", 11)",
+        "recognitionLevel": "accurate",
+        "recognitionLanguages": [
+          "en"
+        ],
+        "usesLanguageCorrection": false,
+        "requestedComputeDevices": null,
+        "requestCompletionCount": null
+      },
+      {
+        "stage": "accurate.revision2.perform",
+        "engineVersion": "Vision.VNRecognizeTextRequest revision 2",
+        "rawError": "Foundation._GenericObjCError.nilError",
+        "recognitionLevel": "accurate",
+        "recognitionLanguages": [
+          "en-US"
+        ],
+        "usesLanguageCorrection": false,
+        "requestedComputeDevices": null,
+        "requestCompletionCount": 1
+      },
+      {
+        "stage": "accurate.revision2.cpu.perform",
+        "engineVersion": "Vision.VNRecognizeTextRequest revision 2",
+        "rawError": "Foundation._GenericObjCError.nilError",
+        "recognitionLevel": "accurate",
+        "recognitionLanguages": [
+          "en-US"
+        ],
+        "usesLanguageCorrection": false,
+        "requestedComputeDevices": {
+          "VNComputeStageMain": "cpu"
+        },
+        "requestCompletionCount": 1
+      },
+      {
+        "stage": "accurate.revision1.perform",
+        "engineVersion": "Vision.VNRecognizeTextRequest revision 1",
+        "rawError": "Foundation._GenericObjCError.nilError",
+        "recognitionLevel": "accurate",
+        "recognitionLanguages": [
+          "en-US"
+        ],
+        "usesLanguageCorrection": false,
+        "requestedComputeDevices": null,
+        "requestCompletionCount": 1
+      },
+      {
+        "stage": "accurate.revision1.cpu.perform",
+        "engineVersion": "Vision.VNRecognizeTextRequest revision 1",
+        "rawError": "Foundation._GenericObjCError.nilError",
+        "recognitionLevel": "accurate",
+        "recognitionLanguages": [
+          "en-US"
+        ],
+        "usesLanguageCorrection": false,
+        "requestedComputeDevices": {
+          "VNComputeStageMain": "cpu"
+        },
+        "requestCompletionCount": 1
+      }
+    ],
+    "recordedAvailableComputeDevices": [
+      "gpu",
+      "cpu"
+    ],
+    "causeStatus": "The accurate model execution failure is recorded. This does not identify virtualization or missing Neural Engine as its cause."
+  },
+  "strokeFailure": {
+    "testName": "nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection",
+    "engineVersion": "PencilKit.PKStrokeRecognizer 9",
+    "languageHints": [
+      "en-US"
+    ],
+    "actualLanguageNote": "Actual PencilKit language priority: en.",
+    "text": "",
+    "lineCount": 0,
+    "wholeTextReturned": false,
+    "queriedGroupCount": 3,
+    "groupsReturningNil": 3,
+    "layoutCandidateCount": 0,
+    "sourceDrawingPreservedExactly": true,
+    "sourceStrokeCount": 3,
+    "failedAssertion": "NativeStrokeRecognitionTests.swift:52 requires a fraction layout candidate",
+    "subsequentCorrectionAndMathEvaluationExecuted": false,
+    "causeStatus": "Unresolved: recognizedText returns String? without a confidence score or specific native error. Nil is not proof that the strokes contain no handwriting."
+  },
+  "pencilKitAPIAudit": {
+    "method": "Read-only source and Apple documentation review; not an additional native execution",
+    "sourceFiles": [
+      "Sources/AxiomRecognition/AxiomRecognitionEngine.swift",
+      "Sources/AxiomRecognition/NativeStrokeRecognition.swift",
+      "Sources/AxiomRecognition/RecognitionRecoveryPolicy.swift"
+    ],
+    "observedSequence": [
+      "Read supportedLanguages and select an advertised language compatible with en-US",
+      "Construct PKStrokeRecognizer(preferredLanguages:)",
+      "Retain the same actor through the worker and all awaited calls",
+      "Await updateDrawing(native)",
+      "Await recognizedText(strokeIDs: nil)",
+      "Read and retain actual recognizer.languages",
+      "Await recognizedText for each real stroke-ID group"
+    ],
+    "conclusion": "No omitted documented start, model download, extra delay, or language-setting step was identified. No speculative retry or expectation change was made.",
+    "officialSources": [
+      "https://developer.apple.com/documentation/pencilkit/recognizing-handwriting-and-converting-to-text",
+      "https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer",
+      "https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer/init(preferredlanguages:)",
+      "https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer/updatedrawing(_:)",
+      "https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer/recognizedtext(strokeids:)",
+      "https://developer.apple.com/documentation/pencilkit/pkstrokerecognizer/languages",
+      "https://developer.apple.com/videos/play/wwdc2026/203/"
+    ]
+  },
+  "remainingPhysicalComparison": {
+    "executed": false,
+    "required": [
+      "Run the unchanged fraction fixture on a physical Apple Silicon Mac, preserving the source commit, OS/toolchain, actual language/version and all raw outputs",
+      "Record independently written English or digits through the same backend, preserving original paths, as a health control without replacing the fraction assertion"
+    ],
+    "interpretationLimit": "A CI/physical difference establishes an environment correlation, not a VM/ANE root cause. Real handwriting success with fixture failure requires separate input/path/model investigation."
+  }
+}

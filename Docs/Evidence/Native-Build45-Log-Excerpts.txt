@@ -1,0 +1,28 @@
+Source: https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107
+Implementation: 67fbec61a188e167b0658f22d75001e2324423a6
+Selected original log lines; this is not the full job log.
+2026-12-30T20:54:59.4639370Z 26A434
+2026-12-30T20:55:04.7835520Z Xcode 27.1
+2026-12-30T20:55:04.7839780Z Build version 27A9275
+2026-12-30T20:55:10.2837830Z Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+2026-12-30T21:07:44.4932940Z ✘ Test run with 29 tests in 0 suites failed after 1.641 seconds with 3 issues.
+2026-12-30T21:07:44.4944580Z ✔ Test run with 1 test in 0 suites passed after 0.004 seconds.
+2026-12-30T21:07:44.5111230Z ✔ Test formulaNavigationFollowsFractionPowerAndMatrixGeometry() passed after 0.040 seconds.
+2026-12-30T21:07:44.5120040Z ✔ Test nativeCameraPoseDoesNotResampleMathematicsButBoundsAndDataDo() passed after 0.042 seconds.
+2026-12-30T21:07:44.5125350Z ✔ Test spaceCurveNearPlaneClippingRejectsBehindCameraAndPreservesLinearColorAlpha() passed after 0.042 seconds.
+2026-12-30T21:07:44.5131440Z ✔ Test insertingFormulaStructuresRetainsTheExistingOperand() passed after 0.042 seconds.
+2026-12-30T21:07:44.5135030Z ✔ Test formulaPresentationPreservesTupleAndArithmeticMeaning() passed after 0.059 seconds.
+2026-12-30T21:07:44.5137680Z ✔ Test nativeFormulaRenderingSurvivesSwiftUIImageRendererForNotes() passed after 0.974 seconds.
+2026-12-30T21:07:44.5139040Z ✔ Test nativeCameraGestureKeepsOneTransactionAndUsesActualAutosaveRevision() passed after 0.975 seconds.
+2026-12-30T21:07:44.5139680Z ✔ Test nativeTemplateShortcutOnlyTargetsTheActiveFormulaField() passed after 0.983 seconds.
+2026-12-30T21:07:44.5141750Z ✔ Test nativeCameraExternalEditAndRejectedSampleCannotReplayOldInertia() passed after 0.993 seconds.
+2026-12-30T21:07:44.5143090Z ✔ Test nativeCameraReadsControllerCreatedPointOfViewAndActualFOV() passed after 1.011 seconds.
+2026-12-30T21:07:44.5143880Z ✔ Test nativeFormulaFractionHasSeparatedNumeratorBarAndDenominator() passed after 1.015 seconds.
+2026-12-30T21:07:44.5144600Z ✔ Test nativeFormulaTypesetterLoadsBundledFontAndDrawsStructuredFormulas() passed after 1.061 seconds.
+2026-12-30T21:07:44.5145290Z ✔ Test inactiveFieldRepaintsCannotMoveTheFormulaInsertionPoint() passed after 1.063 seconds.
+2026-12-30T21:07:44.5145900Z ✔ Test nativeFormulaUndoPreservesEarlierEditsAndRealDeletion() passed after 1.072 seconds.
+2026-12-30T21:07:44.5146620Z ✔ Test nativeCameraRoundtripPreservesRollProjectionOpticsAndIndependentTarget() passed after 1.073 seconds.
+2026-12-30T21:07:44.5542960Z ✔ Test nativeFormulaColorsAndInlineStyleArePreserved() passed after 1.087 seconds.
+2026-12-30T21:07:44.5543660Z ✔ Test nativeCameraRejectsInvalidPoseWithoutReplacingTheView() passed after 1.088 seconds.
+2026-12-30T21:07:44.5544360Z ✔ Test run with 54 tests in 0 suites passed after 1.091 seconds.
+2026-12-30T21:13:28.2306700Z /Users/runner/work/Axiom/Axiom/Sources/AxiomApp/Services/AxiomIntents.swift:93: error: Could not determine the identifier of '.axiomWorkspace', please use a UTType defined by UniformTypeIdentifiers.framework

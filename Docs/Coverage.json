@@ -1874,6 +1874,15 @@
           "record": "Docs/CameraConfiguration.md",
           "build": 45,
           "scope": "Corrects actual Build43 SCNNode.userData compilation failure using a main-actor associated identity that preserves node names. Native compilation and identity test execution are pending; no physical acceptance claimed."
+        },
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/Verification-2026-12-31.md",
+          "testSource": "Tests/AxiomAppTests/NativeCameraTests.swift",
+          "result": "Docs/Evidence/Native-Build45-Log-Excerpts.txt",
+          "scope": "All 7 actual camera tests passed within the 54 passing native App Swift Testing cases, including SCNView capture/apply and node identity. Physical trackpad, VoiceOver and frame pacing remain pending."
         }
       ]
     },
@@ -1953,9 +1962,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomAppTests/NativeGeometryEditingTests.swift",
+          "scope": "All 8 actual shared-operation methods passed on Linux, including exact linked values, fixed values, document versus conic angle units, four conic forms, native glider constructors, invalid bindings and preserved drafts. Dedicated SwiftUI controls are implemented; their native/physical execution and full feature acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "GEO-002",
@@ -2003,9 +2020,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomAppTests/NativeGeometryEditingTests.swift",
+          "scope": "All 8 actual shared-operation methods passed on Linux, including exact linked values, fixed values, document versus conic angle units, four conic forms, native glider constructors, invalid bindings and preserved drafts. Dedicated SwiftUI controls are implemented; their native/physical execution and full feature acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "GEO-007",
@@ -2103,9 +2128,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomAppTests/NativeGeometryEditingTests.swift",
+          "scope": "All 8 actual shared-operation methods passed on Linux, including exact linked values, fixed values, document versus conic angle units, four conic forms, native glider constructors, invalid bindings and preserved drafts. Dedicated SwiftUI controls are implemented; their native/physical execution and full feature acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "GEO-017",
@@ -2354,6 +2387,13 @@
           "testSource": "Tests/AxiomMathTests/RationalFactorSolverTests.swift",
           "result": "Docs/Evidence/Solver-Build45-ReferenceResults.json",
           "scope": "654 XCTest +49 Swift Testing and 8 actual CLI/MCP solver cases passed; exact rational/quadratic interval and original-domain regressions covered. Bounded factor reuse does not establish complete higher-degree solving or full product acceptance."
+        },
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
         }
       ]
     },
@@ -2919,9 +2959,17 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomAppTests/NativeGeometryEditingTests.swift",
+          "scope": "All 8 actual shared-operation methods passed on Linux, including exact linked values, fixed values, document versus conic angle units, four conic forms, native glider constructors, invalid bindings and preserved drafts. Dedicated SwiftUI controls are implemented; their native/physical execution and full feature acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "WORK-003",
@@ -3003,7 +3051,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3017,6 +3065,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
           "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
           "scope": "Native IME composition/undo fixture failed. Shared portable document history cases remain passing; AppKit undo fix needs its own native run."
+        },
+        {
+          "sourceCommit": "34e3d56847dce9f7b2ebfd1e6464139767ac2ca9",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52804544633/job/163451592064",
+          "record": "Docs/Verification-2026-12-30.md#build-32-actual-results",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
+          "scope": "Corrects a stale summary while retaining the earlier failure: Build32 passed all 35 native App cases including IME commit and deletion/undo/redo. Build38 again passed 41 App cases. This is historical fixture evidence, not complete physical acceptance or a claim that the current native regression job has passed."
         }
       ]
     },
@@ -3026,7 +3081,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3040,6 +3095,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
           "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
           "scope": "Native IME composition/undo fixture failed. Shared portable document history cases remain passing; AppKit undo fix needs its own native run."
+        },
+        {
+          "sourceCommit": "34e3d56847dce9f7b2ebfd1e6464139767ac2ca9",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52804544633/job/163451592064",
+          "record": "Docs/Verification-2026-12-30.md#build-32-actual-results",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
+          "scope": "Corrects a stale summary while retaining the earlier failure: Build32 passed all 35 native App cases including IME commit and deletion/undo/redo. Build38 again passed 41 App cases. This is historical fixture evidence, not complete physical acceptance or a claim that the current native regression job has passed."
         }
       ]
     },
@@ -3084,6 +3146,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
           "testSource": "Tests/AxiomDocumentTests/MathNoteTokenizerTests.swift",
           "scope": "Portable document metadata/tokenization cases; native layout and editing acceptance remain pending"
+        },
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/FormulaTechnology.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
+          "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
         }
       ]
     },
@@ -3144,9 +3214,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/FormulaTechnology.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
+          "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        }
+      ]
     },
     {
       "id": "INPUT-002",
@@ -3154,9 +3233,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/FormulaTechnology.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
+          "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        }
+      ]
     },
     {
       "id": "INPUT-003",
@@ -3164,9 +3252,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/FormulaTechnology.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
+          "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        }
+      ]
     },
     {
       "id": "INPUT-004",
@@ -3174,9 +3271,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/FormulaTechnology.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
+          "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        }
+      ]
     },
     {
       "id": "INPUT-005",
@@ -3184,9 +3290,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/FormulaTechnology.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
+          "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        }
+      ]
     },
     {
       "id": "INPUT-006",
@@ -3194,9 +3309,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/FormulaTechnology.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
+          "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        }
+      ]
     },
     {
       "id": "INPUT-007",
@@ -3204,9 +3328,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/FormulaTechnology.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
+          "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        }
+      ]
     },
     {
       "id": "INPUT-008",
@@ -3281,6 +3414,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
           "testSource": "Tests/AxiomRecognitionTests/NativeImageRecognitionTests.swift",
           "scope": "Two real image fixtures threw nilError in native Vision path; no OCR acceptance claimed. Additional staged diagnostics/fixes were not in this commit."
+        },
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/RecognitionVerification.md",
+          "result": "Docs/Evidence/Recognition-Build45-NativeResults.json",
+          "scope": "Two actual accurate Vision image tests failed again; all 7 attempted accurate revision/device paths retain their original errors. No recognition acceptance or verified environmental cause."
         }
       ]
     },
@@ -3290,9 +3431,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/RecognitionVerification.md",
+          "result": "Docs/Evidence/Recognition-Build45-NativeResults.json",
+          "scope": "Actual PencilKit v9 received the full drawing and three real stroke ID subsets; whole text and all subset texts were nil. The fraction test failed before correction/evaluation. Correct documented API order and actual language en do not explain nil."
+        }
+      ]
     },
     {
       "id": "INPUT-014",
@@ -3330,9 +3480,17 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "LEARN-004",
@@ -3360,9 +3518,17 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "LEARN-007",
@@ -3390,9 +3556,17 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "LEARN-010",
@@ -3944,7 +4118,7 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3952,6 +4126,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
           "testSource": "Tests/AxiomAutomationTests/MathTypesettingTests.swift",
           "scope": "Actual PDF previews retain visible text and lowered subscripts. Four PDF tests failed: PDFKit extraction reordered underscore glyphs, and selection-line bounds did not measure individual script glyphs. Production text extraction and test measurement repairs require another native run."
+        },
+        {
+          "sourceCommit": "a95e1a7f30e2bb1cb49faf8d326639db1af39438",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52811942708",
+          "record": "Docs/Verification-2026-12-30.md#build-36-actual-portable-and-native-results",
+          "testSource": "Tests/AxiomAutomationTests/MathTypesettingTests.swift",
+          "scope": "Corrects a stale summary while retaining the earlier failure: Build36 passed 528 native XCTest including prior PDF logical text/search and 1x/2x pixel cases; archived evidence 18266706847 verified in the historical record. Complete current/native/physical PDF acceptance remains pending."
         }
       ]
     },
@@ -4095,6 +4276,13 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
         }
       ]
     },
@@ -4117,6 +4305,13 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
         }
       ]
     },
@@ -4151,6 +4346,13 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
         }
       ]
     },
@@ -4160,9 +4362,17 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 45,
+          "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "Actual App Swift compilation reached App Intents metadata extraction, which failed resolving custom UTType.axiomWorkspace. Build46 uses its framework-defined JSON parent for input filtering and adds a native conformance regression; real packaging and Shortcuts acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AGENT-005",
@@ -4227,9 +4437,17 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AGENT-009",
@@ -4328,6 +4546,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "script/test_interfaces.py",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
         }
       ]
     },
@@ -4371,6 +4596,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
           "testSource": "Tests/AxiomAutomationTests/InlineRegressionTests.swift",
           "scope": "Shared inline regression, original-design coefficient inference and machine-route typed result"
+        },
+        {
+          "build": 46,
+          "record": "Docs/Verification-2026-12-31.md",
+          "result": "Docs/Evidence/Build46-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
+          "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
         }
       ]
     },
@@ -4638,11 +4870,11 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 45,
+    "build": 46,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build45 local and portable CI passed: 654 XCTest +49 Swift Testing, actual CLI/MCP, 8 solver, 40 precision and 16 matrix cases. Build44 ARM64 matrix references passed. Build45 native job is running; complete acceptance remains pending.",
+    "validation": "Build46 local 682 XCTest +49 Swift Testing, 57 targeted cases, 8 CLI/MCP solver cases, 7 shared derivations, 40 precision and 16 matrix references passed. Build45 native677 XCTest and54 App cases passed;3 recognition tests and App Intents metadata failed. Build46 native CI and complete physical acceptance pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "latestImplementationCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
     "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/52837681674",

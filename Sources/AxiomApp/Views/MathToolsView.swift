@@ -27,6 +27,7 @@ struct MathToolsView: View {
     @State private var extraParameters = "{}"
     @State private var result: JSONValue?
     @State private var resultRequest: AutomationRequest?
+    @State private var derivationUnavailableReason: String?
     @State private var error: String?
     @State private var computing = false
     @State private var showJSON = false
@@ -116,7 +117,7 @@ struct MathToolsView: View {
                     if ["differentiate", "simplify", "expand", "factor", "solve"].contains(operation), workspace.mode == .learning {
                         Toggle("显示内核生成的逐步推导", isOn: $showDerivation)
                         if operation == "solve", showDerivation {
-                            Text("逐步求解目前适用于精确的一次、二次实数方程。其他方程可关闭此选项，调用一般求解器。")
+                            Text("优先显示内核生成的逐步推导。当前方程暂无已验证推导时，仍显示求解结果和完备性说明。")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
@@ -164,6 +165,11 @@ struct MathToolsView: View {
                             Spacer()
                             Toggle("结构化数据", isOn: $showJSON).toggleStyle(.button).controlSize(.small)
                         }
+                        if let derivationUnavailableReason {
+                            Label("此方程暂无已验证的逐步推导。以下显示求解结果。\n原因：" + derivationUnavailableReason,
+                                  systemImage: "info.circle")
+                                .font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                        }
                         if showJSON {
                             Text((try? result.json(pretty: true)) ?? "").font(.system(.callout, design: .monospaced)).textSelection(.enabled)
                         } else if let derivation { DerivationResultView(derivation: derivation, bilingual: bilingual) }
@@ -191,7 +197,7 @@ struct MathToolsView: View {
         .onAppear { expression = initialExpression }
         .onChange(of: operation) { oldValue, newValue in
             method = "rref"
-            result = nil; resultRequest = nil; error = nil
+            result = nil; resultRequest = nil; derivationUnavailableReason = nil; error = nil
             if newValue == "series.analyze" { variable = "n" }
             else if oldValue == "series.analyze", variable == "n" { variable = "x" }
         }
@@ -301,19 +307,22 @@ struct MathToolsView: View {
             calculationTask?.cancel()
             let token = UUID(), document = workspace
             calculationToken = token
-            computing = true; error = nil; result = nil; resultRequest = nil
+            computing = true; error = nil; result = nil; resultRequest = nil; derivationUnavailableReason = nil
             calculationTask = Task {
                 let worker = Task.detached(priority: .userInitiated) {
                     Result {
                         let prepared = try form?.request(in: document) ?? request
-                        return (try AutomationService().execute(prepared), prepared)
+                        return try NativeMathToolRequests.execute(prepared)
                     }
                 }
                 let response = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
                 guard !Task.isCancelled, calculationToken == token else { return }
                 guard workspace.revision == document.revision else { error = "文档的计算上下文已改变，请重新计算。"; computing = false; calculationTask = nil; return }
                 switch response {
-                case .success(let (value, prepared)): result = value; resultRequest = prepared
+                case .success(let response):
+                    result = response.value
+                    resultRequest = response.request
+                    derivationUnavailableReason = response.derivationUnavailableReason
                 case .failure(let failure): error = failure.localizedDescription
                 }
                 computing = false
@@ -434,7 +443,15 @@ private struct VerifiedDerivationStepsView: View {
     }
     private func ruleName(_ rule: String) -> String {
         if rule.hasPrefix("chain-") { return "链式法则 · " + String(rule.dropFirst(6)) }
-        return ["constant": "常数求导", "variable": "自变量求导", "constant-parameter": "常数参数", "constant-factor": "常数因子", "sum-difference": "和差法则", "product": "乘积法则", "quotient": "商法则", "variable-power": "对数求导", "power-chain": "幂函数与链式法则", "list": "逐项求导", "piecewise-interior": "分段内部求导", "equal-subtraction": "等式两边同减", "collect-polynomial-terms": "合并同次幂", "identity": "恒等式", "contradiction": "矛盾等式", "isolate-linear-term": "分离一次项", "divide-nonzero-coefficient": "除以非零系数", "complete-square": "配方法", "negative-discriminant": "负判别式", "double-root": "重根", "both-square-root-signs": "保留正负平方根", "original-domain-and-interval-check": "原式与区间检验", "distributive-law": "分配律", "finite-integer-power": "非负整数幂展开", "exact-algebraic-identity": "精确代数恒等式", "factor-theorem-and-synthetic-division": "因式定理与综合除法"][rule] ?? rule
+        return ["constant": "常数求导", "variable": "自变量求导", "constant-parameter": "常数参数", "constant-factor": "常数因子", "sum-difference": "和差法则", "product": "乘积法则", "quotient": "商法则", "variable-power": "对数求导", "power-chain": "幂函数与链式法则", "list": "逐项求导", "piecewise-interior": "分段内部求导", "equal-subtraction": "等式两边同减", "collect-polynomial-terms": "合并同次幂", "identity": "恒等式", "contradiction": "矛盾等式", "isolate-linear-term": "分离一次项", "divide-nonzero-coefficient": "除以非零系数", "complete-square": "配方法", "negative-discriminant": "负判别式", "double-root": "重根", "both-square-root-signs": "保留正负平方根", "original-domain-and-interval-check": "原式与区间检验", "distributive-law": "分配律", "finite-integer-power": "非负整数幂展开", "exact-algebraic-identity": "精确代数恒等式", "factor-theorem-and-synthetic-division": "因式定理与综合除法",
+                "empty-original-domain": "原定义域为空",
+                "collect-rational-terms": "整理有理式",
+                "clear-nonzero-denominator": "清除非零分母",
+                "divide-domain-excluded-factor": "除去定义域排除因式",
+                "zero-product-branches": "零积法则与解分支",
+                "discard-nonzero-remainder": "排除非零常数余式",
+                "unresolved-polynomial-remainder": "未解决的多项式余式",
+                "square-free-distinct-roots": "去重因子并保留不同实根"][rule] ?? rule
     }
 }
 

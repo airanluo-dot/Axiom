@@ -90,7 +90,9 @@ struct AppendAxiomExpressionIntent: AppIntent {
     static let description = IntentDescription("读取工作区文件，添加表达式，返回修改后的可编辑文件。")
     static let openAppWhenRun = false
 
-    @Parameter(title: "Axiom 文档", supportedContentTypes: [.json, .axiomWorkspace]) var input: IntentFile
+    // Metadata extraction requires a framework-defined type here. Axiom's
+    // exported workspace type conforms to JSON in both UTType and Info.plist.
+    @Parameter(title: "Axiom 文档", supportedContentTypes: [.json]) var input: IntentFile
     @Parameter(title: "表达式") var expression: String
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {

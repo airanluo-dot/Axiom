@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "67fbec61a188e167b0658f22d75001e2324423a6",
+  "sourceFingerprint": "f82e448e5f43dc986b15e6fe2684e83a386632fb6722602621609f62e93122e2",
+  "binarySHA256": "0d73b4eefdb93eafb8950a1ad2eb8f8bd6eff73b4fd2fc2ade4c9ad09aa1b559",
+  "version": {
+    "build": "45",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "request": {
+    "operation": "solve",
+    "arguments": {
+      "expression": "(x^2-2)^2=0"
+    }
+  },
+  "actual": {
+    "exactRoots": [],
+    "excludedPoints": [],
+    "isComplete": false,
+    "method": "rational polynomial isolation with original-domain validation",
+    "notes": [
+      "Real solutions within [-100.0, 100.0].",
+      "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+      "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.",
+      "The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established."
+    ],
+    "roots": [
+      -1.4142135623730951,
+      1.414213562373095
+    ],
+    "status": "finite"
+  },
+  "observation": "Actual incomplete result. Reusing the existing exact polynomial gcd could later reduce the repeated factor before the existing quadratic solver; no repaired result is claimed."
+}

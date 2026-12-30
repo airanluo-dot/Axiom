@@ -125,3 +125,32 @@ now also checks three equivalent inverse or division product arrangements. These
 additions are included in the final 654-case XCTest result above. Earlier
 49-case and 54-case targeted runs preceded the later repairs and do not serve as
 validation of the final source.
+
+## Repeated irrational factors: recorded gap and exact GCD reuse
+
+The Build 45 actual CLI request `solve("(x^2-2)^2=0")` returns two numerical
+coordinates, no `exactRoots`, and `isComplete=false`. The result is honestly
+incomplete; the full response and executable hash are retained in
+`Evidence/RepeatedQuadratic-Before.json`.
+
+Build 46 now reuses the existing `Polynomial.gcd(P,P′)` only after the existing
+bounded rational search returns no factor. It verifies zero remainder and a
+strict degree decrease before continuing with the exact linear/quadratic path.
+Original-domain factor removal precedes this reduction. The same calculation
+records a `square-free-distinct-roots` learning step: the two equations have the
+same distinct zero set, but the polynomials are not identical. No search bound
+or integer-factorization algorithm was extended.
+
+Actual shared tests and CLI/MCP calls now return two exact quadratic roots and
+`isComplete=true` for `(x²−2)²=0`, while the original denominator-excluded roots
+remain absent. `(x³−x−1)²=0` reduces to an unresolved cubic and stays incomplete.
+`(1001x+1)³=0` can now be solved exactly by the verified GCD reduction, so its
+old bounded-search example is retained as a success regression; the genuinely
+square-free `(1000001x+333333)(x²+1)=0` still verifies the unchanged search bound
+and incomplete result. Cancellation after the actual reduction and resource
+errors remain errors. These cases are included in the final **682 XCTest + 49
+Swift Testing** Build 46 run and `Evidence/Build46-ReferenceResults.json`.
+
+General exact algebraic representation, complete higher-degree isolation and
+all original acceptance requirements remain unfinished. This selected repair
+does not establish unrestricted symbolic solving or complete product acceptance.

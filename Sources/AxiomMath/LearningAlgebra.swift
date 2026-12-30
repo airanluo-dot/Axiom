@@ -9,66 +9,150 @@ public struct EquationDerivation: Codable, Sendable, Equatable {
 }
 
 extension MathEngine {
-    /// A concrete sequence of algebraic identities for exact real linear and
-    /// quadratic equations. The final solution set is still the shared solver's
-    /// domain-checked result in the caller's interval.
+    /// Explains actual rational-polynomial operations recorded by one execution
+    /// of the shared solver. Unresolved remainders retain its incomplete result;
+    /// numerical candidates are never promoted to algebraic proof steps.
     public func explainSolve(_ source: String, variable rawVariable: String = "x", interval: ClosedRange<Double> = -100...100) throws -> EquationDerivation {
         let variable = try Self.validatedIdentifier(rawVariable)
         let original = try parse(source)
         let residual: MathExpression
         if case .binary(let operation, let left, let right) = original, ["=", "=="].contains(operation) { residual = .binary("-", left, right) }
         else { residual = original }
-        guard let polynomial = try polynomial(residual, variable: variable), polynomial.degree <= 2 else {
-            throw MathError.unsupported("Equation derivations currently require an exact real linear or quadratic polynomial")
-        }
-        let solution = try solve(source, variable: variable, interval: interval)
+        var events: [PolynomialSolveEvent] = []
+        let solution = try solveRecordingPolynomialSteps(source, variable: variable, interval: interval,
+            tolerance: 1e-9, polynomialOnly: true) { events.append($0) }
         var steps: [DerivationStep] = []
+        var rationalBranches: [Rational] = []
+        var multiplicities: [Rational: Int] = [:]
+        var remaining: Polynomial?
         func step(_ before: String, _ after: String, _ rule: String, _ english: String, _ chinese: String) {
             steps.append(.init(expression: before, result: after, rule: rule, explanationEnglish: english, explanationChinese: chinese, path: []))
         }
-        let standard = polynomial.expression(variable: variable).description + " = 0"
-        step(source, residual.description + " = 0", "equal-subtraction", "Subtract the right-hand side from both sides; the solution set is unchanged on the original domain.", "两边同时减去右边，在原定义域内保持解集不变。")
-        step(residual.description + " = 0", standard, "collect-polynomial-terms", "Expand and collect exact rational coefficients of equal powers.", "展开并合并同次幂，系数始终保留为精确分数。")
-        if polynomial.degree == 0 {
-            let valid = polynomial.coefficients[0].isZero
-            step(standard, valid ? "0 = 0" : polynomial.coefficients[0].description + " = 0", valid ? "identity" : "contradiction",
-                 valid ? "The equality is an identity wherever its original expression is defined." : "A nonzero constant cannot equal zero.",
-                 valid ? "原式有定义的范围内，该等式恒成立。" : "非零常数不可能等于零。")
-        } else if polynomial.degree == 1 {
-            let a = polynomial.coefficients[1], b = polynomial.coefficients[0]
-            let isolated = "(\(a))*\(variable) = \(-b)"
-            step(standard, isolated, "isolate-linear-term", "Subtract the constant term from both sides.", "两边同时减去常数项。")
-            let answer = try (-b).divided(by: a)
-            step(isolated, "\(variable) = \(answer)", "divide-nonzero-coefficient", "Divide both sides by the nonzero coefficient \(a).", "系数 \(a) 非零，两边同时除以该系数。")
-        } else {
-            let c = polynomial.coefficients[0], b = polynomial.coefficients[1], a = polynomial.coefficients[2]
-            let half = try b.divided(by: Rational(2) * a)
-            let discriminant = b * b - Rational(4) * a * c
-            let square = try discriminant.divided(by: Rational(4) * a * a)
-            let completed = "(\(variable) + (\(half)))^2 = \(square)"
-            step(standard, completed, "complete-square",
-                 "Divide by nonzero a = \(a), then add (b/(2a))² to both sides. The right-hand side is (b²−4ac)/(4a²).",
-                 "先除以非零的 a = \(a)，再在两边加上 (b/(2a))² 配方；右边为 (b²−4ac)/(4a²)。")
-            if discriminant < 0 {
-                step(completed, "No real solution", "negative-discriminant", "A real square is nonnegative, but the right-hand side is negative.", "实数的平方不能为负，而等式右边为负，因此无实数解。")
-            } else {
-                let left = "(\(-b) - sqrt(\(discriminant)))/(\(Rational(2) * a))"
-                let right = "(\(-b) + sqrt(\(discriminant)))/(\(Rational(2) * a))"
-                let candidates = discriminant.isZero ? "\(variable) = \(right)" : "\(variable) = \(left) or \(variable) = \(right)"
-                step(completed, candidates, discriminant.isZero ? "double-root" : "both-square-root-signs",
-                     discriminant.isZero ? "The square root is zero, giving one repeated root." : "Retain both signs when taking a square root, then subtract b/(2a).",
-                     discriminant.isZero ? "平方根为零，两种符号得到同一个重根。" : "开平方时保留正负两种符号，再移去 b/(2a)。")
+        func branches(_ remainderEquation: String?) -> String {
+            var expressions = rationalBranches.map { "\(variable) = \($0)" }
+            if let remainderEquation { expressions.append("(" + remainderEquation + ")") }
+            return expressions.isEmpty ? "No real candidates" : expressions.joined(separator: " or ")
+        }
+        for event in events {
+            try Task.checkCancellation()
+            switch event {
+            case .emptyOriginalDomain:
+                step(source, "No value in the original domain", "empty-original-domain",
+                     "An eager arithmetic subexpression is undefined throughout the interval. Cancelling or inverting it cannot create a solution.",
+                     "原式中必须求值的算术子表达式在整个区间都无定义；约去或取倒数不能产生解。")
+            case .rationalForm(let numerator, let denominator):
+                step(source, residual.description + " = 0", "equal-subtraction",
+                     "Subtract the right-hand side from both sides; keep the original domain restrictions.",
+                     "两边同时减去右边，并保留原式的定义域限制。")
+                let standard = numerator.expression(variable: variable).description + " = 0"
+                if denominator.degree == 0, denominator.coefficients[0] == 1 {
+                    step(residual.description + " = 0", standard, "collect-polynomial-terms",
+                         "Use the shared engine's exact identities to collect rational coefficients of equal powers.",
+                         "使用共享引擎的精确恒等变换合并同次幂，系数保留为精确分数。")
+                } else {
+                    let quotient = "(" + numerator.expression(variable: variable).description + ")/(" + denominator.expression(variable: variable).description + ") = 0"
+                    step(residual.description + " = 0", quotient, "collect-rational-terms",
+                         "Write the recognized rational residual with exact polynomial numerator and denominator; original exclusions remain in force.",
+                         "把已识别的有理式写成精确多项式分子与分母，原定义域排除条件仍然有效。")
+                    step(quotient, standard, "clear-nonzero-denominator",
+                         "On the original domain the denominator is nonzero, so the fraction is zero exactly when its numerator is zero.",
+                         "在原定义域内分母非零，因此分式为零当且仅当分子为零。")
+                }
+            case .excludedFactor(let before, let factor, let after, let condition):
+                step(before.expression(variable: variable).description + " = 0", after.expression(variable: variable).description + " = 0", "divide-domain-excluded-factor",
+                     "The original domain requires (\(condition.expression(variable: variable))) ≠ 0. Its common factor (\(factor.expression(variable: variable))) cannot vanish there, so divide by that factor without adding its excluded zeros.",
+                     "原定义域要求 (\(condition.expression(variable: variable))) ≠ 0，因此公因式 (\(factor.expression(variable: variable))) 在原定义域内也非零。可除去该因式，但不能把被排除的零点加入解集。")
+            case .rationalFactor(let before, let root, let after):
+                let factor = MathExpression.binary("-", .symbol(variable), .number(root))
+                let product = MathExpression.binary("*", factor, after.expression(variable: variable))
+                step(before.expression(variable: variable).description, product.description, "factor-theorem-and-synthetic-division",
+                     "For the current remaining polynomial P, exact substitution gives P(\(root)) = 0. The solver's exact division by \(variable) − (\(root)) has zero remainder. Earlier solution branches remain retained.",
+                     "对当前剩余多项式 P，精确代入得到 P(\(root)) = 0。求解器实际除以 \(variable) − (\(root)) 后余数为零；此前保留的解分支不被删除。")
+                let beforeBranches = branches(before.expression(variable: variable).description + " = 0")
+                let repeated = multiplicities[root] != nil
+                let multiplicity = (multiplicities[root] ?? 0) + 1
+                multiplicities[root] = multiplicity
+                if !repeated { rationalBranches.append(root) }
+                step(beforeBranches, branches(after.expression(variable: variable).description + " = 0"), "zero-product-branches",
+                     repeated
+                        ? "The repeated factor increases its multiplicity to \(multiplicity). The branch \(variable) = \(root) was already retained; it is not another distinct solution. Keep the remaining-polynomial branch as well."
+                        : "The zero-product rule retains both \(variable) = \(root) and the remaining polynomial equal to zero. Do not divide away a possible solution; original-domain and interval checks follow.",
+                     repeated
+                        ? "该重复因式的重数增加到 \(multiplicity)。\(variable) = \(root) 分支已保留，不重复计作另一个不同的解；同时保留余式为零的分支。"
+                        : "由零积法则，保留 \(variable) = \(root) 或剩余多项式为零两个分支。不能直接除去可能的解；随后还需检验原定义域与区间。")
+            case .squareFreeReduction(let before, let repeated, let after):
+                step(branches(before.expression(variable: variable).description + " = 0"),
+                     branches(after.expression(variable: variable).description + " = 0"), "square-free-distinct-roots",
+                     "The shared solver computed G = gcd(P,P′) = \(repeated.expression(variable: variable)) and divided P by G exactly. For a nonzero polynomial over the rationals, P = 0 and P/G = 0 have the same distinct real roots, with repeated multiplicities removed. This is equivalence of zero sets, not the polynomial identity P = P/G. Keep the original domain and all earlier candidate branches.",
+                     "共享求解器实际计算 G = gcd(P,P′) = \(repeated.expression(variable: variable))，并将 P 精确除以 G。有理系数非零多项式的 P = 0 与 P/G = 0 具有相同的不同实根，只去掉重复重数。这是零点集合等价，不是多项式恒等式 P = P/G。原定义域及此前所有候选分支仍保留。")
+            case .remainder(let polynomial): remaining = polynomial
             }
         }
-        let final = solution.status == .finite
-            ? (solution.exactRoots.isEmpty ? solution.roots.map { String($0) }.joined(separator: ", ") : solution.exactRoots.joined(separator: ", "))
-            : solution.status.rawValue
-        step(steps.last?.result ?? standard, final, "original-domain-and-interval-check",
-             "Substitute candidates in the original expression, retain its exclusions, and restrict results to [\(interval.lowerBound), \(interval.upperBound)].",
-             "把候选解代回原式，保留原定义域排除点，并筛选到区间 [\(interval.lowerBound), \(interval.upperBound)]。")
+        if let polynomial = remaining {
+            try Task.checkCancellation()
+            let standard = polynomial.expression(variable: variable).description + " = 0"
+            if polynomial.degree == 0 {
+                if polynomial.coefficients[0].isZero {
+                    step(branches(standard), "0 = 0", "identity",
+                         "The equality is an identity wherever its original expression is defined.",
+                         "原式有定义的范围内，该等式恒成立。")
+                } else {
+                    step(branches(standard), branches(nil), rationalBranches.isEmpty ? "contradiction" : "discard-nonzero-remainder",
+                         "This remaining nonzero constant cannot equal zero. It adds no solution; retain any root branches found earlier.",
+                         "剩余的非零常数不可能等于零，该分支不增加解；此前找到的根分支仍须保留。")
+                }
+            } else if polynomial.degree == 1 {
+                let a = polynomial.coefficients[1], b = polynomial.coefficients[0]
+                let isolated = "(\(a))*\(variable) = \(-b)"
+                step(branches(standard), branches(isolated), "isolate-linear-term", "Subtract the constant term on the remaining linear branch.", "在剩余一次方程分支的两边同时减去常数项。")
+                let answer = try (-b).divided(by: a)
+                step(branches(isolated), branches("\(variable) = \(answer)"), "divide-nonzero-coefficient", "Divide this branch by its nonzero coefficient \(a); retain earlier root branches.", "该分支的系数 \(a) 非零，两边同时除以该系数，并保留此前的根分支。")
+            } else if polynomial.degree == 2 {
+                let c = polynomial.coefficients[0], b = polynomial.coefficients[1], a = polynomial.coefficients[2]
+                let half = try b.divided(by: Rational(2) * a)
+                let discriminant = b * b - Rational(4) * a * c
+                let square = try discriminant.divided(by: Rational(4) * a * a)
+                let completed = "(\(variable) + (\(half)))^2 = \(square)"
+                step(branches(standard), branches(completed), "complete-square",
+                     "On the remaining quadratic branch, divide by nonzero a = \(a), then add (b/(2a))² to both sides. The right-hand side is (b²−4ac)/(4a²); earlier root branches remain.",
+                     "在剩余二次方程分支中，先除以非零的 a = \(a)，再在两边加上 (b/(2a))² 配方；右边为 (b²−4ac)/(4a²)，此前的根分支仍保留。")
+                if discriminant < 0 {
+                    step(branches(completed), branches(nil), "negative-discriminant",
+                         "A real square is nonnegative, but this branch has a negative right-hand side. This quadratic branch contributes no real root.",
+                         "实数的平方不能为负，而该分支右边为负，因此这个二次分支不贡献实根。")
+                } else {
+                    let left = "(\(-b) - builtin(sqrt,\(discriminant)))/(\(Rational(2) * a))"
+                    let right = "(\(-b) + builtin(sqrt,\(discriminant)))/(\(Rational(2) * a))"
+                    let candidates = discriminant.isZero ? "\(variable) = \(right)" : "\(variable) = \(left) or \(variable) = \(right)"
+                    step(branches(completed), branches(candidates), discriminant.isZero ? "double-root" : "both-square-root-signs",
+                         discriminant.isZero ? "The square root is zero, giving one repeated root on this branch." : "Retain both signs of the mathematical square root, then subtract b/(2a). These remain candidates until the original-domain and exact interval checks.",
+                         discriminant.isZero ? "平方根为零，此分支的两种符号得到同一个重根。" : "对数学平方根保留正负两种符号，再移去 b/(2a)。这些仍是候选根，须接受原式与精确区间检验。")
+                }
+            } else {
+                step(branches(standard), branches(standard) + "; the remaining polynomial branch is unresolved", "unresolved-polynomial-remainder",
+                     "The existing bounded rational-factor search leaves degree \(polynomial.degree). Earlier exact root branches remain retained. This proves neither irreducibility nor absence of real roots. The shared solver may report checked numerical candidates, but completeness is not established.",
+                     "既有的有界有理因子搜索仍留下 \(polynomial.degree) 次余式，此前的精确根分支仍保留。这不能证明不可约，也不能证明没有实根。共享求解器可报告经过检验的数值候选，但未证明解集完整。")
+            }
+        }
+        let final: String
+        switch solution.status {
+        case .finite:
+            let exact = solution.exactRoots.isEmpty ? "none established" : solution.exactRoots.joined(separator: ", ")
+            let coordinates = solution.roots.map { String($0) }.joined(separator: ", ")
+            final = "Exact accepted values: [\(exact)]; display coordinates for all accepted values: [\(coordinates)]; "
+                + (solution.isComplete ? "complete in the requested interval" : "completeness not established")
+        case .none: final = "No real solutions in the requested interval"
+        case .identity: final = "Every value in the requested interval where the original equation is defined"
+        case .undetermined: final = "No solution set established; completeness remains unresolved"
+        }
+        step(steps.last?.result ?? source, final, "original-domain-and-interval-check",
+             "Use the same solver's original-expression checks and interval [\(interval.lowerBound), \(interval.upperBound)]. The exact-value list identifies some of the same accepted roots represented by the displayed coordinates, not additional roots; different exact values may share a display coordinate. "
+                + (solution.isComplete ? "The shared result establishes completeness in this interval." : "The shared result does not establish completeness; numerical candidates are not an algebraic proof."),
+             "使用同一次共享求解的原式检验与区间 [\(interval.lowerBound), \(interval.upperBound)]。精确值只是全部显示坐标所表示结果的子集，不是额外的根；不同精确值也可能显示为同一个坐标。"
+                + (solution.isComplete ? "共享结果已证明在该区间内完整。" : "共享结果尚未证明完整；数值候选不能充当代数证明。"))
         let restrictions = try algebraicDomainRestrictions(residual).map(\.description)
         return EquationDerivation(source: source, variable: variable, solution: solution, steps: steps,
-                                  domainNotes: restrictions + solution.notes + ["Real solutions are reported in the requested interval."])
+                                  domainNotes: restrictions + solution.notes + ["Factor steps record the same solve execution. Candidate branches still require original-domain and interval validation."])
     }
 
     /// Traces the real shared simplifier/expander at each changed subexpression.

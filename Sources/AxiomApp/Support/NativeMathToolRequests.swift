@@ -1,8 +1,34 @@
 import Foundation
 import AxiomAutomation
 import AxiomDocument
+import AxiomMath
+
+struct NativeMathToolResult: Sendable {
+    let value: JSONValue
+    let request: AutomationRequest
+    let derivationUnavailableReason: String?
+}
 
 enum NativeMathToolRequests {
+    /// Optional learning steps must not hide an available shared solution.
+    /// Keep the result and actual request unchanged; absence of a derivation is
+    /// separate presentation metadata, never an invented equation proof.
+    static func execute(_ request: AutomationRequest,
+                        using execute: (AutomationRequest) throws -> JSONValue = { try AutomationService().execute($0) }) throws -> NativeMathToolResult {
+        try Task.checkCancellation()
+        do {
+            let value = try execute(request)
+            try Task.checkCancellation()
+            return NativeMathToolResult(value: value, request: request, derivationUnavailableReason: nil)
+        } catch MathError.unsupported(let reason) where request.operation == "explain.solve" {
+            try Task.checkCancellation()
+            let solver = AutomationRequest(operation: "solve", arguments: request.arguments)
+            let value = try execute(solver)
+            try Task.checkCancellation()
+            return NativeMathToolResult(value: value, request: solver, derivationUnavailableReason: reason)
+        }
+    }
+
     static func calculusEndpoint(_ source: String, workspace: WorkspaceDocument) throws -> JSONValue {
         let text = source.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
             .replacingOccurrences(of: "−", with: "-")

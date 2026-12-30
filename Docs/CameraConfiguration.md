@@ -114,8 +114,14 @@ dependencies. It rejected the previous `SCNNode.userData` access in
 `NativeSceneCamera.swift` at lines 71 and 74. That compile defect is corrected by
 the associated-object storage above; the existing identity regression now also
 checks role names and replacement on a reused node. Build 43 did not execute
-SceneKit tests or launch the app. The corrected macOS compilation and tests
-still require a new native CI result.
+SceneKit tests or launch the app. The subsequent
+[Build 45 native CI](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674/job/163564471107)
+successfully compiled and ran all seven camera tests, including actual SCNView
+capture/apply and child/parent identity. All 54 App Swift Testing cases passed.
+Separate recognition and App Intents metadata failures kept the overall native
+job failed and prevented packaged launch. This is framework execution evidence,
+not physical gesture, VoiceOver or display-frame acceptance. Original log
+excerpts are retained in `Evidence/Native-Build45-Log-Excerpts.txt`.
 
 Primary API references:
 

@@ -3,14 +3,25 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **45**, exclusively sourced from
+- Existing branch: `main`; numeric build: **46**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 45**,
+- Current verified working checkpoint: **Build 46**, based on evidence revision
+  `14ecac63bbb9250bec9b611ffef17ce9caf99cc3`. The implementation commit containing
+  this checkpoint is resolved with `git log -1 --format='%H %s' -- Sources`.
+  Its native CI result is not yet available. Actual local results and executable
+  hashes are in `Evidence/Build46-ReferenceResults.json`.
+- Last completed native implementation run: **Build 45**,
   `67fbec61a188e167b0658f22d75001e2324423a6`.
   [Build 45 CI 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674):
   portable job `163563047029` passed the complete shared suite and actual
-  CLI/MCP/reference checks. Native job `163564471107` has started.
+  CLI/MCP/reference checks. Native job `163564471107` finished with **677 XCTest
+  passed, all 54 App Swift Testing passed, 1 Document Swift Testing passed, and
+  26/29 Recognition Swift Testing passed**. Two real image fixtures failed in
+  Vision and the real stroke fixture returned no text. App compilation reached
+  App Intents metadata extraction, which rejected the custom UTType expression.
+  Packaging failed; relocation and GUI launch did not run. The Build 46
+  `.json` parent-type filter correction still requires its own native result.
 - Previous implementation: Build 44
   `b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9`.
   [Build 44 CI 52832790995](https://github.com/airanluo-dot/Axiom/actions/runs/52832790995):
@@ -19,7 +30,8 @@
   references. The raw ARM64 matrix receipt is
   `Evidence/LinearAlgebra-Build44-NativeResults.json`. Its native test/App
   compilation failed on the same two errors as Build 43; relocation and launch
-  did not execute. The Build 45 corrections need their own native result.
+  did not execute. Build 45 subsequently executed the corrected camera and
+  typesetter tests; its different recognition/metadata failures remain above.
 - Earlier implementation: Build 43
   `f6758c8734336124905c85d224525f78c988925f`.
   [Build 43 CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484):
@@ -63,7 +75,8 @@ New implementation:
    indexed-root grouping is corrected with AST/value roundtrip tests.
 5. Native 3D camera document/session consumers, real SceneKit pose/hit-testing
    paths and keyboard actions; coordinate-definition Inspector choice. Their
-   portable semantics passed; Apple framework execution remains pending CI.
+   portable semantics passed; Build 45 also passed the actual SceneKit camera
+   and hit identity tests. Physical trackpad and display acceptance remain.
 6. Geometry sampling compiler fix and typed-value regression; corrected geometry
    and MCP fixtures retain strong original assertions and add transport checks.
 
@@ -71,9 +84,10 @@ Build 42 adds propagated real intervals for high precision and an explicit
 validated zero-exponent identity before SymEngine polynomial powers. See the
 correctness checkpoint below.
 
-Actual Build 45 local tests: **654 XCTest + 49 Swift Testing cases passed** on Linux
-Swift 6.2. Actual CLI/MCP transport, all 8 solver regression calls, the 40 precision
-cases and the 16 matrix cases passed through both executables. Previously verified
+Actual Build 46 local tests: **682 XCTest + 49 Swift Testing cases passed** on Linux
+Swift 6.2, after **57 targeted cases**. Actual CLI/MCP transport, all 8 solver
+regression calls, 7 shared derivations, the typed unsupported-derivation result,
+40 precision cases and 16 matrix cases passed through both executables. Previously verified
 independent ABI references: **629
 integer, 15 MPFR, 6 SymEngine and 8 interval checks passed**. GMP upstream: **177 pass / 1 skip**;
 MPFR: **198 pass**. SymEngine full upstream tests were not run. SwiftMath's **39
@@ -198,18 +212,70 @@ remaining unsupported cases rather than treating bounded searches as proofs.
 
 The native SceneKit identity now uses a retained main-actor-associated object,
 leaving node role names intact. The Swift Testing assertion uses an equivalent
-explicit closure. These correct the exact Build 43 compiler diagnostics; native
-execution still needs the next CI result. The workflow saves successfully built
+explicit closure. These corrected the exact Build 43 compiler diagnostics;
+Build 45 actually executed the camera, identity and SwiftMath tests successfully.
+The workflow saves successfully built
 and independently checked dependency caches before UI compilation, preserving
 verification even when a later unrelated native step fails.
 
+## Build 46 learning, repeated roots and geometry checkpoint
+
+Learning equation derivations now observe the same shared solver execution:
+original-domain exclusions, exact rational divisions, retained zero-product
+branches, the remaining linear/quadratic work and unresolved higher-degree
+branches. This closes the former mismatch where the solver found an exact cubic
+root but the default learning panel rejected the request. For forms with no
+verified algebraic trace, the native adapter may return the actual ordinary
+solution with a separate explanation-unavailable notice. Domain, resource and
+cancellation errors are never converted into that fallback. See
+`NativeLearningSolve.md`, `LearningDerivations.md` and the actual before response
+`Evidence/LearningSolve-Before.json`.
+
+When the existing bounded rational search stops, the exact solver now reuses
+the existing polynomial GCD and verifies division by `gcd(P,P′)`. The quotient
+preserves distinct zero sets, not polynomial identity. Repeated irrational
+quadratics such as `(x²−2)²` now reach the existing exact quadratic path; original
+denominator and zero-power exclusions are applied first. Repeated unresolved
+cubics remain incomplete. The unchanged rational search bound still has an
+explicit square-free counterexample. See `KnownLimits.md` and the retained
+`Evidence/RepeatedQuadratic-Before.json`.
+
+The geometry editor now has actual native controls for parameter expressions,
+published names, four conic forms and gliders on lines, segments, circles and
+conics. Fixed versus linked fields, document degrees versus conic parameter
+radians, and draft conflicts use the existing geometry/workspace APIs. One
+submission produces one document source assignment and follows its existing
+undo transaction. Eight actual shared-API regression methods passed locally;
+SwiftUI execution and physical controls remain pending. See
+`NativeGeometryEditing.md`.
+
+The full local suite passed **682 XCTest + 49 Swift Testing**; CLI/MCP matched
+for **8 solver cases and 7 derivations**, including independent analytic root
+coordinates and original-domain exclusions. Both also retained the explicit
+unsupported-derivation error for `sin(x)=0`; only the UI adapter handles the
+transparent fallback. Existing **40 precision** and **16 matrix** references
+passed again. The receipt records fingerprint
+`cc664644fbd8ec6fd1293a2c852d38d995681716f6bb03da34af933c816281c6`.
+
+Build 45 App Intents metadata extraction could not statically resolve
+`UTType.axiomWorkspace`. The Build 46 parameter filter uses its framework-defined
+`.json` parent while preserving actual `.axiom` schema validation, security-scoped
+reading and the custom output type. This is an implementation correction with a
+new native UTType conformance test; Xcode metadata extraction, relocated bundle
+and launch must still run before claiming it fixed in a packaged application.
+
 ## Native/remaining blockers
 
-- Inspect the running Build 45 ARM64/macOS 27 CI. Syntax-only parsing is
+- Submit this Build 46 checkpoint and inspect its ARM64/macOS 27 CI. Confirm
+  the actual App Intents metadata fix and new geometry UI compilation. Syntax-only parsing is
   not SDK type-checking, linking, resource loading or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
   architectures, SwiftMath bundles, moved-app execution and real signing state.
-- Previous native OCR failed in Vision's accurate E5 compiler. The failed image
+- Build 45 native OCR again failed in Vision's accurate E5 compiler; PencilKit
+  returned nil for both the whole real drawing and all three real subsets.
+  The documented API order and active language were verified; the cause remains
+  undetermined. No speculative delay, template or replacement text was added.
+  The failed image
   fixtures remain enabled. See `RecognitionVerification.md`; no complete 2D
   formula/handwriting accuracy claim has been made. Native printed-text fallback
   candidates were evaluated separately and are not product dependencies. The

@@ -88,19 +88,42 @@ turns. `.radians` is independent of the current document angle mode. Polygon
 | Parabola conic | `vertexX`, `vertexY`, `focalParameter`, `rotation` |
 | General quadratic conic | `a`, `b`, `c`, `d`, `e`, `f` |
 
-Expression angles follow the document's degree/radian mode. Existing literal
-angles remain radians for file compatibility. Unrecognized parameter keys are
-rejected. An `.expression(source)` construction may directly use any supported
-typed planar expression. A parameter-driven point is changed through its
-parameters or defining variables; dragging does not overwrite an inactive literal.
+Expressions for circle-glider `angle`, rotation `angle` and conic `rotation`
+follow the document's degree/radian mode. Existing literal angles remain radians
+for file compatibility. A conic glider's `parameter` retains its original
+parameterization: ellipse parameters are always radians; hyperbola parameters
+are dimensionless; parabola parameters are local y coordinates; general
+quadratic parameters are world x coordinates. It is not an angle-mode field or a
+full-turn fraction. Unrecognized parameter keys are rejected. An
+`.expression(source)` construction may directly use any supported typed planar
+expression. A parameter-driven point is changed through its parameters or
+defining variables; dragging does not overwrite an inactive literal.
 
 ## UI, Agent and action access
 
 The native geometry editor evaluates through `WorkspaceGeometryEvaluator`.
 It displays shared measurements, permits publishing an object's name, supports
-angle/vector tools and accepts direct construction expressions. The JSON editor
-retains access to every parameter and construction. Dedicated conic/glider and
-parameter-expression inspector controls are not yet implemented.
+angle/vector tools and accepts direct construction expressions. Selecting an
+object opens native parameter-expression fields for its supported construction
+keys. An explicit apply uses `geometry.setParameter`; clearing a field or
+choosing restore removes the binding and restores the stored literal. Invalid
+expressions keep their drafts and report the actual shared-engine error.
+
+The Add menu opens native forms for ellipses, hyperbolas, parabolas and general
+quadratic conics, and for gliders on lines, segments, circles and conics. Each
+creation field can either evaluate once to a stored numerical literal or retain
+a linked expression. A single `geometry.append` validates the complete new node.
+Symbol publication uses `geometry.setSymbol`. Successful submissions write the
+geometry block once through the existing native document change/undo path.
+Drafts detect source or angle-mode changes and require an explicit review/rebase
+before replacing the newer document. The JSON editor remains available for the
+open format; it is not required to use these dedicated controls. See
+[NativeGeometryEditing.md](NativeGeometryEditing.md) for UI contracts and tests.
+
+The creation form currently exposes the four native glider construction kinds
+that also support the shared drag projector. The mathematical `glider` function
+also supports rays, vectors, arcs and polygon boundaries through expression
+constructions; these are not presented as draggable native glider constructors.
 
 The `geometry` structured operation accepts `geometry`, or `document` and
 `blockID`. Context includes the same variables, functions and installed modules as
