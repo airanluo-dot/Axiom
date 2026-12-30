@@ -76,7 +76,7 @@ extension AutomationService {
         default: return false
         }
     }
-    private func exactLinearSystem(_ matrix: MathMatrix, rhs: [MathValue], engine: MathEngine, tolerance: Double) throws -> JSONValue {
+    func exactLinearSystem(_ matrix: MathMatrix, rhs: [MathValue], engine: MathEngine, tolerance: Double) throws -> JSONValue {
         let augmented = try MathMatrix(zip(matrix.values, rhs).map { $0.0 + [$0.1] })
         let reduced = try engine.matrixOperation(.rref, matrix: augmented, tolerance: tolerance).requireMatrix()
         func isZero(_ value: MathValue) -> Bool { if case .exact(let rational) = value { return rational.isZero }; return false }

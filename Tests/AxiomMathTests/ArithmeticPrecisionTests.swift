@@ -4,9 +4,9 @@ import XCTest
 final class ArithmeticPrecisionTests: XCTestCase {
     func testExactDecimalRoundingDoesNotPassThroughBinary64() throws {
         let engine = MathEngine()
-        XCTAssertEqual(try engine.evaluate("round(1.005,2)"), .exact(try Rational(201, 200)))
-        XCTAssertEqual(try engine.evaluate("round(-1.005,2)"), .exact(try Rational(-201, 200)))
-        XCTAssertEqual(try engine.evaluate("round(2.675,2)"), .exact(try Rational(107, 40)))
+        XCTAssertEqual(try engine.evaluate("round(1.005,2)"), .exact(try Rational(101, 100)))
+        XCTAssertEqual(try engine.evaluate("round(-1.005,2)"), .exact(try Rational(-101, 100)))
+        XCTAssertEqual(try engine.evaluate("round(2.675,2)"), .exact(try Rational(67, 25)))
         XCTAssertEqual(try engine.evaluate("round(1250,-2)"), .integer(1300))
         XCTAssertEqual(try engine.evaluate("round(-1250,-2)"), .integer(-1300))
         XCTAssertEqual(try engine.evaluate("round(999/1000,2)"), .integer(1))

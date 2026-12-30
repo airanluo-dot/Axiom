@@ -122,6 +122,7 @@ public struct AutomationService: Sendable {
             result["integrationConstant"] = .string("C"); return .object(result)
         case "solve":
             return try .from(engine(a).solve(a.string("expression"), variable: a.string("variable", default: "x"), interval: interval(a)))
+        case "solve.system": return try solveSystem(a)
         case "limit":
             guard let side = MathEngine.LimitSide(rawValue: try a.string("side", default: "both")) else { throw AutomationError.invalidArgument("side must be left, right or both") }
             return try .from(engine(a).limit(a.string("expression"), variable: a.string("variable", default: "x"), approaching: a.number("point"), side: side, tolerance: a.number("tolerance", default: 1e-8)))

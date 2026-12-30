@@ -11,6 +11,7 @@ registry, not an independent list of promised tools. No server account is needed
 axiom --version
 axiom evaluate '1/3 + 1/6'
 axiom solve 'x^2 - 2 = 0'
+axiom request '{"operation":"solve.system","arguments":{"equations":["x+y=1/3","x-y=1/5"],"unknowns":["x","y"]}}'
 axiom request '{"operation":"evaluate","arguments":{"expression":"pi","digits":50}}'
 axiom matrix '{"op":"solve","values":[[1,1],[1,-1]],"rhs":[3,1]}'
 axiom matrix '{"op":"inverse","expression":"matrix([[1/3,0],[0,2/5]])"}'
@@ -71,7 +72,7 @@ and https://modelcontextprotocol.io/specification/2025-11-25/server/tools.
 
 | Family | Operations / required details |
 |---|---|
-| Algebra | evaluate, parse, simplify, expand, factor, differentiate, integrate, solve, limit, series, ode, analyze |
+| Algebra | evaluate, parse, simplify, expand, factor, differentiate, integrate, solve, solve.system, limit, series, ode, analyze |
 | Matrix | matrix: identity, add/subtract/multiply/scale/power, trace, determinant, inverse, transpose, rref, rank, solve, leastSquares, nullspace, eigen/eigenSymmetric, svd, pseudoinverse |
 | Statistics | statistics: summary, quantile, covariance, correlation, spearman, histogram, dotplot, boxplot, z/t/proportion/chi-square inference |
 | Distribution | normal/t/chi-square/uniform/binomial/Poisson/geometric/discrete plus gamma/beta/F/exponential; pdf/pmf/cdf/quantile/probability/sample/summary |
@@ -88,6 +89,15 @@ A sampled interval search cannot establish global completeness. `analyze` report
 necessary structural domain conditions and bounded candidate points, not a
 universal theorem prover. Nonlinear regression and geometric constraints report
 local convergence/residuals. Approximate plot meshes carry sampling limitations.
+
+`solve.system` takes equation strings and canonical unknown names. Structurally
+affine real systems retain rational coefficients when possible, classify the
+whole affine solution set and verify a particular solution in the original
+equations. Variable denominators are not cancelled to make an equation appear
+linear. Nonlinear inputs need one `initial` value per unknown and at least as
+many equations as unknowns. That path reports one local candidate, actual
+residuals and `isComplete:false`; a stationary least-squares point with nonzero
+residual is `undetermined`, never a proof of no solution.
 
 `document.save` requires the original revision UUID to replace an existing file.
 `document.edit` supports append, replace, remove, move, rename, setVariable and

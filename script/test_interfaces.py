@@ -15,6 +15,7 @@ def call(operation, arguments=None):
     return json.loads(output)
 
 assert call('evaluate', {'expression':'1/3+1/6'})['text'] == '1/2'
+assert call('solve.system', {'equations':['x+y=3','x-y=1'],'unknowns':['x','y']})['status'] == 'unique'
 assert call('convert', {'value':180,'from':'deg','to':'rad'})['value'] > 3.14
 high = call('evaluate', {'expression':'sqrt(2)','digits':50})
 assert high['decimal'].startswith('1.4142135623730950488016887242096980785696718753769')
