@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-30 22:13:57 UTC",
+  "implementation": "25bf16ea327dbb3601a0cb70cd17f28f40bf2966",
+  "build": 47,
+  "run": 52850198309,
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52850198309",
+  "portable": {
+    "job": 163605640129,
+    "status": "completed",
+    "conclusion": "success",
+    "XCTest": 717,
+    "SwiftTesting": 49,
+    "solverCases": 8,
+    "derivationCases": 7,
+    "precisionCases": 57,
+    "matrixCases": 16,
+    "momentCases": 30,
+    "formulaBindingCases": 10,
+    "logExcerpts": [
+      "2026-12-30T22:10:59.1728341Z   \"integerReferenceChecks\": 629,",
+      "2026-12-30T22:10:59.1728486Z   \"elementaryReferenceChecks\": 15,",
+      "2026-12-30T22:10:59.1728637Z   \"polynomialReferenceChecks\": 6,",
+      "2026-12-30T22:10:59.1728876Z   \"intervalBoundaryChecks\": 21,",
+      "2026-12-30T22:10:59.1729017Z   \"rationalBinary64Checks\": 34,",
+      "2026-12-30T22:11:53.4887777Z [717/717] Testing AxiomAutomationTests.PlotSeriesIntegrationTests/testSphericalAndCylindricalVariablesUseActualCartesianSamples",
+      "2026-12-30T22:11:53.5477399Z ✔ Test run with 49 tests in 0 suites passed after 0.044 seconds.",
+      "2026-12-30T22:11:59.0605306Z CLI/MCP interoperability passed: linked libraries, precision, 8 solver cases, 7 shared derivations, typed unsupported derivation, documents/sliders, plotting and cancellation. Receipt: artifacts/protocol/InterfaceResults.json",
+      "2026-12-30T22:12:00.0741942Z 57 independent precision cases passed through CLI and MCP; exact values/error codes and text/structured output agree.",
+      "2026-12-30T22:12:00.9708359Z 16 independent matrix cases passed through CLI and MCP; Decimal100 residuals and protocol shapes agree.",
+      "2026-12-30T22:12:01.7906216Z 30 independent distribution moment cases passed through CLI/MCP; nearest binary64 values and genuine omission/zero states agree.",
+      "2026-12-30T22:12:03.0100181Z 10 formula-binding cases passed through actual CLI/MCP; independent values, ASTs and editable LaTeX/MathML round trips agree."
+    ]
+  },
+  "artifact": {
+    "id": 18282745484,
+    "name": "Axiom-core-evidence-25bf16ea327dbb3601a0cb70cd17f28f40bf2966",
+    "bytes": 229225,
+    "digest": "sha256:46df32f6e11ac5443e41e61e4d9aec035fd9190673c737b651535ea0d38eec1e",
+    "expiresAt": "2027-01-13T22:12:03Z",
+    "note": "GitHub-reported archive digest/size; this record does not claim to have downloaded or independently hashed this CI archive. Complete local same-implementation references remain in Build47-Validation.zip."
+  },
+  "native": {
+    "job": 163606790757,
+    "status": "queued",
+    "conclusion": null,
+    "note": "No Build 47 native execution result at this checkpoint; preserve the separate Build 45 executed failures and Build 46 unassigned-runner records."
+  }
+}

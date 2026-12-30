@@ -2,10 +2,14 @@
 
 ## Build 47 formula binding, exact moments and import checkpoint
 
-This implementation follows `68e4ce37793ac4611a960d98408f964575393432` on `main`,
-with canonical numeric build **47** and unchanged unreleased target
-`0.1.0-beta.1`. Its exact implementation commit/CI is recorded after the branch
-checkpoint is created. Verified source fingerprint:
+Implementation `25bf16ea327dbb3601a0cb70cd17f28f40bf2966` follows
+`68e4ce37793ac4611a960d98408f964575393432` on `main`, with canonical numeric
+build **47** and unchanged unreleased target `0.1.0-beta.1`.
+[CI 52850198309](https://github.com/airanluo-dot/Axiom/actions/runs/52850198309)
+portable job `163605640129` passed all 717 XCTest, 49 Swift Testing and actual
+reference suites below; native job `163606790757` is queued. Completed log
+excerpts and artifact provenance are in `Evidence/Build47-CIResults.json`.
+Verified local source fingerprint:
 `f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7`.
 
 | Check | Actual final result |

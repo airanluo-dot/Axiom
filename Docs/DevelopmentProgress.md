@@ -6,12 +6,15 @@
 - Existing branch: `main`; numeric build: **47**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 47**, this checkpoint on `main`, based on
-  `68e4ce37793ac4611a960d98408f964575393432`. Resolve its exact commit with
-  `git log -1 --format='%H %s' -- Sources`; the next evidence checkpoint records
-  that commit and CI run after publication to this branch.
-  Actual local results, executable hashes and the complete validation archive
-  are indexed by `Evidence/Build47-ReferenceResults.json`.
+- Current implementation: **Build 47**,
+  `25bf16ea327dbb3601a0cb70cd17f28f40bf2966`, based on evidence revision
+  `68e4ce37793ac4611a960d98408f964575393432` on `main`.
+  [CI 52850198309](https://github.com/airanluo-dot/Axiom/actions/runs/52850198309)
+  portable job `163605640129` passed 717 XCTest +49 Swift Testing and every
+  actual executable reference suite. Native job `163606790757` is queued.
+  The completed CI log was inspected; `Evidence/Build47-CIResults.json` preserves
+  its result/selected original lines. Actual local results, executable hashes and
+  the complete validation archive are indexed by `Evidence/Build47-ReferenceResults.json`.
 - Previous implementation: **Build 46**,
   `8d4852983365914b7a448392412654f7dea841c8`.
   [CI 52843701971](https://github.com/airanluo-dot/Axiom/actions/runs/52843701971)
@@ -318,8 +321,8 @@ The earlier native recognition/rendering fixtures are also preserved in
 
 ## Native/remaining blockers
 
-- Run the Build 47 ARM64/macOS 27 CI after this implementation commit. Build 46
-  twice received no native runner and never executed. Confirm App Intents metadata,
+- Inspect Build 47 CI 52850198309, native job 163606790757, currently queued.
+  Build 46 twice received no native runner and never executed. Confirm App Intents metadata,
   geometry and formula UI compilation, actual native tests, relocation and launch.
   Static source review is not SDK type-checking, linking or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
