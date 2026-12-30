@@ -2,11 +2,14 @@ import Foundation
 import AxiomVersion
 
 /// MCP 2025-11-25 JSON-RPC lifecycle on newline-delimited stdio.
-public struct MCPConnection: Sendable {
+/// Lifecycle state is accessed only by route(), under its lock. Tool execution
+/// happens after releasing that lock, including asynchronous native operations.
+public final class MCPConnection: @unchecked Sendable {
     public static let protocolVersion = "2025-11-25"
     private var initialized = false
     private var ready = false
     private let service: AutomationService
+    private let lifecycleLock = NSLock()
     public init(service: AutomationService = .init(sessions: WorkspaceSessionRegistry())) { self.service = service }
 
     private enum Route {
@@ -14,7 +17,7 @@ public struct MCPConnection: Sendable {
         case tool(JSONValue, AutomationRequest)
     }
 
-    public mutating func handle(_ request: JSONValue) -> JSONValue? {
+    public func handle(_ request: JSONValue) -> JSONValue? {
         switch route(request) {
         case .immediate(let response): return response
         case .tool(let id, let operation):
@@ -24,7 +27,7 @@ public struct MCPConnection: Sendable {
     }
 
     /// Stdio and native callers share this path, including asynchronous OS recognition.
-    public mutating func handleAsync(_ request: JSONValue) async -> JSONValue? {
+    public func handleAsync(_ request: JSONValue) async -> JSONValue? {
         switch route(request) {
         case .immediate(let response): return response
         case .tool(let id, let operation):
@@ -33,7 +36,9 @@ public struct MCPConnection: Sendable {
         }
     }
 
-    private mutating func route(_ request: JSONValue) -> Route {
+    private func route(_ request: JSONValue) -> Route {
+        lifecycleLock.lock()
+        defer { lifecycleLock.unlock() }
         let id = request.objectValue?["id"]
         guard let object = request.objectValue, object["jsonrpc"]?.stringValue == "2.0", let method = object["method"]?.stringValue else {
             return .immediate(Self.error(id: id ?? .null, code: -32600, message: "Invalid JSON-RPC request"))
