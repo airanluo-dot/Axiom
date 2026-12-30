@@ -12,6 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / 'Docs/ValidationCases/HighPrecisionCancellation.json'
 
 
+def git_metadata(*arguments):
+    # Actions container steps may have a different UID from checkout. Trust
+    # only this explicitly selected repository for these read-only queries;
+    # do not change a global configuration or disable ownership checks elsewhere.
+    return subprocess.check_output(['git', '-c', 'safe.directory='+str(ROOT), *arguments],
+                                   cwd=ROOT, text=True)
+
+
 def check(case, output, error):
     if 'expectedDecimal' in case:
         return error is None and output.get('decimal') == case['expectedDecimal'] and output.get('digits') == case['digits']
@@ -75,9 +83,9 @@ def main():
         })
     failed = [result['id'] for result in results if not result['cliPassed'] or not result['mcpPassed']]
     receipt = {
-        'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+        'sourceCommit': git_metadata('rev-parse', 'HEAD').strip(),
         'sourceFingerprint': fingerprint,
-        'worktreeChanges': subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True).splitlines(),
+        'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
         'version': json.loads(subprocess.check_output([str(binary/'axiom'), '--version'], text=True)),
         'fixture': str(FIXTURE.relative_to(ROOT)),
         'fixtureSHA256': hashlib.sha256(FIXTURE.read_bytes()).hexdigest(), 'caseCount': len(cases),

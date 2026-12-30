@@ -20,6 +20,8 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   bounds; preserved exact boundary/domain semantics and corrected all 40 recorded
   independent precision cases through CLI and MCP. Prevented an upstream
   SymEngine zero-exponent loop at the validated native adapter boundary.
+- Added checksum-locked official native-library mirrors and actual source URL
+  receipts; corrected read-only evidence collection in container-owned checkouts.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

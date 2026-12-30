@@ -17,6 +17,13 @@ or external recognition service.
   Swift Testing run had 19 passes and two real-image failures. The failing cases
   were `nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance` and
   `nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence`.
+- [Build 41 native job](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412/job/163524624586)
+  identified an ARM64 runner and Xcode 27.1, then failed before Swift compilation:
+  downloading the pinned `gmp-6.3.0.tar.xz` from `gmplib.org` timed out on four
+  connection attempts (`curl` exit 28). Native tests, CLI interoperability,
+  distribution and app launch were skipped. This run supplies no new OCR,
+  SceneKit or formula-rendering result; the source-download failure must be
+  resolved before those tests can execute.
 
 Both PNG cases failed during execution of Apple's accurate recognizer. The
 modern Swift API supplied this actual error:

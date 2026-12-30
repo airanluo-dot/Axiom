@@ -36,6 +36,44 @@ def compiler_identity(command):
             "version": subprocess.check_output(arguments + ["--version"], text=True).strip()}
 
 
+def download_archive(library, archive):
+    """Try the locked HTTPS locations; only a matching digest enters the cache."""
+    temporary = archive.with_suffix(archive.suffix + ".partial")
+    attempts = []
+    for url in [library["source"], *library.get("mirrors", [])]:
+        temporary.unlink(missing_ok=True)
+        print("Downloading " + library["archive"] + " from " + url, flush=True)
+        try:
+            result = subprocess.run([
+                "curl", "--fail", "--location", "--silent", "--show-error",
+                "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "5",
+                "--connect-timeout", "10", "--max-time", "90", "--retry", "0",
+                "--output", str(temporary), "--write-out", "%{url_effective}", url,
+            ], capture_output=True, text=True, timeout=100)
+        except subprocess.TimeoutExpired:
+            temporary.unlink(missing_ok=True)
+            attempts.append({"url": url, "result": "process-timeout", "seconds": 100})
+            print("Download exceeded the process time limit; trying the next locked source.", file=sys.stderr)
+            continue
+        if result.returncode != 0:
+            temporary.unlink(missing_ok=True)
+            detail = result.stderr.strip()[-2000:]
+            attempts.append({"url": url, "result": "transfer-failed", "exitCode": result.returncode, "detail": detail})
+            print("Download failed (curl " + str(result.returncode) + "): " + detail, file=sys.stderr)
+            continue
+        actual_hash = digest(temporary)
+        if actual_hash != library["sha256"]:
+            temporary.unlink(missing_ok=True)
+            # A checksum mismatch is not treated as an availability problem.
+            raise SystemExit("Source checksum mismatch at " + url + ": expected "
+                             + library["sha256"] + ", received " + actual_hash)
+        temporary.replace(archive)
+        attempts.append({"url": url, "result": "verified", "effectiveURL": result.stdout.strip()})
+        return {"archive": library["archive"], "sha256": actual_hash, "kind": "download",
+                "selectedURL": url, "effectiveURL": result.stdout.strip(), "attempts": attempts}
+    raise SystemExit("All locked HTTPS sources failed for " + library["archive"] + ": " + json.dumps(attempts))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-cache", type=pathlib.Path, help="Directory containing the exact locked source archives")
@@ -91,19 +129,23 @@ def main():
     # These are generated dependency directories, never user source files.
     shutil.rmtree(PREFIX / "build")
     (PREFIX / "build").mkdir()
+    acquisitions = []
     for library in libraries:
         name = library["name"]
         archive = PREFIX / "cache" / library["archive"]
+        acquisition = {"archive": library["archive"], "sha256": library["sha256"],
+                       "kind": "existing-cache", "path": str(archive), "selectedURL": None}
         if not archive.exists() and options.source_cache:
             cached = options.source_cache / library["archive"]
             if cached.exists():
                 shutil.copyfile(cached, archive)
+                acquisition = {"archive": library["archive"], "sha256": library["sha256"],
+                               "kind": "provided-source-cache", "path": str(cached.resolve()), "selectedURL": None}
         if not archive.exists():
-            temporary = archive.with_suffix(archive.suffix + ".partial")
-            run(["curl", "--fail", "--location", "--retry", "3", "--output", temporary, library["source"]])
-            temporary.replace(archive)
+            acquisition = download_archive(library, archive)
         if digest(archive) != library["sha256"]:
             raise SystemExit("Source checksum mismatch: " + library["archive"])
+        acquisitions.append(acquisition)
         source = PREFIX / "src" / (name + "-" + library["version"])
         if source.exists():
             shutil.rmtree(source)
@@ -111,7 +153,8 @@ def main():
         build = PREFIX / "build" / name
         build.mkdir(exist_ok=True)
         log = PREFIX / "logs" / (name + ".log")
-        log.write_text("Locked source: " + library["source"] + "\nSHA256: " + library["sha256"] + "\n")
+        log.write_text("Locked source: " + library["source"] + "\nSHA256: " + library["sha256"]
+                       + "\nSource acquisition: " + json.dumps(acquisition) + "\n")
         print("Building " + name + " " + library["version"] + " (" + str(log) + ")", flush=True)
         if name in ("gmp", "mpfr"):
             arguments = [source / "configure", "--prefix=" + str(PREFIX), "--enable-shared", "--disable-static", "--with-pic"]
@@ -143,7 +186,7 @@ def main():
         for path in sorted((PREFIX / folder).rglob("*")):
             if path.is_file() and not path.is_symlink() and (folder == "include" or ".so" in path.name or path.suffix in (".a", ".dylib")):
                 artifacts.append({"path": str(path.relative_to(PREFIX)), "sha256": digest(path)})
-    receipt = {"identity": identity, "prefix": str(PREFIX), "sources": libraries,
+    receipt = {"identity": identity, "prefix": str(PREFIX), "sources": libraries, "sourceAcquisition": acquisitions,
                "upstreamTests": {library["name"]: ("not-run (BUILD_TESTS=OFF)" if library["name"] == "symengine" else "passed" if options.check else "not-run") for library in libraries},
                "artifacts": artifacts}
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")

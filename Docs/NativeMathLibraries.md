@@ -152,6 +152,44 @@ are shared libraries. SymEngine is a position-independent static library linked
 to those exact GMP/MPFR builds, with its thread-safe reference counting enabled.
 No system-installed version is intentionally substituted.
 
+GMP and MPFR each have an explicitly locked GNU HTTPS mirror. Both projects
+identify the GNU FTP server as an official download location on their project
+sites. Each transfer has a 10-second connection limit, a 90-second transfer limit
+and a 100-second process limit. On a transfer failure the script tries the next
+locked location; HTTPS certificate verification and HTTPS-only redirects remain
+enabled. The archive enters the cache only after its unchanged locked SHA256
+matches. A checksum mismatch stops the build rather than being treated as an
+availability failure. The receipt's `sourceAcquisition` records the selected and
+effective URL and failed attempts; pre-existing or provided archives are marked
+as cache inputs without inventing a download URL.
+
+This was added after Build 41's actual macOS CI
+[`52825307412`](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412)
+confirmed Apple Silicon / Xcode 27.1 but timed out contacting the GMP primary
+source before Swift compilation began. Actual downloads from the GNU mirrors
+matched both original hashes. A real HTTP failure exercised fallback, and a
+deliberately incorrect expected hash was rejected without a cache entry or a
+remaining partial download. The source acquisition evidence is in
+[`Evidence/NativeSourceMirrorReview.json`](Evidence/NativeSourceMirrorReview.json).
+The mirror check does not claim that the subsequent native compilation passed.
+
+The production downloader can be verified without rebuilding the native libraries:
+
+```bash
+python3 - <<'PY'
+import importlib.util, json, pathlib, tempfile
+root = pathlib.Path.cwd()
+spec = importlib.util.spec_from_file_location("native_build", root / "script/build_native_math.py")
+build = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build)
+for locked in json.loads((root / "ThirdParty/native-math.lock.json").read_text())["libraries"]:
+    for mirror in locked.get("mirrors", []):
+        source = dict(locked, source=mirror, mirrors=[])
+        with tempfile.TemporaryDirectory() as directory:
+            print(json.dumps(build.download_archive(source, pathlib.Path(directory) / source["archive"])))
+PY
+```
+
 The build receipt records source hashes, actual artifact hashes and paths,
 architecture, deployment target, compiler paths/versions, macOS SDK version and
 the build-script hash. Cache reuse checks those fields and artifact contents.
@@ -206,14 +244,18 @@ commit/build association; generated local evidence alone is not release approval
 ## Primary sources reviewed
 
 - [GMP 6.3.0 project, download and license](https://gmplib.org/)
+- [GNU GMP source mirror](https://ftp.gnu.org/gnu/gmp/)
 - [GMP 6.3.0 manual](https://gmplib.org/manual/)
 - [MPFR 4.2.2 release](https://www.mpfr.org/mpfr-4.2.2/)
+- [MPFR project and its official GNU download link](https://www.mpfr.org/)
+- [GNU MPFR source mirror](https://ftp.gnu.org/gnu/mpfr/)
 - [MPFR 4.2.2 manual and rounding contract](https://www.mpfr.org/mpfr-4.2.2/mpfr.html)
 - [SymEngine project and build options](https://github.com/symengine/symengine)
 - [SymEngine 0.16.1 exact source archive](https://codeload.github.com/symengine/symengine/tar.gz/refs/tags/v0.16.1)
 - [SymEngine C++ solver API](https://symengine.org/symengine/solve_8h_source.html)
 - [FLINT introduction, Arb merge and licensing](https://flintlib.org/doc/guide/getting-started/introduction.html)
 - [FLINT release history](https://flintlib.org/doc/history/flint3/index.html)
+- [curl transfer and connection timeout semantics](https://curl.se/docs/manpage.html)
 
 The dependency lock pins the source actually built; these links are supporting
 documentation, not a request to fetch or upgrade a floating latest version.

@@ -3,16 +3,21 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **42**, exclusively sourced from
+- Existing branch: `main`; numeric build: **43**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 42**, the source checkpoint containing this
+- Current implementation: **Build 43**, the source checkpoint containing this
   record. Resolve its exact commit with `git log -1 --format=%H -- Sources`.
-  Parent checkpoint: `be2a8e079dba32c441f6a235ea78ac23cfa5be9f`; preceding
-  implementation: `51a4b30bfd8ae28340aba49ecb0d801c6aaef297` (Build 41).
-  [Build 41 CI 52825307412](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412):
-  portable job `163521055677` passed; native job `163524624586` has started.
-  Build 42 CI must be recorded after this source is pushed.
+  Parent / preceding mathematical implementation: Build 42
+  `fb7c5be73549d0eba8bec3501849e21e3fd0a34e`.
+  [Build 42 CI 52828171458](https://github.com/airanluo-dot/Axiom/actions/runs/52828171458)
+  passed 631 XCTest, 49 Swift Testing and the original executable interfaces,
+  then failed to collect Git metadata in the new precision evidence script
+  because the container UID differed from the checkout owner. Native was skipped.
+  [Build 41 CI 52825307412](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412)
+  passed portable checks; its native dependency download timed out before Swift
+  compilation. See the exact platform/log record in `Verification-2026-12-31.md`.
+  Build 43 CI must be recorded after this source is pushed.
 - The implementation checkpoint containing this file adds the native dependency
   integration and repairs below. Resolve current source with
   `git log -1 --format='%H %s'` and the latest implementation revision with
@@ -97,9 +102,24 @@ are in `Evidence/NativeArithmeticIndependentReview.json`.
 These fixes close the recorded counterexamples, not the entire mathematical or
 native acceptance scope. SCI-007 therefore remains partial and acceptance pending.
 
+## Build 43 build-environment corrections
+
+GMP/MPFR archives now have GNU official HTTPS mirrors with unchanged versions
+and SHA256. Real mirror downloads matched the locks; a real HTTP failure fell
+through to the next locked source, and an intentionally wrong checksum was
+rejected before caching. Each attempt has finite connection/transfer/process
+timeouts; the receipt records the actual selected/effective URL and failed
+attempts. Existing cache provenance is explicitly unknown. See
+`Evidence/NativeSourceMirrorReview.json`.
+
+The precision evidence script now supplies only this selected repository as a
+trusted path for its read-only Git metadata commands. It does not edit global
+Git configuration or weaken trust for other directories. The source fingerprint,
+fixture hash and exact result checks remain mandatory.
+
 ## Native/remaining blockers
 
-- Run and inspect the Build 41 ARM64/macOS 27 workflow. Syntax-only parsing is
+- Run and inspect the Build 43 ARM64/macOS 27 workflow. Syntax-only parsing is
   not SDK type-checking, linking, resource loading or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
   architectures, SwiftMath bundles, moved-app execution and real signing state.

@@ -1,6 +1,23 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
-## Build 42 current validation
+## Build 43 environment correction
+
+Build 42 CI (`52828171458`, portable job `163530784513`) passed all 631 XCTest,
+49 Swift Testing and original executable-interface checks. The newly added
+precision script then hit Git's checkout ownership check while collecting
+`rev-parse HEAD` metadata; it exited 128 and its native job was skipped. This was
+an evidence-collection failure, not a failed numerical assertion. Build 43 scopes
+Git trust to the exact selected checkout for those read-only metadata calls;
+global Git configuration and other directories remain unchanged.
+The correction was locally checked using Git's `GIT_TEST_ASSUME_DIFFERENT_OWNER=1`: an ordinary metadata query failed with the same ownership diagnostic, while both source/status queries succeeded with the explicit selected-path trust.
+
+Build 43 also addresses the Build 41 native source-download failure recorded
+below. GNU official HTTPS mirror archives were downloaded and matched the
+unchanged GMP/MPFR hashes. Real transfer failure/fallback and checksum-rejection
+results are in `Evidence/NativeSourceMirrorReview.json`. This does not establish
+that the subsequent macOS build passes; its actual result remains to be collected.
+
+## Build 42 mathematical validation
 
 Source: the Build 42 checkpoint on the existing `main`, parent
 `be2a8e079dba32c441f6a235ea78ac23cfa5be9f`. Resolve the exact implementation
@@ -129,3 +146,48 @@ Physical macOS 27 trackpad/IME/VoiceOver, autosave/external editing, OCR accurac
 Shortcuts discovery, offline use and performance are still unaccepted. All 358
 coverage requirements remain in the same first-Beta scope. No release/tag or
 accepted installation package was created by this checkpoint.
+
+## Build 41 native result: source download blocked before compilation
+
+The completed result supersedes the earlier pending status in this record.
+[Workflow 52825307412, native job 163524624586](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412/job/163524624586)
+ran source `51a4b30bfd8ae28340aba49ecb0d801c6aaef297` and concluded **failure**
+on 2026-12-31 at approximately 03:55 Asia/Shanghai. The decoded job log records:
+
+| Environment field | Actual reported value |
+| --- | --- |
+| Architecture | `arm64` |
+| Operating system | macOS `27.0.1`, build `26A434` |
+| Runner image | `xcode-27-arm64`, version `20261216.0451.1` |
+| Xcode | `27.1`, build `27A9275` |
+| macOS SDK | `27.0` |
+| Swift | Apple Swift `6.4`, `swiftlang-6.4.0.34.1`, `clang-2100.3.34.1` |
+| Swift driver / target | `1.168.6` / `arm64-apple-macosx27.0.0` |
+
+Version/schema checks passed, including verification of the 39 pinned SwiftMath
+source/resource files. The native-math cache was absent. The environment step
+then attempted to download the pinned GMP 6.3.0 archive from
+`https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz`; all four connection attempts
+timed out. Selected exact error lines, with their original UTC timestamps:
+
+```text
+2026-12-30T19:51:18.4255230Z curl: (28) Failed to connect to gmplib.org port 443 after 75016 ms: Couldn't connect to server
+2026-12-30T19:52:34.5164410Z curl: (28) Failed to connect to gmplib.org port 443 after 75009 ms: Couldn't connect to server
+2026-12-30T19:53:51.5650300Z curl: (28) Failed to connect to gmplib.org port 443 after 75008 ms: Couldn't connect to server
+2026-12-30T19:55:10.6307220Z curl: (28) Failed to connect to gmplib.org port 443 after 75014 ms: Couldn't connect to server
+```
+
+`script/build_native_math.py:103` propagated `subprocess.CalledProcessError`
+from `curl --fail --location --retry 3 ...` with exit code 28; the environment
+step exited 1. No archive bytes were successfully obtained by those attempts.
+The later native arithmetic reference script, Swift test compilation/execution,
+CLI/MCP, distribution and app launch did not run. Artifact upload reported that
+none of its requested native evidence files existed, so it uploaded no native
+artifact.
+
+This failure does not establish a SceneKit, Inspector, SwiftMath or OCR result.
+It requires a reliable pinned-source download path, bounded connection/transfer
+timeouts and unchanged SHA256 verification before a subsequent ARM64 run can
+reach those native tests. Existing source/UI tests and acceptance thresholds
+remain unchanged; the shared portable Build 41 success remains valid evidence
+only for the modules that actually ran there.

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual HTTPS source downloads and downloader failure handling; no native compilation is implied.",
+  "sourceCommit": "fb7c5be73549d0eba8bec3501849e21e3fd0a34e",
+  "buildScriptSHA256": "8a8dccdb06ce21f02b11cd93d2ab462f2ab199d165bcdf77c62008f10164bc1d",
+  "lockSHA256": "fc578903a0d46a9595635eb4e55851a3f1bde5e698ff9e4cbee78564dd9301b6",
+  "tlsVerification": true,
+  "connectTimeoutSeconds": 10,
+  "transferTimeoutSeconds": 90,
+  "processTimeoutSeconds": 100,
+  "results": [
+    {
+      "library": "gmp",
+      "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+      "bytes": 2094196,
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "result": "downloaded-and-verified"
+    },
+    {
+      "library": "mpfr",
+      "url": "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz",
+      "bytes": 1505596,
+      "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+      "result": "downloaded-and-verified"
+    },
+    {
+      "check": "actual-HTTP-failure-fallback",
+      "receipt": {
+        "archive": "gmp-6.3.0.tar.xz",
+        "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+        "kind": "download",
+        "selectedURL": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+        "effectiveURL": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+        "attempts": [
+          {
+            "url": "https://ftp.gnu.org/gnu/gmp/axiom-missing-source-probe.tar.xz",
+            "result": "transfer-failed",
+            "exitCode": 22,
+            "detail": "curl: (22) The requested URL returned error: 404"
+          },
+          {
+            "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+            "result": "verified",
+            "effectiveURL": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz"
+          }
+        ]
+      },
+      "result": "passed"
+    },
+    {
+      "check": "wrong-expected-hash-rejected-before-cache",
+      "source": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+      "result": "passed"
+    }
+  ],
+  "result": "passed"
+}
