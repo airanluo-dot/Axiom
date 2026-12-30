@@ -194,13 +194,13 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
         case .unary(_, let child): return child.symbols
         case .binary(_, let left, let right): return left.symbols.union(right.symbols)
         case .call(let name, let arguments):
-            if name == "with", arguments.count >= 3, arguments.count % 2 == 1 {
+            if name == "with" || name == "for", arguments.count >= 3, arguments.count % 2 == 1 {
                 var result = arguments[0].symbols
                 for index in stride(from: 1, to: arguments.count, by: 2) { if case .symbol(let variable) = arguments[index] { result.remove(MathEngine.canonicalIdentifier(variable)) } }
                 for index in stride(from: 2, to: arguments.count, by: 2) { result.formUnion(arguments[index].symbols) }
                 return result
             }
-            if ["sum", "product", "sequence"].contains(name), arguments.count >= 4, case .symbol(let variable) = arguments[1] {
+            if ["sum", "product", "sequence", "integral"].contains(name), arguments.count >= 4, case .symbol(let variable) = arguments[1] {
                 var result = arguments[0].symbols; result.remove(MathEngine.canonicalIdentifier(variable))
                 for argument in arguments.dropFirst(2) { result.formUnion(argument.symbols) }
                 return result

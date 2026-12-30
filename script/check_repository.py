@@ -5,8 +5,10 @@ import re
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from version import ROOT, version
+from sync_schemas import synchronize
 
 v = version()
+synchronize(check=True)
 required = ['Package.swift', 'AGENTS.md', 'Schema/workspace.schema.json', 'Schema/function-plugin.schema.json', 'Docs/ProductRequirements.md', 'Docs/Coverage.json', 'Docs/AgentAPI.md', 'Docs/Acceptance.md']
 for name in required:
     if not (ROOT / name).is_file(): raise SystemExit('Required project file missing: ' + name)

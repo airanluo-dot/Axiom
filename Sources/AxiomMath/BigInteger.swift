@@ -181,9 +181,11 @@ public struct BigInteger: Sendable, Hashable, Comparable, Codable, CustomStringC
         return x
     }
     public func power(_ exponent: Int) throws -> BigInteger {
+        try Task.checkCancellation()
         guard exponent >= 0, exponent <= 100_000 else { throw MathError.resourceLimit("Integer exponent must be in 0...100000") }
         var n = exponent; var base = self; var result = BigInteger.one
         while n > 0 {
+            try Task.checkCancellation()
             if n & 1 == 1 { result = result * base }
             n /= 2
             if n > 0 { base = base * base }
@@ -194,10 +196,12 @@ public struct BigInteger: Sendable, Hashable, Comparable, Codable, CustomStringC
         return result
     }
     public func squareRoot() throws -> (root: BigInteger, remainder: BigInteger) {
+        try Task.checkCancellation()
         guard !isNegative else { throw MathError.domain("Integer square root requires a nonnegative integer") }
         if self < BigInteger(2) { return (self, .zero) }
         var x = try BigInteger(10).power((decimalDigitCount + 1) / 2)
         while true {
+            try Task.checkCancellation()
             let division = try quotientAndRemainder(dividingBy: x).quotient
             let next = try (x + division).quotientAndRemainder(dividingBy: BigInteger(2)).quotient
             if next >= x { return (x, self - x * x) }

@@ -19,14 +19,16 @@ extension MathEngine {
     /// must agree at every requested decimal place. This is a numerical
     /// stability check, not a certified interval error bound.
     public func highPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:], definitions: [String: String] = [:]) throws -> HighPrecisionResult {
+        try Task.checkCancellation()
         guard (1...256).contains(digits) else { throw MathError.domain("High-precision decimal places must be in 1...256") }
         let expression = try parse(source)
         let exactBindings = try Self.canonicalBindings(bindings).mapValues { try Rational(decimal: $0) }
         let definitionSources = Self.canonicalBindings(definitions)
         var workingDigits = digits + 32, previousDecimal: String?
         for _ in 0..<12 {
+            try Task.checkCancellation()
             guard workingDigits <= 12_000 else { throw MathError.resourceLimit("The requested absolute decimal accuracy requires more than 12000 working places") }
-            let evaluator = DecimalEvaluator(engine: self, digits: digits, workingDigits: workingDigits)
+            let evaluator = try DecimalEvaluator(engine: self, digits: digits, workingDigits: workingDigits)
             let raw: BigInteger
             do {
                 var local: [String: BigInteger] = [:]
@@ -35,6 +37,7 @@ extension MathEngine {
                 evaluator.definitionSources = definitionSources
                 raw = try evaluator.arithmetic.observe(evaluator.evaluate(expression, variables: local, depth: 0))
             } catch {
+                if error is CancellationError { throw error }
                 // A rounded-away intermediate can create a spurious domain
                 // error. Retry only when an observed magnitude establishes
                 // that the current precision was insufficient.
@@ -69,9 +72,10 @@ private final class DecimalArithmetic {
     let scale: BigInteger
     let requestedDigits: Int
     private(set) var requiredWorkingDigits: Int
-    init(digits: Int, requestedDigits: Int) {
+    private var operations = 0
+    init(digits: Int, requestedDigits: Int) throws {
         self.digits = digits; self.requestedDigits = requestedDigits
-        self.scale = try! BigInteger(10).power(digits)
+        self.scale = try BigInteger(10).power(digits)
         self.requiredWorkingDigits = requestedDigits + 24
     }
     var one: BigInteger { scale }
@@ -87,6 +91,8 @@ private final class DecimalArithmetic {
         return value
     }
     func quotient(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger {
+        operations += 1
+        if operations == 1 || operations & 63 == 0 { try Task.checkCancellation() }
         let division = try a.quotientAndRemainder(dividingBy: b)
         if division.remainder.magnitude * BigInteger(2) >= b.magnitude {
             return division.quotient + BigInteger(a.isNegative != b.isNegative ? -1 : 1)
@@ -207,9 +213,9 @@ private final class DecimalEvaluator {
     var definitions: [String: MathExpression] = [:]
     var resolvedDefinitions: [String: BigInteger] = [:]
     var resolvingDefinitions = Set<String>()
-    init(engine: MathEngine, digits: Int, workingDigits: Int) {
+    init(engine: MathEngine, digits: Int, workingDigits: Int) throws {
         self.engine = engine; self.constants = MathEngine.canonicalBindings(engine.constants)
-        requestedDigits = digits; arithmetic = DecimalArithmetic(digits: workingDigits, requestedDigits: digits)
+        requestedDigits = digits; arithmetic = try DecimalArithmetic(digits: workingDigits, requestedDigits: digits)
     }
     func pi() throws -> BigInteger {
         if let cachedPi { return cachedPi }
@@ -236,6 +242,7 @@ private final class DecimalEvaluator {
     }
     func evaluate(_ expression: MathExpression, variables: [String: BigInteger], depth: Int) throws -> BigInteger {
         steps += 1
+        if steps == 1 || steps & 255 == 0 { try Task.checkCancellation() }
         guard steps <= 100_000, depth <= 128 else { throw MathError.resourceLimit("High-precision evaluation exceeded its work budget") }
         switch expression {
         case .number(let rational): return try arithmetic.from(rational)
@@ -270,7 +277,7 @@ private final class DecimalEvaluator {
                 let division = try x.quotientAndRemainder(dividingBy: arithmetic.scale)
                 guard division.remainder.isZero, let n = division.quotient.int64Value, n >= 0, n <= 10_000 else { throw MathError.domain("Decimal factorial needs an integer in 0...10000") }
                 var result = BigInteger.one
-                if n >= 2 { for i in 2...n { result = result * BigInteger(i) } }
+                if n >= 2 { for i in 2...n { if i & 255 == 0 { try Task.checkCancellation() }; result = result * BigInteger(i) } }
                 return result * arithmetic.scale
             default: throw MathError.unsupported("Unsupported high-precision unary operation")
             }

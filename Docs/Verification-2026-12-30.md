@@ -24,6 +24,27 @@ Build 12 renames the SwiftPM app product to `AxiomApp`, eliminating its
 case-insensitive name collision with `axiom`. The actual Xcode app remains
 `Axiom.app`. Its native result must be recorded after the run finishes.
 
+## Build 14
+
+- Commit: [`e09a8301dafa059ab4b55e7be4cc966ae597817d`](https://github.com/airanluo-dot/Axiom/commit/e09a8301dafa059ab4b55e7be4cc966ae597817d).
+- [Workflow run 52774251862](https://github.com/airanluo-dot/Axiom/actions/runs/52774251862).
+- Portable job 163346584557: **passed**, 163 XCTest cases and 5 Swift Testing
+  cases. This includes exact typed matrices and system classification, structured
+  values in professional precision mode, extension hosts, table-name conflicts,
+  note tokenization, arithmetic boundary corrections and elementary derivatives.
+- The actual CLI/MCP harness passed, including equation-system invocation and
+  cancellation of a running mesh request while a ping remains responsive.
+- [Portable xUnit artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52774251862/artifacts/18250856487)
+  has the workflow's 14-day retention.
+- This run did not yet establish native rendering, native recognition, packaging
+  or physical UI acceptance. Build 15's later changes are not covered by it.
+
+Build 13 compiled its shared additions but failed three assertions in one
+rounding test: the expected fractions accidentally represented the unrounded
+inputs. The returned values were 1.01, -1.01 and 2.68, which matched the intended
+two-decimal rounding convention. Build 14 corrected the fixtures and reran the
+complete shared suite; the calculation implementation was unchanged.
+
 ## Meaning of partial coverage evidence
 
 `Coverage.json` may mark `automatedVerification: partial_pass` where the above

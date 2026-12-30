@@ -48,15 +48,23 @@ enum BuiltinFunctions {
         return max(-1, min(1, cross / sqrt(aa) / sqrt(bb)))
     }
     static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions, matrixBackend: MatrixBackend? = nil) throws -> MathValue {
+        try Task.checkCancellation()
         let name = originalName.lowercased()
         if MatrixBuiltins.names.contains(name) { return try MatrixBuiltins.apply(name, values, backend: matrixBackend) }
+        if ListOperations.names.contains(name) { return try ListOperations.apply(name, values) }
         if name.hasPrefix("log_"), let base = Double(name.dropFirst(4)) {
             try arity(name, values, 1...1)
             return try apply("log", [values[0], .real(base)], options: options)
         }
         let scalarNames: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot", "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh", "sqrt", "cbrt", "exp", "ln", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "trunc", "factorial", "real", "imag", "imaginary", "conj", "arg", "degrees", "radians", "erf", "gamma", "lgamma"]
-        if scalarNames.contains(name), values.count == 1, case .list(let list) = values[0] {
-            return .list(try list.map { try checked(apply(originalName, [$0], options: options)) })
+        let scalarBinary: Set<String> = ["atan2", "hypot", "mod", "remainder", "root", "nthroot", "ncr", "npr", "complex", "polar"]
+        let scalarFunction = scalarNames.contains(name) || scalarBinary.contains(name) || ["round", "log", "clamp"].contains(name)
+        if scalarFunction {
+            let expected = scalarNames.contains(name) ? 1...1 : (scalarBinary.contains(name) ? 2...2 : (name == "clamp" ? 3...3 : 1...2))
+            try arity(name, values, expected)
+            if values.contains(where: { $0.listValue != nil }) {
+                return try broadcastArguments(values) { try apply(originalName, $0, options: options, matrixBackend: matrixBackend) }
+            }
         }
         switch name {
         case "sum", "total", "product", "mean", "count", "length", "median", "min", "max", "stdev", "stdevp", "variance", "var", "varp", "mad":
@@ -108,18 +116,6 @@ enum BuiltinFunctions {
             let keys = try (values.count == 2 ? values[1].requireList() : list).map { try $0.requireReal() }
             guard keys.count == list.count else { throw MathError.dimensionMismatch("Sort keys must match the list length") }
             return .list(list.indices.sorted { keys[$0] == keys[$1] ? $0 < $1 : keys[$0] < keys[$1] }.map { list[$0] })
-        case "repeat":
-            try arity(name, values, 2...2); let count = try integer(values[1])
-            guard (0...100_000).contains(count) else { throw MathError.resourceLimit("Repeat count must be in 0...100000") }
-            return .list(Array(repeating: values[0], count: count))
-        case "range":
-            try arity(name, values, 2...3); let first = try values[0].requireReal(), last = try values[1].requireReal()
-            let step = values.count == 3 ? try values[2].requireReal() : 1
-            guard step != 0 else { throw MathError.domain("Range step cannot be zero") }
-            let size = (last - first) / step
-            if size < 0 { return .list([]) }
-            guard size.isFinite, size < 100_000 else { throw MathError.resourceLimit("Range exceeds 100000 elements") }
-            return .list(try (0...Int(floor(size))).map { try arithmetic("+", values[0], arithmetic("*", values.count == 3 ? values[2] : .integer(1), .integer(Int64($0)))) })
         case "at":
             try arity(name, values, 2...2); let list = try values[0].requireList()
             if case .list(let indices) = values[1] {
@@ -135,7 +131,8 @@ enum BuiltinFunctions {
             let items = flattened(values); guard !items.isEmpty else { throw MathError.domain("\(name) requires integers") }
             let integers = try items.map(exactInteger)
             var result = name == "gcd" ? BigInteger.zero : BigInteger.one
-            for integer in integers {
+            for (index, integer) in integers.enumerated() {
+                if index & 255 == 0 { try Task.checkCancellation() }
                 if name == "gcd" { result = BigInteger.gcd(result, integer) }
                 else if result.isZero || integer.isZero { result = .zero }
                 else { result = try (result.magnitude * integer.magnitude).quotientAndRemainder(dividingBy: BigInteger.gcd(result, integer)).quotient }
@@ -148,7 +145,7 @@ enum BuiltinFunctions {
             let n = try integer(values[0])
             guard (0...10_000).contains(n) else { throw MathError.domain("Integer factorial requires n in 0...10000") }
             var result = BigInteger.one
-            if n >= 2 { for index in 2...n { result = result * BigInteger(Int64(index)) } }
+            if n >= 2 { for index in 2...n { if index & 255 == 0 { try Task.checkCancellation() }; result = result * BigInteger(Int64(index)) } }
             return .exact(Rational(result))
         case "ncr", "npr":
             try arity(name, values, 2...2); let n = try integer(values[0]), r = try integer(values[1])
@@ -158,6 +155,7 @@ enum BuiltinFunctions {
             var result = BigInteger.one
             if count > 0 {
                 for index in 1...count {
+                    if index & 127 == 0 { try Task.checkCancellation() }
                     result = result * BigInteger(Int64(n - index + 1))
                     if name == "ncr" { result = try result.quotientAndRemainder(dividingBy: BigInteger(Int64(index))).quotient }
                     guard result.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Combinatoric result exceeds 100000 digits") }

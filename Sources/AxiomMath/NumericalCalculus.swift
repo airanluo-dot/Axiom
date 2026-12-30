@@ -221,6 +221,7 @@ extension MathEngine {
         var roots: [Double] = [], previous: (Double, Double)?, beforePrevious: (Double, Double)?
         var unresolvedZeroRegion = false
         for index in 0...count {
+            if index & 63 == 0 { try Task.checkCancellation() }
             let x = interval.lowerBound + width * Double(index) / Double(count)
             guard let y = f(x), y.isFinite else { previous = nil; beforePrevious = nil; continue }
             if y == 0 && valid(x) { roots.append(x) }
@@ -372,6 +373,7 @@ enum NumericalQuadrature {
         var count = 0
         func f(_ x: Double) throws -> Double {
             count += 1; guard count <= 500_000 else { throw MathError.nonConvergence("Quadrature exceeded 500000 evaluations") }
+            if count & 255 == 0 { try Task.checkCancellation() }
             let value = try function(x)
             guard value.isFinite else { throw MathError.domain("Integrand is undefined or nonfinite") }
             return value

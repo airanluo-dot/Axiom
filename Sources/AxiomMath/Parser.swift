@@ -42,8 +42,28 @@ enum MathInputNormalizer {
             }
             var i = lower
             while i < upper {
+                if (i - lower) & 1023 == 0 { try Task.checkCancellation() }
                 let c = characters[i]
-                if c == "\\" {
+                if c == "{" {
+                    var end = i + 1, nesting = 1
+                    while end < upper && nesting > 0 {
+                        if characters[end] == "{" { nesting += 1 }
+                        if characters[end] == "}" { nesting -= 1 }
+                        end += 1
+                    }
+                    var suffix = end
+                    while suffix < upper && characters[suffix].isWhitespace { suffix += 1 }
+                    if nesting == 0, suffix + 1 < upper, characters[suffix] == "_", characters[suffix + 1] == "{" {
+                        let (base, _) = try group(i), (index, after) = try group(suffix + 1)
+                        let baseName = base.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        let indexName = index.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard let first = baseName.first, first.isLetter || first == "_",
+                              baseName.dropFirst().allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" || $0 == "'" }),
+                              !["and", "or", "not", "for", "with"].contains(baseName) else { throw MathError.syntax("A grouped subscript base must be one identifier", span(i, end)) }
+                        guard !indexName.isEmpty, indexName.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" }) else { throw MathError.syntax("A subscript identifier must contain letters or digits", span(suffix, after)) }
+                        append(baseName, span(i, end)); append("_", span(suffix, suffix + 1)); append(indexName, span(suffix + 1, after)); i = after
+                    } else { append("{", span(i, i + 1)); i += 1 }
+                } else if c == "\\" {
                     let begin = i; i += 1; let commandStart = i
                     while i < upper && characters[i].isLetter { i += 1 }
                     let command = String(characters[commandStart..<i])
@@ -115,6 +135,7 @@ public struct MathParser: Sendable {
     public var knownFunctions: Set<String>
     public init(knownFunctions: Set<String> = MathEngine.builtinFunctionNames) { self.knownFunctions = Set(knownFunctions.map(MathEngine.canonicalIdentifier)) }
     public func parse(_ source: String) throws -> MathExpression {
+        try Task.checkCancellation()
         guard source.utf8.count <= 1_000_000 else { throw MathError.resourceLimit("Expression exceeds 1 MB") }
         let normalized = try MathInputNormalizer.normalize(source)
         var parser = PrattParser(source: normalized, originalLength: source.utf8.count, functions: knownFunctions)
@@ -176,7 +197,7 @@ private struct PrattParser {
                 i += 1
                 while i < characters.count && (characters[i].isLetter || characters[i].isNumber || characters[i] == "_" || characters[i] == "'") { i += 1 }
                 let identifier = MathEngine.canonicalIdentifier(String(characters[begin..<i]))
-                tokens.append(Token(kind: ["and", "or", "not"].contains(identifier) ? .operation(identifier) : .identifier(identifier), span: sourceSpan(begin, i))); continue
+                tokens.append(Token(kind: ["and", "or", "not", "for", "with"].contains(identifier) ? .operation(identifier) : .identifier(identifier), span: sourceSpan(begin, i))); continue
             }
             i += 1
             let kind: Token.Kind
@@ -209,11 +230,24 @@ private struct PrattParser {
     mutating func expect(_ kind: Token.Kind, _ message: String) throws {
         guard current.kind == kind else { throw MathError.syntax(message, current.span) }; advance()
     }
-    mutating func expression(_ minimum: Int) throws -> MathExpression {
+    mutating func expression(_ minimum: Int, allowOpenRange: Bool = false) throws -> MathExpression {
         depth += 1; defer { depth -= 1 }
         guard depth <= 256 else { throw MathError.resourceLimit("Expression nesting exceeds 256 levels") }
         var left = try prefix()
         while true {
+            if case .operation(let keyword) = current.kind, ["for", "with"].contains(keyword), minimum <= 0 {
+                advance()
+                var arguments = [left]
+                repeat {
+                    guard case .identifier(let name) = current.kind else { throw MathError.syntax("Expected a variable after \(keyword)", current.span) }
+                    advance(); try expect(.operation("="), "Expected = after a bound variable")
+                    arguments += [.symbol(name), try expression(1)]
+                    guard current.kind == .comma, cursor + 2 < tokens.count,
+                          case .identifier = tokens[cursor + 1].kind, tokens[cursor + 2].kind == .operation("=") else { break }
+                    advance()
+                } while true
+                left = .call(keyword, arguments); continue
+            }
             if case .operation(let op) = current.kind, ["!", "%"].contains(op), minimum <= 10 { advance(); left = .unary(op, left); continue }
             if current.kind == .leftBracket && minimum <= 10 {
                 advance()
@@ -221,6 +255,7 @@ private struct PrattParser {
                 if current.kind == .semicolon {
                     advance(); let column = try indexSelector()
                     try expect(.rightBracket, "Expected ] after matrix indices")
+                    if row?.isOpenRange == true || column?.isOpenRange == true { throw MathError.syntax("Use bounded ranges for matrix indices", current.span) }
                     if let row, let column { left = .call("matrixAt", [left, row, column]) }
                     else if let row { left = .call("matrixRows", [left, row]) }
                     else if let column { left = .call("matrixColumns", [left, column]) }
@@ -228,7 +263,8 @@ private struct PrattParser {
                 } else {
                     guard let row else { throw MathError.syntax("A list index is required", current.span) }
                     try expect(.rightBracket, "Expected ] after list index")
-                    left = .call("at", [left, row])
+                    if case .call("__openRange", let arguments) = row { left = .call("slice", [left, arguments[0]]) }
+                    else { left = .call("at", [left, row]) }
                 }
                 continue
             }
@@ -258,6 +294,9 @@ private struct PrattParser {
             }
             guard binding >= minimum else { return left }
             if !implicit { advance() }
+            if op == "...", allowOpenRange, current.kind == .rightBracket || current.kind == .semicolon {
+                left = .call("__openRange", [left]); continue
+            }
             let right = try expression(op == "^" ? binding : binding + 1)
             if op == "..." { left = .call("range", [left, right]) }
             else if binding == 3, let previous = lastComparisonOperand(left) { left = .binary("and", left, .binary(op, previous, right)) }
@@ -273,7 +312,7 @@ private struct PrattParser {
     }
     mutating func indexSelector() throws -> MathExpression? {
         if current.kind == .semicolon || current.kind == .rightBracket { return nil }
-        var selections = [try expression(0)]
+        var selections = [try expression(0, allowOpenRange: true)]
         while current.kind == .comma { advance(); selections.append(try expression(0)) }
         return selections.count == 1 ? selections[0] : .list(selections)
     }
@@ -306,6 +345,14 @@ private struct PrattParser {
             }
             return .symbol(name)
         case .operation(let op) where ["+", "-", "not"].contains(op): return .unary(op, try expression(op == "not" ? 3 : 7))
+        case .operation(let keyword) where ["for", "with"].contains(keyword):
+            try expect(.leftParen, "Expected ( after \(keyword)")
+            var arguments: [MathExpression] = []
+            if current.kind != .rightParen {
+                repeat { arguments.append(try expression(0)); if current.kind != .comma && current.kind != .semicolon { break }; advance() } while true
+            }
+            try expect(.rightParen, "Expected ) after \(keyword) arguments")
+            return .call(keyword, arguments)
         case .operation("sqrt"): return .call("sqrt", [try expression(7)])
         case .leftParen:
             let value = try expression(0); try expect(.rightParen, "Expected )"); return value
@@ -314,12 +361,21 @@ private struct PrattParser {
             let value = try expression(0); try expect(.bar, "Expected closing absolute-value bar"); absoluteDepth -= 1
             return .call("abs", [value])
         case .leftBracket:
-            var values: [MathExpression] = []
+            var values: [MathExpression] = [], ellipses: [Bool] = []
             if current.kind != .rightBracket {
-                repeat { values.append(try expression(0)); if current.kind != .comma && current.kind != .semicolon { break }; advance() } while true
+                repeat {
+                    let start = cursor
+                    values.append(try expression(0)); ellipses.append(hasTopLevelEllipsis(from: start, to: cursor))
+                    if current.kind != .comma && current.kind != .semicolon { break }; advance()
+                } while true
             }
             try expect(.rightBracket, "Expected ] after list")
-            if values.count == 1, case .call("range", _) = values[0] { return values[0] }
+            if ellipses.last == true, let last = values.last, case .call("range", let bounds) = last, bounds.count == 2 {
+                guard !ellipses.dropLast().contains(true) else { throw MathError.syntax("Use join to combine separate ranges", token.span) }
+                if values.count == 1 { return last }
+                return .call("rangePattern", [.list(Array(values.dropLast()) + [bounds[0]]), bounds[1]])
+            }
+            if ellipses.contains(true) { throw MathError.syntax("A range ellipsis must terminate its list; use join for additional values", token.span) }
             return .list(values)
         case .leftBrace:
             var pieces: [(condition: MathExpression, value: MathExpression)] = []; var otherwise: MathExpression?
@@ -334,4 +390,20 @@ private struct PrattParser {
         default: throw MathError.syntax("Expected a number, variable, or expression", token.span)
         }
     }
+    private func hasTopLevelEllipsis(from start: Int, to end: Int) -> Bool {
+        var nesting = 0
+        for index in start..<end {
+            switch tokens[index].kind {
+            case .leftParen, .leftBracket, .leftBrace: nesting += 1
+            case .rightParen, .rightBracket, .rightBrace: nesting -= 1
+            case .operation("...") where nesting == 0: return true
+            default: break
+            }
+        }
+        return false
+    }
+}
+
+private extension MathExpression {
+    var isOpenRange: Bool { if case .call("__openRange", _) = self { return true }; return false }
 }

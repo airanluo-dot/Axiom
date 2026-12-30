@@ -1,0 +1,1208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/airanluo-dot/Axiom/blob/main/Schema/geometry.schema.json",
+  "title": "Axiom geometry construction document",
+  "description": "Swift Codable tagged unions. Labels _0, _1, _2 are positional associated values. All geometric angles are radians. Runtime validates references, cycles, finite values, nondegenerate construction and residuals.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "fixedPoint": {
+                "type": "object",
+                "properties": {
+                  "point": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "position": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "required": [
+                  "point",
+                  "position"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "fixedPoint"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "coincident": {
+                "type": "object",
+                "properties": {
+                  "_0": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "_1": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "_0",
+                  "_1"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "coincident"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "distance": {
+                "type": "object",
+                "properties": {
+                  "first": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "second": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "first",
+                  "second",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "distance"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "horizontal": {
+                "type": "object",
+                "properties": {
+                  "_0": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "_1": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "_0",
+                  "_1"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "horizontal"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "vertical": {
+                "type": "object",
+                "properties": {
+                  "_0": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "_1": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "_0",
+                  "_1"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "vertical"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "pointOnLine": {
+                "type": "object",
+                "properties": {
+                  "point": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "line": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "point",
+                  "line"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "pointOnLine"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "pointOnCircle": {
+                "type": "object",
+                "properties": {
+                  "point": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "circle": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "point",
+                  "circle"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "pointOnCircle"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "parallel": {
+                "type": "object",
+                "properties": {
+                  "_0": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "_1": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "_0",
+                  "_1"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "parallel"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "perpendicular": {
+                "type": "object",
+                "properties": {
+                  "_0": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "_1": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "_0",
+                  "_1"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "perpendicular"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "angle": {
+                "type": "object",
+                "properties": {
+                  "first": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "vertex": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "second": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "radians": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "first",
+                  "vertex",
+                  "second",
+                  "radians"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "angle"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "equalLength": {
+                "type": "object",
+                "properties": {
+                  "firstStart": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "firstEnd": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "secondStart": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "secondEnd": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "firstStart",
+                  "firstEnd",
+                  "secondStart",
+                  "secondEnd"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "equalLength"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "nodes",
+    "constraints"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "point": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "conic": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ellipse": {
+              "type": "object",
+              "properties": {
+                "center": {
+                  "$ref": "#/$defs/point"
+                },
+                "semiMajor": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "semiMinor": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rotation": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "semiMajor",
+                "semiMinor",
+                "rotation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ellipse"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "hyperbola": {
+              "type": "object",
+              "properties": {
+                "center": {
+                  "$ref": "#/$defs/point"
+                },
+                "semiTransverse": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "semiConjugate": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rotation": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "center",
+                "semiTransverse",
+                "semiConjugate",
+                "rotation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "hyperbola"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "parabola": {
+              "type": "object",
+              "properties": {
+                "vertex": {
+                  "$ref": "#/$defs/point"
+                },
+                "focalParameter": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "vertex",
+                "focalParameter",
+                "rotation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "parabola"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "quadratic": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "number"
+                },
+                "b": {
+                  "type": "number"
+                },
+                "c": {
+                  "type": "number"
+                },
+                "d": {
+                  "type": "number"
+                },
+                "e": {
+                  "type": "number"
+                },
+                "f": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "quadratic"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "construction": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "freePoint": {
+                  "type": "object",
+                  "properties": {
+                    "_0": {
+                      "$ref": "#/$defs/point"
+                    }
+                  },
+                  "required": [
+                    "_0"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "freePoint"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "line": {
+                  "type": "object",
+                  "properties": {
+                    "through": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "and": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "through",
+                    "and"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "line"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "segment": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "to": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "segment"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ray": {
+                  "type": "object",
+                  "properties": {
+                    "origin": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "through": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "origin",
+                    "through"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "ray"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "circle": {
+                  "type": "object",
+                  "properties": {
+                    "center": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "through": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "center",
+                    "through"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "circle"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "circleRadius": {
+                  "type": "object",
+                  "properties": {
+                    "center": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "radius": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "center",
+                    "radius"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "circleRadius"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "midpoint": {
+                  "type": "object",
+                  "properties": {
+                    "_0": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "_1": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "_0",
+                    "_1"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "midpoint"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "perpendicular": {
+                  "type": "object",
+                  "properties": {
+                    "line": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "through": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "line",
+                    "through"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "perpendicular"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "parallel": {
+                  "type": "object",
+                  "properties": {
+                    "line": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "through": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "line",
+                    "through"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "parallel"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "perpendicularBisector": {
+                  "type": "object",
+                  "properties": {
+                    "_0": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "_1": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "_0",
+                    "_1"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "perpendicularBisector"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "angleBisector": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "vertex": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "second": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "external": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "vertex",
+                    "second",
+                    "external"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "angleBisector"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "intersection": {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "second": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "branch": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "second",
+                    "branch"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "intersection"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "polygon": {
+                  "type": "object",
+                  "properties": {
+                    "_0": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 3
+                    }
+                  },
+                  "required": [
+                    "_0"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "polygon"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "pointOnLine": {
+                  "type": "object",
+                  "properties": {
+                    "line": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "parameter": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "line",
+                    "parameter"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "pointOnLine"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "pointOnSegment": {
+                  "type": "object",
+                  "properties": {
+                    "segment": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "parameter": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "segment",
+                    "parameter"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "pointOnSegment"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "pointOnCircle": {
+                  "type": "object",
+                  "properties": {
+                    "circle": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "angle": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "circle",
+                    "angle"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "pointOnCircle"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "pointOnConic": {
+                  "type": "object",
+                  "properties": {
+                    "conic": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "parameter": {
+                      "type": "number"
+                    },
+                    "branch": {
+                      "enum": [
+                        -1,
+                        1
+                      ]
+                    }
+                  },
+                  "required": [
+                    "conic",
+                    "parameter",
+                    "branch"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "pointOnConic"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "circumcircle": {
+                  "type": "object",
+                  "properties": {
+                    "_0": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "_1": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "_2": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "_0",
+                    "_1",
+                    "_2"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "circumcircle"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "arc": {
+                  "type": "object",
+                  "properties": {
+                    "center": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "start": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "end": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "counterclockwise": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "center",
+                    "start",
+                    "end",
+                    "counterclockwise"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "arc"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "conic": {
+                  "type": "object",
+                  "properties": {
+                    "_0": {
+                      "$ref": "#/$defs/conic"
+                    }
+                  },
+                  "required": [
+                    "_0"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "conic"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "translate": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "dx": {
+                      "type": "number"
+                    },
+                    "dy": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "dx",
+                    "dy"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "translate"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "rotate": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "center": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "angle": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "center",
+                    "angle"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "rotate"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "reflect": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "line": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "line"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "reflect"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "dilate": {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "center": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "factor": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "center",
+                    "factor"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "dilate"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "construction"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

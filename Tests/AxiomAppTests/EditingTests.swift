@@ -131,4 +131,30 @@ import AxiomPlot
     #expect(try NativeWorkspaceImport.kind(for: URL(fileURLWithPath: "/tmp/example.md")) == .convertedDocument)
     #expect(try NativeWorkspaceImport.kind(for: URL(fileURLWithPath: "/tmp/example.json")) == .nativeDocument)
 }
+
+@Test func deletingTableColumnsCannotSilentlyRetargetTheSavedChart() throws {
+    let original = TableData(columns: ["label", "x", "y"], rows: [["A", "1", "2"]], chart: StatisticalChartConfiguration(kind: .dotplot, column: 2, binWidth: 0.5))
+    let shifted = try NativeTableEdits.removingColumn(0, from: original)
+    #expect(shifted.chart?.column == 1 && shifted.chart?.binWidth == 0.5)
+    #expect(shifted.columns == ["x", "y"] && shifted.rows == [["1", "2"]])
+    #expect(original.chart?.column == 2 && original.columns.count == 3)
+    let removed = try NativeTableEdits.removingColumn(1, from: shifted)
+    #expect(removed.chart == nil)
+    let empty = try NativeTableEdits.removingColumn(0, from: removed)
+    #expect(empty.columns.isEmpty && empty.rows == [[]])
+    let restored = NativeTableEdits.addingRow(to: empty)
+    #expect(restored.columns == ["x", "y"] && restored.rows == [["", ""], ["", ""]])
+}
+
+@Test func replacingTablePreservesOnlyAnUnambiguousNamedChartColumn() {
+    let original = TableData(columns: ["x", "y"], rows: [["1", "2"]], chart: StatisticalChartConfiguration(kind: .boxplot, column: 1))
+    let reordered = TableData(columns: ["y", "x"], rows: [["4", "3"]])
+    let replacement = NativeTableEdits.replacing(reordered, preservingChartFrom: original)
+    #expect(replacement.chart?.column == 0 && replacement.chart?.kind == .boxplot)
+    #expect(replacement.rows == reordered.rows)
+    let ambiguous = TableData(columns: ["y", "y"], rows: [["4", "5"]])
+    #expect(NativeTableEdits.replacing(ambiguous, preservingChartFrom: original).chart == nil)
+    let removed = TableData(columns: ["z"], rows: [["6"]])
+    #expect(NativeTableEdits.replacing(removed, preservingChartFrom: original).chart == nil)
+}
 #endif

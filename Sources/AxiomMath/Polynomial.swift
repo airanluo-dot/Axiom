@@ -31,9 +31,10 @@ struct Polynomial: Sendable {
         return Polynomial(result)
     }
     func power(_ n: Int) throws -> Polynomial {
+        try Task.checkCancellation()
         guard n >= 0, degree * n <= 64 else { throw MathError.resourceLimit("Polynomial degree exceeds 64") }
         var result = Polynomial.one
-        for _ in 0..<n { result = result * self }
+        for _ in 0..<n { try Task.checkCancellation(); result = result * self }
         return result
     }
     func value(at x: Double) -> Double { coefficients.reversed().reduce(0) { $0 * x + $1.doubleValue } }
@@ -67,6 +68,7 @@ struct Polynomial: Sendable {
         if degree < divisor.degree { return (.zero, self) }
         var remainder = self, quotient = Array(repeating: Rational(0), count: degree - divisor.degree + 1)
         while !remainder.isZero && remainder.degree >= divisor.degree {
+            try Task.checkCancellation()
             let shift = remainder.degree - divisor.degree
             let factor = try remainder.coefficients.last!.divided(by: divisor.coefficients.last!)
             quotient[shift] = factor
@@ -77,7 +79,7 @@ struct Polynomial: Sendable {
     }
     static func gcd(_ a: Polynomial, _ b: Polynomial) throws -> Polynomial {
         var x = a, y = b
-        while !y.isZero { let remainder = try x.divided(by: y).remainder; x = y; y = remainder }
+        while !y.isZero { try Task.checkCancellation(); let remainder = try x.divided(by: y).remainder; x = y; y = remainder }
         guard !x.isZero else { return .zero }
         let leading = x.coefficients.last!
         return Polynomial(try x.coefficients.map { try $0.divided(by: leading) })
@@ -178,6 +180,7 @@ extension MathEngine {
         }
         for numerator in divisors(constant) {
             for denominator in divisors(leading) {
+                try Task.checkCancellation()
                 let candidate = try Rational(BigInteger(numerator), BigInteger(denominator))
                 if polynomial.value(at: candidate).isZero { return candidate }
                 if polynomial.value(at: -candidate).isZero { return -candidate }

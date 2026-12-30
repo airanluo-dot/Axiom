@@ -10,11 +10,13 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
     public var isExact: Bool { values.allSatisfy { $0.allSatisfy { if case .exact = $0 { return true }; return false } } }
 
     public init(_ values: [[MathValue]]) throws {
+        try Task.checkCancellation()
         guard let first = values.first, !first.isEmpty, values.allSatisfy({ $0.count == first.count }) else {
             throw MathError.dimensionMismatch("A matrix requires nonempty rows of equal length")
         }
         guard values.count <= 1024, first.count <= 1024 else { throw MathError.resourceLimit("Matrix dimensions must not exceed 1024") }
-        for row in values {
+        for (index, row) in values.enumerated() {
+            if index & 63 == 0 { try Task.checkCancellation() }
             for value in row {
                 switch value {
                 case .exact, .real, .complex: _ = try checked(value)
@@ -44,7 +46,10 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
         return try MathMatrix(Array(repeating: Array(repeating: .integer(0), count: columns), count: rows))
     }
     public func transposed() throws -> MathMatrix {
-        try MathMatrix((0..<columnCount).map { column in values.map { $0[column] } })
+        try MathMatrix((0..<columnCount).map { column in
+            if column & 63 == 0 { try Task.checkCancellation() }
+            return values.map { $0[column] }
+        })
     }
     public func adding(_ other: MathMatrix) throws -> MathMatrix { try combining(other, operation: "+") }
     public func subtracting(_ other: MathMatrix) throws -> MathMatrix { try combining(other, operation: "-") }
@@ -52,6 +57,7 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
         guard rowCount == other.rowCount, columnCount == other.columnCount else { throw MathError.dimensionMismatch("Matrix addition/subtraction requires equal shapes") }
         var result = values
         for row in 0..<rowCount {
+            if row & 15 == 0 { try Task.checkCancellation() }
             for column in 0..<columnCount { result[row][column] = try arithmetic(operation, values[row][column], other.values[row][column]) }
         }
         return try MathMatrix(result)
@@ -64,16 +70,23 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
     }
     private func mappingScalars(_ scalar: MathValue, operation: String) throws -> MathMatrix {
         switch scalar { case .exact, .real, .complex: break; default: throw MathError.domain("A numeric scalar is required") }
-        return try MathMatrix(values.map { row in try row.map { try arithmetic(operation, $0, scalar) } })
+        return try MathMatrix(values.map { row in
+            try Task.checkCancellation()
+            return try row.map { try arithmetic(operation, $0, scalar) }
+        })
     }
     public func multiplied(by other: MathMatrix) throws -> MathMatrix {
+        try Task.checkCancellation()
         guard columnCount == other.rowCount else { throw MathError.dimensionMismatch("Matrix multiplication requires matching inner dimensions") }
         guard rowCount * columnCount * other.columnCount <= 5_000_000 else { throw MathError.resourceLimit("Matrix multiplication exceeds 5000000 scalar products") }
         var result = Array(repeating: Array(repeating: MathValue.integer(0), count: other.columnCount), count: rowCount)
+        var operations = 0
         for row in 0..<rowCount {
             for column in 0..<other.columnCount {
                 var sum = MathValue.integer(0)
                 for inner in 0..<columnCount {
+                    operations += 1
+                    if operations & 1023 == 0 { try Task.checkCancellation() }
                     sum = try arithmetic("+", sum, arithmetic("*", values[row][inner], other.values[inner][column]))
                 }
                 result[row][column] = sum
@@ -90,6 +103,7 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
 
     /// Exact elimination uses rational zero tests, never a floating tolerance.
     public func determinantExactly() throws -> Rational {
+        try Task.checkCancellation()
         guard isSquare else { throw MathError.dimensionMismatch("Determinant requires a square matrix") }
         var rows = try exactValues(), determinant = Rational(1), budget = MatrixWorkBudget()
         for column in 0..<columnCount {
@@ -134,7 +148,8 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
         }
     }
     private func exactValues() throws -> [[Rational]] {
-        try values.map { row in try row.map { value in
+        try Task.checkCancellation()
+        return try values.map { row in try row.map { value in
             guard case .exact(let rational) = value else { throw MathError.unsupported("Exact matrix elimination requires rational entries; use the numerical matrix backend for approximate entries") }
             return rational
         } }
@@ -164,6 +179,7 @@ extension MathEngine {
 }
 
 func performMatrixOperation(_ operation: MatrixOperation, matrix: MathMatrix, tolerance: Double = 1e-12, backend: MatrixBackend?) throws -> MathValue {
+    try Task.checkCancellation()
     guard tolerance.isFinite, tolerance > 0 else { throw MathError.domain("Matrix tolerance must be finite and positive") }
     if matrix.isExact {
         switch operation {
@@ -228,6 +244,7 @@ func matrixArithmetic(_ operation: String, _ left: MathValue, _ right: MathValue
 private struct MatrixWorkBudget {
     var remaining = 5_000_000
     mutating func check(_ value: Rational) throws -> Rational {
+        if remaining & 255 == 0 { try Task.checkCancellation() }
         remaining -= 1
         guard remaining >= 0 else { throw MathError.resourceLimit("Exact matrix elimination exceeded its scalar operation budget") }
         guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact matrix intermediate exceeds 100000 digits") }
@@ -236,6 +253,7 @@ private struct MatrixWorkBudget {
 }
 
 private func reduceExactRows(_ original: [[Rational]], pivotColumnLimit: Int) throws -> (rows: [[Rational]], pivots: [Int]) {
+    try Task.checkCancellation()
     var rows = original, pivotRow = 0, pivots: [Int] = [], budget = MatrixWorkBudget()
     let width = rows[0].count
     for column in 0..<pivotColumnLimit {

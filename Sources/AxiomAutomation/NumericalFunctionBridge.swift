@@ -83,7 +83,7 @@ public enum NumericalFunctionBridge {
         }
         let distributions = ["normalpdf", "normalcdf", "normalquantile", "tpdf", "tcdf", "tquantile", "chisqpdf", "chisqcdf", "chisqquantile", "binomialpmf", "binomialpdf", "binomialcdf", "binomialquantile", "poissonpmf", "poissonpdf", "poissoncdf", "poissonquantile", "uniformpdf", "uniformcdf", "uniformquantile", "geometricpmf", "geometricpdf", "geometriccdf", "geometricquantile"]
         for name in distributions {
-            engine.registerFunction(name: name) { args in
+            engine.registerFunction(name: name, broadcast: .all) { args in
                 let numbers = try args.map { try $0.requireReal() }
                 if name.hasPrefix("normal") || name.hasPrefix("uniform") {
                     guard (1...3).contains(args.count) else { throw MathError.functionArity(name, expected: "1 to 3 (x, location/minimum, scale/maximum)", actual: args.count) }
@@ -107,7 +107,7 @@ public enum NumericalFunctionBridge {
             }
         }
         for name in ["discretepmf", "discretecdf", "discretequantile"] {
-            engine.registerFunction(name: name) { args in
+            engine.registerFunction(name: name, broadcast: .arguments([0])) { args in
                 guard args.count == 2 || args.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3 (x/probability, values, optional weights)", actual: args.count) }
                 let x = try args[0].requireReal(), values = try list(args[1]), weights = args.count == 3 ? try list(args[2]) : Array(repeating: 1.0, count: values.count)
                 let distribution = Distribution.discrete(values: values, weights: weights)

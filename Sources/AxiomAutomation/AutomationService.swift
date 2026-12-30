@@ -68,6 +68,9 @@ public struct AutomationService: Sendable {
         switch request.operation {
         case "recognize": throw AutomationError.notSupported("Native recognition is asynchronous. Use executeAsync, the CLI, or MCP.")
         case "version": return try .from(ReleaseVersion.current)
+        case "schema":
+            guard let name = DocumentSchemas.Name(rawValue: try a.string("name", default: "workspace")) else { throw AutomationError.invalidArgument("Unknown schema name") }
+            return try JSONDecoder().decode(JSONValue.self, from: DocumentSchemas.data(for: name))
         case "capabilities":
             let importerDetails: [JSONValue] = importers.values.sorted { $0.identifier < $1.identifier }.map { .object(["identifier": .string($0.identifier), "extensions": .array($0.supportedExtensions.sorted().map(JSONValue.string))]) }
             return .object(["version": .string(ReleaseVersion.current.semver), "documentSchema": .number(1), "offline": .bool(true), "tools": try .from(toolDescriptors), "importers": .array(importerDetails), "mathFunctions": try .from(engine([:]).functionNames.sorted()), "arithmetic": .string("arbitrary-size exact rationals and typed rational matrices; IEEE 754 binary64 numerical algorithms; optional 1...256-place decimal elementary functions")])
@@ -113,6 +116,10 @@ public struct AutomationService: Sendable {
             return try symbolic(engine(a).derivative(a.string("expression"), variable: a.string("variable", default: "x")))
         case "explain.differentiate":
             return try .from(engine(a).explainDerivative(a.string("expression"), variable: a.string("variable", default: "x")))
+        case "explain.algebra":
+            return try .from(engine(a).explainAlgebra(a.string("expression"), operation: a.string("op", default: "simplify"), variable: a.string("variable", default: "x")))
+        case "explain.solve":
+            return try .from(engine(a).explainSolve(a.string("expression"), variable: a.string("variable", default: "x"), interval: interval(a)))
         case "integrate":
             let e = try engine(a), expression = try a.string("expression"), variable = try a.string("variable", default: "x")
             if a["lower"] != nil || a["upper"] != nil {

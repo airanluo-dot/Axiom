@@ -29,7 +29,7 @@ struct MathToolsView: View {
     private let tasks: [(String, String)] = [
         ("evaluate", "计算"), ("simplify", "化简"), ("expand", "展开"), ("factor", "因式分解"),
         ("differentiate", "求导 / Derivative"), ("integrate", "积分 / Integral"),
-        ("solve", "求解方程"), ("limit", "极限 / Limit"), ("series", "Taylor 展开"),
+        ("solve", "求解方程"), ("solve.system", "求解方程组"), ("limit", "极限 / Limit"), ("series", "Taylor 展开"),
         ("ode", "常微分方程"), ("matrix", "矩阵与线性代数"), ("statistics", "统计与假设检验"),
         ("distribution", "概率分布"), ("regression", "回归拟合"), ("convert", "单位换算"),
         ("natural", "自然语言")
@@ -84,7 +84,7 @@ struct MathToolsView: View {
                         TextField("数据列表，例如 [1,2,3]", text: $data, axis: .vertical)
                             .font(.system(.body, design: .monospaced)).textFieldStyle(.roundedBorder)
                     }
-                    if ["matrix", "statistics", "distribution", "regression", "convert", "ode"].contains(operation) {
+                    if ["matrix", "statistics", "distribution", "regression", "convert", "ode", "solve.system"].contains(operation) {
                         DisclosureGroup("其他参数") {
                             Text(parameterHelp).font(.caption).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -128,7 +128,7 @@ struct MathToolsView: View {
         }
     }
 
-    private var usesExpression: Bool { !["statistics", "distribution", "regression", "convert"].contains(operation) }
+    private var usesExpression: Bool { !["statistics", "distribution", "regression", "convert", "solve.system"].contains(operation) }
     private var matrixMethods: [(String, String)] {
         [("rref", "简化行阶梯形"), ("rank", "秩"), ("determinant", "行列式"), ("inverse", "逆矩阵"), ("transpose", "转置"),
          ("trace", "迹"), ("eigen", "一般矩阵特征分解"), ("eigenSymmetric", "对称矩阵特征分解"),
@@ -147,6 +147,7 @@ struct MathToolsView: View {
     }
     private var parameterHelp: String {
         switch operation {
+        case "solve.system": return "JSON 对象：equations 为方程字符串数组，unknowns 为未知数名称数组。非线性系统还需 initial 初值数组。可选 tolerance 与 maxIterations；结果会区分完整线性解集、已核验的局部候选和未定状态。"
         case "matrix": return "JSON 对象：otherExpression 为第二个矩阵表达式，scalarExpression 为倍数表达式，rhsExpression 为右端向量表达式，exponent 为整数幂；rhs、other、scalar 也可直接填写数值数据。"
         case "statistics": return "JSON 对象：x、y 为双样本列表；null 为零假设值；sigma 为已知标准差；confidence 为置信水平；alternative 可选 twoSided、less、greater。"
         case "distribution": return "JSON 对象：name 选择 normal、t、chiSquare、uniform、binomial、poisson、geometric、exponential、gamma、beta、f 或 discrete；op 选择 pdf、cdf、quantile、probability 或 sample，并填写分布参数。"

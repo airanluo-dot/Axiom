@@ -3,16 +3,19 @@ import Foundation
 extension MathEngine {
     public func simplify(_ source: String) throws -> MathExpression { try simplify(parse(source)) }
     public func simplify(_ expression: MathExpression) throws -> MathExpression {
+        try Task.checkCancellation()
         var remaining = 50_000
         return try simplifyNode(expression, remaining: &remaining)
     }
     public func expand(_ source: String) throws -> MathExpression { try expand(parse(source)) }
     public func expand(_ expression: MathExpression) throws -> MathExpression {
+        try Task.checkCancellation()
         var remaining = 20_000
         return try simplify(expandNode(expression, remaining: &remaining))
     }
     public func derivative(_ source: String, variable: String = "x") throws -> MathExpression { try derivative(parse(source), variable: variable) }
     public func derivative(_ expression: MathExpression, variable rawVariable: String = "x") throws -> MathExpression {
+        try Task.checkCancellation()
         let variable = Self.canonicalIdentifier(rawVariable)
         var remaining = 20_000
         return try simplify(differentiate(expression, variable: variable, remaining: &remaining))
@@ -23,6 +26,7 @@ extension MathEngine {
     /// Returns one antiderivative; the arbitrary additive constant is omitted.
     /// Unsupported forms throw, and are never substituted with a guessed formula.
     public func integrateSymbolically(_ expression: MathExpression, variable rawVariable: String = "x") throws -> MathExpression {
+        try Task.checkCancellation()
         let variable = Self.canonicalIdentifier(rawVariable)
         var remaining = 10_000
         let result = try simplify(antiderivative(expression, variable: variable, remaining: &remaining))
@@ -41,15 +45,30 @@ extension MathEngine {
         case .unary(let op, let value): return .unary(op, substitute(value, bindings: bindings))
         case .binary(let op, let a, let b): return .binary(op, substitute(a, bindings: bindings), substitute(b, bindings: bindings))
         case .call(let name, let arguments):
-            var bound = bindings
-            if ["sum", "product", "sequence"].contains(name), arguments.count >= 2, case .symbol(let variable) = arguments[1] { bound.removeValue(forKey: Self.canonicalIdentifier(variable)) }
-            return .call(name, arguments.map { substitute($0, bindings: bound) })
+            if ["with", "for"].contains(name), arguments.count >= 3, arguments.count % 2 == 1 {
+                var bodyBindings = bindings
+                for index in stride(from: 1, to: arguments.count, by: 2) {
+                    if case .symbol(let variable) = arguments[index] { bodyBindings.removeValue(forKey: Self.canonicalIdentifier(variable)) }
+                }
+                var result = [substitute(arguments[0], bindings: bodyBindings)]
+                for index in stride(from: 1, to: arguments.count, by: 2) {
+                    result.append(arguments[index]); result.append(substitute(arguments[index + 1], bindings: bindings))
+                }
+                return .call(name, result)
+            }
+            if ["sum", "product", "sequence", "integral"].contains(name), arguments.count >= 4, case .symbol(let variable) = arguments[1] {
+                var bodyBindings = bindings; bodyBindings.removeValue(forKey: Self.canonicalIdentifier(variable))
+                let result = [substitute(arguments[0], bindings: bodyBindings), arguments[1]] + arguments.dropFirst(2).map { substitute($0, bindings: bindings) }
+                return .call(name, result)
+            }
+            return .call(name, arguments.map { substitute($0, bindings: bindings) })
         case .list(let values): return .list(values.map { substitute($0, bindings: bindings) })
         case .piecewise(let branches, let otherwise): return .piecewise(branches.map { (substitute($0.condition, bindings: bindings), substitute($0.value, bindings: bindings)) }, otherwise: otherwise.map { substitute($0, bindings: bindings) })
         }
     }
 
     private func simplifyNode(_ expression: MathExpression, remaining: inout Int) throws -> MathExpression {
+        if remaining & 255 == 0 { try Task.checkCancellation() }
         remaining -= 1; guard remaining > 0 else { throw MathError.resourceLimit("Symbolic expression exceeds simplification budget") }
         switch expression {
         case .number, .real, .symbol: return expression
@@ -100,6 +119,7 @@ extension MathEngine {
         }
     }
     private func expandNode(_ expression: MathExpression, remaining: inout Int) throws -> MathExpression {
+        if remaining & 255 == 0 { try Task.checkCancellation() }
         remaining -= 1; guard remaining > 0 else { throw MathError.resourceLimit("Expansion exceeds 20000 nodes") }
         guard case .binary(let op, let a, let b) = expression else {
             if case .unary(let op, let inner) = expression { return .unary(op, try expandNode(inner, remaining: &remaining)) }
@@ -123,6 +143,7 @@ extension MathEngine {
         return .binary(op, try expandNode(a, remaining: &remaining), try expandNode(b, remaining: &remaining))
     }
     private func differentiate(_ expression: MathExpression, variable: String, remaining: inout Int) throws -> MathExpression {
+        if remaining & 255 == 0 { try Task.checkCancellation() }
         remaining -= 1; guard remaining > 0 else { throw MathError.resourceLimit("Differentiation exceeds 20000 nodes") }
         let zero = MathExpression.number(0), one = MathExpression.number(1), two = MathExpression.number(2)
         func d(_ value: MathExpression, _ budget: inout Int) throws -> MathExpression { try differentiate(value, variable: variable, remaining: &budget) }
@@ -252,6 +273,7 @@ extension MathEngine {
         }
     }
     private func antiderivative(_ expression: MathExpression, variable: String, remaining: inout Int) throws -> MathExpression {
+        if remaining & 255 == 0 { try Task.checkCancellation() }
         remaining -= 1; guard remaining > 0 else { throw MathError.resourceLimit("Symbolic integration exceeds its expression budget") }
         let x = MathExpression.symbol(variable), one = MathExpression.number(1)
         if !expression.symbols.contains(variable) { return .binary("*", expression, x) }

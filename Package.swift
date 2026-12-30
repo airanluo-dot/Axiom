@@ -23,7 +23,7 @@ let package = Package(
         .target(name: "AxiomNumerics"),
         .target(name: "AxiomPlot"),
         .target(name: "AxiomGeometry", dependencies: ["AxiomNumerics"]),
-        .target(name: "AxiomDocument"),
+        .target(name: "AxiomDocument", resources: [.process("Resources")]),
         .target(name: "AxiomRecognition"),
         .target(name: "AxiomAutomation", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomVersion"]),
         .executableTarget(name: "AxiomApp", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomAutomation", "AxiomVersion"]),

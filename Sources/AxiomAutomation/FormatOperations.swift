@@ -134,11 +134,18 @@ extension AutomationService {
             guard data.count <= 32_000_000 else { throw AutomationError.invalidArgument("MathML output exceeds the 32 MB import limit; export JSON for large embedded assets") }
         case "svg":
             let block = selectedBlock ?? (document.blocks.count == 1 ? document.blocks.first : nil)
-            guard let source = explicitExpression ?? block?.source, !source.isEmpty else { throw AutomationError.invalidArgument("SVG exports one 2D graph. Supply expression or select its blockID.") }
-            guard explicitExpression != nil || block?.kind == .expression || block?.kind == .plot2D else { throw AutomationError.invalidArgument("SVG graph export requires a 2D expression block") }
-            data = Data(try PlotRendering.svg(expression: source, document: document, bounds: bounds, style: block?.style ?? .init(), mathModules: mathModules).utf8)
-            editable = false; complete = false; scope = "graph"; included = block.map { [$0.id.uuidString] } ?? []
-            representation = "Rendered 2D graph; save an editable format to preserve mathematical source"
+            if explicitExpression == nil, block?.kind == .table, let table = block?.table, table.chart != nil {
+                data = Data(try PlotRendering.svg(table: table, title: block?.title ?? "", style: block?.style ?? .init()).utf8)
+                scope = "chart"
+                representation = "Rendered statistical chart; save an editable document to preserve data and chart settings"
+            } else {
+                guard let source = explicitExpression ?? block?.source, !source.isEmpty else { throw AutomationError.invalidArgument("SVG exports one 2D graph or configured table chart. Supply expression or select its blockID.") }
+                guard explicitExpression != nil || block?.kind == .expression || block?.kind == .plot2D else { throw AutomationError.invalidArgument("SVG graph export requires a 2D expression block or configured table chart") }
+                data = Data(try PlotRendering.svg(expression: source, document: document, bounds: bounds, style: block?.style ?? .init(), mathModules: mathModules).utf8)
+                scope = "graph"
+                representation = "Rendered 2D graph; save an editable format to preserve mathematical source"
+            }
+            editable = false; complete = false; included = block.map { [$0.id.uuidString] } ?? []
         case "png", "pdf":
             if let selectedBlock { included = [selectedBlock.id.uuidString]; scope = "block" }
             if explicitExpression != nil { scope = "graph"; included = selectedBlock.map { [$0.id.uuidString] } ?? [] }

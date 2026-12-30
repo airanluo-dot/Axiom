@@ -68,6 +68,11 @@ returns structured JSON from the shared evaluator. Files are ordinary UTF-8
 silent overwrites of outside edits. Preserve unknown future schema files and
 report a version incompatibility instead of rewriting them.
 
+`schema` exposes the complete formats through the same offline dispatcher. After
+editing a canonical file in `Schema/`, run `python3 script/sync_schemas.py` and
+include its generated `Sources/AxiomDocument/Resources/` mirror. Repository
+verification checks equality so installed CLI/MCP and source docs cannot drift.
+
 Routine technical decisions and parallel agent work are authorized. Coordinate
 file ownership; keep a single coherent build. Preserve all user work. Do not
 send messages or post comments on behalf of the user without authorization.

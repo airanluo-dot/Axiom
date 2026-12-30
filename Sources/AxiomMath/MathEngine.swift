@@ -10,6 +10,7 @@ public struct MathEngine: Sendable {
     public var constants: [String: MathValue]
     public private(set) var userFunctions: [String: UserFunction]
     var nativeFunctions: [String: NativeMathFunction]
+    var nativeBroadcasts: [String: FunctionBroadcast]
     var matrixBackend: MatrixBackend?
     public var angleMode: AngleMode {
         get { options.angleUnit }
@@ -17,17 +18,17 @@ public struct MathEngine: Sendable {
     }
     public init(angleMode: AngleMode = .radians) {
         options = EvaluationOptions(angleUnit: angleMode)
-        constants = [:]; userFunctions = [:]; nativeFunctions = [:]; matrixBackend = nil
+        constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
     }
     public init(options: EvaluationOptions) {
-        self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; matrixBackend = nil
+        self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
     }
     public static let builtinFunctionNames: Set<String> = [
         "sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "atan2", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot",
         "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh",
         "sqrt", "root", "nthroot", "cbrt", "exp", "ln", "log", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "round", "trunc", "mod", "remainder", "factorial", "nCr", "nPr", "ncr", "npr", "gcd", "lcm",
         "real", "imag", "imaginary", "conj", "arg", "complex", "polar", "degrees", "radians", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "join", "sort", "reverse", "unique", "repeat", "range", "sequence", "at", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr",
-        "if", "with", "derivative", "integral", "erf", "gamma", "lgamma", "hypot", "clamp",
+        "if", "with", "for", "rangePattern", "slice", "derivative", "integral", "erf", "gamma", "lgamma", "hypot", "clamp",
         "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice"
     ]
     public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
@@ -45,7 +46,7 @@ public struct MathEngine: Sendable {
         let name = canonicalIdentifier(source)
         guard let first = name.first, first.isLetter || first == "_",
               name.dropFirst().allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" || $0 == "'" }),
-              !["and", "or", "not"].contains(name) else { throw MathError.domain("Expected one mathematical identifier: \(source)") }
+              !["and", "or", "not", "for", "with"].contains(name) else { throw MathError.domain("Expected one mathematical identifier: \(source)") }
         return name
     }
     static func canonicalBindings<Value>(_ values: [String: Value]) -> [String: Value] {
@@ -89,10 +90,14 @@ public struct MathEngine: Sendable {
     public mutating func defineFunctions(_ definitions: [UserFunctionSource]) throws {
         try defineAll(definitions)
     }
-    public mutating func registerFunction(name: String, implementation: @escaping NativeMathFunction) {
-        nativeFunctions[Self.canonicalIdentifier(name)] = implementation
+    public mutating func registerFunction(name: String, broadcast: FunctionBroadcast = .none, implementation: @escaping NativeMathFunction) {
+        let key = Self.canonicalIdentifier(name)
+        nativeFunctions[key] = implementation; nativeBroadcasts[key] = broadcast
     }
-    public func parse(_ source: String) throws -> MathExpression { try MathParser(knownFunctions: functionNames).parse(source) }
+    public func parse(_ source: String) throws -> MathExpression {
+        try Task.checkCancellation()
+        return try MathParser(knownFunctions: functionNames).parse(source)
+    }
     public func evaluate(_ source: String, variables: [String: Double] = [:]) throws -> MathValue {
         try evaluate(parse(source), variables: variables)
     }
@@ -103,6 +108,7 @@ public struct MathEngine: Sendable {
         try evaluate(parse(source), bindings: bindings)
     }
     public func evaluate(_ expression: MathExpression, bindings: [String: MathValue]) throws -> MathValue {
+        try Task.checkCancellation()
         guard options.maximumSteps > 0, options.maximumRecursionDepth > 0 else { throw MathError.resourceLimit("Evaluation limits must be positive") }
         var variables = Self.canonicalBindings(constants)
         variables.merge(Self.canonicalBindings(bindings)) { _, new in new }
@@ -124,6 +130,7 @@ private final class ExpressionEvaluator {
     init(engine: MathEngine, globalBindings: [String: MathValue]) { self.engine = engine; self.globalBindings = globalBindings }
     func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> MathValue {
         steps += 1
+        if steps == 1 || steps & 255 == 0 { try Task.checkCancellation() }
         guard steps <= engine.options.maximumSteps else { throw MathError.resourceLimit("Evaluation exceeded \(engine.options.maximumSteps) steps") }
         guard depth <= engine.options.maximumRecursionDepth else { throw MathError.resourceLimit("Function recursion exceeded \(engine.options.maximumRecursionDepth) levels") }
         switch expression {
@@ -174,6 +181,35 @@ private final class ExpressionEvaluator {
                 if try truth(condition) { return try evaluate(arguments[1], variables: variables, depth: depth + 1) }
                 guard arguments.count == 3 else { throw MathError.domain("Condition does not hold") }
                 return try evaluate(arguments[2], variables: variables, depth: depth + 1)
+            }
+            if name == "for" {
+                guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, list, ...", actual: arguments.count) }
+                guard arguments.count <= 129 else { throw MathError.resourceLimit("A comprehension supports at most 64 bound variables") }
+                var names: [String] = [], collections: [[MathValue]] = []
+                for index in stride(from: 1, to: arguments.count, by: 2) {
+                    guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("A comprehension binder must be a variable name") }
+                    let key = MathEngine.canonicalIdentifier(variable)
+                    guard !names.contains(key) else { throw MathError.domain("A comprehension cannot bind the same variable twice") }
+                    names.append(key)
+                    collections.append(try evaluate(arguments[index + 1], variables: variables, depth: depth + 1).requireList())
+                }
+                if collections.contains(where: \.isEmpty) { return .list([]) }
+                var count = 1
+                for list in collections {
+                    let product = count.multipliedReportingOverflow(by: list.count)
+                    guard !product.overflow, product.partialValue <= 100_000 else { throw MathError.resourceLimit("A comprehension exceeds 100000 combinations") }
+                    count = product.partialValue
+                }
+                var result: [MathValue] = []; result.reserveCapacity(count)
+                func visit(_ index: Int, local: [String: MathValue]) throws {
+                    if index == names.count { result.append(try evaluate(arguments[0], variables: local, depth: depth + 1)); return }
+                    for value in collections[index] {
+                        var nested = local; nested[names[index]] = value
+                        try visit(index + 1, local: nested)
+                    }
+                }
+                try visit(0, local: variables)
+                return .list(result)
             }
             if ["sum", "product", "sequence"].contains(name), arguments.count == 4 || arguments.count == 5 {
                 guard case .symbol(let variable) = arguments[1] else { throw MathError.domain("The second argument must name the sequence index") }
@@ -229,7 +265,9 @@ private final class ExpressionEvaluator {
                 }.value)
             }
             let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
-            if let native = engine.nativeFunctions[name] { return try checked(native(values)) }
+            if let native = engine.nativeFunctions[name] {
+                return try broadcastArguments(values, mode: engine.nativeBroadcasts[name] ?? .none, function: native)
+            }
             if let function = engine.userFunctions[name] {
                 guard values.count == function.parameters.count else { throw MathError.functionArity(name, expected: String(function.parameters.count), actual: values.count) }
                 // Only the function's own parameters shadow document globals.

@@ -30,6 +30,7 @@ public enum ToolRegistry {
     }
     public static let tools: [ToolDescriptor] = [
         tool("version", "Read the single-source Axiom release and build metadata."),
+        tool("schema", "Read a complete bundled JSON Schema offline, matching the canonical open document, geometry, stroke or function-plugin format.", properties: ["name": enumeration(["workspace", "geometry", "strokes", "function-plugin"])]),
         tool("capabilities", "List real operations, input schemas and precision semantics."),
         tool("evaluate", "Evaluate exact rational/complex functions, or supply digits=1...256 for actual arbitrary-decimal scalar computation. Decimal definitions retain source precision across dependencies.", properties: ["digits": number, "displayPrecision": number, "decimalBindings": object, "definitions": object], required: ["expression"], math: true),
         tool("parse", "Parse supported Unicode/LaTeX to a serializable expression AST with errors located in the source.", required: ["expression"], math: true),
@@ -38,6 +39,8 @@ public enum ToolRegistry {
         tool("factor", "Factor supported univariate polynomials using exact arithmetic; unsupported forms produce a diagnostic.", required: ["expression"], math: true),
         tool("differentiate", "Symbolically differentiate supported elementary expressions.", required: ["expression"], math: true),
         tool("explain.differentiate", "Return actual symbolic differentiation rules, subexpression locations and Chinese/English explanations from the same mathematical engine.", required: ["expression"], math: true),
+        tool("explain.algebra", "Trace actual simplification, distribution or rational-root factorization steps with Chinese/English rules and preserved domain restrictions.", properties: ["op": enumeration(["simplify", "expand", "factor"])], required: ["expression"], math: true),
+        tool("explain.solve", "Explain exact real linear/quadratic equation transformations, then verify the shared solver's candidates in the original domain and requested interval.", properties: ["lower": number, "upper": number], required: ["expression"], math: true),
         tool("integrate", "Find a supported antiderivative or use adaptive numerical integration when lower/upper are supplied.", properties: ["lower": number, "upper": number, "tolerance": number], required: ["expression"], math: true),
         tool("solve", "Solve supported polynomial equations exactly or find validated numerical candidates within a finite interval. An undetermined result is not proof of no solutions.", properties: ["lower": number, "upper": number], required: ["expression"], math: true),
         tool("solve.system", "Solve structurally affine real equation systems with exact rational or scaled numerical row reduction. Nonlinear systems require initial values and return only a checked local candidate or undetermined result.", properties: ["equations": strings, "unknowns": strings, "initial": numbers, "tolerance": number, "maxIterations": number], required: ["equations", "unknowns"], math: true),

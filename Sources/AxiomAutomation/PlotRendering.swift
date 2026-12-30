@@ -91,6 +91,12 @@ public enum PlotRendering {
                             try layout.text("\(index + 1). " + values, size: 16)
                         }
                     }
+                    if table.chart != nil {
+                        let result = try TableChartEvaluator.evaluate(table)
+                        let frame = try layout.frame(height: 430)
+                        let scene = try StatisticalChartScene(result: result, title: "", width: Double(frame.width), height: Double(frame.height))
+                        try scene.draw(in: context, frame: frame, color: RenderColor(block.style), lineWidth: block.style.lineWidth)
+                    }
                 case .plot2D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     let frame = try layout.frame(height: 430)
@@ -193,7 +199,7 @@ public enum PlotRendering {
         return Curve2D(segments: segments, evaluationCount: curve.evaluationCount, warnings: curve.warnings)
     }
 
-    private struct RenderColor {
+    struct RenderColor {
         let red: Double, green: Double, blue: Double, alpha: Double
         let hex: String
         init(_ style: BlockStyle) throws {

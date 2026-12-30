@@ -35,7 +35,7 @@ revision changes cannot rely on revision-only conflict detection.
 | LaTeX | Mathematical/prose presentation plus complete embedded source | Known expressions are structurally generated; unparsed foreign displays remain source text |
 | MathML | Content MathML plus complete source annotation | Validates operators, arity and supported function identities; arbitrary unrecognized operators are not guessed |
 | CSV / TSV | One editable data table | Headers and quoted string cells; choose blockID when a document has multiple blocks |
-| SVG | One rendered 2D plot | Shared sampling, styles and detected discontinuities; not an editable workspace |
+| SVG | One rendered 2D plot or configured statistical chart | Shared sampling/chart data, styles and detected discontinuities; not an editable workspace |
 | PDF / PNG | Rendered document or selected block | Core Graphics/CoreText formula layout for fractions, radicals, scripts, matrices and cases; native rendering acceptance is tracked separately |
 | Image / PDF import | Embedded original bytes | Does not imply editable formulas or automatic recognition |
 
@@ -74,6 +74,12 @@ Numeric table columns can become named mathematical lists. Text columns remain
 editable and do not disable unrelated calculations. Greek/Unicode variable names
 use the parser's canonical identity, so theta and θ refer to one variable.
 Ambiguous duplicate definitions are diagnosed.
+
+An optional `table.chart` stores its type, selected column and complete display
+settings. Changing table values recalculates its plot from those values. Deleting
+the referenced column turns off that chart; deleting an earlier column shifts
+the reference to preserve its data. Native paste retains a chart reference only
+when the same column name has one unambiguous match in the replacement table.
 
 ## Portable handwriting
 
