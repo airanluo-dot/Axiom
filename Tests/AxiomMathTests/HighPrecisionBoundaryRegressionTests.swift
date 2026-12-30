@@ -90,4 +90,8 @@ final class HighPrecisionBoundaryRegressionTests: XCTestCase {
     func testExactBoundariesDomainFailuresAndLazyBranchesRemainCorrect() throws {
         try assertCases(in: "control")
     }
+
+    func testNativeRootsAndReciprocalHyperbolicReferenceValuesAndDomains() throws {
+        try assertCases(in: "roots-and-hyperbolic")
+    }
 }

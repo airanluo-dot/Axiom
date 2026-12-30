@@ -265,4 +265,24 @@ AxiomNativeStatus axiom_bigint_sqrtrem(const AxiomBigInteger *value,
         return AXIOM_NATIVE_SUCCESS;
     });
 }
+AxiomNativeStatus axiom_bigint_rootrem(const AxiomBigInteger *value,
+                                      uint32_t degree, AxiomBigInteger **root,
+                                      AxiomBigInteger **remainder) noexcept
+{
+    if (root) *root = nullptr;
+    if (remainder) *remainder = nullptr;
+    if (!value || !root || !remainder || root == remainder)
+        return AXIOM_NATIVE_INVALID_ARGUMENT;
+    if (degree == 0 || mpz_sgn(value->value) < 0) return AXIOM_NATIVE_DOMAIN;
+    if (degree > 100000 || mpz_sizeinbase(value->value, 10) > 100001)
+        return AXIOM_NATIVE_RESOURCE_LIMIT;
+    return guarded([&]() {
+        auto r = std::make_unique<AxiomBigInteger>();
+        auto rem = std::make_unique<AxiomBigInteger>();
+        mpz_rootrem(r->value, rem->value, value->value, degree);
+        *root = r.release();
+        *remainder = rem.release();
+        return AXIOM_NATIVE_SUCCESS;
+    });
+}
 } // extern "C"

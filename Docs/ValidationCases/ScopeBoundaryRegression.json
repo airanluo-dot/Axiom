@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": 1,
+  "title": "Build49 scope-audit regressions through the actual shared CLI/MCP",
+  "discoveredAgainstCommit": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
+  "originalRecords": [
+    "Docs/Evidence/Build49-Scope-Audit-1.json",
+    "Docs/Evidence/Build49-Scope-Audit-2.json",
+    "Docs/Evidence/Build49-Scope-Audit-3.json"
+  ],
+  "reference": "Exact elementary two-point moments, defined unit ratios, analytic plane normals, and Fraction/Decimal independent arithmetic on supplied binary64 observations. Original observations and successful structures are not inferred from Axiom outputs.",
+  "cases": [
+    {
+      "id": "unit-large-identity-km",
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": 1e+308,
+          "from": "km",
+          "to": "km"
+        }
+      },
+      "expected": {
+        "kind": "convert",
+        "value": 1e+308,
+        "unit": "km"
+      }
+    },
+    {
+      "id": "unit-large-identity-Wh",
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": 1e+308,
+          "from": "Wh",
+          "to": "Wh"
+        }
+      },
+      "expected": {
+        "kind": "convert",
+        "value": 1e+308,
+        "unit": "Wh"
+      }
+    },
+    {
+      "id": "unit-large-scaled",
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": 1e+308,
+          "from": "Wh",
+          "to": "kWh"
+        }
+      },
+      "expected": {
+        "kind": "convert",
+        "value": 1e+305,
+        "unit": "kWh"
+      }
+    },
+    {
+      "id": "unit-final-overflow",
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": 1e+308,
+          "from": "km",
+          "to": "m"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "unit-absolute-zero",
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": -459.67,
+          "from": "F",
+          "to": "K"
+        }
+      },
+      "expected": {
+        "kind": "convert",
+        "value": 0,
+        "unit": "K"
+      }
+    },
+    {
+      "id": "unit-below-zero",
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": -1e-100,
+          "from": "K",
+          "to": "K"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "unit-defined-speed",
+      "request": {
+        "operation": "convert",
+        "arguments": {
+          "value": 36,
+          "from": "km/h",
+          "to": "m/s"
+        }
+      },
+      "expected": {
+        "kind": "convert",
+        "value": 10,
+        "unit": "m/s"
+      }
+    },
+    {
+      "id": "population-sd--200",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdevp([1e-200,3e-200])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "id": "population-variance--200",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "varp([1e-200,3e-200])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "id": "sample-sd-square--200",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdev([1e-200,2e-200,3e-200])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "id": "sample-sd-irrational--200",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdev([1e-200,3e-200])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": 1.414213562373095e-200,
+          "maxULPs": 0
+        }
+      }
+    },
+    {
+      "id": "summary-range--200",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "summary",
+          "data": [
+            1e-200,
+            3e-200
+          ]
+        }
+      },
+      "expected": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "population-sd-200",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdevp([1e200,3e200])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "id": "population-variance-200",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "varp([1e200,3e200])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "id": "sample-sd-square-200",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdev([1e200,2e200,3e200])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "id": "sample-sd-irrational-200",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "stdev([1e200,3e200])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": 1.414213562373095e+200,
+          "maxULPs": 0
+        }
+      }
+    },
+    {
+      "id": "summary-range-200",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "summary",
+          "data": [
+            1e+200,
+            3e+200
+          ]
+        }
+      },
+      "expected": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "opposite-quantile",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "quantile([-1e308,1e308],.5)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "0"
+        }
+      }
+    },
+    {
+      "id": "opposite-median",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "median([-1e308,1e308])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "0"
+        }
+      }
+    },
+    {
+      "id": "opposite-numeric-quantile",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "quantile",
+          "data": [
+            -1e+308,
+            1e+308
+          ],
+          "probability": 0.5
+        }
+      },
+      "expected": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    {
+      "id": "summary-zero",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "summary",
+          "data": [
+            1e-200,
+            1e-200
+          ]
+        }
+      },
+      "expected": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "summary-singleton",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "summary",
+          "data": [
+            2
+          ]
+        }
+      },
+      "expected": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "summary-symmetric-max",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "summary",
+          "data": [
+            -1.7976931348623157e+308,
+            1.7976931348623157e+308
+          ]
+        }
+      },
+      "expected": {
+        "kind": "summary"
+      }
+    },
+    {
+      "id": "tangent-1-0",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "tangent-1-1",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tangent-1e-8-0",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e-8*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "tangent-1e-8-1",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e-8*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tangent-1e-20-0",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e-20*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "tangent-1e-20-1",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e-20*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tangent-1e-300-0",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e-300*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "tangent-1e-300-1",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e-300*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tangent-1e300-0",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e300*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "tangent-1e300-1",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e300*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tangent--1e-1000-0",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "-1e-1000*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "tangent--1e-1000-1",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "-1e-1000*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "id": "tangent-1e1000-0",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e1000*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "tangent-1e1000-1",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "1e1000*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tangent-tiny-1e-30",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "z+1e-30*x=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          1e-30,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tangent-tiny-1e-300",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "z+1e-300*x=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          1e-300,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "tangent-singular",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "z^2=0",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error"
+      }
+    },
+    {
+      "id": "tangent-hole",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "(z-1)/(x-1)=0",
+          "x": 1,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero"
+      }
+    },
+    {
+      "id": "search-temperature",
+      "request": {
+        "operation": "document.search",
+        "arguments": {
+          "document": {
+            "schemaVersion": 1,
+            "id": "A6E409DB-F18E-47AA-85CC-67E06F1B88EE",
+            "title": "Boundary reference",
+            "revision": "01741C66-2736-4688-9F2A-E38BBF8E9C24",
+            "mode": "learning",
+            "blocks": [
+              {
+                "id": "1A73996C-8010-4508-B3E7-C0D60955757D",
+                "kind": "table",
+                "title": "Experiment",
+                "source": "",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "table": {
+                  "columns": [
+                    "temperature",
+                    "pressure"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "variables": {}
+          },
+          "query": "temperature"
+        }
+      },
+      "expected": {
+        "kind": "search",
+        "blockIDs": [
+          "1A73996C-8010-4508-B3E7-C0D60955757D"
+        ]
+      }
+    },
+    {
+      "id": "search-PRESSURE",
+      "request": {
+        "operation": "document.search",
+        "arguments": {
+          "document": {
+            "schemaVersion": 1,
+            "id": "A6E409DB-F18E-47AA-85CC-67E06F1B88EE",
+            "title": "Boundary reference",
+            "revision": "01741C66-2736-4688-9F2A-E38BBF8E9C24",
+            "mode": "learning",
+            "blocks": [
+              {
+                "id": "1A73996C-8010-4508-B3E7-C0D60955757D",
+                "kind": "table",
+                "title": "Experiment",
+                "source": "",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "table": {
+                  "columns": [
+                    "temperature",
+                    "pressure"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "variables": {}
+          },
+          "query": "PRESSURE"
+        }
+      },
+      "expected": {
+        "kind": "search",
+        "blockIDs": [
+          "1A73996C-8010-4508-B3E7-C0D60955757D"
+        ]
+      }
+    },
+    {
+      "id": "search-1",
+      "request": {
+        "operation": "document.search",
+        "arguments": {
+          "document": {
+            "schemaVersion": 1,
+            "id": "A6E409DB-F18E-47AA-85CC-67E06F1B88EE",
+            "title": "Boundary reference",
+            "revision": "01741C66-2736-4688-9F2A-E38BBF8E9C24",
+            "mode": "learning",
+            "blocks": [
+              {
+                "id": "1A73996C-8010-4508-B3E7-C0D60955757D",
+                "kind": "table",
+                "title": "Experiment",
+                "source": "",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "table": {
+                  "columns": [
+                    "temperature",
+                    "pressure"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "variables": {}
+          },
+          "query": "1"
+        }
+      },
+      "expected": {
+        "kind": "search",
+        "blockIDs": [
+          "1A73996C-8010-4508-B3E7-C0D60955757D"
+        ]
+      }
+    },
+    {
+      "id": "search-absent",
+      "request": {
+        "operation": "document.search",
+        "arguments": {
+          "document": {
+            "schemaVersion": 1,
+            "id": "A6E409DB-F18E-47AA-85CC-67E06F1B88EE",
+            "title": "Boundary reference",
+            "revision": "01741C66-2736-4688-9F2A-E38BBF8E9C24",
+            "mode": "learning",
+            "blocks": [
+              {
+                "id": "1A73996C-8010-4508-B3E7-C0D60955757D",
+                "kind": "table",
+                "title": "Experiment",
+                "source": "",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "table": {
+                  "columns": [
+                    "temperature",
+                    "pressure"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "2"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            },
+            "variables": {}
+          },
+          "query": "absent"
+        }
+      },
+      "expected": {
+        "kind": "search",
+        "blockIDs": []
+      }
+    },
+    {
+      "id": "system-restricted-family",
+      "request": {
+        "operation": "solve.system",
+        "arguments": {
+          "equations": [
+            "f(1/x)=1",
+            "x+y=1"
+          ],
+          "unknowns": [
+            "x",
+            "y"
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "t"
+              ],
+              "expression": "1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "guarded-system"
+      }
+    },
+    {
+      "id": "system-excluded-unique",
+      "request": {
+        "operation": "solve.system",
+        "arguments": {
+          "equations": [
+            "f(1/x)=1",
+            "x=0"
+          ],
+          "unknowns": [
+            "x"
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "t"
+              ],
+              "expression": "1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "system-status",
+        "status": "none",
+        "isComplete": true
+      }
+    },
+    {
+      "id": "system-valid-unique",
+      "request": {
+        "operation": "solve.system",
+        "arguments": {
+          "equations": [
+            "f(1/x)=1",
+            "x=2"
+          ],
+          "unknowns": [
+            "x"
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "t"
+              ],
+              "expression": "1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "system-status",
+        "status": "unique",
+        "isComplete": true
+      }
+    },
+    {
+      "id": "system-complex-domain",
+      "request": {
+        "operation": "solve.system",
+        "arguments": {
+          "equations": [
+            "f(sqrt(x))=1",
+            "x+y=1"
+          ],
+          "unknowns": [
+            "x",
+            "y"
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "t"
+              ],
+              "expression": "1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "system-status",
+        "status": "conditional",
+        "isComplete": false
+      }
+    },
+    {
+      "id": "tangent-minus-one",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "-1*(z-1)=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "id": "tangent-negative-square-base",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "tangent",
+          "expression": "(-z)^2-1=0",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      },
+      "expected": {
+        "kind": "tangent",
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

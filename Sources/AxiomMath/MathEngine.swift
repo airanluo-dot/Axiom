@@ -48,6 +48,9 @@ public struct MathEngine: Sendable {
     /// User and installed native functions, excluding built-ins and special forms.
     /// Consumers use this dispatch metadata before interpreting a call structurally.
     public var customFunctionNames: Set<String> { Set(userFunctions.keys).union(nativeFunctions.keys) }
+    /// Native implementations take precedence over same-named user definitions.
+    /// Structural consumers must retain that dispatch order when expanding calls.
+    public var nativeFunctionNames: Set<String> { Set(nativeFunctions.keys) }
     /// Use this spelling for dependency keys and externally supplied bindings.
     /// It follows the parser's Unicode, Greek and TeX-subscript normalization.
     /// Validation is separate so existing nonthrowing variable setters remain

@@ -28,6 +28,13 @@
       "tool": "Python standard-library Decimal",
       "significantDecimalDigits": 2400,
       "description": "Independent real logarithm/square-root identities evaluated at 2400 decimal digits, then ROUND_HALF_UP to the requested fractional places. No Axiom or MPFR value is used as the oracle."
+    },
+    {
+      "id": "decimal-1800-root-reciprocal-hyperbolic",
+      "kind": "independent-computation",
+      "tool": "Python standard-library Decimal",
+      "significantDecimalDigits": 1800,
+      "description": "Positive nth roots use exp(ln(x)/n); signs and reciprocals follow exact real-domain identities. Reciprocal hyperbolic functions use independent Decimal exp formulas. Exact rational and domain cases follow elementary identities. No Axiom/GMP/MPFR output supplies these expected strings."
     }
   ],
   "cases": [
@@ -678,6 +685,424 @@
       "mathematicalBasis": "Both odd inverse hyperbolic functions vanish exactly at zero.",
       "referenceIds": [
         "decimal-2400-inverse-hyperbolic"
+      ]
+    },
+    {
+      "id": "root-exact-positive",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(8,3)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "2.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "root-exact-negative",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(-8,3)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "-2.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "root-negative-degree",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(-8,-3)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "-0.50000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "root-exact-fraction",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(1/27,3)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "0.33333333333333333333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "id": "root-fraction-equality",
+      "category": "roots-and-hyperbolic",
+      "expression": "if(root(1/27,3)=1/3,1,0)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "root-fourth-alias",
+      "category": "roots-and-hyperbolic",
+      "expression": "nthroot(16,4)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "2.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "root-reciprocal-degree",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(4,1/2)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "root-power-identity",
+      "category": "roots-and-hyperbolic",
+      "expression": "if(root(2,3)^3=2,1,0)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "root-zero-positive-degree",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(0,2/3)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "sech-zero",
+      "category": "roots-and-hyperbolic",
+      "expression": "sech(0)",
+      "digits": 80,
+      "mathematicalBasis": "Exact real root, rational, power or hyperbolic identity.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "root-irrational",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(2,3)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.25992104989487316476721060727822835057025146470150798008197511215529967651395948"
+    },
+    {
+      "id": "cbrt-irrational",
+      "category": "roots-and-hyperbolic",
+      "expression": "cbrt(2)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.25992104989487316476721060727822835057025146470150798008197511215529967651395948"
+    },
+    {
+      "id": "root-negative-irrational",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(-2,3)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "-1.25992104989487316476721060727822835057025146470150798008197511215529967651395948"
+    },
+    {
+      "id": "root-noninteger-degree",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(9,3/2)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "4.32674871092222514696491493234032876517560776049805173263924858362506279048999202"
+    },
+    {
+      "id": "root-tiny-exact",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(1e-300,3)",
+      "digits": 120,
+      "mathematicalBasis": "The real cube root of 10^-300 is exactly 10^-100.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000"
+    },
+    {
+      "id": "root-large-exact",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(1e300,3)",
+      "digits": 20,
+      "mathematicalBasis": "The cube root of 10^300 is exactly 10^100.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000"
+    },
+    {
+      "id": "sech-one",
+      "category": "roots-and-hyperbolic",
+      "expression": "sech(1)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "0.64805427366388539957497735322615032310848931207194202303786533731871759564671283"
+    },
+    {
+      "id": "csch-one",
+      "category": "roots-and-hyperbolic",
+      "expression": "csch(1)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "0.85091812823932154513384276328717528418172466091033961699042115172900336432146510"
+    },
+    {
+      "id": "coth-one",
+      "category": "roots-and-hyperbolic",
+      "expression": "coth(1)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.31303528549933130363616124693084783291201394124045265554315296756708427046187438"
+    },
+    {
+      "id": "coth-negative",
+      "category": "roots-and-hyperbolic",
+      "expression": "coth(-1)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "-1.31303528549933130363616124693084783291201394124045265554315296756708427046187438"
+    },
+    {
+      "id": "coth-large-bounded",
+      "category": "roots-and-hyperbolic",
+      "expression": "coth(100000)",
+      "digits": 80,
+      "mathematicalBasis": "coth(x)=1+2/(exp(2x)-1); at x=100000 the correction is less than 10^-80000, so all 80 requested places round to 1.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "sech-large-small",
+      "category": "roots-and-hyperbolic",
+      "expression": "sech(100000)",
+      "digits": 80,
+      "mathematicalBasis": "0<sech(100000)<2 exp(-100000)<10^-40000, hence 80 fractional places round to 0 without implying exact zero.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "0.00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "coth-small-amplified",
+      "category": "roots-and-hyperbolic",
+      "expression": "1e-100*coth(1e-100)",
+      "digits": 20,
+      "mathematicalBasis": "x*coth(x)=1+x^2/3+O(x^4); the positive correction is below half a unit at 20 fractional places.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.00000000000000000000"
+    },
+    {
+      "id": "coth-small-strict",
+      "category": "roots-and-hyperbolic",
+      "expression": "if(coth(1e-100)>1e100,1,0)",
+      "digits": 20,
+      "mathematicalBasis": "For positive x, tanh(x)<x, so coth(x)>1/x. Equality cannot be inferred from rounded digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.00000000000000000000"
+    },
+    {
+      "id": "inverse-sech-half",
+      "category": "roots-and-hyperbolic",
+      "expression": "asech(1/2)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "1.31695789692481670862504634730796844402698197146751647976847225692046018541644398"
+    },
+    {
+      "id": "inverse-csch-one",
+      "category": "roots-and-hyperbolic",
+      "expression": "acsch(1)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "0.88137358701954302523260932497979230902816032826163541075329560865337718422202609"
+    },
+    {
+      "id": "inverse-coth-two",
+      "category": "roots-and-hyperbolic",
+      "expression": "acoth(2)",
+      "digits": 80,
+      "mathematicalBasis": "Independent Decimal elementary identity at 1800 significant digits.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedDecimal": "0.54930614433405484569762261846126285232374527891137472586734716681874714660930448"
+    },
+    {
+      "id": "root-even-negative",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(-16,4)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "domain_error"
+    },
+    {
+      "id": "root-degree-zero",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(2,0)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "domain_error"
+    },
+    {
+      "id": "root-reciprocal-zero",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(0,-3)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "domain_error"
+    },
+    {
+      "id": "csch-pole",
+      "category": "roots-and-hyperbolic",
+      "expression": "csch(0)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "division_by_zero"
+    },
+    {
+      "id": "coth-pole",
+      "category": "roots-and-hyperbolic",
+      "expression": "coth(0)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "division_by_zero"
+    },
+    {
+      "id": "inverse-csch-pole",
+      "category": "roots-and-hyperbolic",
+      "expression": "acsch(0)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "division_by_zero"
+    },
+    {
+      "id": "inverse-sech-domain",
+      "category": "roots-and-hyperbolic",
+      "expression": "asech(1+1e-100)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "domain_error"
+    },
+    {
+      "id": "inverse-coth-domain",
+      "category": "roots-and-hyperbolic",
+      "expression": "acoth(1)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "domain_error"
+    },
+    {
+      "id": "root-cancelled-invalid",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(cos(1e-100)-1,4)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "domain_error"
+    },
+    {
+      "id": "root-degree-budget",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(2,100001)",
+      "digits": 20,
+      "mathematicalBasis": "The original expression must satisfy its exact real domain or explicit degree budget before producing a result.",
+      "referenceIds": [
+        "decimal-1800-root-reciprocal-hyperbolic"
+      ],
+      "expectedError": "resource_limit"
+    },
+    {
+      "id": "root-negative-reciprocal-integral-degree",
+      "category": "roots-and-hyperbolic",
+      "expression": "root(-8,1/2)",
+      "digits": 20,
+      "expectedDecimal": "64.00000000000000000000",
+      "mathematicalBasis": "For degree 1/2 the root expression is the integer power (-8)^2, consistent with the shared ordinary evaluator.",
+      "referenceIds": [
+        "real-analysis-identities"
       ]
     }
   ]

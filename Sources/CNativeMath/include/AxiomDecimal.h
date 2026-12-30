@@ -24,13 +24,23 @@ AxiomNativeStatus axiom_decimal_elementary(const char *operation,
  * use the same decimal fixed-point scale. An interval straddling a domain
  * boundary returns INDETERMINATE; an entirely invalid interval returns DOMAIN.
  * Operations: sqrt, exp, log, atan, asin, acos, sin, cos, sinh, cosh, tanh,
- * asinh, acosh, atanh and pi. acosh includes 1; atanh excludes both -1 and 1.
+ * sech, csch, coth, asinh, acosh, atanh and pi. acosh includes 1; atanh
+ * excludes both -1 and 1. csch/coth exclude zero; sech includes its maximum.
  * sin/cos use a global derivative bound, including interior extrema. */
 AxiomNativeStatus axiom_decimal_interval(const char *operation,
                                          const char *lower, size_t lower_length,
                                          const char *upper, size_t upper_length,
                                          uint32_t places, char **output_lower,
                                          char **output_upper)
+    AXIOM_NATIVE_NOEXCEPT;
+/* Outward-rounded real nth root, using MPFR rootn_ui. degree is 1...100000.
+ * Odd roots include negative arguments; even roots require nonnegative ones.
+ * Endpoints, resource limits, ownership and boundary statuses match interval. */
+AxiomNativeStatus axiom_decimal_root_interval(uint32_t degree,
+                                              const char *lower, size_t lower_length,
+                                              const char *upper, size_t upper_length,
+                                              uint32_t places, char **output_lower,
+                                              char **output_upper)
     AXIOM_NATIVE_NOEXCEPT;
 /* Convert an exact rational, or its nonnegative square root, to IEEE binary64
  * round-to-nearest-even. Agreement of two outward MPFR bounds certifies the

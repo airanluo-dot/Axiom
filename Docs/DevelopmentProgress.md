@@ -3,12 +3,52 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **49**, exclusively sourced from
+- Existing branch: `main`; numeric build: **50**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation checkpoint: **Build 49**, based on
-  `607dbbbfc39f52a0c87e8e58d08840061723e14a` on `main`; implementation commit
-  identity is recorded after the source checkpoint is uploaded.
+- Current implementation: **Build 50, locally verified**, prepared from Build49
+  `7c12e21d58511340d5b60eb2d6e86c4b4e2a354b` on `main`. The publishing commit
+  and CI identifiers must be recorded after this checkpoint is pushed.
+  Shared compilation passed, followed by **774 XCTest +55 Swift Testing** with
+  zero failures/errors, including the actual CI parallel mode and XML. The first
+  run's two tangent failures exposed lost parentheses around negative power bases;
+  the shared serializer is repaired and the unchanged failures plus new regression
+  evidence are retained. A separate reference-checker wrapper error was corrected
+  without changing the product MCP contract.
+  All executable references passed: **95 precision, 51 cross-module boundary and
+  12 returned-domain-guard cases per protocol**, plus 8 solver, 7 derivation,
+  16 matrix, 30 moment, 10 function-binding and 10 recognized-LaTeX requests.
+  Native ABI checks passed: 647 integer, 15 elementary, 6 polynomial, 42 interval
+  and 34 rational/binary64 checks. The 16 coverage checks preserve all 358 rows.
+  `Evidence/Build50-ReferenceResults.json` indexes original logs/XML/receipts,
+  exact binaries and source fingerprint; `Evidence/Build50-Validation.zip` retains
+  them unchanged. This is Linux/shared evidence, **not macOS or physical acceptance**.
+  Implemented repairs: whole-family original-domain guards, scale-invariant
+  tangent membership/normalization, exact shared list moments, GMP/MPFR real
+  roots and reciprocal hyperbolics, range-safe exact unit conversions, and
+  shared table-header search. See `PrecisionAndUnitBoundaries.md`,
+  `ListStatisticsArithmetic.md`, `TangentPlanes.md`, and the system API contract.
+  General unresolved domains remain conditional; exact membership does not project
+  approximate off-surface coordinates; real precision and resource limits remain.
+  Next work is actual native validation and the observed Vision/PencilKit failures.
+  Build51 recognition changes are separate ignored drafts until this checkpoint
+  is committed; they are not implemented/verified by this record. Native and
+  portable CI are now independently queued so one job need not wait for the other;
+  no claim is made that this repairs the unexplained prior runner cancellation.
+- Latest committed implementation: **Build 49**,
+  `7c12e21d58511340d5b60eb2d6e86c4b4e2a354b`, based on
+  `607dbbbfc39f52a0c87e8e58d08840061723e14a` on `main`.
+  [Build49 verification](https://github.com/airanluo-dot/Axiom/actions/runs/52860377051)
+  portable job `163640076996` passed 728 XCTest and 55 Swift Testing; native
+  job `163641126308` cancelled after 15 minutes and 1 second with runner ID 0,
+  no assigned runner name and no steps. Its log request returned BlobNotFound;
+  the underlying scheduling/cancellation cause is not established. No product
+  native result is inferred. Separate model probe
+  [52860377065](https://github.com/airanluo-dot/Axiom/actions/runs/52860377065),
+  job `163640077046`, succeeded for all six original images. Unchanged artifacts
+  `Evidence/Build49-Portable-CI.zip` and `Evidence/Build49-CoreML-Probe.zip` are
+  retained; `Evidence/Build49-CIResults.json` indexes the exact job metadata,
+  original artifacts and actual probe results. No installer or release was published.
   Shared compilation succeeded; **728 XCTest and 55 Swift Testing passed**.
   An initial Linux discovery failure from three synchronous actor-isolated
   XCTest methods was corrected by using the framework's async entry points;
@@ -32,11 +72,9 @@
   A separate whole-scope review reproduced real system-domain, tangent scaling,
   unit range, high-precision function, table-header search and list-statistics
   defects. `KnownLimits.md` and three `Evidence/Build49-Scope-Audit-*.json`
-  transcripts preserve them; affected rows are explicitly failed/pending.
-  Next work: preserve original argument domains across whole affine solution
-  families; make tangent membership/normalization scale invariant; reuse native
-  precision for root functions and range-safe moments/units; include table
-  headers in shared search. These are internal checkpoints of the same Beta.
+  transcripts preserve their original failures. Build50 above implements and
+  independently checks bounded corrections; affected rows now have partial
+  automated evidence and remain pending complete acceptance.
 - Previous implementation: **Build 48**, `a5629aafde2b4f268e07ed038d50521d536dae20`,
   based on `01fef1c49c9308a0d5e11ee7a6a98995edd5373c` on `main`.
   Portable CI passed **717 XCTest +49 Swift Testing**, all 16 coverage checks
@@ -419,30 +457,29 @@ of the source fingerprint and its changes trigger CI. All 16 focused metadata re
 
 ## Native/remaining blockers
 
-- Follow Build 48 native job `163622341661`, which actually acquired a runner,
-  and independent probe job `163621195447`, currently queued. Build 46's two
-  attempts and Build 47 previously cancelled without a runner or steps; their
-  underlying cause remains unidentified. Confirm App Intents metadata, geometry,
-  formula and AX compilation, actual native tests, relocation and launch.
-  Static source review is not SDK type-checking, linking or actual app testing.
+- Build49 product-native job `163641126308` cancelled with no assigned runner
+  or executed step. Build48 job `163622341661` remains the latest actual full
+  native failure record. Build49's separate probe job `163640077046` succeeded
+  on six unchanged images; it does not validate the integrated product, signing,
+  relocation, radical raster fixes or native UI. Inspect the next full native run.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
-  architectures, SwiftMath bundles, moved-app execution and real signing state.
-- Build 45 native OCR again failed in Vision's accurate E5 compiler; PencilKit
-  returned nil for both the whole real drawing and all three real subsets.
-  The documented API order and active language were verified; the cause remains
-  undetermined. No speculative delay, template or replacement text was added.
-  The failed image
-  fixtures remain enabled. See `RecognitionVerification.md`; no complete 2D
-  formula/handwriting accuracy claim has been made. Native printed-text fallback
-  candidates were evaluated separately and are not product dependencies. The
-  direct native Tesseract probe preserved all 60 runs: 30 ordinary printed-text
-  cases were exact; 30 mathematical-image cases retained substantial errors.
-  The reproducible archive is `Evidence/OCR-PrintedFallback-2026-12-31.tar.gz`.
-  `CoreMLFormulaProbe.md` now supplies the fixed permitted model bytes, an
-  independently implemented in-process adapter and six unchanged native images.
-  Preparation and checksums passed; native model compilation, inference and
-  handwritten accuracy have not been verified. Execute and review this probe
-  on macOS before deciding product integration or recognition acceptance.
+  architectures, SwiftMath/model resources, moved-app execution and signing state.
+- Build48 Vision accurate recognition failed on both original images across
+  seven actual attempts per image; the fast layout pass never executed because
+  it depended on accurate success. Evaluate an independently attempted native
+  fast recovery with truthful quality/configuration/revision and unchanged
+  accuracy assertions. Do not claim it already succeeded.
+- The original PencilKit fraction returned nil for the complete drawing and
+  three subsets. Preserve this evidence. A proposed separate formula-drawing
+  path must render the same actual PKDrawing through native APIs, record stroke,
+  drawing and PNG provenance, then run the existing Core ML image engine.
+  Any seventh derived image is additional evidence, not a replacement for the
+  six original probe images or a successful PencilKit text-recognizer claim.
+- The fixed Core ML probe has now succeeded twice on ARM64 for six printed
+  images; Build49 integrated the selected offline native backend. Product/native
+  and handwriting results remain pending. The native Tesseract printed fallback
+  probe remains a comparison only, not a product dependency. See
+  `RecognitionVerification.md` and `CoreMLFormulaProbeResults.md`.
 - `KnownLimits.md` preserves the original reducible-cubic exact-root gap and the
   bounded factor-reuse correction. Higher-degree remainders outside that existing
   search still lack complete root isolation. General coupled binary64 matrices
@@ -450,10 +487,9 @@ of the source fingerprint and its changes trigger CI. All 16 focused metadata re
   the solver does not silently erase unresolved nonzero data.
 - All original coverage gaps remain. Continue source/test/evidence review per
   row; do not remove pending features or mark unsupported methods complete.
-- The structural editor now exposes composite selection through help/actions
-  and has four new native regressions. These have not run on a Mac; actual
-  VoiceOver speech, rotor behavior, focus and Chinese IME interaction still
-  require physical acceptance.
+- The four structural-editor AX regressions passed in the actual Build48 native
+  run. VoiceOver speech, rotor behavior, focus and Chinese IME interaction still
+  require physical acceptance; structural tests do not replace them.
 - Physical macOS 27: Chinese IME, keyboard/trackpad, VoiceOver, document conflicts,
   autosave, offline operation, recognition corpus, Shortcuts and measured
   performance. Neither CI process launch nor CPU timing substitutes for this.
@@ -477,6 +513,8 @@ python3 script/test_precision_reference.py
 python3 script/test_linear_algebra_reference.py
 python3 script/test_distribution_moments_reference.py
 python3 script/test_formula_context_reference.py
+python3 script/test_recognized_latex_reference.py
+python3 script/test_scope_boundary_reference.py
 ```
 
 `build_native_math.py` accepts `--source-cache PATH` for already obtained locked

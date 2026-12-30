@@ -34,6 +34,7 @@ final class DocumentTests: XCTestCase {
         history.replace(with: edited); history.undo(); XCTAssertEqual(history.current, document)
         history.redo(); XCTAssertEqual(history.current, edited)
         XCTAssertEqual(document.search("DOMAIN").count, 1); XCTAssertEqual(document.search("derivative").count, 1)
+        XCTAssertEqual(document.search("TERM").map(\.id), [document.blocks[1].id])
     }
 }
 

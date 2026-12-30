@@ -77,6 +77,12 @@ AxiomNativeStatus axiom_bigint_sqrtrem(const AxiomBigInteger *value,
                                       AxiomBigInteger **root,
                                       AxiomBigInteger **remainder)
     AXIOM_NATIVE_NOEXCEPT;
+/* Nonnegative floor nth root and exact remainder. degree is 1...100000;
+ * negative inputs return DOMAIN. Uses GMP rootrem, not a floating estimate. */
+AxiomNativeStatus axiom_bigint_rootrem(const AxiomBigInteger *value,
+                                      uint32_t degree, AxiomBigInteger **root,
+                                      AxiomBigInteger **remainder)
+    AXIOM_NATIVE_NOEXCEPT;
 
 #ifdef __cplusplus
 }

@@ -109,9 +109,7 @@ extension AutomationService {
             switch kind {
             case "tangent":
                 let point = Point3D(x: try a.number("x"), y: try a.number("y"), z: try a.number("z"))
-                let residualAtPoint = try evaluate(point.x, point.y, point.z)
-                guard abs(residualAtPoint) <= 1e-7 else { throw AutomationError.invalidArgument("The tangent point is not on the specified level surface") }
-                return try .from(MeshSampler3D.tangentPlane(at: point, function: evaluate))
+                return try .from(verifiedTangentPlane(at: point, expression: parsed, engine: engine))
             case "section":
                 guard let axis = Axis3D(rawValue: try a.string("axis", default: "z")) else { throw AutomationError.invalidArgument("axis must be x, y or z") }
                 return try .from(MeshSampler3D.crossSection(axis: axis, value: a.number("value", default: 0), bounds: bounds2D(a), function: evaluate))
@@ -125,6 +123,61 @@ extension AutomationService {
             maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
             maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
         return try plotSeriesResult(series, kind: "mesh", field: "mesh", dimension: 3)
+    }
+
+    /// A requested point must satisfy the original scalar equation. A rounded
+    /// zero or a small field value is not a scale-independent membership test.
+    private func verifiedTangentPlane(at point: Point3D, expression: MathExpression,
+                                      engine: MathEngine) throws -> TangentPlane {
+        try Task.checkCancellation()
+        guard point.isFinite else { throw AutomationError.invalidArgument("The tangent point must have finite coordinates") }
+        var precise = engine
+        // Preserve the represented binary64 inputs exactly, including document
+        // scalar bindings. The precision engine otherwise accepts decimal text
+        // as the intended value of an inexact binding.
+        for (name, value) in engine.constants {
+            if case .real(let number) = value, number.isFinite {
+                precise.setVariable(name: name, value: .exact(try Rational(exactBinary64: number)))
+            }
+        }
+        for (name, number) in [("x", point.x), ("y", point.y), ("z", point.z)] {
+            precise.setVariable(name: name, value: .exact(try Rational(exactBinary64: number)))
+        }
+        func decision(_ condition: MathExpression, context: String) throws -> Bool {
+            let query = MathExpression.piecewise([(condition, .number(1))], otherwise: .number(0))
+            do {
+                let result = try precise.highPrecision(query.description, digits: 1)
+                // Only the exact Boolean branch is converted. The shared
+                // evaluator must resolve its outward bounds before choosing it.
+                return try Rational(decimal: result.decimal) == 1
+            } catch MathError.nonConvergence(let detail) {
+                throw MathError.nonConvergence("\(context) remains indeterminate; no tangent plane was certified. \(detail)")
+            }
+        }
+        // Evaluate the unsimplified source before differentiation: division
+        // holes and eager user-function arguments must remain in the domain.
+        guard try decision(.binary("=", expression, .number(0)), context: "Membership of the requested point in the original surface") else {
+            throw AutomationError.invalidArgument("The requested tangent point does not satisfy the original surface equation. Supply a point on the surface; this operation does not project a nearby point onto it.")
+        }
+        let derivatives = try ["x", "y", "z"].map { try engine.derivative(expression, variable: $0) }
+        let squares = derivatives.map { MathExpression.binary("^", $0, .number(2)) }
+        let squaredNorm = squares.dropFirst().reduce(squares[0]) { MathExpression.binary("+", $0, $1) }
+        guard try decision(.binary(">", squaredNorm, .number(0)), context: "A nonzero gradient at the requested point") else {
+            throw AutomationError.invalidArgument("The original surface has a zero gradient at this point. The gradient method cannot certify a unique tangent plane here.")
+        }
+        // Normalize before converting to binary64. Computing the raw gradient
+        // in Double first would overflow/underflow under an innocuous scalar
+        // multiplication of the equation. Explicit builtin bypasses overrides.
+        let norm = MathExpression.call("builtin", [.symbol("sqrt"), squaredNorm])
+        let values = try derivatives.map { derivative -> Double in
+            try Task.checkCancellation()
+            let component = MathExpression.binary("/", derivative, norm)
+            // Fractional decimal places are not significant digits: a fixed
+            // decimal rendering would erase representable components such as
+            // 1e-300. Project the propagated enclosure directly to binary64.
+            return try precise.highPrecisionBinary64(component.description)
+        }
+        return try MeshSampler3D.tangentPlane(at: point, gradient: Point3D(x: values[0], y: values[1], z: values[2]))
     }
 
     private func plotSeriesResult<G: Codable & Sendable>(_ series: PlotSeries<G>, kind: String, field: String,

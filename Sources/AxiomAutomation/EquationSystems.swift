@@ -2,13 +2,13 @@ import Foundation
 import AxiomMath
 import AxiomNumerics
 
-private struct NonlinearEquation: Error {
+struct NonlinearEquation: Error {
     let reason: String
 }
 
 /// Extracts affine coefficients structurally, without cancelling variable
 /// denominators or converting exact rational coefficients through Double.
-private struct AffineSystemCompiler {
+struct AffineSystemCompiler {
     struct Form {
         var coefficients: [MathValue]
         var constant: MathValue
@@ -22,6 +22,10 @@ private struct AffineSystemCompiler {
     let engine: MathEngine
     let unknowns: [String]
     var remaining = 20_000
+    // The evaluator eagerly evaluates every user argument, even if the body
+    // does not refer to its parameter. Expansion may erase its value, never
+    // its domain. These expressions are captured before each substitution.
+    var originalArguments: [MathExpression] = []
 
     func constant(_ value: MathValue) throws -> Form {
         switch value {
@@ -75,20 +79,43 @@ private struct AffineSystemCompiler {
             default: throw NonlinearEquation(reason: "Nonlinear or relational operator: \(operation)")
             }
         case .call(let name, let arguments):
-            if let function = engine.userFunctions[name] {
+            if name == "onDomain" {
+                guard arguments.count == 2 else { throw MathError.functionArity(name, expected: "2", actual: arguments.count) }
+                originalArguments.append(arguments[0])
+                return try compile(arguments[1], depth: depth + 1)
+            }
+            // These forms have descriptors, lexical binders, or lazy branches;
+            // evaluating all arguments as ordinary coefficients changes them.
+            if ["if", "with", "for", "integral", "derivative", "member"].contains(name)
+                || (["sum", "product", "sequence"].contains(name) && (4...5).contains(arguments.count)) {
+                let domain = try engine.inspectRealDomain(expression.description)
+                if let symbols = domain.freeSymbols, Set(symbols).isDisjoint(with: unknowns) {
+                    return try constant(engine.evaluate(expression))
+                }
+                throw NonlinearEquation(reason: "A scoped or lazy expression requires its original evaluator: \(name)")
+            }
+            if !engine.nativeFunctionNames.contains(name), let function = engine.userFunctions[name] {
                 guard arguments.count == function.parameters.count else { throw MathError.functionArity(name, expected: String(function.parameters.count), actual: arguments.count) }
+                originalArguments.append(contentsOf: arguments)
                 let substitutions = Dictionary(uniqueKeysWithValues: zip(function.parameters, arguments))
                 return try compile(engine.substitute(function.expression, bindings: substitutions), depth: depth + 1)
             }
+            let actualArguments: [MathExpression]
+            let descriptor: MathExpression?
+            if name == "builtin" {
+                guard let first = arguments.first, case .symbol = first else { throw MathError.domain("builtin requires a function name followed by its arguments") }
+                descriptor = first; actualArguments = Array(arguments.dropFirst())
+            } else { descriptor = nil; actualArguments = arguments }
             var values: [MathValue] = []
-            for argument in arguments {
+            for argument in actualArguments {
                 let form = try compile(argument, depth: depth + 1)
                 guard !form.dependsOnUnknowns else { throw NonlinearEquation(reason: "Variable-dependent function: \(name)") }
                 values.append(form.constant)
             }
             let symbols = values.indices.map { "__coefficient_\($0)" }
             let bindings = Dictionary(uniqueKeysWithValues: zip(symbols, values))
-            let value = try engine.evaluate(.call(name, symbols.map(MathExpression.symbol)), bindings: bindings)
+            let callArguments = (descriptor.map { [$0] } ?? []) + symbols.map(MathExpression.symbol)
+            let value = try engine.evaluate(.call(name, callArguments), bindings: bindings)
             return try constant(value)
         case .list, .piecewise: throw NonlinearEquation(reason: "List or piecewise expression is not a single affine equation")
         }
@@ -126,6 +153,7 @@ extension AutomationService {
             for expression in residuals { forms.append(try compiler.compile(expression)) }
             let matrix = try MathMatrix(forms.map(\.coefficients))
             let right = try forms.map { try compiler.arithmetic("-", .integer(0), $0.constant) }
+            let domain = try EquationSystemDomain.inspect(compiler.originalArguments, engine: evaluator, unknowns: unknowns)
             var result: [String: JSONValue]
             if matrix.isExact && right.allSatisfy(\.isExact) {
                 result = try exactLinearSystem(matrix, rhs: right, engine: evaluator, tolerance: tolerance).objectValue ?? [:]
@@ -133,19 +161,66 @@ extension AutomationService {
                 result["method"] = .string("Exact structural affine extraction and rational RREF")
                 if let particular = result["particularSolution"] {
                     let values = try particular.decode(MathValue.self).requireList()
-                    result["solution"] = .object(try Dictionary(uniqueKeysWithValues: zip(unknowns, values)).mapValues(JSONValue.from))
-                    let checked = try residuals.map { try evaluator.evaluate($0, bindings: Dictionary(uniqueKeysWithValues: zip(unknowns, values))) }
-                    guard checked.allSatisfy(AffineSystemCompiler.Form.zero) else { throw MathError.nonConvergence("Exact system candidate did not satisfy the original equations") }
-                    result["residuals"] = try .from(checked)
+                    let basis = try (result["nullspaceBasis"] ?? .array([])).decode([[MathValue]].self)
+                    if !basis.isEmpty, domain.needsGuards {
+                        let family = try EquationSystemDomain.family(origin: values, basis: basis, requirements: domain,
+                            residuals: residuals, unknowns: unknowns, engine: evaluator, exact: true)
+                        result["status"] = .string(family.extent == .empty ? "none" : family.extent == .conditional ? "conditional" : "infinite")
+                        result["isComplete"] = .bool(family.extent != .conditional)
+                        result["solutionSet"] = family.value
+                        // An affine origin can be excluded. Do not export it as
+                        // a solution or expose an unqualified basis for a set
+                        // which still requires the original domain predicates.
+                        result.removeValue(forKey: "particularSolution")
+                        result.removeValue(forKey: "nullspaceBasis")
+                        result["method"] = .string("Exact affine RREF intersected with every original eager-argument domain")
+                    } else {
+                        let uniqueDomain = basis.isEmpty && domain.needsGuards
+                            ? try EquationSystemDomain.family(origin: values, basis: [], requirements: domain,
+                                residuals: residuals, unknowns: unknowns, engine: evaluator, exact: true) : nil
+                        if uniqueDomain?.extent == .empty {
+                            result["status"] = .string("none")
+                            result["rejectedAffineCandidate"] = particular
+                            result["solutionSet"] = uniqueDomain?.value
+                            result["domainFailure"] = .string("The only affine candidate violates an exact original eager-argument domain condition.")
+                            result.removeValue(forKey: "particularSolution")
+                            result.removeValue(forKey: "nullspaceBasis")
+                        } else {
+                            do {
+                                let bindings = Dictionary(uniqueKeysWithValues: zip(unknowns, values))
+                                let checked = try residuals.map { try evaluator.evaluate($0, bindings: bindings) }
+                                guard checked.allSatisfy(AffineSystemCompiler.Form.zero) else { throw MathError.nonConvergence("Exact system candidate did not satisfy the original equations") }
+                                result["solution"] = .object(try bindings.mapValues(JSONValue.from))
+                                result["residuals"] = try .from(checked)
+                            } catch MathError.divisionByZero {
+                                guard basis.isEmpty else { throw MathError.divisionByZero }
+                                result["status"] = .string("none")
+                                result["rejectedAffineCandidate"] = particular
+                                result["domainFailure"] = .string("The only affine candidate is outside an original division domain, including eager user-function arguments.")
+                                result.removeValue(forKey: "particularSolution")
+                                result.removeValue(forKey: "nullspaceBasis")
+                            }
+                        }
+                    }
                 }
             } else {
                 let numeric = try Matrix(matrix.values.map { try $0.map { try $0.requireReal() } })
                 let solution = try numeric.solve(right.map { try $0.requireReal() }, tolerance: tolerance)
                 result = ["status": .string(solution.kind.rawValue), "exact": .bool(false), "arithmetic": .string("binary64"), "isComplete": .bool(false), "rank": .number(Double(solution.rank)), "nullspaceBasis": try .from(solution.nullspaceBasis), "method": .string("Structural affine extraction and scaled numerical row reduction")]
                 if let values = solution.particular {
-                    result["solution"] = try .from(Dictionary(uniqueKeysWithValues: zip(unknowns, values)))
-                    result["particularSolution"] = try .from(values)
-                    result["maximumResidual"] = solution.maximumResidual.map(JSONValue.number) ?? .null
+                    if domain.needsGuards {
+                        let family = try EquationSystemDomain.family(origin: values.map(MathValue.real),
+                            basis: solution.nullspaceBasis.map { $0.map(MathValue.real) }, requirements: domain,
+                            residuals: residuals, unknowns: unknowns, engine: evaluator, exact: false)
+                        result["status"] = .string(family.extent == .empty ? "none" : "conditional")
+                        result["solutionSet"] = family.value
+                        result.removeValue(forKey: "nullspaceBasis")
+                        if family.extent == .empty { result["isComplete"] = .bool(true) }
+                    } else {
+                        result["solution"] = try .from(Dictionary(uniqueKeysWithValues: zip(unknowns, values)))
+                        result["particularSolution"] = try .from(values)
+                        result["maximumResidual"] = solution.maximumResidual.map(JSONValue.number) ?? .null
+                    }
                 }
             }
             result["unknowns"] = try .from(unknowns)

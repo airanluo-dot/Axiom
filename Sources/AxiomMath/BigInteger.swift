@@ -132,6 +132,21 @@ public struct BigInteger: Sendable, Hashable, Comparable, Codable, CustomStringC
         return result
     }
 
+    /// Nonnegative floor root with the exact difference from its nth power.
+    /// Perfect rational roots use this GMP result to preserve exact provenance.
+    public func nthRoot(_ degree: Int) throws -> (root: BigInteger, remainder: BigInteger) {
+        try Task.checkCancellation()
+        guard !isNegative, degree > 0 else { throw MathError.domain("Integer root requires a nonnegative radicand and positive degree") }
+        guard degree <= 100_000 else { throw MathError.resourceLimit("Integer root degree must not exceed 100000") }
+        var root: OpaquePointer?, remainder: OpaquePointer?
+        let status = axiom_bigint_rootrem(storage.handle, UInt32(degree), &root, &remainder)
+        try Self.check(status, operation: "exact integer nth root")
+        guard let root, let remainder else { throw MathError.nonConvergence("Native integer root returned incomplete output") }
+        let result = (root: BigInteger(adopting: root), remainder: BigInteger(adopting: remainder))
+        try Task.checkCancellation()
+        return result
+    }
+
     /// Existing arithmetic operators are nonthrowing. A valid immutable input
     /// cannot produce a domain failure in these operations. Allocation failure
     /// remains fail-fast, as with Swift allocations and GMP's default allocator;

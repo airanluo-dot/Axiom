@@ -246,7 +246,7 @@ struct MathToolsView: View {
     }
     private var parameterHelp: String {
         switch operation {
-        case "solve.system": return "JSON 对象：equations 为方程字符串数组，unknowns 为未知数名称数组。非线性系统还需 initial 初值数组。可选 tolerance 与 maxIterations；结果会区分完整线性解集、已核验的局部候选和未定状态。"
+        case "solve.system": return "JSON 对象：equations 为方程字符串数组，unknowns 为未知数名称数组。非线性系统还需 initial 初值数组。solutionSet 中的参数条件和原式守卫必须同时满足，仿射原点与基向量本身不代表完整解族。conditional 表示保留原定义域的条件集合，尚未完成域分类；其余结果区分完整解集、局部候选和未定状态。"
         case "matrix": return "JSON 对象：otherExpression 为第二个矩阵表达式，scalarExpression 为倍数表达式，rhsExpression 为右端向量表达式，exponent 为整数幂；rhs、other、scalar 也可直接填写数值数据。"
         case "statistics": return "JSON 对象：op 指定方法；data 为单样本列表，x、y 为双样本列表；均值检验可用 summary 或 summaryX/summaryY（count、mean、sd）替代对应列表。null 为零假设值；confidence 为置信水平；alternative 可选 twoSided、less、greater。z 检验汇总中的 sd 是已知总体标准差。"
         case "distribution": return "JSON 对象：name 选择 normal、t、chiSquare、uniform、binomial、poisson、geometric、exponential、gamma、beta、f 或 discrete；op 选择 pdf、pmf、cdf、quantile、probability、summary 或 sample，并填写分布参数。抽样默认采用文档种子；randomSeed 可填十进制 UInt64 字符串。"
@@ -498,7 +498,7 @@ struct StructuredResultView: View {
         }
     }
     private func label(_ key: String) -> String {
-        ["expression":"表达式", "text":"结果", "value":"数值", "exact":"精确值", "roots":"实数解", "exactRoots":"精确解", "status":"求解状态", "excludedPoints":"排除点", "notes":"说明", "isComplete":"解集完备", "estimatedError":"误差估计", "evaluations":"函数计算次数", "method":"方法", "converged":"已收敛", "mean":"均值", "median":"中位数", "count":"样本数", "sampleVariance":"样本方差", "populationVariance":"总体方差", "pValue":"p 值", "statistic":"统计量", "degreesOfFreedom":"自由度", "confidenceInterval":"置信区间", "lower":"下界", "upper":"上界", "coefficients":"系数", "rSquared":"R²", "residuals":"残差", "integrationConstant":"积分常数"][key] ?? key
+        ["expression":"表达式", "text":"结果", "value":"数值", "exact":"精确值", "roots":"实数解", "exactRoots":"精确解", "status":"求解状态", "excludedPoints":"排除点", "notes":"说明", "isComplete":"解集完备", "estimatedError":"误差估计", "evaluations":"函数计算次数", "method":"方法", "converged":"已收敛", "mean":"均值", "median":"中位数", "count":"样本数", "sampleVariance":"样本方差", "populationVariance":"总体方差", "pValue":"p 值", "statistic":"统计量", "degreesOfFreedom":"自由度", "confidenceInterval":"置信区间", "lower":"下界", "upper":"上界", "coefficients":"系数", "rSquared":"R²", "residuals":"残差", "integrationConstant":"积分常数", "solutionSet":"含定义域约束的解集", "affineOrigin":"仿射候选原点（未断言为解）", "basis":"仿射候选基向量", "parameters":"自由参数", "parameterization":"参数化", "domainConditions":"原定义域必要条件", "parameterConditions":"参数必要条件", "parameterGuards":"原式参数守卫", "parameterPredicates":"原方程参数谓词", "domainClassification":"定义域分类", "domainClassificationComplete":"定义域分类完成", "isExactCharacterization":"集合的精确条件表示", "guardSemantics":"守卫求值约定", "domainFailure":"原定义域排除原因", "rejectedAffineCandidate":"被原定义域排除的候选"][key] ?? key
     }
 }
 #endif

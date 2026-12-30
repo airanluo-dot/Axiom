@@ -148,13 +148,56 @@ universal theorem prover. Nonlinear regression and geometric constraints report
 local convergence/residuals. Approximate plot meshes carry sampling limitations.
 
 `solve.system` takes equation strings and canonical unknown names. Structurally
-affine real systems retain rational coefficients when possible, classify the
-whole affine solution set and verify a particular solution in the original
-equations. Variable denominators are not cancelled to make an equation appear
-linear. Nonlinear inputs need one `initial` value per unknown and at least as
-many equations as unknowns. That path reports one local candidate, actual
-residuals and `isComplete:false`; a stationary least-squares point with nonzero
-residual is `undetermined`, never a proof of no solution.
+affine real systems retain rational coefficients when possible. Unrestricted
+exact systems keep the existing `unique` / `infinite` / `none`, particular
+solution and nullspace fields. Every user-function argument is evaluated eagerly
+by the shared engine, including an argument whose parameter is unused. Expansion
+therefore retains those arguments' original domains rather than checking only
+the zero-free-parameter point.
+
+When a domain restricts an affine family, the result instead contains
+`solutionSet.kind: "guarded-affine"`. Its `affineOrigin` and `basis` define the
+candidate space, and `parameters` / `parameterization` give its exact real
+parameterization. **The origin is not asserted to be a solution, and the basis
+alone is not the full solution set.** Such a response omits top-level `solution`,
+`particularSolution` and `nullspaceBasis`. For example, `f(t)=1` with equations
+`f(1/x)=1` and `x+y=1` gives `x=1-t, y=t` together with `t != 1`, not the entire
+line. No sampled particular point is used to prove the family's domain.
+
+`domainConditions` and `parameterConditions` retain proven necessary nonzero
+conditions in original and parameter coordinates. `originalArguments` records
+the captured eager expressions. `originalGuards` and `parameterGuards` preserve
+the **complete original equations** through `onDomain(originalResidual,1)`.
+The parameter form uses simultaneous `with` bindings so a free unknown inside a
+nested user function receives the same value as the outer equation. Bind all
+named parameters in the original functions/document context and evaluate every
+guard; each must succeed. `parameterPredicates` additionally execute the original
+equations and must be true. A domain failure excludes that parameter value;
+resource limits, unsupported operations and cancellation are not no-solution
+proofs and remain errors.
+
+Exact rational conditions which reduce to nonzero constants, proper affine
+hyperplanes or finite univariate polynomial zero/pole sets permit a global
+nonemptiness proof; their finite union cannot exhaust real parameter space.
+Those families return `infinite`, `isComplete:true`, with the restrictions
+attached. An identically zero required denominator yields `none`; a unique
+affine candidate excluded by its exact original domain also yields `none` and
+`rejectedAffineCandidate`. General domain classification returns
+`status:"conditional"`, `isComplete:false`, with the full executable guarded
+set preserved. `isExactCharacterization:true` describes that exact conditional
+representation, **not** a proof of nonemptiness or a completed domain
+classification. In particular, an ignored `sqrt(x)` argument may be complex
+when `x<0`; the real-elementary inspector's `x>=0` convention is not imposed on
+the shared complex-capable evaluator. A binary64 candidate family uses
+`guarded-affine-candidates` and never asserts an exact characterization.
+
+`capabilities` and MCP `tools/list` publish an `outputSchema` for these variants,
+including the `conditional` status and guarded-family fields. Variable
+denominators used in the equation's value are still not cancelled to manufacture
+an affine equation. Nonlinear inputs need one `initial` value per unknown and
+at least as many equations as unknowns. That path reports one local candidate,
+actual residuals and `isComplete:false`; a stationary least-squares point with
+nonzero residual is `undetermined`, never a proof of no solution.
 
 `document.save` requires the original revision UUID to replace an existing file.
 `document.edit` supports append, replace, remove, move, rename, setVariable and

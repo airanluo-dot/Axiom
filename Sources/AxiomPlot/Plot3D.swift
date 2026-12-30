@@ -433,20 +433,71 @@ public enum MeshSampler3D {
         }
     }
 
-    /// Tangent to the level set through `point`; gradient computed with central differences.
-    public static func tangentPlane(at point: Point3D, step: Double = 1e-5, function: (Double, Double, Double) throws -> Double) throws -> TangentPlane {
+    /// A plane from a supplied nonzero gradient. The caller establishes the
+    /// source's domain, level-set membership and differentiability.
+    public static func tangentPlane(at point: Point3D, gradient: Point3D) throws -> TangentPlane {
         try Task.checkCancellation()
-        guard point.isFinite, step > 0, step.isFinite else { throw PlotError.invalidArgument("Tangent-plane point and finite-difference step must be valid.") }
-        let dx = step * max(1, abs(point.x)), dy = step * max(1, abs(point.y)), dz = step * max(1, abs(point.z))
-        let gx = try (function(point.x + dx, point.y, point.z) - function(point.x - dx, point.y, point.z)) / (2 * dx)
-        let gy = try (function(point.x, point.y + dy, point.z) - function(point.x, point.y - dy, point.z)) / (2 * dy)
-        let gz = try (function(point.x, point.y, point.z + dz) - function(point.x, point.y, point.z - dz)) / (2 * dz)
-        let gradient = Point3D(x: gx, y: gy, z: gz)
-        guard gradient.isFinite, gradient.length > 1e-14 else { throw PlotError.invalidArgument("The gradient is zero or undefined; this method cannot determine a unique tangent plane.") }
+        guard point.isFinite, gradient.isFinite, max(abs(gradient.x), abs(gradient.y), abs(gradient.z)) > 0 else {
+            throw PlotError.invalidArgument("A finite point and a finite nonzero gradient are required to construct a tangent plane.")
+        }
         let normal = gradient.normalized()
         let reference = abs(normal.x) < 0.8 ? Point3D(x: 1, y: 0, z: 0) : Point3D(x: 0, y: 1, z: 0)
         let u = normal.cross(reference).normalized(), v = normal.cross(u).normalized()
         return TangentPlane(point: point, normal: normal, basisU: u, basisV: v)
+    }
+
+    /// Central-difference estimate for the level set through `point`, not a
+    /// proof that the callback is differentiable or that its level equals zero.
+    /// Use the gradient overload when an independently verified derivative is available.
+    public static func tangentPlane(at point: Point3D, step: Double = 1e-5, function: (Double, Double, Double) throws -> Double) throws -> TangentPlane {
+        try Task.checkCancellation()
+        guard point.isFinite, step > 0, step.isFinite else { throw PlotError.invalidArgument("Tangent-plane point and finite-difference step must be valid.") }
+        func evaluate(_ p: Point3D) throws -> Double {
+            try Task.checkCancellation()
+            let value = try function(p.x, p.y, p.z)
+            try Task.checkCancellation()
+            guard value.isFinite else { throw PlotError.invalidArgument("The tangent callback is undefined or outside its finite numeric range at a required sample.") }
+            return value
+        }
+        _ = try evaluate(point)
+        // Retain a binary exponent separately so even the difference of two
+        // large opposite-signed finite samples, or a subnormal sample spacing,
+        // does not overflow/underflow before the direction is normalized.
+        func difference(_ upper: Double, _ lower: Double) -> (sign: FloatingPointSign, significand: Double, exponent: Int)? {
+            let raw = upper - lower
+            if raw == 0 { return nil }
+            if raw.isFinite { return (raw.sign, abs(raw.significand), raw.exponent) }
+            let half = upper * 0.5 - lower * 0.5
+            return (half.sign, abs(half.significand), half.exponent + 1)
+        }
+        var slopes: [(sign: FloatingPointSign, significand: Double, exponent: Int)?] = []
+        for axis in 0..<3 {
+            let coordinate = [point.x, point.y, point.z][axis]
+            let delta = step * max(1, abs(coordinate))
+            let upper = coordinate + delta, lower = coordinate - delta
+            guard delta.isFinite, upper.isFinite, lower.isFinite, upper > coordinate, lower < coordinate,
+                  let span = difference(upper, lower) else {
+                throw PlotError.invalidArgument("The finite-difference step does not produce distinct finite sample coordinates.")
+            }
+            var p = point, q = point
+            switch axis {
+            case 0: p.x = upper; q.x = lower
+            case 1: p.y = upper; q.y = lower
+            default: p.z = upper; q.z = lower
+            }
+            let a = try evaluate(p), b = try evaluate(q)
+            if let change = difference(a, b) {
+                slopes.append((change.sign, change.significand / span.significand, change.exponent - span.exponent))
+            } else { slopes.append(nil) }
+        }
+        guard let largestExponent = slopes.compactMap({ $0?.exponent }).max() else {
+            throw PlotError.invalidArgument("Finite samples did not resolve a nonzero gradient. This does not establish a unique tangent plane or distinguish a singularity from insufficient callback precision.")
+        }
+        let components = slopes.map { slope -> Double in
+            guard let slope else { return 0 }
+            return Double(sign: slope.sign, exponent: slope.exponent - largestExponent, significand: slope.significand)
+        }
+        return try tangentPlane(at: point, gradient: Point3D(x: components[0], y: components[1], z: components[2]))
     }
 
     private static func vertexNormals(vertices: [Point3D], triangles: [Triangle3D]) throws -> [Point3D] {

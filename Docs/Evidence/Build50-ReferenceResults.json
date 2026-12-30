@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-30T23:49:59.095698+00:00",
+  "build": 50,
+  "target": "v0.1.0-beta.1",
+  "branch": "main",
+  "sourceParent": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
+  "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "XCTest": {
+    "count": 774,
+    "failures": 0,
+    "errors": 0,
+    "caseSeconds": 46.473698139
+  },
+  "SwiftTesting": {
+    "count": 55,
+    "failures": 0,
+    "errors": 0,
+    "caseSeconds": 1.388899178
+  },
+  "fullSequentialRun": {
+    "XCTest": 774,
+    "failures": 0,
+    "SwiftTesting": 55,
+    "log": "artifacts/build50/shared-tests.log"
+  },
+  "parallelRun": "Actual CI-mode swift test --skip-build --parallel --jobs 2; XML counts shown above. No macOS test is inferred.",
+  "firstTestAttempt": {
+    "XCTest": 771,
+    "failures": 2,
+    "SwiftTesting": 55,
+    "cause": "Power source serialization lost parentheses around negative bases. Fixed shared serializer and added three regression methods; all original tangent assertions retained.",
+    "log": "artifacts/build50/initial-tests-failure.log",
+    "actualCLIProbes": "artifacts/build50/tangent-failure-probes.json"
+  },
+  "initialScopeHarnessFailure": {
+    "cause": "Checker failed to unwrap the existing MCP structuredContent.result for scalar quantile and array search. Corrected the checker only, retaining product MCP contract.",
+    "initialRecord": "artifacts/build50/scope-boundaries-initial.json",
+    "finalRecord": "artifacts/scope-boundaries/ReferenceResults.json"
+  },
+  "actualExecutableReferences": {
+    "solver": 8,
+    "derivations": 7,
+    "precision": 95,
+    "matrix": 16,
+    "distributionMoments": 30,
+    "formulaBinding": 10,
+    "recognizedSingleFormulaImages": 4,
+    "recognizedLaTeXRequestsPerProtocol": 10,
+    "scopeBoundaryCasesPerProtocol": 51,
+    "returnedDomainGuardsPerProtocol": 12,
+    "allPassed": true
+  },
+  "nativeABI": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "versions": {
+      "bigint": "6.3.0",
+      "decimal": "4.2.2",
+      "polynomial": "0.16.1"
+    },
+    "integerReferenceChecks": 647,
+    "elementaryReferenceChecks": 15,
+    "polynomialReferenceChecks": 6,
+    "intervalBoundaryChecks": 42,
+    "rationalBinary64Checks": 34,
+    "reference": "Python arbitrary-precision integers, Fraction, math.gcd and Decimal at 300/600/1200/2500 significant digits; exact root inequalities, binomial coefficients, logarithm and reciprocal hyperbolic identities",
+    "bridgePath": "/workspace/scratch/089b88c9dc40/Axiom/artifacts/native-math/libAxiomNativeTests.so",
+    "bridgeSHA256": "fe3051eeee34446cd71b757d317faa6b9bcaaa709d883e8df5d5bebe740734ca",
+    "result": "passed"
+  },
+  "coverageGateChecks": 16,
+  "systemOutputSchemaAudit": {
+    "record": "artifacts/build50/system-schema.json",
+    "actualCLICases": 10,
+    "schemaOnlyNegativeControls": 5,
+    "result": "passed",
+    "binarySHA256": "3020b4ec583a156f5aff51144434b45a82c860799d5db4edfd77eb95c65a1d39",
+    "scope": "Earlier Build50 binary before power serialization repair. All final system XCTest and executable domain-guard references were repeated on the final binary; this schema receipt is preserved unchanged, not relabeled."
+  },
+  "binarySHA256": {
+    "axiom": "bf48b9fdcf744a41dd20c11ba163deacd1cd43ef9fd582ee606e059c0ea7ec8a",
+    "axiom-mcp": "39158fab321bea3ab677f14e6fa392d53b95bed10ed16e59f67fb28d4205568f"
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_interfaces.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 8.508234583001467,
+      "log": "artifacts/build50/verification-00.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_precision_reference.py",
+        "--skip-build"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6777559820038732,
+      "log": "artifacts/build50/verification-01.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_linear_algebra_reference.py",
+        "--skip-build"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.24696057500113966,
+      "log": "artifacts/build50/verification-02.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_distribution_moments_reference.py",
+        "--skip-build"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.3102004870015662,
+      "log": "artifacts/build50/verification-03.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_formula_context_reference.py",
+        "--skip-build"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.8088575540023157,
+      "log": "artifacts/build50/verification-04.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_recognized_latex_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.24331631499808282,
+      "log": "artifacts/build50/verification-05.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_scope_boundary_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5342505230000825,
+      "log": "artifacts/build50/verification-06.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_native_math.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.2668428710021544,
+      "log": "artifacts/build50/verification-07.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/test_coverage_gate.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.3459459199948469,
+      "log": "artifacts/build50/verification-08.log"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "script/check_repository.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.08929513699695235,
+      "log": "artifacts/build50/verification-09.log"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Build50-Validation.zip",
+    "bytes": 285583,
+    "sha256": "2691ce801dead66f7b1b995b5de5873dac98d4d8c0da999e08c3a9fdc3a625bc",
+    "memberCount": 30,
+    "allOriginalBytesVerified": true
+  },
+  "files": [
+    {
+      "path": "artifacts/build50/initial-tests-failure.log",
+      "bytes": 342367,
+      "sha256": "09a494976b21adab09fbd6709f5d7046f83b78864883f2c1357c9304cf23654f"
+    },
+    {
+      "path": "artifacts/build50/scope-boundaries-initial.json",
+      "bytes": 157681,
+      "sha256": "f274b825422ec01a25ca65d2a02410050ec960adaeed9da604da928072beb741"
+    },
+    {
+      "path": "artifacts/build50/scope-boundaries-initial.log",
+      "bytes": 114,
+      "sha256": "fb3d74cac18c21613a91fa96047a391cd312a4b9383eba61b72b236bbecd14c9"
+    },
+    {
+      "path": "artifacts/build50/shared-parallel-tests-swift-testing.xml",
+      "bytes": 7709,
+      "sha256": "7948b5cccd7a824cb675f967edcd0b1899a23a7064b862422487eb54de3eaf8d"
+    },
+    {
+      "path": "artifacts/build50/shared-parallel-tests.log",
+      "bytes": 100389,
+      "sha256": "a5b6d069c5b4d4740b46fbb7f34bd34785466156efaba4a57a9f71f1cd3bae49"
+    },
+    {
+      "path": "artifacts/build50/shared-parallel-tests.xml",
+      "bytes": 123625,
+      "sha256": "0dbcd85bc74fbf50f349f996e3aa6029023b46d9b9774e9ee06086a3cf2aad5a"
+    },
+    {
+      "path": "artifacts/build50/shared-tests-swift-testing.xml",
+      "bytes": 7702,
+      "sha256": "c7e6ea50e3dcbfe567881eecdde8b276c92720d2d090d8734581e7f552d25806"
+    },
+    {
+      "path": "artifacts/build50/shared-tests.log",
+      "bytes": 230427,
+      "sha256": "098c07feb1675617c58cea78a26967f03f97db94a5f11e923f65ec8c6b8f6950"
+    },
+    {
+      "path": "artifacts/build50/system-schema.json",
+      "bytes": 76459,
+      "sha256": "bcd2d429b2ac46fc08342c064f110fa03cfbf3d0abf1c89971678db6a26d0f03"
+    },
+    {
+      "path": "artifacts/build50/tangent-failure-probes.json",
+      "bytes": 6740,
+      "sha256": "3f0a9ab1513aaf7a0b7e2bbb59dfd6e09a1325d9464086f10b781af118bc0ce7"
+    },
+    {
+      "path": "artifacts/build50/verification-00.log",
+      "bytes": 485,
+      "sha256": "de5cc061ea1e80ffb368b64618e56e50ecb5a48ec1fbb53475f845b469f36355"
+    },
+    {
+      "path": "artifacts/build50/verification-01.log",
+      "bytes": 118,
+      "sha256": "78a5abaa9f79e3e59680e6c08c1b32593b84cf87febdd42e5539da44130c87d2"
+    },
+    {
+      "path": "artifacts/build50/verification-02.log",
+      "bytes": 104,
+      "sha256": "68d10e317dc3b8b5160fbc966bb692bf7806b9b6bf57b63b19cc789b05b975b4"
+    },
+    {
+      "path": "artifacts/build50/verification-03.log",
+      "bytes": 129,
+      "sha256": "4b9046588be339401b56eadf044ace631461d9c9ea49cad114303effb855aeae"
+    },
+    {
+      "path": "artifacts/build50/verification-04.log",
+      "bytes": 126,
+      "sha256": "95b32ab0207e1f37bd4b26031a536448923a36b21f8cf47bd7e0b13590343a4a"
+    },
+    {
+      "path": "artifacts/build50/verification-05.log",
+      "bytes": 92,
+      "sha256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+    },
+    {
+      "path": "artifacts/build50/verification-06.log",
+      "bytes": 99,
+      "sha256": "3541eff3ed44e509e9065b3320b2c3bfb031674f24e821cc5953830066283820"
+    },
+    {
+      "path": "artifacts/build50/verification-07.log",
+      "bytes": 745,
+      "sha256": "c2c39dec689ed5af9384bd5c9d0a41a6d34b08310790531dddb61f183996c0a3"
+    },
+    {
+      "path": "artifacts/build50/verification-08.log",
+      "bytes": 187,
+      "sha256": "28ee8a52b07617029358332fc8247c1b2e555fbe1e841aa8be0ad57df99f7b4a"
+    },
+    {
+      "path": "artifacts/build50/verification-09.log",
+      "bytes": 220,
+      "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+    },
+    {
+      "path": "artifacts/build50/verification-commands.json",
+      "bytes": 2612,
+      "sha256": "2ffe507f650a8bf164b45c27d371682e64cd89f5d63ef56f96fe703176cba115"
+    },
+    {
+      "path": "artifacts/coverage/CoverageGateResults.json",
+      "bytes": 13480,
+      "sha256": "f5eea036cbab637995cf2d5edc646b7d532a52a5d805e99fc6d847fb53f661f0"
+    },
+    {
+      "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+      "bytes": 45034,
+      "sha256": "6eeffbfa77199f360d94585edcc4ba1dcb8c1d68f589310f470657a7a567a826"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1944260,
+      "sha256": "e6c13af7d8433981a15cbd071048263bdda7b06f734409c02605daa36e9ac00a"
+    },
+    {
+      "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "bytes": 25695,
+      "sha256": "42a5620bc2c417804b371ca7932c988761ac8c577b1d9343384b8d2a8a40e528"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 745,
+      "sha256": "c2c39dec689ed5af9384bd5c9d0a41a6d34b08310790531dddb61f183996c0a3"
+    },
+    {
+      "path": "artifacts/precision/BoundaryReferenceResults.json",
+      "bytes": 115554,
+      "sha256": "3505e6895d2f4858b4c63c8abd8ae255958e8543252bfb89248987c4fb7e4ba6"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 115830,
+      "sha256": "1e4b08c14957d5844bd2fedbea1b60c58d49c53c4a74aa1145b2579b59bdf014"
+    },
+    {
+      "path": "artifacts/recognized-latex/ReferenceResults.json",
+      "bytes": 31499,
+      "sha256": "02c7359c6405b70747ba6935c5a57285d9277c9b766259c554028408ada4cb98"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 160910,
+      "sha256": "20416c7f2d4932437bb0a903dfceaa671c0de05da8abfa5e75a3eba78de0ca25"
+    }
+  ],
+  "macOSProductExecution": "pending",
+  "physicalAcceptance": "not-performed",
+  "release": "blocked; original 358 requirements retained, no accepted installer/tag/Release",
+  "coverageMetadataNote": "The archived coverage-gate receipt identifies the exact pre-checkpoint coverage hash. Subsequent documentation adds final results without changing the tested source fingerprint."
+}

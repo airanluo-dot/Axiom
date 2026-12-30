@@ -11,6 +11,7 @@ struct DecimalPrecisionAmbiguity: Error {
 enum DecimalIdentity: Equatable {
     case elementary(String, Rational)
     case elementaryPi(String, Rational)
+    case root(Int, Rational)
 }
 
 struct DecimalInterval {
@@ -144,6 +145,9 @@ final class DecimalArithmetic {
         if exponent % 2 == 0, case .elementary("sqrt", let radicand)? = base.identity {
             return try power(from(radicand), exponent / 2)
         }
+        if case .root(let degree, let radicand)? = base.identity, exponent % degree == 0 {
+            return try power(from(radicand), exponent / degree)
+        }
         if let exact = base.exact {
             let size = exact.numerator.decimalDigitCount + exact.denominator.decimalDigitCount
             if abs(exponent) <= 30_000 / max(1, size) { return try from(exact.power(exponent)) }
@@ -210,6 +214,25 @@ final class DecimalArithmetic {
         let result = try native("pi", zero)
         return try make(result.lower, result.upper, piMultiple: 1)
     }
+    func root(_ value: DecimalInterval, degree: Int64) throws -> DecimalInterval {
+        guard degree != 0 else { throw MathError.domain("Zeroth root is undefined") }
+        guard (-100_000...100_000).contains(degree) else { throw MathError.resourceLimit("High-precision integer root degree must have magnitude at most 100000") }
+        if degree < 0 {
+            if value.exact?.isZero == true { throw MathError.domain("Zero to a negative root degree is undefined") }
+            return try divide(one, root(value, degree: -degree))
+        }
+        if degree == 1 { return value }
+        if degree == 2 { return try elementary("sqrt", value) }
+        if let exact = value.exact {
+            guard exact >= 0 || degree % 2 == 1 else { throw MathError.domain("An even real root requires a nonnegative argument") }
+            let numerator = try exact.numerator.magnitude.nthRoot(Int(degree))
+            let denominator = try exact.denominator.nthRoot(Int(degree))
+            if numerator.remainder.isZero && denominator.remainder.isZero {
+                return try from(Rational(exact.numerator.isNegative ? -numerator.root : numerator.root, denominator.root))
+            }
+        }
+        return try native("root", value, rootDegree: Int(degree))
+    }
     func elementary(_ operation: String, _ value: DecimalInterval) throws -> DecimalInterval {
         if let exact = value.exact {
             if operation == "sqrt" {
@@ -221,9 +244,10 @@ final class DecimalArithmetic {
             if ["asin", "acos"].contains(operation) && (exact < -1 || exact > 1) { throw MathError.domain("Inverse sine/cosine requires x in [-1,1]") }
             if operation == "acosh" && exact < 1 { throw MathError.domain("Inverse hyperbolic cosine requires x >= 1") }
             if operation == "atanh" && (exact <= -1 || exact >= 1) { throw MathError.domain("Inverse hyperbolic tangent requires -1 < x < 1") }
+            if ["csch", "coth"].contains(operation) && exact.isZero { throw MathError.divisionByZero }
             if exact.isZero {
                 if ["sin", "atan", "asin", "sinh", "tanh", "asinh", "atanh", "sqrt"].contains(operation) { return zero }
-                if ["cos", "exp", "cosh"].contains(operation) { return one }
+                if ["cos", "exp", "cosh", "sech"].contains(operation) { return one }
                 if operation == "acos" { return try divideInteger(pi(), 2) }
             }
             if exact == 1 {
@@ -261,14 +285,18 @@ final class DecimalArithmetic {
         }
         return try native(operation, value)
     }
-    private func native(_ operation: String, _ value: DecimalInterval) throws -> DecimalInterval {
+    private func native(_ operation: String, _ value: DecimalInterval, rootDegree: Int? = nil) throws -> DecimalInterval {
         try Task.checkCancellation()
         var lower: UnsafeMutablePointer<CChar>?, upper: UnsafeMutablePointer<CChar>?
         let status = operation.withCString { name in
             value.lower.description.utf8CString.withUnsafeBufferPointer { left in
                 value.upper.description.utf8CString.withUnsafeBufferPointer { right in
-                    axiom_decimal_interval(name, left.baseAddress, left.count - 1, right.baseAddress, right.count - 1,
-                                            UInt32(digits), &lower, &upper)
+                    if let rootDegree {
+                        return axiom_decimal_root_interval(UInt32(rootDegree), left.baseAddress, left.count - 1,
+                            right.baseAddress, right.count - 1, UInt32(digits), &lower, &upper)
+                    }
+                    return axiom_decimal_interval(name, left.baseAddress, left.count - 1, right.baseAddress, right.count - 1,
+                                                  UInt32(digits), &lower, &upper)
                 }
             }
         }
@@ -281,9 +309,14 @@ final class DecimalArithmetic {
         }
         guard let lower, let upper else { throw MathError.nonConvergence("Missing native decimal interval bounds") }
         defer { axiom_native_free(lower); axiom_native_free(upper) }
-        let identity = value.exact.map { DecimalIdentity.elementary(operation, $0) }
-            ?? value.piMultiple.map { DecimalIdentity.elementaryPi(operation, $0) }
-        let result = try make(BigInteger(String(cString: lower)), BigInteger(String(cString: upper)), identity: identity)
+        let identity: DecimalIdentity?
+        if let exact = value.exact, let rootDegree { identity = .root(rootDegree, exact) }
+        else {
+            identity = value.exact.map { DecimalIdentity.elementary(operation, $0) }
+                ?? value.piMultiple.map { DecimalIdentity.elementaryPi(operation, $0) }
+        }
+        let result = try make(BigInteger(String(cString: lower)), BigInteger(String(cString: upper)),
+                              identity: identity)
         try Task.checkCancellation()
         return result
     }

@@ -516,30 +516,10 @@ public enum Distribution: Codable, Sendable, Equatable {
     }
 }
 
-private enum SummaryBinary64Range {
-    static let least = try! Rational(exactBinary64: Double.leastNonzeroMagnitude)
-    static let greatest = try! Rational(exactBinary64: Double.greatestFiniteMagnitude)
-    static let leastSquared = least * least
-    static let greatestSquared = greatest * greatest
-}
-
 private func roundedSummaryMoment(_ exact: Rational?, name: String, squareRoot: Bool = false,
                                   notes: inout [String]) throws -> Double? {
-    guard let exact else { return nil }
-    if exact.isZero { return 0 }
-    guard !squareRoot || exact > 0 else { throw NumericsError.nonFiniteResult }
-    let magnitude = exact < 0 ? -exact : exact
-    let least = squareRoot ? SummaryBinary64Range.leastSquared : SummaryBinary64Range.least
-    let greatest = squareRoot ? SummaryBinary64Range.greatestSquared : SummaryBinary64Range.greatest
-    if magnitude < least {
-        notes.append("The nonzero \(name) is below binary64's smallest nonzero magnitude and is omitted.")
-        return nil
-    }
-    if magnitude > greatest {
-        notes.append("The finite \(name) exceeds binary64's largest finite magnitude and is omitted.")
-        return nil
-    }
-    return try exact.roundedBinary64(squareRoot: squareRoot)
+    if squareRoot, let exact, exact < 0 { throw NumericsError.nonFiniteResult }
+    return try StatisticalRounding.optional(exact, name: name, squareRoot: squareRoot, notes: &notes)
 }
 
 public struct DistributionSummary: Codable, Sendable {

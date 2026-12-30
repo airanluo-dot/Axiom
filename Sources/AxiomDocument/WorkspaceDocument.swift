@@ -128,7 +128,12 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         return self
     }
     public func search(_ query: String) -> [MathBlock] {
-        blocks.filter { $0.title.localizedCaseInsensitiveContains(query) || $0.source.localizedCaseInsensitiveContains(query) || ($0.table?.rows.flatMap { $0 }.contains { $0.localizedCaseInsensitiveContains(query) } ?? false) }
+        blocks.filter { block in
+            block.title.localizedCaseInsensitiveContains(query)
+                || block.source.localizedCaseInsensitiveContains(query)
+                || (block.table?.columns.contains { $0.localizedCaseInsensitiveContains(query) } ?? false)
+                || (block.table?.rows.contains { row in row.contains { $0.localizedCaseInsensitiveContains(query) } } ?? false)
+        }
     }
 }
 public enum DocumentError: Error, LocalizedError, Sendable {

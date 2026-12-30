@@ -108,7 +108,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -146,6 +146,13 @@
           "result": "Docs/Evidence/Build49-Scope-Audit-2.json",
           "record": "Docs/KnownLimits.md",
           "scope": "Actual Build49 CLI root(8,3) with digits80 has an incorrect unary arity error; cbrt/coth have no arbitrary-decimal implementation. Existing57 independent precision references still pass, but the full precision function scope is incomplete."
+        },
+        {
+          "build": 50,
+          "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+          "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "95 independent high-precision cases passed on actual CLI/MCP; GMP rootrem, directed MPFR roots and reciprocal hyperbolics are called through the existing native bridge. Exact domains, real-only precision scope and resource limits remain explicit. These bounded automated cases do not certify complete feature/native acceptance."
         }
       ]
     },
@@ -155,7 +162,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -169,6 +176,13 @@
           "result": "Docs/Evidence/Build49-Scope-Audit-1.json",
           "record": "Docs/KnownLimits.md",
           "scope": "Actual Build49 CLI rejects finite identity conversions 1e308 km to km and Wh to Wh because of an intermediate overflow."
+        },
+        {
+          "build": 50,
+          "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+          "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "Exact affine/linear unit transformations preserve representable final values including 1e308 identity conversions. Actual CLI/MCP range, temperature, defined ratio and angle cases passed; true final overflow/underflow/domain failures stay explicit. These bounded automated cases do not certify complete feature/native acceptance."
         }
       ]
     },
@@ -762,7 +776,7 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -770,6 +784,13 @@
           "result": "Docs/Evidence/Build49-Scope-Audit-3.json",
           "record": "Docs/KnownLimits.md",
           "scope": "Actual Build49 list statistics have representable-result failures at extreme scales: standard deviation under/overflow and quantile subtraction overflow. Shared summary can silently narrow a nonzero variance to zero. Exact raw requests/results retained; this is not complete statistical acceptance."
+        },
+        {
+          "build": 50,
+          "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+          "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "Shared exact type-7 interpolation removes opposite-sign subtraction overflow; actual CLI/MCP quantile and independent Decimal/Fraction references passed. These bounded automated cases do not certify complete feature/native acceptance."
         }
       ]
     },
@@ -779,7 +800,7 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -787,6 +808,13 @@
           "result": "Docs/Evidence/Build49-Scope-Audit-3.json",
           "record": "Docs/KnownLimits.md",
           "scope": "Actual Build49 list statistics have representable-result failures at extreme scales: standard deviation under/overflow and quantile subtraction overflow. Shared summary can silently narrow a nonzero variance to zero. Exact raw requests/results retained; this is not complete statistical acceptance."
+        },
+        {
+          "build": 50,
+          "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+          "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "Shared exact centered moments compute sample standard deviation before narrowing variance. Tiny/large representable deviations and explicit summary moment omissions passed actual CLI/MCP references. These bounded automated cases do not certify complete feature/native acceptance."
         }
       ]
     },
@@ -796,7 +824,7 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -804,6 +832,13 @@
           "result": "Docs/Evidence/Build49-Scope-Audit-3.json",
           "record": "Docs/KnownLimits.md",
           "scope": "Actual Build49 list statistics have representable-result failures at extreme scales: standard deviation under/overflow and quantile subtraction overflow. Shared summary can silently narrow a nonzero variance to zero. Exact raw requests/results retained; this is not complete statistical acceptance."
+        },
+        {
+          "build": 50,
+          "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+          "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "Shared exact centered moments compute population standard deviation before narrowing variance. Tiny/large representable deviations and explicit summary moment omissions passed actual CLI/MCP references. These bounded automated cases do not certify complete feature/native acceptance."
         }
       ]
     },
@@ -1903,7 +1938,7 @@
       "module": "AxiomPlot",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -1917,6 +1952,13 @@
           "result": "Docs/Evidence/Build49-Scope-Audit-2.json",
           "record": "Docs/KnownLimits.md",
           "scope": "Actual Build49 CLI accepts an off-surface tangent point after scaling the defining equation by 1e-8, and rejects an on-surface point after scaling by 1e-20. Absolute residual/gradient thresholds change the geometry."
+        },
+        {
+          "build": 50,
+          "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+          "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "Original-point membership and normalized symbolic gradients use the shared high-precision engine before binary64 projection. Actual CLI/MCP positive/negative scales, off-surface points, singularities, domain holes and tiny normal components passed; negative power-base roundtrips repaired. These bounded automated cases do not certify complete feature/native acceptance."
         }
       ]
     },
@@ -2520,7 +2562,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -2534,6 +2576,13 @@
           "result": "Docs/Evidence/Build49-Scope-Audit-1.json",
           "record": "Docs/KnownLimits.md",
           "scope": "Actual Build49 CLI falsely includes x=0 in the complete affine family for f(1/x)=1, x+y=1 with f(t)=1; direct evaluation correctly rejects x=0. Unused argument domains were lost."
+        },
+        {
+          "build": 50,
+          "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+          "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "Guarded affine solution families retain eager original argument domains and omit misleading unconditional top-level solution/basis fields. Whole-family rational domain proofs distinguish infinite/none/conditional; all 14 system XCTest and 12 returned-domain-guard cases per protocol passed. These bounded automated cases do not certify complete feature/native acceptance."
         }
       ]
     },
@@ -4072,7 +4121,7 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -4086,6 +4135,13 @@
           "result": "Docs/Evidence/Build49-Scope-Audit-2.json",
           "record": "Docs/KnownLimits.md",
           "scope": "Actual Build49 in-memory document.search finds table cell1 but omits temperature and pressure column headers. No user files were created or modified."
+        },
+        {
+          "build": 50,
+          "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+          "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
+          "record": "Docs/Verification-2026-12-31.md",
+          "scope": "Shared workspace search now includes table column headers. Four actual CLI/MCP in-memory table searches and document XCTest passed; native/physical search acceptance remains pending. These bounded automated cases do not certify complete feature/native acceptance."
         }
       ]
     },
@@ -5132,25 +5188,27 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 49,
+    "build": 50,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build49 shared728 XCTest+55 SwiftTesting passed; actual CLI/MCP8 solver+7 derivation+57 precision+16 matrix+30 moment+10 formula-binding cases and4 unchanged recognized single-formula outputs/10 requests per protocol passed; native ABI and16 scope checks passed. Separately reproduced scope gaps remain in systems, tangent planes, units, precision function coverage table-header search and list statistics; original raw failures retained. Native product/radical/package/relocation tests pending; all358 acceptance rows pending.",
+    "validation": "Build50 local compilation, 774 XCTest and 55 Swift Testing passed, including CI-mode parallel XML. Actual CLI/MCP: 95 precision, 51 cross-module boundary and 12 returned-domain-guard cases per protocol passed, alongside all existing references and 16 coverage checks. Original first-run serializer failures and harness-wrapper error preserved and corrected without weakening assertions. Native ABI checks 647 integer/15 elementary/6 polynomial/42 interval/34 rational-binary64 passed. Product macOS and physical acceptance pending; original358 rows retained. Build49 portable and independent model probe succeeded; product native job cancelled with runnerID0/no steps, cause unknown.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "a5629aafde2b4f268e07ed038d50521d536dae20",
-    "implementationParent": "607dbbbfc39f52a0c87e8e58d08840061723e14a",
-    "referenceResults": "Docs/Evidence/Build49-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799510",
+    "previousImplementationCommit": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
+    "implementationParent": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
+    "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52860377051",
     "previousNativeJobs": [
-      163606790757
+      163641126308
     ],
     "latestImplementationCommit": null,
     "ci": null,
     "portableJob": null,
-    "modelProbeCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799716",
-    "modelProbeJob": 163621195447,
+    "modelProbeCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52860377065",
+    "modelProbeJob": 163640077046,
     "nativeJob": null,
-    "ciResults": null
+    "ciResults": null,
+    "previousCIResults": "Docs/Evidence/Build49-CIResults.json",
+    "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5"
   }
 }

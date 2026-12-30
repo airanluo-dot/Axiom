@@ -77,6 +77,17 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
 - Moved native resource lookup into Contents/Resources and registered the real
   built app for document-type verification. Actual signing, relocation and
   formula execution are verified by the native pipeline, not inferred from code.
+- Preserved original eager argument domains over whole affine solution families,
+  exposing conditional/guarded sets and a machine-readable output contract.
+- Corrected tangent membership and normal scaling with the shared GMP/MPFR
+  precision engine, including tiny normal components and negative power bases.
+- Added exact rational roots and directed reciprocal hyperbolics to high-precision
+  evaluation, retaining domain, user-function and resource semantics.
+- Shared exact list moments and quantiles across evaluators/statistics; standard
+  deviation no longer narrows through an unrepresentable intermediate variance.
+- Made linear/affine unit conversions exact until final rounding and added table
+  column headers to shared full-text search. Preserved all original scope rows
+  and independent executable evidence for the corrected counterexamples.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

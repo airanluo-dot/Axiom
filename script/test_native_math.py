@@ -41,9 +41,11 @@ def main():
         getattr(library, "axiom_bigint_" + name).argtypes = [pointer, pointer, pointer_to_pointer]
     library.axiom_bigint_divrem.argtypes = [pointer, pointer, pointer_to_pointer, pointer_to_pointer]
     library.axiom_bigint_sqrtrem.argtypes = [pointer, pointer_to_pointer, pointer_to_pointer]
+    library.axiom_bigint_rootrem.argtypes = [pointer, ctypes.c_uint32, pointer_to_pointer, pointer_to_pointer]
     library.axiom_bigint_power.argtypes = [pointer, ctypes.c_uint32, size, pointer_to_pointer]
     library.axiom_decimal_elementary.argtypes = [ctypes.c_char_p, ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, ctypes.POINTER(size)]
     library.axiom_decimal_interval.argtypes = [ctypes.c_char_p, ctypes.c_char_p, size, ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, pointer_to_pointer]
+    library.axiom_decimal_root_interval.argtypes = [ctypes.c_uint32, ctypes.c_char_p, size, ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, pointer_to_pointer]
     library.axiom_rational_binary64.argtypes = [ctypes.c_char_p, size, ctypes.c_char_p, size, ctypes.c_int32, ctypes.POINTER(ctypes.c_double)]
     library.axiom_polynomial_power.argtypes = [ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, ctypes.POINTER(size)]
     versions = {}
@@ -124,6 +126,30 @@ def main():
         checks += 128
     finally:
         library.axiom_bigint_destroy(shared)
+    # Known powers and their immediate neighbours independently establish both
+    # the floor root and remainder; no implementation output is an oracle.
+    for degree, root_value in [(1, 17), (2, 23), (3, 13), (7, 19), (31, 3)]:
+        for delta in [-1, 0, 1]:
+            value = root_value**degree + delta
+            source, result, remainder = create(value), pointer(), pointer()
+            try:
+                assert library.axiom_bigint_rootrem(source, degree, ctypes.byref(result), ctypes.byref(remainder)) == 0
+                r, rem = integer(result), integer(remainder)
+                assert r**degree <= value < (r+1)**degree
+                assert rem == value-r**degree
+            finally:
+                library.axiom_bigint_destroy(source)
+                library.axiom_bigint_destroy(result)
+                library.axiom_bigint_destroy(remainder)
+            checks += 1
+    for value, degree, expected_status in [(-1, 3, 2), (8, 0, 2), (8, 100001, 3)]:
+        source, result, remainder = create(value), pointer(1), pointer(1)
+        try:
+            assert library.axiom_bigint_rootrem(source, degree, ctypes.byref(result), ctypes.byref(remainder)) == expected_status
+            assert result.value is None and remainder.value is None
+        finally:
+            library.axiom_bigint_destroy(source)
+        checks += 1
     decimal_checks = 0
     with decimal.localcontext() as context:
         context.prec = 300
@@ -246,6 +272,62 @@ for value in [b"0", b"1", b"2", b"1;2;3"]:
             assert low_result.value is None and high_result.value is None
             interval_checks += 1
 
+    with decimal.localcontext() as context:
+        context.prec = 1200
+        D = decimal.Decimal
+        scale = D(10)**160
+        def nth_root(x, degree):
+            if x == 0: return D(0)
+            result = (abs(x).ln()/degree).exp()
+            return -result if x < 0 else result
+        for degree, a, b in [(3, '-8', '27'), (3, '-2', '-1'), (3, '-1', '1'), (4, '2', '3'), (7, '1e-100', '2e-100'), (100000, '2', '2')]:
+            a, b = D(a), D(b)
+            lower, upper = str(int(a*scale)).encode(), str(int(b*scale)).encode()
+            low_result, high_result = pointer(), pointer()
+            assert library.axiom_decimal_root_interval(degree, lower, len(lower), upper, len(upper), 160, ctypes.byref(low_result), ctypes.byref(high_result)) == 0
+            try:
+                low, high = int(ctypes.string_at(low_result)), int(ctypes.string_at(high_result))
+                expected_low = int((nth_root(a, degree)*scale).to_integral_value(rounding=decimal.ROUND_FLOOR))
+                expected_high = int((nth_root(b, degree)*scale).to_integral_value(rounding=decimal.ROUND_CEILING))
+                assert expected_low-1 <= low <= expected_low+1 and expected_high-1 <= high <= expected_high+1, (degree, a, b)
+                # Wider intervals contain independent interior samples too.
+                middle = nth_root((a+b)/2, degree)*scale
+                assert D(low)-1 <= middle <= D(high)+1
+            finally:
+                library.axiom_native_free(low_result); library.axiom_native_free(high_result)
+            interval_checks += 1
+        for degree, lower, upper, status in [(2,b'-2',b'-1',2),(4,b'-1',b'1',8),(0,b'1',b'1',2),(100001,b'1',b'1',3)]:
+            low_result, high_result = pointer(1), pointer(1)
+            assert library.axiom_decimal_root_interval(degree, lower, len(lower), upper, len(upper), 160, ctypes.byref(low_result), ctypes.byref(high_result)) == status
+            assert low_result.value is None and high_result.value is None
+            interval_checks += 1
+        def reciprocal_hyperbolic(operation, x):
+            positive, negative = x.exp(), (-x).exp()
+            if operation == b'sech': return 2/(positive+negative)
+            if operation == b'csch': return 2/(positive-negative)
+            return (positive+negative)/(positive-negative)
+        for operation, a, b in [(b'sech','-2','3'),(b'sech','-3','-1'),(b'sech','1','2'),(b'csch','-3','-1'),(b'csch','1e-100','2e-100'),(b'coth','-2','-1'),(b'coth','1','3')]:
+            a,b=D(a),D(b)
+            lower,upper=str(int(a*scale)).encode(),str(int(b*scale)).encode()
+            low_result,high_result=pointer(),pointer()
+            assert library.axiom_decimal_interval(operation,lower,len(lower),upper,len(upper),160,ctypes.byref(low_result),ctypes.byref(high_result)) == 0
+            try:
+                lo,hi=int(ctypes.string_at(low_result)),int(ctypes.string_at(high_result))
+                candidates=[reciprocal_hyperbolic(operation,a),reciprocal_hyperbolic(operation,b)]
+                if operation == b'sech' and a<=0<=b: candidates.append(D(1))
+                ref_lo=int((min(candidates)*scale).to_integral_value(rounding=decimal.ROUND_FLOOR))
+                ref_hi=int((max(candidates)*scale).to_integral_value(rounding=decimal.ROUND_CEILING))
+                assert ref_lo-1<=lo<=ref_lo+1 and ref_hi-1<=hi<=ref_hi+1, (operation,a,b)
+            finally:
+                library.axiom_native_free(low_result);library.axiom_native_free(high_result)
+            interval_checks += 1
+        for operation in [b'csch',b'coth']:
+            for lower,upper,status in [(b'0',b'0',2),(b'-1',b'1',8)]:
+                lo,hi=pointer(1),pointer(1)
+                assert library.axiom_decimal_interval(operation,lower,len(lower),upper,len(upper),160,ctypes.byref(lo),ctypes.byref(hi))==status
+                assert lo.value is None and hi.value is None
+                interval_checks += 1
+
     def native_rational(value, square_root=False):
         numerator, denominator = str(value.numerator).encode(), str(value.denominator).encode()
         output = ctypes.c_double()
@@ -301,7 +383,7 @@ for value in [b"0", b"1", b"2", b"1;2;3"]:
     receipt = {"system": platform.system(), "architecture": platform.machine(), "versions": versions,
                "integerReferenceChecks": checks, "elementaryReferenceChecks": decimal_checks, "polynomialReferenceChecks": 6, "intervalBoundaryChecks": interval_checks,
                "rationalBinary64Checks": rational_checks,
-               "reference": "Python arbitrary-precision integers, Fraction, math.gcd and Decimal at 300/600/2500 significant digits; exact binomial coefficients and logarithm identities",
+               "reference": "Python arbitrary-precision integers, Fraction, math.gcd and Decimal at 300/600/1200/2500 significant digits; exact root inequalities, binomial coefficients, logarithm and reciprocal hyperbolic identities",
                "bridgePath": str(library_path), "bridgeSHA256": hashlib.sha256(library_path.read_bytes()).hexdigest(), "result": "passed"}
     (OUTPUT / "IndependentReferenceResults.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))

@@ -3,7 +3,7 @@
 This supplements the complete requirements in `Coverage.json`; it is not an
 exhaustive scope list or permission to omit unfinished first-Beta capabilities.
 
-## Build 49 newly reproduced scope defects
+## Build 49 scope defects and Build 50 corrections
 
 These are real read-only calls to the Build49 CLI, not hypothetical gaps inferred
 from the coverage status. The three unchanged transcripts are
@@ -12,7 +12,8 @@ the running version and records executable SHA256
 `05d595437709a3e9483afb7addf7defd7d73bf7f986ab5c62a6545adf168fd1f`.
 The shared 728 XCTest/55 Swift Testing and existing reference suites passed;
 they do not cover these newly discovered counterexamples. The affected coverage
-rows remain failed/pending until an actual correction and independent checks.
+rows originally remained failed/pending. Build50 corrects these bounded cases
+and supplies real independent checks below; complete acceptance remains pending.
 
 | Scope | Reproduction and observed defect | Required correction |
 | --- | --- | --- |
@@ -23,6 +24,33 @@ rows remain failed/pending until an actual correction and independent checks.
 | Full-text table search | `document.search` finds a cell `1` but misses column headers `temperature` and `pressure` in the same in-memory table. | Use the same searchable table content in the native workspace and shared document operation. |
 | Standard deviation and variance | `stdevp([1e-200,3e-200])` returns zero and the scaled `1e200` case errors, although the standard deviations are representable. Summary variance also silently becomes zero. | Compute standard deviation before narrowing variance; distinguish true zero from an unrepresentable nonzero moment. |
 | Quantile parity | `evaluate quantile([-1e308,1e308],0.5)` errors, while the statistics operation and median return zero. | Reuse shared stable interpolation and preserve consistent exact/range semantics across entry points. |
+
+### Current correction evidence and remaining boundaries
+
+Build50 passes 774 XCTest and 55 Swift Testing, 95 independent precision cases,
+and 51 cross-module boundary cases plus 12 returned-domain-guard evaluations
+through each actual CLI/MCP protocol. Original Build49 failure transcripts remain
+unchanged. `Evidence/Build50-ReferenceResults.json` identifies the tested source,
+binaries, commands, initial failures and their corrections.
+
+The system solver retains original eager argument domains across the complete
+parameterized family. It returns guarded sets, with conditional status where
+nonemptiness/completeness is unproved. General nonrational/multivariate domain
+proofs remain incomplete. Tangent construction first certifies that the exact
+supplied coordinate lies on the original equation, then normalizes the symbolic
+gradient before binary64 narrowing; it does not project approximate coordinates
+onto a surface. The lower callback mesh API remains a numerical approximation.
+
+List statistics share exact centered moments and type-7 interpolation. Standard
+deviation is computed before narrowing variance; unrepresentable nonzero summary
+moments are omitted with reasons, not silently zeroed. Required summary fields
+can still cause an explicit range error. Unit transformations are exact until
+final output, using documented decimal constants and input round-trip semantics.
+GMP/MPFR roots and reciprocal hyperbolics reuse directed intervals; precision
+remains real-only, bounded and able to report indeterminate convergence. See
+`ListStatisticsArithmetic.md`, `PrecisionAndUnitBoundaries.md`, `TangentPlanes.md`.
+Table headers now use the shared search path. None of these local checks grants
+native/physical acceptance or narrows the original feature scope.
 
 The audit created no user document and changed no source. These fixes remain
 part of this same first-Beta goal. No release or accepted feature status follows

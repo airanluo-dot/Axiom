@@ -5,9 +5,10 @@ public struct ToolDescriptor: Codable, Sendable {
     public var title: String
     public var description: String
     public var inputSchema: JSONValue
+    public var outputSchema: JSONValue?
     public var annotations: JSONValue
-    public init(name: String, title: String, description: String, inputSchema: JSONValue, annotations: JSONValue = .object([:])) {
-        self.name = name; self.title = title; self.description = description; self.inputSchema = inputSchema; self.annotations = annotations
+    public init(name: String, title: String, description: String, inputSchema: JSONValue, annotations: JSONValue = .object([:]), outputSchema: JSONValue? = nil) {
+        self.name = name; self.title = title; self.description = description; self.inputSchema = inputSchema; self.annotations = annotations; self.outputSchema = outputSchema
     }
 }
 
@@ -36,13 +37,13 @@ public enum ToolRegistry {
     static let common: [String: JSONValue] = ["randomSeed": seed, "expression": string, "variable": string, "variables": .object(["type": .string("object"), "additionalProperties": number]), "angleMode": enumeration(["radians", "degrees"]), "document": object, "functions": .object(["type": .string("array"), "items": object]), "plugins": .object(["type": .string("array"), "items": object])]
     static let naturalProperties: [String: JSONValue] = ["text": string, "lower": number, "upper": number, "tolerance": number, "digits": number, "displayPrecision": number, "decimalBindings": object, "definitions": object, "bounds": object, "samples": number, "resolution": number]
     static let interactionProperties: [String: JSONValue] = ["document": object, "path": string, "blockID": string, "expectedRevision": string, "componentPath": .object(["type": .string("array"), "maxItems": .number(128), "items": integer(1, 100_000)])]
-    static func tool(_ name: String, _ description: String, properties: [String: JSONValue] = [:], required: [String] = [], math: Bool = false, writes: Bool = false, exactlyOne: [String] = []) -> ToolDescriptor {
+    static func tool(_ name: String, _ description: String, properties: [String: JSONValue] = [:], required: [String] = [], math: Bool = false, writes: Bool = false, exactlyOne: [String] = [], outputSchema: JSONValue? = nil) -> ToolDescriptor {
         var p = math ? common : [:]; p.merge(properties) { _, new in new }
         var input = schema(p, required: required).objectValue ?? [:]
         if !exactlyOne.isEmpty {
             input["oneOf"] = .array(exactlyOne.map { .object(["required": .array([.string($0)])]) })
         }
-        return .init(name: name, title: "Axiom · " + name, description: description, inputSchema: .object(input), annotations: .object(["readOnlyHint": .bool(!writes), "destructiveHint": .bool(writes), "idempotentHint": .bool(!writes), "openWorldHint": .bool(false)]))
+        return .init(name: name, title: "Axiom · " + name, description: description, inputSchema: .object(input), annotations: .object(["readOnlyHint": .bool(!writes), "destructiveHint": .bool(writes), "idempotentHint": .bool(!writes), "openWorldHint": .bool(false)]), outputSchema: outputSchema)
     }
     public static let tools: [ToolDescriptor] = [
         tool("version", "Read the single-source Axiom release and build metadata."),
@@ -61,7 +62,7 @@ public enum ToolRegistry {
         tool("integrate", "Find a supported antiderivative or use adaptive numerical integration when lower/upper are supplied.", properties: ["lower": number, "upper": number, "tolerance": number], required: ["expression"], math: true),
         tool("integrate.improper", "Integrate over finite or explicit infinite endpoints, retaining separate one-sided convergence evidence at declared breakpoints. Unresolved components do not cancel into a Cauchy principal value or a false finite integral.", properties: ["lower": calculusEndpoint, "upper": calculusEndpoint, "breakpoints": numbers, "absoluteTolerance": number, "relativeTolerance": number, "maximumRefinements": number, "maximumEvaluations": number, "initialScale": number, "useExtrapolation": boolean], required: ["expression", "lower", "upper"], math: true),
         tool("solve", "Solve supported polynomial equations exactly or find validated numerical candidates within a finite interval. Exact root interval decisions precede display rounding; distinct exact roots can share a displayed coordinate. isComplete applies only to the requested interval. An undetermined result is not proof of no solutions.", properties: ["lower": number, "upper": number], required: ["expression"], math: true),
-        tool("solve.system", "Solve structurally affine real equation systems with exact rational or scaled numerical row reduction. Nonlinear systems require initial values and return only a checked local candidate or undetermined result.", properties: ["equations": strings, "unknowns": strings, "initial": numbers, "tolerance": number, "maxIterations": number], required: ["equations", "unknowns"], math: true),
+        tool("solve.system", "Solve structurally affine real systems while retaining every eager user-argument domain. A guarded solutionSet contains the affine candidate parameterization and executable original parameterGuards; its origin/basis alone are not solutions. Proven rational restrictions return a complete restricted infinite/empty set. conditional preserves the exact guarded characterization when domain classification is unresolved, including complex intermediates. Nonlinear systems require initial values and return only a checked local candidate or undetermined result.", properties: ["equations": strings, "unknowns": strings, "initial": numbers, "tolerance": number, "maxIterations": number], required: ["equations", "unknowns"], math: true, outputSchema: equationSystemResultSchema),
         tool("limit", "Estimate a finite one-sided or two-sided limit; numerical convergence is not a proof.", properties: ["point": number, "side": enumeration(["left", "right", "both"]), "tolerance": number], required: ["expression", "point"], math: true),
         tool("limit.analyze", "Classify a limit at a finite or explicit infinite endpoint. Returns finite, signed-infinite, does-not-exist or undetermined evidence, separating exact rational-function analysis from numerical samples.", properties: ["point": calculusEndpoint, "side": enumeration(["left", "right", "both"]), "absoluteTolerance": number, "relativeTolerance": number, "maxIterations": number, "maximumEvaluations": number, "initialScale": number], required: ["expression", "point"], math: true),
         tool("series", "Build a finite Taylor polynomial from symbolic derivatives.", properties: ["point": number, "order": number], required: ["expression"], math: true),

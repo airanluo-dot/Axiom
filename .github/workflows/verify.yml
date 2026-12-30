@@ -46,6 +46,7 @@ jobs:
           python3 script/test_distribution_moments_reference.py
           python3 script/test_formula_context_reference.py
           python3 script/test_recognized_latex_reference.py
+          python3 script/test_scope_boundary_reference.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
@@ -60,12 +61,14 @@ jobs:
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/recognized-latex/ReferenceResults.json
+            artifacts/scope-boundaries/ReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
           retention-days: 14
   native:
-    needs: portable-core
+    # Independent platform checks share no portable job outputs. Queue the Mac
+    # job immediately; both jobs remain required evidence for acceptance.
     runs-on: xcode-27
     timeout-minutes: 40
     steps:
@@ -139,6 +142,7 @@ jobs:
           python3 script/test_distribution_moments_reference.py
           python3 script/test_formula_context_reference.py
           python3 script/test_recognized_latex_reference.py
+          python3 script/test_scope_boundary_reference.py
       - name: Verify relocated native helpers
         id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
@@ -172,6 +176,7 @@ jobs:
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/recognized-latex/ReferenceResults.json
+            artifacts/scope-boundaries/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/

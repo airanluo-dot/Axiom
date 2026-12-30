@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 
 public struct StatisticalSummary: Codable, Sendable {
     public let count: Int
@@ -9,11 +10,47 @@ public struct StatisticalSummary: Codable, Sendable {
     public let median: Double
     public let firstQuartile: Double
     public let thirdQuartile: Double
-    public let populationVariance: Double
+    public let populationVariance: Double?
     public let sampleVariance: Double?
-    public var populationStandardDeviation: Double { sqrt(populationVariance) }
-    public var sampleStandardDeviation: Double? { sampleVariance.map(sqrt) }
+    public let populationStandardDeviation: Double?
+    public let sampleStandardDeviation: Double?
+    public let notes: [String]
     public var standardDeviation: Double? { sampleStandardDeviation }
+
+    init(count: Int, sum: Double, mean: Double, minimum: Double, maximum: Double,
+         median: Double, firstQuartile: Double, thirdQuartile: Double,
+         populationVariance: Double?, sampleVariance: Double?,
+         populationStandardDeviation: Double?, sampleStandardDeviation: Double?, notes: [String]) {
+        self.count = count; self.sum = sum; self.mean = mean
+        self.minimum = minimum; self.maximum = maximum; self.median = median
+        self.firstQuartile = firstQuartile; self.thirdQuartile = thirdQuartile
+        self.populationVariance = populationVariance; self.sampleVariance = sampleVariance
+        self.populationStandardDeviation = populationStandardDeviation; self.sampleStandardDeviation = sampleStandardDeviation
+        self.notes = notes
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case count, sum, mean, minimum, maximum, median, firstQuartile, thirdQuartile
+        case populationVariance, sampleVariance, populationStandardDeviation, sampleStandardDeviation, notes
+    }
+    /// Older summaries encoded variance only. Recover their previously exposed
+    /// computed deviations without making claims about unavailable source data.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let populationVariance = try c.decodeIfPresent(Double.self, forKey: .populationVariance)
+        let sampleVariance = try c.decodeIfPresent(Double.self, forKey: .sampleVariance)
+        let legacy = !c.contains(.notes) && !c.contains(.populationStandardDeviation) && !c.contains(.sampleStandardDeviation)
+        let populationSD = try c.decodeIfPresent(Double.self, forKey: .populationStandardDeviation)
+        let sampleSD = try c.decodeIfPresent(Double.self, forKey: .sampleStandardDeviation)
+        try self.init(count: c.decode(Int.self, forKey: .count), sum: c.decode(Double.self, forKey: .sum),
+                      mean: c.decode(Double.self, forKey: .mean), minimum: c.decode(Double.self, forKey: .minimum),
+                      maximum: c.decode(Double.self, forKey: .maximum), median: c.decode(Double.self, forKey: .median),
+                      firstQuartile: c.decode(Double.self, forKey: .firstQuartile), thirdQuartile: c.decode(Double.self, forKey: .thirdQuartile),
+                      populationVariance: populationVariance, sampleVariance: sampleVariance,
+                      populationStandardDeviation: legacy ? populationVariance.map(sqrt) : populationSD,
+                      sampleStandardDeviation: legacy ? sampleVariance.map(sqrt) : sampleSD,
+                      notes: c.decodeIfPresent([String].self, forKey: .notes) ?? [])
+    }
 }
 
 public struct RegressionResult: Codable, Sendable {
@@ -51,24 +88,31 @@ public struct HypothesisTestResult: Codable, Sendable {
 public enum Statistics {
     public static func summary(_ data: [Double]) throws -> StatisticalSummary {
         try validate(data)
-        var mean = 0.0, squared = 0.0, sum = 0.0, correction = 0.0
-        for (index, value) in data.enumerated() {
-            let delta = value - mean
-            mean += delta / Double(index + 1)
-            squared += delta * (value - mean)
-            let adjusted = value - correction, next = sum + adjusted
-            correction = (next - sum) - adjusted; sum = next
-        }
-        guard mean.isFinite, squared.isFinite, sum.isFinite else { throw NumericsError.nonFiniteResult }
-        let sorted = data.sorted()
-        return StatisticalSummary(count: data.count, sum: sum, mean: mean, minimum: sorted[0], maximum: sorted.last!, median: quantileSorted(sorted, 0.5), firstQuartile: quantileSorted(sorted, 0.25), thirdQuartile: quantileSorted(sorted, 0.75), populationVariance: max(0, squared / Double(data.count)), sampleVariance: data.count > 1 ? max(0, squared / Double(data.count - 1)) : nil)
+        let exact = try ListStatistics.exactValues(data), moments = try ListStatistics.moments(exact)
+        let quantiles = try ListStatistics.quantiles(exact, probabilities: [Rational(1).divided(by: 4), Rational(1).divided(by: 2), Rational(3).divided(by: 4)])
+        var notes: [String] = []
+        let populationVariance = try StatisticalRounding.optional(moments.populationVariance, name: "population variance", notes: &notes)
+        let sampleVariance = try StatisticalRounding.optional(moments.sampleVariance, name: "sample variance", notes: &notes)
+        let populationSD = try StatisticalRounding.optional(moments.populationVariance, name: "population standard deviation", squareRoot: true, notes: &notes)
+        let sampleSD = try StatisticalRounding.optional(moments.sampleVariance, name: "sample standard deviation", squareRoot: true, notes: &notes)
+        if data.count < 2 { notes.append("Sample variance and standard deviation require at least two observations.") }
+        return try StatisticalSummary(count: data.count,
+                                      sum: StatisticalRounding.required(moments.sum, name: "sum"),
+                                      mean: StatisticalRounding.required(moments.mean, name: "mean"),
+                                      minimum: data.min()!, maximum: data.max()!,
+                                      median: StatisticalRounding.required(quantiles[1], name: "median"),
+                                      firstQuartile: StatisticalRounding.required(quantiles[0], name: "first quartile"),
+                                      thirdQuartile: StatisticalRounding.required(quantiles[2], name: "third quartile"),
+                                      populationVariance: populationVariance, sampleVariance: sampleVariance,
+                                      populationStandardDeviation: populationSD, sampleStandardDeviation: sampleSD, notes: notes)
     }
 
     /// Linear interpolation of the order statistics, h = (n - 1) p (Hyndman–Fan type 7).
     public static func quantile(_ data: [Double], probability: Double) throws -> Double {
         try validate(data)
         guard probability.isFinite, probability >= 0, probability <= 1 else { throw NumericsError.invalidArgument("Quantile probability must be between zero and one.") }
-        return quantileSorted(data.sorted(), probability)
+        let result = try ListStatistics.quantile(ListStatistics.exactValues(data), probability: Rational(exactBinary64: probability))
+        return try StatisticalRounding.required(result, name: "quantile")
     }
 
     public static func covariance(_ x: [Double], _ y: [Double], sample: Bool = true) throws -> Double {
@@ -243,10 +287,6 @@ public enum Statistics {
         return HypothesisTestResult(statistic: statistic, pValue: try SpecialFunctions.regularizedGammaQ(df / 2, statistic / 2), degreesOfFreedom: df, standardError: nil, alternative: .greater, estimate: nil, nullValue: nil, confidenceInterval: nil, method: "Pearson chi-square independence test; no continuity correction; asymptotic")
     }
 
-    private static func quantileSorted(_ sorted: [Double], _ p: Double) -> Double {
-        let h = Double(sorted.count - 1) * p, index = Int(floor(h)), fraction = h - floor(h)
-        return index + 1 < sorted.count ? sorted[index] * (1 - fraction) + sorted[index + 1] * fraction : sorted[index]
-    }
     private static func ranks(_ data: [Double]) -> [Double] {
         let order = data.indices.sorted { data[$0] < data[$1] }
         var result = Array(repeating: 0.0, count: data.count), i = 0

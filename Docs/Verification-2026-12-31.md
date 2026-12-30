@@ -1,5 +1,43 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
+## Build 50 scope-correctness checkpoint
+
+Prepared on existing `main` from `7c12e21d58511340d5b60eb2d6e86c4b4e2a354b`,
+numeric build **50**, same unreleased `v0.1.0-beta.1`. Shared compilation and full
+sequential tests passed **774 XCTest +55 Swift Testing**. A separate actual
+CI-mode parallel run also passed, with XML recording 774/55 and zero failures
+or errors. The first run's 2/771 XCTest failures revealed negative power-base
+serialization; the shared correction and three added regressions retain all
+original mathematical assertions. The failed log and actual CLI probes remain.
+
+| Actual executable reference | Passed cases |
+| --- | ---: |
+| High precision, each CLI/MCP | 95 |
+| Scope boundaries, each CLI/MCP | 51 |
+| Returned solution-family domain guards, each CLI/MCP | 12 |
+| Solver / derivations, each CLI/MCP | 8 / 7 |
+| Matrix / distribution moments, each CLI/MCP | 16 / 30 |
+| Named-function context, each CLI/MCP | 10 |
+| Four original recognized single-formula outputs, requests per protocol | 10 |
+| Native ABI integer / elementary / polynomial / interval / binary64 | 647 / 15 / 6 / 42 / 34 |
+| Coverage metadata cases, original 358 rows retained | 16 |
+
+All ten recorded final verification commands exited zero while source fingerprint
+`12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5` remained unchanged.
+`Evidence/Build50-ReferenceResults.json` records binaries and limitations. The
+unchanged 30-member `Evidence/Build50-Validation.zip` has SHA256
+`2691ce801dead66f7b1b995b5de5873dac98d4d8c0da999e08c3a9fdc3a625bc`. It includes initial failures, including the reference
+checker's MCP scalar/array wrapper mistake, corrected without changing the product
+contract. The system output-schema audit used an explicitly recorded earlier
+Build50 binary; it is not relabeled as the final serializer-corrected executable.
+
+The previous Build49 portable CI passed 728 XCTest/55 Swift Testing. Its full
+native job cancelled with runner ID 0/no steps and unavailable logs; underlying
+cause remains unknown. The separate six-image native model probe succeeded with
+unchanged raw LaTeX/tokens. `Evidence/Build49-CIResults.json` and both unchanged
+artifact ZIPs preserve those exact outcomes. Build50 native product, signing,
+relocation and physical results remain pending. No accepted installer/tag/Release.
+
 ## Build 49 formula recognition and resource integration checkpoint
 
 Prepared from `607dbbbfc39f52a0c87e8e58d08840061723e14a` on `main`; canonical

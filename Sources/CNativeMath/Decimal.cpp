@@ -96,10 +96,10 @@ AxiomNativeStatus axiom_decimal_elementary(const char *operation,
 }
 }
 
-extern "C" AxiomNativeStatus axiom_decimal_interval(
+static AxiomNativeStatus decimal_interval(
     const char *operation, const char *lower, size_t lower_length,
     const char *upper, size_t upper_length, uint32_t places,
-    char **output_lower, char **output_upper) noexcept
+    char **output_lower, char **output_upper, uint32_t root_degree = 0) noexcept
 {
     if (output_lower) *output_lower = nullptr;
     if (output_upper) *output_upper = nullptr;
@@ -116,6 +116,7 @@ extern "C" AxiomNativeStatus axiom_decimal_interval(
     };
     if (!valid_integer(lower, lower_length) || !valid_integer(upper, upper_length)) return AXIOM_NATIVE_INVALID_ARGUMENT;
     try {
+        SavedFlags flags;
         const mpfr_prec_t precision = static_cast<mpfr_prec_t>(4 * (std::max(lower_length, upper_length) + places + 48));
         Integer low_integer, high_integer, scale, low_result, high_result;
         auto set_integer = [](mpz_ptr result, const char *input, size_t length) {
@@ -136,6 +137,15 @@ extern "C" AxiomNativeStatus axiom_decimal_interval(
             if (mpfr_sgn(hi.value) < 0) return AXIOM_NATIVE_DOMAIN;
             if (mpfr_sgn(lo.value) < 0) return AXIOM_NATIVE_INDETERMINATE;
             mpfr_sqrt(result_lo.value, lo.value, MPFR_RNDD); mpfr_sqrt(result_hi.value, hi.value, MPFR_RNDU);
+        } else if (std::strcmp(operation, "root") == 0) {
+            if (root_degree == 0) return AXIOM_NATIVE_DOMAIN;
+            if (root_degree > 100000) return AXIOM_NATIVE_RESOURCE_LIMIT;
+            if (root_degree % 2 == 0) {
+                if (mpfr_sgn(hi.value) < 0) return AXIOM_NATIVE_DOMAIN;
+                if (mpfr_sgn(lo.value) < 0) return AXIOM_NATIVE_INDETERMINATE;
+            }
+            mpfr_rootn_ui(result_lo.value, lo.value, root_degree, MPFR_RNDD);
+            mpfr_rootn_ui(result_hi.value, hi.value, root_degree, MPFR_RNDU);
         } else if (std::strcmp(operation, "log") == 0) {
             if (mpfr_sgn(hi.value) <= 0) return AXIOM_NATIVE_DOMAIN;
             if (mpfr_sgn(lo.value) <= 0) return AXIOM_NATIVE_INDETERMINATE;
@@ -166,6 +176,24 @@ extern "C" AxiomNativeStatus axiom_decimal_interval(
             mpfr_sinh(result_lo.value, lo.value, MPFR_RNDD); mpfr_sinh(result_hi.value, hi.value, MPFR_RNDU);
         } else if (std::strcmp(operation, "tanh") == 0) {
             mpfr_tanh(result_lo.value, lo.value, MPFR_RNDD); mpfr_tanh(result_hi.value, hi.value, MPFR_RNDU);
+        } else if (std::strcmp(operation, "csch") == 0 || std::strcmp(operation, "coth") == 0) {
+            if (mpfr_zero_p(lo.value) && mpfr_zero_p(hi.value)) return AXIOM_NATIVE_DOMAIN;
+            if (mpfr_sgn(lo.value) <= 0 && mpfr_sgn(hi.value) >= 0) return AXIOM_NATIVE_INDETERMINATE;
+            // Both functions decrease on each side of their pole. Evaluate
+            // the dedicated MPFR function so a large sinh/cosh intermediary
+            // cannot hide a representable reciprocal or bounded coth result.
+            if (std::strcmp(operation, "csch") == 0) {
+                mpfr_csch(result_lo.value, hi.value, MPFR_RNDD); mpfr_csch(result_hi.value, lo.value, MPFR_RNDU);
+            } else {
+                mpfr_coth(result_lo.value, hi.value, MPFR_RNDD); mpfr_coth(result_hi.value, lo.value, MPFR_RNDU);
+            }
+        } else if (std::strcmp(operation, "sech") == 0) {
+            Real left_lo(precision), left_hi(precision), right_lo(precision), right_hi(precision);
+            mpfr_sech(left_lo.value, lo.value, MPFR_RNDD); mpfr_sech(left_hi.value, lo.value, MPFR_RNDU);
+            mpfr_sech(right_lo.value, hi.value, MPFR_RNDD); mpfr_sech(right_hi.value, hi.value, MPFR_RNDU);
+            mpfr_min(result_lo.value, left_lo.value, right_lo.value, MPFR_RNDD);
+            if (mpfr_sgn(lo.value) <= 0 && mpfr_sgn(hi.value) >= 0) mpfr_set_ui(result_hi.value, 1, MPFR_RNDU);
+            else mpfr_max(result_hi.value, left_hi.value, right_hi.value, MPFR_RNDU);
         } else if (std::strcmp(operation, "cosh") == 0) {
             Real left_lo(precision), left_hi(precision), right_lo(precision), right_hi(precision);
             mpfr_cosh(left_lo.value, lo.value, MPFR_RNDD); mpfr_cosh(left_hi.value, lo.value, MPFR_RNDU);
@@ -207,6 +235,24 @@ extern "C" AxiomNativeStatus axiom_decimal_interval(
         return AXIOM_NATIVE_SUCCESS;
     } catch (const std::bad_alloc &) { return AXIOM_NATIVE_ALLOCATION_FAILURE; }
     catch (...) { return AXIOM_NATIVE_INTERNAL_FAILURE; }
+}
+
+extern "C" AxiomNativeStatus axiom_decimal_interval(
+    const char *operation, const char *lower, size_t lower_length,
+    const char *upper, size_t upper_length, uint32_t places,
+    char **output_lower, char **output_upper) noexcept
+{
+    return decimal_interval(operation, lower, lower_length, upper, upper_length,
+                            places, output_lower, output_upper);
+}
+
+extern "C" AxiomNativeStatus axiom_decimal_root_interval(
+    uint32_t degree, const char *lower, size_t lower_length,
+    const char *upper, size_t upper_length, uint32_t places,
+    char **output_lower, char **output_upper) noexcept
+{
+    return decimal_interval("root", lower, lower_length, upper, upper_length,
+                            places, output_lower, output_upper, degree);
 }
 
 extern "C" AxiomNativeStatus axiom_rational_binary64(

@@ -274,7 +274,12 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
         case .unary("!", let value): return "(\(value))!"
         case .unary("%", let value): return "(\(value))%"
         case .unary(let operation, let value): return "\(operation)(\(value))"
-        case .binary(let operation, let a, let b): return "(\(a) \(operation) \(b))"
+        case .binary(let operation, let a, let b):
+            // Unary minus binds outside exponentiation in source notation.
+            // Even an atomic negative exact number therefore needs its own
+            // base parentheses: (-1)^2 must not serialize as -1^2.
+            let left = operation == "^" ? "(\(a))" : a.description
+            return "(\(left) \(operation) \(b))"
         case .call(let name, let values):
             if name == "point", values.count == 2 || values.count == 3 { return "(" + values.map(\.description).joined(separator: ", ") + ")" }
             if name == "member", values.count >= 2, case .symbol(let member) = values[1] {

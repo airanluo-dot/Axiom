@@ -92,27 +92,42 @@ enum BuiltinFunctions {
                 return try list.dropFirst().reduce(first) { try arithmetic(name == "product" ? "*" : "+", $0, $1, matrixBackend: matrixBackend) }
             }
             guard !list.isEmpty else { throw MathError.domain("\(name) requires at least one value") }
-            if name == "mean" { return try arithmetic("/", apply("total", list, options: options), .integer(Int64(list.count))) }
-            let sorted = try list.map { ($0, try $0.requireReal()) }.sorted { $0.1 < $1.1 }
-            if name == "min" { return sorted.first!.0 }; if name == "max" { return sorted.last!.0 }
-            if name == "median" {
-                let middle = sorted.count / 2
-                if sorted.count % 2 == 1 { return sorted[middle].0 }
-                return try arithmetic("/", arithmetic("+", sorted[middle - 1].0, sorted[middle].0), .integer(2))
+            // Keep the existing complex-valued mean. Real reducers share the
+            // exact list arithmetic used by Statistics, without narrowing the
+            // observations or an intermediate variance to binary64 first.
+            if name == "mean", list.contains(where: { $0.realValue == nil }) {
+                return try arithmetic("/", apply("total", list, options: options), .integer(Int64(list.count)))
             }
-            let reals = sorted.map(\.1), mean = sum(sorted.map(\.1)) / Double(sorted.count)
-            if name == "mad" { return .real(sum(reals.map { abs($0 - mean) }) / Double(reals.count)) }
+            let exact = try ListStatistics.exactValues(list)
+            let exactSource = list.allSatisfy { if case .exact = $0 { return true }; return false }
+            func result(_ value: Rational) throws -> MathValue {
+                exactSource ? .exact(value) : .real(try StatisticalRounding.required(value, name: name))
+            }
+            if name == "min" { return list[exact.indices.min { exact[$0] < exact[$1] }!] }
+            if name == "max" { return list[exact.indices.max { exact[$0] < exact[$1] }!] }
+            if name == "mean" { return try result(ListStatistics.mean(exact)) }
+            if name == "median" {
+                if list.count % 2 == 1 { return list[exact.indices.sorted { exact[$0] < exact[$1] }[list.count / 2]] }
+                return try result(ListStatistics.quantile(exact, probability: Rational(1).divided(by: 2)))
+            }
+            if name == "mad" { return try result(ListStatistics.meanAbsoluteDeviation(exact)) }
             let population = name == "stdevp" || name == "varp"
-            guard population || reals.count >= 2 else { throw MathError.domain("Sample variance requires at least two values") }
-            let result = sum(reals.map { ($0 - mean) * ($0 - mean) }) / Double(reals.count - (population ? 0 : 1))
-            return .real(name == "stdev" || name == "stdevp" ? sqrt(result) : result)
+            guard population || list.count >= 2 else { throw MathError.domain("Sample variance requires at least two values") }
+            let moments = try ListStatistics.moments(exact)
+            let variance = population ? moments.populationVariance : moments.sampleVariance!
+            if name == "stdev" || name == "stdevp" {
+                if exactSource, let root = try ListStatistics.exactSquareRoot(variance) { return .exact(root) }
+                return .real(try StatisticalRounding.required(variance, name: name, squareRoot: true))
+            }
+            return try result(variance)
         case "quantile", "quartile":
             try arity(name, values, 2...2)
-            let sorted = try numericList(values[0]).sorted(); var probability = try values[1].requireReal()
-            if name == "quartile" { probability /= 4 }
-            guard !sorted.isEmpty, (0...1).contains(probability) else { throw MathError.domain("Quantile requires nonempty data and probability in [0,1]") }
-            let index = probability * Double(sorted.count - 1), lower = Int(floor(index)), upper = Int(ceil(index))
-            return .real(sorted[lower] + (sorted[upper] - sorted[lower]) * (index - Double(lower)))
+            let list = try values[0].requireList(), exact = try ListStatistics.exactValues(list)
+            var probability = try ListStatistics.exactValues([values[1]])[0]
+            if name == "quartile" { probability = try probability.divided(by: 4) }
+            let value = try ListStatistics.quantile(exact, probability: probability)
+            if case .exact = values[1], list.allSatisfy({ if case .exact = $0 { return true }; return false }) { return .exact(value) }
+            return .real(try StatisticalRounding.required(value, name: name))
         case "cov", "covp", "corr":
             try arity(name, values, 2...2); let x = try numericList(values[0]), y = try numericList(values[1])
             guard x.count == y.count, x.count >= (name == "covp" ? 1 : 2) else { throw MathError.dimensionMismatch("Paired data must have equal lengths and sufficient observations") }

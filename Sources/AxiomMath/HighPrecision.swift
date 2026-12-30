@@ -61,6 +61,55 @@ extension MathEngine {
     public func evaluateHighPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:], definitions: [String: String] = [:]) throws -> HighPrecisionResult {
         try highPrecision(source, digits: digits, bindings: bindings, definitions: definitions)
     }
+
+    /// Correctly rounded binary64 projection of the same exact/interval real
+    /// evaluator. Geometric normalization needs significant information even
+    /// below 256 fractional places; a rounded decimal display is not a value
+    /// conversion. Original argument domains and user-function scope remain
+    /// those of highPrecision. Nonzero underflow and overflow are explicit.
+    public func highPrecisionBinary64(_ source: String, bindings: [String: String] = [:], definitions: [String: String] = [:]) throws -> Double {
+        try Task.checkCancellation()
+        let expression = try parse(source)
+        let exactBindings = try Self.canonicalBindings(bindings).mapValues { try Rational(decimal: $0) }
+        let definitionSources = Self.canonicalBindings(definitions)
+        var workingDigits = 64
+        var unresolved = "The propagated enclosure does not determine one binary64 value"
+        for _ in 0..<16 {
+            try Task.checkCancellation()
+            let evaluator = try DecimalEvaluator(engine: self, digits: 24, workingDigits: workingDigits)
+            do {
+                var local: [String: DecimalInterval] = [:]
+                for (name, value) in exactBindings { local[name] = try evaluator.arithmetic.from(value) }
+                evaluator.globalBindings = local
+                evaluator.definitionSources = definitionSources
+                let value = try evaluator.arithmetic.observe(evaluator.evaluate(expression, variables: local, depth: 0))
+                if let exact = value.exact {
+                    let result = try exact.roundedBinary64()
+                    guard result.isFinite, result != 0 || exact.isZero else {
+                        throw MathError.resourceLimit("The nonzero real result is outside the finite nonzero binary64 range")
+                    }
+                    return result
+                }
+                let lower = try Rational(value.lower, evaluator.arithmetic.scale).roundedBinary64()
+                let upper = try Rational(value.upper, evaluator.arithmetic.scale).roundedBinary64()
+                if lower == upper {
+                    guard lower.isFinite else { throw MathError.resourceLimit("The real result overflows binary64") }
+                    if lower != 0 { return lower }
+                    if value.lower > .zero || value.upper < .zero {
+                        throw MathError.resourceLimit("The nonzero real result underflows binary64")
+                    }
+                    // A tiny interval around zero cannot establish exact zero.
+                    // In particular, do not erase a small normal component.
+                    throw DecimalPrecisionAmbiguity(message: "The input is not proven zero; the enclosing endpoints merely round to zero")
+                }
+            } catch let uncertainty as DecimalPrecisionAmbiguity {
+                unresolved = uncertainty.message
+            }
+            guard workingDigits < 12_000 else { break }
+            workingDigits = min(12_000, max(workingDigits * 2, evaluator.arithmetic.requiredWorkingDigits + 8))
+        }
+        throw MathError.nonConvergence("Binary64 projection remains indeterminate within 12000 working places: \(unresolved)")
+    }
 }
 
 private final class DecimalEvaluator {
@@ -242,11 +291,33 @@ private final class DecimalEvaluator {
                 return try logarithm(values[0], base: arithmetic.from(Rational(decimal: String(name.dropFirst(4)))))
             }
             if name == "log", values.count == 2 { return try logarithm(values[0], base: values[1]) }
+            if ["root", "nthroot"].contains(name) {
+                guard values.count == 2 else { throw MathError.functionArity(originalName, expected: "2", actual: values.count) }
+                let radicand = values[0], degree = values[1]
+                if let n = arithmetic.exactInteger(degree) { return try arithmetic.root(radicand, degree: n) }
+                if degree.exact?.isInteger == true { throw MathError.resourceLimit("High-precision integer root degree exceeds the supported range") }
+                guard try !arithmetic.compare("=", degree, arithmetic.zero) else { throw MathError.domain("Zeroth root is undefined") }
+                let exponent = try arithmetic.divide(arithmetic.one, degree)
+                if let integer = arithmetic.exactInteger(exponent), (-100_000...100_000).contains(integer) {
+                    return try arithmetic.power(radicand, Int(integer))
+                }
+                if try arithmetic.compare("<", radicand, arithmetic.zero) {
+                    // A negative base requires proof of an odd integral degree;
+                    // an enclosure merely touching an integer cannot supply it.
+                    return try arithmetic.root(radicand, degree: arithmetic.requireInteger(degree))
+                }
+                if radicand.exact?.isZero == true {
+                    guard try arithmetic.compare(">", degree, arithmetic.zero) else { throw MathError.domain("Zero to a negative root degree is undefined") }
+                    return arithmetic.zero
+                }
+                return try arithmetic.elementary("exp", arithmetic.multiply(exponent, arithmetic.elementary("log", radicand)))
+            }
             guard values.count == 1 else { throw MathError.functionArity(originalName, expected: "1 (or log(value, base))", actual: values.count) }
             let x = values[0]
             switch name {
             case "abs": return try arithmetic.absolute(x)
             case "sqrt": return try arithmetic.elementary("sqrt", x)
+            case "cbrt": return try arithmetic.root(x, degree: 3)
             case "exp":
                 guard try !arithmetic.compare(">", arithmetic.absolute(x), arithmetic.integer(10_000)) else { throw MathError.resourceLimit("High-precision exponential requires |x| <= 10000") }
                 return try arithmetic.elementary("exp", x)
@@ -271,10 +342,15 @@ private final class DecimalEvaluator {
                 let operation = ["atan", "arctan"].contains(name) ? "atan" : ["asin", "arcsin"].contains(name) ? "asin" : "acos"
                 let result = try arithmetic.elementary(operation, x)
                 return engine.angleMode == .degrees ? try arithmetic.divide(arithmetic.multiplyInteger(result, 180), pi()) : result
-            case "sinh", "cosh", "tanh": return try arithmetic.elementary(name, x)
+            case "sinh", "cosh", "tanh", "sech", "csch", "coth": return try arithmetic.elementary(name, x)
             case "asinh", "arcsinh": return try arithmetic.elementary("asinh", x)
             case "acosh", "arccosh": return try arithmetic.elementary("acosh", x)
             case "atanh", "arctanh": return try arithmetic.elementary("atanh", x)
+            case "asech":
+                guard try arithmetic.compare(">", x, arithmetic.zero), try arithmetic.compare("<=", x, arithmetic.one) else { throw MathError.domain("Inverse hyperbolic secant requires 0 < x <= 1") }
+                return try arithmetic.elementary("acosh", arithmetic.divide(arithmetic.one, x))
+            case "acsch": return try arithmetic.elementary("asinh", arithmetic.divide(arithmetic.one, x))
+            case "acoth": return try arithmetic.elementary("atanh", arithmetic.divide(arithmetic.one, x))
             case "degrees": return try arithmetic.divide(arithmetic.multiplyInteger(x, 180), pi())
             case "radians": return try arithmetic.divideInteger(arithmetic.multiply(x, pi()), 180)
             case "floor", "ceil", "trunc", "round": return try arithmetic.rounded(x, operation: name)

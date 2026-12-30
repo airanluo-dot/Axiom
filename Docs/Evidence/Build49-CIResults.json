@@ -1,0 +1,395 @@
+{
+  "sourceCommit": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
+  "verifyRun": 52860377051,
+  "probeRun": 52860377065,
+  "verifyMetadata": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 163640076996,
+        "run_id": 52860377051,
+        "workflow_name": "Verify native Axiom",
+        "head_branch": "main",
+        "run_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/runs/52860377051",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOWnxiKM8AAAAmGbVqxA",
+        "head_sha": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163640076996",
+        "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52860377051/job/163640076996",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-30T23:16:29Z",
+        "started_at": "2026-12-30T23:16:31Z",
+        "completed_at": "2026-12-30T23:18:34Z",
+        "name": "Shared engine and protocol portability",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-30T23:16:32Z",
+            "completed_at": "2026-12-30T23:16:33Z"
+          },
+          {
+            "name": "Initialize containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-30T23:16:33Z",
+            "completed_at": "2026-12-30T23:17:07Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-30T23:17:07Z",
+            "completed_at": "2026-12-30T23:17:08Z"
+          },
+          {
+            "name": "Install protocol test runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-30T23:17:08Z",
+            "completed_at": "2026-12-30T23:17:21Z"
+          },
+          {
+            "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-30T23:17:21Z",
+            "completed_at": "2026-12-30T23:17:22Z"
+          },
+          {
+            "name": "Build and independently verify locked native arithmetic",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-30T23:17:22Z",
+            "completed_at": "2026-12-30T23:17:24Z"
+          },
+          {
+            "name": "Compile and exercise shared offline modules",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-30T23:17:24Z",
+            "completed_at": "2026-12-30T23:18:19Z"
+          },
+          {
+            "name": "Exercise actual CLI and MCP binaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-30T23:18:19Z",
+            "completed_at": "2026-12-30T23:18:29Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-30T23:18:29Z",
+            "completed_at": "2026-12-30T23:18:30Z"
+          },
+          {
+            "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-30T23:18:30Z",
+            "completed_at": "2026-12-30T23:18:30Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-30T23:18:30Z",
+            "completed_at": "2026-12-30T23:18:30Z"
+          },
+          {
+            "name": "Stop containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-30T23:18:30Z",
+            "completed_at": "2026-12-30T23:18:32Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-30T23:18:32Z",
+            "completed_at": "2026-12-30T23:18:32Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163640076996",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000007862,
+        "runner_name": "GitHub Actions 1000007862",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 163641126308,
+        "run_id": 52860377051,
+        "workflow_name": "Verify native Axiom",
+        "head_branch": "main",
+        "run_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/runs/52860377051",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOWnxiKM8AAAAmGcVtpA",
+        "head_sha": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163641126308",
+        "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52860377051/job/163641126308",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-30T23:18:34Z",
+        "started_at": "2026-12-30T23:18:34Z",
+        "completed_at": "2026-12-30T23:33:35Z",
+        "name": "native",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163641126308",
+        "labels": [
+          "xcode-27"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      }
+    ]
+  },
+  "probeMetadata": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 163640077046,
+        "run_id": 52860377065,
+        "workflow_name": "Probe native formula model",
+        "head_branch": "main",
+        "run_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/runs/52860377065",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOWnxiKM8AAAAmGbVq9g",
+        "head_sha": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163640077046",
+        "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52860377065/job/163640077046",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-30T23:16:29Z",
+        "started_at": "2026-12-30T23:21:35Z",
+        "completed_at": "2026-12-30T23:22:25Z",
+        "name": "native-formula-probe",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-30T23:21:36Z",
+            "completed_at": "2026-12-30T23:21:37Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-30T23:21:37Z",
+            "completed_at": "2026-12-30T23:21:39Z"
+          },
+          {
+            "name": "Record actual native environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-30T23:21:39Z",
+            "completed_at": "2026-12-30T23:21:44Z"
+          },
+          {
+            "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-30T23:21:44Z",
+            "completed_at": "2026-12-30T23:21:45Z"
+          },
+          {
+            "name": "Verify fixed model bytes and original fixtures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-30T23:21:45Z",
+            "completed_at": "2026-12-30T23:21:48Z"
+          },
+          {
+            "name": "Run actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-30T23:21:48Z",
+            "completed_at": "2026-12-30T23:21:51Z"
+          },
+          {
+            "name": "Compile independent Swift and Core ML probe",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-30T23:21:51Z",
+            "completed_at": "2026-12-30T23:22:05Z"
+          },
+          {
+            "name": "Record actual predictions from six original fixtures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-30T23:22:05Z",
+            "completed_at": "2026-12-30T23:22:19Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-30T23:22:19Z",
+            "completed_at": "2026-12-30T23:22:21Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-30T23:22:21Z",
+            "completed_at": "2026-12-30T23:22:21Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-30T23:22:21Z",
+            "completed_at": "2026-12-30T23:22:22Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163640077046",
+        "labels": [
+          "xcode-27"
+        ],
+        "runner_id": 1000007865,
+        "runner_name": "GitHub Actions 1000007865",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "portableLogEvidence": [
+    "2026-12-30T23:18:19.1485996Z ✔ Test run with 55 tests in 0 suites passed after 0.044 seconds.",
+    "2026-12-30T23:18:25.9283272Z 57 independent precision cases passed through CLI and MCP; exact values/error codes and text/structured output agree.",
+    "2026-12-30T23:18:26.8386675Z 16 independent matrix cases passed through CLI and MCP; Decimal100 residuals and protocol shapes agree.",
+    "2026-12-30T23:18:27.7156393Z 30 independent distribution moment cases passed through CLI/MCP; nearest binary64 values and genuine omission/zero states agree."
+  ],
+  "probeLogEvidence": [
+    "2026-12-30T23:21:36.1091370Z macOS",
+    "2026-12-30T23:21:36.1093230Z Image: xcode-27-arm64",
+    "2026-12-30T23:21:36.1094450Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261216.0451/images/macos/xcode-27-arm64-Readme.md",
+    "2026-12-30T23:21:36.1095490Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261216.0451",
+    "2026-12-30T23:21:36.6384100Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)",
+    "2026-12-30T23:21:36.9093260Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)",
+    "2026-12-30T23:21:37.0366880Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)",
+    "2026-12-30T23:21:39.5063820Z \u001b[36;1mtest \"$(uname -m)\" = arm64\u001b[0m",
+    "2026-12-30T23:21:39.5508010Z arm64",
+    "2026-12-30T23:21:44.7959120Z Target: arm64-apple-macosx27.0.0",
+    "2026-12-30T23:21:46.2038200Z downloaded-and-verified: decoder.mlpackage/Manifest.json",
+    "2026-12-30T23:21:46.5583330Z downloaded-and-verified: decoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+    "2026-12-30T23:21:46.6846110Z downloaded-and-verified: encoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+    "2026-12-30T23:21:46.8385020Z downloaded-and-verified: encoder.mlpackage/Manifest.json",
+    "2026-12-30T23:21:48.1812550Z downloaded-and-verified: decoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+    "2026-12-30T23:21:48.7554460Z downloaded-and-verified: encoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+    "2026-12-30T23:21:51.8505160Z ##[group]Run xcrun --sdk macosx swiftc -parse-as-library -O -swift-version 6 -target arm64-apple-macos27.0 script/probe_coreml_formula.swift -o artifacts/formula-model-probe/probe",
+    "2026-12-30T23:21:51.8506610Z \u001b[36;1mxcrun --sdk macosx swiftc -parse-as-library -O -swift-version 6 -target arm64-apple-macos27.0 script/probe_coreml_formula.swift -o artifacts/formula-model-probe/probe\u001b[0m",
+    "2026-12-30T23:22:20.8582010Z SHA256 digest of uploaded artifact zip is 5dd9a427e5f7425a087e5693f62efe8e17fe99d82ad7123fbf99eebe39efa3fe"
+  ],
+  "nativeLogRequest": {
+    "error": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:46fd3428-201e-007a-21b6-98faa1000000\nTime:2026-12-30T23:35:49.9415544Z</Message></Error>",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "error_str": "GitHub API error 404: ﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:46fd3428-201e-007a-21b6-98faa1000000\nTime:2026-12-30T23:35:49.9415544Z</Message></Error>"
+    }
+  },
+  "recordedAtUTC": "2026-12-30 23:38:28 UTC",
+  "scope": "Build49 completed CI observations. Portable and independent formula-model probe passed; full native App job cancelled before any runner/step. No product native acceptance follows from the independent probe.",
+  "artifacts": [
+    {
+      "path": "Docs/Evidence/Build49-Portable-CI.zip",
+      "artifactID": 18286785514,
+      "runID": 52860377051,
+      "bytes": 235353,
+      "sha256": "b8426996fe674f95960cc578a417539059cfbb0c0a548e383630531cb89cb4c8",
+      "members": [
+        "artifacts/portable-tests.xml",
+        "artifacts/native-math/IndependentReferenceResults.json",
+        "artifacts/coverage/CoverageGateResults.json",
+        "artifacts/precision/BoundaryReferenceResults.json",
+        "artifacts/linear-algebra/ScalingReferenceResults.json",
+        "artifacts/protocol/InterfaceResults.json",
+        "artifacts/distribution-moments/MomentReferenceResults.json",
+        "artifacts/formula-context/FunctionContextReferenceResults.json",
+        "artifacts/recognized-latex/ReferenceResults.json",
+        ".native-math/BuildReceipt.json",
+        ".native-math/logs/gmp.log",
+        ".native-math/logs/mpfr.log",
+        ".native-math/logs/symengine.log"
+      ],
+      "unchangedOriginalArchive": true
+    },
+    {
+      "path": "Docs/Evidence/Build49-CoreML-Probe.zip",
+      "artifactID": 18286491706,
+      "runID": 52860377065,
+      "bytes": 374296,
+      "sha256": "5dd9a427e5f7425a087e5693f62efe8e17fe99d82ad7123fbf99eebe39efa3fe",
+      "members": [
+        "fixtures/printed-two-dimensional.png",
+        "fixtures/swiftmath-cases.png",
+        "fixtures/swiftmath-fraction.png",
+        "fixtures/printed-text.png",
+        "fixtures/swiftmath-indexed-root.png",
+        "fixtures/swiftmath-matrix.png",
+        "preparation.json",
+        "prepared/input-1.png",
+        "prepared/input-2.png",
+        "prepared/input-3.png",
+        "prepared/input-4.png",
+        "prepared/input-5.png",
+        "prepared/input-6.png",
+        "result.json"
+      ],
+      "unchangedOriginalArchive": true
+    }
+  ],
+  "portableTestCounts": {
+    "tests": 728,
+    "failures": 0,
+    "errors": 0
+  },
+  "portableSwiftTestingPassed": 55,
+  "probeSummary": {
+    "status": "completed",
+    "architecture": "arm64",
+    "completedImageCount": 6,
+    "totalMilliseconds": 13382.162916666659,
+    "recordedAtUTC": "2026-12-30T23:22:05Z",
+    "finishedAtUTC": "2026-12-30T23:22:19Z",
+    "system": "Version 27.0.1 (Build 26A434)",
+    "lockSHA256": "72eee716e21f5865899d434220392b40939d78362b27a264b676a270edc9011d",
+    "encoderCallsCompleted": 6,
+    "decoderCallsAttempted": 211,
+    "allEndToken": true,
+    "predictionsEqualPreviousBuild48": true
+  }
+}
