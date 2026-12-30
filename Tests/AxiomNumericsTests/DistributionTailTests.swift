@@ -47,7 +47,8 @@ final class DistributionTailTests: XCTestCase {
     func testGammaAndChiSquareDirectUpperTailsAndTinyShape() throws {
         let gamma = Distribution.gamma(shape: 2, scale: 1)
         // Shape 2 has exact survival e^-x(1+x), independently of incomplete gamma.
-        let at40 = exp(-40) * 41, interval = at40 - exp(-41) * 42
+        let at40: Double = Foundation.exp(-40.0) * 41
+        let interval = at40 - Foundation.exp(-41.0) * 42
         relative(try gamma.survival(40), at40, tolerance: 5e-14)
         relative(try gamma.probability(from: 40, through: 41), interval, tolerance: 5e-14)
         relative(try Distribution.chiSquared(degreesOfFreedom: 4).survival(80), at40, tolerance: 5e-14)
