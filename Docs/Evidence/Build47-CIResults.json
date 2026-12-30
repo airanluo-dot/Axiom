@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-30 22:13:57 UTC",
+  "recordedAt": "2026-12-30 22:28:05 UTC",
   "implementation": "25bf16ea327dbb3601a0cb70cd17f28f40bf2966",
   "build": 47,
   "run": 52850198309,
@@ -42,8 +42,16 @@
   },
   "native": {
     "job": 163606790757,
-    "status": "queued",
-    "conclusion": null,
-    "note": "No Build 47 native execution result at this checkpoint; preserve the separate Build 45 executed failures and Build 46 unassigned-runner records."
+    "status": "completed",
+    "conclusion": "cancelled",
+    "createdAt": "2026-12-30T22:12:08Z",
+    "startedAt": "2026-12-30T22:12:08Z",
+    "completedAt": "2026-12-30T22:27:09Z",
+    "labels": ["xcode-27"],
+    "runnerID": 0,
+    "runnerName": "",
+    "steps": [],
+    "metadataSource": "https://api.github.com/repos/airanluo-dot/Axiom/actions/runs/52850198309/jobs?filter=all&per_page=100",
+    "note": "Cancelled after 15 minutes and 1 second with no assigned runner and no executed steps. The underlying cancellation reason is not established. No Build 47 native execution result exists; preserve the separate Build 45 executed failures and Build 46 unassigned-runner records."
   }
 }

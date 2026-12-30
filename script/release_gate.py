@@ -7,10 +7,11 @@ import pathlib
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from version import ROOT, version
+from coverage_validation import CoverageValidationError, validate_coverage
 
 def source_fingerprint():
     digest = hashlib.sha256()
-    files = [ROOT/'Package.swift', ROOT/'Package.resolved']
+    files = [ROOT/'Package.swift', ROOT/'Package.resolved', ROOT/'Docs/CoverageBaseline.json']
     for directory in ['Sources', 'Tests', 'Axiom.xcodeproj', 'script', 'Schema',
                       'ThirdParty', 'Vendor', '.github/workflows', 'Docs/ValidationCases']:
         files.extend(file for file in (ROOT/directory).rglob('*') if file.is_file() and '__pycache__' not in file.parts)
@@ -23,6 +24,10 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--fingerprint',action='store_true');args=p.parse_args()
     if args.fingerprint: print(source_fingerprint()); return
     v=version(); coverage=json.loads((ROOT/'Docs/Coverage.json').read_text())
+    try:
+        validate_coverage(coverage, json.loads((ROOT/'Docs/CoverageBaseline.json').read_text()))
+    except CoverageValidationError as error:
+        raise SystemExit('Release blocked: invalid coverage: ' + str(error))
     incomplete=[x['id'] for x in coverage['requirements'] if x['implementation']!='complete' or x['acceptance']!='passed' or not x['evidence']]
     if incomplete: raise SystemExit('Release blocked: full scope lacks acceptance evidence: '+', '.join(incomplete))
     evidence_file=ROOT/'Docs/AcceptanceEvidence.json'

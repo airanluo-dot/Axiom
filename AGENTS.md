@@ -51,6 +51,10 @@ residuals. Tests should target real mathematical and integration risks.
 Never replace an unsupported operation with fabricated output. Record remaining
 scope in `Docs/Coverage.json`; `implemented`, `tested`, and `accepted` are separate.
 Do not mark a row accepted without a reproducible evidence link.
+`Docs/CoverageBaseline.json` fixes the original Build 39 identities/descriptions;
+shared repository/release checks preserve all 358 while allowing additional
+requirements. Run `python3 script/test_coverage_gate.py` after changing coverage
+validation. Its rejected copies are test inputs, never product acceptance.
 
 ## Versions and publishing
 

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-30T22:38:17.380993+00:00",
+  "build": 48,
+  "target": "v0.1.0-beta.1",
+  "status": "unreleased",
+  "implementationParent": "01fef1c49c9308a0d5e11ee7a6a98995edd5373c",
+  "sourceFingerprintAtFinalCollection": "158f0f01006345e635c243f7d65e3930024aa12a37d42dde3483256fd427e2d7",
+  "sourceNote": "Verified development worktree, not the parent commit. Application/version sources remained frozen during the Swift test run; coverage scripts and workflow checks were integrated afterward and verified separately. This index does not claim a full Build48 local mathematical-suite rerun or native Mac execution.",
+  "localTests": {
+    "command": "swift test --jobs 2 --parallel --num-workers 2 --filter 'AxiomAppTests|AxiomVersionTests' --xunit-output artifacts/continuation/build48-app-version-tests.xml",
+    "XCTest": 60,
+    "XCTestFailures": 0,
+    "XCTestErrors": 0,
+    "XCTestSeconds": 2.2722004429999996,
+    "SwiftTesting": 24,
+    "newMacOSAccessibilityTests": {
+      "count": 4,
+      "executed": false
+    },
+    "coverageBoundaryChecks": 16,
+    "actualRepositoryCheckExit": 0,
+    "actualReleaseGateExit": 1,
+    "actualIncompleteRequirements": 358
+  },
+  "modelPreparation": {
+    "files": 10,
+    "bytes": 184932894,
+    "originalImages": 6,
+    "exit": 0,
+    "receiptSHA256": "54505acbc7229c86f873d6303c46187736627cecc8dbe8942bc41a6621deb24f",
+    "sameSizeChangedREADMERejected": true,
+    "fullVerifierRejectionExit": 1,
+    "otherRealFilesVerified": 9,
+    "originalCacheUnchanged": true,
+    "LinuxGuardCompileExit": 0,
+    "LinuxGuardRunExit": 78,
+    "nativeCoreMLCompiled": false,
+    "nativeInferenceExecuted": false,
+    "productDependency": false,
+    "accuracyAccepted": false
+  },
+  "staticWorkflowReview": {
+    "probeYAMLParsed": true,
+    "lockedImagePathsMatched": 6,
+    "pushPathsExist": 5,
+    "runner": "xcode-27",
+    "jobTimeoutMinutes": 25,
+    "fullScopeBaselineChangesTriggerVerification": true,
+    "runtimeResult": "pending"
+  },
+  "selectedSourceHashes": {
+    "Sources/AxiomApp/Editor/NativeFormulaField.swift": "ba267c50a777995d49b11db97700b66a81e3becb882f24a251f76e647efb7df4",
+    "Sources/AxiomApp/Editor/FormulaStructureAccessibility.swift": "2d1fcda586a64db83045381ae076825b28370cecea4e1bdc315d1b78f8c91fb4",
+    "Tests/AxiomAppTests/NativeFormulaAccessibilityTests.swift": "b8960f2806edf837f68c7b5dbc309761638994e1b31fe3b262972817cdd40649",
+    "Sources/AxiomVersion/Resources/Version.json": "3bcfb830b066765a01af148fb9dcffcc28a30618a412d9cc2608f565f54bd173",
+    "script/probe_coreml_formula.swift": "dfc69f5bee9d7d1d59d3374cbbf020b78ba6207496e7e35728d907197779c8ae",
+    "script/prepare_formula_model_probe.py": "eca4160f726f033cc7b66f1dda227ba2fe1e2c8df56e2dfc0768f2d2891e740a",
+    ".github/workflows/formula-model-probe.yml": "bec226d68734d15ed4057425924d84fc7f32bfe7b495e0ba94c9a139d6be6e8e",
+    ".github/workflows/verify.yml": "cfba647489e2d68017ccab216607e86ba7521d41574b612abb035a48a3e91f57",
+    "script/coverage_validation.py": "776b2cc7b78adf9bf2b01dc5118fb37832ffe5689fc478f3713d6a4acd8aecea",
+    "script/test_coverage_gate.py": "132a06d41be4eb121336a57d64d5396c0347832b37708ae08954238874584a68",
+    "Docs/CoverageBaseline.json": "c6e23f3e9e92c987179ede35c69d26ebb77ace93cbf47b54bac862680490f8ed"
+  },
+  "archive": {
+    "path": "Docs/Evidence/Build48-Validation.zip",
+    "bytes": 15795,
+    "sha256": "403404cbda292e11cb7363c6d0f70fed94bf12e37c94c450ac094dbeadd68bf4",
+    "memberCount": 7,
+    "allMembersByteComparedWithOriginals": true,
+    "members": [
+      {
+        "path": "artifacts/continuation/build48-app-version-tests.xml",
+        "bytes": 9572,
+        "sha256": "e1356b8775f92f0a5cb364874721a7a7f2d6d2c610fefe7e7517f002ea8b3b10"
+      },
+      {
+        "path": "artifacts/continuation/build48-app-version-tests.log",
+        "bytes": 14087,
+        "sha256": "99b9ad54417e01a1e3d75925582f6a32ee66679c814830bb29f9f646dd9e413f"
+      },
+      {
+        "path": "artifacts/formula-model-probe/preparation.json",
+        "bytes": 9297,
+        "sha256": "54505acbc7229c86f873d6303c46187736627cecc8dbe8942bc41a6621deb24f"
+      },
+      {
+        "path": "artifacts/formula-model-probe/linux-platform-guard.json",
+        "bytes": 635,
+        "sha256": "d6c6b9993f22551930a63efb90f799fb6d6d3c34d449c6e4abe844a0dc9df429"
+      },
+      {
+        "path": "artifacts/formula-model-probe/corrupted-cache-result.json",
+        "bytes": 5704,
+        "sha256": "0020f5adf35459064e7d2b5f24a38e0a13bd5d92515e60e77e0ff4a5c783bdc5"
+      },
+      {
+        "path": "artifacts/formula-model-probe/corrupted-cache-check.json",
+        "bytes": 1927,
+        "sha256": "88fffd4b380f3eb9a8a2b4d04c44434ad3d918c2f27f4cd252c55ec1059af587"
+      },
+      {
+        "path": "Docs/Evidence/CoverageGate-Build48-Results.json",
+        "bytes": 11989,
+        "sha256": "f77ce9aa43715453551eb31057237c24f8a08c53d493f87a9c8b88961408fc4f"
+      }
+    ]
+  },
+  "acceptance": "All original358 full-product rows remain pending. No tag, Release, accepted installer, signing/notarization or physical test result is claimed."
+}

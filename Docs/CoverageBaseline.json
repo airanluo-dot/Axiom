@@ -1,0 +1,1442 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
+  "sourcePath": "Docs/Coverage.json",
+  "sourceSHA256": "c316961c1098904c3e06bb2f591894efa441cf6f5a54bd8898e2d2d826eb92bc",
+  "originalRequirementCount": 358,
+  "scopePolicy": "Original requirements are mandatory and immutable by identity and meaning. Additional requirements are permitted; none of these original entries may be removed, renamed or replaced.",
+  "requirements": [
+    {
+      "id": "SCI-001",
+      "requirement": "arithmetic"
+    },
+    {
+      "id": "SCI-002",
+      "requirement": "fractions"
+    },
+    {
+      "id": "SCI-003",
+      "requirement": "radicals"
+    },
+    {
+      "id": "SCI-004",
+      "requirement": "exponentials"
+    },
+    {
+      "id": "SCI-005",
+      "requirement": "logarithms"
+    },
+    {
+      "id": "SCI-006",
+      "requirement": "complex"
+    },
+    {
+      "id": "SCI-007",
+      "requirement": "high-precision"
+    },
+    {
+      "id": "SCI-008",
+      "requirement": "units"
+    },
+    {
+      "id": "SCI-009",
+      "requirement": "degrees"
+    },
+    {
+      "id": "SCI-010",
+      "requirement": "radians"
+    },
+    {
+      "id": "SCI-011",
+      "requirement": "custom-functions"
+    },
+    {
+      "id": "SCI-012",
+      "requirement": "lists"
+    },
+    {
+      "id": "SCI-013",
+      "requirement": "sequences"
+    },
+    {
+      "id": "SCI-014",
+      "requirement": "recursion"
+    },
+    {
+      "id": "SCI-015",
+      "requirement": "percent"
+    },
+    {
+      "id": "SCI-016",
+      "requirement": "ans"
+    },
+    {
+      "id": "FN-001",
+      "requirement": "sin"
+    },
+    {
+      "id": "FN-002",
+      "requirement": "cos"
+    },
+    {
+      "id": "FN-003",
+      "requirement": "tan"
+    },
+    {
+      "id": "FN-004",
+      "requirement": "csc"
+    },
+    {
+      "id": "FN-005",
+      "requirement": "sec"
+    },
+    {
+      "id": "FN-006",
+      "requirement": "cot"
+    },
+    {
+      "id": "FN-007",
+      "requirement": "asin"
+    },
+    {
+      "id": "FN-008",
+      "requirement": "acos"
+    },
+    {
+      "id": "FN-009",
+      "requirement": "atan"
+    },
+    {
+      "id": "FN-010",
+      "requirement": "acsc"
+    },
+    {
+      "id": "FN-011",
+      "requirement": "asec"
+    },
+    {
+      "id": "FN-012",
+      "requirement": "acot"
+    },
+    {
+      "id": "FN-013",
+      "requirement": "sinh"
+    },
+    {
+      "id": "FN-014",
+      "requirement": "cosh"
+    },
+    {
+      "id": "FN-015",
+      "requirement": "tanh"
+    },
+    {
+      "id": "FN-016",
+      "requirement": "csch"
+    },
+    {
+      "id": "FN-017",
+      "requirement": "sech"
+    },
+    {
+      "id": "FN-018",
+      "requirement": "coth"
+    },
+    {
+      "id": "FN-019",
+      "requirement": "exp"
+    },
+    {
+      "id": "FN-020",
+      "requirement": "ln"
+    },
+    {
+      "id": "FN-021",
+      "requirement": "log"
+    },
+    {
+      "id": "FN-022",
+      "requirement": "log-base"
+    },
+    {
+      "id": "FN-023",
+      "requirement": "derivative"
+    },
+    {
+      "id": "FN-024",
+      "requirement": "prime-derivative"
+    },
+    {
+      "id": "FN-025",
+      "requirement": "integral"
+    },
+    {
+      "id": "FN-026",
+      "requirement": "sum"
+    },
+    {
+      "id": "FN-027",
+      "requirement": "product"
+    },
+    {
+      "id": "FN-028",
+      "requirement": "lcm"
+    },
+    {
+      "id": "FN-029",
+      "requirement": "gcd"
+    },
+    {
+      "id": "FN-030",
+      "requirement": "mod"
+    },
+    {
+      "id": "FN-031",
+      "requirement": "ceil"
+    },
+    {
+      "id": "FN-032",
+      "requirement": "floor"
+    },
+    {
+      "id": "FN-033",
+      "requirement": "round"
+    },
+    {
+      "id": "FN-034",
+      "requirement": "sign"
+    },
+    {
+      "id": "FN-035",
+      "requirement": "nthroot"
+    },
+    {
+      "id": "FN-036",
+      "requirement": "nPr"
+    },
+    {
+      "id": "FN-037",
+      "requirement": "nCr"
+    },
+    {
+      "id": "FN-038",
+      "requirement": "factorial"
+    },
+    {
+      "id": "FN-039",
+      "requirement": "abs"
+    },
+    {
+      "id": "FN-040",
+      "requirement": "sqrt"
+    },
+    {
+      "id": "LIST-001",
+      "requirement": "mean"
+    },
+    {
+      "id": "LIST-002",
+      "requirement": "median"
+    },
+    {
+      "id": "LIST-003",
+      "requirement": "min"
+    },
+    {
+      "id": "LIST-004",
+      "requirement": "max"
+    },
+    {
+      "id": "LIST-005",
+      "requirement": "quartile"
+    },
+    {
+      "id": "LIST-006",
+      "requirement": "quantile"
+    },
+    {
+      "id": "LIST-007",
+      "requirement": "stdev"
+    },
+    {
+      "id": "LIST-008",
+      "requirement": "stdevp"
+    },
+    {
+      "id": "LIST-009",
+      "requirement": "var"
+    },
+    {
+      "id": "LIST-010",
+      "requirement": "cov"
+    },
+    {
+      "id": "LIST-011",
+      "requirement": "covp"
+    },
+    {
+      "id": "LIST-012",
+      "requirement": "mad"
+    },
+    {
+      "id": "LIST-013",
+      "requirement": "corr"
+    },
+    {
+      "id": "LIST-014",
+      "requirement": "spearman"
+    },
+    {
+      "id": "LIST-015",
+      "requirement": "stats"
+    },
+    {
+      "id": "LIST-016",
+      "requirement": "count"
+    },
+    {
+      "id": "LIST-017",
+      "requirement": "total"
+    },
+    {
+      "id": "LIST-018",
+      "requirement": "repeat"
+    },
+    {
+      "id": "LIST-019",
+      "requirement": "join"
+    },
+    {
+      "id": "LIST-020",
+      "requirement": "sort"
+    },
+    {
+      "id": "LIST-021",
+      "requirement": "shuffle"
+    },
+    {
+      "id": "LIST-022",
+      "requirement": "unique"
+    },
+    {
+      "id": "LIST-023",
+      "requirement": "for"
+    },
+    {
+      "id": "LIST-024",
+      "requirement": "with"
+    },
+    {
+      "id": "LIST-025",
+      "requirement": "and"
+    },
+    {
+      "id": "LIST-026",
+      "requirement": "or"
+    },
+    {
+      "id": "DIST-001",
+      "requirement": "normaldist"
+    },
+    {
+      "id": "DIST-002",
+      "requirement": "tdist"
+    },
+    {
+      "id": "DIST-003",
+      "requirement": "chisqdist"
+    },
+    {
+      "id": "DIST-004",
+      "requirement": "uniformdist"
+    },
+    {
+      "id": "DIST-005",
+      "requirement": "binomialdist"
+    },
+    {
+      "id": "DIST-006",
+      "requirement": "poissondist"
+    },
+    {
+      "id": "DIST-007",
+      "requirement": "geodist"
+    },
+    {
+      "id": "DIST-008",
+      "requirement": "discretedist"
+    },
+    {
+      "id": "DIST-009",
+      "requirement": "pdf"
+    },
+    {
+      "id": "DIST-010",
+      "requirement": "cdf"
+    },
+    {
+      "id": "DIST-011",
+      "requirement": "inversecdf"
+    },
+    {
+      "id": "DIST-012",
+      "requirement": "seeded-random"
+    },
+    {
+      "id": "INFER-001",
+      "requirement": "one-sample-z"
+    },
+    {
+      "id": "INFER-002",
+      "requirement": "two-sample-z"
+    },
+    {
+      "id": "INFER-003",
+      "requirement": "one-sample-t"
+    },
+    {
+      "id": "INFER-004",
+      "requirement": "two-sample-t"
+    },
+    {
+      "id": "INFER-005",
+      "requirement": "one-proportion-z"
+    },
+    {
+      "id": "INFER-006",
+      "requirement": "two-proportion-z"
+    },
+    {
+      "id": "INFER-007",
+      "requirement": "chisq-independence"
+    },
+    {
+      "id": "INFER-008",
+      "requirement": "chisq-goodness-of-fit"
+    },
+    {
+      "id": "INFER-009",
+      "requirement": "null-diagram"
+    },
+    {
+      "id": "INFER-010",
+      "requirement": "p"
+    },
+    {
+      "id": "INFER-011",
+      "requirement": "pleft"
+    },
+    {
+      "id": "INFER-012",
+      "requirement": "pright"
+    },
+    {
+      "id": "INFER-013",
+      "requirement": "score"
+    },
+    {
+      "id": "INFER-014",
+      "requirement": "dof"
+    },
+    {
+      "id": "INFER-015",
+      "requirement": "stderr"
+    },
+    {
+      "id": "INFER-016",
+      "requirement": "confidence-interval"
+    },
+    {
+      "id": "INFER-017",
+      "requirement": "lower"
+    },
+    {
+      "id": "INFER-018",
+      "requirement": "upper"
+    },
+    {
+      "id": "INFER-019",
+      "requirement": "estimate"
+    },
+    {
+      "id": "PLOT2-001",
+      "requirement": "explicit"
+    },
+    {
+      "id": "PLOT2-002",
+      "requirement": "implicit"
+    },
+    {
+      "id": "PLOT2-003",
+      "requirement": "polar"
+    },
+    {
+      "id": "PLOT2-004",
+      "requirement": "parametric"
+    },
+    {
+      "id": "PLOT2-005",
+      "requirement": "piecewise"
+    },
+    {
+      "id": "PLOT2-006",
+      "requirement": "inequalities"
+    },
+    {
+      "id": "PLOT2-007",
+      "requirement": "domain-restrictions"
+    },
+    {
+      "id": "PLOT2-008",
+      "requirement": "asymptotes"
+    },
+    {
+      "id": "PLOT2-009",
+      "requirement": "zero-points"
+    },
+    {
+      "id": "PLOT2-010",
+      "requirement": "extrema"
+    },
+    {
+      "id": "PLOT2-011",
+      "requirement": "intersections"
+    },
+    {
+      "id": "PLOT2-012",
+      "requirement": "draggable-points"
+    },
+    {
+      "id": "PLOT2-013",
+      "requirement": "coordinate-tracing"
+    },
+    {
+      "id": "PLOT2-014",
+      "requirement": "sliders"
+    },
+    {
+      "id": "PLOT2-015",
+      "requirement": "animation"
+    },
+    {
+      "id": "PLOT2-016",
+      "requirement": "graph-styles"
+    },
+    {
+      "id": "PLOT2-017",
+      "requirement": "histogram"
+    },
+    {
+      "id": "PLOT2-018",
+      "requirement": "dotplot"
+    },
+    {
+      "id": "PLOT2-019",
+      "requirement": "boxplot"
+    },
+    {
+      "id": "COLOR-001",
+      "requirement": "rgb"
+    },
+    {
+      "id": "COLOR-002",
+      "requirement": "hsv"
+    },
+    {
+      "id": "COLOR-003",
+      "requirement": "okhsv"
+    },
+    {
+      "id": "COLOR-004",
+      "requirement": "oklab"
+    },
+    {
+      "id": "COLOR-005",
+      "requirement": "oklch"
+    },
+    {
+      "id": "PLOT3-001",
+      "requirement": "space-curves"
+    },
+    {
+      "id": "PLOT3-002",
+      "requirement": "explicit-surfaces"
+    },
+    {
+      "id": "PLOT3-003",
+      "requirement": "parametric-surfaces"
+    },
+    {
+      "id": "PLOT3-004",
+      "requirement": "implicit-surfaces"
+    },
+    {
+      "id": "PLOT3-005",
+      "requirement": "spatial-inequalities"
+    },
+    {
+      "id": "PLOT3-006",
+      "requirement": "vectors"
+    },
+    {
+      "id": "PLOT3-007",
+      "requirement": "tangent-planes"
+    },
+    {
+      "id": "PLOT3-008",
+      "requirement": "cross-sections"
+    },
+    {
+      "id": "PLOT3-009",
+      "requirement": "revolution"
+    },
+    {
+      "id": "PLOT3-010",
+      "requirement": "spherical-coordinates"
+    },
+    {
+      "id": "PLOT3-011",
+      "requirement": "cylindrical-coordinates"
+    },
+    {
+      "id": "PLOT3-012",
+      "requirement": "camera"
+    },
+    {
+      "id": "PLOT3-013",
+      "requirement": "segment"
+    },
+    {
+      "id": "PLOT3-014",
+      "requirement": "triangle"
+    },
+    {
+      "id": "PLOT3-015",
+      "requirement": "sphere"
+    },
+    {
+      "id": "PLOT3-016",
+      "requirement": "distance"
+    },
+    {
+      "id": "PLOT3-017",
+      "requirement": "midpoint"
+    },
+    {
+      "id": "PLOT3-018",
+      "requirement": "vector-start"
+    },
+    {
+      "id": "PLOT3-019",
+      "requirement": "vector-end"
+    },
+    {
+      "id": "GEO-001",
+      "requirement": "point"
+    },
+    {
+      "id": "GEO-002",
+      "requirement": "line"
+    },
+    {
+      "id": "GEO-003",
+      "requirement": "ray"
+    },
+    {
+      "id": "GEO-004",
+      "requirement": "segment"
+    },
+    {
+      "id": "GEO-005",
+      "requirement": "circle"
+    },
+    {
+      "id": "GEO-006",
+      "requirement": "conics"
+    },
+    {
+      "id": "GEO-007",
+      "requirement": "polygon"
+    },
+    {
+      "id": "GEO-008",
+      "requirement": "midpoint"
+    },
+    {
+      "id": "GEO-009",
+      "requirement": "intersection"
+    },
+    {
+      "id": "GEO-010",
+      "requirement": "parallel"
+    },
+    {
+      "id": "GEO-011",
+      "requirement": "perpendicular"
+    },
+    {
+      "id": "GEO-012",
+      "requirement": "angle-bisector"
+    },
+    {
+      "id": "GEO-013",
+      "requirement": "arc"
+    },
+    {
+      "id": "GEO-014",
+      "requirement": "angle"
+    },
+    {
+      "id": "GEO-015",
+      "requirement": "directed-angle"
+    },
+    {
+      "id": "GEO-016",
+      "requirement": "glider"
+    },
+    {
+      "id": "GEO-017",
+      "requirement": "vector"
+    },
+    {
+      "id": "GEO-018",
+      "requirement": "length"
+    },
+    {
+      "id": "GEO-019",
+      "requirement": "distance"
+    },
+    {
+      "id": "GEO-020",
+      "requirement": "area"
+    },
+    {
+      "id": "GEO-021",
+      "requirement": "perimeter"
+    },
+    {
+      "id": "GEO-022",
+      "requirement": "vertices"
+    },
+    {
+      "id": "GEO-023",
+      "requirement": "angles"
+    },
+    {
+      "id": "GEO-024",
+      "requirement": "directed-angles"
+    },
+    {
+      "id": "GEO-025",
+      "requirement": "segments"
+    },
+    {
+      "id": "GEO-026",
+      "requirement": "radius"
+    },
+    {
+      "id": "GEO-027",
+      "requirement": "center"
+    },
+    {
+      "id": "GEO-028",
+      "requirement": "coterminal"
+    },
+    {
+      "id": "GEO-029",
+      "requirement": "supplement"
+    },
+    {
+      "id": "GEO-030",
+      "requirement": "vector-start"
+    },
+    {
+      "id": "GEO-031",
+      "requirement": "vector-end"
+    },
+    {
+      "id": "GEO-032",
+      "requirement": "dilate"
+    },
+    {
+      "id": "GEO-033",
+      "requirement": "rotate"
+    },
+    {
+      "id": "GEO-034",
+      "requirement": "reflect"
+    },
+    {
+      "id": "GEO-035",
+      "requirement": "translate"
+    },
+    {
+      "id": "GEO-036",
+      "requirement": "constraints"
+    },
+    {
+      "id": "GEO-037",
+      "requirement": "proof-assistance"
+    },
+    {
+      "id": "CAS-001",
+      "requirement": "equations"
+    },
+    {
+      "id": "CAS-002",
+      "requirement": "systems"
+    },
+    {
+      "id": "CAS-003",
+      "requirement": "factor"
+    },
+    {
+      "id": "CAS-004",
+      "requirement": "expand"
+    },
+    {
+      "id": "CAS-005",
+      "requirement": "simplify"
+    },
+    {
+      "id": "CAS-006",
+      "requirement": "exact-solutions"
+    },
+    {
+      "id": "CAS-007",
+      "requirement": "numeric-solutions"
+    },
+    {
+      "id": "CAS-008",
+      "requirement": "limits"
+    },
+    {
+      "id": "CAS-009",
+      "requirement": "derivatives"
+    },
+    {
+      "id": "CAS-010",
+      "requirement": "antiderivatives"
+    },
+    {
+      "id": "CAS-011",
+      "requirement": "definite-integrals"
+    },
+    {
+      "id": "CAS-012",
+      "requirement": "series"
+    },
+    {
+      "id": "CAS-013",
+      "requirement": "differential-equations"
+    },
+    {
+      "id": "CAS-014",
+      "requirement": "extraneous-roots"
+    },
+    {
+      "id": "CAS-015",
+      "requirement": "no-solutions"
+    },
+    {
+      "id": "CAS-016",
+      "requirement": "infinite-solutions"
+    },
+    {
+      "id": "CAS-017",
+      "requirement": "singularities"
+    },
+    {
+      "id": "MAT-001",
+      "requirement": "add"
+    },
+    {
+      "id": "MAT-002",
+      "requirement": "subtract"
+    },
+    {
+      "id": "MAT-003",
+      "requirement": "multiply"
+    },
+    {
+      "id": "MAT-004",
+      "requirement": "scale"
+    },
+    {
+      "id": "MAT-005",
+      "requirement": "powers"
+    },
+    {
+      "id": "MAT-006",
+      "requirement": "trace"
+    },
+    {
+      "id": "MAT-007",
+      "requirement": "determinant"
+    },
+    {
+      "id": "MAT-008",
+      "requirement": "inverse"
+    },
+    {
+      "id": "MAT-009",
+      "requirement": "transpose"
+    },
+    {
+      "id": "MAT-010",
+      "requirement": "rref"
+    },
+    {
+      "id": "MAT-011",
+      "requirement": "rows"
+    },
+    {
+      "id": "MAT-012",
+      "requirement": "columns"
+    },
+    {
+      "id": "MAT-013",
+      "requirement": "matrix-creation"
+    },
+    {
+      "id": "MAT-014",
+      "requirement": "matrix-indexing"
+    },
+    {
+      "id": "MAT-015",
+      "requirement": "eigenvalues"
+    },
+    {
+      "id": "MAT-016",
+      "requirement": "eigenvectors"
+    },
+    {
+      "id": "MAT-017",
+      "requirement": "vector-spaces"
+    },
+    {
+      "id": "WORK-001",
+      "requirement": "dependency-graph"
+    },
+    {
+      "id": "WORK-002",
+      "requirement": "linked-variables"
+    },
+    {
+      "id": "WORK-003",
+      "requirement": "actions"
+    },
+    {
+      "id": "WORK-004",
+      "requirement": "timers"
+    },
+    {
+      "id": "WORK-005",
+      "requirement": "notes"
+    },
+    {
+      "id": "WORK-006",
+      "requirement": "tables"
+    },
+    {
+      "id": "WORK-007",
+      "requirement": "images"
+    },
+    {
+      "id": "WORK-008",
+      "requirement": "mixed-editing"
+    },
+    {
+      "id": "WORK-009",
+      "requirement": "undo"
+    },
+    {
+      "id": "WORK-010",
+      "requirement": "redo"
+    },
+    {
+      "id": "WORK-011",
+      "requirement": "expression-management"
+    },
+    {
+      "id": "WORK-012",
+      "requirement": "notebook-columns"
+    },
+    {
+      "id": "WORK-013",
+      "requirement": "inline-math"
+    },
+    {
+      "id": "WORK-014",
+      "requirement": "styled-text"
+    },
+    {
+      "id": "WORK-015",
+      "requirement": "headings"
+    },
+    {
+      "id": "WORK-016",
+      "requirement": "variable-tokens"
+    },
+    {
+      "id": "INPUT-001",
+      "requirement": "native-wysiwyg"
+    },
+    {
+      "id": "INPUT-002",
+      "requirement": "fractions"
+    },
+    {
+      "id": "INPUT-003",
+      "requirement": "roots"
+    },
+    {
+      "id": "INPUT-004",
+      "requirement": "subscripts"
+    },
+    {
+      "id": "INPUT-005",
+      "requirement": "powers"
+    },
+    {
+      "id": "INPUT-006",
+      "requirement": "matrices"
+    },
+    {
+      "id": "INPUT-007",
+      "requirement": "piecewise"
+    },
+    {
+      "id": "INPUT-008",
+      "requirement": "keyboard-shortcuts"
+    },
+    {
+      "id": "INPUT-009",
+      "requirement": "latex"
+    },
+    {
+      "id": "INPUT-010",
+      "requirement": "unicode"
+    },
+    {
+      "id": "INPUT-011",
+      "requirement": "natural-language"
+    },
+    {
+      "id": "INPUT-012",
+      "requirement": "image-ocr"
+    },
+    {
+      "id": "INPUT-013",
+      "requirement": "handwriting-ocr"
+    },
+    {
+      "id": "INPUT-014",
+      "requirement": "editable-recognition"
+    },
+    {
+      "id": "LEARN-001",
+      "requirement": "automatic-classification"
+    },
+    {
+      "id": "LEARN-002",
+      "requirement": "domain-information"
+    },
+    {
+      "id": "LEARN-003",
+      "requirement": "solution-information"
+    },
+    {
+      "id": "LEARN-004",
+      "requirement": "intersection-information"
+    },
+    {
+      "id": "LEARN-005",
+      "requirement": "extrema-information"
+    },
+    {
+      "id": "LEARN-006",
+      "requirement": "learning-mode"
+    },
+    {
+      "id": "LEARN-007",
+      "requirement": "professional-mode"
+    },
+    {
+      "id": "LEARN-008",
+      "requirement": "chinese-english-terms"
+    },
+    {
+      "id": "LEARN-009",
+      "requirement": "verified-step-derivations"
+    },
+    {
+      "id": "LEARN-010",
+      "requirement": "concept-explanations"
+    },
+    {
+      "id": "LEARN-011",
+      "requirement": "error-location"
+    },
+    {
+      "id": "LEARN-012",
+      "requirement": "precision-controls"
+    },
+    {
+      "id": "LEARN-013",
+      "requirement": "optional-local-ai"
+    },
+    {
+      "id": "NATIVE-001",
+      "requirement": "macos27"
+    },
+    {
+      "id": "NATIVE-002",
+      "requirement": "apple-silicon"
+    },
+    {
+      "id": "NATIVE-003",
+      "requirement": "offline"
+    },
+    {
+      "id": "NATIVE-004",
+      "requirement": "no-account"
+    },
+    {
+      "id": "NATIVE-005",
+      "requirement": "liquid-glass"
+    },
+    {
+      "id": "NATIVE-006",
+      "requirement": "keyboard"
+    },
+    {
+      "id": "NATIVE-007",
+      "requirement": "trackpad"
+    },
+    {
+      "id": "NATIVE-008",
+      "requirement": "retina"
+    },
+    {
+      "id": "NATIVE-009",
+      "requirement": "multiwindow"
+    },
+    {
+      "id": "NATIVE-010",
+      "requirement": "dark-light"
+    },
+    {
+      "id": "NATIVE-011",
+      "requirement": "voiceover"
+    },
+    {
+      "id": "NATIVE-012",
+      "requirement": "audio-trace"
+    },
+    {
+      "id": "NATIVE-013",
+      "requirement": "reduced-motion"
+    },
+    {
+      "id": "NATIVE-014",
+      "requirement": "reduced-transparency"
+    },
+    {
+      "id": "FILES-001",
+      "requirement": "local-first"
+    },
+    {
+      "id": "FILES-002",
+      "requirement": "readable-json"
+    },
+    {
+      "id": "FILES-003",
+      "requirement": "schema-version"
+    },
+    {
+      "id": "FILES-004",
+      "requirement": "third-party-editing"
+    },
+    {
+      "id": "FILES-005",
+      "requirement": "finder"
+    },
+    {
+      "id": "FILES-006",
+      "requirement": "drag-drop"
+    },
+    {
+      "id": "FILES-007",
+      "requirement": "batch-import"
+    },
+    {
+      "id": "FILES-008",
+      "requirement": "full-text-search"
+    },
+    {
+      "id": "FILES-009",
+      "requirement": "autosave"
+    },
+    {
+      "id": "FILES-010",
+      "requirement": "external-changes"
+    },
+    {
+      "id": "FILES-011",
+      "requirement": "migration"
+    },
+    {
+      "id": "FILES-012",
+      "requirement": "markdown-import"
+    },
+    {
+      "id": "FILES-013",
+      "requirement": "markdown-export"
+    },
+    {
+      "id": "FILES-014",
+      "requirement": "latex-import"
+    },
+    {
+      "id": "FILES-015",
+      "requirement": "latex-export"
+    },
+    {
+      "id": "FILES-016",
+      "requirement": "mathml-import"
+    },
+    {
+      "id": "FILES-017",
+      "requirement": "mathml-export"
+    },
+    {
+      "id": "FILES-018",
+      "requirement": "json-import"
+    },
+    {
+      "id": "FILES-019",
+      "requirement": "json-export"
+    },
+    {
+      "id": "FILES-020",
+      "requirement": "csv-import"
+    },
+    {
+      "id": "FILES-021",
+      "requirement": "csv-export"
+    },
+    {
+      "id": "FILES-022",
+      "requirement": "tsv-import"
+    },
+    {
+      "id": "FILES-023",
+      "requirement": "tsv-export"
+    },
+    {
+      "id": "FILES-024",
+      "requirement": "svg-import"
+    },
+    {
+      "id": "FILES-025",
+      "requirement": "svg-export"
+    },
+    {
+      "id": "FILES-026",
+      "requirement": "pdf-import"
+    },
+    {
+      "id": "FILES-027",
+      "requirement": "pdf-export"
+    },
+    {
+      "id": "FILES-028",
+      "requirement": "png-import"
+    },
+    {
+      "id": "FILES-029",
+      "requirement": "png-export"
+    },
+    {
+      "id": "FILES-030",
+      "requirement": "editable-vs-rendered"
+    },
+    {
+      "id": "EXT-001",
+      "requirement": "function-plugins"
+    },
+    {
+      "id": "EXT-002",
+      "requirement": "algorithm-plugins"
+    },
+    {
+      "id": "EXT-003",
+      "requirement": "plot-plugins"
+    },
+    {
+      "id": "EXT-004",
+      "requirement": "importer-plugins"
+    },
+    {
+      "id": "EXT-005",
+      "requirement": "tool-plugins"
+    },
+    {
+      "id": "AGENT-001",
+      "requirement": "cli"
+    },
+    {
+      "id": "AGENT-002",
+      "requirement": "structured-api"
+    },
+    {
+      "id": "AGENT-003",
+      "requirement": "mcp"
+    },
+    {
+      "id": "AGENT-004",
+      "requirement": "app-intents"
+    },
+    {
+      "id": "AGENT-005",
+      "requirement": "create-document"
+    },
+    {
+      "id": "AGENT-006",
+      "requirement": "edit-document"
+    },
+    {
+      "id": "AGENT-007",
+      "requirement": "calculate"
+    },
+    {
+      "id": "AGENT-008",
+      "requirement": "solve"
+    },
+    {
+      "id": "AGENT-009",
+      "requirement": "plot"
+    },
+    {
+      "id": "AGENT-010",
+      "requirement": "generate-formulas"
+    },
+    {
+      "id": "AGENT-011",
+      "requirement": "graph-properties"
+    },
+    {
+      "id": "AGENT-012",
+      "requirement": "file-management"
+    },
+    {
+      "id": "AGENT-013",
+      "requirement": "import"
+    },
+    {
+      "id": "AGENT-014",
+      "requirement": "export"
+    },
+    {
+      "id": "AGENT-015",
+      "requirement": "batch"
+    },
+    {
+      "id": "AGENT-016",
+      "requirement": "structured-results"
+    },
+    {
+      "id": "AGENT-017",
+      "requirement": "schemas"
+    },
+    {
+      "id": "AGENT-018",
+      "requirement": "documentation"
+    },
+    {
+      "id": "AGENT-019",
+      "requirement": "shared-engine"
+    },
+    {
+      "id": "AGENT-020",
+      "requirement": "shared-documents"
+    },
+    {
+      "id": "RELEASE-001",
+      "requirement": "single-version-source"
+    },
+    {
+      "id": "RELEASE-002",
+      "requirement": "numeric-platform-fields"
+    },
+    {
+      "id": "RELEASE-003",
+      "requirement": "monotonic-build"
+    },
+    {
+      "id": "RELEASE-004",
+      "requirement": "semver-order"
+    },
+    {
+      "id": "RELEASE-005",
+      "requirement": "beta-sequence"
+    },
+    {
+      "id": "RELEASE-006",
+      "requirement": "stable-order"
+    },
+    {
+      "id": "RELEASE-007",
+      "requirement": "no-downgrade"
+    },
+    {
+      "id": "RELEASE-008",
+      "requirement": "beta-channel"
+    },
+    {
+      "id": "RELEASE-009",
+      "requirement": "stable-channel"
+    },
+    {
+      "id": "RELEASE-010",
+      "requirement": "notes-comparison"
+    },
+    {
+      "id": "RELEASE-011",
+      "requirement": "actual-installer"
+    },
+    {
+      "id": "RELEASE-012",
+      "requirement": "sha256"
+    },
+    {
+      "id": "RELEASE-013",
+      "requirement": "immutable-tags"
+    },
+    {
+      "id": "RELEASE-014",
+      "requirement": "truthful-signing"
+    },
+    {
+      "id": "RELEASE-015",
+      "requirement": "truthful-notarization"
+    },
+    {
+      "id": "RELEASE-016",
+      "requirement": "native-build"
+    },
+    {
+      "id": "RELEASE-017",
+      "requirement": "physical-acceptance"
+    },
+    {
+      "id": "RELEASE-018",
+      "requirement": "complete-first-beta"
+    },
+    {
+      "id": "AUDIO-001",
+      "requirement": "tone frequency/gain and audio graph exploration"
+    }
+  ]
+}

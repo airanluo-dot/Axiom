@@ -2,9 +2,9 @@ name: Verify native Axiom
 on:
   push:
     branches: [main]
-    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**']
+    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**', 'Docs/CoverageBaseline.json']
   pull_request:
-    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**']
+    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**', 'Docs/CoverageBaseline.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +34,7 @@ jobs:
       - name: Compile and exercise shared offline modules
         run: |
           python3 script/check_repository.py
+          python3 script/test_coverage_gate.py
           swift --version
           mkdir -p artifacts
           swift test --parallel --xunit-output artifacts/portable-tests.xml
@@ -50,6 +51,7 @@ jobs:
           name: Axiom-core-evidence-${{ github.sha }}
           path: |
             artifacts/portable-tests.xml
+            artifacts/coverage/CoverageGateResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json

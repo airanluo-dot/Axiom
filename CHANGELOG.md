@@ -56,6 +56,16 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   MathML clipboard data through the existing strict importer.
 - Preserved full executable references, test XML/logs, actual format exports and
   earlier native recognition/rendering fixtures in durable repository archives.
+- Exposed whole-structure formula selections through AppKit accessibility help,
+  named actions and announcements while preserving real atomic text ranges,
+  Chinese composition and existing clipboard/undo semantics. Native and physical
+  accessibility results remain separate from the new implementation.
+- Added an isolated Swift/Core ML formula-model probe with fixed permitted model
+  bytes, six original native images, runtime interface checks and raw prediction
+  receipts. Preparation passed; native inference and product selection are pending.
+- Locked the original 358 requirement identities/descriptions into a checked
+  coverage baseline. Repository/release validation prevents silent removal or
+  replacement and rejects accepted rows with recorded automated failures.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

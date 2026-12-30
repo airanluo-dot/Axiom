@@ -105,3 +105,18 @@ bundle. A portable executable named Axiom is not accepted as a Mac app.
 A complete release needs the 358-row scope ledger, actual native build and protocol
 results, real installation artifacts and physical Mac evidence. Neither source
 presence, CI process launch nor a desired frame rate counts as measured acceptance.
+
+## Structural accessibility and recognition experiments
+
+Composite formula selection is independent of each atomic NSTextView text range.
+AppKit help, custom actions and announcements expose the selected node without
+replacing its real AX value/range; actions reuse the existing structural edit,
+clipboard and undo paths. See `FormulaAccessibility.md` for native test and
+physical acceptance boundaries.
+
+The PP-FormulaNet Core ML developer probe is outside all product targets. Its
+Python preparation script only acquires/verifies locked development assets; the
+separate Swift executable performs in-process model compilation and inference on
+Apple Silicon. It does not supply a runtime Python dependency or mark the existing
+Vision/PencilKit recognition path fixed. `CoreMLFormulaProbe.md` defines actual
+input/output evidence and the remaining preprocessing/native acceptance limits.

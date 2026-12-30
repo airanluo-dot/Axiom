@@ -1,5 +1,43 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
+## Build 48 accessibility and independent Core ML probe checkpoint
+
+This source checkpoint follows `01fef1c49c9308a0d5e11ee7a6a98995edd5373c`
+on the existing `main`, numeric build **48**, unchanged unreleased target
+`0.1.0-beta.1`. It adds structural AX help/actions, four macOS regression
+sources, a locked independent native recognition probe and durable evidence.
+
+| Check | Actual local result |
+| --- | --- |
+| App/version regression selection | 60 XCTest, zero failures/errors; 24 Swift Testing passed |
+| New AppKit accessibility tests | Four test sources; not executed on Linux |
+| Fixed formula model preparation | 10 files, 184932894 bytes and all six original image hashes verified; exit 0 |
+| Real same-size corrupted model-package file | Full verification-only CLI rejected it with exit 1 and a checksum error; nine other files verified and the original cache unchanged |
+| Probe platform guard | Linux branch compiled and exited 78 with an explicit unsupported-platform message; no Core ML compilation or inference |
+| Coverage preservation / state contradictions | 16/16 focused metadata checks passed; actual repository check exit 0, release gate exit 1 for all 358 pending requirements |
+| Native probe workflow | YAML parsed; uses actual locked files and six original inputs on `xcode-27`; execution result pending |
+
+`Evidence/Build48-ReferenceResults.json` indexes the exact original local logs,
+XML and preparation/guard/checksum receipts. These checks do not claim the
+complete mathematical suite was re-executed locally for Build 48. The prior
+Build 47 complete local and portable CI results remain separately recorded.
+The current native build, four AX cases, VoiceOver, Core ML loading/prediction
+and physical recognition acceptance still require real Mac evidence.
+
+Scope preservation now has a fixed Build 39 baseline, shared validation and
+focused checks in `script/test_coverage_gate.py`. The baseline is included in
+the source fingerprint and verification workflow paths. Exact command outputs,
+accepted additions, rejected removals/replacements/status contradictions and
+the still-blocked real release are retained in
+`Evidence/CoverageGate-Build48-Results.json`. No production acceptance row was
+changed to passed while exercising the checker.
+
+The model probe is not a product dependency or a substitute for failed Vision
+or PencilKit tests. It records all raw proposals, stopping causes, interfaces,
+timings and prepared PNGs, and never supplies reference expressions to the
+model. Core Graphics interpolation is explicitly not verified pixel-equivalent
+to upstream Torchvision. See `CoreMLFormulaProbe.md` and `FormulaAccessibility.md`.
+
 ## Build 47 formula binding, exact moments and import checkpoint
 
 Implementation `25bf16ea327dbb3601a0cb70cd17f28f40bf2966` follows
@@ -7,7 +45,9 @@ Implementation `25bf16ea327dbb3601a0cb70cd17f28f40bf2966` follows
 build **47** and unchanged unreleased target `0.1.0-beta.1`.
 [CI 52850198309](https://github.com/airanluo-dot/Axiom/actions/runs/52850198309)
 portable job `163605640129` passed all 717 XCTest, 49 Swift Testing and actual
-reference suites below; native job `163606790757` is queued. Completed log
+reference suites below; native job `163606790757` cancelled after 15 minutes
+and 1 second with no assigned runner or executed steps. The underlying reason
+is not established. Completed log
 excerpts and artifact provenance are in `Evidence/Build47-CIResults.json`.
 Verified local source fingerprint:
 `f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7`.

@@ -3,15 +3,25 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **47**, exclusively sourced from
+- Existing branch: `main`; numeric build: **48**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 47**,
+- Current implementation: **Build 48**, the source checkpoint containing this
+  file, based on `01fef1c49c9308a0d5e11ee7a6a98995edd5373c` on `main`.
+  Local App/version checks passed **60 XCTest +24 Swift Testing**. Four new
+  AppKit accessibility tests and the isolated Core ML probe still require an
+  actual macOS execution. `Evidence/Build48-ReferenceResults.json` indexes the
+  actual local evidence. Resolve this source commit with the commands below;
+  the commit and triggered CI identifiers are recorded in the next evidence
+  checkpoint after they exist.
+- Previous implementation: **Build 47**,
   `25bf16ea327dbb3601a0cb70cd17f28f40bf2966`, based on evidence revision
   `68e4ce37793ac4611a960d98408f964575393432` on `main`.
   [CI 52850198309](https://github.com/airanluo-dot/Axiom/actions/runs/52850198309)
   portable job `163605640129` passed 717 XCTest +49 Swift Testing and every
-  actual executable reference suite. Native job `163606790757` is queued.
+  actual executable reference suite. Native job `163606790757` cancelled after
+  15 minutes and 1 second with runner ID 0, an empty runner name and no steps.
+  The underlying reason is not established; no native source result is inferred.
   The completed CI log was inspected; `Evidence/Build47-CIResults.json` preserves
   its result/selected original lines. Actual local results, executable hashes and
   the complete validation archive are indexed by `Evidence/Build47-ReferenceResults.json`.
@@ -80,9 +90,10 @@ New implementation:
    decimal interpreter. **SymEngine 0.16.1** supplies exact rational polynomial
    powers. Axiom retains lexical user functions, domains and extraneous-root
    checks. `axiom capabilities` reports running library versions.
-3. Fixed native sources/licenses/build receipts; actual shared GMP/MPFR library
-   packaging, relocation, corresponding sources and license copies. App/CLI/MCP
-   have no Python or external process calculation dependency.
+3. Fixed native sources/licenses/build receipts and actually called GMP/MPFR
+   libraries. Bundling/relocation scripts, corresponding sources and license
+   copies are implemented; the complete relocated App still awaits native
+   verification. App/CLI/MCP have no Python or external process calculation dependency.
 4. **SwiftMath 1.8.1** calls native Core Text for formula results and note
    attachments, with fixed Latin Modern Math resources. Structural editing and
    its existing IME/selection/undo remain. LaTeX negative-base/nested-power and
@@ -319,11 +330,52 @@ exported files, test XML/logs and the separate corrected build/harness failures;
 The earlier native recognition/rendering fixtures are also preserved in
 `Evidence/Native-Build45-Fixtures.zip`, beyond temporary Actions retention.
 
+## Build 48 accessibility and isolated recognition probe
+
+Whole-formula structure selection now uses AppKit accessibility help, custom
+operations and announcements to expose the actual fraction/root/other selected
+node. The atomic text field keeps its true text value and selected range.
+Copy, Delete and Cancel use the existing structural edit, clipboard and undo
+paths; stale selection snapshots and IME composition cannot apply old actions.
+Four real AppKit regression tests have been added but **not executed here**.
+See `FormulaAccessibility.md`; the local 60 XCTest +24 Swift Testing results
+exercise available App/version code, not these macOS-only tests or VoiceOver.
+
+The independent PP-FormulaNet-plus-L Core ML probe now has fixed model/config
+URLs, exact licenses, actual model interfaces and an in-process Swift adapter.
+All 10 files (184932894 bytes) and six unchanged Build 45 images passed actual
+SHA256 verification. A real same-size changed README in a temporary model cache
+was rejected by the complete preparation CLI in `--verify-only` mode; the other
+nine files and original cache were checked unchanged. The Linux executable
+correctly exits 78 because Core ML is unavailable; **this is not native model
+compilation or inference**. Its receipt and the original preparation result are
+preserved with the Build 48 evidence.
+
+`.github/workflows/formula-model-probe.yml` is a separate, narrowly triggered
+native development probe with a finite job deadline and original image/result
+artifacts. It is not part of the app, and it does not replace any existing
+recognition assertion. Core Graphics resampling has not been established as
+pixel-equivalent to upstream Torchvision; actual prepared PNGs and tokens must
+be reviewed before judging model quality. See `CoreMLFormulaProbe.md` for the
+complete locked sources, six-input command, limitations and output contract.
+
+The complete original 358 identities and requirement descriptions now have a
+fixed `CoverageBaseline.json` derived from Build 39. Repository and release
+checks share the same original-scope/state validator. Additional rows are
+allowed; deleting/replacing original requirements and claiming acceptance over
+an explicit automated failure are rejected. This does not invent a requirement
+that every physical criterion must have an automated test. The baseline is part
+of the source fingerprint and its changes trigger CI. All 16 focused metadata regressions passed; the actual repository check exited
+0 and the actual release gate exited 1 for all 358 incomplete requirements.
+`Evidence/CoverageGate-Build48-Results.json` preserves those command outputs.
+
 ## Native/remaining blockers
 
-- Inspect Build 47 CI 52850198309, native job 163606790757, currently queued.
-  Build 46 twice received no native runner and never executed. Confirm App Intents metadata,
-  geometry and formula UI compilation, actual native tests, relocation and launch.
+- Execute the Build 48 native verification and independent model probe when
+  an `xcode-27` runner becomes available. Build 46's two attempts and Build 47
+  all cancelled without assigning a runner or executing steps. There is no
+  identified infrastructure cause. Confirm App Intents metadata, geometry,
+  formula and AX compilation, actual native tests, relocation and launch.
   Static source review is not SDK type-checking, linking or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
   architectures, SwiftMath bundles, moved-app execution and real signing state.
@@ -338,12 +390,11 @@ The earlier native recognition/rendering fixtures are also preserved in
   direct native Tesseract probe preserved all 60 runs: 30 ordinary printed-text
   cases were exact; 30 mathematical-image cases retained substantial errors.
   The reproducible archive is `Evidence/OCR-PrintedFallback-2026-12-31.tar.gz`.
-  `RecognitionAlternatives.md` identifies a pinned PP-FormulaNet Core ML candidate,
-  its model/code license boundary and published hashes. Only small config/license
-  files were fetched; weights, native inference and handwritten accuracy have not
-  been verified. A next probe must lock/download the permitted model files,
-  independently implement the in-process adapter and execute a real corpus on
-  macOS before any integration or recognition acceptance claim.
+  `CoreMLFormulaProbe.md` now supplies the fixed permitted model bytes, an
+  independently implemented in-process adapter and six unchanged native images.
+  Preparation and checksums passed; native model compilation, inference and
+  handwritten accuracy have not been verified. Execute and review this probe
+  on macOS before deciding product integration or recognition acceptance.
 - `KnownLimits.md` preserves the original reducible-cubic exact-root gap and the
   bounded factor-reuse correction. Higher-degree remainders outside that existing
   search still lack complete root isolation. General coupled binary64 matrices
@@ -351,9 +402,10 @@ The earlier native recognition/rendering fixtures are also preserved in
   the solver does not silently erase unresolved nonzero data.
 - All original coverage gaps remain. Continue source/test/evidence review per
   row; do not remove pending features or mark unsupported methods complete.
-- The structural editor's atomic text-view accessibility selection does not yet
-  prove that composite fraction/root selection is represented to VoiceOver.
-  Preserve this source-level finding for a real accessibility correction/test.
+- The structural editor now exposes composite selection through help/actions
+  and has four new native regressions. These have not run on a Mac; actual
+  VoiceOver speech, rotor behavior, focus and Chinese IME interaction still
+  require physical acceptance.
 - Physical macOS 27: Chinese IME, keyboard/trackpad, VoiceOver, document conflicts,
   autosave, offline operation, recognition corpus, Shortcuts and measured
   performance. Neither CI process launch nor CPU timing substitutes for this.

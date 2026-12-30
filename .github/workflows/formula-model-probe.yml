@@ -1,0 +1,65 @@
+name: Probe native formula model
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/formula-model-probe.yml'
+      - 'ThirdParty/formula-model-probe.lock.json'
+      - 'ThirdParty/Licenses/pp-formulanet-coreml-LICENSE.txt'
+      - 'script/prepare_formula_model_probe.py'
+      - 'script/probe_coreml_formula.swift'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axiom-formula-model-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-formula-probe:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
+      - name: Record actual native environment
+        run: |
+          uname -m
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          swift --version
+          python3 --version
+          test "$(uname -m)" = arm64
+          mkdir -p artifacts/formula-model-probe
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        id: model-cache
+        with:
+          path: artifacts/formula-model-probe/model
+          key: formula-model-probe-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
+      - name: Verify fixed model bytes and original fixtures
+        run: |
+          python3 script/prepare_formula_model_probe.py --cache artifacts/formula-model-probe/model --fixtures artifacts/formula-model-probe/fixtures --output artifacts/formula-model-probe/preparation.json
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        if: ${{ steps.model-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: artifacts/formula-model-probe/model
+          key: ${{ steps.model-cache.outputs.cache-primary-key }}
+      - name: Compile independent Swift and Core ML probe
+        run: |
+          xcrun --sdk macosx swiftc -parse-as-library -O -swift-version 6 -target arm64-apple-macos27.0 script/probe_coreml_formula.swift -o artifacts/formula-model-probe/probe
+      - name: Record actual predictions from six original fixtures
+        run: |
+          artifacts/formula-model-probe/probe --model-dir artifacts/formula-model-probe/model --lock ThirdParty/formula-model-probe.lock.json --image artifacts/formula-model-probe/fixtures/printed-text.png --image artifacts/formula-model-probe/fixtures/printed-two-dimensional.png --image artifacts/formula-model-probe/fixtures/swiftmath-fraction.png --image artifacts/formula-model-probe/fixtures/swiftmath-indexed-root.png --image artifacts/formula-model-probe/fixtures/swiftmath-matrix.png --image artifacts/formula-model-probe/fixtures/swiftmath-cases.png --output artifacts/formula-model-probe/result.json --max-steps 1024 --timeout-seconds 120
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
+        if: always()
+        with:
+          name: Axiom-formula-model-probe-${{ github.sha }}
+          path: |
+            artifacts/formula-model-probe/preparation.json
+            artifacts/formula-model-probe/result.json
+            artifacts/formula-model-probe/**/*.png
+          if-no-files-found: warn
+          retention-days: 14
+
+# This isolated developer probe is not linked into the app and does not alter
+# verify/release acceptance. Successful inference alone is not OCR accuracy.
+# Model weights, compiled probes and installation packages are not uploaded.

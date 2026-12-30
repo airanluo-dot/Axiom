@@ -32,18 +32,28 @@ final class FormulaKeyboardController {
     func configure(_ tree: FormulaTree) {
         self.tree = tree
         let valid = Set(tree.atomIDs)
+        if let selectedStructureID, tree.node(id: selectedStructureID) == nil || selectionOwner.map({ !valid.contains($0) }) == true {
+            clearStructuralSelection()
+        }
+        for (id, item) in fields where !valid.contains(id) { item.value?.resetFormulaAccessibility() }
         fields = fields.filter { valid.contains($0.key) && $0.value.value != nil }
         composingIDs.formIntersection(valid)
-        if let selectedStructureID, tree.node(id: selectedStructureID) == nil { clearStructuralSelection() }
         if let focusedID, !valid.contains(focusedID) {
             self.focusedID = nil
             if let first = tree.firstAtomID { pending = FormulaNavigationTarget(id: first, caret: .end) }
         }
+        refreshAccessibility()
     }
 
     func register(_ field: NativeFormulaTextView, id: UUID) {
+        if let previous = fields[id]?.value, previous !== field { previous.resetFormulaAccessibility() }
         fields = fields.filter { $0.key == id || $0.value.value !== field }
         fields[id] = WeakFormulaField(field)
+        field.onFormulaAccessibilityAction = { [weak self, weak field] action, expected in
+            guard let self, let field, self.fields[id]?.value === field else { return false }
+            return self.performAccessibilityAction(action, expected: expected, from: id, field: field)
+        }
+        refreshAccessibility(for: id, field: field)
         if let pending, pending.id == id {
             Task { @MainActor [weak self, weak field] in
                 guard let self, let field, self.fields[id]?.value === field, self.pending?.id == id else { return }
@@ -54,13 +64,17 @@ final class FormulaKeyboardController {
 
     func unregister(_ field: NativeFormulaTextView, id: UUID) {
         guard fields[id]?.value === field else { return }
+        if selectionOwner == id { clearStructuralSelection() }
+        field.resetFormulaAccessibility()
         fields.removeValue(forKey: id)
         composingIDs.remove(id)
         if focusedID == id { focusedID = nil }
+        refreshAccessibility()
     }
 
     func setComposing(_ value: Bool, id: UUID) {
         if value { composingIDs.insert(id) } else { composingIDs.remove(id) }
+        refreshAccessibility()
     }
 
     func recordSelection(id: UUID, range: NSRange) {
@@ -99,6 +113,8 @@ final class FormulaKeyboardController {
         field.structuralSelectionActive = true
         field.setSelectedRange(NSRange(location: 0, length: field.string.utf16.count))
         lastSelection = FormulaTextSelection(id: owner, range: field.selectedRange())
+        refreshAccessibility()
+        announce(FormulaStructureAccessibility(node).announcement, on: field)
         return true
     }
 
@@ -116,9 +132,13 @@ final class FormulaKeyboardController {
         return selectParent(from: atom)
     }
 
-    func clearStructuralSelection() {
-        if let owner = selectionOwner { fields[owner]?.value?.structuralSelectionActive = false }
+    func clearStructuralSelection(announceCancellation: Bool = false) {
+        let previous = selectionOwner.flatMap { fields[$0]?.value }
+        let hadSelection = selectedStructureID != nil
+        previous?.structuralSelectionActive = false
         selectedStructureID = nil; selectionOwner = nil
+        refreshAccessibility()
+        if announceCancellation, hadSelection, let previous { announce("已取消整个结构的选择，返回当前槽位。", on: previous) }
     }
 
     @discardableResult func replaceSelectedStructure(with text: String, from atom: UUID) -> Bool {
@@ -138,6 +158,71 @@ final class FormulaKeyboardController {
         if let selection = currentSelection, selection.range.length > 0,
            let node = tree.node(id: selection.id), let range = Range(selection.range, in: node.text) { return String(node.text[range]) }
         return fallback
+    }
+
+    @discardableResult func copySelectedStructure(to pasteboard: NSPasteboard) throws -> Bool {
+        guard !isComposing, let selectedStructureID, let node = tree.node(id: selectedStructureID) else { return false }
+        try FormulaClipboard.write(node.source, to: pasteboard, knownFunctions: knownFunctions, customFunctions: customFunctions)
+        return true
+    }
+
+    private func accessibilitySelection(for id: UUID) -> FormulaStructureAccessibility? {
+        guard selectionOwner == id, let selectedStructureID, let node = tree.node(id: selectedStructureID) else { return nil }
+        return FormulaStructureAccessibility(node)
+    }
+
+    private func refreshAccessibility() {
+        for (id, item) in fields {
+            guard let field = item.value else { continue }
+            refreshAccessibility(for: id, field: field)
+        }
+    }
+
+    private func refreshAccessibility(for id: UUID, field: NativeFormulaTextView) {
+        let selection = accessibilitySelection(for: id)
+        field.structuralSelectionActive = selection != nil
+        field.updateFormulaAccessibility(selection: selection, composing: isComposing,
+                                         canSelectParent: tree.enclosingStructure(of: selection?.id ?? id) != nil,
+                                         canDelete: insertContent != nil)
+    }
+
+    private func performAccessibilityAction(_ action: FormulaAccessibilityAction, expected: FormulaStructureAccessibility?,
+                                            from id: UUID, field: NativeFormulaTextView) -> Bool {
+        guard !isComposing, !field.hasMarkedText(), !field.isPerformingTextTransaction,
+              expected == accessibilitySelection(for: id) else { return false }
+        switch action {
+        case .selectParent:
+            if focusedID != id {
+                guard let window = field.window, window.makeFirstResponder(field) else { return false }
+                becameFocused(id)
+            }
+            return selectParent(from: id)
+        case .readSelection:
+            guard let expected else { return false }
+            announce(expected.announcement, on: field); return true
+        case .copy:
+            guard let expected else { return false }
+            do {
+                guard try copySelectedStructure(to: .general) else { return false }
+                announce("已复制整个\(expected.name)。", on: field)
+                return true
+            } catch { reportError?(error.localizedDescription); announce(error.localizedDescription, on: field); return false }
+        case .delete:
+            guard let expected, insertContent != nil, deleteSelectedStructure(), selectedStructureID != expected.id else { return false }
+            announce("已删除整个\(expected.name)，可以撤销恢复。", on: field)
+            return true
+        case .cancel:
+            guard expected != nil else { return false }
+            // The ordinary Escape path clears the structural state and moves
+            // the real text caret to the end of its existing atomic selection.
+            return field.handleCommand(NSSelectorFromString("cancelOperation:"))
+        }
+    }
+
+    private func announce(_ text: String, on field: NativeFormulaTextView) {
+        guard let window = field.window else { return }
+        NSAccessibility.post(element: window, notification: .announcementRequested,
+                             userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.medium.rawValue])
     }
 
     @discardableResult func paste(_ text: String, format: FormulaClipboardFormat?, at selection: FormulaTextSelection) -> Bool {
@@ -234,6 +319,7 @@ final class FormulaKeyboardController {
     var onPasteFormula: ((String, FormulaClipboardFormat?, NSRange) -> Bool)?
     var onTemplate: ((FormulaTree.Kind) -> Void)?
     var onSelectionChanged: ((NSRange) -> Void)?
+    var onFormulaAccessibilityAction: ((FormulaAccessibilityAction, FormulaStructureAccessibility?) -> Bool)?
     var structuralSelectionActive = false
     var allowsLineBreaks = false
     var showsEmptySlot = true
@@ -246,6 +332,34 @@ final class FormulaKeyboardController {
     private var configuredMonospaced = false
     var isPerformingTextTransaction: Bool { inputDepth > 0 || applyingModel }
     override var undoManager: UndoManager? { sharedUndoManager ?? super.undoManager }
+
+    func updateFormulaAccessibility(selection: FormulaStructureAccessibility?, composing: Bool, canSelectParent: Bool, canDelete: Bool) {
+        setAccessibilityHelp(selection?.help(composing: composing) ?? (composing
+            ? "正在输入法组合，结构操作在提交后恢复。"
+            : canSelectParent ? "编辑当前槽位的文本。辅助功能操作可以选择所在的整个数学结构。" : "编辑当前公式文本。"))
+        var operations: [(String, FormulaAccessibilityAction)] = []
+        if !composing {
+            if let selection {
+                operations = [("朗读所选整个\(selection.name)", .readSelection), ("复制整个\(selection.name)", .copy)]
+                if canDelete { operations.append(("删除整个\(selection.name)", .delete)) }
+                if onClearStructuralSelection != nil { operations.append(("取消结构选择", .cancel)) }
+            }
+            if canSelectParent { operations.append((selection == nil ? "选择所在结构" : "选择外层结构", .selectParent)) }
+        }
+        setAccessibilityCustomActions(operations.map { title, operation in
+            NSAccessibilityCustomAction(name: title) { [weak self] in
+                guard let self, !self.hasMarkedText(), !self.isPerformingTextTransaction else { return false }
+                return self.onFormulaAccessibilityAction?(operation, selection) ?? false
+            }
+        })
+    }
+
+    func resetFormulaAccessibility() {
+        structuralSelectionActive = false
+        setAccessibilityHelp(nil)
+        setAccessibilityCustomActions(nil)
+        onFormulaAccessibilityAction = nil
+    }
 
     func configure(fontSize: CGFloat, monospaced: Bool = false) {
         guard !hasMarkedText(), inputDepth == 0 else { return }
@@ -646,12 +760,12 @@ struct NativeFormulaField: NSViewRepresentable {
         }
         view.onClearStructuralSelection = { [weak coordinator] in
             guard let keyboard = coordinator?.parent.keyboard, keyboard.selectedStructureID != nil else { return false }
-            keyboard.clearStructuralSelection(); return true
+            keyboard.clearStructuralSelection(announceCancellation: true); return true
         }
         view.onDeleteStructure = { [weak coordinator] in coordinator?.parent.keyboard.deleteSelectedStructure() ?? false }
         view.onCopyStructure = { [weak coordinator] pasteboard in
             guard let keyboard = coordinator?.parent.keyboard, keyboard.selectedStructureID != nil else { return false }
-            do { try FormulaClipboard.write(keyboard.selectedSource(fallback: ""), to: pasteboard, knownFunctions: keyboard.knownFunctions, customFunctions: keyboard.customFunctions) }
+            do { return try keyboard.copySelectedStructure(to: pasteboard) }
             catch { keyboard.reportError?(error.localizedDescription) }
             return true
         }

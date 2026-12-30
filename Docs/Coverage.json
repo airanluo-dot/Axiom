@@ -3535,6 +3535,12 @@
           "record": "Docs/RecognitionVerification.md",
           "result": "Docs/Evidence/Recognition-Build45-NativeResults.json",
           "scope": "Two actual accurate Vision image tests failed again; all 7 attempted accurate revision/device paths retain their original errors. No recognition acceptance or verified environmental cause."
+        },
+        {
+          "build": 48,
+          "record": "Docs/CoreMLFormulaProbe.md",
+          "result": "Docs/Evidence/Build48-ReferenceResults.json",
+          "scope": "Independent developer probe only: 10 locked model files and six original images verified; actual preparation and checksum rejection passed. No product integration, Core ML execution or recognition acceptance. Existing actual Vision failures remain."
         }
       ]
     },
@@ -3843,7 +3849,14 @@
       "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 48,
+          "record": "Docs/FormulaAccessibility.md",
+          "testSource": "Tests/AxiomAppTests/NativeFormulaAccessibilityTests.swift",
+          "scope": "AppKit help, structural actions and announcements implemented while preserving actual atomic text AX ranges. Four native tests added but not executed; static API review and portable App tests are not macOS or physical VoiceOver acceptance."
+        }
+      ]
     },
     {
       "id": "NATIVE-012",
@@ -5030,23 +5043,19 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 47,
+    "build": 48,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build47 local and portable CI 717 XCTest +49 Swift Testing, 74 targeted; actual CLI/MCP 8 solver,7 derivation,57 precision,16 matrix,30 moment and10 formula-binding cases passed. Build46 native attempts cancelled without runner/steps; Build45 remains the last executed native run with3 recognition failures and App Intents metadata failure. All358 full acceptance rows remain pending.",
+    "validation": "Build48 local App/version selection: 60 XCTest +24 Swift Testing passed. Four new AppKit AX tests not executed. Independent model preparation verified 10 files/184932894 bytes and six original images; no Core ML inference. Build47 portable CI passed717+49 and all references, but its native job cancelled with no runner/steps. All358 full acceptance rows remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "8d4852983365914b7a448392412654f7dea841c8",
-    "implementationParent": "68e4ce37793ac4611a960d98408f964575393432",
-    "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52843701971",
+    "previousImplementationCommit": "25bf16ea327dbb3601a0cb70cd17f28f40bf2966",
+    "implementationParent": "01fef1c49c9308a0d5e11ee7a6a98995edd5373c",
+    "referenceResults": "Docs/Evidence/Build48-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52850198309",
     "previousNativeJobs": [
-      163585240263,
-      163594379275
+      163606790757
     ],
-    "latestImplementationCommit": "25bf16ea327dbb3601a0cb70cd17f28f40bf2966",
-    "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/52850198309",
-    "portableJob": 163605640129,
-    "nativeJob": 163606790757
+    "implementationCommitStatus": "Resolve the source checkpoint containing this file; exact commit/CI IDs follow after creation."
   }
 }
