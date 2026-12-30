@@ -39,7 +39,7 @@ extension MathEngine {
         var remaining = 10_000
         let primitive = try rules.simplify(rules.antiderivative(expanded, variable: variable, remaining: &remaining))
         var result = qualifyIntegrationBuiltins(primitive)
-        let conditions = rules.algebraicDomainRestrictions(expanded)
+        let conditions = try rules.algebraicDomainRestrictions(expanded)
         if let first = conditions.first {
             let condition = conditions.dropFirst().reduce(first) { MathExpression.binary("and", $0, $1) }
             result = .piecewise([(qualifyIntegrationBuiltins(condition), result)], otherwise: nil)

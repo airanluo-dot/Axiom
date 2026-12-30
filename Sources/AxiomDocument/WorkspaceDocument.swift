@@ -98,11 +98,14 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
     public var blocks: [MathBlock]
     public var variables: [String: Double]
     public var settings: WorkspaceSettings
-    public init(schemaVersion: Int = 1, id: UUID = UUID(), title: String = "Untitled", revision: UUID = UUID(), mode: WorkspaceMode = .learning, blocks: [MathBlock] = [], variables: [String: Double] = [:], settings: WorkspaceSettings = .init()) {
+    public var actionState: ActionExecutionState?
+    public init(schemaVersion: Int = 1, id: UUID = UUID(), title: String = "Untitled", revision: UUID = UUID(), mode: WorkspaceMode = .learning, blocks: [MathBlock] = [], variables: [String: Double] = [:], settings: WorkspaceSettings = .init(), actionState: ActionExecutionState? = nil) {
         self.schemaVersion = schemaVersion; self.id = id; self.title = title; self.revision = revision; self.mode = mode; self.blocks = blocks; self.variables = variables; self.settings = settings
+        self.actionState = actionState
     }
     public func validated() throws -> Self {
         guard schemaVersion == 1 else { throw DocumentError.unsupportedVersion(schemaVersion) }
+        _ = try actionState?.validated()
         guard Set(blocks.map(\.id)).count == blocks.count else { throw DocumentError.invalid("Block identifiers must be unique") }
         guard [settings.xMin, settings.xMax, settings.yMin, settings.yMax, settings.zMin, settings.zMax].allSatisfy(\.isFinite), settings.xMin < settings.xMax, settings.yMin < settings.yMax, settings.zMin < settings.zMax else { throw DocumentError.invalid("Plot bounds must be finite and ordered") }
         guard (1...256).contains(settings.precision), ["radians", "degrees"].contains(settings.angleMode) else { throw DocumentError.invalid("Precision must be 1...256 and angleMode radians or degrees") }

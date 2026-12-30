@@ -138,55 +138,93 @@ extension MathEngine {
     /// Numerical root finding reference: https://dlmf.nist.gov/3.8
     public func solve(_ equation: String, variable rawVariable: String = "x", interval: ClosedRange<Double> = -100...100, tolerance: Double = 1e-9) throws -> EquationSolution {
         let variable = Self.canonicalIdentifier(rawVariable)
-        guard interval.lowerBound.isFinite, interval.upperBound.isFinite, interval.lowerBound < interval.upperBound, (interval.upperBound - interval.lowerBound).isFinite, tolerance > 0, tolerance.isFinite else { throw MathError.domain("Solving requires a finite increasing interval and positive tolerance") }
+        guard interval.lowerBound.isFinite, interval.upperBound.isFinite, interval.lowerBound < interval.upperBound,
+              (interval.upperBound - interval.lowerBound).isFinite, tolerance > 0, tolerance.isFinite else {
+            throw MathError.domain("Solving requires a finite increasing interval and positive tolerance")
+        }
         let parsed = try parse(equation)
         let lhs: MathExpression, rhs: MathExpression
         if case .binary("=", let a, let b) = parsed { lhs = a; rhs = b } else { lhs = parsed; rhs = .number(0) }
         let residual = MathExpression.binary("-", lhs, rhs)
-        func scale(_ expression: MathExpression, root: Double) -> Double {
+        var domainBudget = 20_000
+        let leftDomainEmpty = try rationalArithmeticHasEmptyDomain(lhs, variable: variable, remaining: &domainBudget)
+        var rightDomainEmpty = false
+        if !leftDomainEmpty { rightDomainEmpty = try rationalArithmeticHasEmptyDomain(rhs, variable: variable, remaining: &domainBudget) }
+        if leftDomainEmpty || rightDomainEmpty {
+            return .init(status: .none, roots: [], method: "exact original arithmetic-domain analysis",
+                notes: ["An original eager arithmetic subexpression is undefined throughout the requested interval. A later inversion or cancellation cannot turn it into an identity."], isComplete: true)
+        }
+        let exactLower = try Rational(exactBinary64: interval.lowerBound)
+        let exactUpper = try Rational(exactBinary64: interval.upperBound)
+
+        func scale(_ expression: MathExpression, root: Double) throws -> Double {
             switch expression {
             case .binary(let op, let a, let b) where op == "+" || op == "-":
-                let sum = scale(a, root: root) + scale(b, root: root)
+                let sum = try scale(a, root: root) + scale(b, root: root)
                 return sum.isFinite ? sum : .greatestFiniteMagnitude
-            case .unary(_, let value): return scale(value, root: root)
-            default: return abs((try? evaluateReal(expression, variables: [variable: root])) ?? 0)
+            case .unary(_, let value): return try scale(value, root: root)
+            default: return abs(try solverAttempt { try evaluateReal(expression, variables: [variable: root]) } ?? 0)
             }
         }
-        func exactScale(_ expression: MathExpression, point: Rational) -> Rational? {
+        func exactScale(_ expression: MathExpression, point: Rational) throws -> Rational? {
             switch expression {
             case .binary(let op, let a, let b) where op == "+" || op == "-":
-                guard let left = exactScale(a, point: point), let right = exactScale(b, point: point) else { return nil }; return left + right
-            case .unary(_, let child): return exactScale(child, point: point)
+                guard let left = try exactScale(a, point: point), let right = try exactScale(b, point: point) else { return nil }
+                return left + right
+            case .unary(_, let child): return try exactScale(child, point: point)
             default:
-                guard let value = try? evaluate(expression, bindings: [variable: .exact(point)]), case .exact(let rational) = value else { return nil }
+                guard let value = try solverAttempt({ try evaluate(expression, bindings: [variable: .exact(point)]) }),
+                      case .exact(let rational) = value else { return nil }
                 return rational.numerator.isNegative ? -rational : rational
             }
         }
-        func valid(_ root: Double) -> Bool {
+        func valid(_ root: Double) throws -> Bool {
             guard interval.contains(root) else { return false }
-            if let point = try? Rational(decimal: String(root)),
-               let a = try? evaluate(lhs, bindings: [variable: .exact(point)]),
-               let b = try? evaluate(rhs, bindings: [variable: .exact(point)]),
-               case .exact(let left) = a, case .exact(let right) = b,
-               let threshold = try? Rational(decimal: String(tolerance * 10)) {
+            let point = try Rational(decimal: String(root))
+            let a = try solverAttempt { try evaluate(lhs, bindings: [variable: .exact(point)]) }
+            let b = try solverAttempt { try evaluate(rhs, bindings: [variable: .exact(point)]) }
+            if case .exact(let left)? = a, case .exact(let right)? = b,
+               let threshold = try solverAttempt({ try Rational(decimal: String(tolerance * 10)) }) {
                 let difference = left - right
                 let magnitude = difference.numerator.isNegative ? -difference : difference
-                let scale = max(Rational(1), exactScale(lhs, point: point) ?? (left.numerator.isNegative ? -left : left), exactScale(rhs, point: point) ?? (right.numerator.isNegative ? -right : right))
-                return magnitude <= scale * threshold
+                let leftScale = try exactScale(lhs, point: point) ?? (left.numerator.isNegative ? -left : left)
+                let rightScale = try exactScale(rhs, point: point) ?? (right.numerator.isNegative ? -right : right)
+                return magnitude <= max(Rational(1), leftScale, rightScale) * threshold
             }
-            guard let a = try? evaluateReal(lhs, variables: [variable: root]), let b = try? evaluateReal(rhs, variables: [variable: root]) else { return false }
-            let normalization = max(1, scale(lhs, root: root), scale(rhs, root: root))
-            return abs(a - b) / normalization <= tolerance * 10
+            guard let first = try solverAttempt({ try evaluateReal(lhs, variables: [variable: root]) }),
+                  let second = try solverAttempt({ try evaluateReal(rhs, variables: [variable: root]) }) else { return false }
+            let normalization = max(1, try scale(lhs, root: root), try scale(rhs, root: root))
+            return abs(first - second) / normalization <= tolerance * 10
         }
-        var excluded = try excludedRoots(lhs, variable: variable, interval: interval, tolerance: tolerance) + excludedRoots(rhs, variable: variable, interval: interval, tolerance: tolerance)
+        func validExact(_ point: Rational) throws -> Bool {
+            guard point >= exactLower, point <= exactUpper else { return false }
+            guard let first = try solverAttempt({ try evaluate(lhs, bindings: [variable: .exact(point)]) }),
+                  let second = try solverAttempt({ try evaluate(rhs, bindings: [variable: .exact(point)]) }) else { return false }
+            if case .exact(let a) = first, case .exact(let b) = second { return a == b }
+            // A proven simplification can leave non-rational builtins in the
+            // original source, for example sin(0)+x. Keep the exact coordinate
+            // binding rather than evaluating a nearby Double input instead.
+            guard let a = try solverAttempt({ try first.requireReal() }),
+                  let b = try solverAttempt({ try second.requireReal() }) else { return false }
+            return abs(a - b) / max(1, abs(a), abs(b)) <= tolerance * 10
+        }
+
+        var excluded = try excludedRoots(lhs, variable: variable, interval: interval, tolerance: tolerance)
+            + excludedRoots(rhs, variable: variable, interval: interval, tolerance: tolerance)
         excluded = uniqueRoots(excluded, tolerance: tolerance)
         var algebraicForm = try rationalPolynomial(residual, variable: variable)
-        if algebraicForm == nil, let simplified = try? simplify(residual) { algebraicForm = try rationalPolynomial(simplified, variable: variable) }
+        if algebraicForm == nil, let simplified = try solverAttempt({ try simplify(residual) }) {
+            algebraicForm = try rationalPolynomial(simplified, variable: variable)
+        }
         if let form = algebraicForm {
-            if form.denominator.isZero { return EquationSolution(status: .none, roots: [], excludedPoints: excluded, method: "exact rational polynomial", notes: ["The equation is undefined for every value of the variable."], isComplete: true) }
+            if form.denominator.isZero {
+                return EquationSolution(status: .none, roots: [], excludedPoints: excluded, method: "exact rational polynomial",
+                    notes: ["The equation is undefined for every value of the variable."], isComplete: true)
+            }
             excluded = uniqueRoots(excluded + (try polynomialRoots(form.denominator, interval: interval, tolerance: tolerance)), tolerance: tolerance)
             if form.numerator.isZero {
-                return EquationSolution(status: .identity, roots: [], excludedPoints: excluded, method: "exact rational polynomial identity", notes: ["Every value in the requested interval where the original equation is defined is a solution.", "Excluded points are retained from the original denominators."], isComplete: true)
+                return EquationSolution(status: .identity, roots: [], excludedPoints: excluded, method: "exact rational polynomial identity",
+                    notes: ["Every value in the requested interval where the original equation is defined is a solution.", "Excluded points are retained from the original denominators."], isComplete: true)
             }
             var allowedNumerator = form.numerator
             let domainPolynomials = try denominatorPolynomials(lhs, variable: variable) + denominatorPolynomials(rhs, variable: variable) + [form.denominator]
@@ -197,55 +235,95 @@ extension MathEngine {
                     allowedNumerator = try allowedNumerator.divided(by: common).quotient
                 }
             }
-            let roots = try polynomialRoots(allowedNumerator, interval: interval, tolerance: tolerance).filter(valid)
-            var exact: [String] = []
+            var accepted: [(coordinate: Double, exact: String?)] = []
+            var unverifiedCandidate = false
+            func acceptExact(_ root: Rational) throws {
+                guard root >= exactLower, root <= exactUpper else { return }
+                let coordinate = try representableRoot(root)
+                if try validExact(root) { accepted.append((coordinate, root.description)) }
+                else { unverifiedCandidate = true }
+            }
             if allowedNumerator.degree == 1 {
-                let root = try (-allowedNumerator.coefficients[0]).divided(by: allowedNumerator.coefficients[1])
-                if valid(root.doubleValue) { exact.append(root.description) }
+                try acceptExact((-allowedNumerator.coefficients[0]).divided(by: allowedNumerator.coefficients[1]))
             } else if allowedNumerator.degree == 2 {
-                let a = allowedNumerator.coefficients[2], b = allowedNumerator.coefficients[1], c = allowedNumerator.coefficients[0], discriminant = b * b - Rational(4) * a * c
+                let a = allowedNumerator.coefficients[2], b = allowedNumerator.coefficients[1], c = allowedNumerator.coefficients[0]
+                let discriminant = b * b - Rational(4) * a * c
                 if discriminant.isZero {
-                    let root = try (-b).divided(by: Rational(2) * a)
-                    if valid(root.doubleValue) { exact.append(root.description) }
+                    try acceptExact((-b).divided(by: Rational(2) * a))
                 } else if discriminant > 0 {
-                    for pair in try quadraticRootValues(a: a, b: b, c: c) {
-                        if valid(pair.root) { exact.append("(-\(b.description) \(pair.sign < 0 ? "-" : "+") sqrt(\(discriminant.description)))/(2*(\(a.description)))") }
+                    let numeratorRoot = try discriminant.numerator.squareRoot()
+                    let denominatorRoot = try discriminant.denominator.squareRoot()
+                    if numeratorRoot.remainder.isZero, denominatorRoot.remainder.isZero {
+                        let radical = try Rational(numeratorRoot.root, denominatorRoot.root)
+                        try acceptExact((-b - radical).divided(by: Rational(2) * a))
+                        try acceptExact((-b + radical).divided(by: Rational(2) * a))
+                    } else {
+                        for pair in try quadraticRootValues(a: a, b: b, c: c) where interval.contains(pair.root) {
+                            if try valid(pair.root) {
+                                let sign = pair.sign < 0 ? "-" : "+"
+                                let exact = "(-(" + b.description + ") " + sign + " builtin(sqrt," + discriminant.description + "))/(2*(" + a.description + "))"
+                                accepted.append((pair.root, exact))
+                            } else { unverifiedCandidate = true }
+                        }
                     }
-                    exact = Array(Set(exact)).sorted()
+                }
+            } else if allowedNumerator.degree > 2 {
+                for root in try polynomialRoots(allowedNumerator, interval: interval, tolerance: tolerance) {
+                    try Task.checkCancellation()
+                    let exactCoordinate = try Rational(exactBinary64: root)
+                    if allowedNumerator.value(at: exactCoordinate).isZero { try acceptExact(exactCoordinate) }
+                    else if try valid(root) { accepted.append((root, nil)) }
+                    else { unverifiedCandidate = true }
                 }
             }
-            return EquationSolution(status: roots.isEmpty ? (allowedNumerator.degree <= 2 ? .none : .undetermined) : .finite, roots: roots, exactRoots: exact, excludedPoints: excluded, method: "rational polynomial isolation with original-domain validation", notes: ["Real solutions within [\(interval.lowerBound), \(interval.upperBound)].", "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.", "Higher-degree roots are numerical approximations."], isComplete: allowedNumerator.degree <= 2)
+            accepted.sort { $0.coordinate < $1.coordinate }
+            let roots = accepted.map(\.coordinate), exact = accepted.compactMap(\.exact)
+            let complete = allowedNumerator.degree <= 2 && !unverifiedCandidate
+            let status: EquationSolution.Status = roots.isEmpty ? (complete ? .none : .undetermined) : .finite
+            var notes = ["Real solutions within [\(interval.lowerBound), \(interval.upperBound)].",
+                "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+                "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.",
+                "Higher-degree roots are numerical approximations unless an exact root is explicitly supplied."]
+            if unverifiedCandidate { notes.append("Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.") }
+            return EquationSolution(status: status, roots: roots, exactRoots: exact, excludedPoints: excluded,
+                method: "rational polynomial isolation with original-domain validation", notes: notes, isComplete: complete)
         }
-        func f(_ x: Double) -> Double? { try? evaluateReal(residual, variables: [variable: x]) }
+        func f(_ x: Double) throws -> Double? { try solverAttempt { try evaluateReal(residual, variables: [variable: x]) } }
         let count = 2048, width = interval.upperBound - interval.lowerBound
         var roots: [Double] = [], previous: (Double, Double)?, beforePrevious: (Double, Double)?
         var unresolvedZeroRegion = false
         for index in 0...count {
             if index & 63 == 0 { try Task.checkCancellation() }
             let x = interval.lowerBound + width * Double(index) / Double(count)
-            guard let y = f(x), y.isFinite else { previous = nil; beforePrevious = nil; continue }
-            if y == 0 && valid(x) { roots.append(x) }
+            guard let y = try f(x), y.isFinite else { previous = nil; beforePrevious = nil; continue }
+            if y == 0, try valid(x) { roots.append(x) }
             if let previous {
-                if previous.1 == 0 && y == 0, f(previous.0 + (x - previous.0) / 2) == 0 { unresolvedZeroRegion = true }
-                if previous.1.sign != y.sign, let root = bisect(lower: previous.0, upper: x, tolerance: tolerance, function: f), valid(root) { roots.append(root) }
-                if let beforePrevious, abs(previous.1) < abs(beforePrevious.1), abs(previous.1) < abs(y), let root = newton(initial: previous.0, interval: interval, tolerance: tolerance, function: f), valid(root) { roots.append(root) }
+                if previous.1 == 0 && y == 0, try f(previous.0 + (x - previous.0) / 2) == 0 { unresolvedZeroRegion = true }
+                if previous.1.sign != y.sign,
+                   let root = try bisect(lower: previous.0, upper: x, tolerance: tolerance, function: f), try valid(root) { roots.append(root) }
+                if let beforePrevious, abs(previous.1) < abs(beforePrevious.1), abs(previous.1) < abs(y),
+                   let root = try newton(initial: previous.0, interval: interval, tolerance: tolerance, function: f), try valid(root) { roots.append(root) }
             }
             beforePrevious = previous; previous = (x, y)
         }
         if unresolvedZeroRegion {
-            return EquationSolution(status: .undetermined, roots: [], excludedPoints: excluded, method: "numerical zero-region detection", notes: ["The residual vanishes at neighboring sample points. This may indicate a continuum of solutions, an identity, or numerical cancellation; a finite solution list is not established."], isComplete: false)
+            return EquationSolution(status: .undetermined, roots: [], excludedPoints: excluded, method: "numerical zero-region detection",
+                notes: ["The residual vanishes at neighboring sample points. This may indicate a continuum of solutions, an identity, or numerical cancellation; a finite solution list is not established."], isComplete: false)
         }
-        roots = uniqueRoots(roots.filter(valid), tolerance: tolerance)
-        return EquationSolution(status: roots.isEmpty ? .undetermined : .finite, roots: roots, excludedPoints: excluded, method: "sampled brackets and safeguarded Newton with original-domain validation", notes: ["The search is limited to the requested interval; completeness is not established.", roots.isEmpty ? "No root was confirmed. This does not prove that no solution exists." : "Every returned root was checked in the original equation."], isComplete: false)
+        roots = uniqueRoots(try roots.filter(valid), tolerance: tolerance)
+        return EquationSolution(status: roots.isEmpty ? .undetermined : .finite, roots: roots, excludedPoints: excluded,
+            method: "sampled brackets and safeguarded Newton with original-domain validation",
+            notes: ["The search is limited to the requested interval; completeness is not established.", roots.isEmpty ? "No root was confirmed. This does not prove that no solution exists." : "Every returned root was checked in the original equation."], isComplete: false)
     }
 
     private func excludedRoots(_ expression: MathExpression, variable: String, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
+        try Task.checkCancellation()
         switch expression {
         case .binary(let operation, let a, let b):
             var roots = try excludedRoots(a, variable: variable, interval: interval, tolerance: tolerance) + excludedRoots(b, variable: variable, interval: interval, tolerance: tolerance)
             let denominator: MathExpression?
             if operation == "/" { denominator = b }
-            else if operation == "^", case .number(let power) = b, power <= 0 { denominator = a }
+            else if operation == "^", let power = try exactConstantRational(b, variable: variable), power <= 0 { denominator = a }
             else { denominator = nil }
             if let denominator, let form = try rationalPolynomial(denominator, variable: variable) { roots += try polynomialRoots(form.numerator, interval: interval, tolerance: tolerance) }
             return roots
@@ -255,12 +333,13 @@ extension MathEngine {
         }
     }
     private func denominatorPolynomials(_ expression: MathExpression, variable: String) throws -> [Polynomial] {
+        try Task.checkCancellation()
         switch expression {
         case .binary(let operation, let a, let b):
             var conditions = try denominatorPolynomials(a, variable: variable) + denominatorPolynomials(b, variable: variable)
             let excluded: MathExpression?
             if operation == "/" { excluded = b }
-            else if operation == "^", case .number(let power) = b, power <= 0 { excluded = a }
+            else if operation == "^", let power = try exactConstantRational(b, variable: variable), power <= 0 { excluded = a }
             else { excluded = nil }
             if let excluded, let form = try rationalPolynomial(excluded, variable: variable) { conditions.append(form.numerator) }
             return conditions
@@ -296,10 +375,19 @@ extension MathEngine {
             if polynomial.value(at: exactX).isZero { roots.append(x) }
         }
         for index in 0..<(bounds.count - 1) {
-            if let a = f(bounds[index]), let b = f(bounds[index + 1]), a.sign != b.sign, let root = bisect(lower: bounds[index], upper: bounds[index + 1], tolerance: tolerance, function: f) { roots.append(root) }
+            if let a = f(bounds[index]), let b = f(bounds[index + 1]), a.sign != b.sign, let root = try bisect(lower: bounds[index], upper: bounds[index + 1], tolerance: tolerance, function: f) { roots.append(root) }
         }
         return uniqueRoots(roots, tolerance: tolerance)
     }
+}
+
+/// A domain hole is an absent sample; cancellation and exhausted resources are
+/// operation failures. Do not turn either control signal into a rejected root.
+private func solverAttempt<T>(_ operation: () throws -> T) throws -> T? {
+    do { return try operation() }
+    catch is CancellationError { throw CancellationError() }
+    catch MathError.resourceLimit(let message) { throw MathError.resourceLimit(message) }
+    catch { return nil }
 }
 
 private func uniqueRoots(_ values: [Double], tolerance: Double) -> [Double] {
@@ -333,12 +421,13 @@ private func quadraticRootValues(a: Rational, b: Rational, c: Rational) throws -
     return [(first, b.numerator.isNegative ? 1 : -1), (second, b.numerator.isNegative ? -1 : 1)]
 }
 
-private func bisect(lower: Double, upper: Double, tolerance: Double, function: (Double) -> Double?) -> Double? {
+private func bisect(lower: Double, upper: Double, tolerance: Double, function: (Double) throws -> Double?) throws -> Double? {
     var a = lower, b = upper
-    guard var fa = function(a), let fb = function(b), fa.sign != fb.sign else { return nil }
+    guard var fa = try function(a), let fb = try function(b), fa.sign != fb.sign else { return nil }
     for _ in 0..<160 {
+        try Task.checkCancellation()
         let middle = a + (b - a) / 2
-        guard let fm = function(middle), fm.isFinite else { return nil }
+        guard let fm = try function(middle), fm.isFinite else { return nil }
         if fm == 0 { return middle }
         if abs(b - a) <= tolerance * max(1, abs(middle)) { return middle }
         if fa.sign == fm.sign { a = middle; fa = fm } else { b = middle }
@@ -346,18 +435,19 @@ private func bisect(lower: Double, upper: Double, tolerance: Double, function: (
     return nil
 }
 
-private func newton(initial: Double, interval: ClosedRange<Double>, tolerance: Double, function: (Double) -> Double?) -> Double? {
+private func newton(initial: Double, interval: ClosedRange<Double>, tolerance: Double, function: (Double) throws -> Double?) throws -> Double? {
     var x = initial
     for _ in 0..<100 {
-        guard let value = function(x) else { return nil }
+        try Task.checkCancellation()
+        guard let value = try function(x) else { return nil }
         if value == 0 { return x }
         let h = pow(Double.ulpOfOne, 1.0 / 3) * max(1, abs(x))
-        guard let above = function(x + h), let below = function(x - h) else { return nil }
+        guard let above = try function(x + h), let below = try function(x - h) else { return nil }
         let derivative = (above - below) / (2 * h)
         guard derivative.isFinite, derivative != 0 else { return nil }
         let next = x - value / derivative
         guard next.isFinite, interval.contains(next) else { return nil }
-        if abs(next - x) <= tolerance * max(1, abs(next)), let residual = function(next), abs(residual) <= tolerance { return next }
+        if abs(next - x) <= tolerance * max(1, abs(next)), let residual = try function(next), abs(residual) <= tolerance { return next }
         x = next
     }
     return nil

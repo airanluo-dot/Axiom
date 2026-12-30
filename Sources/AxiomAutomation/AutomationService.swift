@@ -158,7 +158,13 @@ public struct AutomationService: Sendable {
         case "document.create", "document.open", "document.save", "document.edit", "document.evaluate", "document.search", "document.list", "document.action": return try documentOperation(request)
         case "import": return try importOperation(a)
         case "export": return try exportOperation(a)
-        case "natural": return try execute(NaturalLanguageInterpreter.interpret(a.string("text")))
+        case "natural":
+            var interpreted = try NaturalLanguageInterpreter.interpret(a.string("text"))
+            // Natural-language input changes the operation and its explicit
+            // expression, never the document or calculation context. Parsed
+            // arguments take precedence over stale input fields.
+            interpreted.arguments = a.filter { $0.key != "text" }.merging(interpreted.arguments) { _, parsed in parsed }
+            return try execute(interpreted)
         case "batch":
             guard let operations = a["requests"]?.arrayValue else { throw AutomationError.invalidArgument("requests must be an array") }
             guard operations.count <= 1000 else { throw AutomationError.invalidArgument("A batch may contain at most 1000 requests") }

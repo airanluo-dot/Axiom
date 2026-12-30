@@ -46,6 +46,11 @@ sphere = call('plot3d', {'expression':'sphere((0,0,0),1)', 'options':{'sphereRes
 assert sphere['kind'] == 'primitiveSeries'
 assert len(sphere['primitive']['series']['members'][0]['geometry']['mesh3D']['triangles']) == 224
 assert 'primitiveSeries' in call('schema', {'name':'plot-series'})['$defs']
+features = call('analyze', {'expression':'(x^2-2*x-35)/(x-7)', 'compareExpressions':['12','x+5']})
+assert features['rational']['holes'][0]['exactX'] == '7'
+assert features['rational']['holes'][0]['exactLimit'] == '12'
+assert features['comparisons'][0]['solution']['status'] == 'none'
+assert features['comparisons'][1]['solution']['status'] == 'identity'
 assert call('convert', {'value':180,'from':'deg','to':'rad'})['value'] > 3.14
 high = call('evaluate', {'expression':'sqrt(2)','digits':50})
 assert high['decimal'].startswith('1.4142135623730950488016887242096980785696718753769')
@@ -72,10 +77,11 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
         {'jsonrpc':'2.0','id':6,'method':'tools/call','params':{'name':'limit.analyze','arguments':{'expression':'(3*x^2+1)/(2*x^2-7)','point':{'kind':'positiveInfinity'}}}},
         {'jsonrpc':'2.0','id':7,'method':'tools/call','params':{'name':'plot.primitives','arguments':{'expression':'vector((1,2),(4,2))','dimension':2}}},
         {'jsonrpc':'2.0','id':8,'method':'tools/call','params':{'name':'plot2d','arguments':{'expression':'[x,x^2]','samples':16}}},
+        {'jsonrpc':'2.0','id':9,'method':'tools/call','params':{'name':'analyze','arguments':{'expression':'(3*x-1)/(3*x-1+0.00000000000000000001)','lower':0,'upper':1,'compareExpressions':['0']}}},
     ]
     process = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in messages)+'\n', text=True,capture_output=True,timeout=60,check=True)
     replies = [json.loads(line) for line in process.stdout.splitlines()]
-    assert len(replies) == 8 and not process.stderr.strip()
+    assert len(replies) == 9 and not process.stderr.strip()
     by_id = {reply['id']:reply for reply in replies}
     assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
     assert len(by_id[2]['result']['tools']) >= 25
@@ -91,6 +97,11 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     arrow = by_id[7]['result']['structuredContent']['series']['members'][0]['geometry']['curve2D']
     assert len(arrow['segments']) == 3 and arrow['segments'][0] == [{'x':1,'y':2},{'x':4,'y':2}]
     assert [member['path'] for member in by_id[8]['result']['structuredContent']['series']['members']] == [[1],[2]]
+    assert by_id[9]['result']['isError'] is False
+    near_pole = by_id[9]['result']['structuredContent']
+    assert near_pole['zeros']['exactRoots'] == ['1/3']
+    intersection = near_pole['comparisons'][0]['points'][0]
+    assert intersection['exactX'] == '1/3' and intersection['exactY'] == '0'
     cancellation = messages[:2] + [
         {'jsonrpc':'2.0','id':'mesh','method':'tools/call','params':{'name':'plot3d','arguments':{'kind':'implicit','expression':'x^2+y^2+z^2=1','resolution':128}}},
         {'jsonrpc':'2.0','method':'notifications/cancelled','params':{'requestId':'mesh','reason':'Integration cancellation check'}},
@@ -99,5 +110,5 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     cancelled = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in cancellation)+'\n', text=True,capture_output=True,timeout=10,check=True)
     responses = [json.loads(line) for line in cancelled.stdout.splitlines()]
     assert {item['id'] for item in responses} == {1,'ping'} and not cancelled.stderr.strip()
-print('CLI, actual decimal precision, typed disk actions, plot families/primitives and MCP stdio interoperability passed.')
+print('CLI, actual decimal precision, typed disk actions, plot families/primitives, original-domain analysis and MCP stdio interoperability passed.')
 

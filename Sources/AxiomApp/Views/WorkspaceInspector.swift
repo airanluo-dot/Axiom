@@ -8,7 +8,7 @@ struct WorkspaceInspector: View {
     @Binding var workspace: WorkspaceDocument
     var selectedID: UUID?
     var evaluation: WorkspaceEvaluation?
-    @State private var analysis: JSONValue?
+    @State private var analysis: FunctionFeatureAnalysis?
     @State private var analyzing = false
     @State private var analysisError: String?
     @State private var seedDraft = "0"
@@ -18,6 +18,9 @@ struct WorkspaceInspector: View {
 
     private var selectedIndex: Int? { workspace.blocks.firstIndex { $0.id == selectedID } }
     private var analysisSource: String { selectedIndex.map { workspace.blocks[$0].source } ?? "" }
+    private var comparisonSources: [String] {
+        workspace.blocks.filter { $0.id != selectedID && $0.enabled && $0.kind == .plot2D && !$0.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.map(\.source)
+    }
 
     var body: some View {
         Form {
@@ -126,7 +129,11 @@ struct WorkspaceInspector: View {
                         if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
                         if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
                         if let analysis {
-                            analysisInformation(analysis)
+                            NativeFunctionFeatureView(report: analysis, bilingual: bilingual)
+                            if comparisonSources.count > 32 {
+                                Text("已分析文档顺序中的前 32 个其他二维图形。其余 \(comparisonSources.count - 32) 个未参与本次交点分析。")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                         }
                     }
                 }
@@ -152,8 +159,7 @@ struct WorkspaceInspector: View {
         .onAppear { seedDraft = workspace.settings.randomSeed ?? "0" }
         .onChange(of: workspace.settings.randomSeed) { _, seed in seedDraft = seed ?? "0"; seedError = nil }
         .onChange(of: seedFocused) { _, focused in if !focused { applySeed() } }
-        .task(id: workspace.revision) { await analyze() }
-        .task(id: selectedID) { await analyze() }
+        .task(id: "\(workspace.revision)-\(selectedID?.uuidString ?? "")") { await analyze() }
     }
 
     private func applySeed() {
@@ -201,52 +207,27 @@ struct WorkspaceInspector: View {
         Binding(get: { colorScope(index) }, set: { workspace.blocks[index].style.colorScope = $0 })
     }
 
-    @ViewBuilder private func analysisInformation(_ information: JSONValue) -> some View {
-        if let classification = information["classification"].stringValue {
-            LabeledContent("类型", value: ["function":"函数", "relation":"关系式", "constant":"常量"][classification] ?? classification)
-        }
-        if let conditions = information["domainConditions"].arrayValue, !conditions.isEmpty {
-            Text(bilingual ? "定义域条件 / Domain" : "定义域条件").font(.headline)
-            ForEach(Array(conditions.enumerated()), id: \.offset) { Text($0.element.stringValue ?? "").font(.caption).textSelection(.enabled) }
-        }
-        Text("条件与数值搜索不等同于完整的定义域证明。搜索范围使用文档的 x 范围。")
-            .font(.caption).foregroundStyle(.secondary)
-        if let derivative = information["derivative"].stringValue {
-            LabeledContent(bilingual ? "导数 / Derivative" : "导数") { Text(derivative).textSelection(.enabled) }
-        }
-        if let roots = information["zeros"]["roots"].arrayValue {
-            Text("零点").font(.headline)
-            Text(roots.isEmpty ? "搜索范围内未找到" : roots.compactMap(\.numberValue).map { AxiomFormatting.number($0) }.joined(separator: ", "))
-                .font(.caption).textSelection(.enabled)
-        }
-        if let roots = information["stationaryCandidates"]["roots"].arrayValue {
-            Text("驻点候选").font(.headline)
-            Text(roots.isEmpty ? "搜索范围内未找到" : roots.compactMap(\.numberValue).map { AxiomFormatting.number($0) }.joined(separator: ", "))
-                .font(.caption).textSelection(.enabled)
-        }
-        if let exclusions = information["excludedCandidates"].arrayValue, !exclusions.isEmpty {
-            Text("排除点候选：" + exclusions.compactMap(\.numberValue).map { AxiomFormatting.number($0) }.joined(separator: ", "))
-                .font(.caption).textSelection(.enabled)
-        }
-    }
-
     private func analyze() async {
         guard let index = selectedIndex, [.expression, .plot2D].contains(workspace.blocks[index].kind), !analysisSource.isEmpty else {
-            analysis = nil; analysisError = nil; return
+            analysis = nil; analysisError = nil; analyzing = false; return
         }
+        analysis = nil; analysisError = nil
         do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
         analyzing = true
-        let document = workspace, expression = analysisSource
+        let document = workspace, expression = analysisSource, blockID = selectedID
+        let comparisons = Array(comparisonSources.prefix(32))
         let worker = Task.detached(priority: .utility) {
             Result {
-                try AutomationService().execute(AutomationRequest(operation: "analyze", arguments: [
+                let value = try AutomationService().execute(AutomationRequest(operation: "analyze", arguments: [
                     "document": try .from(document), "expression": .string(expression),
-                    "lower": .number(document.settings.xMin), "upper": .number(document.settings.xMax)
+                    "lower": .number(document.settings.xMin), "upper": .number(document.settings.xMax),
+                    "compareExpressions": .array(comparisons.map(JSONValue.string))
                 ]))
+                return try value.decode(FunctionFeatureAnalysis.self)
             }
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        guard !Task.isCancelled, workspace.revision == document.revision, analysisSource == expression else { return }
+        guard !Task.isCancelled, workspace.revision == document.revision, selectedID == blockID, analysisSource == expression else { return }
         switch result {
         case .success(let value): analysis = value; analysisError = nil
         case .failure(let error): analysis = nil; analysisError = error.localizedDescription

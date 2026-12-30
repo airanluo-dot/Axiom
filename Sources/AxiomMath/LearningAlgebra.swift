@@ -66,7 +66,7 @@ extension MathEngine {
         step(steps.last?.result ?? standard, final, "original-domain-and-interval-check",
              "Substitute candidates in the original expression, retain its exclusions, and restrict results to [\(interval.lowerBound), \(interval.upperBound)].",
              "把候选解代回原式，保留原定义域排除点，并筛选到区间 [\(interval.lowerBound), \(interval.upperBound)]。")
-        let restrictions = algebraicDomainRestrictions(residual).map(\.description)
+        let restrictions = try algebraicDomainRestrictions(residual).map(\.description)
         return EquationDerivation(source: source, variable: variable, solution: solution, steps: steps,
                                   domainNotes: restrictions + solution.notes + ["Real solutions are reported in the requested interval."])
     }
@@ -109,7 +109,7 @@ extension MathEngine {
         }
         try visit(original, path: [])
         return .init(operation: operation, source: source, variable: variable, result: try transform(original), steps: steps,
-                     domainNotes: algebraicDomainRestrictions(original).map(\.description))
+                     domainNotes: try algebraicDomainRestrictions(original).map(\.description))
     }
 
     private func explainFactor(_ source: String, expression: MathExpression, variable: String) throws -> SymbolicDerivation {
@@ -129,7 +129,7 @@ extension MathEngine {
             remaining = quotient
         }
         let result = try factor(source, variable: variable)
-        var notes = algebraicDomainRestrictions(expression).map(\.description)
+        var notes = try algebraicDomainRestrictions(expression).map(\.description)
         if remaining.degree > 0 { notes.append("The remaining polynomial is retained exactly. Exhausting the bounded rational-root search does not prove general irreducibility.") }
         return .init(operation: "factor", source: source, variable: variable, result: result, steps: steps, domainNotes: notes)
     }

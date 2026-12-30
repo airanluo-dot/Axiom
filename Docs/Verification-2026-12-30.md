@@ -452,3 +452,54 @@ on seven build 29 PDFs (13 pages) produced byte-identical 2× rasters and retain
 the long-note markers. That experiment is not Swift/PDFKit acceptance. Existing
 native text/search assertions remain, and new native 1×/2× pixel checks await
 the actual Mac run.
+
+### Build 36 actual portable and native results
+
+[Build 36](https://github.com/airanluo-dot/Axiom/actions/runs/52811942708),
+commit `a95e1a7f30e2bb1cb49faf8d326639db1af39438`, completed the portable
+job with **506 XCTest cases and 32 Swift Testing cases passing**. The actual
+CLI/MCP executable checks also passed, including typed disk actions, independent
+plot families and primitive objects.
+
+The native job compiled in **127.58 seconds** on macOS **27.0.1 (26A434)**.
+Its xUnit artifact contains **528 cases, zero failures, zero errors and zero
+skips**. All prior PDF text/search failures, the new SF-font 1×/2× pixel and
+searchability checks, and the actual graphics color assertions passed.
+The Swift Testing output reports **40 App tests and one note test passing**.
+Recognition ran **17 tests: 15 passed, two real PNG tests failed**. This is
+successful execution of the named test groups, not complete native acceptance.
+
+The two recognition failures remain genuine failures. The new Swift accurate
+request exposes `TextRecognition.CRImageReaderError.e5rtError` with
+`e5rt_e5_compiler_compile call failed` and code 11. Previous legacy automatic
+and explicit-CPU accurate attempts are retained in the error chain. No fast
+recognition result was substituted for the requested accurate result.
+Native CLI, distribution packaging and launch were skipped by the existing
+failed-test gate. No installer, tag or Release was published.
+
+[Native evidence](https://github.com/airanluo-dot/Axiom/actions/runs/52811942708/artifacts/18266706847)
+was downloaded and its SHA256 verified as
+`757a4bda706a2b252afc0ac99eff82427d13e3c109e485e1a430f8e1b5f3b886`.
+It includes the xUnit record, original recognition PNGs with full failure JSON,
+PDF/PNG rendering evidence and color-profile measurements. The portable
+artifact `18266492531` reports SHA256
+`56b03e17f9fa34c5a734869537afff92d8cc1ec4bb1af89e25c4e722c8ca7d2f`.
+
+### Build 37 candidate changes
+
+The next snapshot adds measured monotonic timer elapsed time, persistent
+reproducible action-event state, parameterized and conditional actions,
+scope-aware function/domain analysis, exact rational holes and asymptotes,
+and typed key-point/intersection reports in the native inspector and Agent API.
+Exact roots near poles are verified at their rational values; numerical
+projection failure cannot become a proof of no solutions. Original eager
+arithmetic domain checks are shared by solve and limit analysis, and numerical
+verification now propagates cancellation and exhausted budgets.
+
+Natural-language dispatch retains the same document, variables, functions,
+angles, decimal precision and explicit calculation bounds as ordinary requests.
+Additional focused regression cases and real CLI/MCP checks cover these new
+paths. They have passed static diff checks only at the time of this entry;
+their Swift and native results must be recorded after the actual run.
+The release target remains `v0.1.0-beta.1`, build 37. No acceptance scope was
+removed and no release was created by increasing the build counter.

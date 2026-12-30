@@ -87,6 +87,41 @@ struct Polynomial: Sendable {
 }
 
 extension MathEngine {
+    /// A bounded exact constant recognizer. It does not simplify variable
+    /// expressions such as x/x into constants, or evaluate a user function to
+    /// guess an exponent. Undefined constant arithmetic remains unrecognized.
+    func exactConstantRational(_ expression: MathExpression, variable: String? = nil, depth: Int = 0) throws -> Rational? {
+        try Task.checkCancellation()
+        guard depth <= 128 else { throw MathError.resourceLimit("Constant arithmetic nesting exceeds 128 levels") }
+        switch expression {
+        case .number(let value): return value
+        case .symbol(let rawName):
+            let name = Self.canonicalIdentifier(rawName)
+            guard name != variable, case .exact(let value)? = Self.canonicalBindings(constants)[name] else { return nil }
+            return value
+        case .unary(let operation, let child) where operation == "+" || operation == "-":
+            guard let value = try exactConstantRational(child, variable: variable, depth: depth + 1) else { return nil }
+            return operation == "-" ? -value : value
+        case .binary(let operation, let a, let b) where ["+", "-", "*", "/", "^"].contains(operation):
+            guard let left = try exactConstantRational(a, variable: variable, depth: depth + 1),
+                  let right = try exactConstantRational(b, variable: variable, depth: depth + 1) else { return nil }
+            switch operation {
+            case "+": return left + right
+            case "-": return left - right
+            case "*": return left * right
+            case "/":
+                guard !right.isZero else { return nil }
+                return try left.divided(by: right)
+            case "^":
+                guard right.isInteger, let exponent = right.numerator.int64Value, (-64...64).contains(exponent),
+                      !left.isZero || exponent > 0 else { return nil }
+                return try left.power(Int(exponent))
+            default: return nil
+            }
+        default: return nil
+        }
+    }
+
     func polynomial(_ expression: MathExpression, variable: String) throws -> Polynomial? {
         guard let rational = try rationalPolynomial(expression, variable: variable), rational.denominator.degree == 0, !rational.denominator.isZero else { return nil }
         return Polynomial(try rational.numerator.coefficients.map { try $0.divided(by: rational.denominator.coefficients[0]) })
@@ -106,7 +141,7 @@ extension MathEngine {
         case .unary("+", let child): return try rationalPolynomial(child, variable: variable, depth: depth + 1)
         case .binary(let op, let a, let b):
             guard let left = try rationalPolynomial(a, variable: variable, depth: depth + 1) else { return nil }
-            if op == "^", case .number(let value) = b, value.isInteger, let exponent = value.numerator.int64Value, exponent >= -64 && exponent <= 64 {
+            if op == "^", let value = try exactConstantRational(b, variable: variable), value.isInteger, let exponent = value.numerator.int64Value, exponent >= -64 && exponent <= 64 {
                 if exponent == 0 {
                     // The solver separately retains all original zero-base and
                     // denominator exclusions. An everywhere-zero/undefined base
@@ -145,22 +180,23 @@ extension MathEngine {
         if polynomial.degree > 0 || polynomial.coefficients[0] != 1 { factors.append(polynomial.expression(variable: variable)) }
         guard let first = factors.first else { return expression }
         let result = try simplify(factors.dropFirst().reduce(first) { .binary("*", $0, $1) })
-        let restrictions = algebraicDomainRestrictions(expression)
+        let restrictions = try algebraicDomainRestrictions(expression)
         if let first = restrictions.first {
             let condition = restrictions.dropFirst().reduce(first) { MathExpression.binary("and", $0, $1) }
             return .piecewise([(condition, result)], otherwise: nil)
         }
         return result
     }
-    func algebraicDomainRestrictions(_ expression: MathExpression) -> [MathExpression] {
+    func algebraicDomainRestrictions(_ expression: MathExpression) throws -> [MathExpression] {
+        try Task.checkCancellation()
         switch expression {
         case .binary(let operation, let left, let right):
-            var conditions = algebraicDomainRestrictions(left) + algebraicDomainRestrictions(right)
+            var conditions = try algebraicDomainRestrictions(left) + algebraicDomainRestrictions(right)
             if operation == "/" { conditions.append(.binary("!=", right, .number(0))) }
-            if operation == "^", case .number(let exponent) = right, exponent <= 0 { conditions.append(.binary("!=", left, .number(0))) }
+            if operation == "^", let exponent = try exactConstantRational(right), exponent <= 0 { conditions.append(.binary("!=", left, .number(0))) }
             return conditions
-        case .unary(_, let value): return algebraicDomainRestrictions(value)
-        case .call(_, let arguments), .list(let arguments): return arguments.flatMap { algebraicDomainRestrictions($0) }
+        case .unary(_, let value): return try algebraicDomainRestrictions(value)
+        case .call(_, let arguments), .list(let arguments): return try arguments.flatMap { try algebraicDomainRestrictions($0) }
         default: return []
         }
     }

@@ -398,6 +398,8 @@ struct WorkspaceView: View {
         guard let block = workspace.blocks.first(where: { $0.id == id }), block.kind == .action,
               block.enabled, !block.source.isEmpty, let interval = block.timerInterval,
               interval.isFinite, (0.02...86_400).contains(interval) else { return }
+        do { try WorkspaceEvaluator.validateAction(block.source, in: workspace) }
+        catch { message = AxiomMessage(title: "定时器未启动", detail: error.localizedDescription); return }
         timerBlockID = id
         timerToken = document.beginTransientChange("运行动作定时器", undoManager: undoManager)
     }
@@ -410,25 +412,42 @@ struct WorkspaceView: View {
 
     private func runActionTimer() async {
         guard let token = timerToken, let blockID = timerBlockID else { return }
+        var clock = WorkspaceActionClock()
         while !Task.isCancelled && document.transientChangeID == token {
+            guard let configuration = document.workspace.blocks.first(where: { $0.id == blockID }), configuration.enabled,
+                  let scheduledInterval = configuration.timerInterval, scheduledInterval.isFinite, (0.02...86_400).contains(scheduledInterval) else { break }
+            do { try await ContinuousClock().sleep(for: .seconds(scheduledInterval)) } catch { break }
+            guard !Task.isCancelled, document.transientChangeID == token else { break }
             let original = document.workspace
             guard let block = original.blocks.first(where: { $0.id == blockID }), block.enabled,
                   let interval = block.timerInterval, interval.isFinite, (0.02...86_400).contains(interval) else { break }
+            let tick: WorkspaceActionTick
+            do { tick = try clock.tick() }
+            catch {
+                stopActionTimer()
+                message = AxiomMessage(title: "定时器已停止", detail: error.localizedDescription)
+                return
+            }
             let worker = Task.detached(priority: .userInitiated) {
-                Result { try WorkspaceEvaluator.performAction(block.source, in: original) }
+                Result { try WorkspaceEvaluator.performAction(block.source, in: original, context: tick.context) }
             }
             let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
             guard !Task.isCancelled, document.transientChangeID == token,
                   document.workspace.revision == original.revision else { break }
             switch result {
             case .success(let changed):
+                do { try clock.commit(tick) }
+                catch {
+                    stopActionTimer()
+                    message = AxiomMessage(title: "定时器已停止", detail: error.localizedDescription)
+                    return
+                }
                 guard document.updateTransientChange(token, with: changed) else { return }
             case .failure(let error):
                 stopActionTimer()
                 message = AxiomMessage(title: "定时器已停止", detail: error.localizedDescription)
                 return
             }
-            do { try await Task.sleep(for: .seconds(interval)) } catch { break }
         }
         if timerToken == token { stopActionTimer() }
     }

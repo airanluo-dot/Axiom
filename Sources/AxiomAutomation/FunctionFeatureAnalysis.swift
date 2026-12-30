@@ -1,0 +1,288 @@
+import Foundation
+import AxiomMath
+
+public struct FunctionFeaturePoint: Codable, Sendable, Equatable {
+    public enum Kind: String, Codable, Sendable, Hashable { case zero, verticalIntercept, localMinimum, localMaximum, stationaryInflection, stationary, boundaryCandidate, intersection }
+    public let x: Double
+    public let y: Double
+    public let kind: Kind
+    public let isProven: Bool
+    public let method: String
+    public let exactX: String?
+    public let exactY: String?
+    public let locationIsApproximate: Bool
+
+    public init(x: Double, y: Double, kind: Kind, isProven: Bool, method: String,
+                exactX: String? = nil, exactY: String? = nil, locationIsApproximate: Bool = true) {
+        self.x = x; self.y = y; self.kind = kind; self.isProven = isProven; self.method = method
+        self.exactX = exactX; self.exactY = exactY; self.locationIsApproximate = locationIsApproximate
+    }
+}
+
+public struct FunctionComparison: Codable, Sendable, Equatable {
+    public let expression: String
+    public let solution: EquationSolution?
+    public let points: [FunctionFeaturePoint]
+    public let diagnostic: String?
+}
+
+public struct FunctionFeatureAnalysis: Codable, Sendable, Equatable {
+    public let expression: String
+    public let variable: String
+    public let classification: String
+    public let freeSymbols: [String]
+    public let searchInterval: [Double]
+    public let domainConditions: [String]
+    public let domainConditionsComplete: Bool
+    public let domain: ExpressionDomainAnalysis
+    public let rational: RationalGraphAnalysis?
+    public let zeros: EquationSolution?
+    public let zerosDiagnostic: String?
+    public let derivative: String?
+    public let derivativeDiagnostic: String?
+    public let stationaryCandidates: EquationSolution?
+    public let keyPoints: [FunctionFeaturePoint]
+    public let excludedCandidates: [Double]
+    public let comparisons: [FunctionComparison]
+    public let notes: [String]
+}
+
+/// Key points use original formulas independently of display pixels. Algebraic
+/// proof, finite evidence, and completeness are separate pieces of information.
+public enum FunctionFeatureAnalyzer {
+    public static func analyze(_ source: String, engine originalEngine: MathEngine, variable rawVariable: String = "x",
+        interval: ClosedRange<Double> = -10...10, comparisons: [String] = [], maximumPoints: Int = 256) throws -> FunctionFeatureAnalysis {
+        let variable = try MathEngine.validatedIdentifier(rawVariable)
+        guard interval.lowerBound.isFinite, interval.upperBound.isFinite, interval.lowerBound < interval.upperBound,
+              (interval.upperBound - interval.lowerBound).isFinite, comparisons.count <= 32, (1...4096).contains(maximumPoints) else {
+            throw AutomationError.invalidArgument("Feature analysis needs a finite increasing interval, at most 32 comparisons, and 1...4096 points")
+        }
+        var engine = originalEngine
+        engine.removeVariable(name: variable)
+        let body = try functionBody(source, variable: variable)
+        let expression = try engine.parse(body)
+        let domain = try engine.inspectRealDomain(body)
+        let rational = try engine.analyzeRationalGraph(body, variable: variable, interval: interval)
+        var zeros: EquationSolution?, zerosDiagnostic: String?, derivative: MathExpression?, derivativeDiagnostic: String?
+        var stationary: EquationSolution?, points: [FunctionFeaturePoint] = [], notes = domain.diagnostics
+        func recoverable(_ error: Error) throws -> String {
+            if error is CancellationError { throw CancellationError() }
+            if case MathError.resourceLimit = error { throw error }
+            return error.localizedDescription
+        }
+        func append(_ point: FunctionFeaturePoint) throws {
+            guard points.count < maximumPoints else { throw MathError.resourceLimit("Automatic key points exceed the requested budget; narrow the search interval or raise maximumPoints") }
+            points.append(point)
+        }
+        if rational?.domainIsEmpty != true {
+            do {
+                let solved = try engine.solve("(\(body))=0", variable: variable, interval: interval)
+                zeros = solved
+                let exact = try exactRootValues(solved, engine: engine)
+                var verifiedExactProjections = Set<Double>()
+                for root in exact {
+                    let value = try engine.evaluate(expression, bindings: [variable: .exact(root)])
+                    guard case .exact(let result) = value, result.isZero else { continue }
+                    verifiedExactProjections.insert(root.doubleValue)
+                    if let point = try exactPoint(root, value: result, kind: .zero,
+                        method: "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.") { try append(point) }
+                }
+                for x in solved.roots where !verifiedExactProjections.contains(x) {
+                    try Task.checkCancellation()
+                    let y = try engine.evaluateReal(expression, variables: [variable: x])
+                    let isExact = try exactZero(expression, x: x, variable: variable, engine: engine)
+                    try append(.init(x: x, y: y, kind: .zero, isProven: isExact,
+                        method: isExact ? "Exact substitution verifies this real zero in the original expression." : "The shared solver verified this numeric root against the original expression; completeness is reported separately.",
+                        exactX: isExact ? try Rational(exactBinary64: x).description : nil, exactY: isExact ? "0" : nil,
+                        locationIsApproximate: !isExact))
+                }
+            } catch { zerosDiagnostic = try recoverable(error) }
+            do {
+                let derived = try engine.derivative(expression, variable: variable)
+                derivative = derived
+                stationary = try engine.solve("(\(derived))=0", variable: variable, interval: interval)
+                for x in stationary?.roots ?? [] {
+                    try Task.checkCancellation()
+                    if let point = try classify(x: x, expression: expression, derivative: derived, engine: engine,
+                        variable: variable, interval: interval, rational: rational != nil, boundary: false) { try append(point) }
+                }
+            } catch { derivativeDiagnostic = try recoverable(error) }
+            var boundaryCandidates: [Double] = []
+            let boundaries = domain.boundaryCandidates ?? []
+            for boundary in boundaries.prefix(64) {
+                try Task.checkCancellation()
+                do {
+                    let roots = try engine.solve("(\(boundary.expression))=0", variable: variable, interval: interval).roots
+                    for x in roots {
+                        if try branchMayBeActive(boundary.when, at: x, variable: variable, interval: interval, engine: engine) { boundaryCandidates.append(x) }
+                    }
+                }
+                catch { notes.append(try recoverable(error)) }
+            }
+            if boundaries.count > 64 { notes.append("Only the first 64 structural boundary expressions were searched; boundary enumeration is incomplete.") }
+            for x in boundaryCandidates.sorted() {
+                if points.contains(where: { $0.kind != .zero && abs($0.x - x) <= 1e-10 * max(1, abs(x)) }) { continue }
+                if let point = try classify(x: x, expression: expression, derivative: derivative, engine: engine,
+                    variable: variable, interval: interval, rational: false, boundary: true) { try append(point) }
+            }
+            if interval.contains(0) {
+                do {
+                    let exactValue = try engine.evaluate(expression, bindings: [variable: .integer(0)])
+                    let method = "Evaluate the original expression at zero; no point is produced outside its domain."
+                    if case .exact(let value) = exactValue {
+                        if let point = try exactPoint(0, value: value, kind: .verticalIntercept, method: method) { try append(point) }
+                    } else if let value = exactValue.realValue, value.isFinite {
+                        try append(.init(x: 0, y: value, kind: .verticalIntercept, isProven: false, method: method, exactX: "0"))
+                    }
+                } catch { _ = try recoverable(error) }
+            }
+        } else {
+            zeros = .init(status: .none, roots: [], method: "exact original-domain analysis", notes: ["The original expression is undefined for every real input."], isComplete: true)
+        }
+        var intersections: [FunctionComparison] = []
+        for other in comparisons {
+            try Task.checkCancellation()
+            do {
+                let otherBody = try functionBody(other, variable: variable), otherAST = try engine.parse(otherBody)
+                let solved = try engine.solve("(\(body))=(\(otherBody))", variable: variable, interval: interval)
+                let exact = try exactRootValues(solved, engine: engine)
+                var found: [FunctionFeaturePoint] = []
+                var verifiedExactProjections = Set<Double>()
+                for root in exact {
+                    let first = try engine.evaluate(expression, bindings: [variable: .exact(root)])
+                    let second = try engine.evaluate(otherAST, bindings: [variable: .exact(root)])
+                    guard case .exact(let value) = first, case .exact(let otherValue) = second, value == otherValue else { continue }
+                    verifiedExactProjections.insert(root.doubleValue)
+                    if let point = try exactPoint(root, value: value, kind: .intersection,
+                        method: "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.") { found.append(point) }
+                }
+                for x in solved.roots where !verifiedExactProjections.contains(x) {
+                    try Task.checkCancellation()
+                    let first = try engine.evaluateReal(expression, variables: [variable: x]), second = try engine.evaluateReal(otherAST, variables: [variable: x])
+                    guard first.isFinite, second.isFinite, abs(first - second) <= 1e-7 * max(1, abs(first), abs(second)) else {
+                        throw MathError.nonConvergence("An intersection candidate failed original-equation verification")
+                    }
+                    found.append(.init(x: x, y: first, kind: .intersection,
+                        isProven: try exactZero(.binary("-", expression, otherAST), x: x, variable: variable, engine: engine),
+                        method: "Both original functions were evaluated at the same root; identity, finite, none and undetermined remain separate solution statuses."))
+                }
+                guard found.count <= maximumPoints else { throw MathError.resourceLimit("An intersection result exceeds maximumPoints") }
+                intersections.append(.init(expression: other, solution: solved, points: found, diagnostic: nil))
+            } catch { intersections.append(.init(expression: other, solution: nil, points: [], diagnostic: try recoverable(error))) }
+        }
+        let conditions = rational?.domainConditions ?? domain.conditions.map { item in item.when.map { "When \($0): \(item.condition)" } ?? item.condition }
+        notes += ["Numerical searches use the displayed interval and do not prove global completeness.",
+            "isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections."]
+        if rational == nil { notes.append("Real-elementary conditions retain branch guards; complex intermediates may extend the final real-valued domain. No complete domain proof is claimed.") }
+        let freeSymbols = domain.freeSymbols ?? expression.symbols.sorted()
+        let classification = domain.freeSymbols.map { $0.contains(variable) ? "function" : "constant" } ?? "unresolved"
+        return .init(expression: body, variable: variable, classification: classification,
+            freeSymbols: freeSymbols, searchInterval: [interval.lowerBound, interval.upperBound], domainConditions: conditions,
+            domainConditionsComplete: rational != nil, domain: domain, rational: rational, zeros: zeros, zerosDiagnostic: zerosDiagnostic,
+            derivative: derivative?.description, derivativeDiagnostic: derivativeDiagnostic, stationaryCandidates: stationary,
+            keyPoints: points.sorted { $0.x == $1.x ? $0.kind.rawValue < $1.kind.rawValue : $0.x < $1.x },
+            excludedCandidates: rational?.excludedPoints?.roots ?? [], comparisons: intersections, notes: Array(Set(notes)).sorted())
+    }
+
+    private static func exactRootValues(_ solution: EquationSolution, engine: MathEngine) throws -> [Rational] {
+        var result: [Rational] = []
+        for source in solution.exactRoots {
+            try Task.checkCancellation()
+            if case .exact(let root) = try engine.evaluate(source) { result.append(root) }
+        }
+        return result
+    }
+
+    private static func exactPoint(_ x: Rational, value y: Rational, kind: FunctionFeaturePoint.Kind, method: String) throws -> FunctionFeaturePoint? {
+        let px = x.doubleValue, py = y.doubleValue
+        guard px.isFinite, py.isFinite, px != 0 || x.isZero, py != 0 || y.isZero else { return nil }
+        let projectedX = try Rational(exactBinary64: px), projectedY = try Rational(exactBinary64: py)
+        return .init(x: px, y: py, kind: kind, isProven: true, method: method, exactX: x.description, exactY: y.description,
+            locationIsApproximate: projectedX != x || projectedY != y)
+    }
+
+    /// A structural branch boundary is relevant only in the branch's local
+    /// closure. Sampling this guard is evidence, not a proof of a singularity.
+    private static func branchMayBeActive(_ source: String?, at x: Double, variable: String,
+        interval: ClosedRange<Double>, engine: MathEngine) throws -> Bool {
+        guard let source else { return true }
+        let expression = try engine.parse(source)
+        let h = min((interval.upperBound - interval.lowerBound) * 1e-7, max(1, abs(x)) * 1e-7)
+        let probes = [x, x.nextDown, x.nextUp, x - h, x + h].filter { interval.contains($0) }
+        for value in probes {
+            do {
+                if case .boolean(true) = try engine.evaluate(expression, bindings: [variable: .real(value)]) { return true }
+            } catch is CancellationError { throw CancellationError() }
+            catch MathError.resourceLimit(let message) { throw MathError.resourceLimit(message) }
+            catch { continue }
+        }
+        return false
+    }
+
+    static func functionBody(_ source: String, variable: String) throws -> String {
+        if let relation = WorkspacePlotter.relation(source) {
+            guard relation.op == "=" else { throw AutomationError.notSupported("Function key-point analysis requires a scalar function; an inequality is a region") }
+            if relation.lhs == "y", variable != "y" { return relation.rhs }
+            if relation.rhs == "y", variable != "y" { return relation.lhs }
+            throw AutomationError.notSupported("This relation is implicit; no single dependent function has been established. Plot or solve the original relation")
+        }
+        return source
+    }
+
+    private static func exactZero(_ expression: MathExpression, x: Double, variable: String, engine: MathEngine) throws -> Bool {
+        try Task.checkCancellation()
+        let rational = try Rational(exactBinary64: x)
+        do {
+            let value = try engine.evaluate(expression, bindings: [variable: .exact(rational)])
+            if case .exact(let result) = value { return result.isZero }
+            return false
+        } catch is CancellationError { throw CancellationError() }
+        catch MathError.resourceLimit(let message) { throw MathError.resourceLimit(message) }
+        catch { return false }
+    }
+
+    private static func classify(x: Double, expression: MathExpression, derivative: MathExpression?, engine: MathEngine,
+        variable: String, interval: ClosedRange<Double>, rational: Bool, boundary: Bool) throws -> FunctionFeaturePoint? {
+        try Task.checkCancellation()
+        let y: Double
+        do { y = try engine.evaluateReal(expression, variables: [variable: x]) }
+        catch is CancellationError { throw CancellationError() }
+        catch MathError.resourceLimit(let message) { throw MathError.resourceLimit(message) }
+        catch { return nil }
+        if rational, let derivative, try exactZero(derivative, x: x, variable: variable, engine: engine) {
+            let point = try Rational(exactBinary64: x)
+            var current = derivative
+            for order in 2...8 {
+                try Task.checkCancellation()
+                do {
+                    current = try engine.derivative(current, variable: variable)
+                    let value = try engine.evaluate(current, bindings: [variable: .exact(point)])
+                    guard case .exact(let coefficient) = value else { break }
+                    if coefficient.isZero { continue }
+                    let kind: FunctionFeaturePoint.Kind = order % 2 == 1 ? .stationaryInflection : coefficient > 0 ? .localMinimum : .localMaximum
+                    return .init(x: x, y: y, kind: kind, isProven: true,
+                        method: "The original rational function is defined here. Its first derivative is exactly zero and its first nonzero higher derivative has order \(order), giving the local derivative test.")
+                } catch is CancellationError { throw CancellationError() }
+                catch MathError.resourceLimit(let message) { throw MathError.resourceLimit(message) }
+                catch { break }
+            }
+        }
+        let width = interval.upperBound - interval.lowerBound
+        let h = min(width / 64, max(1, abs(x)) * 1e-3, max(0, x - interval.lowerBound) / 4, max(0, interval.upperBound - x) / 4)
+        var minimum = h > 0, maximum = h > 0
+        for factor in [1.0, 0.5, 0.25] where h > 0 {
+            try Task.checkCancellation()
+            let left = x - h * factor, right = x + h * factor
+            guard left < x, right > x else { minimum = false; maximum = false; break }
+            do {
+                let a = try engine.evaluateReal(expression, variables: [variable: left]), b = try engine.evaluateReal(expression, variables: [variable: right])
+                minimum = minimum && a > y && b > y; maximum = maximum && a < y && b < y
+            } catch is CancellationError { throw CancellationError() }
+            catch MathError.resourceLimit(let message) { throw MathError.resourceLimit(message) }
+            catch { minimum = false; maximum = false; break }
+        }
+        let kind: FunctionFeaturePoint.Kind = minimum ? .localMinimum : maximum ? .localMaximum : boundary ? .boundaryCandidate : .stationary
+        return .init(x: x, y: y, kind: kind, isProven: false,
+            method: minimum || maximum ? "Three shrinking two-sided sample pairs support this local-extremum candidate; finite sampling is not a proof." : "A finite point was found at a derivative-zero or structural boundary candidate; no extremum is asserted.")
+    }
+}

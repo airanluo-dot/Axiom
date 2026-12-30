@@ -308,8 +308,15 @@ public enum WorkspaceEvaluator {
     }
 
     /// Actions update all right-hand sides against the same prior state.
-    public static func performAction(_ source: String, in document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> WorkspaceDocument {
-        try WorkspaceActions.perform(source, in: document, mathModules: mathModules)
+    public static func performAction(_ source: String, in document: WorkspaceDocument, context: WorkspaceActionContext = .manual, mathModules: [any MathFunctionModule] = []) throws -> WorkspaceDocument {
+        try WorkspaceActions.perform(source, in: document, context: context, mathModules: mathModules)
+    }
+
+    /// Syntax/arity validation without a fake tick or an unpublished evaluation.
+    public static func validateAction(_ source: String, in document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws {
+        _ = try document.validated()
+        let engine = try makeEngine(document, mathModules: mathModules).0
+        try ActionProgram(source, document: document).validate(using: engine)
     }
 
     /// A variable change updates its visible definition and slider as one document edit.

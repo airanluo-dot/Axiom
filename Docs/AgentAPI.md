@@ -549,3 +549,18 @@ ODE outputs can still be retained in complete tables and original records;
 requesting an unsupported oversized plot is an explicit error, not silent
 downsampling. Time/phase plots use the selected actual columns, and data edits
 therefore update the saved graph through the normal document engine.
+
+## Automatic function information
+
+`analyze` uses the document engine to return scope-aware domain conditions,
+zeros, extrema/stationary candidates, exact rational holes, poles and
+asymptotes, and optional pairwise intersections. Pass `compareExpressions`
+(at most 32 strings) and `maximumPoints` (1–4096, default 256) with the ordinary
+expression, variable, lower/upper bounds and optional document.
+
+Exact coordinates and original-domain checks survive conversion to numeric
+display coordinates. `identity`, `none`, `finite`, `undetermined`, proof status,
+and interval completeness remain separate. In particular, an exact root near a
+pole must not be discarded solely because its binary64 projection evaluates
+poorly. See [GraphAnalysis.md](GraphAnalysis.md) for the report fields, branch
+semantics, budgets, and current single-function scope.

@@ -264,11 +264,12 @@ extension MathEngine {
         var emptyOriginalDomain = false
         do {
             var domainBudget = 20_000
-            emptyOriginalDomain = try rationalLimitHasEmptyDomain(expression, variable: variable, remaining: &domainBudget)
+            emptyOriginalDomain = try rationalArithmeticHasEmptyDomain(expression, variable: variable, remaining: &domainBudget)
             form = try rationalPolynomial(expression, variable: variable)
             if emptyOriginalDomain, form == nil { form = (Polynomial.zero, Polynomial.zero) }
         }
         catch is CancellationError { throw CancellationError() }
+        catch MathError.resourceLimit(let message) { throw MathError.resourceLimit(message) }
         catch { form = nil; emptyOriginalDomain = false }
         if let form {
             func evidence(_ side: LimitSide, classification: LimitClassification, exact: Rational? = nil, explanation: String) -> LimitEvidence {
@@ -338,21 +339,18 @@ extension MathEngine {
     /// cancellation. For example, 1/(1/0) must not become a proven zero limit.
     /// Lazy calls/piecewise branches are deliberately not traversed by this
     /// unconditional-domain proof; their actual domains remain numerical.
-    private func rationalLimitHasEmptyDomain(_ expression: MathExpression, variable: String, remaining: inout Int, depth: Int = 0) throws -> Bool {
+    func rationalArithmeticHasEmptyDomain(_ expression: MathExpression, variable: String, remaining: inout Int, depth: Int = 0) throws -> Bool {
         try Task.checkCancellation(); remaining -= 1
-        guard remaining >= 0, depth <= 128 else { throw MathError.resourceLimit("Original limit domain analysis exceeded its expression budget") }
+        guard remaining >= 0, depth <= 128 else { throw MathError.resourceLimit("Original arithmetic-domain analysis exceeded its expression budget") }
         switch expression {
         case .unary(let op, let child) where op == "+" || op == "-":
-            return try rationalLimitHasEmptyDomain(child, variable: variable, remaining: &remaining, depth: depth + 1)
+            return try rationalArithmeticHasEmptyDomain(child, variable: variable, remaining: &remaining, depth: depth + 1)
         case .binary(let op, let a, let b) where ["+", "-", "*", "/", "^"].contains(op):
-            if try rationalLimitHasEmptyDomain(a, variable: variable, remaining: &remaining, depth: depth + 1) { return true }
-            if try rationalLimitHasEmptyDomain(b, variable: variable, remaining: &remaining, depth: depth + 1) { return true }
+            if try rationalArithmeticHasEmptyDomain(a, variable: variable, remaining: &remaining, depth: depth + 1) { return true }
+            if try rationalArithmeticHasEmptyDomain(b, variable: variable, remaining: &remaining, depth: depth + 1) { return true }
             if op == "/", let denominator = try rationalPolynomial(b, variable: variable), denominator.numerator.isZero { return true }
-            if op == "^", let power = try rationalPolynomial(b, variable: variable),
-               power.numerator.degree == 0, power.denominator.degree == 0, !power.denominator.isZero {
-                let exponent = try power.numerator.coefficients[0].divided(by: power.denominator.coefficients[0])
-                if exponent <= 0, let base = try rationalPolynomial(a, variable: variable), base.numerator.isZero { return true }
-            }
+            if op == "^", let exponent = try exactConstantRational(b, variable: variable), exponent <= 0,
+               let base = try rationalPolynomial(a, variable: variable), base.numerator.isZero { return true }
             return false
         default: return false
         }

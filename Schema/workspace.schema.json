@@ -39,6 +39,9 @@
     },
     "settings": {
       "$ref": "#/$defs/settings"
+    },
+    "actionState": {
+      "$ref": "#/$defs/actionExecutionState"
     }
   },
   "required": [
@@ -395,6 +398,32 @@
         "boxHeight"
       ],
       "additionalProperties": false
+    },
+    "actionExecutionState": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$",
+          "description": "Decimal UInt64 text; the reader also rejects values greater than 18446744073709551615."
+        },
+        "executionIndex": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$",
+          "description": "Next successful top-level action event position, not the number of samples. UInt64.max is exhausted and never wraps."
+        },
+        "lastTimerElapsedMilliseconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Most recently committed actual ContinuousClock elapsed milliseconds. Manual actions retain this measurement. Not a configured timer interval."
+        }
+      },
+      "required": [
+        "seed",
+        "executionIndex"
+      ],
+      "additionalProperties": false,
+      "description": "Optional replayable action state; absent means a fresh event stream for settings.randomSeed (default zero). Undo/redo restores it with the document. Changing the configured seed starts a fresh event stream at zero."
     }
   }
 }

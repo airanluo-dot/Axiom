@@ -6,7 +6,6 @@ import AxiomDocument
 /// prior workspace. Applying results only happens after parsing and evaluation
 /// succeed, so an error never publishes half an action.
 enum WorkspaceActions {
-    struct Assignment { let target: String; let expression: String }
     private enum Step: Hashable { case list(Int), matrix(Int, Int) }
     private enum Selector { case list(MathExpression), matrix(MathExpression, MathExpression) }
     private struct Target { let name: String; let selectors: [Selector] }
@@ -18,18 +17,27 @@ enum WorkspaceActions {
     private struct Update { let name: String; let original: MathValue; let tree: WriteNode }
     private struct TableColumn { let block: Int; let column: Int }
 
-    static func perform(_ source: String, in document: WorkspaceDocument, mathModules: [any MathFunctionModule]) throws -> WorkspaceDocument {
+    static func perform(_ source: String, in document: WorkspaceDocument, context: WorkspaceActionContext, mathModules: [any MathFunctionModule]) throws -> WorkspaceDocument {
+        _ = try document.validated()
         let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
-        let actions = try assignments(source, document: document)
+        let evaluation = try ActionEventEvaluation(engine: engine, document: document, context: context)
+        let program = try ActionProgram(source, document: document)
+        try program.validate(using: engine)
+        let actions = try program.assignments(using: evaluation)
         var updates: [Update] = []
         var positions: [String:Int] = [:]
         var writeCount = 0, nodeCount = 0
         for action in actions {
             try Task.checkCancellation()
             let target = try parseTarget(action.target, engine: engine)
-            let value = try engine.evaluate(action.expression)
+            guard action.locals[target.name] == nil, context.bindings[target.name] == nil else {
+                throw AutomationError.invalidArgument("Action parameters and event inputs are read-only; assign a document variable instead of " + target.name)
+            }
+            let value = try evaluation.evaluate(action.expression, locals: action.locals, namespace: action.namespace + "/rhs")
             let original = target.selectors.isEmpty ? nil : try engine.evaluate(.symbol(target.name))
-            let resolvedWrites = try writes(target, value: value, original: original, engine: engine)
+            let resolvedWrites = try writes(target, value: value, original: original) { expression, position in
+                try evaluation.evaluate(expression, locals: action.locals, namespace: action.namespace + "/index" + String(position))
+            }
             if resolvedWrites.isEmpty { continue }
             let position: Int
             if let existing = positions[target.name] { position = existing }
@@ -44,8 +52,8 @@ enum WorkspaceActions {
                 try insert(write, into: updates[position].tree, name: target.name, nodeCount: &nodeCount)
             }
         }
-        if updates.isEmpty { return try document.validated() }
         var result = document
+        result.actionState = evaluation.nextState
         var expected: [String:MathValue] = [:]
         var tableUpdates: [Int:[Int:[Double]]] = [:]
         for update in updates {
@@ -224,7 +232,7 @@ enum WorkspaceActions {
         }
         return (try list.map { try index($0, count: count) }, true)
     }
-    private static func writes(_ target: Target, value: MathValue, original: MathValue?, engine: MathEngine) throws -> [Write] {
+    private static func writes(_ target: Target, value: MathValue, original: MathValue?, evaluate: (MathExpression, Int) throws -> MathValue) throws -> [Write] {
         guard !target.selectors.isEmpty else { return [.init(path: [], value: value)] }
         guard var current = original else { throw AutomationError.invalidArgument("An indexed action target must already exist") }
         var path: [Step] = []
@@ -233,7 +241,7 @@ enum WorkspaceActions {
             switch selector {
             case .list(let expression):
                 guard let list = current.listValue else { throw AutomationError.invalidArgument("A list index target requires a list") }
-                let selected = try indices(engine.evaluate(expression), count: list.count)
+                let selected = try indices(evaluate(expression, offset * 2), count: list.count)
                 if !final {
                     guard !selected.multiple, let position = selected.positions.first else { throw AutomationError.notSupported("Only scalar intermediate indices are supported in a nested action target") }
                     path.append(.list(position)); current = list[position]
@@ -249,8 +257,8 @@ enum WorkspaceActions {
                 }
             case .matrix(let rowExpression, let columnExpression):
                 guard let matrix = current.matrixValue else { throw AutomationError.invalidArgument("A matrix cell target requires a typed matrix") }
-                let row = try index(engine.evaluate(rowExpression), count: matrix.rowCount)
-                let column = try index(engine.evaluate(columnExpression), count: matrix.columnCount)
+                let row = try index(evaluate(rowExpression, offset * 2), count: matrix.rowCount)
+                let column = try index(evaluate(columnExpression, offset * 2 + 1), count: matrix.columnCount)
                 path.append(.matrix(row,column))
                 if final { return [.init(path: path, value: value)] }
                 current = matrix[row,column]
@@ -371,95 +379,4 @@ enum WorkspaceActions {
         return source
     }
 
-    static func assignments(_ source: String, document: WorkspaceDocument) throws -> [Assignment] {
-        guard source.utf8.count <= 1_000_000 else { throw MathError.resourceLimit("An action is limited to one megabyte of source") }
-        var named: [String: [String]] = [:]
-        for block in document.blocks where block.enabled && block.kind == .action {
-            if let name = try? MathEngine.validatedIdentifier(block.title), !name.isEmpty { named[name, default: []].append(block.source) }
-        }
-        var active = Set<String>(), result: [Assignment] = [], expandedBytes = 0
-        func expand(_ text: String, depth: Int) throws {
-            try Task.checkCancellation()
-            guard depth < 64, result.count < 1024 else { throw MathError.resourceLimit("An action supports at most 1024 assignments and 64 nested named actions") }
-            let byteCount = text.utf8.count
-            guard byteCount <= 1_000_000, byteCount <= 4_000_000 - expandedBytes else { throw MathError.resourceLimit("Expanded named-action processing exceeds its source budget") }
-            expandedBytes += byteCount
-            let normalized = text.replacingOccurrences(of: "→", with: "->").trimmingCharacters(in: .whitespacesAndNewlines)
-            let body = try stripGroup(normalized)
-            let pieces = try split(body, separators: [",", ";"])
-            if pieces.count > 1 { for piece in pieces { try expand(piece, depth: depth + 1) }; return }
-            let arrow = try topLevelArrow(body)
-            if let arrow {
-                let target = String(body[..<arrow.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
-                let expression = String(body[arrow.upperBound...]).trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !expression.isEmpty else { throw AutomationError.invalidArgument("An action assignment requires a right-hand expression") }
-                guard !target.isEmpty else { throw AutomationError.invalidArgument("An action requires an assignment target") }
-                result.append(.init(target: target, expression: expression)); return
-            }
-            let name = try MathEngine.validatedIdentifier(body)
-            guard let definitions = named[name], definitions.count == 1 else { throw AutomationError.invalidArgument("Unknown or ambiguous named action: " + name) }
-            guard active.insert(name).inserted else { throw AutomationError.invalidArgument("Named actions form a cycle at " + name) }
-            try expand(definitions[0], depth: depth + 1)
-            active.remove(name)
-        }
-        try expand(source, depth: 0)
-        guard !result.isEmpty else { throw AutomationError.invalidArgument("An action requires at least one assignment") }
-        return result
-    }
-
-    private static func stripGroup(_ source: String) throws -> String {
-        var remaining = source
-        for _ in 0..<128 {
-            try Task.checkCancellation()
-            guard remaining.first == "(", remaining.last == ")" else { return remaining }
-            var depth = 0, complete = true
-            for index in remaining.indices {
-                let character = remaining[index]
-                if character == "(" { depth += 1 }
-                if character == ")" { depth -= 1 }
-                if depth == 0, index != remaining.index(before: remaining.endIndex) { complete = false; break }
-            }
-            if !complete || depth != 0 { return remaining }
-            remaining = String(remaining.dropFirst().dropLast()).trimmingCharacters(in: .whitespacesAndNewlines)
-        }
-        throw MathError.resourceLimit("Action grouping exceeds 128 levels")
-    }
-
-    private static func split(_ source: String, separators: Set<Character>) throws -> [String] {
-        var stack: [Character] = [], start = source.startIndex, parts: [String] = []
-        var scanned = 0
-        let pairs: [Character: Character] = [")": "(", "]": "[", "}": "{"]
-        for index in source.indices {
-            if scanned & 1023 == 0 { try Task.checkCancellation() }; scanned += 1
-            let character = source[index]
-            if "([{".contains(character) { stack.append(character) }
-            else if let opening = pairs[character] {
-                guard stack.popLast() == opening else { throw AutomationError.invalidArgument("Unbalanced delimiters in an action") }
-            } else if stack.isEmpty, separators.contains(character) {
-                parts.append(String(source[start..<index])); start = source.index(after: index)
-            }
-            guard stack.count <= 128 else { throw MathError.resourceLimit("Action expression nesting exceeds 128") }
-        }
-        guard stack.isEmpty else { throw AutomationError.invalidArgument("Unbalanced delimiters in an action") }
-        parts.append(String(source[start...]))
-        guard parts.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else { throw AutomationError.invalidArgument("An action contains an empty assignment") }
-        return parts
-    }
-
-    private static func topLevelArrow(_ source: String) throws -> Range<String.Index>? {
-        var depth = 0, found: Range<String.Index>?
-        var index = source.startIndex, scanned = 0
-        while index < source.endIndex {
-            if scanned & 1023 == 0 { try Task.checkCancellation() }; scanned += 1
-            let character = source[index], next = source.index(after: index)
-            if "([{".contains(character) { depth += 1 }
-            if ")]}".contains(character) { depth -= 1 }
-            if depth == 0, character == "-", next < source.endIndex, source[next] == ">" {
-                guard found == nil else { throw AutomationError.invalidArgument("An assignment must contain one top-level arrow") }
-                found = index..<source.index(after: next)
-            }
-            index = next
-        }
-        return found
-    }
 }

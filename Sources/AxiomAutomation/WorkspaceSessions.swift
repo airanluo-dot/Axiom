@@ -25,6 +25,7 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
         var diskRevision: UUID?
         var timer: DispatchSourceTimer?
         var timerToken: UUID?
+        var actionClock: WorkspaceActionClock?
         var timerTicks = 0
         var timerRecordedUndo = false
         var lastTimerError: String?
@@ -47,7 +48,7 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
         return result
     }
     private func stop(_ entry: inout Entry) {
-        entry.timer?.cancel(); entry.timer = nil; entry.timerToken = nil
+        entry.timer?.cancel(); entry.timer = nil; entry.timerToken = nil; entry.actionClock = nil
     }
     public func open(_ document: WorkspaceDocument, at url: URL? = nil) throws -> WorkspaceSessionSnapshot {
         let valid = try document.validated()
@@ -105,11 +106,12 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
         guard interval.isFinite, (0.02...86_400).contains(interval), maximumTicks.map({ $0 > 0 }) ?? true else { throw AutomationError.invalidArgument("Timer interval must be 0.02...86400 seconds and maximumTicks, when supplied, must be positive") }
         lock.lock(); defer { lock.unlock() }
         var entry = try entry(id)
-        // Validate the first action before starting a live timer; no mutation occurs here.
-        _ = try WorkspaceEvaluator.performAction(expression, in: entry.history.current, mathModules: mathModules)
+        // Syntax checks cannot invent an elapsed first dt or consume a random event.
+        try WorkspaceEvaluator.validateAction(expression, in: entry.history.current, mathModules: mathModules)
         stop(&entry)
         let token = UUID(), timer = DispatchSource.makeTimerSource(queue: timerQueue)
         entry.timer = timer; entry.timerToken = token; entry.timerTicks = 0
+        entry.actionClock = WorkspaceActionClock()
         entry.timerRecordedUndo = false; entry.lastTimerError = nil
         timer.schedule(deadline: .now() + interval, repeating: interval)
         timer.setEventHandler { [weak self] in self?.tick(id, token: token, expression: expression, maximumTicks: maximumTicks, mathModules: mathModules) }
@@ -124,12 +126,16 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         guard var entry = entries[id], entry.timerToken == token else { return }
         do {
-            var next = try WorkspaceEvaluator.performAction(expression, in: entry.history.current, mathModules: mathModules)
+            guard var clock = entry.actionClock, entry.timerTicks < Int.max else { throw AutomationError.invalidArgument("The action timer state is unavailable or exhausted") }
+            let tick = try clock.tick()
+            var next = try WorkspaceEvaluator.performAction(expression, in: entry.history.current, context: tick.context, mathModules: mathModules)
+            try clock.commit(tick)
             if next != entry.history.current {
                 next.revision = UUID()
                 entry.history.replace(with: next, recordUndo: !entry.timerRecordedUndo)
                 entry.timerRecordedUndo = true
             }
+            entry.actionClock = clock
             entry.timerTicks += 1
             if let maximumTicks, entry.timerTicks >= maximumTicks { stop(&entry) }
         } catch { entry.lastTimerError = error.localizedDescription; stop(&entry) }
