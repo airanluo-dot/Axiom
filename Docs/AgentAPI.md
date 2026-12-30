@@ -33,8 +33,12 @@ An operation may take a complete `document` object, variables, custom function
 definitions and expression-function plugin manifests. `evaluate` returns exact
 rationals without decimal rounding. For arbitrary decimal scalars, `digits`
 selects 1–256 decimal places and `decimalBindings` carries decimal strings. The
-high-precision route never silently falls back to binary64, but its transcendental
-estimates do not carry certified interval error bounds.
+high-precision route never silently falls back to binary64. Its transcendental
+functions propagate outward-rounded real enclosures with MPFR and exact
+rational provenance. Results require a uniquely determined rounded decimal;
+unresolved comparisons or domain boundaries trigger more precision and may
+return `non_convergence` at the budget. This does not increase the precision of
+the supplied measurements or binary64-origin values.
 
 Use `matrix([[...]])` for a typed matrix and `[[...]]` for nested lists. Matrix
 expressions preserve exact rational entries through determinant, inverse, RREF,
@@ -46,6 +50,40 @@ report `unique`, `infinite` or `none`, with pivot/free columns and a particular
 solution plus nullspace basis when consistent. Matrix expression indices are
 one-based; JSON array positions and returned pivot/free column offsets are
 zero-based.
+
+`matrix` with `op: "leastSquares"` accepts overdetermined or square real
+full-column-rank systems. Matrix and response scaling avoid intermediate
+overflow; the supplied `tolerance` still determines numerical rank relative to
+the largest absolute matrix entry. Rank-deficient systems continue to return an
+error rather than an arbitrary unique fit. The native macOS engine uses
+Accelerate's QR factorization, orthogonal response projection and triangular
+solve; portable builds retain the scaled Householder implementation.
+The response is rescaled only when needed to avoid extreme intermediate values.
+Analytic diagonal paths preserve independently representable values across very
+different units. For general coupled inputs, if the working scale would erase a
+nonzero entry or leave insufficient relative resolution, the operation reports
+an explicit unsupported working-precision limit. It does not label that case
+singular or substitute a zero coefficient/eigenvalue. Uniformly tiny or large
+matrices are supported when scaling preserves their input components.
+
+`op: "eigenSymmetric"` returns ascending `eigenvalues`, matrix-column
+`eigenvectors`, `method`, `maximumResidual` in original input units and
+`maximumRelativeResidual`. The relative residual is the maximum over eigenpairs
+of `||A*v-lambda*v||∞ / ((||A||∞+|lambda|)*||v||∞)` and is computed in scaled
+coordinates. It is a binary64 diagnostic, not an interval error bound. The
+default macOS backend for a nondiagonal matrix is Accelerate LAPACK DSYEV; its JSON omits `iterations`
+because that routine does not report a count. The Swift result uses `Int?` for
+the same reason. An explicit `maxIterations` in 1...100000 selects the portable
+Jacobi algorithm and enforces that budget on all platforms. Its result includes
+the actual `iterations`. An exactly diagonal matrix uses its direct permutation
+of the diagonal entries and reports zero iterations. Without that argument, the portable default budget is
+10000. A failed convergence or residual check is an error; partial eigenpairs
+are not returned as a complete decomposition.
+
+```bash
+axiom matrix '{"op":"eigenSymmetric","values":[[2,1],[1,2]]}'
+axiom matrix '{"op":"eigenSymmetric","values":[[2,1],[1,2]],"maxIterations":1}'
+```
 
 ## MCP stdio
 

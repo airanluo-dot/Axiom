@@ -24,6 +24,9 @@ public struct Matrix: Codable, Equatable, Sendable {
     public var rowCount: Int { values.count }
     public var columnCount: Int { values[0].count }
     public var isSquare: Bool { rowCount == columnCount }
+    private var hasOnlyDiagonalEntries: Bool {
+        values.enumerated().allSatisfy { i, row in row.enumerated().allSatisfy { j, value in i == j || value == 0 } }
+    }
 
     public init(_ values: [[Double]]) throws {
         guard let first = values.first, !first.isEmpty, values.allSatisfy({ $0.count == first.count }) else {
@@ -158,17 +161,45 @@ public struct Matrix: Codable, Equatable, Sendable {
         try leastSquaresFactorization(rhs, tolerance: tolerance).solution
     }
 
-    /// The same QR factorization also supplies its triangular factor for
-    /// regression uncertainty, without forming the squared-condition X'X.
-    func leastSquaresFactorization(_ rhs: [Double], tolerance: Double = 1e-12) throws -> (solution: [Double], upper: [[Double]]) {
+    /// The triangular factor is kept scaled: A = Q * upper * upperScale.
+    /// Regression uncertainty consumes that scale explicitly rather than
+    /// forming X'X or overflowing a representable solution's intermediate R.
+    func leastSquaresFactorization(_ rhs: [Double], tolerance: Double = 1e-12) throws -> LeastSquaresFactorization {
         try validateTolerance(tolerance)
         guard rowCount >= columnCount, rhs.count == rowCount, rhs.allSatisfy(\.isFinite) else { throw NumericsError.dimensionMismatch("Least squares requires rows >= columns and one finite response per row.") }
-        var a = values, b = rhs
         let scale = values.joined().map(abs).max() ?? 0
+        guard scale > 0 else { throw NumericsError.singularMatrix }
+        if hasOnlyDiagonalEntries {
+            // No mixed-coordinate projection is needed. Preserve independently
+            // representable response components even across a huge unit range.
+            for i in 0..<columnCount where abs(values[i][i]) / scale <= tolerance { throw NumericsError.singularMatrix }
+            let solution = try (0..<columnCount).map { i in
+                try linearAlgebraRescale(rhs[i], multiply: 1, divide: abs(values[i][i])) * (values[i][i] < 0 ? -1 : 1)
+            }
+            let upper = (0..<columnCount).map { i in (0..<columnCount).map { j in i == j ? values[i][i] / scale : 0 } }
+            return LeastSquaresFactorization(solution: solution, upper: upper, upperScale: scale, method: "Analytic diagonal QR least squares")
+        }
+        let responseMagnitude = rhs.map(abs).max() ?? 0
+        let responseScale = linearAlgebraResponseScale(responseMagnitude)
+        let normalized = try values.map { try $0.map { try linearAlgebraNormalize($0, by: scale, tolerance: tolerance) } }
+        let response = try rhs.map { try linearAlgebraNormalize($0, by: responseScale, tolerance: tolerance) }
+        let factor: (solution: [Double], upper: [[Double]], method: String)
+        #if canImport(Accelerate)
+        factor = try Self.acceleratedQR(normalized, response: response, tolerance: tolerance)
+        #else
+        factor = try Self.portableQR(normalized, response: response, tolerance: tolerance)
+        #endif
+        let solution = try factor.solution.map { try linearAlgebraRescale($0, multiply: responseScale, divide: scale) }
+        return LeastSquaresFactorization(solution: solution, upper: factor.upper, upperScale: scale, method: factor.method)
+    }
+
+    private static func portableQR(_ normalized: [[Double]], response: [Double], tolerance: Double) throws -> (solution: [Double], upper: [[Double]], method: String) {
+        var a = normalized, b = response
+        let rowCount = a.count, columnCount = a[0].count
         for k in 0..<columnCount {
             try Task.checkCancellation()
             let norm = (k..<rowCount).reduce(0.0) { hypot($0, a[$1][k]) }
-            guard norm > tolerance * scale else { throw NumericsError.singularMatrix }
+            guard norm > tolerance else { throw NumericsError.singularMatrix }
             let alpha = a[k][k] >= 0 ? -norm : norm
             var v = (k..<rowCount).map { a[$0][k] }
             v[0] -= alpha
@@ -190,35 +221,90 @@ public struct Matrix: Codable, Equatable, Sendable {
         }
         guard x.allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
         let upper = (0..<columnCount).map { i in (0..<columnCount).map { j in j < i ? 0 : a[i][j] } }
-        return (x, upper)
+        return (x, upper, "Scaled portable Householder QR")
     }
 
-    /// Jacobi rotations for real symmetric matrices. Eigenvectors are matrix columns.
-    public func eigendecompositionSymmetric(tolerance: Double = 1e-12, maxIterations: Int = 10000) throws -> EigenDecomposition {
+    /// Native LAPACK on macOS; a supplied iteration limit selects the portable
+    /// Jacobi implementation so that the explicit budget remains enforceable.
+    /// Eigenvectors are matrix columns. LAPACK does not report iteration counts.
+    public func eigendecompositionSymmetric(tolerance: Double = 1e-12, maxIterations: Int? = nil) throws -> EigenDecomposition {
         try validateTolerance(tolerance)
         guard isSquare else { throw NumericsError.dimensionMismatch("Eigendecomposition requires a square matrix.") }
-        guard maxIterations > 0 else { throw NumericsError.invalidArgument("The iteration limit must be positive.") }
-        let scale = values.joined().map(abs).max() ?? 0
+        if let maxIterations, maxIterations <= 0 { throw NumericsError.invalidArgument("The iteration limit must be positive.") }
+        if hasOnlyDiagonalEntries {
+            let order = (0..<rowCount).sorted { values[$0][$0] < values[$1][$1] }
+            let vectors = try Matrix((0..<rowCount).map { i in order.map { $0 == i ? 1.0 : 0.0 } })
+            return EigenDecomposition(eigenvalues: order.map { values[$0][$0] }, eigenvectors: vectors,
+                maximumResidual: 0, maximumRelativeResidual: 0, iterations: 0,
+                method: "Analytic diagonal symmetric eigendecomposition")
+        }
+        let magnitude = values.joined().map(abs).max() ?? 0
+        let scale = magnitude > 0 ? magnitude : 1
+        let normalized = try values.map { try $0.map { try linearAlgebraNormalize($0, by: scale, tolerance: tolerance) } }
         for i in 0..<rowCount {
-            for j in 0..<rowCount where abs(values[i][j] - values[j][i]) > tolerance * max(scale, Double.leastNormalMagnitude) {
+            for j in 0..<rowCount where abs(normalized[i][j] - normalized[j][i]) > tolerance {
                 throw NumericsError.unsupported("This eigenvalue algorithm accepts real symmetric matrices only.")
             }
         }
-        var a = values, v = try Matrix.identity(rowCount).values
-        var iterations = 0, converged = rowCount == 1
+        let factor: (values: [Double], vectors: [[Double]], iterations: Int?, method: String)
+        #if canImport(Accelerate)
+        if maxIterations == nil {
+            let native = try Self.acceleratedSymmetricEigen(normalized)
+            factor = (native.values, native.vectors, nil, "Apple Accelerate LAPACK DSYEV; scaled input")
+        } else {
+            factor = try Self.portableSymmetricEigen(normalized, tolerance: tolerance, maxIterations: maxIterations!)
+        }
+        #else
+        factor = try Self.portableSymmetricEigen(normalized, tolerance: tolerance, maxIterations: maxIterations ?? 10_000)
+        #endif
+        let eigenvalues = try factor.values.map { try linearAlgebraRescale($0, multiply: scale) }
+        let vectors = try Matrix(factor.vectors)
+        let matrixNorm = normalized.map { $0.reduce(0.0) { $0 + abs($1) } }.max() ?? 0
+        var scaledResidual = 0.0, relativeResidual = 0.0
+        for j in 0..<rowCount {
+            try Task.checkCancellation()
+            let vector = (0..<rowCount).map { vectors.values[$0][j] }
+            let vectorNorm = vector.map(abs).max() ?? 0
+            guard vectorNorm > 0 else { throw NumericsError.notConverged("An eigenvector has zero norm.") }
+            var columnResidual = 0.0
+            for i in 0..<rowCount {
+                let av = (0..<rowCount).reduce(0.0) { $0.addingProduct(normalized[i][$1], vector[$1]) }
+                columnResidual = max(columnResidual, abs(av - factor.values[j] * vector[i]))
+            }
+            let denominator = (matrixNorm + abs(factor.values[j])) * vectorNorm
+            relativeResidual = max(relativeResidual, denominator > 0 ? columnResidual / denominator : columnResidual)
+            scaledResidual = max(scaledResidual, columnResidual)
+        }
+        let residual = try linearAlgebraRescale(scaledResidual, multiply: scale)
+        guard residual.isFinite, relativeResidual.isFinite else { throw NumericsError.nonFiniteResult }
+        let residualBudget = max(tolerance, 64 * Double.ulpOfOne) * Double(rowCount)
+        guard relativeResidual <= residualBudget else { throw NumericsError.notConverged("Symmetric eigenpairs exceed their scaled residual budget.") }
+        return EigenDecomposition(eigenvalues: eigenvalues, eigenvectors: vectors, maximumResidual: residual,
+                                  maximumRelativeResidual: relativeResidual, iterations: factor.iterations, method: factor.method)
+    }
+
+    private static func portableSymmetricEigen(_ normalized: [[Double]], tolerance: Double, maxIterations: Int) throws -> (values: [Double], vectors: [[Double]], iterations: Int?, method: String) {
+        let rowCount = normalized.count
+        // Use the validated upper triangle on both implementations. Residuals
+        // are still measured against every entry of the original input.
+        var a = (0..<rowCount).map { i in (0..<rowCount).map { j in normalized[min(i, j)][max(i, j)] } }
+        var v = try Matrix.identity(rowCount).values, iterations = 0
         if rowCount > 1 {
-            while iterations < maxIterations {
+            while true {
+                try Task.checkCancellation()
                 var p = 0, q = 1, largest = abs(a[0][1])
                 for i in 0..<rowCount {
                     if i + 1 < rowCount {
                         for j in (i + 1)..<rowCount where abs(a[i][j]) > largest { p = i; q = j; largest = abs(a[i][j]) }
                     }
                 }
-                if largest <= tolerance * max(scale, Double.leastNormalMagnitude) { converged = true; break }
-                let tau = (a[q][q] - a[p][p]) / (2 * a[p][q])
-                let t = (tau >= 0 ? 1.0 : -1.0) / (abs(tau) + hypot(1, tau))
-                let c = 1 / sqrt(1 + t * t), s = t * c
+                if largest <= tolerance { break }
+                guard iterations < maxIterations else { throw NumericsError.notConverged("Symmetric eigendecomposition reached its iteration limit.") }
                 let app = a[p][p], aqq = a[q][q], apq = a[p][q]
+                let difference = (aqq - app) / 2
+                let t = difference == 0 ? (apq < 0 ? -1.0 : 1.0)
+                    : (difference > 0 ? apq : -apq) / (abs(difference) + hypot(difference, apq))
+                let c = 1 / sqrt(1 + t * t), s = t * c
                 a[p][p] = app - t * apq; a[q][q] = aqq + t * apq
                 a[p][q] = 0; a[q][p] = 0
                 for k in 0..<rowCount where k != p && k != q {
@@ -233,17 +319,11 @@ public struct Matrix: Codable, Equatable, Sendable {
                 iterations += 1
             }
         }
-        guard converged else { throw NumericsError.notConverged("Symmetric eigendecomposition reached its iteration limit.") }
         let order = (0..<rowCount).sorted { a[$0][$0] < a[$1][$1] }
         let eigenvalues = order.map { a[$0][$0] }
-        let vectors = try Matrix((0..<rowCount).map { row in order.map { v[row][$0] } })
-        var residual = 0.0
-        for j in 0..<rowCount {
-            let vector = (0..<rowCount).map { vectors.values[$0][j] }
-            let av = try multiplied(by: vector)
-            for i in 0..<rowCount { residual = max(residual, abs(av[i] - eigenvalues[j] * vector[i])) }
-        }
-        return EigenDecomposition(eigenvalues: eigenvalues, eigenvectors: vectors, maximumResidual: residual, iterations: iterations)
+        let vectors = (0..<rowCount).map { row in order.map { v[row][$0] } }
+        guard eigenvalues.allSatisfy(\.isFinite), vectors.joined().allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
+        return (eigenvalues, vectors, iterations, "Scaled portable symmetric Jacobi rotations")
     }
 
     /// Logarithmic equilibration scores avoid underflow while comparing very different units.
@@ -312,7 +392,50 @@ public struct EigenDecomposition: Codable, Sendable {
     public let eigenvalues: [Double]
     public let eigenvectors: Matrix
     public let maximumResidual: Double
-    public let iterations: Int
+    /// max_j ||A*v_j-lambda_j*v_j||∞ / ((||A||∞+|lambda_j|)*||v_j||∞).
+    public let maximumRelativeResidual: Double
+    /// Nil when the selected native routine does not expose an iteration count.
+    public let iterations: Int?
+    public let method: String
+}
+
+struct LeastSquaresFactorization {
+    let solution: [Double]
+    let upper: [[Double]]
+    let upperScale: Double
+    let method: String
+}
+
+func linearAlgebraNormalize(_ value: Double, by scale: Double, tolerance: Double) throws -> Double {
+    if scale == 1 { return value }
+    let normalized = value / scale
+    let relativeResolution = normalized == 0 ? Double.infinity : normalized.ulp / abs(normalized)
+    guard value == 0 || (normalized != 0 && relativeResolution <= max(tolerance / 8, 8 * Double.ulpOfOne)) else {
+        throw NumericsError.unsupported("The current binary64 working scale cannot preserve a nonzero input component at sufficient relative resolution; the input is not classified as singular.")
+    }
+    return normalized
+}
+
+private func linearAlgebraResponseScale(_ magnitude: Double) -> Double {
+    if magnitude == 0 { return 1 }
+    let upper = Double.greatestFiniteMagnitude.squareRoot()
+    if magnitude > upper {
+        return Double(sign: .plus, exponent: magnitude.exponent - upper.exponent + 1, significand: 1)
+    }
+    if magnitude < Double.leastNormalMagnitude.squareRoot() {
+        return Double(sign: .plus, exponent: magnitude.exponent, significand: 1)
+    }
+    return 1
+}
+
+/// Avoid an overflowing intermediate multiply/divide when the final value is finite.
+func linearAlgebraRescale(_ value: Double, multiply: Double, divide: Double = 1) throws -> Double {
+    guard value.isFinite, multiply.isFinite, divide.isFinite, multiply > 0, divide > 0 else { throw NumericsError.nonFiniteResult }
+    if value == 0 { return value }
+    let result = Double(sign: value.sign, exponent: value.exponent + multiply.exponent - divide.exponent,
+                        significand: abs(value.significand * multiply.significand / divide.significand))
+    guard result.isFinite else { throw NumericsError.nonFiniteResult }
+    return result
 }
 
 func validateTolerance(_ tolerance: Double) throws {

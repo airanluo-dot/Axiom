@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "title": "Binary64 symmetric eigenpairs and full-column-rank least-squares scaling boundaries",
+  "scope": "Sixteen small independent mathematical cases for Matrix.eigendecompositionSymmetric and Matrix.leastSquares, including two scale-restoration order hazards, two previously verified finite separated-magnitude capabilities and explicit iteration-budget propagation. Does not claim arbitrary ill-conditioned systems are accurately solvable.",
+  "inputSemantics": "Every JSON numeric input denotes the nearest binary64 value, matching Matrix. Decimal references use Decimal.from_float on those represented inputs.",
+  "algorithmTolerance": 1e-12,
+  "comparison": {
+    "relativeTolerance": 2e-12,
+    "absoluteTolerance": 0,
+    "maximumULPs": 1,
+    "rule": "For each expected scalar e, require a finite actual value and abs(actual-e) <= max(relativeTolerance*abs(e), maximumULPs*ulp(e)), computed without overflow. Do not substitute max(1,abs(e)) or a fixed absolute tolerance. The explicit nonzero/zero requirements also apply."
+  },
+  "eigenvectorChecks": {
+    "storage": "Each column corresponds to the eigenvalue at the same ascending index. Individual vector signs and bases in repeated eigenspaces are unrestricted.",
+    "maximumOrthogonalityError": 2e-12,
+    "maximumNormalizedResidual": 2e-12,
+    "residualDefinition": "For s=max(abs(A_ij))>0, independently check max_ij abs(sum_k((A_ik/s)*V_kj)-(lambda_j/s)*V_ij). Check V^T V against I. For s=0 require zero eigenvalues and an orthonormal basis. Recompute this scaled residual; a small or underflowed reported absolute residual alone does not establish correctness."
+  },
+  "leastSquaresChecks": {
+    "contract": "m>=n and full numerical column rank at the declared relative tolerance; rank-deficient cases must report the specified error.",
+    "residualDefinition": "Exact-fit cases have zero mathematical residual. The nonzero-residual control must satisfy A^T(Ax-b)=0 within binary64 roundoff; use scaling or high-precision reference arithmetic instead of overflowing normal equations in the implementation."
+  },
+  "referenceTools": [
+    {
+      "name": "Python standard-library Decimal",
+      "precision": 100,
+      "purpose": "Only the closed-form 2x2 eigenvalues and exact-rational solution are evaluated; no QR, Jacobi, DSYEV or Axiom implementation is used as the expected-value oracle."
+    }
+  ],
+  "upstreamContracts": [
+    {
+      "routine": "DSYEV",
+      "source": "https://netlib.org/lapack/explore-html/d8/d1c/group__heev_ga8995c47a7578fef733189df3490258ff.html",
+      "notes": "Ascending eigenvalues; column-major overwritten eigenvectors for JOBZ=V; query workspace and honor INFO. Internal scaling does not remove caller validation and residual obligations."
+    },
+    {
+      "routine": "DGEQRF",
+      "source": "https://netlib.org/lapack/explore-html/d0/da1/group__geqrf_gade26961283814bb4e62183d9133d8bf5.html",
+      "notes": "Overwrites column-major A with upper R and reflector storage; TAU contains reflector factors. It does not certify the application numerical-rank threshold."
+    },
+    {
+      "routine": "DORMQR",
+      "source": "https://netlib.org/lapack/explore-html/d7/d50/group__unmqr_ga768bd221f959be1b3d15bd177bb5c1b3.html",
+      "notes": "Use left transpose to form Q^T b from DGEQRF reflectors, preserving leading dimensions and querying its own workspace."
+    },
+    {
+      "routine": "DTRTRS",
+      "source": "https://netlib.org/lapack/explore-html/d4/dc1/group__trtrs_gab0b6a7438a7eb98fe2ab28e6c4d84b21.html",
+      "notes": "Solves upper nonunit R*x=c; INFO only detects exactly zero diagonal entries, so the existing relative numerical-rank check remains necessary."
+    },
+    {
+      "routine": "Apple Accelerate DSYEV",
+      "source": "https://developer.apple.com/documentation/accelerate/dsyev_(_:_:_:_:_:_:_:_:_:)?language=objc",
+      "notes": "The integer ABI and selected Accelerate LAPACK interface must agree. Native compilation and calls on the macOS SDK remain required; a portable reference run does not verify the Apple ABI."
+    }
+  ],
+  "cases": [
+    {
+      "id": "symmetric-huge-condition-one",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              1e+308,
+              1e+307
+            ],
+            [
+              1e+307,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        -1.004987562112089e+308,
+        1.004987562112089e+308
+      ],
+      "referenceEigenvalueDecimal": [
+        "-1.00498756211208903780750696578741707190955663704491421269673028524953591049015046E+308",
+        "1.00498756211208903780750696578741707190955663704491421269673028524953591049015046E+308"
+      ],
+      "condition2": "1",
+      "mathematicalBasis": "For A=[[a,b],[b,-a]], A^2=(a^2+b^2)I. Its eigenvalues are +/-sqrt(a^2+b^2), and both singular values are equal. Overflow in a diagonal difference must not turn this condition-one matrix into diagonal eigenpairs. The reference uses the exact represented binary64 inputs, not ideal decimal powers."
+    },
+    {
+      "id": "symmetric-huge-equal-diagonal",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              1e+308,
+              1e+307
+            ],
+            [
+              1e+307,
+              1e+308
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        9e+307,
+        1.1e+308
+      ],
+      "referenceEigenvalueDecimal": [
+        "9.00000000000000012375957653414809640234896678391854824615610221672740195522387477E+307",
+        "1.10000000000000000958216960546610119457494951515438210212060343639041151257584235E+308"
+      ],
+      "mathematicalBasis": "For A=[[a,b],[b,a]], the eigenvalues are a-b and a+b, with eigenvectors proportional to (1,-1) and (1,1). Either sign of each normalized eigenvector is valid."
+    },
+    {
+      "id": "symmetric-subnormal-condition-one",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              0,
+              1e-322
+            ],
+            [
+              1e-322,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        -1e-322,
+        1e-322
+      ],
+      "inputScaleBinary64Hex": "0x0.0000000000014p-1022",
+      "condition2": "1",
+      "requireNonzeroEigenvalues": true,
+      "mathematicalBasis": "For A=[[0,s],[s,0]] with a nonzero represented subnormal s, the exact eigenvalues are -s and s and the 2-norm condition number is 1. The decimal JSON token 1e-322 is represented as 20 times the least positive binary64 subnormal. An absolute tolerance of 1e-12 would incorrectly accept two zero eigenvalues and is forbidden here."
+    },
+    {
+      "id": "symmetric-zero-control",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        0,
+        0
+      ],
+      "requireExactZeroEigenvalues": true,
+      "mathematicalBasis": "The zero matrix has two exact zero eigenvalues. Any orthonormal basis is a valid eigenbasis; it must remain distinct from the nonzero subnormal case."
+    },
+    {
+      "id": "least-squares-scalar-huge",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308
+            ]
+          ],
+          "rhs": [
+            1e+308
+          ]
+        }
+      },
+      "expectedSolution": [
+        1
+      ],
+      "condition2": "1",
+      "expectedRank": 1,
+      "mathematicalBasis": "The one-by-one equation a*x=a for nonzero a has the exact solution x=1 and condition number 1. A Householder intermediate such as 2a may overflow even though the requested result is exactly representable."
+    },
+    {
+      "id": "least-squares-column-huge",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308
+            ],
+            [
+              1e+308
+            ]
+          ],
+          "rhs": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "expectedSolution": [
+        1
+      ],
+      "condition2": "1",
+      "expectedRank": 1,
+      "mathematicalBasis": "The single nonzero design column has one singular value and therefore condition number 1. Both rows impose x=1 exactly. A and the right side can be scaled independently without changing that solution after scale restoration."
+    },
+    {
+      "id": "least-squares-response-huge",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "rhs": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "expectedSolution": [
+        1e+308
+      ],
+      "condition2": "1",
+      "expectedRank": 1,
+      "mathematicalBasis": "The least-squares coefficient for a column of ones is the mean of the two equal observations, exactly the represented finite value a. Computing the sum 2a directly can overflow, but the coefficient is finite."
+    },
+    {
+      "id": "least-squares-scalar-subnormal",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e-322
+            ]
+          ],
+          "rhs": [
+            1e-322
+          ]
+        }
+      },
+      "expectedSolution": [
+        1
+      ],
+      "condition2": "1",
+      "expectedRank": 1,
+      "inputScaleBinary64Hex": "0x0.0000000000014p-1022",
+      "mathematicalBasis": "The nonzero subnormal one-by-one equation s*x=s has exact solution 1 and condition number 1. Small absolute magnitude is not evidence of rank deficiency."
+    },
+    {
+      "id": "least-squares-true-rank-deficiency",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "rhs": [
+            1,
+            1
+          ]
+        }
+      },
+      "expectedError": "operation_error",
+      "expectedMessageContains": "singular",
+      "expectedRank": 1,
+      "mathematicalBasis": "The two columns are identical, so the design has exact rank 1 rather than full column rank 2. The existing leastSquares contract accepts full-column-rank systems only, so it must reject this case instead of returning an arbitrary minimum-norm choice."
+    },
+    {
+      "id": "least-squares-huge-rank-deficiency",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308,
+              1e+308
+            ],
+            [
+              1e+308,
+              1e+308
+            ]
+          ],
+          "rhs": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "expectedError": "operation_error",
+      "expectedMessageContains": "singular",
+      "expectedRank": 1,
+      "mathematicalBasis": "Scaling every entry of the previous rank-deficient design by a nonzero finite a preserves its exact rank 1. Input scaling must preserve the rank decision and must not turn intermediate overflow into an unrelated non-finite-result failure."
+    },
+    {
+      "id": "least-squares-nonzero-residual-control",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "rhs": [
+            1,
+            2,
+            4
+          ]
+        }
+      },
+      "expectedSolution": [
+        1.3333333333333333,
+        2.3333333333333335
+      ],
+      "referenceSolutionRational": [
+        "4/3",
+        "7/3"
+      ],
+      "referenceResidualRational": [
+        "1/3",
+        "1/3",
+        "-1/3"
+      ],
+      "expectedRank": 2,
+      "mathematicalBasis": "A^T A=[[2,1],[1,2]] and A^T b=[5,6], giving x=[4/3,7/3]. The residual Ax-b=[1/3,1/3,-1/3] is nonzero but A^T(Ax-b)=0. This checks the least-squares contract rather than treating every problem as an exact equation."
+    },
+    {
+      "id": "least-squares-rescale-multiply-overflow",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308
+            ],
+            [
+              5e+307
+            ]
+          ],
+          "rhs": [
+            1.7e+308,
+            1.7e+308
+          ]
+        }
+      },
+      "expectedSolution": [
+        2.04
+      ],
+      "referenceSolutionDecimal": [
+        "2.03999999999999990419966514233345009229208189825523520765657403429357556193786564E+0"
+      ],
+      "condition2": "1",
+      "expectedRank": 1,
+      "mathematicalBasis": "For a one-column design, x=(a1*b1+a2*b2)/(a1^2+a2^2). Decimal100 on the exact represented inputs gives approximately 2.04. The normalized coefficient is 1.2; multiplying it by rhsScale=1.7e308 first overflows, although division by matrixScale=1e308 makes the final coefficient finite. This case tests safe restoration rather than a different solver."
+    },
+    {
+      "id": "least-squares-rescale-ratio-overflow",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              0.5
+            ],
+            [
+              0
+            ]
+          ],
+          "rhs": [
+            1,
+            1e+308
+          ]
+        }
+      },
+      "expectedSolution": [
+        2
+      ],
+      "condition2": "1",
+      "expectedRank": 1,
+      "mathematicalBasis": "Only the first row depends on x, so the unique least-squares minimizer is exactly 2. rhsScale/matrixScale=1e308/0.5 overflows when formed first, while the normalized coefficient is approximately 1e-308 and the final result is finite. The second row contributes an unavoidable residual and may not change the minimizer."
+    },
+    {
+      "id": "least-squares-identity-preserves-separated-magnitudes",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "rhs": [
+            1e+100,
+            1e-300
+          ]
+        }
+      },
+      "expectedSolution": [
+        1e+100,
+        1e-300
+      ],
+      "condition2": "1",
+      "expectedRank": 2,
+      "preservesVerifiedCapability": true,
+      "mathematicalBasis": "For the identity design, the unique solution equals the supplied finite right side component by component. Both 1e100 and 1e-300 are representable. Dividing the entire right side by 1e100 would erase its second component, but the previously working identity case must remain finite rather than being reclassified as unsupported."
+    },
+    {
+      "id": "symmetric-diagonal-preserves-separated-magnitudes",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              1e+308,
+              0
+            ],
+            [
+              0,
+              1e-308
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        1e-308,
+        1e+308
+      ],
+      "requireNonzeroEigenvalues": true,
+      "preservesVerifiedCapability": true,
+      "mathematicalBasis": "The eigenvalues of a diagonal matrix are its exact represented diagonal entries and both are finite and nonzero. This previously working case must preserve the small eigenvalue and an orthonormal permuted coordinate basis, even though a single global normalization would erase it and the condition number exceeds binary64 range."
+    },
+    {
+      "id": "symmetric-explicit-one-iteration-budget",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [[2, 1], [1, 2]],
+          "maxIterations": 1
+        }
+      },
+      "expectedEigenvalues": [1, 3],
+      "expectedIterations": 1,
+      "expectedMethodContains": "Jacobi",
+      "mathematicalBasis": "The eigenvalues are 2-1 and 2+1, with eigenvectors proportional to (1,-1) and (1,1). A single Jacobi rotation diagonalizes this two-by-two symmetric matrix. An explicitly supplied one-iteration budget must pass through CLI and MCP to the bounded solver, report one actual rotation and check convergence after that last permitted rotation. It must not be silently replaced by the native default that exposes no iteration count."
+    }
+  ]
+}

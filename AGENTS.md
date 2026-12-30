@@ -26,6 +26,12 @@ Silicon Mac with Xcode 27 to build an actual app bundle and launch it. The Codex
 Run action points at that script. `./script/make_distribution.sh` builds real
 DMG/ZIP artifacts and their checksums. A Linux/source check is not a Mac build or
 physical acceptance result. CI launch proves only that a process launches.
+Use `python3 script/test_precision_reference.py` and
+`python3 script/test_linear_algebra_reference.py` for the fixed independent
+mathematical cases through the actual CLI and MCP. After native packaging, run
+`python3 script/test_native_bundle.py dist/Axiom.app` to verify relocated helpers
+and bundled library paths. Preserve its actual result; portable assertion checks
+are not a replacement for executing the relocated app on macOS.
 
 ## Native and offline requirements
 

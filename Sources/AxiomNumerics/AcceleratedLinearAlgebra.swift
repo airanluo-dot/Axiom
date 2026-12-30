@@ -13,6 +13,76 @@ public struct ComplexScalar: Codable, Equatable, Sendable {
     public static func * (a: Self, b: Self) -> Self { Self(real: a.real * b.real - a.imaginary * b.imaginary, imaginary: a.real * b.imaginary + a.imaginary * b.real) }
     public static func * (a: Self, b: Double) -> Self { Self(real: a.real * b, imaginary: a.imaginary * b) }
 }
+
+#if canImport(Accelerate)
+extension Matrix {
+    /// Inputs are globally normalized by the caller; R remains in those units.
+    /// DGEQRF does not establish rank, so Axiom's relative diagonal threshold
+    /// is checked before DTRTRS is allowed to report a full-rank solution.
+    static func acceleratedQR(_ normalized: [[Double]], response: [Double], tolerance: Double) throws -> (solution: [Double], upper: [[Double]], method: String) {
+        let rows = normalized.count, columns = normalized[0].count
+        guard rows <= Int(Int32.max), columns <= Int(Int32.max) else { throw NumericsError.invalidArgument("Matrix exceeds LAPACK index limits.") }
+        var m = __CLPK_integer(rows), n = __CLPK_integer(columns), lda = __CLPK_integer(rows), ldb = __CLPK_integer(rows)
+        var nrhs: __CLPK_integer = 1, info: __CLPK_integer = 0, queryLength: __CLPK_integer = -1
+        let columnMajor = (0..<columns).flatMap { column in normalized.map { $0[column] } }
+        var a = columnMajor, b = response, tau = Array(repeating: 0.0, count: columns), query = [0.0]
+        try Task.checkCancellation()
+        dgeqrf_(&m, &n, &a, &lda, &tau, &query, &queryLength, &info)
+        var workLength = try nativeWorkspaceLength(query[0], info: info, operation: "DGEQRF")
+        var work = Array(repeating: 0.0, count: Int(workLength))
+        a = columnMajor
+        dgeqrf_(&m, &n, &a, &lda, &tau, &work, &workLength, &info)
+        guard info == 0 else { throw NumericsError.notConverged("LAPACK QR factorization failed (info=\(info)).") }
+        try Task.checkCancellation()
+        guard a.allSatisfy(\.isFinite), tau.allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
+        for i in 0..<columns where abs(a[i * rows + i]) <= tolerance { throw NumericsError.singularMatrix }
+
+        var side: Int8 = 76, transpose: Int8 = 84
+        dormqr_(&side, &transpose, &m, &nrhs, &n, &a, &lda, &tau, &b, &ldb, &query, &queryLength, &info)
+        workLength = try nativeWorkspaceLength(query[0], info: info, operation: "DORMQR")
+        work = Array(repeating: 0.0, count: Int(workLength))
+        b = response
+        dormqr_(&side, &transpose, &m, &nrhs, &n, &a, &lda, &tau, &b, &ldb, &work, &workLength, &info)
+        guard info == 0 else { throw NumericsError.notConverged("LAPACK QR response projection failed (info=\(info)).") }
+        try Task.checkCancellation()
+        var upperTriangle: Int8 = 85, noTranspose: Int8 = 78, nonunitDiagonal: Int8 = 78
+        dtrtrs_(&upperTriangle, &noTranspose, &nonunitDiagonal, &n, &nrhs, &a, &lda, &b, &ldb, &info)
+        if info > 0 { throw NumericsError.singularMatrix }
+        guard info == 0 else { throw NumericsError.notConverged("LAPACK triangular solve failed (info=\(info)).") }
+        try Task.checkCancellation()
+        let solution = Array(b.prefix(columns))
+        guard solution.allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
+        let upper = (0..<columns).map { i in (0..<columns).map { j in j < i ? 0 : a[j * rows + i] } }
+        return (solution, upper, "Apple Accelerate LAPACK DGEQRF/DORMQR/DTRTRS; scaled input")
+    }
+
+    static func acceleratedSymmetricEigen(_ normalized: [[Double]]) throws -> (values: [Double], vectors: [[Double]]) {
+        let count = normalized.count
+        guard count <= Int(Int32.max) else { throw NumericsError.invalidArgument("Matrix exceeds LAPACK index limits.") }
+        var n = __CLPK_integer(count), lda = __CLPK_integer(count), info: __CLPK_integer = 0
+        var job: Int8 = 86, upperTriangle: Int8 = 85, queryLength: __CLPK_integer = -1
+        let columnMajor = (0..<count).flatMap { column in normalized.map { $0[column] } }
+        var a = columnMajor, values = Array(repeating: 0.0, count: count), query = [0.0]
+        try Task.checkCancellation()
+        dsyev_(&job, &upperTriangle, &n, &a, &lda, &values, &query, &queryLength, &info)
+        var workLength = try nativeWorkspaceLength(query[0], info: info, operation: "DSYEV")
+        var work = Array(repeating: 0.0, count: Int(workLength))
+        a = columnMajor
+        dsyev_(&job, &upperTriangle, &n, &a, &lda, &values, &work, &workLength, &info)
+        guard info == 0 else { throw NumericsError.notConverged("LAPACK symmetric eigenvalue iteration failed (info=\(info)); partial eigenpairs are not returned.") }
+        try Task.checkCancellation()
+        guard a.allSatisfy(\.isFinite), values.allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
+        return (values, (0..<count).map { row in (0..<count).map { a[$0 * count + row] } })
+    }
+}
+
+private func nativeWorkspaceLength(_ value: Double, info: __CLPK_integer, operation: String) throws -> __CLPK_integer {
+    guard info == 0, value.isFinite, value >= 1, value < Double(Int32.max) else {
+        throw NumericsError.notConverged("LAPACK \(operation) workspace query failed (info=\(info)).")
+    }
+    return __CLPK_integer(ceil(value))
+}
+#endif
 public struct GeneralEigenDecomposition: Codable, Sendable {
     public let eigenvalues: [ComplexScalar]
     /// Row-major matrix; each column is a right eigenvector for the corresponding eigenvalue.

@@ -100,6 +100,9 @@ public extension Statistics {
                 inverseR[i][column] = value / qr.upper[i][i]
             }
         }
+        // QR keeps a separately scaled triangular factor. Restore its inverse
+        // to the normalized design's original units before computing errors.
+        inverseR = inverseR.map { $0.map { $0 / qr.upperScale } }
         var predicted: [Double] = [], residuals: [Double] = [], normalizedResidualNorm = 0.0
         for i in 0..<n {
             if i % 1024 == 0 { try Task.checkCancellation() }
@@ -139,7 +142,7 @@ public extension Statistics {
         let residualError = sigmaNormalized.map { $0 * responseScale }
         let fit = RegressionResult(coefficients: coefficients, predicted: predicted, residuals: residuals,
             sumSquaredErrors: squaredError, rSquared: rSquared, residualStandardError: residualError,
-            iterations: 1, converged: true, method: "Centered and column-scaled Householder QR ordinary least squares")
+            iterations: 1, converged: true, method: "Centered and column-scaled Householder QR ordinary least squares; \(qr.method)")
         var notes = assumptions
         if intercept == nil { notes.append("No constant design column: R squared uses the uncentered response after the known offset.") }
         if df > 0, !uncertaintyResolved { notes.append("Residual variation is at or below this binary64 QR calculation's resolution; coefficient standard errors and t inference are unresolved.") }

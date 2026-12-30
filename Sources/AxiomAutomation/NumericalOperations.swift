@@ -18,7 +18,9 @@ extension AutomationService {
         case "solve": return try .from(m.solve(a.numbers("rhs"), tolerance: tolerance))
         case "nullspace": return try .from(m.nullspace(tolerance: tolerance))
         case "eigen": return try .from(m.eigendecomposition(tolerance: tolerance))
-        case "eigenSymmetric": return try .from(m.eigendecompositionSymmetric(tolerance: tolerance))
+        case "eigenSymmetric":
+            let iterations = a["maxIterations"] == nil ? nil : try a.integer("maxIterations", range: 1...100_000)
+            return try .from(m.eigendecompositionSymmetric(tolerance: tolerance, maxIterations: iterations))
         case "svd": return try .from(m.singularValueDecomposition())
         case "pseudoinverse": return try .from(m.pseudoinverse(tolerance: tolerance))
         case "leastSquares": return try .from(m.leastSquares(a.numbers("rhs"), tolerance: tolerance))

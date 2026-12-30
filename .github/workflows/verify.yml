@@ -2,9 +2,9 @@ name: Verify native Axiom
 on:
   push:
     branches: [main]
-    paths-ignore: ['Docs/**', '**.md']
+    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**']
   pull_request:
-    paths-ignore: ['Docs/**', '**.md']
+    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +41,7 @@ jobs:
         run: |
           python3 script/test_interfaces.py
           python3 script/test_precision_reference.py
+          python3 script/test_linear_algebra_reference.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
@@ -49,6 +50,7 @@ jobs:
             artifacts/portable-tests.xml
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/precision/BoundaryReferenceResults.json
+            artifacts/linear-algebra/ScalingReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
@@ -87,14 +89,19 @@ jobs:
         run: |
           python3 script/test_interfaces.py
           python3 script/test_precision_reference.py
+          python3 script/test_linear_algebra_reference.py
       - name: Build actual Apple Silicon distribution
         id: distribution
         # Continue collecting real build evidence when an OS integration test
         # fails. The job stays failed; these are unreleased CI artifacts only.
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: ./script/make_distribution.sh
-      - name: Launch app process
+      - name: Verify relocated native helpers
+        id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
+      - name: Launch app process
+        if: ${{ !cancelled() && steps.relocation.outcome == 'success' }}
         run: |
           open -n dist/Axiom.app
           sleep 3
@@ -108,14 +115,16 @@ jobs:
             artifacts/native-tests.xml
             artifacts/recognition/
             artifacts/rendering/
+            artifacts/native-bundle/
             artifacts/precision/BoundaryReferenceResults.json
+            artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
           retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
-        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' && steps.relocation.outcome == 'success' }}
         with:
           name: Axiom-unreleased-${{ github.sha }}
           path: |

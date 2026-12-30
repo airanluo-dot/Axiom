@@ -3,25 +3,25 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **43**, exclusively sourced from
+- Existing branch: `main`; numeric build: **44**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 43**,
-  `f6758c8734336124905c85d224525f78c988925f` on `main`.
-  [CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484):
-  portable job `163534744243` passed, including all 631 XCTest, 49 Swift Testing,
-  original executable checks and 40/40 independent precision cases on both CLI
-  and MCP. Native job `163537119635` is queued; no native result is claimed.
-  Resolve current source with `git log -1 --format=%H -- Sources`.
-  Parent / preceding mathematical implementation: Build 42
-  `fb7c5be73549d0eba8bec3501849e21e3fd0a34e`.
-  [Build 42 CI 52828171458](https://github.com/airanluo-dot/Axiom/actions/runs/52828171458)
-  passed 631 XCTest, 49 Swift Testing and the original executable interfaces,
-  then failed to collect Git metadata in the new precision evidence script
-  because the container UID differed from the checkout owner. Native was skipped.
-  [Build 41 CI 52825307412](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412)
-  passed portable checks; its native dependency download timed out before Swift
-  compilation. See the exact platform/log record in `Verification-2026-12-31.md`.
+- Current implementation: **Build 44**, the source checkpoint containing this
+  record. Resolve its exact commit with `git log -1 --format=%H -- Sources`.
+  Parent evidence checkpoint: `a43b0b5b8bca871c58bc3ce199b4ee5dc13127c3`.
+  Preceding implementation: Build 43
+  `f6758c8734336124905c85d224525f78c988925f`.
+  [Build 43 CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484):
+  portable job `163534744243` passed 631 XCTest, 49 Swift Testing, original
+  executable checks and all 40 precision cases through CLI/MCP. Native job
+  `163537119635` passed locked dependency compilation/ABI verification; the native
+  test step failed, the actual CLI/MCP step passed, and distribution compilation
+  is still running. The full job log is needed to classify the test failure.
+- Prior Build 42 is `fb7c5be73549d0eba8bec3501849e21e3fd0a34e`; its CI math
+  passed but the precision receipt initially hit container ownership checks.
+  Build 41 `51a4b30bfd8ae28340aba49ecb0d801c6aaef297` passed portable CI, but
+  native downloads timed out. Both actual failures and subsequent corrections
+  remain in `Verification-2026-12-31.md`.
 - The implementation checkpoint containing this file adds the native dependency
   integration and repairs below. Resolve current source with
   `git log -1 --format='%H %s'` and the latest implementation revision with
@@ -61,7 +61,7 @@ Build 42 adds propagated real intervals for high precision and an explicit
 validated zero-exponent identity before SymEngine polynomial powers. See the
 correctness checkpoint below.
 
-Actual local tests: **631 XCTest + 49 Swift Testing cases passed** on Linux
+Actual Build 44 local tests: **638 XCTest + 49 Swift Testing cases passed** on Linux
 Swift 6.2. Actual CLI/MCP transport passed. Independent ABI references: **629
 integer, 15 MPFR, 6 SymEngine and 8 interval checks passed**. GMP upstream: **177 pass / 1 skip**;
 MPFR: **198 pass**. SymEngine full upstream tests were not run. SwiftMath's **39
@@ -121,26 +121,45 @@ trusted path for its read-only Git metadata commands. It does not edit global
 Git configuration or weaken trust for other directories. The source fingerprint,
 fixture hash and exact result checks remain mandatory.
 
-## Next numerical correctness work
+## Build 44 linear algebra and deployment checkpoint
 
-Independent actual CLI review found two remaining scale defects in the existing
-linear algebra implementation: symmetric eigenvalues for
-`[[1e308,1e307],[1e307,-1e308]]` were returned as ±1e308 instead of approximately
-±1.004987562112089e308, and the subnormal off-diagonal matrix
-`[[0,1e-322],[1e-322,0]]` incorrectly returned zero eigenvalues. Well-conditioned
-least squares `[[1e308]]` with RHS `[1e308]` also failed through an overflowing
-intermediate even though its solution is one. These are open at this checkpoint.
+The actual symmetric-eigen/least-squares scale failures from Build 42 are
+preserved in `Evidence/LinearAlgebraScalingBefore.json`. The repair adds bounded
+matrix/response scales, stable binary exponent restoration, dimensionless
+residual checks, preserved numerical-rank semantics and original-unit regression
+uncertainty. Existing valid diagonal/mixed-response cases remain finite.
 
-The next source work is bounded to scaled symmetric eigendecomposition and
-Householder QR/least squares, applicable Apple LAPACK calls, rank/residual
-contracts and independent reference cases. Do not mark this work complete until
-its actual tests and shared executable results have been obtained. Also add an
-actual moved-bundle native helper check, preserving its distinction from physical
-UI acceptance.
+macOS non-diagonal symmetric problems now call Apple `DSYEV` by default;
+full-rank QR uses `DGEQRF`, `DORMQR` and `DTRTRS`. Explicit `maxIterations` retains
+bounded Jacobi through UI/shared API/CLI/MCP. DSYEV does not invent an iteration
+count; exact diagonal operations report their actual zero rotations. Portable
+paths retain the original algorithms with the scaling corrections. See
+`LinearAlgebraTechnology.md` and the updated `AgentAPI.md`.
+
+Actual Linux verification: **90 targeted tests**, then **638 XCTest + 49 Swift
+Testing cases**, original CLI/MCP checks, **16/16 independent matrix cases through
+each CLI and MCP**, and the existing **40/40 precision cases through each** all
+passed. Independent Decimal100 checks recompute eigenvector orthogonality,
+scaled residuals and least-squares stationarity; tiny eigenvalues cannot pass
+as false zeros. Full reference responses, binary hashes and the source
+fingerprint are in `Evidence/LinearAlgebra-Build44-ReferenceResults.json`.
+The new Apple paths remain pending actual native execution.
+
+`test_native_bundle.py` now copies a real packaged app outside the checkout and
+checks actual native helper calculations, signatures, architecture and library
+paths. It is wired into verification and publishing; its receipt is uploaded
+and an unpassed relocation check prevents the unreleased package upload. Only
+its portable mathematical assertions and syntax have been verified so far;
+**macOS relocation has not run yet**. See `NativeBundleVerification.md`.
+
+CI now reruns for `Docs/ValidationCases/**` changes, while ordinary documentation
+checkpoints remain excluded. The fixtures are also included in the source
+fingerprint. No reference-value change can be silently treated as a docs-only
+update by the new workflow.
 
 ## Native/remaining blockers
 
-- Run and inspect the Build 43 ARM64/macOS 27 workflow. Syntax-only parsing is
+- Finish inspecting Build 43 and run Build 44 ARM64/macOS 27 CI. Syntax-only parsing is
   not SDK type-checking, linking, resource loading or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
   architectures, SwiftMath bundles, moved-app execution and real signing state.
@@ -151,6 +170,9 @@ UI acceptance.
   direct native Tesseract probe preserved all 60 runs: 30 ordinary printed-text
   cases were exact; 30 mathematical-image cases retained substantial errors.
   The reproducible archive is `Evidence/OCR-PrintedFallback-2026-12-31.tar.gz`.
+- `KnownLimits.md` records the real remaining reducible-cubic exact-root gap.
+  General coupled binary64 matrices also retain documented working-range limits;
+  the solver does not silently erase unresolved nonzero data.
 - All original coverage gaps remain. Continue source/test/evidence review per
   row; do not remove pending features or mark unsupported methods complete.
 - Physical macOS 27: Chinese IME, keyboard/trackpad, VoiceOver, document conflicts,
@@ -173,6 +195,7 @@ python3 script/test_native_math.py
 swift test --jobs 2 --parallel --xunit-output artifacts/tests.xml
 python3 script/test_interfaces.py
 python3 script/test_precision_reference.py
+python3 script/test_linear_algebra_reference.py
 ```
 
 `build_native_math.py` accepts `--source-cache PATH` for already obtained locked

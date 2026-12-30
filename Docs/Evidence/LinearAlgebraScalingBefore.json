@@ -1,0 +1,162 @@
+{
+  "sourceCommit": "fb7c5be73549d0eba8bec3501849e21e3fd0a34e",
+  "binarySHA256": "130003c2a0f689e99a90488287c11f0fe6c588ce9ae1c5c040c62cdba3f7abce",
+  "reference": "Exact scalar identities and symmetric 2x2 characteristic polynomial; Python Decimal 100 digits for sqrt(a^2+b^2)",
+  "results": [
+    {
+      "name": "qr-scalar-large",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308
+            ]
+          ],
+          "rhs": [
+            1e+308
+          ]
+        }
+      },
+      "expected": [
+        1.0
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}"
+    },
+    {
+      "name": "qr-column-large",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308
+            ],
+            [
+              1e+308
+            ]
+          ],
+          "rhs": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "expected": [
+        1.0
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}"
+    },
+    {
+      "name": "qr-response-large",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "rhs": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "expected": [
+        1e+308
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}"
+    },
+    {
+      "name": "symmetric-large",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              1e+308,
+              1e+307
+            ],
+            [
+              1e+307,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "expected": [
+        -1.004987562112089e+308,
+        1.004987562112089e+308
+      ],
+      "exitCode": 0,
+      "stdout": "{\"eigenvalues\":[-1e+308,1e+308],\"eigenvectors\":{\"values\":[[0,1],[1,0]]},\"iterations\":1,\"maximumResidual\":1e+307}",
+      "stderr": ""
+    },
+    {
+      "name": "symmetric-large-equal-diagonal",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              1e+308,
+              1e+307
+            ],
+            [
+              1e+307,
+              1e+308
+            ]
+          ]
+        }
+      },
+      "expected": [
+        9e+307,
+        1.1e+308
+      ],
+      "exitCode": 0,
+      "stdout": "{\"eigenvalues\":[9e+307,1.1e+308],\"eigenvectors\":{\"values\":[[0.7071067811865475,0.7071067811865475],[-0.7071067811865475,0.7071067811865475]]},\"iterations\":1,\"maximumResidual\":0}",
+      "stderr": ""
+    },
+    {
+      "name": "symmetric-subnormal",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              0.0,
+              1e-322
+            ],
+            [
+              1e-322,
+              0.0
+            ]
+          ]
+        }
+      },
+      "expected": [
+        -1e-322,
+        1e-322
+      ],
+      "exitCode": 0,
+      "stdout": "{\"eigenvalues\":[0,0],\"eigenvectors\":{\"values\":[[1,0],[0,1]]},\"iterations\":0,\"maximumResidual\":1e-322}",
+      "stderr": ""
+    }
+  ]
+}

@@ -22,6 +22,12 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   SymEngine zero-exponent loop at the validated native adapter boundary.
 - Added checksum-locked official native-library mirrors and actual source URL
   receipts; corrected read-only evidence collection in container-owned checkouts.
+- Repaired symmetric eigensystem and least-squares scaling at extreme finite
+  magnitudes while preserving previously valid diagonal cases, numerical rank
+  and regression uncertainty. Added native DSYEV/QR paths and independent
+  executable references; native execution remains pending.
+- Added actual relocated-bundle verification and CI coverage for mathematical
+  reference fixture changes.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

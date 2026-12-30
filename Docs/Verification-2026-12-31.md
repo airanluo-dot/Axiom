@@ -1,8 +1,38 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
+## Build 44 mathematical and deployment verification
+
+Source checkpoint: Build 44, parent evidence revision
+`a43b0b5b8bca871c58bc3ce199b4ee5dc13127c3`; resolve the exact implementation
+revision using `git log -1 --format=%H -- Sources`.
+
+| Check | Actual result |
+| --- | --- |
+| Matrix/numerical/automation targeted suite | 90 tests passed |
+| Full shared Swift suite | 638 XCTest, 0 failures/errors; 49 Swift Testing passed |
+| Original actual CLI/MCP checks | Passed |
+| Independent linear algebra references | 16/16 CLI and 16/16 MCP passed, including independent Decimal100 residual/orthogonality/stationarity checks |
+| Independent high-precision references | 40/40 CLI and 40/40 MCP passed again |
+| Native bundle verifier | Python syntax and real portable request assertions passed; macOS relocation not executed yet |
+| New DSYEV/QR native branch | Implemented; pending actual macOS compilation and calls |
+
+The original scale failures remain in
+`Evidence/LinearAlgebraScalingBefore.json`; full fixed outputs, input fixtures,
+binary hashes and tested source fingerprint are retained in
+`Evidence/LinearAlgebra-Build44-ReferenceResults.json`. Valid previously working
+mixed-magnitude diagonal cases remain valid. The fixed mathematical expectations
+were not changed to accept a new unsupported result.
+
+The native bundle check is now part of CI and the release workflow. It must
+execute a real copied app on ARM64 before relocation is described as passed.
+`KnownLimits.md` records the observed higher-degree exact-root limitation found
+while validating its requests. No fabricated result replaced that incomplete
+solver result. The mathematical shared-suite successes here do not close those
+remaining product requirements or physical Mac acceptance.
+
 ## Build 43 environment correction
 
-Implementation `f6758c8734336124905c85d224525f78c988925f`: [CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484), portable job `163534744243`, completed successfully. Its log records 631 XCTest, 49 Swift Testing, original executable checks, and all 40 independent precision cases through CLI and MCP. Native job `163537119635` is queued.
+Implementation `f6758c8734336124905c85d224525f78c988925f`: [CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484), portable job `163534744243`, completed successfully. Its log records 631 XCTest, 49 Swift Testing, original executable checks, and all 40 independent precision cases through CLI and MCP. Native job `163537119635` has passed the locked dependency build/ABI and actual CLI/MCP steps. Its native test step failed and distribution compilation is still running; the completed log is required before classifying the failure.
 
 Build 42 CI (`52828171458`, portable job `163530784513`) passed all 631 XCTest,
 49 Swift Testing and original executable-interface checks. The newly added

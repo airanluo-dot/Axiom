@@ -130,6 +130,11 @@ Formula layout is handled separately in [FormulaTechnology.md](FormulaTechnology
 These math dependencies do not introduce a UI framework, a Python runtime or an
 external process into the installed engine.
 
+The follow-up [linear algebra audit](LinearAlgebraTechnology.md) records actual
+large/subnormal-scale failures, the scoped DSYEV/QR integration and retained
+portable implementations. Its new Apple paths have their own native validation
+gate; the earlier DGEEV/DGESVD results do not stand in for those new calls.
+
 ## Reproducible build
 
 Requirements on Linux: C/C++ compiler, `make`, `m4`, `cmake`, `curl`, `tar`,
