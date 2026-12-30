@@ -58,8 +58,30 @@ extension MathEngine {
                 default: throw MathError.unsupported("A relation is not a differentiable scalar expression")
                 }
             case .call(let name, let arguments):
-                for (index, argument) in arguments.enumerated() { try visit(argument, path: path + [index]) }
-                rule = "chain-\(name)"; english = "Apply the verified derivative rule for \(name), then multiply by the derivative of its inner expression."; chinese = "使用 \(name) 的已实现求导规则，再乘以内层表达式的导数。"
+                if name == "onDomain", arguments.count == 2 {
+                    try visit(arguments[1], path: path + [1])
+                    rule = "retained-domain"
+                    english = "Differentiate the value while retaining the source domain. Known excluded boundaries remain excluded."
+                    chinese = "对结果求导，同时保留原式的定义域；已知不可导或尚未证明可导的边界继续排除。"
+                } else if name == "builtin", let first = arguments.first, case .symbol(let standardName) = first {
+                    for (index, argument) in arguments.dropFirst().enumerated() { try visit(argument, path: path + [index + 1]) }
+                    rule = "builtin-\(standardName)"
+                    english = "Use the standard mathematical meaning of \(standardName), independently of a same-named document definition."
+                    chinese = "使用 \(standardName) 的标准数学含义，不受文档中同名自定义函数或常数的影响。"
+                } else {
+                    for (index, argument) in arguments.enumerated() { try visit(argument, path: path + [index]) }
+                    if userFunctions[name] == nil, nativeFunctions[name] == nil, primeReference(name) != nil {
+                        rule = "prime-chain"
+                        english = "Prime notation names a symbolic function derivative. Differentiate that verified expression and apply the chain rule to the supplied input."
+                        chinese = "撇号表示函数的符号导数。对该已计算的导函数继续求导，并对传入的自变量使用链式法则。"
+                    } else if userFunctions[name] == nil, nativeFunctions[name] == nil, ["floor", "ceil", "trunc", "round", "sign", "sgn"].contains(name.lowercased()) {
+                        rule = "piecewise-constant"
+                        english = "The derivative is zero away from jumps when the inner expression is differentiable. Jump points and unverified inner boundaries remain excluded."
+                        chinese = "在避开跳跃点且内层表达式可导的区间内，导数为零；跳跃点及尚未证明可导的内层边界继续排除。"
+                    } else {
+                        rule = "chain-\(name)"; english = "Apply the verified derivative rule for \(name), then multiply by the derivative of its inner expression."; chinese = "使用 \(name) 的已实现求导规则，再乘以内层表达式的导数。"
+                    }
+                }
             case .list(let values):
                 for (index, value) in values.enumerated() { try visit(value, path: path + [index]) }
                 rule = "list"; english = "Differentiate each list entry independently."; chinese = "分别对列表中的每一项求导。"

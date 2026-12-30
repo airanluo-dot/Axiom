@@ -12,7 +12,9 @@ final class StatisticalSummaryInputTests: XCTestCase {
         let summary = try run(["op": .string("ttest"), "summary": .object(["count": .number(5), "mean": .number(3), "sd": .number(sqrt(2.5))]), "null": .number(2), "confidence": .number(0.9), "alternative": .string("less")])
         XCTAssertEqual(summary.statistic, raw.statistic, accuracy: 1e-13)
         XCTAssertEqual(summary.pValue, raw.pValue, accuracy: 1e-13)
-        XCTAssertEqual(try XCTUnwrap(summary.confidenceInterval).lower, XCTUnwrap(raw.confidenceInterval).lower, accuracy: 1e-13)
+        let summaryInterval = try XCTUnwrap(summary.confidenceInterval)
+        let rawInterval = try XCTUnwrap(raw.confidenceInterval)
+        XCTAssertEqual(summaryInterval.lower, rawInterval.lower, accuracy: 1e-13)
         XCTAssertEqual(summary.degreesOfFreedom, 4)
     }
     func testMixedInputsAndKnownSigmaRetainTheirStatisticalMeaning() throws {

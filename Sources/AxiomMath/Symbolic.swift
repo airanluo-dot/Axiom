@@ -17,6 +17,7 @@ extension MathEngine {
     public func derivative(_ expression: MathExpression, variable rawVariable: String = "x") throws -> MathExpression {
         try Task.checkCancellation()
         let variable = Self.canonicalIdentifier(rawVariable)
+        try validateSymbolicFunctionGraph(expression)
         var remaining = 20_000
         return try simplify(differentiate(expression, variable: variable, remaining: &remaining))
     }
@@ -45,6 +46,9 @@ extension MathEngine {
         case .unary(let op, let value): return .unary(op, substitute(value, bindings: bindings))
         case .binary(let op, let a, let b): return .binary(op, substitute(a, bindings: bindings), substitute(b, bindings: bindings))
         case .call(let name, let arguments):
+            if name == "builtin", let first = arguments.first {
+                return .call(name, [first] + arguments.dropFirst().map { substitute($0, bindings: bindings) })
+            }
             if name == "member", arguments.count >= 2 {
                 let values = [substitute(arguments[0], bindings: bindings), arguments[1]] + arguments.dropFirst(2).map { substitute($0, bindings: bindings) }
                 return .call(name, values)
@@ -89,19 +93,20 @@ extension MathEngine {
             }
             if op == "+" { if b.isZero { return a }; if a.isZero { return b }; if a == b { return .binary("*", .number(2), a) } }
             if op == "-" {
-                if b.isZero { return a }; if a.isZero { return .unary("-", b) }; if a == b && a.isEverywhereDefined { return .number(0) }
-                if case .binary(let inner, let first, let second) = b, first == a, a.isEverywhereDefined {
+                if b.isZero { return a }; if a.isZero { return .unary("-", b) }; if a == b && canDiscardDefinedExpression(a) { return .number(0) }
+                if case .binary(let inner, let first, let second) = b, first == a, canDiscardDefinedExpression(a) {
                     if inner == "+" { return .unary("-", second) }; if inner == "-" { return second }
                 }
-                if case .binary(let inner, let first, let second) = a, first == b, b.isEverywhereDefined {
+                if case .binary(let inner, let first, let second) = a, first == b, canDiscardDefinedExpression(b) {
                     if inner == "+" { return second }; if inner == "-" { return .unary("-", second) }
                 }
             }
             if op == "+", case .binary("^", .call(let f, let u), .number(2)) = a, case .binary("^", .call(let g, let v), .number(2)) = b,
-               Set([f, g]) == Set(["sin", "cos"]), u == v, u.count == 1, u[0].isEverywhereDefined { return .number(1) }
+               Set([f, g]) == Set(["sin", "cos"]), userFunctions["sin"] == nil, userFunctions["cos"] == nil,
+               nativeFunctions["sin"] == nil, nativeFunctions["cos"] == nil, u == v, u.count == 1, canDiscardDefinedExpression(u[0]) { return .number(1) }
             if op == "*" {
                 if a.isOne { return b }; if b.isOne { return a }
-                if a.isZero && b.isEverywhereDefined || b.isZero && a.isEverywhereDefined { return .number(0) }
+                if a.isZero && canDiscardDefinedExpression(b) || b.isZero && canDiscardDefinedExpression(a) { return .number(0) }
                 if a == .number(-1) { return .unary("-", b) }; if b == .number(-1) { return .unary("-", a) }
             }
             if op == "/", b.isOne { return a }
@@ -110,17 +115,21 @@ extension MathEngine {
             return .binary(op, a, b)
         case .call(let name, let arguments):
             let values = try arguments.map { try simplifyNode($0, remaining: &remaining) }
-            if values == [.number(0)] {
+            let standardFunction = userFunctions[name] == nil && nativeFunctions[name] == nil
+            if standardFunction, values == [.number(0)] {
                 if ["sin", "tan", "sinh", "tanh", "asin", "arcsin", "atan", "arctan", "asinh", "arcsinh"].contains(name) { return .number(0) }
                 if ["cos", "cosh", "exp"].contains(name) { return .number(1) }
             }
-            if values == [.number(1)], ["ln", "log", "log10", "log2"].contains(name) { return .number(0) }
-            if values.allSatisfy({ if case .number = $0 { return true }; return false }), ["abs", "sign", "floor", "ceil", "factorial", "gcd", "lcm", "nCr", "nPr"].contains(name), case .exact(let value) = try evaluate(.call(name, values)) { return .number(value) }
+            if standardFunction, values == [.number(1)], ["ln", "log", "log10", "log2"].contains(name) { return .number(0) }
+            if standardFunction, values.allSatisfy({ if case .number = $0 { return true }; return false }), ["abs", "sign", "floor", "ceil", "factorial", "gcd", "lcm", "nCr", "nPr"].contains(name), case .exact(let value) = try evaluate(.call(name, values)) { return .number(value) }
             return .call(name, values)
         case .list(let values): return .list(try values.map { try simplifyNode($0, remaining: &remaining) })
         case .piecewise(let branches, let otherwise):
             return .piecewise(try branches.map { (try simplifyNode($0.condition, remaining: &remaining), try simplifyNode($0.value, remaining: &remaining)) }, otherwise: try otherwise.map { try simplifyNode($0, remaining: &remaining) })
         }
+    }
+    private func canDiscardDefinedExpression(_ expression: MathExpression) -> Bool {
+        expression.isEverywhereDefined && !expression.functionCalls.contains { userFunctions[$0] != nil || nativeFunctions[$0] != nil }
     }
     private func expandNode(_ expression: MathExpression, remaining: inout Int) throws -> MathExpression {
         if remaining & 255 == 0 { try Task.checkCancellation() }
@@ -151,6 +160,7 @@ extension MathEngine {
         remaining -= 1; guard remaining > 0 else { throw MathError.resourceLimit("Differentiation exceeds 20000 nodes") }
         let zero = MathExpression.number(0), one = MathExpression.number(1), two = MathExpression.number(2)
         func d(_ value: MathExpression, _ budget: inout Int) throws -> MathExpression { try differentiate(value, variable: variable, remaining: &budget) }
+        func intrinsic(_ name: String, _ arguments: [MathExpression]) -> MathExpression { symbolicBuiltin(name, arguments) }
         switch expression {
         case .number, .real: return zero
         case .symbol(let name): return Self.canonicalIdentifier(name) == variable ? one : zero
@@ -167,96 +177,121 @@ extension MathEngine {
                 if b == one { return da }
                 if b == zero { return .piecewise([(.binary("!=", a, zero), zero)], otherwise: nil) }
                 if !b.symbols.contains(variable) { return .binary("*", .binary("*", b, .binary("^", a, .binary("-", b, one))), da) }
-                return .binary("*", expression, .binary("+", .binary("*", db, .call("ln", [a])), .binary("/", .binary("*", b, da), a)))
+                return .binary("*", expression, .binary("+", .binary("*", db, intrinsic("ln", [a])), .binary("/", .binary("*", b, da), a)))
             default: throw MathError.unsupported("Cannot differentiate relation \(op)")
             }
-        case .call(let originalName, let arguments):
-            if let function = userFunctions[originalName] {
+        case .call(let rawName, let rawArguments):
+            var originalName = Self.canonicalIdentifier(rawName), arguments = rawArguments
+            let builtinOnly = originalName == "builtin"
+            if builtinOnly {
+                guard let first = arguments.first, case .symbol(let name) = first else { throw MathError.domain("builtin requires a function name") }
+                originalName = Self.canonicalIdentifier(name); arguments.removeFirst()
+                if arguments.isEmpty, ["pi", "tau", "e", "i"].contains(originalName) { return zero }
+            }
+            if originalName == "onDomain", !builtinOnly {
+                guard arguments.count == 2 else { throw MathError.functionArity(originalName, expected: "source, value", actual: arguments.count) }
+                return .call("onDomain", [arguments[0], try d(arguments[1], &remaining)])
+            }
+            guard builtinOnly || nativeFunctions[originalName] == nil else { throw MathError.unsupported("Native function \(originalName) has no verified symbolic definition") }
+            if !builtinOnly, let function = userFunctions[originalName] {
                 guard arguments.count == function.parameters.count else { throw MathError.functionArity(originalName, expected: String(function.parameters.count), actual: arguments.count) }
                 let bindings = Dictionary(uniqueKeysWithValues: zip(function.parameters, arguments))
                 return try d(substitute(function.expression, bindings: bindings), &remaining)
+            }
+            if !builtinOnly, let reference = primeReference(originalName) {
+                guard arguments.count == 1 else { throw MathError.functionArity(originalName, expected: "one argument", actual: arguments.count) }
+                let function = try functionDerivative(reference.name, order: reference.order)
+                return try d(substitute(function.expression, bindings: [function.parameter: arguments[0]]), &remaining)
             }
             let name = originalName.lowercased()
             if name.hasPrefix("log_"), arguments.count == 1 {
                 let base = try Rational(decimal: String(name.dropFirst(4)))
                 guard base > 0, base != 1 else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
-                return try d(.binary("/", .call("ln", [arguments[0]]), .call("ln", [.number(base)])), &remaining)
+                return try d(.binary("/", intrinsic("ln", [arguments[0]]), intrinsic("ln", [.number(base)])), &remaining)
             }
             if name == "log", arguments.count == 2 {
-                return try d(.binary("/", .call("ln", [arguments[0]]), .call("ln", [arguments[1]])), &remaining)
+                return try d(.binary("/", intrinsic("ln", [arguments[0]]), intrinsic("ln", [arguments[1]])), &remaining)
             }
             if ["root", "nthroot"].contains(name), arguments.count == 2,
                case .number(let order) = try simplify(arguments[1]), order.isInteger,
                let degree = order.numerator.int64Value, degree != 0, (-100_000...100_000).contains(degree) {
                 let u = arguments[0], du = try d(u, &remaining)
                 if degree == 1 { return du }
-                let denominator = MathExpression.binary("*", .number(order), .binary("^", .call(name, arguments), .number(order - 1)))
+                let denominator = MathExpression.binary("*", .number(order), .binary("^", intrinsic(name, arguments), .number(order - 1)))
                 let interior = MathExpression.binary(degree % 2 == 0 ? ">" : "!=", u, zero)
                 return .piecewise([(interior, .binary("/", du, denominator))], otherwise: nil)
             }
             guard arguments.count == 1 else { throw MathError.unsupported("No symbolic derivative rule for \(originalName) with \(arguments.count) arguments") }
             let u = arguments[0], du = try d(u, &remaining)
-            let angular: MathExpression = angleMode == .degrees ? .binary("/", .symbol("pi"), .number(180)) : one
-            let inverseAngular: MathExpression = angleMode == .degrees ? .binary("/", .number(180), .symbol("pi")) : one
+            let standardPi = MathExpression.call("builtin", [.symbol("pi")])
+            let angular: MathExpression = angleMode == .degrees ? .binary("/", standardPi, .number(180)) : one
+            let inverseAngular: MathExpression = angleMode == .degrees ? .binary("/", .number(180), standardPi) : one
             let outside: MathExpression
             var interior: MathExpression?
             let square = MathExpression.binary("^", u, two)
-            let magnitude = MathExpression.call("abs", [u])
+            let magnitude = intrinsic("abs", [u])
             switch name {
-            case "sin": outside = .binary("*", angular, .call("cos", [u]))
-            case "cos": outside = .unary("-", .binary("*", angular, .call("sin", [u])))
-            case "tan": outside = .binary("*", angular, .binary("^", .call("sec", [u]), two))
-            case "sec": outside = .binary("*", angular, .binary("*", .call("sec", [u]), .call("tan", [u])))
-            case "csc": outside = .unary("-", .binary("*", angular, .binary("*", .call("csc", [u]), .call("cot", [u]))))
-            case "cot": outside = .unary("-", .binary("*", angular, .binary("^", .call("csc", [u]), two)))
+            case "sin": outside = .binary("*", angular, intrinsic("cos", [u]))
+            case "cos": outside = .unary("-", .binary("*", angular, intrinsic("sin", [u])))
+            case "tan": outside = .binary("*", angular, .binary("^", intrinsic("sec", [u]), two))
+            case "sec": outside = .binary("*", angular, .binary("*", intrinsic("sec", [u]), intrinsic("tan", [u])))
+            case "csc": outside = .unary("-", .binary("*", angular, .binary("*", intrinsic("csc", [u]), intrinsic("cot", [u]))))
+            case "cot": outside = .unary("-", .binary("*", angular, .binary("^", intrinsic("csc", [u]), two)))
             case "asin", "arcsin":
-                outside = .binary("/", inverseAngular, .call("sqrt", [.binary("-", one, square)]))
+                outside = .binary("/", inverseAngular, intrinsic("sqrt", [.binary("-", one, square)]))
                 interior = .binary("<", magnitude, one)
             case "acos", "arccos":
-                outside = .unary("-", .binary("/", inverseAngular, .call("sqrt", [.binary("-", one, square)])))
+                outside = .unary("-", .binary("/", inverseAngular, intrinsic("sqrt", [.binary("-", one, square)])))
                 interior = .binary("<", magnitude, one)
             case "atan", "arctan": outside = .binary("/", inverseAngular, .binary("+", one, .binary("^", u, two)))
             // These real principal branches match the evaluator. In particular
             // acot uses atan2(1,x), which is continuous through x=0.
             // Inverse-function reference: https://dlmf.nist.gov/4.23
             case "asec", "arcsec", "acsc", "arccsc":
-                let positive = MathExpression.binary("/", inverseAngular, .binary("*", magnitude, .call("sqrt", [.binary("-", square, one)])))
+                let positive = MathExpression.binary("/", inverseAngular, .binary("*", magnitude, intrinsic("sqrt", [.binary("-", square, one)])))
                 outside = name == "asec" || name == "arcsec" ? positive : .unary("-", positive)
                 interior = .binary(">", magnitude, one)
             case "acot", "arccot": outside = .unary("-", .binary("/", inverseAngular, .binary("+", one, square)))
-            case "sinh": outside = .call("cosh", [u])
-            case "cosh": outside = .call("sinh", [u])
-            case "tanh": outside = .binary("^", .call("sech", [u]), two)
-            case "sech": outside = .unary("-", .binary("*", .call("sech", [u]), .call("tanh", [u])))
-            case "csch": outside = .unary("-", .binary("*", .call("csch", [u]), .call("coth", [u])))
-            case "coth": outside = .unary("-", .binary("^", .call("csch", [u]), two))
+            case "sinh": outside = intrinsic("cosh", [u])
+            case "cosh": outside = intrinsic("sinh", [u])
+            case "tanh": outside = .binary("^", intrinsic("sech", [u]), two)
+            case "sech": outside = .unary("-", .binary("*", intrinsic("sech", [u]), intrinsic("tanh", [u])))
+            case "csch": outside = .unary("-", .binary("*", intrinsic("csch", [u]), intrinsic("coth", [u])))
+            case "coth": outside = .unary("-", .binary("^", intrinsic("csch", [u]), two))
             // Domain guards keep real inverse-hyperbolic derivatives from
             // extending into points where their source function is undefined.
             // Reference: https://dlmf.nist.gov/4.37
-            case "asinh", "arcsinh": outside = .binary("/", one, .call("sqrt", [.binary("+", one, square)]))
+            case "asinh", "arcsinh": outside = .binary("/", one, intrinsic("sqrt", [.binary("+", one, square)]))
             case "acosh", "arccosh":
-                outside = .binary("/", one, .binary("*", .call("sqrt", [.binary("-", u, one)]), .call("sqrt", [.binary("+", u, one)])))
+                outside = .binary("/", one, .binary("*", intrinsic("sqrt", [.binary("-", u, one)]), intrinsic("sqrt", [.binary("+", u, one)])))
                 interior = .binary(">", u, one)
             case "atanh", "arctanh":
                 outside = .binary("/", one, .binary("-", one, square))
                 interior = .binary("<", magnitude, one)
             case "asech":
-                outside = .unary("-", .binary("/", one, .binary("*", u, .call("sqrt", [.binary("-", one, square)]))))
+                outside = .unary("-", .binary("/", one, .binary("*", u, intrinsic("sqrt", [.binary("-", one, square)]))))
                 interior = .binary("and", .binary(">", u, zero), .binary("<", u, one))
             case "acsch":
-                outside = .unary("-", .binary("/", one, .binary("*", magnitude, .call("sqrt", [.binary("+", one, square)]))))
+                outside = .unary("-", .binary("/", one, .binary("*", magnitude, intrinsic("sqrt", [.binary("+", one, square)]))))
                 interior = .binary("!=", u, zero)
             case "acoth":
                 outside = .binary("/", one, .binary("-", one, square))
                 interior = .binary(">", magnitude, one)
-            case "exp": outside = .call("exp", [u])
-            case "erf": outside = .binary("*", .binary("/", two, .call("sqrt", [.symbol("pi")])), .call("exp", [.unary("-", square)]))
+            case "exp": outside = intrinsic("exp", [u])
+            case "erf": outside = .binary("*", .binary("/", two, intrinsic("sqrt", [standardPi])), intrinsic("exp", [.unary("-", square)]))
             case "ln": outside = .binary("/", one, u)
-            case "log", "log10": outside = .binary("/", one, .binary("*", u, .call("ln", [.number(10)])))
-            case "log2": outside = .binary("/", one, .binary("*", u, .call("ln", [.number(2)])))
-            case "sqrt": outside = .binary("/", one, .binary("*", two, .call("sqrt", [u])))
-            case "cbrt": outside = .binary("/", one, .binary("*", .number(3), .binary("^", .call("cbrt", [u]), two)))
+            case "log", "log10": outside = .binary("/", one, .binary("*", u, intrinsic("ln", [.number(10)])))
+            case "log2": outside = .binary("/", one, .binary("*", u, intrinsic("ln", [.number(2)])))
+            case "sqrt": outside = .binary("/", one, .binary("*", two, intrinsic("sqrt", [u])))
+            case "cbrt": outside = .binary("/", one, .binary("*", .number(3), .binary("^", intrinsic("cbrt", [u]), two)))
             case "abs": return .piecewise([(.binary(">", u, zero), du), (.binary("<", u, zero), .unary("-", du))], otherwise: nil)
+            case "floor", "ceil":
+                outside = zero; interior = .binary("!=", u, intrinsic("floor", [u]))
+            case "trunc":
+                outside = zero; interior = .binary("or", .binary("<", magnitude, one), .binary("!=", u, intrinsic("floor", [u])))
+            case "round":
+                outside = zero; interior = .binary("!=", .binary("-", u, intrinsic("floor", [u])), .number(try Rational(1, 2)))
+            case "sign", "sgn": outside = zero; interior = .binary("!=", u, zero)
             default: throw MathError.unsupported("No verified symbolic derivative rule for \(originalName)")
             }
             let result = MathExpression.binary("*", outside, du)

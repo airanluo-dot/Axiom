@@ -34,7 +34,7 @@ public struct MathEngine: Sendable {
         "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh",
         "sqrt", "root", "nthroot", "cbrt", "exp", "ln", "log", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "round", "trunc", "mod", "remainder", "factorial", "nCr", "nPr", "ncr", "npr", "gcd", "lcm",
         "real", "imag", "imaginary", "conj", "arg", "complex", "polar", "degrees", "radians", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "join", "sort", "reverse", "unique", "repeat", "range", "sequence", "at", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr",
-        "if", "with", "for", "rangePattern", "slice", "derivative", "integral", "erf", "gamma", "lgamma", "hypot", "clamp",
+        "if", "with", "for", "rangePattern", "slice", "derivative", "integral", "onDomain", "builtin", "erf", "gamma", "lgamma", "hypot", "clamp",
         "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice",
         "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist",
         "ztest", "ttest", "pairedttest", "zproptest", "chisqtest", "chisqgof", "member", "random", "shuffle"
@@ -88,6 +88,7 @@ public struct MathEngine: Sendable {
         guard Set(names).count == names.count else { throw MathError.domain("A function definition batch contains duplicate names") }
         for definition in normalized {
             guard !definition.name.isEmpty, Set(definition.parameters).count == definition.parameters.count, !definition.parameters.contains(where: \.isEmpty) else { throw MathError.domain("Function names and unique parameters must be nonempty") }
+            guard !["onDomain", "builtin"].contains(definition.name) else { throw MathError.domain("\(definition.name) is a reserved calculation operation") }
         }
         let parser = MathParser(knownFunctions: functionNames.union(names))
         let parsed = try normalized.map { definition in
@@ -217,6 +218,26 @@ private final class ExpressionEvaluator {
             return try arithmetic(operation, a, b, matrixBackend: engine.matrixBackend)
         case .call(let originalName, let arguments):
             let name = MathEngine.canonicalIdentifier(originalName)
+            if name == "builtin" {
+                guard let first = arguments.first, case .symbol(let rawFunction) = first else { throw MathError.domain("builtin requires the name of a standard mathematical function followed by its arguments") }
+                let function = MathEngine.canonicalIdentifier(rawFunction)
+                let values = try arguments.dropFirst().map { try evaluate($0, variables: variables, depth: depth + 1) }
+                if values.isEmpty {
+                    switch function {
+                    case "pi": return .real(.pi)
+                    case "tau": return .real(2 * .pi)
+                    case "e": return .real(exp(1))
+                    case "i": return .complex(ComplexNumber(real: 0, imaginary: 1))
+                    default: break
+                    }
+                }
+                return try checked(BuiltinFunctions.apply(function, values, options: engine.options, matrixBackend: engine.matrixBackend))
+            }
+            if name == "onDomain" {
+                guard arguments.count == 2 else { throw MathError.functionArity(name, expected: "source, value", actual: arguments.count) }
+                _ = try evaluate(arguments[0], variables: variables, depth: depth + 1)
+                return try evaluate(arguments[1], variables: variables, depth: depth + 1)
+            }
             if name == "member" {
                 guard arguments.count >= 2, case .symbol(let member) = arguments[1] else { throw MathError.domain("A member call requires a receiver and a property name") }
                 let receiver = try evaluate(arguments[0], variables: variables, depth: depth + 1)
@@ -336,23 +357,13 @@ private final class ExpressionEvaluator {
                 return try shuffled(receiver: values[0], arguments: Array(values.dropFirst()))
             }
             if let result = try StatisticalConstructors.apply(name, values, engine: engine) { return result }
-            if name.hasSuffix("'") {
-                let base = String(name.prefix { $0 != "'" })
-                let order = name.count - base.count
-                guard values.count == 1, order <= 10 else { throw MathError.functionArity(name, expected: "one argument and derivative order <= 10", actual: values.count) }
-                // Prime notation differentiates the function's formal input,
-                // not a same-named global referenced by another function.
-                var used = Set(globalBindings.keys)
-                for function in engine.userFunctions.values { used.formUnion(function.expression.symbols); used.formUnion(function.parameters) }
-                var suffix = 0, variable = "__axiom_derivative_parameter_0"
-                while used.contains(variable) { suffix += 1; variable = "__axiom_derivative_parameter_\(suffix)" }
-                var expression: MathExpression
-                if let function = engine.userFunctions[base], function.parameters.count == 1 {
-                    expression = engine.substitute(function.expression, bindings: [function.parameters[0]: .symbol(variable)])
-                } else { expression = .call(base, [.symbol(variable)]) }
-                for _ in 0..<order { expression = try engine.derivative(expression, variable: variable) }
-                var local = globalBindings; local[variable] = values[0]
-                return try evaluate(expression, variables: local, depth: depth + 1)
+            if let reference = engine.primeReference(name) {
+                guard values.count == 1 else { throw MathError.functionArity(name, expected: "one argument", actual: values.count) }
+                let function = try engine.functionDerivative(reference.name, order: reference.order)
+                return try broadcastArguments(values) { inputs in
+                    var local = globalBindings; local[function.parameter] = inputs[0]
+                    return try evaluate(function.expression, variables: local, depth: depth + 1)
+                }
             }
             return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend))
         }

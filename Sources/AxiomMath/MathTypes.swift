@@ -203,6 +203,9 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
         case .unary(_, let child): return child.symbols
         case .binary(_, let left, let right): return left.symbols.union(right.symbols)
         case .call(let name, let arguments):
+            if name == "builtin" {
+                return arguments.dropFirst().reduce(into: Set<String>()) { $0.formUnion($1.symbols) }
+            }
             if name == "member", arguments.count >= 2 {
                 return ([arguments[0]] + arguments.dropFirst(2)).reduce(into: Set<String>()) { $0.formUnion($1.symbols) }
             }

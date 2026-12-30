@@ -240,6 +240,13 @@ private final class DecimalEvaluator {
         let a = try evaluate(lhs, variables: variables, depth: depth + 1), b = try evaluate(rhs, variables: variables, depth: depth + 1)
         switch op { case "=": return a == b; case "!=": return a != b; case "<": return a < b; case ">": return a > b; case "<=": return a <= b; case ">=": return a >= b; default: throw MathError.domain("Unsupported decimal condition") }
     }
+    func validateDomain(_ expression: MathExpression, variables: [String: BigInteger], depth: Int) throws {
+        try Task.checkCancellation()
+        guard depth <= 128 else { throw MathError.resourceLimit("High-precision domain checks exceed the nesting budget") }
+        if case .list(let expressions) = expression {
+            for value in expressions { try validateDomain(value, variables: variables, depth: depth + 1) }
+        } else { _ = try evaluate(expression, variables: variables, depth: depth + 1) }
+    }
     func evaluate(_ expression: MathExpression, variables: [String: BigInteger], depth: Int) throws -> BigInteger {
         steps += 1
         if steps == 1 || steps & 255 == 0 { try Task.checkCancellation() }
@@ -300,19 +307,44 @@ private final class DecimalEvaluator {
             for branch in branches { if try condition(branch.condition, variables: variables, depth: depth + 1) { return try evaluate(branch.value, variables: variables, depth: depth + 1) } }
             if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1) }
             throw MathError.domain("No piecewise branch applies")
-        case .call(let unnormalizedName, let arguments):
-            let originalName = MathEngine.canonicalIdentifier(unnormalizedName)
-            if originalName == "if" {
+        case .call(let unnormalizedName, let originalArguments):
+            var originalName = MathEngine.canonicalIdentifier(unnormalizedName), arguments = originalArguments
+            let builtinOnly = originalName == "builtin"
+            if builtinOnly {
+                guard let first = arguments.first, case .symbol(let name) = first else { throw MathError.domain("builtin requires a function name") }
+                originalName = MathEngine.canonicalIdentifier(name); arguments.removeFirst()
+            }
+            if originalName == "onDomain", !builtinOnly {
+                guard arguments.count == 2 else { throw MathError.functionArity(originalName, expected: "source, value", actual: arguments.count) }
+                try validateDomain(arguments[0], variables: variables, depth: depth + 1)
+                return try evaluate(arguments[1], variables: variables, depth: depth + 1)
+            }
+            if originalName == "if", !builtinOnly {
                 guard arguments.count == 3 else { throw MathError.functionArity(originalName, expected: "3", actual: arguments.count) }
                 return try evaluate(condition(arguments[0], variables: variables, depth: depth + 1) ? arguments[1] : arguments[2], variables: variables, depth: depth + 1)
             }
-            if let function = engine.userFunctions[originalName] {
+            guard builtinOnly || engine.nativeFunctions[originalName] == nil else { throw MathError.unsupported("Native function \(originalName) has no arbitrary-decimal implementation; a same-named builtin cannot replace it") }
+            if !builtinOnly, let function = engine.userFunctions[originalName] {
                 guard function.parameters.count == arguments.count else { throw MathError.functionArity(originalName, expected: String(function.parameters.count), actual: arguments.count) }
                 var local = globalBindings
                 for (name, argument) in zip(function.parameters, arguments) { local[name] = try evaluate(argument, variables: variables, depth: depth + 1) }
                 return try evaluate(function.expression, variables: local, depth: depth + 1)
             }
             let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
+            if builtinOnly, values.isEmpty {
+                switch originalName {
+                case "pi": return try pi()
+                case "tau": return try pi() * BigInteger(2)
+                case "e": return try arithmetic.exponential(arithmetic.one)
+                default: throw MathError.unsupported("This builtin constant is not a real arbitrary-decimal value")
+                }
+            }
+            if !builtinOnly, let reference = engine.primeReference(originalName) {
+                guard values.count == 1 else { throw MathError.functionArity(originalName, expected: "one argument", actual: values.count) }
+                let function = try engine.functionDerivative(reference.name, order: reference.order)
+                var local = globalBindings; local[function.parameter] = values[0]
+                return try evaluate(function.expression, variables: local, depth: depth + 1)
+            }
             let name = originalName.lowercased()
             if name.hasPrefix("log_"), values.count == 1 {
                 let base = try arithmetic.from(Rational(decimal: String(name.dropFirst(4))))

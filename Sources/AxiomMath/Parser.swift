@@ -13,10 +13,10 @@ enum MathInputNormalizer {
         for character in characters { offsets.append(offsets.last! + String(character).utf8.count) }
         func span(_ lower: Int, _ upper: Int) -> SourceSpan { SourceSpan(start: offsets[lower], end: offsets[upper]) }
         let replacements: [String: String] = [
-            "cdot": "*", "times": "*", "div": "/", "pi": "pi", "theta": "theta", "alpha": "alpha", "beta": "beta", "gamma": "gamma", "phi": "phi", "tau": "tau", "infty": "inf", "le": "<=", "leq": "<=", "ge": ">=", "geq": ">=", "ne": "!=", "neq": "!=", "land": " and ", "lor": " or ", "lvert": "|", "rvert": "|", "vert": "|", "left": "", "right": "", "quad": " ", "qquad": " "
+            "cdot": "*", "times": "*", "div": "/", "pi": "pi", "theta": "theta", "alpha": "alpha", "beta": "beta", "gamma": "gamma", "phi": "phi", "tau": "tau", "infty": "inf", "prime": "'", "le": "<=", "leq": "<=", "ge": ">=", "geq": ">=", "ne": "!=", "neq": "!=", "land": " and ", "lor": " or ", "lvert": "|", "rvert": "|", "vert": "|", "left": "", "right": "", "quad": " ", "qquad": " "
         ]
         let unicode: [Character: String] = [
-            "−": "-", "–": "-", "×": "*", "·": "*", "÷": "/", "≤": "<=", "≥": ">=", "≠": "!=", "∞": "inf", "∧": " and ", "∨": " or ", "…": "...", "％": "%",
+            "−": "-", "–": "-", "×": "*", "·": "*", "÷": "/", "≤": "<=", "≥": ">=", "≠": "!=", "∞": "inf", "∧": " and ", "∨": " or ", "…": "...", "％": "%", "′": "'", "″": "''", "‴": "'''",
             "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "ζ": "zeta", "η": "eta", "θ": "theta", "ι": "iota", "κ": "kappa", "λ": "lambda", "μ": "mu", "ν": "nu", "ξ": "xi", "ο": "omicron", "π": "pi", "ρ": "rho", "σ": "sigma", "τ": "tau", "υ": "upsilon", "φ": "phi", "χ": "chi", "ψ": "psi", "ω": "omega",
             "Γ": "Gamma", "Δ": "Delta", "Θ": "Theta", "Λ": "Lambda", "Ξ": "Xi", "Π": "Pi", "Σ": "Sigma", "Υ": "Upsilon", "Φ": "Phi", "Ψ": "Psi", "Ω": "Omega"
         ]
@@ -112,7 +112,10 @@ enum MathInputNormalizer {
                     } else { append(replacements[command] ?? command, span(begin, i)) }
                 } else if c == "^", i + 1 < upper, characters[i + 1] == "{" {
                     let (body, after) = try group(i + 1)
-                    append("^(", span(i, i + 2)); appendPart(body); append(")", span(i, after)); i = after
+                    let exponent = body.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !exponent.isEmpty, exponent.allSatisfy({ $0 == "'" }) { append(exponent, span(i, after)) }
+                    else { append("^(", span(i, i + 2)); appendPart(body); append(")", span(i, after)) }
+                    i = after
                 } else if c == "_", i + 1 < upper, characters[i + 1] == "{" {
                     let (body, after) = try group(i + 1)
                     guard !body.text.isEmpty, body.text.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" }) else { throw MathError.syntax("A subscript identifier must contain letters or digits", span(i, after)) }
