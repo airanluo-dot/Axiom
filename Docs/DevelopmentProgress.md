@@ -6,14 +6,20 @@
 - Existing branch: `main`; numeric build: **48**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 48**, the source checkpoint containing this
-  file, based on `01fef1c49c9308a0d5e11ee7a6a98995edd5373c` on `main`.
-  Local App/version checks passed **60 XCTest +24 Swift Testing**. Four new
-  AppKit accessibility tests and the isolated Core ML probe still require an
-  actual macOS execution. `Evidence/Build48-ReferenceResults.json` indexes the
-  actual local evidence. Resolve this source commit with the commands below;
-  the commit and triggered CI identifiers are recorded in the next evidence
-  checkpoint after they exist.
+- Current implementation: **Build 48**, `a5629aafde2b4f268e07ed038d50521d536dae20`,
+  based on `01fef1c49c9308a0d5e11ee7a6a98995edd5373c` on `main`.
+  Local App/version checks passed **60 XCTest +24 Swift Testing** and all
+  **16 coverage-gate regressions** passed. Four new AppKit accessibility tests
+  and the isolated Core ML probe still require an actual macOS execution.
+  [Verification CI 52854799510](https://github.com/airanluo-dot/Axiom/actions/runs/52854799510)
+  portable job `163621194980` passed **717 XCTest +49 Swift Testing**, all
+  **16 coverage checks**, and every actual executable reference suite.
+  Native job `163622341661` acquired a runner and is executing native tests.
+  [Model probe CI 52854799716](https://github.com/airanluo-dot/Axiom/actions/runs/52854799716)
+  has native job `163621195447` queued. These native results remain pending.
+  `Evidence/Build48-CIResults.json` preserves actual CI metadata/log excerpts;
+  the complete downloaded portable artifact is `Evidence/Build48-Portable-CI.zip`.
+  `Evidence/Build48-ReferenceResults.json` separately indexes actual local evidence.
 - Previous implementation: **Build 47**,
   `25bf16ea327dbb3601a0cb70cd17f28f40bf2966`, based on evidence revision
   `68e4ce37793ac4611a960d98408f964575393432` on `main`.
@@ -371,10 +377,10 @@ of the source fingerprint and its changes trigger CI. All 16 focused metadata re
 
 ## Native/remaining blockers
 
-- Execute the Build 48 native verification and independent model probe when
-  an `xcode-27` runner becomes available. Build 46's two attempts and Build 47
-  all cancelled without assigning a runner or executing steps. There is no
-  identified infrastructure cause. Confirm App Intents metadata, geometry,
+- Follow Build 48 native job `163622341661`, which actually acquired a runner,
+  and independent probe job `163621195447`, currently queued. Build 46's two
+  attempts and Build 47 previously cancelled without a runner or steps; their
+  underlying cause remains unidentified. Confirm App Intents metadata, geometry,
   formula and AX compilation, actual native tests, relocation and launch.
   Static source review is not SDK type-checking, linking or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only

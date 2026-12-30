@@ -2,10 +2,20 @@
 
 ## Build 48 accessibility and independent Core ML probe checkpoint
 
-This source checkpoint follows `01fef1c49c9308a0d5e11ee7a6a98995edd5373c`
-on the existing `main`, numeric build **48**, unchanged unreleased target
+Implementation `a5629aafde2b4f268e07ed038d50521d536dae20` follows
+`01fef1c49c9308a0d5e11ee7a6a98995edd5373c` on the existing `main`, numeric
+build **48**, unchanged unreleased target
 `0.1.0-beta.1`. It adds structural AX help/actions, four macOS regression
 sources, a locked independent native recognition probe and durable evidence.
+[Verification CI 52854799510](https://github.com/airanluo-dot/Axiom/actions/runs/52854799510)
+portable job `163621194980` passed **717 XCTest +49 Swift Testing**, the 16
+scope/status checks and every actual CLI/MCP reference. Its unchanged downloaded
+artifact is `Evidence/Build48-Portable-CI.zip`, 231795 bytes, SHA256
+`a94a0e06e1fdacabf282cf8c36864ddc8a75740b27239c03812efe5c826d47a5`.
+Native job `163622341661` acquired a runner and is executing.
+[Model probe CI 52854799716](https://github.com/airanluo-dot/Axiom/actions/runs/52854799716)
+job `163621195447` is queued. Their completed native results remain pending;
+`Evidence/Build48-CIResults.json` preserves the actual current metadata.
 
 | Check | Actual local result |
 | --- | --- |

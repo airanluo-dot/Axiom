@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-30 22:44:15 UTC",
+  "build": 48,
+  "implementation": "a5629aafde2b4f268e07ed038d50521d536dae20",
+  "sourceFingerprint": "158f0f01006345e635c243f7d65e3930024aa12a37d42dde3483256fd427e2d7",
+  "run": 52854799510,
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799510",
+  "portable": {
+    "job": 163621194980,
+    "status": "completed",
+    "conclusion": "success",
+    "XCTest": 717,
+    "XCTestFailures": 0,
+    "XCTestErrors": 0,
+    "XCTestSeconds": 47.85990109799998,
+    "SwiftTesting": 49,
+    "coverageChecks": 16,
+    "solverCases": 8,
+    "derivationCases": 7,
+    "precisionCases": 57,
+    "matrixCases": 16,
+    "momentCases": 30,
+    "formulaBindingCases": 10,
+    "logExcerpts": [
+      "2026-12-30T22:40:09.5779085Z   \"integerReferenceChecks\": 629,",
+      "2026-12-30T22:40:09.5779449Z   \"elementaryReferenceChecks\": 15,",
+      "2026-12-30T22:40:09.5779849Z   \"polynomialReferenceChecks\": 6,",
+      "2026-12-30T22:40:09.5780374Z   \"intervalBoundaryChecks\": 21,",
+      "2026-12-30T22:40:09.5780697Z   \"rationalBinary64Checks\": 34,",
+      "2026-12-30T22:40:09.9898034Z 16 focused scope/status checks passed; repository metadata valid; actual release still blocked.",
+      "2026-12-30T22:41:16.8546069Z [717/717] Testing AxiomAutomationTests.PlotSeriesIntegrationTests/testSphericalAndCylindricalVariablesUseActualCartesianSamples",
+      "2026-12-30T22:41:16.9312257Z ✔ Test run with 49 tests in 0 suites passed after 0.059 seconds.",
+      "2026-12-30T22:41:23.7139223Z CLI/MCP interoperability passed: linked libraries, precision, 8 solver cases, 7 shared derivations, typed unsupported derivation, documents/sliders, plotting and cancellation. Receipt: artifacts/protocol/InterfaceResults.json",
+      "2026-12-30T22:41:24.7734212Z 57 independent precision cases passed through CLI and MCP; exact values/error codes and text/structured output agree.",
+      "2026-12-30T22:41:25.7056952Z 16 independent matrix cases passed through CLI and MCP; Decimal100 residuals and protocol shapes agree.",
+      "2026-12-30T22:41:26.6196451Z 30 independent distribution moment cases passed through CLI/MCP; nearest binary64 values and genuine omission/zero states agree.",
+      "2026-12-30T22:41:27.9739679Z 10 formula-binding cases passed through actual CLI/MCP; independent values, ASTs and editable LaTeX/MathML round trips agree."
+    ]
+  },
+  "archive": {
+    "artifact": 18283976665,
+    "path": "Docs/Evidence/Build48-Portable-CI.zip",
+    "bytes": 231795,
+    "sha256": "a94a0e06e1fdacabf282cf8c36864ddc8a75740b27239c03812efe5c826d47a5",
+    "downloadedAndIndependentlyHashed": true,
+    "originalZIPUnchanged": true,
+    "memberCount": 12,
+    "originalExpiresAt": "2027-01-13T22:41:28Z",
+    "note": "All six source-bound reference receipts in the downloaded archive identify the actual implementation and fingerprint above. Exact native/ABI receipts and XCTest XML are retained. This is validation evidence, not an installer."
+  },
+  "native": {
+    "job": 163622341661,
+    "status": "in_progress",
+    "conclusion": null,
+    "runnerID": 1000007858,
+    "runnerName": "GitHub Actions 1000007858",
+    "labels": [
+      "xcode-27"
+    ],
+    "startedAt": "2026-12-30T22:41:38Z",
+    "completedAt": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-30T22:41:39Z",
+        "completed_at": "2026-12-30T22:41:40Z"
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-30T22:41:40Z",
+        "completed_at": "2026-12-30T22:41:42Z"
+      },
+      {
+        "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-30T22:41:42Z",
+        "completed_at": "2026-12-30T22:41:46Z"
+      },
+      {
+        "name": "Confirm native SDK and version metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-30T22:41:46Z",
+        "completed_at": "2026-12-30T22:42:02Z"
+      },
+      {
+        "name": "Save verified native dependencies",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5,
+        "started_at": "2026-12-30T22:42:02Z",
+        "completed_at": "2026-12-30T22:42:02Z"
+      },
+      {
+        "name": "Mathematical and document correctness",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 6,
+        "started_at": "2026-12-30T22:42:02Z",
+        "completed_at": null
+      },
+      {
+        "name": "CLI and MCP interoperability",
+        "status": "pending",
+        "conclusion": null,
+        "number": 7,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Build actual Apple Silicon distribution",
+        "status": "pending",
+        "conclusion": null,
+        "number": 8,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Verify relocated native helpers",
+        "status": "pending",
+        "conclusion": null,
+        "number": 9,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Launch app process",
+        "status": "pending",
+        "conclusion": null,
+        "number": 10,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "status": "pending",
+        "conclusion": null,
+        "number": 11,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "pending",
+        "conclusion": null,
+        "number": 22,
+        "started_at": null,
+        "completed_at": null
+      }
+    ],
+    "note": "This Build48 job actually acquired a runner and began native execution. Its completed test/build result is not yet known."
+  },
+  "modelProbe": {
+    "run": 52854799716,
+    "job": 163621195447,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799716",
+    "status": "queued",
+    "conclusion": null,
+    "note": "Independent native probe; no completed compilation/inference result at this checkpoint."
+  },
+  "acceptanceClaim": false
+}

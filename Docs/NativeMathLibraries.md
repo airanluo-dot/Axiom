@@ -9,9 +9,9 @@ mark the complete product or a physical Mac acceptance as finished.
 | Library | Locked version / license | Actual Axiom use | What remains outside it |
 |---|---|---|---|
 | GMP | 6.3.0; selected LGPL-3.0-or-later alternative | `BigInteger` immutable C handles call `mpz_add/sub/mul/tdiv_qr/gcd/pow_ui/sqrtrem`; exact rational normalization and arithmetic use these native integers | Axiom's public rational representation, decimal serialization, user-language semantics and resource diagnostics stay compatible |
-| MPFR | 4.2.2; LGPL-3.0-or-later | High-precision expression evaluation calls `mpfr_sqrt/exp/log/atan/asin/acos/sin/cos/sinh/cosh/tanh/const_pi` with explicit per-value precision and directed rounding; hand-written elementary-function series were removed | Outward interval arithmetic, exact provenance, domain checking, lexical user-function scope, original definition sources, decimal tie-away rounding and adaptive precision stay in Axiom |
+| MPFR | 4.2.2; LGPL-3.0-or-later | High-precision expression evaluation calls `mpfr_sqrt/exp/log/atan/asin/acos/sin/cos/sinh/cosh/tanh/asinh/acosh/atanh/const_pi` with explicit per-value precision and directed rounding; hand-written elementary-function series were removed | Outward interval arithmetic, exact provenance, domain checking, lexical user-function scope, original definition sources, decimal tie-away rounding and adaptive precision stay in Axiom |
 | SymEngine | 0.16.1; MIT plus upstream BSD notices | `Polynomial.power` passes typed scalar rational coefficients to `URatPoly::from_vec` and `pow_upoly`, then returns exact normalized coefficients | Axiom's original expression parser, function binding, equation classifications, denominator restrictions and extraneous-root checks remain authoritative |
-| Apple Accelerate / LAPACK | macOS system framework selected by the actual SDK | Existing `DGEEV` general eigenpairs and `DGESVD` SVD/pseudoinverse integration is retained | Portable Linux paths deliberately have narrower capabilities; a Linux test is not a LAPACK-on-macOS verification |
+| Apple Accelerate / LAPACK | macOS system framework selected by the actual SDK | Existing `DGEEV` general eigenpairs and `DGESVD` SVD/pseudoinverse integration is retained; default symmetric eigenpairs call `DSYEV`, and full-rank QR calls `DGEQRF`/`DORMQR`/`DTRTRS` | Portable Linux paths deliberately have narrower capabilities; a Linux test is not a LAPACK-on-macOS verification |
 
 The source URLs, exact SHA256 values and selected licenses are in
 [`ThirdParty/native-math.lock.json`](../ThirdParty/native-math.lock.json).
@@ -100,6 +100,37 @@ cancellation, true/near poles and exact/lazy controls. Analytic inequalities and
 stable identities determine the branch/domain expectations; numeric constants
 were independently computed with mpmath 1.3.0 at 900 significant digits. Python
 and mpmath are verification tools only and are absent from the engine runtime.
+
+## Verified extensions through Build 47
+
+The library version locks above are unchanged. Build 47 additionally calls
+MPFR's `asinh`, `acosh` and `atanh` with directed bounds, preserving the existing
+real domains, user-function scope and output rounding. The fixed actual
+CLI/MCP precision corpus now has **57 cases**, including 17 inverse-hyperbolic
+cases; the earlier 40-case record above remains its original historical corpus.
+
+For closed-form moments of 11 distribution families, exact binary64 inputs are
+held in GMP-backed rationals. The native `axiom_rational_binary64` adapter uses
+`mpfr_set_q`, optional directed `mpfr_sqrt`, and `mpfr_get_d(..., MPFR_RNDN)`;
+a value is returned only when the outward endpoints agree on the nearest-even
+binary64. Mean, variance and standard deviation retain independent range
+checks, and deviation is taken before variance narrowing. The shared ABI
+receipt passed **34 conversion/sqrt** and **21 interval** checks. Thirty
+independent moment cases passed through both actual CLI and MCP. This scope
+does not validate CDF, quantile, median or weighted-discrete accumulation.
+
+The Build 44 ARM64 matrix references actually exercised the subsequent native
+symmetric-eigen and QR paths. DSYEV is identified in the non-diagonal symmetric
+responses; the QR array response has no separate backend trace. Exact evidence
+and bounds of that result remain in `LinearAlgebraTechnology.md` and
+`Evidence/LinearAlgebra-Build44-NativeResults.json`. Current complete packaging
+and physical performance acceptance remain separate.
+
+`DistributionMomentsAndInverseHyperbolic.md`,
+`Evidence/NativeMathExtensions-ABI.json` and
+`Evidence/Build47-ReferenceResults.json` preserve the new call boundaries and
+actual reference results. None expands SymEngine's integration beyond the
+validated polynomial bridge or claims FLINT/Arb has been linked.
 
 ## Evaluated additional libraries
 
