@@ -296,6 +296,21 @@ public struct Rational: Sendable, Hashable, Comparable, Codable, CustomStringCon
     }
     public static func < (a: Rational, b: Rational) -> Bool { a.numerator * b.denominator < b.numerator * a.denominator }
 
+    /// Round to a decimal place without first converting to binary floating
+    /// point. Midpoints round away from zero; negative places round to tens,
+    /// hundreds, and higher powers of ten.
+    public func rounded(places: Int = 0) throws -> Rational {
+        guard (-10_000...10_000).contains(places) else { throw MathError.resourceLimit("Exact decimal places must be in -10000...10000") }
+        let scale = try BigInteger(10).power(abs(places))
+        let scaledNumerator = places >= 0 ? numerator.magnitude * scale : numerator.magnitude
+        let scaledDenominator = places >= 0 ? denominator : denominator * scale
+        let division = try scaledNumerator.quotientAndRemainder(dividingBy: scaledDenominator)
+        var integer = division.quotient
+        if division.remainder * BigInteger(2) >= scaledDenominator { integer = integer + .one }
+        if numerator.isNegative { integer = -integer }
+        return places >= 0 ? try Rational(integer, scale) : Rational(integer * scale)
+    }
+
     /// Decimal rendering rounded half away from zero. Exact storage is unchanged.
     public func decimalString(places: Int = 30) throws -> String {
         guard (0...10_000).contains(places) else { throw MathError.resourceLimit("Decimal places must be in 0...10000") }

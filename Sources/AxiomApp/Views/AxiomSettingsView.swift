@@ -8,7 +8,7 @@ struct AxiomSettingsView: View {
     @AppStorage("localAIEnabled") private var localAIEnabled = false
     @AppStorage("localAIEndpoint") private var endpoint = "http://127.0.0.1:1234/v1"
     @AppStorage("localAIModel") private var model = ""
-    @AppStorage("updateChannel") private var updateChannel = "beta"
+    @AppStorage("updateChannel") private var updateChannel = ReleaseVersion.current.channel.rawValue
     @State private var checkingUpdate = false
     @State private var updateStatus = ""
     @State private var updateURL: URL?
@@ -55,7 +55,7 @@ struct AxiomSettingsView: View {
                         updateURL = nil
                         Task {
                             do {
-                                if let release = try await UpdateChecker.check(channel: UpdateChannel(rawValue: updateChannel) ?? .beta) {
+                                if let release = try await UpdateChecker.check(channel: UpdateChannel(rawValue: updateChannel) ?? ReleaseVersion.current.channel) {
                                     updateStatus = "发现更新：\(release.tag)"
                                     updateURL = release.url
                                 } else { updateStatus = "当前渠道没有更新版本。" }
@@ -75,10 +75,12 @@ struct AxiomSettingsView: View {
         }
         .padding(12)
         .frame(width: 560, height: 350)
+        .preferredColorScheme(appearance == "dark" ? .dark : appearance == "light" ? .light : nil)
     }
 }
 
 struct AboutAxiomView: View {
+    @AppStorage("appearance") private var appearance = "system"
     var body: some View {
         VStack(spacing: 12) {
             Image(systemName: "function")
@@ -96,6 +98,7 @@ struct AboutAxiomView: View {
         }
         .padding(36)
         .frame(width: 420)
+        .preferredColorScheme(appearance == "dark" ? .dark : appearance == "light" ? .light : nil)
     }
 }
 #endif

@@ -7,45 +7,79 @@ public enum NumericalFunctionBridge {
         guard values.count == count else { throw MathError.functionArity(name, expected: String(count), actual: values.count) }
     }
     private static func list(_ value: MathValue) throws -> [Double] { try value.requireList().map { try $0.requireReal() } }
-    private static func matrix(_ value: MathValue) throws -> Matrix { try Matrix(value.requireList().map { try list($0) }) }
-    private static func value(_ matrix: Matrix) -> MathValue { .list(matrix.values.map { .list($0.map(MathValue.real)) }) }
+    private static func realMatrix(_ matrix: MathMatrix) throws -> Matrix {
+        var rows: [[Double]] = []
+        for row in matrix.values {
+            var entries: [Double] = []
+            for entry in row {
+                if case .complex(let number) = entry, number.imaginary != 0 {
+                    throw MathError.unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")
+                }
+                entries.append(try entry.requireReal())
+            }
+            rows.append(entries)
+        }
+        return try Matrix(rows)
+    }
+    private static func value(_ matrix: Matrix) throws -> MathValue {
+        let rows: [[MathValue]] = matrix.values.map { $0.map(MathValue.real) }
+        return .matrix(try MathMatrix(rows))
+    }
     private static func value(_ number: ComplexScalar) -> MathValue {
         number.imaginary == 0 ? .real(number.real) : .complex(ComplexNumber(real: number.real, imaginary: number.imaginary))
     }
+    private static func perform(_ operation: MatrixOperation, matrix input: MathMatrix, tolerance: Double) throws -> MathValue {
+        guard tolerance.isFinite, tolerance > 0, tolerance < 1 else {
+            throw NumericsError.invalidArgument("Numerical matrix tolerance must be finite and between zero and one.")
+        }
+        let matrix = try realMatrix(input)
+        switch operation {
+        case .determinant:
+            return .real(try matrix.determinant(tolerance: tolerance))
+        case .inverse:
+            return try value(matrix.inverse(tolerance: tolerance))
+        case .rref:
+            return try value(matrix.rref(tolerance: tolerance).matrix)
+        case .rank:
+            return .integer(Int64(try matrix.rref(tolerance: tolerance).rank))
+        case .eigenvalues:
+            let decomposition = try matrix.eigendecomposition(tolerance: tolerance)
+            return .list(decomposition.eigenvalues.map { value($0) })
+        case .eigenvectors:
+            let decomposition = try matrix.eigendecomposition(tolerance: tolerance)
+            var columns: [MathValue] = []
+            for column in decomposition.eigenvalues.indices {
+                let rows: [[MathValue]] = decomposition.eigenvectors.map { [value($0[column])] }
+                columns.append(.matrix(try MathMatrix(rows)))
+            }
+            return .list(columns)
+        case .nullspace:
+            let basis = try matrix.nullspace(tolerance: tolerance)
+            var columns: [MathValue] = []
+            for vector in basis {
+                let rows: [[MathValue]] = vector.map { [.real($0)] }
+                columns.append(.matrix(try MathMatrix(rows)))
+            }
+            return .list(columns)
+        case .pseudoinverse:
+            return try value(matrix.pseudoinverse(tolerance: tolerance))
+        case .singularvalues:
+            let decomposition = try matrix.singularValueDecomposition()
+            return .list(decomposition.singularValues.map(MathValue.real))
+        }
+    }
     public static func install(into engine: inout MathEngine) {
+        // Named matrix functions and exact arithmetic belong to AxiomMath. The
+        // composition layer supplies only the approximate decomposition backend,
+        // so installing numerical functions never overwrites exact determinants,
+        // inverse matrices, or the distinct typed matrix multiplication rules.
+        engine.registerMatrixBackend { operation, matrix, tolerance in
+            try perform(operation, matrix: matrix, tolerance: tolerance)
+        }
         engine.registerFunction(name: "spearman") { args in try arity(args, 2, "spearman"); return .real(try Statistics.spearmanCorrelation(list(args[0]), list(args[1]))) }
         engine.registerFunction(name: "stats") { args in
             try arity(args, 1, "stats"); let s = try Statistics.summary(list(args[0]))
             return .list([s.minimum, s.firstQuartile, s.median, s.thirdQuartile, s.maximum].map(MathValue.real))
-        }
-        for name in ["det", "trace", "rank", "rref", "inverse", "transpose", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues"] {
-            engine.registerFunction(name: name) { args in
-                try arity(args, 1, name); let m = try matrix(args[0])
-                switch name {
-                case "det": return .real(try m.determinant())
-                case "trace":
-                    guard m.isSquare else { throw MathError.dimensionMismatch("Trace requires a square matrix") }
-                    return .real((0..<m.rowCount).reduce(0) { $0 + m[$1, $1] })
-                case "rank": return .integer(Int64(try m.rref().pivotColumns.count))
-                case "rref": return value(try m.rref().matrix)
-                case "inverse": return value(try m.inverse())
-                case "transpose": return value(try m.transposed())
-                case "rows": return .list(m.values.map { .list([.list($0.map(MathValue.real))]) })
-                case "columns": return .list((0..<m.columnCount).map { column in .list(m.values.map { .list([.real($0[column])]) }) })
-                case "eigenvalues": return .list(try m.eigendecomposition().eigenvalues.map { value($0) })
-                case "eigenvectors": return .list(try m.eigendecomposition().eigenvectors.map { .list($0.map { value($0) }) })
-                case "pseudoinverse": return value(try m.pseudoinverse())
-                case "singularvalues": return .list(try m.singularValueDecomposition().singularValues.map(MathValue.real))
-                default: return .list(try m.nullspace().map { .list($0.map(MathValue.real)) })
-                }
-            }
-        }
-        engine.registerFunction(name: "matmul") { args in try arity(args, 2, "matmul"); return value(try matrix(args[0]).multiplied(by: matrix(args[1]))) }
-        engine.registerFunction(name: "matadd") { args in try arity(args, 2, "matadd"); return value(try matrix(args[0]).adding(matrix(args[1]))) }
-        engine.registerFunction(name: "identity") { args in
-            try arity(args, 1, "identity"); let n = try args[0].requireReal()
-            guard n.rounded() == n, n > 0, n <= 1024 else { throw MathError.domain("Identity size must be an integer in 1...1024") }
-            return value(try Matrix.identity(Int(n)))
         }
         let distributions = ["normalpdf", "normalcdf", "normalquantile", "tpdf", "tcdf", "tquantile", "chisqpdf", "chisqcdf", "chisqquantile", "binomialpmf", "binomialpdf", "binomialcdf", "binomialquantile", "poissonpmf", "poissonpdf", "poissoncdf", "poissonquantile", "uniformpdf", "uniformcdf", "uniformquantile", "geometricpmf", "geometricpdf", "geometriccdf", "geometricquantile"]
         for name in distributions {

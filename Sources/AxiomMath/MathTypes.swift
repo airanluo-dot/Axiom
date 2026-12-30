@@ -118,6 +118,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     case complex(ComplexNumber)
     case boolean(Bool)
     case list([MathValue])
+    case matrix(MathMatrix)
 
     public var realValue: Double? {
         switch self {
@@ -129,6 +130,15 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     }
     public var doubleValue: Double? { realValue }
     public var listValue: [MathValue]? { if case .list(let value) = self { return value }; return nil }
+    public var matrixValue: MathMatrix? { if case .matrix(let value) = self { return value }; return nil }
+    public var isExact: Bool {
+        switch self {
+        case .exact: return true
+        case .matrix(let matrix): return matrix.isExact
+        case .list(let values): return values.allSatisfy(\.isExact)
+        default: return false
+        }
+    }
     public var complexValue: ComplexNumber? {
         switch self {
         case .exact(let value): return ComplexNumber(real: value.doubleValue)
@@ -144,6 +154,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .complex(let value): return value.description
         case .boolean(let value): return value ? "true" : "false"
         case .list(let values): return "[" + values.map(\.description).joined(separator: ", ") + "]"
+        case .matrix(let value): return value.description
         }
     }
     public static func integer(_ value: Int64) -> MathValue { .exact(Rational(value)) }
@@ -158,6 +169,10 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     }
     public func requireList() throws -> [MathValue] {
         guard let value = listValue else { throw MathError.domain("A list is required") }
+        return value
+    }
+    public func requireMatrix() throws -> MathMatrix {
+        guard let value = matrixValue else { throw MathError.domain("A typed matrix is required; construct one with matrix([[...]])") }
         return value
     }
 }

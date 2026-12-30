@@ -72,7 +72,7 @@ enum MathInputNormalizer {
                             if characters[cursor] == "\\" && characters[cursor + 1] == "\\" { rows.append((start, cursor)); cursor += 2; start = cursor } else { cursor += 1 }
                         }
                         rows.append((start, contentEnd))
-                        append(environment.text == "cases" ? "{" : "[", span(begin, afterName))
+                        append(environment.text == "cases" ? "{" : "matrix([", span(begin, afterName))
                         var rowCount = 0
                         for row in rows where !String(characters[row.0..<row.1]).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                             let content = try run(row.0, row.1, depth: depth + 1)
@@ -85,7 +85,7 @@ enum MathInputNormalizer {
                                 append("[", span(row.0, row.1)); appendPart(NormalizedSource(text: content.text.replacingOccurrences(of: "&", with: ","), spans: content.spans)); append("]", span(row.0, row.1))
                             }
                         }
-                        append(environment.text == "cases" ? "}" : "]", span(begin, after)); i = after
+                        append(environment.text == "cases" ? "}" : "])", span(begin, after)); i = after
                     } else if command.isEmpty {
                         if i < upper && [",", ";", "!", " "].contains(characters[i]) { append(" ", span(begin, i + 1)); i += 1 }
                         else if i < upper { append(String(characters[i]), span(begin, i + 1)); i += 1 }
@@ -95,7 +95,7 @@ enum MathInputNormalizer {
                     append("^(", span(i, i + 2)); appendPart(body); append(")", span(i, after)); i = after
                 } else if c == "_", i + 1 < upper, characters[i + 1] == "{" {
                     let (body, after) = try group(i + 1)
-                    guard body.text.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" }) else { throw MathError.syntax("A subscript identifier must contain letters or digits", span(i, after)) }
+                    guard !body.text.isEmpty, body.text.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" }) else { throw MathError.syntax("A subscript identifier must contain letters or digits", span(i, after)) }
                     append("_", span(i, i + 1)); appendPart(body); i = after
                 } else if superscript[c] != nil {
                     let begin = i; var power = ""
@@ -123,7 +123,7 @@ public struct MathParser: Sendable {
 }
 
 private struct Token {
-    enum Kind: Equatable { case number(String), identifier(String), operation(String), leftParen, rightParen, leftBracket, rightBracket, leftBrace, rightBrace, comma, colon, bar, end }
+    enum Kind: Equatable { case number(String), identifier(String), operation(String), leftParen, rightParen, leftBracket, rightBracket, leftBrace, rightBrace, comma, semicolon, colon, bar, end }
     var kind: Kind
     var span: SourceSpan
 }
@@ -187,7 +187,8 @@ private struct PrattParser {
             case "]": kind = .rightBracket
             case "{": kind = .leftBrace
             case "}": kind = .rightBrace
-            case ",", ";": kind = .comma
+            case ",": kind = .comma
+            case ";": kind = .semicolon
             case ":": kind = .colon
             case "|": kind = .bar
             case "√": kind = .operation("sqrt")
@@ -215,8 +216,21 @@ private struct PrattParser {
         while true {
             if case .operation(let op) = current.kind, ["!", "%"].contains(op), minimum <= 10 { advance(); left = .unary(op, left); continue }
             if current.kind == .leftBracket && minimum <= 10 {
-                advance(); let index = try expression(0); try expect(.rightBracket, "Expected ] after list index")
-                left = .call("at", [left, index]); continue
+                advance()
+                let row = try indexSelector()
+                if current.kind == .semicolon {
+                    advance(); let column = try indexSelector()
+                    try expect(.rightBracket, "Expected ] after matrix indices")
+                    if let row, let column { left = .call("matrixAt", [left, row, column]) }
+                    else if let row { left = .call("matrixRows", [left, row]) }
+                    else if let column { left = .call("matrixColumns", [left, column]) }
+                    else { left = .call("matrix", [left]) }
+                } else {
+                    guard let row else { throw MathError.syntax("A list index is required", current.span) }
+                    try expect(.rightBracket, "Expected ] after list index")
+                    left = .call("at", [left, row])
+                }
+                continue
             }
             if current.kind == .leftBrace && minimum <= 2 {
                 advance(); let condition = try expression(0); try expect(.rightBrace, "Expected } after domain restriction")
@@ -257,6 +271,12 @@ private struct PrattParser {
         }
         return nil
     }
+    mutating func indexSelector() throws -> MathExpression? {
+        if current.kind == .semicolon || current.kind == .rightBracket { return nil }
+        var selections = [try expression(0)]
+        while current.kind == .comma { advance(); selections.append(try expression(0)) }
+        return selections.count == 1 ? selections[0] : .list(selections)
+    }
     mutating func prefix() throws -> MathExpression {
         let token = current; advance()
         switch token.kind {
@@ -267,7 +287,7 @@ private struct PrattParser {
                 try expect(.leftParen, "Expected ( after function power")
                 var arguments: [MathExpression] = []
                 if current.kind != .rightParen {
-                    repeat { arguments.append(try expression(0)); if current.kind != .comma { break }; advance() } while true
+                    repeat { arguments.append(try expression(0)); if current.kind != .comma && current.kind != .semicolon { break }; advance() } while true
                 }
                 try expect(.rightParen, "Expected ) after function arguments")
                 if exponent == .unary("-", .number(1)), let inverse = ["sin": "asin", "cos": "acos", "tan": "atan", "sec": "asec", "csc": "acsc", "cot": "acot"][name] { return .call(inverse, arguments) }
@@ -278,7 +298,7 @@ private struct PrattParser {
                 if current.kind != .rightParen {
                     repeat {
                         arguments.append(try expression(0))
-                        if current.kind != .comma { break }; advance()
+                        if current.kind != .comma && current.kind != .semicolon { break }; advance()
                     } while true
                 }
                 try expect(.rightParen, "Expected ) after function arguments")
@@ -296,7 +316,7 @@ private struct PrattParser {
         case .leftBracket:
             var values: [MathExpression] = []
             if current.kind != .rightBracket {
-                repeat { values.append(try expression(0)); if current.kind != .comma { break }; advance() } while true
+                repeat { values.append(try expression(0)); if current.kind != .comma && current.kind != .semicolon { break }; advance() } while true
             }
             try expect(.rightBracket, "Expected ] after list")
             if values.count == 1, case .call("range", _) = values[0] { return values[0] }
@@ -307,7 +327,7 @@ private struct PrattParser {
                 let condition = try expression(0)
                 if current.kind == .colon { advance(); let value = try expression(0); pieces.append((condition, value)) }
                 else { otherwise = condition; break }
-                if current.kind != .comma { break }; advance()
+                if current.kind != .comma && current.kind != .semicolon { break }; advance()
             }
             try expect(.rightBrace, "Expected } after piecewise expression")
             return .piecewise(pieces, otherwise: otherwise)

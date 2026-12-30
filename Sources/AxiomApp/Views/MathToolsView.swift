@@ -74,7 +74,7 @@ struct MathToolsView: View {
                         Picker("矩阵运算", selection: $method) {
                             ForEach(matrixMethods, id: \.0) { Text($0.1).tag($0.0) }
                         }
-                        Text("使用嵌套列表输入矩阵。对称矩阵可求特征分解；线性方程在其他参数中指定 rhs。")
+                        Text("使用 matrix([[1,2],[3,4]]) 或矩阵变量输入。可精确执行的运算保留有理数；数值分解会明确标注所用精度。")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     if operation == "statistics" {
@@ -130,8 +130,10 @@ struct MathToolsView: View {
 
     private var usesExpression: Bool { !["statistics", "distribution", "regression", "convert"].contains(operation) }
     private var matrixMethods: [(String, String)] {
-        [("rref", "简化行阶梯形"), ("determinant", "行列式"), ("inverse", "逆矩阵"), ("transpose", "转置"),
-         ("trace", "迹"), ("eigen", "对称矩阵特征分解"), ("nullspace", "零空间"), ("solve", "线性方程组"),
+        [("rref", "简化行阶梯形"), ("rank", "秩"), ("determinant", "行列式"), ("inverse", "逆矩阵"), ("transpose", "转置"),
+         ("trace", "迹"), ("eigen", "一般矩阵特征分解"), ("eigenSymmetric", "对称矩阵特征分解"),
+         ("svd", "奇异值分解"), ("pseudoinverse", "Moore–Penrose 伪逆"),
+         ("nullspace", "零空间"), ("solve", "线性方程组"),
          ("leastSquares", "最小二乘"), ("add", "加法"), ("subtract", "减法"), ("multiply", "乘法"),
          ("scale", "数乘"), ("power", "矩阵幂")]
     }
@@ -145,7 +147,7 @@ struct MathToolsView: View {
     }
     private var parameterHelp: String {
         switch operation {
-        case "matrix": return "JSON 对象：rhs 为右端向量，other 为第二个矩阵，scalar 为倍数，exponent 为整数幂。"
+        case "matrix": return "JSON 对象：otherExpression 为第二个矩阵表达式，scalarExpression 为倍数表达式，rhsExpression 为右端向量表达式，exponent 为整数幂；rhs、other、scalar 也可直接填写数值数据。"
         case "statistics": return "JSON 对象：x、y 为双样本列表；null 为零假设值；sigma 为已知标准差；confidence 为置信水平；alternative 可选 twoSided、less、greater。"
         case "distribution": return "JSON 对象：name 选择 normal、t、chiSquare、uniform、binomial、poisson、geometric、exponential、gamma、beta、f 或 discrete；op 选择 pdf、cdf、quantile、probability 或 sample，并填写分布参数。"
         case "regression": return "JSON 对象：x、y 为数据列表，op 为 linear、polynomial 或 custom。多项式填 degree；自定义模型填 expression、parameters（参数名称）、initial（初值）。"
@@ -170,15 +172,8 @@ struct MathToolsView: View {
             if operation == "limit" || operation == "series" { arguments["point"] = .number(try numeric(point)) }
             if operation == "series" { arguments["order"] = .number(Double(order)) }
             if operation == "matrix" {
-                let (engine, _) = try WorkspaceEvaluator.makeEngine(workspace)
-                guard case .list(let rows) = try engine.evaluate(expression) else { throw AutomationError.invalidArgument("矩阵应输入为嵌套列表。") }
-                arguments["values"] = .array(try rows.map { row in
-                    guard case .list(let entries) = row else { throw AutomationError.invalidArgument("每一行都必须是列表。") }
-                    return .array(try entries.map { entry in
-                        guard let number = entry.realValue, number.isFinite else { throw AutomationError.invalidArgument("矩阵需要有限实数。") }
-                        return .number(number)
-                    })
-                })
+                // The shared adapter chooses exact or numerical algorithms. Keep
+                // the original expression so rational entries never pass through Double here.
                 arguments["op"] = .string(method)
             }
             if operation == "statistics" {

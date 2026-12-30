@@ -17,22 +17,29 @@ public struct AutomationRequest: Codable, Sendable {
 public struct AutomationService: Sendable {
     public let rootURL: URL?
     private let modules: [String: any AlgorithmModule]
+    private let plotModules: [String: any PlotAlgorithmModule]
+    let importers: [String: any DataImporterModule]
     let mathModules: [any MathFunctionModule]
     let sessions: WorkspaceSessionRegistry?
-    public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = [], mathModules: [any MathFunctionModule] = [], sessions: WorkspaceSessionRegistry? = nil) {
+    public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = [], mathModules: [any MathFunctionModule] = [], plotModules: [any PlotAlgorithmModule] = [], importers: [any DataImporterModule] = [], sessions: WorkspaceSessionRegistry? = nil) {
         self.rootURL = rootURL?.standardizedFileURL.resolvingSymlinksInPath()
         self.modules = Dictionary(modules.map { ($0.descriptor.name, $0) }, uniquingKeysWith: { _, last in last })
         self.mathModules = mathModules
+        self.plotModules = Dictionary(plotModules.map { ($0.descriptor.name, $0) }, uniquingKeysWith: { _, last in last })
+        self.importers = Dictionary(importers.map { ($0.identifier, $0) }, uniquingKeysWith: { _, last in last })
         self.sessions = sessions
     }
     public var toolDescriptors: [ToolDescriptor] {
-        let names = Set(modules.keys)
+        let names = Set(modules.keys).union(plotModules.keys)
         let builtins = ToolRegistry.tools + (sessions == nil ? [] : ToolRegistry.sessionTools) + (AxiomRecognitionEngine.isAvailable ? ToolRegistry.recognitionTools : [])
-        return builtins.filter { !names.contains($0.name) } + modules.values.map(\.descriptor).sorted { $0.name < $1.name }
+        var custom = plotModules.mapValues(\.descriptor)
+        custom.merge(modules.mapValues(\.descriptor)) { _, algorithm in algorithm }
+        return builtins.filter { !names.contains($0.name) } + custom.values.sorted { $0.name < $1.name }
     }
     /// Native recognition is asynchronous. Both the CLI/MCP adapters and native
     /// callers use this entry point when an operation can require an OS actor.
     public func executeAsync(_ request: AutomationRequest) async throws -> JSONValue {
+        try Task.checkCancellation()
         if let module = modules[request.operation] { return try module.execute(arguments: request.arguments) }
         if request.operation == "recognize" { return try await recognizeOperation(request.arguments) }
         if request.operation == "batch" {
@@ -52,12 +59,18 @@ public struct AutomationService: Sendable {
     public func execute(_ request: AutomationRequest) throws -> JSONValue {
         let a = request.arguments
         if let module = modules[request.operation] { return try module.execute(arguments: a) }
+        if let module = plotModules[request.operation] {
+            let document = try workspace(a)
+            let context = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+            return try module.plot(in: document, engine: context, arguments: a)
+        }
         if request.operation.hasPrefix("session.") { return try sessionOperation(request) }
         switch request.operation {
         case "recognize": throw AutomationError.notSupported("Native recognition is asynchronous. Use executeAsync, the CLI, or MCP.")
         case "version": return try .from(ReleaseVersion.current)
         case "capabilities":
-            return .object(["version": .string(ReleaseVersion.current.semver), "documentSchema": .number(1), "offline": .bool(true), "tools": try .from(toolDescriptors), "arithmetic": .string("arbitrary-size exact rationals; IEEE 754 binary64 numerical algorithms; optional 1...256-place decimal elementary functions")])
+            let importerDetails: [JSONValue] = importers.values.sorted { $0.identifier < $1.identifier }.map { .object(["identifier": .string($0.identifier), "extensions": .array($0.supportedExtensions.sorted().map(JSONValue.string))]) }
+            return .object(["version": .string(ReleaseVersion.current.semver), "documentSchema": .number(1), "offline": .bool(true), "tools": try .from(toolDescriptors), "importers": .array(importerDetails), "mathFunctions": try .from(engine([:]).functionNames.sorted()), "arithmetic": .string("arbitrary-size exact rationals and typed rational matrices; IEEE 754 binary64 numerical algorithms; optional 1...256-place decimal elementary functions")])
         case "evaluate":
             let engine = try engine(a); let source = try a.string("expression")
             if a["digits"] != nil {
@@ -75,13 +88,23 @@ public struct AutomationService: Sendable {
                         definitions[name] = expression
                     }
                 }
+                var structuredEngine = engine
+                for (name, decimal) in decimals { structuredEngine.setVariable(name: name, value: .exact(try Rational(decimal: decimal))) }
+                if let value = try WorkspaceEvaluator.structuredValue(source, engine: structuredEngine, definitions: definitions) {
+                    return .object([
+                        "value": try .from(value), "text": .string(WorkspaceEvaluator.display(value)), "exact": .bool(value.isExact),
+                        "arithmetic": .string(value.isExact ? "exact-rational" : "binary64-real-or-complex"),
+                        "notes": .array([.string("The decimal-place setting applies to scalar decimal calculations; structured values retain their declared typed arithmetic.")])
+                    ])
+                }
                 return try .from(engine.highPrecision(source, digits: digits, bindings: decimals, definitions: definitions))
             }
             guard a["definitions"] == nil && a["decimalBindings"] == nil else { throw AutomationError.invalidArgument("Decimal bindings and definitions require digits=1...256") }
             let value = try engine.evaluate(source, variables: a.variables())
             let documentPrecision = try a["document"]?.decode(WorkspaceDocument.self).settings.precision ?? 15
             let precision = try a.integer("displayPrecision", default: min(15, documentPrecision), range: 1...15)
-            return .object(["value": try .from(value), "text": .string(WorkspaceEvaluator.display(value, precision: precision)), "exact": .bool({ if case .exact = value { return true }; return false }())])
+            let exact = value.isExact
+            return .object(["value": try .from(value), "text": .string(WorkspaceEvaluator.display(value, precision: precision)), "exact": .bool(exact)])
         case "parse": return try .from(engine(a).parse(a.string("expression")))
         case "simplify": return try symbolic(engine(a).simplify(a.string("expression")))
         case "expand": return try symbolic(engine(a).expand(a.string("expression")))

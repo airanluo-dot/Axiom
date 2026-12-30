@@ -2,6 +2,7 @@
 import SwiftUI
 import AxiomDocument
 import AxiomAutomation
+import AxiomMath
 
 struct MathNoteEditor: View {
     @Binding var source: String
@@ -12,6 +13,7 @@ struct MathNoteEditor: View {
     @State private var command: MathNoteCommand?
     @State private var editing: MathNoteEdit?
     @State private var values: [String: MathNoteValue] = [:]
+    @State private var parsedFormulas: [String: MathExpression] = [:]
     @State private var message: String?
 
     private struct EvaluationKey: Hashable {
@@ -36,7 +38,7 @@ struct MathNoteEditor: View {
                     .scrollContentBackground(.hidden)
                     .accessibilityLabel("数学笔记源文本")
             } else {
-                NativeMathNoteEditor(source: $source, values: values, command: command,
+                NativeMathNoteEditor(source: $source, values: values, parsedFormulas: parsedFormulas, command: command,
                                      colorScheme: colorScheme, undoManager: undoManager,
                                      requestEdit: { editing = $0; message = nil }, reportMessage: { message = $0 })
                     .frame(minHeight: 180, idealHeight: 250, maxHeight: 500)
@@ -74,10 +76,21 @@ struct MathNoteEditor: View {
 
     private func evaluateValues() async {
         let snapshot = workspace, noteSource = source
-        let expressions = Array(Set(MathNoteMarkup.runs(noteSource).filter { $0.kind == .value }.map(\.expression))).sorted()
-        guard !expressions.isEmpty else { values = [:]; return }
+        let runs = MathNoteMarkup.runs(noteSource)
+        let expressions = Array(Set(runs.filter { $0.kind == .value }.map(\.expression))).sorted()
+        let formulas = Array(Set(runs.filter { $0.kind == .inlineFormula || $0.kind == .displayedFormula }.map(\.expression))).sorted()
+        guard !expressions.isEmpty || !formulas.isEmpty else { values = [:]; parsedFormulas = [:]; return }
         let worker = Task.detached(priority: .userInitiated) {
             var values: [String: MathNoteValue] = [:]
+            var parsed: [String: MathExpression] = [:]
+            // Reserve the same document functions used for calculation. A fresh
+            // standalone parser could misread f(x) as multiplication instead.
+            if let parser = try? WorkspaceEvaluator.makeEngine(snapshot, deferScalarDefinitions: true).0 {
+                for formula in formulas.prefix(128) {
+                    if Task.isCancelled { break }
+                    if let expression = try? parser.parse(formula) { parsed[formula] = expression }
+                }
+            }
             do {
                 let document = try JSONValue.from(snapshot)
                 let service = AutomationService()
@@ -100,11 +113,12 @@ struct MathNoteEditor: View {
             } catch {
                 for expression in expressions { values[expression] = MathNoteValue(text: error.localizedDescription, isError: true) }
             }
-            return values
+            return (values: values, formulas: parsed)
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
         guard !Task.isCancelled, workspace.revision == snapshot.revision, source == noteSource else { return }
-        values = result
+        values = result.values
+        parsedFormulas = result.formulas
     }
 }
 

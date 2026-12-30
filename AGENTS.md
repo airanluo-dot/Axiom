@@ -12,6 +12,7 @@ the first Beta into an MVP or turn internal module work into separate releases.
 - `AxiomPlot`: 2D sampling and 3D meshes; the UI and machine API share these algorithms.
 - `AxiomGeometry`: construction dependency graph, constraints and measurements.
 - `AxiomDocument`: open JSON documents, revisions, CSV/TSV, common file semantics.
+- `AxiomRecognition`: asynchronous offline OS recognition with open stroke sources.
 - `AxiomAutomation`: shared operation dispatcher, workspace evaluation and format adapters.
 - `AxiomApp`: macOS 27 SwiftUI/AppKit; use system controls and Liquid Glass.
 - `axiom` and `axiom-mcp`: adapters over the same dispatcher, never separate solvers.

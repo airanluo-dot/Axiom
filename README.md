@@ -31,6 +31,7 @@ are not automatically published as Releases.
 | AxiomNumerics | Matrices, native Accelerate decompositions, statistics, distributions and regression |
 | AxiomPlot / AxiomGeometry | Shared curve/mesh sampling and dynamic constructions |
 | AxiomDocument | Open versioned JSON, file revisions, CSV/TSV and history |
+| AxiomRecognition | Offline native image/stroke recognition and portable correction data |
 | AxiomAutomation | One dispatcher for UI, CLI, structured API, MCP and App Intents |
 | AxiomApp | Native document windows, formula editing, graphics, recognition and optional local explanations |
 
@@ -44,6 +45,8 @@ release metadata. No Desmos API, account requirement or embedded browser is used
 - [Machine-readable coverage ledger](Docs/Coverage.json)
 - [Acceptance and physical Mac procedures](Docs/Acceptance.md)
 - [Agent API and MCP](Docs/AgentAPI.md)
+- [Shared architecture](Docs/Architecture.md)
+- [File formats and preservation](Docs/FileFormats.md)
 - [Open document schema](Schema/workspace.schema.json)
 - [Contributor/Agent instructions](AGENTS.md)
 

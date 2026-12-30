@@ -26,8 +26,30 @@ enum BuiltinFunctions {
         return result
     }
     static func numericList(_ value: MathValue) throws -> [Double] { try value.requireList().map { try $0.requireReal() } }
-    static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions) throws -> MathValue {
+    /// Translation followed by independent scaling keeps the Pearson ratio
+    /// finite when the original squared values would overflow or underflow.
+    private static func correlation(_ x: [Double], _ y: [Double]) throws -> Double {
+        func normalizedOffsets(_ values: [Double]) -> [Double] {
+            let origin = values[0]
+            var offsets = values.map { $0 - origin }
+            if !offsets.allSatisfy(\.isFinite) {
+                let inputScale = values.map(abs).max() ?? 0
+                offsets = values.map { $0 / inputScale - origin / inputScale }
+            }
+            let scale = offsets.map(abs).max() ?? 0
+            return scale == 0 ? offsets : offsets.map { $0 / scale }
+        }
+        let a = normalizedOffsets(x), b = normalizedOffsets(y)
+        let am = sum(a) / Double(a.count), bm = sum(b) / Double(b.count)
+        let da = a.map { $0 - am }, db = b.map { $0 - bm }
+        let aa = sum(da.map { $0 * $0 }), bb = sum(db.map { $0 * $0 })
+        guard aa > 0, bb > 0 else { throw MathError.domain("Correlation is undefined for constant data") }
+        let cross = sum(zip(da, db).map { $0 * $1 })
+        return max(-1, min(1, cross / sqrt(aa) / sqrt(bb)))
+    }
+    static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions, matrixBackend: MatrixBackend? = nil) throws -> MathValue {
         let name = originalName.lowercased()
+        if MatrixBuiltins.names.contains(name) { return try MatrixBuiltins.apply(name, values, backend: matrixBackend) }
         if name.hasPrefix("log_"), let base = Double(name.dropFirst(4)) {
             try arity(name, values, 1...1)
             return try apply("log", [values[0], .real(base)], options: options)
@@ -41,7 +63,8 @@ enum BuiltinFunctions {
             let list = flattened(values)
             if name == "count" || name == "length" { return .integer(Int64(list.count)) }
             if name == "sum" || name == "total" || name == "product" {
-                return try list.reduce(.integer(name == "product" ? 1 : 0)) { try arithmetic(name == "product" ? "*" : "+", $0, $1) }
+                guard let first = list.first else { return .integer(name == "product" ? 1 : 0) }
+                return try list.dropFirst().reduce(first) { try arithmetic(name == "product" ? "*" : "+", $0, $1, matrixBackend: matrixBackend) }
             }
             guard !list.isEmpty else { throw MathError.domain("\(name) requires at least one value") }
             if name == "mean" { return try arithmetic("/", apply("total", list, options: options), .integer(Int64(list.count))) }
@@ -68,13 +91,9 @@ enum BuiltinFunctions {
         case "cov", "covp", "corr":
             try arity(name, values, 2...2); let x = try numericList(values[0]), y = try numericList(values[1])
             guard x.count == y.count, x.count >= (name == "covp" ? 1 : 2) else { throw MathError.dimensionMismatch("Paired data must have equal lengths and sufficient observations") }
+            if name == "corr" { return .real(try correlation(x, y)) }
             let mx = sum(x) / Double(x.count), my = sum(y) / Double(y.count)
             let cross = sum(zip(x, y).map { ($0 - mx) * ($1 - my) })
-            if name == "corr" {
-                let denominator = sqrt(sum(x.map { ($0 - mx) * ($0 - mx) }) * sum(y.map { ($0 - my) * ($0 - my) }))
-                guard denominator > 0 else { throw MathError.domain("Correlation is undefined for constant data") }
-                return .real(cross / denominator)
-            }
             return .real(cross / Double(x.count - (name == "covp" ? 0 : 1)))
         case "join": return .list(flattened(values))
         case "sort", "reverse", "unique":
@@ -160,23 +179,41 @@ enum BuiltinFunctions {
             guard base > 0, base != 1 else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
             return try arithmetic("/", apply("ln", [values[0]], options: options), .real(log(base)))
         case "atan2", "hypot", "mod", "remainder":
-            try arity(name, values, 2...2); let a = try values[0].requireReal(), b = try values[1].requireReal()
+            try arity(name, values, 2...2)
+            if name == "mod" || name == "remainder", case .exact(let x) = values[0], case .exact(let y) = values[1] {
+                guard !y.isZero else { throw MathError.divisionByZero }
+                if x.isInteger, y.isInteger {
+                    var remainder = try x.numerator.quotientAndRemainder(dividingBy: y.numerator).remainder
+                    if name == "mod", !remainder.isZero, remainder.isNegative != y.numerator.isNegative { remainder = remainder + y.numerator }
+                    return .exact(Rational(remainder))
+                }
+                let ratio = try x.divided(by: y)
+                let division = try ratio.numerator.quotientAndRemainder(dividingBy: ratio.denominator)
+                var quotient = division.quotient
+                if name == "mod", ratio.numerator.isNegative, !division.remainder.isZero { quotient = quotient - .one }
+                return try checked(.exact(x - y * Rational(quotient)))
+            }
+            let a = try values[0].requireReal(), b = try values[1].requireReal()
             switch name {
             case "atan2": guard a != 0 || b != 0 else { throw MathError.domain("atan2(0,0) is undefined") }; return .real(atan2(a, b) * (options.angleUnit == .degrees ? 180 / .pi : 1))
             case "hypot": return .real(hypot(a, b))
             default:
                 guard b != 0 else { throw MathError.divisionByZero }
-                if case .exact(let x) = values[0], case .exact(let y) = values[1], x.isInteger, y.isInteger {
-                    var remainder = try x.numerator.quotientAndRemainder(dividingBy: y.numerator).remainder
-                    if name == "mod", !remainder.isZero, remainder.isNegative != y.numerator.isNegative { remainder = remainder + y.numerator }
-                    return .exact(Rational(remainder))
-                }
-                return .real(name == "mod" ? a - b * floor(a / b) : a.truncatingRemainder(dividingBy: b))
+                var remainder = a.truncatingRemainder(dividingBy: b)
+                if name == "mod", remainder != 0, (remainder < 0) != (b < 0) { remainder += b }
+                return .real(remainder)
             }
         case "round":
             try arity(name, values, 1...2); let places = values.count == 2 ? try integer(values[1]) : 0
+            if case .exact(let value) = values[0] { return try checked(.exact(value.rounded(places: places))) }
             guard (-300...300).contains(places) else { throw MathError.domain("Binary64 round digits must be in -300...300") }
-            let factor = pow(10, Double(places)); return try checked(.real((values[0].requireReal() * factor).rounded() / factor))
+            let value = try values[0].requireReal(), factor = pow(10, Double(abs(places)))
+            if places >= 0 {
+                let scaled = value * factor
+                if !scaled.isFinite { return .real(value) }
+                return try checked(.real(scaled.rounded() / factor))
+            }
+            return try checked(.real((value / factor).rounded() * factor))
         case "clamp":
             try arity(name, values, 3...3); let x = try values[0].requireReal(), a = try values[1].requireReal(), b = try values[2].requireReal()
             guard a <= b else { throw MathError.domain("Clamp lower bound exceeds upper bound") }; return .real(max(a, min(b, x)))

@@ -4,6 +4,7 @@ import AxiomNumerics
 
 extension AutomationService {
     func matrixOperation(_ a: [String: JSONValue]) throws -> JSONValue {
+        if a["expression"] != nil { return try matrixExpressionOperation(a) }
         let op = try a.string("op", default: "rref")
         if op == "identity" { return try .from(Matrix.identity(a.integer("size", range: 1...1024))) }
         let m = try Matrix(a.matrix())
@@ -13,6 +14,7 @@ extension AutomationService {
         case "inverse": return try .from(m.inverse(tolerance: tolerance))
         case "transpose": return try .from(m.transposed())
         case "rref": return try .from(m.rref(tolerance: tolerance))
+        case "rank": return .number(Double(try m.rref(tolerance: tolerance).pivotColumns.count))
         case "solve": return try .from(m.solve(a.numbers("rhs"), tolerance: tolerance))
         case "nullspace": return try .from(m.nullspace(tolerance: tolerance))
         case "eigen": return try .from(m.eigendecomposition(tolerance: tolerance))

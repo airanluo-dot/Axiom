@@ -13,6 +13,7 @@ axiom evaluate '1/3 + 1/6'
 axiom solve 'x^2 - 2 = 0'
 axiom request '{"operation":"evaluate","arguments":{"expression":"pi","digits":50}}'
 axiom matrix '{"op":"solve","values":[[1,1],[1,-1]],"rhs":[3,1]}'
+axiom matrix '{"op":"inverse","expression":"matrix([[1/3,0],[0,2/5]])"}'
 axiom plot2d '{"expression":"1/x","bounds":{"xMin":-5,"xMax":5,"yMin":-5,"yMax":5}}'
 axiom document.create '{"title":"Pre-Calculus","path":"study.axiom"}'
 axiom serve
@@ -31,6 +32,17 @@ selects 1–256 decimal places and `decimalBindings` carries decimal strings. Th
 high-precision route never silently falls back to binary64, but its transcendental
 estimates do not carry certified interval error bounds.
 
+Use `matrix([[...]])` for a typed matrix and `[[...]]` for nested lists. Matrix
+expressions preserve exact rational entries through determinant, inverse, RREF,
+rank and nullspace calculations. Numerical decompositions report binary64 and
+whether exact input was converted. The source form of `matrix` accepts
+`expression`, `otherExpression`, `scalarExpression` and `rhsExpression`; JSON
+`values`/`other`/`rhs` arrays select the numerical interface. Exact linear solves
+report `unique`, `infinite` or `none`, with pivot/free columns and a particular
+solution plus nullspace basis when consistent. Matrix expression indices are
+one-based; JSON array positions and returned pivot/free column offsets are
+zero-based.
+
 ## MCP stdio
 
 Launch `axiom-mcp --root /absolute/path/to/workspaces`. Configure this executable
@@ -45,6 +57,13 @@ and executed with `tools/call`, using operation names such as `evaluate` and
 Mathematical/domain failures return `isError:true`; malformed methods/parameters
 use JSON-RPC errors. All tool names and schemas come from `ToolRegistry`.
 
+Independent tool calls may complete out of order. Match replies by JSON-RPC id.
+Dependent edits should await the preceding result or use an ordered `batch`.
+The host accepts `notifications/cancelled` with `params.requestId`, cancels the
+corresponding task and suppresses its response. Numerical loops and native
+recognition check cancellation cooperatively; already completed side effects
+are not rolled back. EOF waits for accepted, uncancelled requests to finish.
+
 MCP reference: https://modelcontextprotocol.io/specification/2025-11-25/basic/transports
 and https://modelcontextprotocol.io/specification/2025-11-25/server/tools.
 
@@ -53,13 +72,15 @@ and https://modelcontextprotocol.io/specification/2025-11-25/server/tools.
 | Family | Operations / required details |
 |---|---|
 | Algebra | evaluate, parse, simplify, expand, factor, differentiate, integrate, solve, limit, series, ode, analyze |
-| Matrix | matrix: identity, add/subtract/multiply/scale/power, trace, determinant, inverse, transpose, rref, solve, leastSquares, nullspace, eigen/eigenSymmetric, svd, pseudoinverse |
+| Matrix | matrix: identity, add/subtract/multiply/scale/power, trace, determinant, inverse, transpose, rref, rank, solve, leastSquares, nullspace, eigen/eigenSymmetric, svd, pseudoinverse |
 | Statistics | statistics: summary, quantile, covariance, correlation, spearman, histogram, dotplot, boxplot, z/t/proportion/chi-square inference |
 | Distribution | normal/t/chi-square/uniform/binomial/Poisson/geometric/discrete plus gamma/beta/F/exponential; pdf/pmf/cdf/quantile/probability/sample/summary |
 | Regression | linear, polynomial with degree, custom expression with parameter names and initial values; returns residuals/convergence |
 | Plot | plot2d with expression/bounds; plot3d kind surface/implicit/parametric/curve/region/tangent/section/revolution |
 | Geometry | geometry document DAG; evaluate, constraints, residuals, move, append |
 | Files | document.create/open/save/edit/evaluate/search/list/action, import, export |
+| Live Agent workspace | session.open/list/get/edit/action/undo/redo/save/close, session.timer.start/stop |
+| Native recognition | recognize: one image path, imageBase64, or open stroke drawing; optional language hints |
 | Convenience | convert units, documented bilingual natural commands, batch, capabilities, version |
 
 `solve` distinguishes finite solutions, identity, no solutions and undetermined.
@@ -75,6 +96,22 @@ one prior snapshot. `batch` executes ordered independent requests and is not a
 filesystem transaction. To construct blocks, use the complete schema in
 `Schema/workspace.schema.json`; optional fields remain absent when unused.
 
+`axiom serve` and one MCP process keep live sessions. `session.open` returns a
+session id; subsequent session operations take that id and return current
+revision, document and undo/timer state. `expectedRevision` protects an edit
+against an intervening session change. Timers apply the same simultaneous
+action semantics at the supplied interval and form one undo transaction.
+`maximumTicks` bounds a timer when supplied. Changes stay in memory until
+`session.save`; close refuses unsaved changes unless `discardUnsaved:true` is
+explicit. Sessions do not attach to an already open native UI window.
+
+Native recognition is advertised only where the macOS implementation is
+available. `recognize` returns candidate text, available confidence/bounds,
+engine provenance and `requiresCorrection:true`. It never directly overwrites
+a formula. Handwriting uses `Schema/strokes.schema.json`, retains the original
+samples and does not invent per-character confidence. See the accuracy and
+two-dimensional layout acceptance requirements before treating OCR as complete.
+
 `export` requires destination and format. An existing destination requires an
 explicit `overwrite:true`; document edits should use revision-controlled save.
 Markdown exported by Axiom contains human-readable material plus a complete,
@@ -85,9 +122,17 @@ MathML represent appropriate expressions. PNG/PDF/SVG are rendered artifacts.
 
 `MathFunctionModule` installs verified native functions into the shared engine;
 `AlgorithmModule` declares a ToolDescriptor and executes structured operations;
-`DataImporterModule` declares extensions and returns structured imported data.
+`PlotAlgorithmModule` receives the actual workspace and the shared engine;
+`DataImporterModule` declares extensions and returns a complete WorkspaceDocument
+encoded as JSONValue. The importer host validates that document and uses the
+same revision-aware destination save as built-in importers. Select a custom
+importer by `importer` id or an unambiguous extension. `capabilities` exposes
+installed importer ids/extensions, function names and live tool descriptors.
 `FunctionPluginManifest` loads local expression functions; see its JSON Schema
-and `Examples/functions.axiomplugin.json`. API results identify unsupported
+and `Examples/functions.axiomplugin.json`. Importing a manifest creates editable
+function blocks and preserves the original manifest/license as a note. Native
+modules are compiled into a host; expression manifests load at runtime without
+executing external binaries. API results identify unsupported
 operations rather than substituting a language-model answer.
 
 ## App Intents

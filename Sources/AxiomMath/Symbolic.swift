@@ -154,11 +154,23 @@ extension MathEngine {
             if name == "log", arguments.count == 2 {
                 return try d(.binary("/", .call("ln", [arguments[0]]), .call("ln", [arguments[1]])), &remaining)
             }
+            if ["root", "nthroot"].contains(name), arguments.count == 2,
+               case .number(let order) = try simplify(arguments[1]), order.isInteger,
+               let degree = order.numerator.int64Value, degree != 0, (-100_000...100_000).contains(degree) {
+                let u = arguments[0], du = try d(u, &remaining)
+                if degree == 1 { return du }
+                let denominator = MathExpression.binary("*", .number(order), .binary("^", .call(name, arguments), .number(order - 1)))
+                let interior = MathExpression.binary(degree % 2 == 0 ? ">" : "!=", u, zero)
+                return .piecewise([(interior, .binary("/", du, denominator))], otherwise: nil)
+            }
             guard arguments.count == 1 else { throw MathError.unsupported("No symbolic derivative rule for \(originalName) with \(arguments.count) arguments") }
             let u = arguments[0], du = try d(u, &remaining)
             let angular: MathExpression = angleMode == .degrees ? .binary("/", .symbol("pi"), .number(180)) : one
             let inverseAngular: MathExpression = angleMode == .degrees ? .binary("/", .number(180), .symbol("pi")) : one
             let outside: MathExpression
+            var interior: MathExpression?
+            let square = MathExpression.binary("^", u, two)
+            let magnitude = MathExpression.call("abs", [u])
             switch name {
             case "sin": outside = .binary("*", angular, .call("cos", [u]))
             case "cos": outside = .unary("-", .binary("*", angular, .call("sin", [u])))
@@ -166,13 +178,48 @@ extension MathEngine {
             case "sec": outside = .binary("*", angular, .binary("*", .call("sec", [u]), .call("tan", [u])))
             case "csc": outside = .unary("-", .binary("*", angular, .binary("*", .call("csc", [u]), .call("cot", [u]))))
             case "cot": outside = .unary("-", .binary("*", angular, .binary("^", .call("csc", [u]), two)))
-            case "asin", "arcsin": outside = .binary("/", inverseAngular, .call("sqrt", [.binary("-", one, .binary("^", u, two))]))
-            case "acos", "arccos": outside = .unary("-", .binary("/", inverseAngular, .call("sqrt", [.binary("-", one, .binary("^", u, two))])))
+            case "asin", "arcsin":
+                outside = .binary("/", inverseAngular, .call("sqrt", [.binary("-", one, square)]))
+                interior = .binary("<", magnitude, one)
+            case "acos", "arccos":
+                outside = .unary("-", .binary("/", inverseAngular, .call("sqrt", [.binary("-", one, square)])))
+                interior = .binary("<", magnitude, one)
             case "atan", "arctan": outside = .binary("/", inverseAngular, .binary("+", one, .binary("^", u, two)))
+            // These real principal branches match the evaluator. In particular
+            // acot uses atan2(1,x), which is continuous through x=0.
+            // Inverse-function reference: https://dlmf.nist.gov/4.23
+            case "asec", "arcsec", "acsc", "arccsc":
+                let positive = MathExpression.binary("/", inverseAngular, .binary("*", magnitude, .call("sqrt", [.binary("-", square, one)])))
+                outside = name == "asec" || name == "arcsec" ? positive : .unary("-", positive)
+                interior = .binary(">", magnitude, one)
+            case "acot", "arccot": outside = .unary("-", .binary("/", inverseAngular, .binary("+", one, square)))
             case "sinh": outside = .call("cosh", [u])
             case "cosh": outside = .call("sinh", [u])
             case "tanh": outside = .binary("^", .call("sech", [u]), two)
+            case "sech": outside = .unary("-", .binary("*", .call("sech", [u]), .call("tanh", [u])))
+            case "csch": outside = .unary("-", .binary("*", .call("csch", [u]), .call("coth", [u])))
+            case "coth": outside = .unary("-", .binary("^", .call("csch", [u]), two))
+            // Domain guards keep real inverse-hyperbolic derivatives from
+            // extending into points where their source function is undefined.
+            // Reference: https://dlmf.nist.gov/4.37
+            case "asinh", "arcsinh": outside = .binary("/", one, .call("sqrt", [.binary("+", one, square)]))
+            case "acosh", "arccosh":
+                outside = .binary("/", one, .binary("*", .call("sqrt", [.binary("-", u, one)]), .call("sqrt", [.binary("+", u, one)])))
+                interior = .binary(">", u, one)
+            case "atanh", "arctanh":
+                outside = .binary("/", one, .binary("-", one, square))
+                interior = .binary("<", magnitude, one)
+            case "asech":
+                outside = .unary("-", .binary("/", one, .binary("*", u, .call("sqrt", [.binary("-", one, square)]))))
+                interior = .binary("and", .binary(">", u, zero), .binary("<", u, one))
+            case "acsch":
+                outside = .unary("-", .binary("/", one, .binary("*", magnitude, .call("sqrt", [.binary("+", one, square)]))))
+                interior = .binary("!=", u, zero)
+            case "acoth":
+                outside = .binary("/", one, .binary("-", one, square))
+                interior = .binary(">", magnitude, one)
             case "exp": outside = .call("exp", [u])
+            case "erf": outside = .binary("*", .binary("/", two, .call("sqrt", [.symbol("pi")])), .call("exp", [.unary("-", square)]))
             case "ln": outside = .binary("/", one, u)
             case "log", "log10": outside = .binary("/", one, .binary("*", u, .call("ln", [.number(10)])))
             case "log2": outside = .binary("/", one, .binary("*", u, .call("ln", [.number(2)])))
@@ -181,7 +228,8 @@ extension MathEngine {
             case "abs": return .piecewise([(.binary(">", u, zero), du), (.binary("<", u, zero), .unary("-", du))], otherwise: nil)
             default: throw MathError.unsupported("No verified symbolic derivative rule for \(originalName)")
             }
-            return .binary("*", outside, du)
+            let result = MathExpression.binary("*", outside, du)
+            return interior.map { .piecewise([($0, result)], otherwise: nil) } ?? result
         case .piecewise(let branches, let otherwise):
             var result: [(condition: MathExpression, value: MathExpression)] = []
             var prior: MathExpression?

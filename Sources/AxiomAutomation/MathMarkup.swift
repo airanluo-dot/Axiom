@@ -26,6 +26,9 @@ public enum MathMarkup {
         case .binary("^", let a, let b): return "{\(latex(a))}^{\(latex(b))}"
         case .binary(let op, let a, let b): return "\\left(\(latex(a))\(["*": "\\cdot ", "<=": "\\le ", ">=": "\\ge ", "!=": "\\ne ", "and": "\\land ", "or": "\\lor "][op] ?? op)\(latex(b))\\right)"
         case .call("sqrt", let args) where args.count == 1: return "\\sqrt{\(latex(args[0]))}"
+        case .call("matrix", let args) where args.count == 1 && matrixRows(args[0]) != nil:
+            let rows = matrixRows(args[0]) ?? []
+            return "\\begin{bmatrix}" + rows.map { $0.map(latex).joined(separator: " & ") }.joined(separator: "\\\\") + "\\end{bmatrix}"
         case .call(let name, let args): return "\\operatorname{\(name)}\\left(\(args.map(latex).joined(separator: ","))\\right)"
         case .list(let values): return "\\left[\(values.map(latex).joined(separator: ","))\\right]"
         case .piecewise(let branches, let otherwise):
@@ -56,6 +59,8 @@ public enum MathMarkup {
             if let name = ["+": "plus", "-": "minus", "*": "times", "/": "divide", "^": "power", "=": "eq", "==": "eq", "<": "lt", ">": "gt", "<=": "leq", ">=": "geq", "!=": "neq", "and": "and", "or": "or"][op] { return apply(name, [a,b]) }
             return "<apply><ci>" + escapeXML(op) + "</ci>" + content(a) + content(b) + "</apply>"
         case .call("sqrt", let args) where args.count == 1: return apply("root", args)
+        case .call("matrix", let args) where args.count == 1 && matrixRows(args[0]) != nil:
+            return "<matrix>" + (matrixRows(args[0]) ?? []).map { "<matrixrow>" + $0.map(content).joined() + "</matrixrow>" }.joined() + "</matrix>"
         case .call(let name, let args) where ["root", "nthroot"].contains(name) && args.count == 2:
             return "<apply><root/><degree>" + content(args[1]) + "</degree>" + content(args[0]) + "</apply>"
         case .call("log", let args) where args.count == 2:
@@ -68,6 +73,16 @@ public enum MathMarkup {
         case .piecewise(let branches, let otherwise):
             return "<piecewise>" + branches.map { "<piece>\(content($0.value))\(content($0.condition))</piece>" }.joined() + (otherwise.map { "<otherwise>\(content($0))</otherwise>" } ?? "") + "</piecewise>"
         }
+    }
+    private static func matrixRows(_ expression: MathExpression) -> [[MathExpression]]? {
+        guard case .list(let rows) = expression, !rows.isEmpty else { return nil }
+        var result: [[MathExpression]] = []
+        for row in rows {
+            guard case .list(let values) = row, !values.isEmpty else { return nil }
+            if let first = result.first, first.count != values.count { return nil }
+            result.append(values)
+        }
+        return result
     }
     private static func parsedRoot(_ text: String, knownFunctions: Set<String>? = nil) throws -> MathMLNode {
         guard text.utf8.count <= 32_000_000 else { throw AutomationError.invalidArgument("MathML input exceeds 32 MB") }
@@ -171,8 +186,9 @@ private final class MathMLNode {
             return function + "(" + args.joined(separator: ",") + ")"
         case "list": return "[" + (try children.map { try $0.expression() }).joined(separator: ",") + "]"
         case "matrix", "mtable":
-            guard children.allSatisfy({ $0.name == "matrixrow" || $0.name == "mtr" }) else { throw AutomationError.invalidArgument("Matrix contains a non-row child") }
-            return "[" + (try children.map { try $0.expression() }).joined(separator:",") + "]"
+            guard !children.isEmpty, children.allSatisfy({ $0.name == "matrixrow" || $0.name == "mtr" }), let columns = children.first?.children.count,
+                  columns > 0, children.allSatisfy({ $0.children.count == columns }) else { throw AutomationError.invalidArgument("A matrix must contain nonempty rows of equal length") }
+            return "matrix([" + (try children.map { try $0.expression() }).joined(separator:",") + "])"
         case "matrixrow", "mtr": return "[" + (try children.map { try $0.expression() }).joined(separator:",") + "]"
         case "mtd":
             guard !children.isEmpty else { throw AutomationError.invalidArgument("Empty MathML table cell") }
@@ -190,10 +206,16 @@ private final class MathMLNode {
             let open = attributes["open"] ?? "(", close = attributes["close"] ?? ")", separator = attributes["separators"] ?? ","
             guard separator == ",", (open == "(" && close == ")") || (open == "[" && close == "]") else { throw AutomationError.notSupported("Unsupported mfenced delimiters") }
             let contents = try children.map { try $0.expression() }
+            if children.count == 1, children[0].name == "mtable" { return contents[0] }
             if open == "[" { return "[" + contents.joined(separator:",") + "]" }
             guard contents.count == 1 else { throw AutomationError.notSupported("Parenthesized MathML tuples are not scalar expressions; use a list") }
             return "(" + contents[0] + ")"
-        case "mrow": return (try children.map { try $0.expression() }).joined(separator: " ")
+        case "mrow":
+            if children.count == 3, children[0].name == "mo", children[1].name == "mtable", children[2].name == "mo" {
+                let open = children[0].text.trimmingCharacters(in: .whitespacesAndNewlines), close = children[2].text.trimmingCharacters(in: .whitespacesAndNewlines)
+                if (open == "[" && close == "]") || (open == "(" && close == ")") { return try children[1].expression() }
+            }
+            return (try children.map { try $0.expression() }).joined(separator: " ")
         case "mo":
             if text == "\u{2062}" { return "*" }; if text == "\u{2061}" { return "" }
             guard ["+","-","−","*","×","·","/","÷","^","=","<",">","≤","≥","!=","≠","(",")","[","]",",","!","%"].contains(text) else { throw AutomationError.notSupported("Unsupported MathML operator: \(text)") }

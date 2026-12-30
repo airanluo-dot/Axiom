@@ -1,5 +1,7 @@
 import Foundation
 import AxiomMath
+import AxiomDocument
+import AxiomVersion
 
 /// Source-level native extension interfaces: no UI or transport-specific engine.
 public protocol MathFunctionModule: Sendable {
@@ -13,7 +15,14 @@ public protocol AlgorithmModule: Sendable {
 public protocol DataImporterModule: Sendable {
     var identifier: String { get }
     var supportedExtensions: Set<String> { get }
+    /// Return a complete WorkspaceDocument encoded as JSONValue. The shared
+    /// host validates it and performs the same revision-aware save as built-ins.
     func importData(_ data: Data) throws -> JSONValue
+}
+public protocol PlotAlgorithmModule: Sendable {
+    var descriptor: ToolDescriptor { get }
+    /// The host supplies the actual document and shared function/variable engine.
+    func plot(in document: WorkspaceDocument, engine: MathEngine, arguments: [String: JSONValue]) throws -> JSONValue
 }
 
 public struct FunctionPluginManifest: Codable, Sendable {
@@ -35,7 +44,10 @@ public struct FunctionPluginManifest: Codable, Sendable {
         try engine.defineAll(validatedFunctions())
     }
     public func validatedFunctions() throws -> [UserFunctionSource] {
-        guard schemaVersion == 1, !identifier.isEmpty, !license.isEmpty, Set(functions.map(\.name)).count == functions.count else { throw AutomationError.invalidArgument("Invalid function plug-in manifest") }
-        return functions.map { UserFunctionSource(name: $0.name, parameters: $0.parameters, expression: $0.expression) }
+        guard schemaVersion == 1, !identifier.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !license.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw AutomationError.invalidArgument("Invalid function plug-in manifest") }
+        _ = try SemanticVersion(version)
+        let normalized = try functions.map { UserFunctionSource(name: try MathEngine.validatedIdentifier($0.name), parameters: try $0.parameters.map(MathEngine.validatedIdentifier), expression: $0.expression) }
+        guard Set(normalized.map(\.name)).count == normalized.count else { throw AutomationError.invalidArgument("Duplicate function names or Unicode aliases in plug-in") }
+        return normalized
     }
 }

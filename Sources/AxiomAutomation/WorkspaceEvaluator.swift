@@ -21,6 +21,12 @@ public enum WorkspaceEvaluator {
     struct Definition {
         var name: String; var parameters: [String]?; var expression: String; var blockID: UUID
     }
+    private struct NumericTableColumn {
+        let name: String
+        let blockID: UUID
+        let location: String
+        let values: [Double]
+    }
     /// A single assignment is separate from comparisons and implicit plot equations.
     static func definition(_ block: MathBlock) -> Definition? {
         guard block.kind == .expression, let equal = block.source.firstIndex(of: "=") else { return nil }
@@ -83,18 +89,47 @@ public enum WorkspaceEvaluator {
             }
         }
         for (name, value) in variables { engine.setVariable(name: name, value: .real(value)) }
-        for block in document.blocks where block.enabled && block.kind == .table {
+        let allDefinitions = document.blocks.filter(\.enabled).compactMap(definition)
+        let groupedDefinitions = Dictionary(grouping: allDefinitions, by: \.name)
+        var numericColumns: [NumericTableColumn] = []
+        for (blockIndex, block) in document.blocks.enumerated() where block.enabled && block.kind == .table {
             if let table = block.table {
                 for (i, name) in table.columns.enumerated() {
                     // Text columns remain editable data; they do not invalidate an
                     // unrelated graph or pretend to be a numeric list.
-                    guard let numbers = try? table.numericColumn(i), let canonical = try? MathEngine.validatedIdentifier(name) else { continue }
-                    engine.setVariable(name: canonical, value: .list(numbers.map(MathValue.real)))
+                    guard let numbers = try? table.numericColumn(i) else { continue }
+                    let canonical = MathEngine.canonicalIdentifier(name)
+                    guard (try? MathEngine.validatedIdentifier(canonical)) != nil else { continue }
+                    let title = block.title.isEmpty ? "table at block \(blockIndex + 1)" : "table '\(block.title)' at block \(blockIndex + 1)"
+                    numericColumns.append(.init(name: canonical, blockID: block.id, location: "\(title), column \(i + 1)", values: numbers))
                 }
             }
         }
-        let allDefinitions = document.blocks.filter(\.enabled).compactMap(definition)
-        let groupedDefinitions = Dictionary(grouping: allDefinitions, by: \.name)
+        // Resolve the whole table namespace before binding any column. Otherwise
+        // importing another x/y table silently changes every dependent expression.
+        let groupedColumns = Dictionary(grouping: numericColumns, by: \.name)
+        for name in groupedColumns.keys.sorted() {
+            guard let columns = groupedColumns[name], let column = columns.first else { continue }
+            let message: String?
+            if columns.count > 1 {
+                let locations = columns.map(\.location).joined(separator: "; ")
+                message = "Duplicate numeric table column or Unicode alias '\(name)': \(locations). Rename the conflicting columns; none of these columns is bound."
+            } else if groupedDefinitions[name] != nil || variables[name] != nil {
+                message = "Numeric table column '\(name)' in \(column.location) conflicts with an explicit variable, slider or function definition. Rename the table column; it is not bound."
+            } else {
+                message = nil
+            }
+            if let message {
+                diagnostics.append(message)
+                for blockID in Set(columns.map(\.blockID)) {
+                    let previous = blockErrors[blockID]?.error
+                    let combined = previous.map { $0 + "\n" + message } ?? message
+                    blockErrors[blockID] = .init(text: "", error: combined)
+                }
+            } else {
+                engine.setVariable(name: name, value: .list(column.values.map(MathValue.real)))
+            }
+        }
         for (name, values) in groupedDefinitions where values.count > 1 {
             let message = "Duplicate definition or Unicode alias: \(name)"
             diagnostics.append(message)
@@ -152,11 +187,21 @@ public enum WorkspaceEvaluator {
             do {
                 if document.mode == .professional && document.settings.precision > 15 {
                     let source = definition(block)?.expression ?? block.source
+                    if let value = try structuredValue(source, engine: state.engine, definitions: definitions) {
+                        let note = value.isExact
+                            ? "Exact rational collection arithmetic; the decimal-place setting applies to scalar decimal calculations."
+                            : "Collection arithmetic uses binary64 for approximate entries; the decimal-place setting does not increase their precision."
+                        results[block.id] = .init(text: display(value), value: value, notes: [note])
+                        state.engine.constants["ans"] = value
+                        decimalBindings.removeValue(forKey: "ans")
+                        continue
+                    }
                     let precise = try state.engine.highPrecision(source, digits: document.settings.precision, bindings: decimalBindings, definitions: definitions)
                     var notes = precise.notes
                     if (try? state.engine.parse(source).symbols.contains("ans")) == true { notes.append("ans uses the previous displayed decimal result.") }
                     results[block.id] = .init(text: precise.decimal, notes: notes)
                     decimalBindings["ans"] = precise.decimal
+                    state.engine.constants["ans"] = .exact(try Rational(decimal: precise.decimal))
                     continue
                 }
                 if let value = state.definitions[block.id] {
@@ -188,6 +233,51 @@ public enum WorkspaceEvaluator {
         return .init(results: results, variables: state.variables, diagnostics: state.diagnostics)
     }
 
+    /// Structured values keep their typed arithmetic when decimal scalar mode is
+    /// selected. Dependencies are loaded only when the evaluator requests them;
+    /// an unrelated exp(1000) definition therefore never overflows binary64 here.
+    static func structuredValue(_ source: String, engine: MathEngine, definitions: [String: String]) throws -> MathValue? {
+        let expression = try engine.parse(source)
+        var visited = Set<String>()
+        func usesCollections(_ expression: MathExpression) throws -> Bool {
+            switch expression {
+            case .list: return true
+            case .number, .real: return false
+            case .symbol(let spelling):
+                let name = MathEngine.canonicalIdentifier(spelling)
+                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil { return true }
+                guard visited.insert("variable:" + name).inserted, let source = definitions[name] else { return false }
+                return try usesCollections(engine.parse(source))
+            case .unary(_, let child): return try usesCollections(child)
+            case .binary(_, let left, let right): return try usesCollections(left) || usesCollections(right)
+            case .call(let name, let arguments):
+                if ["matrix", "identity", "zeros", "range", "sequence", "repeat"].contains(name) { return true }
+                for argument in arguments { if try usesCollections(argument) { return true } }
+                if visited.insert("function:" + name).inserted, let function = engine.userFunctions[name] { return try usesCollections(function.expression) }
+                return false
+            case .piecewise(let branches, let otherwise):
+                for branch in branches { if try usesCollections(branch.condition) || usesCollections(branch.value) { return true } }
+                return try otherwise.map(usesCollections) ?? false
+            }
+        }
+        guard try usesCollections(expression) else { return nil }
+        var evaluator = engine, resolving = Set<String>()
+        var loaded = Set<String>()
+        func evaluate(_ expression: MathExpression) throws -> MathValue {
+            do { return try evaluator.evaluate(expression) }
+            catch MathError.undefinedSymbol(let spelling) {
+                let name = MathEngine.canonicalIdentifier(spelling)
+                guard let source = definitions[name], !loaded.contains(name), resolving.insert(name).inserted else { throw MathError.undefinedSymbol(spelling) }
+                guard resolving.count <= 256 else { throw MathError.resourceLimit("Structured dependency depth exceeds 256") }
+                let value = try evaluate(evaluator.parse(source))
+                resolving.remove(name); loaded.insert(name)
+                evaluator.setVariable(name: name, value: value)
+                return try evaluate(expression)
+            }
+        }
+        return try evaluate(expression)
+    }
+
     /// Formatting never changes the typed value or fabricates additional precision.
     /// Rational results retain their exact fraction representation.
     public static func display(_ value: MathValue, precision: Int = 15) -> String {
@@ -200,6 +290,9 @@ public enum WorkspaceEvaluator {
             if number.real == 0 { return real(number.imaginary) + "i" }
             return real(number.real) + (number.imaginary < 0 ? " - " : " + ") + real(abs(number.imaginary)) + "i"
         case .list(let values): return "[" + values.map { display($0, precision: digits) }.joined(separator: ", ") + "]"
+        case .matrix(let matrix):
+            let rows = matrix.values.map { "[" + $0.map { display($0, precision: digits) }.joined(separator: ", ") + "]" }
+            return "matrix([" + rows.joined(separator: ", ") + "])"
         default: return value.description
         }
     }

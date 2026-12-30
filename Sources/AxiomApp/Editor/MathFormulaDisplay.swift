@@ -56,6 +56,17 @@ struct MathFormulaDisplay: View {
                 childView(right, grouped: needsGrouping(right, relativeTo: op, right: true))
             })
         case .call(let name, let arguments):
+            if name == "matrix", arguments.count == 1, let rows = matrixRows(arguments[0]) {
+                return AnyView(HStack(spacing: 4) {
+                    MatrixBracket(left: true).stroke(lineWidth: 1).frame(width: 5)
+                    Grid(horizontalSpacing: 12, verticalSpacing: 6) {
+                        ForEach(rows.indices, id: \.self) { row in
+                            GridRow { ForEach(rows[row].indices, id: \.self) { column in childView(rows[row][column]) } }
+                        }
+                    }
+                    MatrixBracket(left: false).stroke(lineWidth: 1).frame(width: 5)
+                }.fixedSize())
+            }
             if name == "sqrt", arguments.count == 1 {
                 return AnyView(HStack(spacing: 0) {
                     text("√", scale: 1.35)
@@ -71,21 +82,6 @@ struct MathFormulaDisplay: View {
                 text(")")
             })
         case .list(let values):
-            let rows = values.compactMap { value -> [MathExpression]? in
-                if case .list(let entries) = value { return entries }; return nil
-            }
-            if !rows.isEmpty, rows.count == values.count, let count = rows.first?.count,
-               count > 0, rows.allSatisfy({ $0.count == count }) {
-                return AnyView(HStack(spacing: 4) {
-                    MatrixBracket(left: true).stroke(lineWidth: 1).frame(width: 5)
-                    Grid(horizontalSpacing: 12, verticalSpacing: 6) {
-                        ForEach(rows.indices, id: \.self) { row in
-                            GridRow { ForEach(rows[row].indices, id: \.self) { column in childView(rows[row][column]) } }
-                        }
-                    }
-                    MatrixBracket(left: false).stroke(lineWidth: 1).frame(width: 5)
-                }.fixedSize())
-            }
             return AnyView(HStack(spacing: 2) { text("["); argumentList(values); text("]") })
         case .piecewise(let branches, let otherwise):
             return AnyView(HStack(spacing: 6) {
@@ -105,6 +101,15 @@ struct MathFormulaDisplay: View {
 
     private func text(_ value: String, scale: CGFloat = 1) -> some View {
         Text(value).font(.system(size: size * scale, design: .serif)).fixedSize()
+    }
+    private func matrixRows(_ expression: MathExpression) -> [[MathExpression]]? {
+        guard case .list(let values) = expression else { return nil }
+        let rows = values.compactMap { value -> [MathExpression]? in
+            if case .list(let entries) = value { return entries }; return nil
+        }
+        guard !rows.isEmpty, rows.count == values.count, let count = rows.first?.count,
+              count > 0, rows.allSatisfy({ $0.count == count }) else { return nil }
+        return rows
     }
     private func childView(_ value: MathExpression, scale: CGFloat = 1, grouped: Bool = false) -> some View {
         HStack(spacing: 1) {

@@ -29,7 +29,7 @@ struct FormulaTree: Equatable, Identifiable {
         case .root: return "sqrt(\(child(0)))"
         case .power: return "(\(child(0)))^(\(child(1)))"
         case .subscripted: return "\(child(0))_\(child(1))"
-        case .matrix: return "[" + children.map { "[" + $0.children.map(\.source).joined(separator: ",") + "]" }.joined(separator: ",") + "]"
+        case .matrix: return "matrix([" + children.map { "[" + $0.children.map(\.source).joined(separator: ",") + "]" }.joined(separator: ",") + "])"
         case .cases: return "{" + children.map { "\($0.child(1)):\($0.child(0))" }.joined(separator: ",") + "}"
         }
     }
@@ -95,8 +95,10 @@ struct FormulaTree: Equatable, Identifiable {
                 .fromSource(String(value[..<position])), .fromSource(String(value[value.index(after: position)...]))
             ])
         }
-        if value.hasPrefix("[["), value.hasSuffix("]]") {
-            let rows = split(String(value.dropFirst().dropLast()), delimiter: ",")
+        if value.hasPrefix("matrix("), value.hasSuffix(")"), isWrapped(String(value.dropFirst(6))) {
+            let contents = String(value.dropFirst(7).dropLast()).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard contents.hasPrefix("[["), contents.hasSuffix("]]") else { return .atom(source) }
+            let rows = split(String(contents.dropFirst().dropLast()), delimiter: ",")
             if rows.allSatisfy({ $0.hasPrefix("[") && $0.hasSuffix("]") }) {
                 let children = rows.map {
                     FormulaTree(kind: .row, children: split(String($0.dropFirst().dropLast()), delimiter: ",").map(FormulaTree.fromSource))

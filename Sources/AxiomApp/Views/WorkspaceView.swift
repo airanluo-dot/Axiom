@@ -9,6 +9,7 @@ import AxiomPlot
 struct WorkspaceView: View {
     @Bindable var document: NativeWorkspaceDocument
     @Environment(\.undoManager) private var undoManager
+    @Environment(\.openDocument) private var openDocument
     @SceneStorage("workspacePresentation") private var presentation = "notebook"
     @SceneStorage("workspaceInspectorVisible") private var inspectorVisible = true
     @State private var selectedID: UUID?
@@ -20,6 +21,8 @@ struct WorkspaceView: View {
     @State private var exportVisible = false
     @State private var message: AxiomMessage?
     @State private var importing = false
+    @State private var importTask: Task<Void, Never>?
+    @State private var openingImportedDocument = false
     @State private var timerBlockID: UUID?
     @State private var timerToken: UUID?
     @State private var sliderBlockID: UUID?
@@ -84,7 +87,10 @@ struct WorkspaceView: View {
             if let timerToken, timerToken != token { stopActionTimer() }
             if let sliderToken, sliderToken != token { stopSliderAnimation() }
         }
-        .onDisappear { stopActionTimer(); stopSliderAnimation() }
+        .onDisappear {
+            stopActionTimer(); stopSliderAnimation()
+            if !openingImportedDocument { importTask?.cancel() }
+        }
         .onChange(of: workspace.blocks.map(\.id)) { _, ids in
             if let selectedID, !ids.contains(selectedID) { self.selectedID = ids.first }
         }
@@ -132,7 +138,10 @@ struct WorkspaceView: View {
             HStack {
                 Text("\(workspace.blocks.count) 个内容块").font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                if importing { ProgressView().controlSize(.small) }
+                if importing {
+                    ProgressView().controlSize(.small)
+                    Button("取消导入") { importTask?.cancel() }.controlSize(.small)
+                }
                 Menu {
                     ForEach(BlockKind.allCases, id: \.rawValue) { kind in
                         Button(kind.displayName, systemImage: kind.symbol) { insertBlock(kind) }
@@ -474,44 +483,115 @@ struct WorkspaceView: View {
     }
 
     private func chooseImportFiles() {
+        guard !importing else { return }
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
-        panel.message = "导入 Axiom、Markdown、LaTeX、MathML、CSV、TSV 或图片。"
+        panel.message = "完整数学文档独立打开或转换，保留变量与设置；CSV、TSV 和图片插入当前工作区。"
         panel.begin { response in if response == .OK { importURLs(panel.urls) } }
     }
 
     private func importURLs(_ urls: [URL]) {
-        guard !urls.isEmpty else { return }
+        guard !urls.isEmpty, !importing else { return }
         importing = true
-        Task {
-            var blocks: [MathBlock] = [], failures: [String] = []
+        let initialRevision = workspace.revision
+        let canReplaceEmpty = urls.count == 1 && document.configuration.fileURL == nil && workspace.blocks.isEmpty && workspace.variables.isEmpty
+        importTask = Task {
+            defer { importing = false; importTask = nil }
+            var items: [(url: URL, kind: NativeImportKind, workspace: WorkspaceDocument)] = []
+            var failures: [String] = []
             for url in urls {
+                if Task.isCancelled { break }
                 let access = url.startAccessingSecurityScopedResource()
                 defer { if access { url.stopAccessingSecurityScopedResource() } }
-                let result = await Task.detached(priority: .userInitiated) {
-                    Result {
-                        let value = try AutomationService().execute(AutomationRequest(operation: "import", arguments: ["path": .string(url.path)]))
-                        return try value.decode(WorkspaceDocument.self)
+                do {
+                    let worker = Task.detached(priority: .userInitiated) {
+                        try Task.checkCancellation()
+                        return try NativeWorkspaceImport.read(url)
                     }
-                }.value
-                switch result {
-                case .success(let imported):
-                    blocks.append(contentsOf: imported.blocks.map { block in
-                        var copy = block; copy.id = UUID()
-                        copy.column = min(copy.column ?? 0, (workspace.settings.notebookColumns ?? 1) - 1)
-                        return copy
-                    })
-                case .failure(let error): failures.append("\(url.lastPathComponent)：\(error.localizedDescription)")
-                }
+                    let imported = try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
+                    try Task.checkCancellation()
+                    items.append((url, imported.kind, imported.workspace))
+                } catch is CancellationError { break }
+                catch { failures.append("\(url.lastPathComponent)：\(error.localizedDescription)") }
             }
-            if !blocks.isEmpty {
-                document.change("导入内容", undoManager: undoManager) { $0.blocks.append(contentsOf: blocks) }
-                selectedID = blocks.first?.id; presentation = "notebook"
+            let content = items.filter { $0.kind == .content }.map(\.workspace)
+            // Commit insertable content before opening other windows. The system may
+            // reuse an untouched untitled window when opening a native document.
+            if !content.isEmpty, !Task.isCancelled {
+                do {
+                    var changed = workspace
+                    let previousCount = changed.blocks.count
+                    let column = min(selectedBlock?.column ?? 0, (workspace.settings.notebookColumns ?? 1) - 1)
+                    for imported in content { changed = try NativeWorkspaceImport.insertingContent(imported, into: changed, column: column) }
+                    document.change("导入表格与图片", undoManager: undoManager) { $0 = changed }
+                    selectedID = changed.blocks.dropFirst(previousCount).first?.id
+                    presentation = "notebook"
+                } catch { failures.append(error.localizedDescription) }
             }
-            if !failures.isEmpty { message = AxiomMessage(title: "部分文件未能导入", detail: failures.joined(separator: "\n")) }
-            importing = false
+            for item in items where item.kind != .content {
+                if Task.isCancelled { break }
+                let access = item.url.startAccessingSecurityScopedResource()
+                defer { if access { item.url.stopAccessingSecurityScopedResource() } }
+                do {
+                    if item.kind == .nativeDocument {
+                        do { try await openImportedDocument(at: item.url) }
+                        catch {
+                            try Task.checkCancellation()
+                            try await openImportedCopy(item.workspace, from: item.url, reason: "系统未能直接打开此文件。可以将完整内容保存为 Axiom 副本后打开；原文件不会被修改。")
+                        }
+                    } else if canReplaceEmpty, workspace.revision == initialRevision, document.configuration.fileURL == nil {
+                        document.change("导入完整数学文档", undoManager: undoManager) { $0 = item.workspace }
+                        selectedID = item.workspace.blocks.first?.id
+                        presentation = "notebook"
+                    } else {
+                        try await openImportedCopy(item.workspace, from: item.url, reason: "将完整工作区转换为独立 Axiom 文档，保留变量、角度、精度、分栏和所有内容。")
+                    }
+                } catch is CancellationError { break }
+                catch { failures.append("\(item.url.lastPathComponent)：\(error.localizedDescription)") }
+            }
+            if !failures.isEmpty {
+                let alert = NSAlert()
+                alert.messageText = "部分文件未能导入"
+                alert.informativeText = failures.joined(separator: "\n")
+                alert.addButton(withTitle: "好")
+                if let window = NSApp.keyWindow { alert.beginSheetModal(for: window, completionHandler: { _ in }) }
+                else { _ = alert.runModal() }
+            }
         }
+    }
+
+    private func openImportedDocument(at url: URL) async throws {
+        openingImportedDocument = true
+        defer { openingImportedDocument = false }
+        try await openDocument(at: url)
+    }
+
+    private func openImportedCopy(_ imported: WorkspaceDocument, from sourceURL: URL, reason: String) async throws {
+        let presentation = NativeImportSavePanel()
+        let panel = presentation.panel
+        panel.allowedContentTypes = [.axiomWorkspace]
+        panel.canCreateDirectories = true
+        panel.nameFieldStringValue = NativeWorkspaceImport.copyName(for: sourceURL)
+        panel.message = reason
+        let response = await presentation.response()
+        try Task.checkCancellation()
+        guard response == .OK, let destination = panel.url else { return }
+        guard destination.standardizedFileURL.resolvingSymlinksInPath() != sourceURL.standardizedFileURL.resolvingSymlinksInPath() else {
+            throw AutomationError.invalidArgument("请选择新的 Axiom 文件名，原始导入文件需要保留。")
+        }
+        let access = destination.startAccessingSecurityScopedResource()
+        defer { if access { destination.stopAccessingSecurityScopedResource() } }
+        let worker = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            let store = DocumentStore()
+            let expected = FileManager.default.fileExists(atPath: destination.path) ? try store.load(from: destination).revision : nil
+            _ = try store.save(imported, to: destination, expectedRevision: expected)
+        }
+        try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
+        try Task.checkCancellation()
+        do { try await openImportedDocument(at: destination) }
+        catch { throw AutomationError.invalidArgument("完整副本已保存至 \(destination.path)，但窗口未能打开：\(error.localizedDescription)") }
     }
 
     private func chooseImage(for id: UUID) {

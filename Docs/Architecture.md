@@ -1,0 +1,71 @@
+# Architecture and shared semantics
+
+The app, command line, MCP server and App Intents call the same computation and
+document components. Native controls do not contain alternative mathematical
+algorithms.
+
+| Component | Responsibility |
+|---|---|
+| AxiomMath | Parser and source spans; exact rationals and complex values; elementary high precision; symbolic and numerical calculus |
+| AxiomNumerics | Float64 linear algebra, distributions, inference, regression and reproducible simulation |
+| AxiomPlot | Adaptive 2D curves, implicit contours/regions, 3D meshes and sections with cancellation |
+| AxiomGeometry | Construction graph, transformations, intersections, constraints and measurements |
+| AxiomDocument | Portable workspace data, validation, revisions, coordinated file saves and history |
+| AxiomRecognition | Open stroke data and native offline Vision/PencilKit adapters |
+| AxiomAutomation | Typed requests, tool descriptions, workspace dependencies, sessions and format adapters |
+| AxiomVersion | The single release source and numerical SemVer/channel selection |
+| AxiomApp | SwiftUI document windows, AppKit editing, native graphics, accessibility and optional local explanations |
+
+## Evaluation
+
+The workspace reserves all user function signatures before parsing their bodies.
+Scalar definitions resolve dependencies independent of their visual order; cycles
+and ambiguous aliases produce diagnostics. Typed exact constants remain in the
+engine. A plot only injects its changing coordinates, so a large exact constant
+is not silently replaced by its rounded display value.
+
+Functions have lexical global bindings plus their own parameters. Explicit
+`with` scopes temporarily override that environment. A function's caller
+parameters do not become global variables for other functions.
+
+Ordinary numerical algorithms use binary64 and return convergence/residual
+information appropriate to the operation. Exact rationals preserve integer
+arithmetic. High precision resolves original source definitions under a decimal
+context and increases working precision until independent recomputation stabilizes
+the requested output. Stability is not a certified interval bound.
+
+## Native documents and Agent sessions
+
+The macOS 27 document model delegates OS file presentation/autosave to SwiftUI's
+native document APIs. User edits register UndoManager operations. Continuous
+slider/action changes form a single undoable session while still marking document
+changes for autosave.
+
+Agent sessions are process-local and use DocumentHistory with the same workspace
+model. Timers use the same simultaneous action evaluator. CLI `serve` and MCP
+enable these sessions; one-shot CLI invocations do not advertise persistent state.
+Sessions remain unsaved until an explicit session.save.
+
+## Native rendering and recognition
+
+2D drawing uses Canvas/Core Graphics and shared sampled geometry. The 3D scene
+uses native SceneKit with its Metal renderer. The source contains no embedded
+browser or cross-platform UI framework. Camera coordinates are normalized for
+rendering without rewriting the mathematical document.
+
+Recognition is asynchronous, cancellable and offline through Apple frameworks.
+Its results enter the same editable formula and evaluation path after correction.
+Optional localhost language models receive computed results for explanation; they
+cannot provide substitute numeric answers to the math API. External redirects
+from the local explanation endpoint are rejected.
+
+## Build and verification
+
+Swift Package Manager builds the decoupled libraries and command-line adapters.
+The Xcode project builds the real Apple Silicon app and App Intents metadata.
+CI checks the portable engine separately from the macOS 27 SDK and actual app
+bundle. A portable executable named Axiom is not accepted as a Mac app.
+
+A complete release needs the 358-row scope ledger, actual native build and protocol
+results, real installation artifacts and physical Mac evidence. Neither source
+presence, CI process launch nor a desired frame rate counts as measured acceptance.

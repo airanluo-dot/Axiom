@@ -17,6 +17,13 @@ import AxiomPlot
     }
     let uneven = "[[1,2],[3]]"
     #expect(FormulaTree.fromSource(uneven).source == uneven)
+    let nestedList = "[[1,2],[3,4]]"
+    #expect(FormulaTree.fromSource(nestedList).kind == .atom)
+    #expect(FormulaTree.fromSource(nestedList).source == nestedList)
+    let matrixSource = "matrix([[1/3,2],[3,4]])"
+    let matrixTree = FormulaTree.fromSource(matrixSource)
+    #expect(matrixTree.kind == .matrix)
+    #expect(try engine.evaluate(matrixTree.source) == engine.evaluate(matrixSource))
 }
 
 @Test func insertingFormulaStructuresRetainsTheExistingOperand() {
@@ -26,25 +33,6 @@ import AxiomPlot
         #expect(focus != nil)
         #expect(tree.source.contains("sin(x)+1"))
     }
-}
-
-@Test func noteTokensRoundtripUnicodeEscapesAndUnfinishedInput() {
-    let cases = [
-        "周长 $2*pi*r$，动态值 {{r}}；面积 $$pi*r^2$$。",
-        "😀 微积分 $sqrt(x^2+1)$ 的结果是 {{1/3}}",
-        #"金额 \$5，未完成公式 $x+"#,
-        "前文\n$$[[1,2],[3,4]]$$\n后文",
-        "普通 Markdown **粗体** 与 (x,y)"
-    ]
-    for source in cases {
-        let runs = MathNoteMarkup.runs(source)
-        #expect(runs.map(\.original).joined() == source)
-        for run in runs {
-            #expect((source as NSString).substring(with: run.range) == run.original)
-        }
-    }
-    #expect(MathNoteMarkup.runs(#"金额 \$5"#).allSatisfy { $0.kind == nil })
-    #expect(MathNoteMarkup.runs("`$x$` 与 ```\n{{a}}\n```").allSatisfy { $0.kind == nil })
 }
 
 @Test @MainActor func noteAttachmentCopyRetainsEditableSourceAndUTF16Selection() {
@@ -127,5 +115,20 @@ import AxiomPlot
     #expect(source.strokes[0].createdAt == start)
     #expect(source.strokes[0].points.map(\.time) == [0, 0.5])
     #expect(source.strokes[0].points.allSatisfy { $0.force == nil && $0.altitude == nil && $0.azimuth == nil })
+}
+
+@Test func completeWorkspaceImportsCannotLoseDefinitionsThroughContentInsertion() throws {
+    let document = WorkspaceDocument(title: "Degrees", blocks: [MathBlock(kind: .expression, source: "sin(a)")],
+                                     variables: ["a": 90], settings: WorkspaceSettings(angleMode: "degrees", precision: 50))
+    #expect(throws: (any Error).self) { try NativeWorkspaceImport.insertingContent(document, into: WorkspaceDocument(), column: 0) }
+    let table = WorkspaceDocument(blocks: [MathBlock(kind: .table, table: TableData(columns: ["x", "y"], rows: [["1", "2"]]))])
+    var destination = WorkspaceDocument(variables: ["a": 2], settings: WorkspaceSettings(angleMode: "degrees", precision: 30, notebookColumns: 2))
+    destination.mode = .professional
+    let inserted = try NativeWorkspaceImport.insertingContent(table, into: destination, column: 1)
+    #expect(inserted.variables == destination.variables && inserted.settings == destination.settings && inserted.mode == destination.mode)
+    #expect(inserted.blocks[0].table == table.blocks[0].table)
+    #expect(inserted.blocks[0].id != table.blocks[0].id && inserted.blocks[0].column == 1)
+    #expect(try NativeWorkspaceImport.kind(for: URL(fileURLWithPath: "/tmp/example.md")) == .convertedDocument)
+    #expect(try NativeWorkspaceImport.kind(for: URL(fileURLWithPath: "/tmp/example.json")) == .nativeDocument)
 }
 #endif

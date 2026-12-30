@@ -38,10 +38,19 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     process = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in messages)+'\n', text=True,capture_output=True,timeout=60,check=True)
     replies = [json.loads(line) for line in process.stdout.splitlines()]
     assert len(replies) == 5 and not process.stderr.strip()
-    assert replies[0]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
-    assert len(replies[1]['result']['tools']) >= 25
-    assert replies[2]['result']['structuredContent']['variables']['a'] == 3
-    assert replies[3]['result']['isError'] is False
-    assert replies[4]['result']['isError'] is True
+    by_id = {reply['id']:reply for reply in replies}
+    assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
+    assert len(by_id[2]['result']['tools']) >= 25
+    assert by_id[3]['result']['structuredContent']['variables']['a'] == 3
+    assert by_id[4]['result']['isError'] is False
+    assert by_id[5]['result']['isError'] is True
+    cancellation = messages[:2] + [
+        {'jsonrpc':'2.0','id':'mesh','method':'tools/call','params':{'name':'plot3d','arguments':{'kind':'implicit','expression':'x^2+y^2+z^2=1','resolution':128}}},
+        {'jsonrpc':'2.0','method':'notifications/cancelled','params':{'requestId':'mesh','reason':'Integration cancellation check'}},
+        {'jsonrpc':'2.0','id':'ping','method':'ping'},
+    ]
+    cancelled = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in cancellation)+'\n', text=True,capture_output=True,timeout=10,check=True)
+    responses = [json.loads(line) for line in cancelled.stdout.splitlines()]
+    assert {item['id'] for item in responses} == {1,'ping'} and not cancelled.stderr.strip()
 print('CLI, actual decimal precision, disk revisions and MCP stdio interoperability passed.')
 

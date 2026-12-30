@@ -43,7 +43,10 @@ def generate():
         "NSSupportsSuddenTermination": True,
         "NSAppTransportSecurity": {"NSAllowsLocalNetworking": True},
         "NSHumanReadableCopyright": "Copyright © 2026 Axiom contributors",
-        "CFBundleDocumentTypes": [{"CFBundleTypeName": "Axiom Math Workspace", "CFBundleTypeRole": "Editor", "LSHandlerRank": "Owner", "LSItemContentTypes": ["io.github.airanluo-dot.axiom.workspace"]}],
+        "CFBundleDocumentTypes": [
+            {"CFBundleTypeName": "Axiom Math Workspace", "CFBundleTypeRole": "Editor", "LSHandlerRank": "Owner", "LSItemContentTypes": ["io.github.airanluo-dot.axiom.workspace"]},
+            {"CFBundleTypeName": "Axiom JSON Workspace", "CFBundleTypeRole": "Editor", "LSHandlerRank": "Alternate", "LSItemContentTypes": ["public.json"]}
+        ],
         "UTExportedTypeDeclarations": [{"UTTypeIdentifier": "io.github.airanluo-dot.axiom.workspace", "UTTypeDescription": "Axiom Math Workspace", "UTTypeConformsTo": ["public.json"], "UTTypeTagSpecification": {"public.filename-extension": ["axiom"], "public.mime-type": "application/vnd.axiom.workspace+json"}}]
     }
     (config / "Generated-Info.plist").write_bytes(plistlib.dumps(info, sort_keys=True))

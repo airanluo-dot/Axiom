@@ -16,8 +16,29 @@ extension AutomationService {
         let title = try a.string("title", default: path.map { URL(fileURLWithPath: $0).deletingPathExtension().lastPathComponent } ?? "Imported")
         var document = WorkspaceDocument(title: title)
         let text = String(data: data, encoding: .utf8)
+        let builtins: Set<String> = ["axiom", "json", "axiomplugin", "csv", "tsv", "md", "markdown", "tex", "latex", "mathml", "mml", "xml", "png", "jpg", "jpeg", "tiff", "pdf", "svg"]
+        let selectedImporter: (any DataImporterModule)?
+        if let identifier = try optionalString("importer") {
+            guard let module = importers[identifier] else { throw AutomationError.invalidArgument("Unknown data importer: \(identifier)") }
+            selectedImporter = module
+        } else if !builtins.contains(format) {
+            let candidates = importers.values.filter { $0.supportedExtensions.map { $0.lowercased() }.contains(format) }
+            guard candidates.count <= 1 else { throw AutomationError.invalidArgument("Multiple importers support this format; select an importer identifier explicitly") }
+            selectedImporter = candidates.first
+        } else { selectedImporter = nil }
+        if let selectedImporter { document = try selectedImporter.importData(data).decode(WorkspaceDocument.self).validated() }
+        else {
         switch format {
-        case "axiom", "json": document = try DocumentCodec.decode(data)
+        case "axiom", "json", "axiomplugin":
+            let parsedJSON = try? JSONDecoder().decode(JSONValue.self, from: data)
+            let isManifest = format == "axiomplugin" || (format == "json" && parsedJSON?["functions"].arrayValue != nil)
+            if isManifest {
+                let manifest = try JSONDecoder().decode(FunctionPluginManifest.self, from: data)
+                let functions = try manifest.validatedFunctions()
+                var context = try engine([:]); try context.defineAll(functions)
+                document.blocks = functions.map { MathBlock(source: "\($0.name)(\($0.parameters.joined(separator: ",")))=\($0.expression)") }
+                document.blocks.append(MathBlock(kind: .note, title: "Function extension source", source: "\(manifest.identifier) · \(manifest.version) · \(manifest.license)\n\n" + (text ?? "")))
+            } else { document = try DocumentCodec.decode(data) }
         case "csv", "tsv":
             guard let text else { throw AutomationError.invalidArgument("CSV/TSV must use UTF-8") }
             document.blocks = [MathBlock(kind: .table, title: title, table: try DelimitedText.decode(text, delimiter: format == "csv" ? "," : "\t"))]
@@ -55,6 +76,7 @@ extension AutomationService {
             let mime = ["png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "tiff": "image/tiff", "pdf": "application/pdf", "svg": "image/svg+xml"][format]!
             document.blocks = [MathBlock(kind: .image, title: title, asset: .init(name: path.map { URL(fileURLWithPath: $0).lastPathComponent } ?? title + "." + format, mimeType: mime, data: data))]
         default: throw AutomationError.notSupported("Unsupported import format: \(format)")
+        }
         }
         if let destination = try optionalString("destination") { document = try DocumentStore().save(document, to: resolvedURL(destination)) }
         return try .from(document.validated())

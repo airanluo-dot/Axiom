@@ -12,7 +12,7 @@ public final class MCPConnection: @unchecked Sendable {
     private let lifecycleLock = NSLock()
     public init(service: AutomationService = .init(sessions: WorkspaceSessionRegistry())) { self.service = service }
 
-    private enum Route {
+    enum Route: Sendable {
         case immediate(JSONValue?)
         case tool(JSONValue, AutomationRequest)
     }
@@ -31,12 +31,16 @@ public final class MCPConnection: @unchecked Sendable {
         switch route(request) {
         case .immediate(let response): return response
         case .tool(let id, let operation):
-            do { return try Self.toolResult(id: id, output: await service.executeAsync(operation)) }
-            catch { return Self.toolFailure(id: id, error: error) }
+            return await executeTool(id: id, operation: operation)
         }
     }
 
-    private func route(_ request: JSONValue) -> Route {
+    func executeTool(id: JSONValue, operation: AutomationRequest) async -> JSONValue {
+        do { return try Self.toolResult(id: id, output: await service.executeAsync(operation)) }
+        catch { return Self.toolFailure(id: id, error: error) }
+    }
+
+    func route(_ request: JSONValue) -> Route {
         lifecycleLock.lock()
         defer { lifecycleLock.unlock() }
         let id = request.objectValue?["id"]

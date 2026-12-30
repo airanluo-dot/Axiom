@@ -66,15 +66,17 @@ public enum PlotRendering {
             context = c
         }
         let layout = PageLayout(context: context, isPDF: format == "pdf", page: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
+        let mathematics = MathTypesettingContext(document: document, mathModules: mathModules)
         try layout.text(document.title, size: 26)
         layout.y -= 12
         if let expression {
-            try layout.text(expression, size: 18)
+            try layout.formula(expression, mathematics: mathematics, size: 22)
             let style = selected?.style ?? document.blocks.first(where: { $0.source == expression && [.expression, .plot2D].contains($0.kind) })?.style ?? .init()
             let frame = try layout.frame(height: 600)
             try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules)
         } else {
             for block in selected.map({ [$0] }) ?? document.blocks {
+                try Task.checkCancellation()
                 if !block.title.isEmpty { try layout.text(block.title, size: 20) }
                 if !block.enabled { try layout.text("[disabled]", size: 12) }
                 switch block.kind {
@@ -90,11 +92,12 @@ public enum PlotRendering {
                         }
                     }
                 case .plot2D:
-                    try layout.text(block.source, size: 17)
+                    try layout.formula(block.source, mathematics: mathematics, size: 20)
                     let frame = try layout.frame(height: 430)
                     try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules)
                 case .plot3D:
-                    try layout.text(block.source + "  [default isometric view]", size: 17)
+                    try layout.formula(block.source, mathematics: mathematics, size: 20)
+                    try layout.text("[default isometric view]", size: 12)
                     let frame = try layout.frame(height: 430)
                     try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules)
                 case .geometry:
@@ -113,7 +116,8 @@ public enum PlotRendering {
                 case .action:
                     try layout.text(block.source, size: 17)
                     if let interval = block.timerInterval { try layout.text("Timer interval: \(interval) s", size: 14) }
-                case .expression, .note: try layout.text(block.source, size: 18)
+                case .expression: try layout.formula(block.source, mathematics: mathematics, size: 22)
+                case .note: try layout.note(block.source, mathematics: mathematics, precision: document.settings.precision)
                 }
                 layout.y -= 18
             }
@@ -213,6 +217,9 @@ public enum PlotRendering {
         let context: CGContext, isPDF: Bool, page: CGRect
         var y: CGFloat
         var contentWidth: CGFloat { page.width - 96 }
+        private var inlineBoxes: [(box: MathFormulaLayout, x: CGFloat)] = []
+        private var inlineWidth: CGFloat = 0
+        private let bodySize: CGFloat = 18
         init(context: CGContext, isPDF: Bool, page: CGRect) {
             self.context = context; self.isPDF = isPDF; self.page = page; y = page.maxY - 48
             whitePage()
@@ -226,6 +233,7 @@ public enum PlotRendering {
             }
         }
         func frame(height: CGFloat) throws -> CGRect {
+            try flushInline()
             try ensureSpace(height)
             y -= height
             let frame = CGRect(x: 48, y: y, width: contentWidth, height: height)
@@ -233,6 +241,7 @@ public enum PlotRendering {
             return frame
         }
         func text(_ text: String, size: CGFloat) throws {
+            try flushInline()
             let font = CTFontCreateUIFontForLanguage(.system, size, nil) ?? CTFontCreateWithName("Helvetica" as CFString, size, nil)
             let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
             let normalized = text.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
@@ -241,15 +250,169 @@ public enum PlotRendering {
             let lineHeight = max(size * 1.45, CTFontGetAscent(font) + CTFontGetDescent(font) + CTFontGetLeading(font) + 3)
             var start = 0
             while start < length {
+                try Task.checkCancellation()
                 var count = CTTypesetterSuggestLineBreak(typesetter, start, Double(contentWidth))
                 if count == 0 { count = CTTypesetterSuggestClusterBreak(typesetter, start, Double(contentWidth)) }
                 guard count > 0 else { throw AutomationError.invalidArgument("A text cluster exceeds the printable page width") }
-                try ensureSpace(lineHeight)
-                let line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
-                context.textMatrix = .identity; context.textPosition = CGPoint(x: 48, y: y - CTFontGetAscent(font)); CTLineDraw(line, context)
-                y -= lineHeight; start += count
+                var line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
+                var box = MathTypesetting.line(line, fontSize: size)
+                if box.width > contentWidth + 0.01 {
+                    count = CTTypesetterSuggestClusterBreak(typesetter, start, Double(contentWidth))
+                    guard count > 0 else { throw AutomationError.invalidArgument("A text cluster exceeds the printable page width") }
+                    line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
+                    box = MathTypesetting.line(line, fontSize: size)
+                    guard box.width <= contentWidth + 0.01 else { throw AutomationError.invalidArgument("A text cluster exceeds the printable page width") }
+                }
+                let height = max(lineHeight, box.height + 3)
+                try ensureSpace(height)
+                box.draw(in: context, atBaseline: CGPoint(x: 48, y: y - max(box.ascent, CTFontGetAscent(font))))
+                y -= height; start += count
             }
             if length == 0 { try ensureSpace(lineHeight); y -= lineHeight }
+        }
+
+        /// Formula layout never clips or omits a row. An item that cannot fit at
+        /// a readable size is represented by its complete source and a visible
+        /// diagnostic; ordinary text then wraps and paginates normally.
+        func formula(_ source: String, mathematics: MathTypesettingContext, size: CGFloat) throws {
+            try flushInline()
+            guard !source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                try text(source, size: bodySize)
+                return
+            }
+            let box: MathFormulaLayout
+            do {
+                let expression = try mathematics.expression(source)
+                box = try fitted(MathTypesetting.layout(expression, fontSize: size))
+            } catch is CancellationError { throw CancellationError() }
+            catch {
+                try text("[Formula shown as source: \(error.localizedDescription)]", size: 12)
+                try text(source, size: bodySize)
+                return
+            }
+            try display(box)
+        }
+
+        func note(_ source: String, mathematics: MathTypesettingContext, precision: Int) throws {
+            try flushInline()
+            var diagnostics: [String] = []
+            var values: [String: MathTypesettingContext.RenderedValue] = [:]
+            var formulaNumber = 0
+            for token in MathNoteTokenizer.tokens(in: source) {
+                try Task.checkCancellation()
+                guard let kind = token.kind else { try appendText(token.original); continue }
+                formulaNumber += 1
+                let box: MathFormulaLayout
+                do {
+                    let expression = try mathematics.expression(token.expression)
+                    let size: CGFloat = kind == .displayedFormula ? 22 : bodySize
+                    let formula = try MathTypesetting.layout(expression, fontSize: size)
+                    if kind == .value {
+                        let evaluated: MathTypesettingContext.RenderedValue
+                        if let cached = values[token.expression] { evaluated = cached }
+                        else { evaluated = try mathematics.value(token.expression); values[token.expression] = evaluated }
+                        let value: MathFormulaLayout
+                        switch evaluated {
+                        case .mathematical(let result): value = try MathTypesetting.layout(value: result, fontSize: size, precision: precision)
+                        case .decimal(let result): value = MathTypesetting.text(result, fontSize: size)
+                        }
+                        box = try fitted(MathTypesetting.row([formula, MathTypesetting.text("=", fontSize: size), value], gap: size * 0.22))
+                    } else { box = try fitted(formula) }
+                } catch is CancellationError { throw CancellationError() }
+                catch {
+                    if kind == .displayedFormula { try flushInline() }
+                    try appendText(token.original)
+                    if kind == .displayedFormula { try flushInline() }
+                    diagnostics.append("[Note formula \(formulaNumber) shown as source: \(error.localizedDescription)]")
+                    continue
+                }
+                if kind == .displayedFormula {
+                    try flushInline()
+                    try display(box, centered: true)
+                } else { try append(box) }
+            }
+            try flushInline()
+            for diagnostic in diagnostics { try text(diagnostic, size: 12) }
+        }
+
+        private func fitted(_ box: MathFormulaLayout) throws -> MathFormulaLayout {
+            let availableHeight = page.height - 108
+            let widthScale = box.width > 0 ? contentWidth / box.width : CGFloat(1)
+            let heightScale = box.height > 0 ? availableHeight / box.height : CGFloat(1)
+            let scale = min(1, min(widthScale, heightScale))
+            guard scale.isFinite, scale > 0, box.minimumFontSize * scale >= 8 else {
+                throw AutomationError.notSupported("The complete formula cannot fit this page while keeping its smallest text at least 8 points")
+            }
+            return scale < 1 ? try box.scaled(by: scale) : box
+        }
+
+        private func display(_ box: MathFormulaLayout, centered: Bool = false) throws {
+            let height = max(bodySize * 1.4, box.height + 12)
+            try ensureSpace(height)
+            let x: CGFloat = centered ? 48 + (contentWidth - box.width) / 2 : 48
+            box.draw(in: context, atBaseline: CGPoint(x: x, y: y - box.ascent - 6))
+            y -= height
+        }
+
+        private func append(_ box: MathFormulaLayout) throws {
+            if !inlineBoxes.isEmpty, inlineWidth + box.width > contentWidth + 0.01 { try flushInline() }
+            guard box.width <= contentWidth + 0.01 else { throw AutomationError.invalidArgument("A text cluster exceeds the printable page width") }
+            inlineBoxes.append((box, inlineWidth))
+            inlineWidth += box.width
+        }
+
+        private func flushInline(emptyLine: Bool = false) throws {
+            guard !inlineBoxes.isEmpty || emptyLine else { return }
+            let ascent = max(bodySize * 0.8, inlineBoxes.map { $0.box.ascent }.max() ?? 0)
+            let descent = max(bodySize * 0.25, inlineBoxes.map { $0.box.descent }.max() ?? 0)
+            let height = max(bodySize * 1.45, ascent + descent + bodySize * 0.22)
+            try ensureSpace(height)
+            let baseline = y - ascent
+            for item in inlineBoxes { item.box.draw(in: context, atBaseline: CGPoint(x: 48 + item.x, y: baseline)) }
+            y -= height
+            inlineBoxes.removeAll(keepingCapacity: true)
+            inlineWidth = 0
+        }
+
+        private func appendText(_ source: String) throws {
+            let normalized = source.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+            let paragraphs = normalized.components(separatedBy: "\n")
+            for (index, paragraph) in paragraphs.enumerated() {
+                try appendTextLine(paragraph)
+                if index + 1 < paragraphs.count { try flushInline(emptyLine: true) }
+            }
+        }
+
+        private func appendTextLine(_ source: String) throws {
+            let font = CTFontCreateUIFontForLanguage(.system, bodySize, nil) ?? CTFontCreateWithName("Helvetica" as CFString, bodySize, nil)
+            let attributes = [kCTFontAttributeName: font, kCTForegroundColorAttributeName: CGColor(gray: 0.12, alpha: 1)] as CFDictionary
+            let attributed = CFAttributedStringCreate(nil, source as CFString, attributes)!
+            let typesetter = CTTypesetterCreateWithAttributedString(attributed)
+            let length = CFAttributedStringGetLength(attributed)
+            var start = 0
+            while start < length {
+                try Task.checkCancellation()
+                let available = contentWidth - inlineWidth
+                if available <= 0 { try flushInline(); continue }
+                var count = CTTypesetterSuggestLineBreak(typesetter, start, Double(available))
+                if count == 0 {
+                    if !inlineBoxes.isEmpty { try flushInline(); continue }
+                    count = CTTypesetterSuggestClusterBreak(typesetter, start, Double(available))
+                }
+                guard count > 0 else { throw AutomationError.invalidArgument("A note text cluster exceeds the printable page width") }
+                var line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
+                var box = MathTypesetting.line(line, fontSize: bodySize)
+                if box.width > available + 0.01 {
+                    if !inlineBoxes.isEmpty { try flushInline(); continue }
+                    count = CTTypesetterSuggestClusterBreak(typesetter, start, Double(contentWidth))
+                    guard count > 0 else { throw AutomationError.invalidArgument("A note text cluster exceeds the printable page width") }
+                    line = CTTypesetterCreateLine(typesetter, CFRange(location: start, length: count))
+                    box = MathTypesetting.line(line, fontSize: bodySize)
+                }
+                try append(box)
+                start += count
+                if start < length { try flushInline() }
+            }
         }
     }
     private static func drawLabel(_ text: String, context: CGContext, at position: CGPoint) {

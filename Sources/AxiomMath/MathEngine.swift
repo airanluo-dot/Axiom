@@ -10,23 +10,25 @@ public struct MathEngine: Sendable {
     public var constants: [String: MathValue]
     public private(set) var userFunctions: [String: UserFunction]
     var nativeFunctions: [String: NativeMathFunction]
+    var matrixBackend: MatrixBackend?
     public var angleMode: AngleMode {
         get { options.angleUnit }
         set { options.angleUnit = newValue }
     }
     public init(angleMode: AngleMode = .radians) {
         options = EvaluationOptions(angleUnit: angleMode)
-        constants = [:]; userFunctions = [:]; nativeFunctions = [:]
+        constants = [:]; userFunctions = [:]; nativeFunctions = [:]; matrixBackend = nil
     }
     public init(options: EvaluationOptions) {
-        self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]
+        self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; matrixBackend = nil
     }
     public static let builtinFunctionNames: Set<String> = [
         "sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "atan2", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot",
         "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh",
         "sqrt", "root", "nthroot", "cbrt", "exp", "ln", "log", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "round", "trunc", "mod", "remainder", "factorial", "nCr", "nPr", "ncr", "npr", "gcd", "lcm",
         "real", "imag", "imaginary", "conj", "arg", "complex", "polar", "degrees", "radians", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "join", "sort", "reverse", "unique", "repeat", "range", "sequence", "at", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr",
-        "if", "with", "derivative", "integral", "erf", "gamma", "lgamma", "hypot", "clamp"
+        "if", "with", "derivative", "integral", "erf", "gamma", "lgamma", "hypot", "clamp",
+        "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice"
     ]
     public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
     public var functionNames: Set<String> { Self.builtinFunctionNames.union(userFunctions.keys).union(nativeFunctions.keys) }
@@ -158,11 +160,12 @@ private final class ExpressionEvaluator {
             }
         case .binary(let operation, let left, let right):
             let a = try evaluate(left, variables: variables, depth: depth + 1)
+            if operation == "^", case .symbol("T") = right, let matrix = a.matrixValue { return .matrix(try matrix.transposed()) }
             if operation == "and", try !truth(a) { return .boolean(false) }
             if operation == "or", try truth(a) { return .boolean(true) }
             let b = try evaluate(right, variables: variables, depth: depth + 1)
             if operation == "and" || operation == "or" { return .boolean(try truth(b)) }
-            return try arithmetic(operation, a, b)
+            return try arithmetic(operation, a, b, matrixBackend: engine.matrixBackend)
         case .call(let originalName, let arguments):
             let name = MathEngine.canonicalIdentifier(originalName)
             if name == "if" {
@@ -178,17 +181,19 @@ private final class ExpressionEvaluator {
                 let end = try BuiltinFunctions.integer(evaluate(arguments[3], variables: variables, depth: depth + 1))
                 let stride = arguments.count == 5 ? try BuiltinFunctions.integer(evaluate(arguments[4], variables: variables, depth: depth + 1)) : 1
                 guard stride != 0 else { throw MathError.domain("Sequence step cannot be zero") }
-                var index = start; var result = MathValue.integer(name == "product" ? 1 : 0); var values: [MathValue] = []
+                var index = start; var result: MathValue?; var values: [MathValue] = []
                 var local = variables
                 while stride > 0 ? index <= end : index >= end {
                     local[variable] = .integer(Int64(index))
                     let value = try evaluate(arguments[0], variables: local, depth: depth + 1)
-                    if name == "sequence" { values.append(value) } else { result = try arithmetic(name == "sum" ? "+" : "*", result, value) }
+                    if name == "sequence" { values.append(value) }
+                    else if let previous = result { result = try arithmetic(name == "sum" ? "+" : "*", previous, value, matrixBackend: engine.matrixBackend) }
+                    else { result = value }
                     let next = index.addingReportingOverflow(stride)
                     guard !next.overflow else { throw MathError.resourceLimit("Sequence index overflow") }
                     index = next.partialValue
                 }
-                return name == "sequence" ? .list(values) : result
+                return name == "sequence" ? .list(values) : (result ?? .integer(name == "product" ? 1 : 0))
             }
             if name == "with" {
                 guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, value, ...", actual: arguments.count) }
@@ -251,7 +256,7 @@ private final class ExpressionEvaluator {
                 var local = globalBindings; local[variable] = values[0]
                 return try evaluate(expression, variables: local, depth: depth + 1)
             }
-            return try checked(BuiltinFunctions.apply(name, values, options: engine.options))
+            return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend))
         }
     }
 }
@@ -267,20 +272,22 @@ func checked(_ value: MathValue) throws -> MathValue {
     case .complex(let value): guard value.isFinite else { throw MathError.domain("Complex result is undefined or exceeds binary64 range") }
     case .exact(let value): guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact result exceeds 100000 digits") }
     case .list(let values): guard values.count <= 100_000 else { throw MathError.resourceLimit("List exceeds 100000 entries") }; for value in values { _ = try checked(value) }
+    case .matrix: break // MathMatrix validates scalar entries, shape and bounds at construction/decoding.
     case .boolean: break
     }
     return value
 }
 
-func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue) throws -> MathValue {
+func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBackend: MatrixBackend? = nil) throws -> MathValue {
     if case .list(let left) = a {
         if case .list(let right) = b {
             guard left.count == right.count else { throw MathError.dimensionMismatch("List lengths must match") }
-            return .list(try zip(left, right).map { try arithmetic(operation, $0, $1) })
+            return .list(try zip(left, right).map { try arithmetic(operation, $0, $1, matrixBackend: matrixBackend) })
         }
-        return .list(try left.map { try arithmetic(operation, $0, b) })
+        return .list(try left.map { try arithmetic(operation, $0, b, matrixBackend: matrixBackend) })
     }
-    if case .list(let right) = b { return .list(try right.map { try arithmetic(operation, a, $0) }) }
+    if case .list(let right) = b { return .list(try right.map { try arithmetic(operation, a, $0, matrixBackend: matrixBackend) }) }
+    if a.matrixValue != nil || b.matrixValue != nil { return try matrixArithmetic(operation, a, b, backend: matrixBackend) }
     if ["=", "!=", "<", ">", "<=", ">="].contains(operation) {
         if case .exact(let left) = a, case .exact(let right) = b {
             switch operation {

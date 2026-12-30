@@ -6,6 +6,7 @@ import AxiomMath
 struct NativeMathNoteEditor: NSViewRepresentable {
     @Binding var source: String
     var values: [String: MathNoteValue]
+    var parsedFormulas: [String: MathExpression]
     var command: MathNoteCommand?
     var colorScheme: ColorScheme
     var undoManager: UndoManager?
@@ -58,7 +59,7 @@ struct NativeMathNoteEditor: NSViewRepresentable {
         guard let text = coordinator.textView else { return }
         text.documentUndoManager = undoManager
         if scroll.contentSize.width > 0 { text.setFrameSize(NSSize(width: scroll.contentSize.width, height: max(scroll.contentSize.height, text.frame.height))) }
-        if !text.hasMarkedText(), coordinator.lastSource != source || coordinator.lastValues != values || coordinator.lastScheme != colorScheme {
+        if !text.hasMarkedText(), coordinator.lastSource != source || coordinator.lastValues != values || coordinator.lastFormulas != parsedFormulas || coordinator.lastScheme != colorScheme {
             coordinator.install(source: source, preserving: text.sourceRange(for: text.selectedRange()))
         }
         if let command, command.id != coordinator.lastCommand {
@@ -78,6 +79,7 @@ struct NativeMathNoteEditor: NSViewRepresentable {
         weak var textView: MathNoteTextView?
         var lastSource = ""
         var lastValues: [String: MathNoteValue] = [:]
+        var lastFormulas: [String: MathExpression] = [:]
         var lastScheme = ColorScheme.light
         var lastCommand: UUID?
         private var installing = false
@@ -139,6 +141,7 @@ struct NativeMathNoteEditor: NSViewRepresentable {
             text.setSelectedRange(NSRange(location: start, length: max(0, end - start)))
             lastSource = source
             lastValues = parent.values
+            lastFormulas = parent.parsedFormulas
             lastScheme = parent.colorScheme
         }
 
@@ -150,7 +153,7 @@ struct NativeMathNoteEditor: NSViewRepresentable {
                     .foregroundStyle(value?.isError == true ? Color.red : Color.accentColor)
                     .padding(.horizontal, 5).padding(.vertical, 3)
                     .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 4)))
-            } else if let expression = try? MathEngine().parse(run.expression) {
+            } else if let expression = parent.parsedFormulas[run.expression] {
                 content = AnyView(MathFormulaDisplay(expression: expression, size: run.kind == .displayedFormula ? 22 : 18)
                     .padding(.horizontal, 3).padding(.vertical, 2))
             } else {

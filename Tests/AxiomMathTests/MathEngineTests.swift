@@ -56,7 +56,7 @@ final class MathEngineTests: XCTestCase {
         XCTAssertEqual(try engine.evaluateReal(#"\sin^{2}(\pi/2)"#), 1, accuracy: 1e-14)
         XCTAssertEqual(try engine.evaluateReal(#"\sin^{-1}(1)"#), .pi / 2, accuracy: 1e-14)
         XCTAssertEqual(try engine.evaluateReal(#"\log_{2}(8)"#), 3, accuracy: 1e-14)
-        XCTAssertEqual(try engine.evaluate(#"\begin{bmatrix}1&2\\3&4\end{bmatrix}"#).description, "[[1, 2], [3, 4]]")
+        XCTAssertEqual(try engine.evaluate(#"\begin{bmatrix}1&2\\3&4\end{bmatrix}"#).description, "matrix([[1, 2], [3, 4]])")
         XCTAssertEqual(try engine.evaluateReal(#"\begin{cases}x^2&x<0\\x&\text{otherwise}\end{cases}"#, variables: ["x": -3]), 9)
     }
 
@@ -84,6 +84,8 @@ final class MathEngineTests: XCTestCase {
         XCTAssertEqual(try engine.solve("θ^2-4=0", variable: "θ").roots, [-2, 2])
         XCTAssertEqual(try engine.highPrecision("θ", digits: 20, definitions: ["θ": "sqrt(2)"]).decimal, "1.41421356237309504880")
         XCTAssertEqual(MathEngine.canonicalIdentifier(#"a_{12}"#), "a_12")
+        XCTAssertThrowsError(try engine.parse(#"a_{}"#))
+        XCTAssertThrowsError(try engine.parse(#"a_{n+1}"#))
         XCTAssertThrowsError(try engine.define(name: "bad name", parameters: ["x"], expression: "x"))
         XCTAssertThrowsError(try engine.define(name: "f", parameters: ["θ", "theta"], expression: "theta"))
         engine.removeVariable(name: "θ")
