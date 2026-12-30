@@ -155,7 +155,7 @@ final class ColorPointTests: XCTestCase {
             XCTAssertEqual(try JSONDecoder().decode(MathValue.self, from: JSONEncoder().encode(value)), value)
             XCTAssertEqual(try engine.evaluate(value.description), value)
         }
-        let forged = Data(#"{"space":"rgb","components":[255,0,0],"red":0,"green":1,"blue":0,"hex":"#00FF00"}"#.utf8)
+        let forged = Data(##"{"space":"rgb","components":[255,0,0],"red":0,"green":1,"blue":0,"hex":"#00FF00"}"##.utf8)
         let decoded = try JSONDecoder().decode(MathColor.self, from: forged)
         XCTAssertEqual(decoded.hex, "#FF0000")
         XCTAssertEqual(decoded.red, 1)
