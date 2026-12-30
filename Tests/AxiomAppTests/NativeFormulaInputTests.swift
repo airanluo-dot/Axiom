@@ -180,7 +180,24 @@ import AxiomMath
     history.manager.endUndoGrouping()
     #expect(model == "ab" && view.string == "ab")
     #expect(NSApp.sendAction(undo.action!, to: view, from: undo))
+    #expect(model == "ab你")
+    #expect(view.string == "ab你")
+    #expect(NSApp.sendAction(redo.action!, to: view, from: redo))
+    #expect(model == "ab" && view.string == "ab")
+    #expect(NSApp.sendAction(undo.action!, to: view, from: undo))
     #expect(model == "ab你" && view.string == "ab你")
+
+    // A standard key-binding deletion follows the same single transaction as
+    // direct deleteBackward, without consuming the earlier committed edits.
+    view.setSelectedRange(NSRange(location: 0, length: 0))
+    history.manager.beginUndoGrouping()
+    view.doCommand(by: NSSelectorFromString("deleteForward:"))
+    history.manager.endUndoGrouping()
+    #expect(model == "b你" && view.string == "b你")
+    #expect(NSApp.sendAction(undo.action!, to: view, from: undo))
+    #expect(model == "ab你" && view.string == "ab你")
+    #expect(NSApp.sendAction(redo.action!, to: view, from: redo))
+    #expect(model == "b你" && view.string == "b你")
     #expect(history.manager.isUndoRegistrationEnabled)
 }
 

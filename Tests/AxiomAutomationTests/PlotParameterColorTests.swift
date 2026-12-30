@@ -78,7 +78,7 @@ final class PlotParameterColorTests: XCTestCase {
 
     func testMachineColorsConsumeStructuredPlotResultWithoutLosingProvenance() throws {
         let service = AutomationService()
-        let plot = try service.execute(.init(operation: "plot.2d", arguments: [
+        let plot = try service.execute(.init(operation: "plot2d", arguments: [
             "expression": .string("(t^2,0)"), "samples": .number(16),
             "bounds": .object(["xMin": .number(-1), "xMax": .number(1), "yMin": .number(-1), "yMax": .number(1)])
         ]))

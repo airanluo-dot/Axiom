@@ -184,6 +184,39 @@ final class FormulaKeyboardController {
         publishCompletedEdit()
     }
 
+    override func deleteBackward(_ sender: Any?) {
+        performAppKitEdit { super.deleteBackward(sender) }
+        publishCompletedEdit()
+    }
+
+    override func deleteForward(_ sender: Any?) {
+        performAppKitEdit { super.deleteForward(sender) }
+        publishCompletedEdit()
+    }
+
+    override func cut(_ sender: Any?) {
+        performAppKitEdit { super.cut(sender) }
+        publishCompletedEdit()
+    }
+
+    override func paste(_ sender: Any?) {
+        performAppKitEdit { super.paste(sender) }
+        publishCompletedEdit()
+    }
+
+    override func doCommand(by selector: Selector) {
+        // Deletion and other key-binding commands can mutate storage without
+        // passing through insertText. Publish only after AppKit has finished
+        // their entire transaction, just as for text-input/IME commits.
+        // History actions must stay outside the registration-suppressed scope.
+        switch NSStringFromSelector(selector) {
+        case "undo:", "redo:": super.doCommand(by: selector)
+        default:
+            performAppKitEdit { super.doCommand(by: selector) }
+            publishCompletedEdit()
+        }
+    }
+
     override func didChangeText() {
         super.didChangeText()
         invalidateIntrinsicContentSize()

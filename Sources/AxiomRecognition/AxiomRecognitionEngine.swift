@@ -170,13 +170,11 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             throw RecognitionError.unsupportedLanguage(hint)
         }
         if !selected.isEmpty { operation.recognitionLanguages = selected }
-        try activate(operation)
-        let handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
-        try checked(stage: "accurate.perform", operation: operation) { try handler.perform([operation]) }
+        let primary = try performPass(operation, image: image, orientation: orientation, stage: "accurate")
         try checkCancellation()
         // A strict ordering avoids inconsistent pairwise "same row" comparisons.
         // The original rectangles remain available for callers to review spatial layout.
-        let observations = (operation.results ?? []).sorted {
+        let observations = (primary.operation.results ?? []).sorted {
             if $0.boundingBox.midY != $1.boundingBox.midY { return $0.boundingBox.midY > $1.boundingBox.midY }
             return $0.boundingBox.minX < $1.boundingBox.minX
         }
@@ -193,23 +191,112 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             "On-device text recognition with language correction disabled.",
             "The primary text and its word-level rectangles come from Vision's accurate pass.",
             "Bounds are normalized image coordinates with a bottomLeft origin."
-        ]
+        ] + primary.notes
+        var nativeFailures = primary.failures
         var layoutSource: RecognitionLayoutSource?
         var layoutCandidates: [RecognitionLayoutCandidate]?
         do {
-            let auxiliary = try recognizeLayout(using: handler, selectedLanguages: selected)
-            layoutSource = auxiliary
-            layoutCandidates = try MathLayoutRecognition.candidates(from: auxiliary)
+            let auxiliary = try recognizeLayout(image: image, orientation: orientation, selectedLanguages: selected)
+            layoutSource = auxiliary.source
+            nativeFailures += auxiliary.failures
+            layoutCandidates = try MathLayoutRecognition.candidates(from: auxiliary.source)
             notes.append("An independent fast pass supplies approximate character rectangles for optional geometric layout proposals. Its text never replaces the primary text automatically.")
         } catch {
             try checkCancellation()
             notes.append("The primary text was retained, but optional layout proposals are unavailable: \(error.localizedDescription)")
+            if case RecognitionError.nativeFailure(let failure) = error { nativeFailures.append(failure) }
         }
         try checkCancellation()
         return RecognitionResult(text: lines.map(\.text).joined(separator: "\n"), lines: lines, source: "vision-image",
-                                 engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)",
+                                 engineVersion: "Vision.VNRecognizeTextRequest revision \(primary.operation.revision)",
                                  languageHints: selected, notes: notes, imageByteCount: data.count,
-                                 layoutSource: layoutSource, layoutCandidates: layoutCandidates)
+                                 layoutSource: layoutSource, layoutCandidates: layoutCandidates,
+                                 nativeFailures: nativeFailures.isEmpty ? nil : nativeFailures)
+    }
+
+    private struct TextPass {
+        let operation: VNRecognizeTextRequest
+        let failures: [RecognitionFailure]
+        let notes: [String]
+    }
+
+    /// Retry the same model/revision and recognition level only after a real
+    /// operating-system execution failure. CPU is assigned only when Vision
+    /// advertises it for every stage of this request; no unavailable device or
+    /// lower-accuracy model is substituted. Each attempt uses a fresh handler.
+    private func performPass(_ operation: VNRecognizeTextRequest, image: CGImage,
+                             orientation: CGImagePropertyOrientation, stage: String) throws -> TextPass {
+        try activate(operation)
+        do {
+            let handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
+            try checked(stage: stage + ".perform", operation: operation) { try handler.perform([operation]) }
+            try checkCancellation()
+            return TextPass(operation: operation, failures: [], notes: [])
+        } catch {
+            try checkCancellation()
+            guard case RecognitionError.nativeFailure(var initial) = error else { throw error }
+            let retry = VNRecognizeTextRequest()
+            retry.revision = operation.revision
+            retry.recognitionLevel = operation.recognitionLevel
+            retry.recognitionLanguages = operation.recognitionLanguages
+            retry.automaticallyDetectsLanguage = operation.automaticallyDetectsLanguage
+            retry.usesLanguageCorrection = operation.usesLanguageCorrection
+            retry.customWords = operation.customWords
+            retry.minimumTextHeight = operation.minimumTextHeight
+            retry.regionOfInterest = operation.regionOfInterest
+            retry.preferBackgroundProcessing = operation.preferBackgroundProcessing
+
+            let supported: [VNComputeStage: [MLComputeDevice]]
+            do {
+                supported = try checked(stage: stage + ".cpuConfiguration", operation: retry) {
+                    try retry.supportedComputeStageDevices
+                }
+            } catch {
+                try checkCancellation()
+                if case RecognitionError.nativeFailure(var failure) = error {
+                    failure.previousAttempts = [initial]
+                    throw RecognitionError.nativeFailure(failure)
+                }
+                throw error
+            }
+            let capabilities = Dictionary(uniqueKeysWithValues: supported.map { entry in
+                (entry.key.rawValue, entry.value.map(Self.deviceName))
+            })
+            initial.supportedComputeDevices = capabilities
+            var assignments: [VNComputeStage: MLComputeDevice] = [:]
+            for (computeStage, devices) in supported {
+                if let cpu = devices.first(where: { if case .cpu = $0 { return true }; return false }) {
+                    assignments[computeStage] = cpu
+                }
+            }
+            guard !supported.isEmpty, assignments.count == supported.count else {
+                initial.recoveryNotes = ["No retry was performed because Vision did not advertise a CPU device for every request stage."]
+                throw RecognitionError.nativeFailure(initial)
+            }
+            try checkCancellation()
+            for (computeStage, device) in assignments { retry.setComputeDevice(device, for: computeStage) }
+            let requested = Dictionary(uniqueKeysWithValues: assignments.keys.map { ($0.rawValue, "cpu") })
+            try activate(retry)
+            do {
+                let handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
+                try checked(stage: stage + ".cpu.perform", operation: retry) { try handler.perform([retry]) }
+                try checkCancellation()
+                let stages = requested.keys.sorted().joined(separator: ", ")
+                return TextPass(operation: retry, failures: [initial], notes: [
+                    "The Vision request with automatic compute selection failed during \(stage).perform; that actual failure is retained in nativeFailures.",
+                    "The same Vision revision and \(stage) recognition level completed after explicit CPU assignment to supported stages: \(stages)."
+                ])
+            } catch {
+                try checkCancellation()
+                if case RecognitionError.nativeFailure(var failure) = error {
+                    failure.supportedComputeDevices = capabilities
+                    failure.requestedComputeDevices = requested
+                    failure.previousAttempts = [initial]
+                    throw RecognitionError.nativeFailure(failure)
+                }
+                throw error
+            }
+        }
     }
 
     private func activate(_ operation: VNRecognizeTextRequest) throws {
@@ -228,21 +315,24 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             // turning into an engine failure after VNRequest.cancel().
             try checkCancellation()
             if error is CancellationError { throw error }
-            let devices = MLComputeDevice.allComputeDevices.map { device in
-                switch device {
-                case .cpu: return "cpu"
-                case .gpu: return "gpu"
-                case .neuralEngine: return "neuralEngine"
-                @unknown default: return "unknown"
-                }
-            }
+            let devices = MLComputeDevice.allComputeDevices.map(Self.deviceName)
             throw RecognitionError.nativeFailure(RecognitionFailure(stage: stage,
                 engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)",
                 error: error, availableComputeDevices: devices))
         }
     }
 
-    private func recognizeLayout(using handler: VNImageRequestHandler, selectedLanguages: [String]) throws -> RecognitionLayoutSource {
+    private static func deviceName(_ device: MLComputeDevice) -> String {
+        switch device {
+        case .cpu: return "cpu"
+        case .gpu: return "gpu"
+        case .neuralEngine: return "neuralEngine"
+        @unknown default: return "unknown"
+        }
+    }
+
+    private func recognizeLayout(image: CGImage, orientation: CGImagePropertyOrientation,
+                                 selectedLanguages: [String]) throws -> (source: RecognitionLayoutSource, failures: [RecognitionFailure]) {
         try checkCancellation()
         let operation = VNRecognizeTextRequest()
         operation.recognitionLevel = .fast
@@ -255,10 +345,9 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             throw RecognitionError.unsupportedLanguage("\(language) in Vision's fast character-layout pass")
         }
         if !selectedLanguages.isEmpty { operation.recognitionLanguages = selectedLanguages }
-        try activate(operation)
-        try checked(stage: "fast.perform", operation: operation) { try handler.perform([operation]) }
+        let pass = try performPass(operation, image: image, orientation: orientation, stage: "fast")
         try checkCancellation()
-        let observations = (operation.results ?? []).sorted {
+        let observations = (pass.operation.results ?? []).sorted {
             if $0.boundingBox.midY != $1.boundingBox.midY { return $0.boundingBox.midY > $1.boundingBox.midY }
             return $0.boundingBox.minX < $1.boundingBox.minX
         }
@@ -294,10 +383,12 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                      "Vision character rectangles are approximate. They are used only to propose reviewable relationships, never to assert correct mathematical transcription.",
                      "Confidence values belong to complete OCR observations, not individual glyphs or layout candidates.",
                      "Only recognized rule, root, or bracket glyphs can supply those structures; unrecognized strokes are not inferred from the image pixels."]
+        notes += pass.notes
         if omitted > 0 { notes.append("\(omitted) glyphs exceeded the 2048-token layout budget. The complete OCR observations are retained; proposals cover only retained tokens.") }
         if unavailable > 0 { notes.append("Vision supplied no usable character rectangle for \(unavailable) glyphs; they remain in the source observations but cannot participate in layout proposals.") }
-        return RecognitionLayoutSource(engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)", recognitionLevel: "fast",
+        let source = RecognitionLayoutSource(engineVersion: "Vision.VNRecognizeTextRequest revision \(pass.operation.revision)", recognitionLevel: "fast",
             observations: lines, tokens: tokens, notes: notes)
+        return (source, pass.failures)
     }
 }
 #endif

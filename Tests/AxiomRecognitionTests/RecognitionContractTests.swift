@@ -57,6 +57,27 @@ import AxiomRecognition
     #expect(RecognitionError.nativeFailure(failure).localizedDescription.contains("accurate.perform"))
 }
 
+@Test func recognitionRetriesPreserveBothFailuresAndSeparateCapabilitiesFromAssignments() throws {
+    let initial = RecognitionFailure(stage: "accurate.perform", engineVersion: "fixture revision 3",
+        error: NSError(domain: "fixture.automatic", code: 11), availableComputeDevices: ["gpu", "cpu"])
+    var retry = RecognitionFailure(stage: "accurate.cpu.perform", engineVersion: "fixture revision 3",
+        error: NSError(domain: "fixture.cpu", code: 12), availableComputeDevices: ["gpu", "cpu"])
+    retry.supportedComputeDevices = ["main": ["gpu", "cpu"]]
+    retry.requestedComputeDevices = ["main": "cpu"]
+    retry.previousAttempts = [initial]
+    let encoded = try JSONEncoder().encode(retry)
+    let decoded = try JSONDecoder().decode(RecognitionFailure.self, from: encoded)
+    #expect(decoded == retry)
+    #expect(decoded.previousAttempts?.first?.domain == "fixture.automatic")
+    #expect(decoded.requestedComputeDevices == ["main": "cpu"])
+    #expect(decoded.availableComputeDevices == ["gpu", "cpu"])
+    let result = RecognitionResult(text: "", lines: [], source: "fixture", engineVersion: "fixture revision 3",
+        languageHints: [], nativeFailures: [initial])
+    let decodedResult = try JSONDecoder().decode(RecognitionResult.self, from: JSONEncoder().encode(result))
+    #expect(decodedResult.nativeFailures == [initial])
+    #expect(decodedResult.text.isEmpty && decodedResult.lines.isEmpty && decodedResult.requiresCorrection)
+}
+
 #if os(macOS)
 @Test func invalidImageIsRejectedBeforeRecognition() async throws {
     do {

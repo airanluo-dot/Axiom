@@ -114,11 +114,15 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
     public var imageByteCount: Int?
     public var layoutSource: RecognitionLayoutSource?
     public var layoutCandidates: [RecognitionLayoutCandidate]?
-    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil) {
+    /// Real failures retained after a supported retry succeeds, or when an
+    /// optional layout pass is unavailable. These never contain OCR guesses.
+    public var nativeFailures: [RecognitionFailure]?
+    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil) {
         self.text = text; self.lines = lines; self.source = source; self.engineVersion = engineVersion
         self.languageHints = languageHints; self.requiresCorrection = requiresCorrection; self.notes = notes
         self.sourceDrawing = sourceDrawing; self.imageByteCount = imageByteCount
         self.layoutSource = layoutSource; self.layoutCandidates = layoutCandidates
+        self.nativeFailures = nativeFailures
     }
 }
 
@@ -136,6 +140,14 @@ public struct RecognitionFailure: Codable, Equatable, Sendable {
     public var underlyingErrors: [String]
     /// Devices reported by Core ML; this is not a claim that Vision used them.
     public var availableComputeDevices: [String]
+    /// Device capabilities reported for this specific Vision request. This is
+    /// separate from the system-wide Core ML inventory above.
+    public var supportedComputeDevices: [String: [String]]?
+    /// Explicit assignments actually requested; not a claim about a failed
+    /// request's completed hardware execution.
+    public var requestedComputeDevices: [String: String]?
+    public var previousAttempts: [RecognitionFailure]?
+    public var recoveryNotes: [String]?
 
     public init(stage: String, engineVersion: String, error: any Error, availableComputeDevices: [String] = []) {
         let native = error as NSError
@@ -147,6 +159,10 @@ public struct RecognitionFailure: Codable, Equatable, Sendable {
         message = native.localizedDescription
         rawError = String(reflecting: error)
         self.availableComputeDevices = availableComputeDevices
+        supportedComputeDevices = nil
+        requestedComputeDevices = nil
+        previousAttempts = nil
+        recoveryNotes = nil
         underlyingErrors = []
         var current = native
         // NSError chains can contain cycles or arbitrary objects; retain only
