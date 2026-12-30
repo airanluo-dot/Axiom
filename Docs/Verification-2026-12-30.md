@@ -393,3 +393,27 @@ stopped during shared Swift compilation. `BuiltinFunctions` retained one old
 as Foundation `IndexPath` rather than `[Int]`. Build 34 fixes that name and
 explicitly annotates the integer array. No Swift tests, CLI/MCP harness, native
 job or packaging step passed in build 33; no assertions were changed.
+
+### Build 34 compilation and build 35 native repair candidates
+
+[Build 34](https://github.com/airanluo-dot/Axiom/actions/runs/52810355280)
+compiled the mathematical and automation additions, but the Swift compiler
+timed out inferring one six-array warning concatenation in the native primitive
+bridge. Build 35 replaces the chain with separately typed appends. The failed
+build did not run its complete tests or executable interface harness.
+
+Build 35 also includes two evidence-driven native repair candidates. The
+coincident-point test now reads actual RGBA after explicit sRGB CGContext
+conversion and records the original image/color profiles and previous sample
+values. The expected source order, alpha formulas and 0.035 tolerance are
+unchanged. Build 32's erroneous green in opaque blue closely matches a Generic
+RGB-to-sRGB conversion; a successful next fixture is still required to confirm
+the measurement repair. No renderer topology was changed for this hypothesis.
+
+Vision preserves legacy automatic/CPU failures, records request-completion
+errors, and then attempts the official Swift RecognizeTextRequest accurate
+path on the same original image. Its fast request only supplies separate layout
+evidence. Actual API, revision, quality and failure chains are retained; no
+fast text is relabeled as accurate. Existing real-image assertions remain,
+with an additional accurate-primary check. This code is not evidence that the
+machine's recognition failure has been resolved.

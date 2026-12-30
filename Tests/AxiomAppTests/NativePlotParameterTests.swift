@@ -110,6 +110,8 @@ final class NativePlotParameterTests: XCTestCase {
 import AppKit
 import SceneKit
 import Metal
+import ImageIO
+import UniformTypeIdentifiers
 
 final class NativeParameterRenderingTests: XCTestCase {
     @MainActor func testDisplayNormalizationRetainsSurfaceParameters() throws {
@@ -162,8 +164,11 @@ final class NativeParameterRenderingTests: XCTestCase {
             scene.rootNode.addChildNode(SCNNode(geometry: geometry))
             let image = renderer.snapshot(atTime: 0, with: size, antialiasingMode: .none)
             let cgImage = try XCTUnwrap(image.cgImage(forProposedRect: nil, context: nil, hints: nil))
-            let bitmap = NSBitmapImageRep(cgImage: cgImage)
-            let pixel = try XCTUnwrap(bitmap.colorAt(x: bitmap.pixelsWide / 2, y: bitmap.pixelsHigh / 2)?.usingColorSpace(.sRGB))
+            // Read in an explicitly tagged sRGB destination. AppKit's
+            // colorAt/NSColor bridge can reinterpret a snapshot's samples as
+            // Generic RGB; doing another .usingColorSpace(.sRGB) then measures
+            // that reinterpretation instead of the renderer's actual pixels.
+            let rgba = try parameterFixtureSRGBPixel(cgImage)
             var linear = [1.0, 1.0, 1.0]
             for color in mapping.groups[0] {
                 let channels = color.linearRGBA()
@@ -174,10 +179,71 @@ final class NativeParameterRenderingTests: XCTestCase {
             let expected = linear.map { channel in
                 channel <= 0.0031308 ? channel * 12.92 : 1.055 * pow(channel, 1 / 2.4) - 0.055
             }
-            XCTAssertEqual(Double(pixel.redComponent), expected[0], accuracy: 0.035)
-            XCTAssertEqual(Double(pixel.greenComponent), expected[1], accuracy: 0.035)
-            XCTAssertEqual(Double(pixel.blueComponent), expected[2], accuracy: 0.035)
+            try retainParameterFixture(image: cgImage, renderer: renderer, opacity: opacity,
+                                       expected: expected, sRGBPixel: rgba)
+            XCTAssertEqual(Double(rgba[0]) / 255, expected[0], accuracy: 0.035)
+            XCTAssertEqual(Double(rgba[1]) / 255, expected[1], accuracy: 0.035)
+            XCTAssertEqual(Double(rgba[2]) / 255, expected[2], accuracy: 0.035)
         }
     }
+}
+
+private func parameterFixtureSRGBPixel(_ image: CGImage) throws -> [UInt8] {
+    let width = image.width, height = image.height
+    let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+    var bytes = [UInt8](repeating: 0, count: width * height * 4)
+    try bytes.withUnsafeMutableBytes { buffer in
+        let flags = CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue
+        let context = try XCTUnwrap(CGContext(data: buffer.baseAddress, width: width, height: height,
+            bitsPerComponent: 8, bytesPerRow: width * 4, space: space, bitmapInfo: flags))
+        context.interpolationQuality = .none
+        context.setBlendMode(.copy)
+        context.draw(image, in: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
+    }
+    let offset = ((height / 2) * width + width / 2) * 4
+    return Array(bytes[offset..<(offset + 4)])
+}
+
+@MainActor private func retainParameterFixture(image: CGImage, renderer: SCNRenderer, opacity: Double,
+                                               expected: [Double], sRGBPixel: [UInt8]) throws {
+    guard let path = ProcessInfo.processInfo.environment["AXIOM_RENDER_FIXTURE_OUTPUT"], !path.isEmpty else { return }
+    let directory = URL(fileURLWithPath: path, isDirectory: true)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    let name = opacity == 1 ? "coincident-parameter-opaque" : "coincident-parameter-translucent"
+    let bitmap = NSBitmapImageRep(cgImage: image)
+    let color = bitmap.colorAt(x: image.width / 2, y: image.height / 2)?.usingColorSpace(.sRGB)
+    var originalSamples = [Int](repeating: 0, count: bitmap.samplesPerPixel)
+    originalSamples.withUnsafeMutableBufferPointer { buffer in
+        if let address = buffer.baseAddress { bitmap.getPixel(address, atX: image.width / 2, y: image.height / 2) }
+    }
+    struct Evidence: Encodable {
+        let opacity: Double
+        let expectedSRGB: [Double]
+        let convertedSRGBRGBA8: [UInt8]
+        let originalBitmapSamples: [Int]
+        let legacyAppKitSRGB: [Double]?
+        let imageColorSpace: String
+        let bitmapColorSpace: String
+        let rendererWorkingColorSpace: String
+        let imageWidth: Int
+        let imageHeight: Int
+        let sourceBitsPerComponent: Int
+        let sourceBitsPerPixel: Int
+    }
+    let evidence = Evidence(opacity: opacity, expectedSRGB: expected, convertedSRGBRGBA8: sRGBPixel,
+        originalBitmapSamples: originalSamples,
+        legacyAppKitSRGB: color.map { [Double($0.redComponent), Double($0.greenComponent), Double($0.blueComponent), Double($0.alphaComponent)] },
+        imageColorSpace: String(describing: image.colorSpace?.name),
+        bitmapColorSpace: String(describing: bitmap.colorSpace),
+        rendererWorkingColorSpace: String(describing: renderer.workingColorSpace.name),
+        imageWidth: image.width, imageHeight: image.height,
+        sourceBitsPerComponent: image.bitsPerComponent, sourceBitsPerPixel: image.bitsPerPixel)
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+    try encoder.encode(evidence).write(to: directory.appendingPathComponent(name + ".json"), options: .atomic)
+    let destination = try XCTUnwrap(CGImageDestinationCreateWithURL(directory.appendingPathComponent(name + ".png") as CFURL,
+        UTType.png.identifier as CFString, 1, nil))
+    CGImageDestinationAddImage(destination, image, nil)
+    XCTAssertTrue(CGImageDestinationFinalize(destination))
 }
 #endif

@@ -82,6 +82,7 @@ private func recognizeFixture(_ name: String, image: Data) async throws -> Recog
     #expect(result.text.contains("12345"))
     #expect(result.text == result.lines.map(\.text).joined(separator: "\n"))
     #expect(result.source == "vision-image" && result.requiresCorrection)
+    #expect(result.recognitionLevel == "accurate")
     #expect(result.imageByteCount == image.count)
     #expect(result.lines.allSatisfy { $0.confidence.map { (0...1).contains($0) } ?? false })
     let layout = try #require(result.layoutSource)
@@ -95,6 +96,7 @@ private func recognizeFixture(_ name: String, image: Data) async throws -> Recog
     let image = try recognitionFixture(twoDimensional: true)
     let result = try await recognizeFixture("printed-two-dimensional", image: image)
     #expect(!result.text.isEmpty)
+    #expect(result.recognitionLevel == "accurate")
     let source = try #require(result.layoutSource)
     let known = Set(source.tokens.map(\.id))
     for candidate in result.layoutCandidates ?? [] {

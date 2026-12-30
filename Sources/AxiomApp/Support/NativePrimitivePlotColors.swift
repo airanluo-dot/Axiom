@@ -100,7 +100,12 @@ enum NativePrimitivePlotColors {
     }
 
     private static func warnings(_ geometry: SpatialPrimitiveRenderResult) -> [String] {
-        geometry.warnings + (geometry.curve2D?.warnings ?? []) + (geometry.region2D?.warnings ?? []) +
-            (geometry.region2D?.boundary.warnings ?? []) + (geometry.curve3D?.warnings ?? []) + (geometry.mesh3D?.warnings ?? [])
+        var result = geometry.warnings
+        result.append(contentsOf: geometry.curve2D?.warnings ?? [])
+        result.append(contentsOf: geometry.region2D?.warnings ?? [])
+        result.append(contentsOf: geometry.region2D?.boundary.warnings ?? [])
+        result.append(contentsOf: geometry.curve3D?.warnings ?? [])
+        result.append(contentsOf: geometry.mesh3D?.warnings ?? [])
+        return result
     }
 }

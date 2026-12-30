@@ -26,9 +26,18 @@ public enum AxiomRecognitionEngine {
         }
         return try await withTaskCancellationHandler {
             try Task.checkCancellation()
-            let result = try await worker.value
-            try Task.checkCancellation()
-            return result
+            do {
+                let result = try await worker.value
+                try Task.checkCancellation()
+                return result
+            } catch {
+                try Task.checkCancellation()
+                guard case RecognitionError.nativeFailure(let failure) = error else { throw error }
+                // Try the current Swift-native Vision interface only after the
+                // legacy accurate request and its supported CPU retry fail.
+                // It retains its own actual revision, quality and observations.
+                return try await ModernImageRecognition.recognize(data, languages: languages, previousFailure: failure)
+            }
         } onCancel: {
             operation.cancel()
             worker.cancel()
@@ -120,6 +129,9 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
     private let lock = NSLock()
     private var cancelled = false
     private var request: VNRecognizeTextRequest?
+    // The dictionary belongs to the single request worker. Each record has its
+    // own lock because Vision invokes completion on a framework-owned queue.
+    private var completionRecords: [ObjectIdentifier: NativeRequestCompletion] = [:]
     init(data: Data, languages: [String]) { self.data = data; self.languages = languages }
 
     func cancel() {
@@ -156,7 +168,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         guard let image = CGImageSourceCreateImageAtIndex(source, 0,
             [kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else { throw RecognitionError.invalidImage }
         try checkCancellation()
-        let operation = VNRecognizeTextRequest()
+        let operation = makeRequest(stage: "accurate")
         operation.recognitionLevel = .accurate
         operation.usesLanguageCorrection = false
         operation.automaticallyDetectsLanguage = languages.isEmpty
@@ -211,7 +223,8 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                                  engineVersion: "Vision.VNRecognizeTextRequest revision \(primary.operation.revision)",
                                  languageHints: selected, notes: notes, imageByteCount: data.count,
                                  layoutSource: layoutSource, layoutCandidates: layoutCandidates,
-                                 nativeFailures: nativeFailures.isEmpty ? nil : nativeFailures)
+                                 nativeFailures: nativeFailures.isEmpty ? nil : nativeFailures,
+                                 recognitionLevel: "accurate")
     }
 
     private struct TextPass {
@@ -230,12 +243,13 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         do {
             let handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
             try checked(stage: stage + ".perform", operation: operation) { try handler.perform([operation]) }
+            try checkCompletion(operation)
             try checkCancellation()
             return TextPass(operation: operation, failures: [], notes: [])
         } catch {
             try checkCancellation()
             guard case RecognitionError.nativeFailure(var initial) = error else { throw error }
-            let retry = VNRecognizeTextRequest()
+            let retry = makeRequest(stage: stage + ".cpu")
             retry.revision = operation.revision
             retry.recognitionLevel = operation.recognitionLevel
             retry.recognitionLanguages = operation.recognitionLanguages
@@ -280,6 +294,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             do {
                 let handler = VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:])
                 try checked(stage: stage + ".cpu.perform", operation: retry) { try handler.perform([retry]) }
+                try checkCompletion(retry)
                 try checkCancellation()
                 let stages = requested.keys.sorted().joined(separator: ", ")
                 return TextPass(operation: retry, failures: [initial], notes: [
@@ -316,9 +331,32 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
             try checkCancellation()
             if error is CancellationError { throw error }
             let devices = MLComputeDevice.allComputeDevices.map(Self.deviceName)
-            throw RecognitionError.nativeFailure(RecognitionFailure(stage: stage,
+            var failure = RecognitionFailure(stage: stage,
                 engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)",
-                error: error, availableComputeDevices: devices))
+                error: error, availableComputeDevices: devices)
+            if let record = completionRecords[ObjectIdentifier(operation)] {
+                let snapshot = record.snapshot()
+                failure.requestCompletionCount = snapshot.count
+                failure.requestCompletionErrors = snapshot.errors.isEmpty ? nil : snapshot.errors
+            }
+            throw RecognitionError.nativeFailure(failure)
+        }
+    }
+
+    private func makeRequest(stage: String) -> VNRecognizeTextRequest {
+        let record = NativeRequestCompletion(stage: stage)
+        let request = VNRecognizeTextRequest { completed, error in record.record(completed, error: error) }
+        completionRecords[ObjectIdentifier(request)] = record
+        return request
+    }
+
+    private func checkCompletion(_ operation: VNRecognizeTextRequest) throws {
+        try checkCancellation()
+        guard let record = completionRecords[ObjectIdentifier(operation)] else { return }
+        let snapshot = record.snapshot()
+        if var failure = snapshot.errors.first {
+            failure.requestCompletionCount = snapshot.count
+            throw RecognitionError.nativeFailure(failure)
         }
     }
 
@@ -334,7 +372,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
     private func recognizeLayout(image: CGImage, orientation: CGImagePropertyOrientation,
                                  selectedLanguages: [String]) throws -> (source: RecognitionLayoutSource, failures: [RecognitionFailure]) {
         try checkCancellation()
-        let operation = VNRecognizeTextRequest()
+        let operation = makeRequest(stage: "fast")
         operation.recognitionLevel = .fast
         operation.usesLanguageCorrection = false
         operation.automaticallyDetectsLanguage = selectedLanguages.isEmpty
@@ -389,6 +427,30 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         let source = RecognitionLayoutSource(engineVersion: "Vision.VNRecognizeTextRequest revision \(pass.operation.revision)", recognitionLevel: "fast",
             observations: lines, tokens: tokens, notes: notes)
         return (source, pass.failures)
+    }
+}
+
+private final class NativeRequestCompletion: @unchecked Sendable {
+    private let lock = NSLock()
+    private let stage: String
+    private var count = 0
+    private var errors: [RecognitionFailure] = []
+    init(stage: String) { self.stage = stage }
+
+    func record(_ request: VNRequest, error: (any Error)?) {
+        lock.lock()
+        defer { lock.unlock() }
+        count += 1
+        if let error, errors.count < 8 {
+            errors.append(RecognitionFailure(stage: stage + ".completion",
+                engineVersion: "Vision.VNRecognizeTextRequest revision \(request.revision)", error: error))
+        }
+    }
+
+    func snapshot() -> (count: Int, errors: [RecognitionFailure]) {
+        lock.lock()
+        defer { lock.unlock() }
+        return (count, errors)
     }
 }
 #endif

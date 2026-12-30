@@ -117,12 +117,16 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
     /// Real failures retained after a supported retry succeeds, or when an
     /// optional layout pass is unavailable. These never contain OCR guesses.
     public var nativeFailures: [RecognitionFailure]?
-    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil) {
+    /// Actual text-recognition quality requested. Nil for engines such as
+    /// PencilKit that do not expose this setting and for older saved results.
+    public var recognitionLevel: String?
+    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil, recognitionLevel: String? = nil) {
         self.text = text; self.lines = lines; self.source = source; self.engineVersion = engineVersion
         self.languageHints = languageHints; self.requiresCorrection = requiresCorrection; self.notes = notes
         self.sourceDrawing = sourceDrawing; self.imageByteCount = imageByteCount
         self.layoutSource = layoutSource; self.layoutCandidates = layoutCandidates
         self.nativeFailures = nativeFailures
+        self.recognitionLevel = recognitionLevel
     }
 }
 
@@ -146,6 +150,10 @@ public struct RecognitionFailure: Codable, Equatable, Sendable {
     /// Explicit assignments actually requested; not a claim about a failed
     /// request's completed hardware execution.
     public var requestedComputeDevices: [String: String]?
+    /// Completion callbacks actually observed for the Objective-C request.
+    /// A failed perform can otherwise surface only a nil NSError bridge.
+    public var requestCompletionCount: Int?
+    public var requestCompletionErrors: [RecognitionFailure]?
     public var previousAttempts: [RecognitionFailure]?
     public var recoveryNotes: [String]?
 
@@ -161,6 +169,8 @@ public struct RecognitionFailure: Codable, Equatable, Sendable {
         self.availableComputeDevices = availableComputeDevices
         supportedComputeDevices = nil
         requestedComputeDevices = nil
+        requestCompletionCount = nil
+        requestCompletionErrors = nil
         previousAttempts = nil
         recoveryNotes = nil
         underlyingErrors = []

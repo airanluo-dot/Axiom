@@ -78,6 +78,30 @@ import AxiomRecognition
     #expect(decodedResult.text.isEmpty && decodedResult.lines.isEmpty && decodedResult.requiresCorrection)
 }
 
+@Test func recognitionKeepsCompletionErrorsAndActualAPIQualityAcrossRecovery() throws {
+    let callback = RecognitionFailure(stage: "accurate.completion", engineVersion: "Vision.VNRecognizeTextRequest revision 3",
+        error: NSError(domain: "fixture.model", code: 19, userInfo: [NSLocalizedDescriptionKey: "Fixture model unavailable"]))
+    var original = RecognitionFailure(stage: "accurate.perform", engineVersion: callback.engineVersion,
+        error: NSError(domain: "fixture.bridge", code: 0))
+    original.requestCompletionCount = 1
+    original.requestCompletionErrors = [callback]
+    var failedRecovery = RecognitionFailure(stage: "swift.accurate.perform", engineVersion: "Vision.RecognizeTextRequest revision3",
+        error: NSError(domain: "fixture.swift", code: 23))
+    failedRecovery.previousAttempts = [original]
+    let decodedFailure = try JSONDecoder().decode(RecognitionFailure.self, from: JSONEncoder().encode(failedRecovery))
+    #expect(decodedFailure == failedRecovery)
+    #expect(decodedFailure.previousAttempts?.first?.requestCompletionErrors?.first?.domain == "fixture.model")
+    let result = RecognitionResult(text: "verified fixture text", lines: [], source: "fixture",
+        engineVersion: failedRecovery.engineVersion, languageHints: ["en"], nativeFailures: [original], recognitionLevel: "accurate")
+    let encoded = try JSONEncoder().encode(result)
+    let decodedResult = try JSONDecoder().decode(RecognitionResult.self, from: encoded)
+    #expect(decodedResult.recognitionLevel == "accurate" && decodedResult.engineVersion == failedRecovery.engineVersion)
+    var legacy = try #require(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+    legacy.removeValue(forKey: "recognitionLevel")
+    let legacyResult = try JSONDecoder().decode(RecognitionResult.self, from: JSONSerialization.data(withJSONObject: legacy))
+    #expect(legacyResult.recognitionLevel == nil && legacyResult.requiresCorrection)
+}
+
 #if os(macOS)
 @Test func invalidImageIsRejectedBeforeRecognition() async throws {
     do {
