@@ -4,6 +4,18 @@ import AxiomMath
 import AxiomPlot
 import AxiomDocument
 @testable import AxiomAutomation
+#if canImport(FoundationXML)
+import FoundationXML
+#endif
+
+private final class PointSourceSVGReader: NSObject, XMLParserDelegate {
+    var rootAttributes: [String: String] = [:]
+    var polylines: [[String: String]] = []
+    func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes attributeDict: [String: String]) {
+        if elementName == "svg" { rootAttributes = attributeDict }
+        if elementName == "polyline" { polylines.append(attributeDict) }
+    }
+}
 
 final class PlotDataSourceTests: XCTestCase {
     func testTypedPointsStayDiscreteAndPolylinePreservesTheirSuppliedOrder() throws {
@@ -67,10 +79,32 @@ final class PlotDataSourceTests: XCTestCase {
             "blockID": .string(graph.id.uuidString), "destination": .string(destination.path)]))
         XCTAssertEqual(exported["scope"].stringValue, "graph")
         let svg = try String(contentsOf: destination, encoding: .utf8)
-        XCTAssertTrue(svg.contains("<svg"))
-        XCTAssertTrue(svg.contains("stroke=\"url(#color-edge-0)\""))
-        XCTAssertTrue(svg.contains("stroke=\"url(#color-edge-1)\""))
-        XCTAssertFalse(svg.contains("id=\"color-edge-2\""))
+        let reader = PointSourceSVGReader(), parser = XMLParser(data: Data(svg.utf8))
+        parser.delegate = reader
+        XCTAssertTrue(parser.parse(), parser.parserError?.localizedDescription ?? "Malformed SVG")
+        XCTAssertEqual(reader.rootAttributes["viewBox"], "0 0 1200 900")
+        // This fixture has a fixed color, so the SVG contains one connected
+        // polyline. color-edge-* gradients belong to formula-colored plots.
+        // Check the actual exported geometry, not a different branch's IDs.
+        XCTAssertEqual(reader.polylines.count, 1)
+        let polyline = try XCTUnwrap(reader.polylines.first)
+        XCTAssertEqual(polyline["fill"], "none")
+        XCTAssertEqual(polyline["stroke"], graph.style.color)
+        XCTAssertEqual(Double(try XCTUnwrap(polyline["stroke-width"])), graph.style.lineWidth)
+        XCTAssertEqual(Double(try XCTUnwrap(polyline["stroke-opacity"])), graph.style.opacity)
+        let tokens = try XCTUnwrap(polyline["points"]).split(whereSeparator: \.isWhitespace)
+        let positions = try tokens.map { token -> [Double] in
+            let components = token.split(separator: ",")
+            XCTAssertEqual(components.count, 2)
+            return try components.map { try XCTUnwrap(Double(String($0)), "Non-numeric SVG coordinate") }
+        }
+        // Independent affine mapping for the default -10...10 viewport:
+        // (0,0),(1,2),(3,1) -> (600,450),(660,360),(780,405).
+        let expected: [[Double]] = [[600, 450], [660, 360], [780, 405]]
+        XCTAssertEqual(positions.count, 3, "Three stored points must produce exactly two connected edges")
+        for (actual, reference) in zip(positions, expected) {
+            for (coordinate, wanted) in zip(actual, reference) { XCTAssertEqual(coordinate, wanted, accuracy: 1e-10) }
+        }
         XCTAssertFalse(svg.contains("NaN"))
     }
 }
