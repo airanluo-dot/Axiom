@@ -5,6 +5,22 @@ import AxiomDocument
 @testable import AxiomAutomation
 
 final class TypedActionTests: XCTestCase {
+    func testExistingScalarMirrorsRetainOnlyExactlyRepresentableValues() throws {
+        let original = WorkspaceDocument(blocks: [MathBlock(source: "a=1")], variables: ["a":1])
+        let half = try WorkspaceEvaluator.performAction("a->1/2", in: original)
+        XCTAssertEqual(half.variables["a"], 0.5)
+        XCTAssertEqual(try WorkspaceEvaluator.makeEngine(half).0.evaluate("a"), .exact(try Rational(1,2)))
+        let third = try WorkspaceEvaluator.performAction("a->1/3", in: original)
+        XCTAssertNil(third.variables["a"])
+        XCTAssertEqual(try WorkspaceEvaluator.makeEngine(third).0.evaluate("a"), .exact(try Rational(1,3)))
+        let approximate = try WorkspaceEvaluator.performAction("a->sin(1)", in: original)
+        XCTAssertEqual(approximate.variables["a"], Foundation.sin(1.0))
+        XCTAssertEqual(try WorkspaceEvaluator.makeEngine(approximate).0.evaluate("a"), .real(Foundation.sin(1.0)))
+        let huge = try WorkspaceEvaluator.performAction("a->10^400", in: original)
+        XCTAssertNil(huge.variables["a"])
+        XCTAssertEqual(try WorkspaceEvaluator.makeEngine(huge).0.evaluate("a"), try MathEngine().evaluate("10^400"))
+    }
+
     func testExactSwapUsesPriorStateAndRetainsDefinitionIdentity() throws {
         let first = MathBlock(source: "a=1/3"), second = MathBlock(source: "b=2/3")
         let initial = WorkspaceDocument(blocks: [first, second])

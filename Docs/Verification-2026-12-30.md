@@ -417,3 +417,38 @@ evidence. Actual API, revision, quality and failure chains are retained; no
 fast text is relabeled as accurate. Existing real-image assertions remain,
 with an additional accurate-primary check. This code is not evidence that the
 machine's recognition failure has been resolved.
+
+### Build 35 test results and build 36 repairs
+
+[Build 35](https://github.com/airanluo-dot/Axiom/actions/runs/52811009994)
+compiled successfully in 60.73 seconds and ran **500 XCTest cases: 495 passed,
+five failed**. All **32 Swift Testing cases passed**. The shared component,
+spatial arithmetic, plot-family, primitive geometry, color mapping and native
+portable-consumer cases ran without failures. The complete run still failed;
+CLI/MCP and native jobs were skipped.
+
+The five failing cases identified three concrete issues. Typed actions removed
+existing scalar-variable mirrors even when an exactly representable result
+could retain them, and rejected an explicitly declared `i` binding as though
+it were the unshadowed built-in constant. The new plot-series schema omitted
+the common top-level object type. Finally, a formula fixture replaced an entire
+node with a new UUID and then expected its old UUID to survive. The actual
+text-editing route preserves the original node, so the fixture now performs
+that same text edit and retains its later focus-identity requirement.
+
+Build 36 preserves scalar mirrors only for actual binary64 values or exact
+rationals representable without rounding, permits explicitly declared constant
+names, adds the schema object type, and corrects the fixture input operation.
+The original assertions remain. [Build 35 xUnit artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52811009994/artifacts/18264954246)
+has reported SHA256 `ce13180ce4e209a1d0c7a971b967a485e7a26018f936195564ff2f25c3e98262`.
+
+The same snapshot replaces the unsuccessful outer PDF replacement-text
+strategy with normalization of compatible visible glyph runs. Font widths,
+matrices and spacing reconstruct a single TJ sequence without adding glyphs;
+original per-character Core Text ActualText and the complete structure-tree
+source are retained. Relative placement, clipping, incompatible baselines or
+styles, and singular transforms are not merged. The reference parser experiment
+on seven build 29 PDFs (13 pages) produced byte-identical 2× rasters and retained
+the long-note markers. That experiment is not Swift/PDFKit acceptance. Existing
+native text/search assertions remain, and new native 1×/2× pixel checks await
+the actual Mac run.

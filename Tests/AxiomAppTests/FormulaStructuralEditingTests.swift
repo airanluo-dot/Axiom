@@ -99,7 +99,14 @@ final class FormulaStructuralEditingTests: XCTestCase {
         XCTAssertEqual(single, original)
         var pieces = FormulaTree.fromSource("{x<0:-x,x>=0:x}")
         let otherwise = try pieces.editGrid(.otherwise, nodeID: pieces.id, focusedAtom: pieces.firstAtomID)
-        XCTAssertTrue(pieces.replace(id: otherwise.id, with: .atom("7")))
+        // Ordinary input changes the existing $node.text binding in the UI.
+        // Replacing it with .atom("7") would instead create a different node
+        // and intentionally invalidate the old structural selection ID.
+        var editedCell = try XCTUnwrap(pieces.node(id: otherwise.id))
+        editedCell.text = "7"
+        XCTAssertTrue(pieces.replace(id: otherwise.id, with: editedCell))
+        XCTAssertEqual(pieces.node(id: otherwise.id)?.text, "7")
+        XCTAssertEqual(pieces.children.last?.children.first?.id, otherwise.id)
         XCTAssertEqual(pieces.children.last?.children.count, 1)
         let before = pieces
         XCTAssertThrowsError(try pieces.editGrid(.otherwise, nodeID: pieces.id, focusedAtom: otherwise.id))

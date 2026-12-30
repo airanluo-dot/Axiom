@@ -3,23 +3,28 @@ import Foundation
 import CoreGraphics
 #endif
 
-/// Core Graphics' legacy tag API puts ActualText in the structure tree, while
-/// PDFKit extracts some separately positioned Core Text glyph runs by their ink
-/// bounds. In particular, underscores then move to another line. Copy the same
-/// text into the existing marked-content property dictionary. This changes no
-/// glyph, position, font, drawing operator, or visible page content.
+/// Preserve the logical text of Axiom's own vector PDFs. Quartz can split one
+/// Core Text line into separately positioned text objects (notably around an
+/// underscore in a variable system font). PDFKit then orders their ink bounds
+/// as separate lines even when the glyph positions are correct. The companion
+/// text-run normalizer coalesces only compatible real glyph operations.
 ///
-/// This is deliberately internal to freshly generated Axiom PDFs, not a general
-/// PDF importer, editor, or repair API. See PDF 32000-1, 14.6.2 and 14.9.4.
+/// Keep native per-glyph ActualText: it disambiguates shared glyphs such as 文
+/// and the Kangxi radical ⽂. A whole-line replacement around those tags is
+/// ignored by PDFKit and can duplicate text in other readers. Complete source
+/// text remains in the original structure tree. This is not a general PDF
+/// importer or repair API; only freshly generated Axiom PDFs pass through it.
 enum PDFLogicalText {
     struct StreamRewrite {
         let data: Data
         let markedContentIDs: Set<Int>
     }
 
-    /// Operate on PDF tokens, not a regular expression: text strings, comments,
-    /// and nested dictionaries may themselves contain text resembling BDC.
-    static func inlineActualText(in data: Data, replacements: [Int: Data]) throws -> StreamRewrite {
+    /// Locate source spans using PDF tokens. Remove an old whole-span inline
+    /// replacement if one exists, but leave Core Text's inner glyph tags and
+    /// every drawing operator intact. The corresponding structure-tree source
+    /// string remains the authoritative metadata for the complete visible line.
+    static func sourceTextSpans(in data: Data, replacements: [Int: Data]) throws -> StreamRewrite {
         if replacements.isEmpty { return .init(data: data, markedContentIDs: []) }
         var parser = ContentParser(bytes: Array(data))
         var previous: [ContentToken] = []
@@ -28,9 +33,7 @@ enum PDFLogicalText {
         var textScopes: [Bool] = []
         while let token = try parser.next() {
             if case .word("BI") = token.kind {
-                // Quartz emits image XObjects, not inline images. A binary
-                // inline-image payload must never be interpreted as operators.
-                throw PDFLogicalText.failure("Unexpected inline image in a generated PDF content stream")
+                throw failure("Unexpected inline image in a generated PDF content stream")
             }
             if case .word("BDC") = token.kind {
                 let insideSourceText = textScopes.last ?? false
@@ -42,55 +45,45 @@ enum PDFLogicalText {
                     var index = 0
                     while index < attributes.count {
                         guard index + 1 < attributes.count, case .name(let key) = attributes[index].kind else {
-                            throw PDFLogicalText.failure("Malformed marked-content property dictionary")
+                            throw failure("Malformed marked-content property dictionary")
                         }
                         let value = attributes[index + 1]
                         if key == "MCID", case .word(let spelling) = value.kind { identifier = Int(spelling) }
                         if key == "ActualText" { oldActualText = attributes[index].range.lowerBound..<value.range.upperBound }
                         index += 2
                     }
-                    if let identifier, let text = replacements[identifier] {
-                        guard !insideSourceText else { throw PDFLogicalText.failure("Generated source-text spans overlap") }
-                        guard found.insert(identifier).inserted else { throw PDFLogicalText.failure("Repeated marked-content identifier on one page") }
-                        let annotation = Array(("/ActualText " + hexString(text)).utf8)
-                        if let oldActualText { edits.append((oldActualText, annotation)) }
-                        else {
-                            let closing = previous[1].range.upperBound - 2
-                            edits.append((closing..<closing, [32] + annotation + [32]))
-                        }
-                        edits.append((previous[0].range, Array("/Span".utf8)))
+                    if let identifier, replacements[identifier] != nil {
+                        guard !insideSourceText else { throw failure("Generated source-text spans overlap") }
+                        guard found.insert(identifier).inserted else { throw failure("Repeated marked-content identifier on one page") }
+                        if let oldActualText { edits.append((oldActualText, [])) }
                         coversSourceText = true
-                    } else if insideSourceText, let oldActualText {
-                        // Core Text can emit its own ActualText around a CJK
-                        // fallback glyph. ActualText may not be nested: keeping
-                        // both the whole source run and that glyph replacement
-                        // makes readers duplicate or truncate the text. The
-                        // outer run already contains this exact source scalar.
-                        // Remove only the nested property, not its glyphs/tags.
-                        edits.append((oldActualText, []))
                     }
                 }
                 textScopes.append(coversSourceText)
             } else if case .word("BMC") = token.kind {
                 textScopes.append(textScopes.last ?? false)
             } else if case .word("EMC") = token.kind {
-                guard !textScopes.isEmpty else { throw PDFLogicalText.failure("Unbalanced generated marked-content operators") }
+                guard !textScopes.isEmpty else { throw failure("Unbalanced generated marked-content operators") }
                 textScopes.removeLast()
             }
             previous.append(token)
             if previous.count > 2 { previous.removeFirst() }
         }
-        guard textScopes.isEmpty else { throw PDFLogicalText.failure("Unterminated generated marked-content operators") }
+        guard textScopes.isEmpty else { throw failure("Unterminated generated marked-content operators") }
+        return .init(data: try apply(edits: edits, to: parser.bytes), markedContentIDs: found)
+    }
+
+    static func apply(edits: [(range: Range<Int>, bytes: [UInt8])], to original: [UInt8]) throws -> Data {
         var output = Data()
         var copied = 0
         for edit in edits.sorted(by: { $0.range.lowerBound < $1.range.lowerBound }) {
-            guard edit.range.lowerBound >= copied else { throw PDFLogicalText.failure("Overlapping PDF text annotations") }
-            output.append(contentsOf: parser.bytes[copied..<edit.range.lowerBound])
+            guard edit.range.lowerBound >= copied, edit.range.upperBound <= original.count else { throw failure("Overlapping PDF text edits") }
+            output.append(contentsOf: original[copied..<edit.range.lowerBound])
             output.append(contentsOf: edit.bytes)
             copied = edit.range.upperBound
         }
-        output.append(contentsOf: parser.bytes[copied...])
-        return .init(data: output, markedContentIDs: found)
+        output.append(contentsOf: original[copied...])
+        return output
     }
 
     static func hexString(_ bytes: Data) -> String {
@@ -126,17 +119,17 @@ enum PDFLogicalText {
         return (negative ? "-" : "") + result
     }
 
-    private static func failure(_ message: String) -> AutomationError {
+    static func failure(_ message: String) -> AutomationError {
         .invalidArgument("PDF logical text could not be preserved: " + message)
     }
 
-    private struct ContentToken {
-        indirect enum Kind { case name(String), word(String), dictionary([ContentToken]), opaque }
+    struct ContentToken {
+        indirect enum Kind { case name(String), word(String), dictionary([ContentToken]), array([ContentToken]), string(Data) }
         let kind: Kind
         let range: Range<Int>
     }
 
-    private struct ContentParser {
+    struct ContentParser {
         let bytes: [UInt8]
         var position = 0
         var work = 0
@@ -151,18 +144,33 @@ enum PDFLogicalText {
             position += 1
             if first == 40 {
                 var parentheses = 1
+                var decoded: [UInt8] = []
                 while position < bytes.count && parentheses > 0 {
                     let byte = bytes[position]; position += 1
                     if byte == 92 {
-                        if position < bytes.count {
-                            let escaped = bytes[position]; position += 1
+                        guard position < bytes.count else { break }
+                        let escaped = bytes[position]; position += 1
+                        if escaped == 13 || escaped == 10 {
                             if escaped == 13 && position < bytes.count && bytes[position] == 10 { position += 1 }
+                        } else if (48...55).contains(escaped) {
+                            var value = Int(escaped - 48), count = 1
+                            while count < 3 && position < bytes.count && (48...55).contains(bytes[position]) {
+                                value = value * 8 + Int(bytes[position] - 48); position += 1; count += 1
+                            }
+                            decoded.append(UInt8(value & 255))
+                        } else {
+                            let controls: [UInt8: UInt8] = [110: 10, 114: 13, 116: 9, 98: 8, 102: 12]
+                            decoded.append(controls[escaped] ?? escaped)
                         }
-                    } else if byte == 40 { parentheses += 1 }
-                    else if byte == 41 { parentheses -= 1 }
+                    } else if byte == 40 { parentheses += 1; decoded.append(byte) }
+                    else if byte == 41 { parentheses -= 1; if parentheses > 0 { decoded.append(byte) } }
+                    else if byte == 13 {
+                        if position < bytes.count && bytes[position] == 10 { position += 1 }
+                        decoded.append(10)
+                    } else { decoded.append(byte) }
                 }
                 guard parentheses == 0 else { throw PDFLogicalText.failure("Unterminated PDF string") }
-                return .init(kind: .opaque, range: start..<position)
+                return .init(kind: .string(Data(decoded)), range: start..<position)
             }
             if first == 60 {
                 if position < bytes.count && bytes[position] == 60 {
@@ -177,19 +185,29 @@ enum PDFLogicalText {
                     }
                     return .init(kind: .dictionary(children), range: start..<position)
                 }
-                while position < bytes.count && bytes[position] != 62 { position += 1 }
+                var decoded: [UInt8] = [], high: UInt8?
+                while position < bytes.count && bytes[position] != 62 {
+                    let byte = bytes[position]; position += 1
+                    if Self.space(byte) { continue }
+                    guard let value = Self.hex(byte) else { throw PDFLogicalText.failure("Invalid PDF hexadecimal string") }
+                    if let upper = high { decoded.append(upper * 16 + value); high = nil }
+                    else { high = value }
+                }
                 guard position < bytes.count else { throw PDFLogicalText.failure("Unterminated PDF hexadecimal string") }
                 position += 1
-                return .init(kind: .opaque, range: start..<position)
+                if let high { decoded.append(high * 16) }
+                return .init(kind: .string(Data(decoded)), range: start..<position)
             }
             if first == 91 {
+                var children: [ContentToken] = []
                 while true {
                     skipSpace()
                     guard position < bytes.count else { throw PDFLogicalText.failure("Unterminated PDF array") }
                     if bytes[position] == 93 { position += 1; break }
-                    _ = try next(depth: depth + 1)
+                    guard let child = try next(depth: depth + 1) else { throw PDFLogicalText.failure("Unterminated PDF array") }
+                    children.append(child)
                 }
-                return .init(kind: .opaque, range: start..<position)
+                return .init(kind: .array(children), range: start..<position)
             }
             if first == 47 {
                 let nameStart = position
@@ -334,6 +352,7 @@ enum PDFLogicalText {
                 seenPages.insert(pageKey)
                 guard let contents = object(pageDictionary, "Contents") else { throw PDFLogicalText.failure("A text-bearing page has no contents") }
                 let streams = try contentStreams(contents)
+                let fonts = try textFontMetrics(pageDictionary)
                 var found = Set<Int>()
                 for stream in streams {
                     let key = stream
@@ -341,14 +360,54 @@ enum PDFLogicalText {
                     streamPages[key] = pageKey
                     var format = CGPDFDataFormat.raw
                     guard let raw = CGPDFStreamCopyData(stream, &format), format == .raw else { throw PDFLogicalText.failure("Generated page operators cannot be decoded") }
-                    let rewrite = try PDFLogicalText.inlineActualText(in: raw as Data, replacements: replacements)
+                    let rewrite = try PDFLogicalText.sourceTextSpans(in: raw as Data, replacements: replacements)
                     guard found.isDisjoint(with: rewrite.markedContentIDs) else { throw PDFLogicalText.failure("A marked-content identifier is repeated across page streams") }
                     found.formUnion(rewrite.markedContentIDs)
-                    rewrittenStreams[key] = rewrite.data
+                    rewrittenStreams[key] = try PDFLogicalText.normalizeTextRuns(in: rewrite.data, sourceIDs: rewrite.markedContentIDs, fonts: fonts)
                 }
                 guard found == Set(replacements.keys) else { throw PDFLogicalText.failure("Some source text has no matching marked-content operators") }
             }
             guard seenPages == Set(pageText.keys) else { throw PDFLogicalText.failure("Some source text refers to an unknown page") }
+        }
+
+        func textFontMetrics(_ page: CGPDFDictionaryRef) throws -> [String: FontMetrics] {
+            // Page resources may be inherited from the Pages tree. Do not
+            // change their fonts, outlines, encodings, or ToUnicode mappings.
+            var node: CGPDFDictionaryRef? = page
+            var resources: CGPDFDictionaryRef?
+            var visited = Set<CGPDFDictionaryRef>()
+            while let current = node, visited.insert(current).inserted {
+                if let value = dictionary(current, "Resources") { resources = value; break }
+                node = dictionary(current, "Parent")
+            }
+            guard let resources, let fonts = dictionary(resources, "Font") else { return [:] }
+            let entries = Entries()
+            CGPDFDictionaryApplyFunction(fonts, { key, object, context in
+                guard let context else { return }
+                let entries = Unmanaged<Entries>.fromOpaque(context).takeUnretainedValue()
+                entries.values.append(.init(name: Array(String(cString: key).utf8), object: object))
+            }, Unmanaged.passUnretained(entries).toOpaque())
+            var result: [String: FontMetrics] = [:]
+            for entry in entries.values {
+                try Task.checkCancellation()
+                guard let font = dictionary(entry.object), let subtype = object(font, "Subtype").flatMap(name),
+                      subtype == "TrueType" || subtype == "Type1" || subtype == "MMType1",
+                      let widthObject = object(font, "Widths"), let widths = array(widthObject) else { continue }
+                var first: CGPDFInteger = 0
+                let count = CGPDFArrayGetCount(widths)
+                guard CGPDFDictionaryGetInteger(font, "FirstChar", &first), first >= 0, count > 0,
+                      count <= 256, first <= 256 - count else { continue }
+                var values: [Double] = []
+                for index in 0..<count {
+                    var width: CGPDFReal = 0
+                    guard CGPDFArrayGetNumber(widths, index, &width), width.isFinite else {
+                        throw PDFLogicalText.failure("A generated font has invalid glyph advances")
+                    }
+                    values.append(Double(width))
+                }
+                result[String(decoding: entry.name, as: UTF8.self)] = .init(firstCharacter: first, widths: values)
+            }
+            return result
         }
 
         func contentStreams(_ value: CGPDFObjectRef) throws -> [CGPDFStreamRef] {

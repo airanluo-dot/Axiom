@@ -90,6 +90,7 @@ enum WorkspaceActions {
     static func replacing(_ name: String, value: MathValue, in document: WorkspaceDocument, context: MathEngine) throws -> WorkspaceDocument {
         try validateTargetName(name, document: document)
         let definitions = document.blocks.filter(\.enabled).compactMap(WorkspaceEvaluator.definition).filter { $0.name == name && $0.parameters == nil }
+        let hadScalarMirror = document.variables.keys.contains { MathEngine.canonicalIdentifier($0) == name }
         let stored: MathValue
         var result = document
         if hasSlider(name, document: document) {
@@ -114,6 +115,17 @@ enum WorkspaceActions {
             throw AutomationError.notSupported("This action value cannot be represented exactly by editable source in the current function context")
         }
         for key in Array(result.variables.keys) where MathEngine.canonicalIdentifier(key) == name { result.variables.removeValue(forKey: key) }
+        // Retain a pre-existing scalar/control mirror only when binary64 stores
+        // exactly the same number. The editable typed source remains authoritative.
+        // An exact 1/3 or out-of-range integer must not be rounded for this mirror.
+        if hadScalarMirror || hasSlider(name, document: document) {
+            switch stored {
+            case .real(let number): result.variables[name] = number
+            case .exact:
+                if let number = try? binary64Storage(stored, target: "scalar mirror " + name) { result.variables[name] = number }
+            default: break
+            }
+        }
         var changed = false
         for index in result.blocks.indices where result.blocks[index].enabled {
             guard let definition = WorkspaceEvaluator.definition(result.blocks[index]), definition.parameters == nil, definition.name == name else { continue }
@@ -129,7 +141,16 @@ enum WorkspaceActions {
         document.blocks.contains { $0.enabled && $0.kind == .slider && $0.slider.map { MathEngine.canonicalIdentifier($0.variable) == name } == true }
     }
     private static func validateTargetName(_ name: String, document: WorkspaceDocument) throws {
-        guard !MathEngine.builtinConstantNames.contains(name) else { throw AutomationError.invalidArgument("An action cannot replace the mathematical constant " + name) }
+        let variableBound = document.variables.keys.contains { MathEngine.canonicalIdentifier($0) == name }
+        let valueBound = document.blocks.filter(\.enabled).compactMap(WorkspaceEvaluator.definition).contains { $0.name == name && $0.parameters == nil }
+        let columnBound = document.blocks.contains { block in
+            guard block.enabled, block.kind == .table, let table = block.table else { return false }
+            return table.columns.contains { MathEngine.canonicalIdentifier($0) == name }
+        }
+        let explicitlyBound = variableBound || valueBound || columnBound || hasSlider(name, document: document)
+        guard !MathEngine.builtinConstantNames.contains(name) || explicitlyBound else {
+            throw AutomationError.invalidArgument("An action cannot replace the unshadowed mathematical constant " + name)
+        }
         guard !document.blocks.filter(\.enabled).compactMap(WorkspaceEvaluator.definition).contains(where: { $0.name == name && $0.parameters != nil }) else {
             throw AutomationError.invalidArgument("An action target must be a value, not the function " + name)
         }

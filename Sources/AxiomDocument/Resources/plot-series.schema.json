@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/airanluo-dot/Axiom/Schema/plot-series.schema.json",
   "title": "Axiom retained plot-series geometry",
+  "type": "object",
   "description": "The typed series objects accepted by plot.colors and returned by shared plotting operations. Choose the corresponding $defs series for a specific geometry input. Exact mathematical values from plot.primitives are separate from these render geometries. JSON numbers must be finite.",
   "anyOf": [
     {
