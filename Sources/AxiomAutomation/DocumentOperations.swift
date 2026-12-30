@@ -55,9 +55,7 @@ extension AutomationService {
                     guard !document.blocks.isEmpty else { throw AutomationError.invalidArgument("Document has no blocks") }
                     let block = document.blocks.remove(at: from); document.blocks.insert(block, at: to)
                 case "setVariable":
-                    let name = try a.string("name")
-                    guard let first = name.first, first.isLetter || first == "_", name.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" || $0 == "'" }), !["and", "or", "not"].contains(name) else { throw AutomationError.invalidArgument("Variable names must be mathematical identifiers, such as a or x_1") }
-                    document.variables[name] = try a.number("value")
+                    document = try WorkspaceEvaluator.replacingVariable(a.string("name"), value: a.number("value"), in: document)
                 case "rename": document.title = try a.string("title")
                 case "settings":
                     guard let settings = a["settings"] else { throw AutomationError.invalidArgument("settings is required") }

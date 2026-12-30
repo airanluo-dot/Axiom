@@ -4,6 +4,7 @@ import AxiomNumerics
 import AxiomPlot
 import AxiomGeometry
 import AxiomDocument
+import AxiomRecognition
 import AxiomVersion
 
 public struct AutomationRequest: Codable, Sendable {
@@ -26,14 +27,34 @@ public struct AutomationService: Sendable {
     }
     public var toolDescriptors: [ToolDescriptor] {
         let names = Set(modules.keys)
-        let builtins = ToolRegistry.tools + (sessions == nil ? [] : ToolRegistry.sessionTools)
+        let builtins = ToolRegistry.tools + (sessions == nil ? [] : ToolRegistry.sessionTools) + (AxiomRecognitionEngine.isAvailable ? ToolRegistry.recognitionTools : [])
         return builtins.filter { !names.contains($0.name) } + modules.values.map(\.descriptor).sorted { $0.name < $1.name }
+    }
+    /// Native recognition is asynchronous. Both the CLI/MCP adapters and native
+    /// callers use this entry point when an operation can require an OS actor.
+    public func executeAsync(_ request: AutomationRequest) async throws -> JSONValue {
+        if let module = modules[request.operation] { return try module.execute(arguments: request.arguments) }
+        if request.operation == "recognize" { return try await recognizeOperation(request.arguments) }
+        if request.operation == "batch" {
+            guard let items = request.arguments["requests"]?.arrayValue, items.count <= 1000 else { throw AutomationError.invalidArgument("requests must be an array containing at most 1000 requests") }
+            var results: [JSONValue] = []
+            for item in items {
+                try Task.checkCancellation()
+                let operation = try item.decode(AutomationRequest.self)
+                guard operation.operation != "batch" else { throw AutomationError.invalidArgument("Nested batches are not supported") }
+                do { results.append(.object(["ok": .bool(true), "result": try await executeAsync(operation)])) }
+                catch { results.append(.object(["ok": .bool(false), "error": Self.errorValue(error)])) }
+            }
+            return .object(["results": .array(results), "atomic": .bool(false)])
+        }
+        return try execute(request)
     }
     public func execute(_ request: AutomationRequest) throws -> JSONValue {
         let a = request.arguments
         if let module = modules[request.operation] { return try module.execute(arguments: a) }
         if request.operation.hasPrefix("session.") { return try sessionOperation(request) }
         switch request.operation {
+        case "recognize": throw AutomationError.notSupported("Native recognition is asynchronous. Use executeAsync, the CLI, or MCP.")
         case "version": return try .from(ReleaseVersion.current)
         case "capabilities":
             return .object(["version": .string(ReleaseVersion.current.semver), "documentSchema": .number(1), "offline": .bool(true), "tools": try .from(toolDescriptors), "arithmetic": .string("arbitrary-size exact rationals; IEEE 754 binary64 numerical algorithms; optional 1...256-place decimal elementary functions")])
@@ -121,7 +142,7 @@ public struct AutomationService: Sendable {
             NumericalFunctionBridge.install(into: &engine)
             for module in mathModules { try module.install(into: &engine) }
         }
-        for (key, value) in try args.variables() { engine.constants[key] = .real(value) }
+        for (key, value) in try WorkspaceEvaluator.canonicalVariables(args.variables()) { engine.setVariable(name: key, value: .real(value)) }
         var definitions: [UserFunctionSource] = []
         if let functions = args["functions"]?.arrayValue {
             for item in functions {
@@ -142,7 +163,10 @@ public struct AutomationService: Sendable {
     }
     func symbolic(_ expression: MathExpression) throws -> JSONValue { .object(["expression": .string(expression.description), "ast": try .from(expression)]) }
     func resolvedURL(_ path: String) throws -> URL {
-        let url = URL(fileURLWithPath: path, relativeTo: rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)).standardizedFileURL.resolvingSymlinksInPath()
+        let baseURL = rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+        // A root URL without a trailing slash still denotes a folder.
+        let candidate = (path as NSString).isAbsolutePath ? URL(fileURLWithPath: path) : baseURL.appendingPathComponent(path)
+        let url = candidate.standardizedFileURL.resolvingSymlinksInPath()
         if let rootURL {
             let base = rootURL.path
             guard url.path == base || url.path.hasPrefix(base == "/" ? "/" : base + "/") else { throw AutomationError.pathOutsideRoot(path) }

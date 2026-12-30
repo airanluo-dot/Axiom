@@ -12,7 +12,8 @@ extension MathEngine {
         return try simplify(expandNode(expression, remaining: &remaining))
     }
     public func derivative(_ source: String, variable: String = "x") throws -> MathExpression { try derivative(parse(source), variable: variable) }
-    public func derivative(_ expression: MathExpression, variable: String = "x") throws -> MathExpression {
+    public func derivative(_ expression: MathExpression, variable rawVariable: String = "x") throws -> MathExpression {
+        let variable = Self.canonicalIdentifier(rawVariable)
         var remaining = 20_000
         return try simplify(differentiate(expression, variable: variable, remaining: &remaining))
     }
@@ -21,19 +22,21 @@ extension MathEngine {
     }
     /// Returns one antiderivative; the arbitrary additive constant is omitted.
     /// Unsupported forms throw, and are never substituted with a guessed formula.
-    public func integrateSymbolically(_ expression: MathExpression, variable: String = "x") throws -> MathExpression {
+    public func integrateSymbolically(_ expression: MathExpression, variable rawVariable: String = "x") throws -> MathExpression {
+        let variable = Self.canonicalIdentifier(rawVariable)
         var remaining = 10_000
         return try simplify(antiderivative(expression, variable: variable, remaining: &remaining))
     }
-    public func substitute(_ expression: MathExpression, bindings: [String: MathExpression]) -> MathExpression {
+    public func substitute(_ expression: MathExpression, bindings rawBindings: [String: MathExpression]) -> MathExpression {
+        let bindings = Self.canonicalBindings(rawBindings)
         switch expression {
         case .number, .real: return expression
-        case .symbol(let name): return bindings[name] ?? expression
+        case .symbol(let name): return bindings[Self.canonicalIdentifier(name)] ?? expression
         case .unary(let op, let value): return .unary(op, substitute(value, bindings: bindings))
         case .binary(let op, let a, let b): return .binary(op, substitute(a, bindings: bindings), substitute(b, bindings: bindings))
         case .call(let name, let arguments):
             var bound = bindings
-            if ["sum", "product", "sequence"].contains(name), arguments.count >= 2, case .symbol(let variable) = arguments[1] { bound.removeValue(forKey: variable) }
+            if ["sum", "product", "sequence"].contains(name), arguments.count >= 2, case .symbol(let variable) = arguments[1] { bound.removeValue(forKey: Self.canonicalIdentifier(variable)) }
             return .call(name, arguments.map { substitute($0, bindings: bound) })
         case .list(let values): return .list(values.map { substitute($0, bindings: bindings) })
         case .piecewise(let branches, let otherwise): return .piecewise(branches.map { (substitute($0.condition, bindings: bindings), substitute($0.value, bindings: bindings)) }, otherwise: otherwise.map { substitute($0, bindings: bindings) })
@@ -119,7 +122,7 @@ extension MathEngine {
         func d(_ value: MathExpression, _ budget: inout Int) throws -> MathExpression { try differentiate(value, variable: variable, remaining: &budget) }
         switch expression {
         case .number, .real: return zero
-        case .symbol(let name): return name == variable ? one : zero
+        case .symbol(let name): return Self.canonicalIdentifier(name) == variable ? one : zero
         case .unary("-", let inner): return .unary("-", try d(inner, &remaining))
         case .unary("+", let inner): return try d(inner, &remaining)
         case .unary("%", let inner): return .binary("/", try d(inner, &remaining), .number(100))
@@ -203,7 +206,7 @@ extension MathEngine {
             return Polynomial(coefficients).expression(variable: variable)
         }
         switch expression {
-        case .symbol(let name) where name == variable: return .binary("/", .binary("^", x, .number(2)), .number(2))
+        case .symbol(let name) where Self.canonicalIdentifier(name) == variable: return .binary("/", .binary("^", x, .number(2)), .number(2))
         case .unary("-", let value): return .unary("-", try antiderivative(value, variable: variable, remaining: &remaining))
         case .binary(let operation, let a, let b):
             if operation == "+" || operation == "-" { return .binary(operation, try antiderivative(a, variable: variable, remaining: &remaining), try antiderivative(b, variable: variable, remaining: &remaining)) }

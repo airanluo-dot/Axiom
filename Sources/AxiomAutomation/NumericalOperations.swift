@@ -107,9 +107,10 @@ extension AutomationService {
         case "polynomial": return try .from(Statistics.polynomialRegression(x: x, y: y, degree: a.integer("degree", default: 2, range: 0...30)))
         case "custom":
             let engine = try engine(a), expression = try engine.parse(a.string("expression"))
-            guard let names = a["parameters"]?.arrayValue?.compactMap(\.stringValue), !names.isEmpty else { throw AutomationError.invalidArgument("parameters must name the model parameters") }
+            guard let inputs = a["parameters"]?.arrayValue, !inputs.isEmpty, inputs.allSatisfy({ $0.stringValue != nil }) else { throw AutomationError.invalidArgument("parameters must name the model parameters") }
+            let names = try inputs.map { try MathEngine.validatedIdentifier($0.stringValue!) }
             let initial = try a.numbers("initial")
-            guard names.count == initial.count, Set(names).count == names.count else { throw AutomationError.invalidArgument("Initial parameters must match unique parameter names") }
+            guard names.count == initial.count, Set(names).count == names.count, !names.contains("x") else { throw AutomationError.invalidArgument("Initial parameters must match unique parameter names; x is the independent coordinate") }
             return try .from(Statistics.nonlinearRegression(x: x, y: y, initialParameters: initial) { value, parameters in
                 var bindings = Dictionary(uniqueKeysWithValues: zip(names, parameters)); bindings["x"] = value
                 return try engine.evaluateReal(expression, variables: bindings)

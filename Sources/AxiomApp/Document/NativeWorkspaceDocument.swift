@@ -19,10 +19,8 @@ final class NativeWorkspaceDocument: Document {
     var configuration: URLDocumentConfiguration
     var externalChange: WorkspaceDocument?
     private(set) var transientChangeID: UUID?
-    @ObservationIgnored private var transientOriginal: WorkspaceDocument?
-    @ObservationIgnored private var transientName = ""
     @ObservationIgnored private weak var transientUndoManager: UndoManager?
-    @ObservationIgnored private var transientUndoRegistered = false
+    @ObservationIgnored private var transientUndo: ContinuousUndoRegistration?
 
     init(configuration: URLDocumentConfiguration) {
         self.configuration = configuration
@@ -46,7 +44,8 @@ final class NativeWorkspaceDocument: Document {
     }
 
     func snapshot(contentType: UTType) async throws -> sending WorkspaceDocument {
-        workspace
+        guard externalChange == nil else { throw CocoaError(.fileWriteFileExists, userInfo: [NSLocalizedDescriptionKey: "请先选择要保留的外部版本或当前编辑，再保存文档。 "]) }
+        return workspace
     }
 
     func apply(snapshot: sending WorkspaceDocument, previous: sending WorkspaceDocument?) async throws {
@@ -76,15 +75,15 @@ final class NativeWorkspaceDocument: Document {
         replace(with: replacement, name: name, undoManager: undoManager)
     }
 
-    /// Register exactly one undo before the first timer tick. Any ordinary edit or undo
+    /// Keep one undo for the entire run. Any ordinary edit or undo
     /// terminates the session, so a later tick cannot overwrite an intervening human edit.
     func beginTransientChange(_ name: String, undoManager: UndoManager?) -> UUID {
         endTransientChange()
         let id = UUID()
-        transientOriginal = workspace
-        transientName = name
         transientUndoManager = undoManager
-        transientUndoRegistered = false
+        transientUndo = ContinuousUndoRegistration(original: workspace, name: name) { [weak self] previous, name, manager in
+            self?.replace(with: previous, name: name, undoManager: manager)
+        }
         transientChangeID = id
         return id
     }
@@ -93,10 +92,7 @@ final class NativeWorkspaceDocument: Document {
     func updateTransientChange(_ id: UUID, with replacement: WorkspaceDocument) -> Bool {
         guard transientChangeID == id else { return false }
         guard replacement != workspace else { return true }
-        if !transientUndoRegistered, let original = transientOriginal {
-            registerUndo(previous: original, name: transientName, undoManager: transientUndoManager)
-            transientUndoRegistered = true
-        }
+        transientUndo?.register(with: transientUndoManager)
         var changed = replacement
         changed.revision = UUID()
         workspace = changed
@@ -106,9 +102,8 @@ final class NativeWorkspaceDocument: Document {
     func endTransientChange(_ id: UUID? = nil) {
         if let id, transientChangeID != id { return }
         transientChangeID = nil
-        transientOriginal = nil
         transientUndoManager = nil
-        transientUndoRegistered = false
+        transientUndo = nil
     }
 
     private func registerUndo(previous: WorkspaceDocument, name: String, undoManager: UndoManager?) {
@@ -116,6 +111,30 @@ final class NativeWorkspaceDocument: Document {
             target.replace(with: previous, name: name, undoManager: undoManager)
         }
         undoManager?.setActionName(name)
+    }
+}
+
+/// Refreshing one private undo target keeps the run atomic while notifying
+/// WritableDocument of every change, including ticks after an autosave.
+@MainActor
+final class ContinuousUndoRegistration {
+    private let original: WorkspaceDocument
+    private let name: String
+    private let restore: (WorkspaceDocument, String, UndoManager?) -> Void
+
+    init(original: WorkspaceDocument, name: String, restore: @escaping (WorkspaceDocument, String, UndoManager?) -> Void) {
+        self.original = original; self.name = name; self.restore = restore
+    }
+
+    func register(with manager: UndoManager?) {
+        guard let manager else { return }
+        manager.removeAllActions(withTarget: self)
+        // UndoManager's target is unowned. The closure retains this small record;
+        // restore captures its document weakly, so the manager cannot form a cycle.
+        manager.registerUndo(withTarget: self) { [self, weak manager] _ in
+            restore(original, name, manager)
+        }
+        manager.setActionName(name)
     }
 }
 #endif

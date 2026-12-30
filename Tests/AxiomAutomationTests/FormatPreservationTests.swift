@@ -70,6 +70,13 @@ final class FormatPreservationTests: XCTestCase {
         XCTAssertEqual(imported.blocks.last?.source, "\ntrail  ")
     }
 
+    func testInvalidDefinitionCannotChangeOtherFormulaExportSemantics() throws {
+        let document = WorkspaceDocument(blocks: [MathBlock(source: "f(x)=x+1"), MathBlock(source: "g(x)=1+"), MathBlock(source: "f(2)")])
+        let text = try DocumentTextFormats.latex(document)
+        XCTAssertTrue(text.contains("\\operatorname{f}\\left(2\\right)"))
+        XCTAssertEqual(try DocumentTextFormats.readLaTeX(text), document)
+    }
+
     func testContentMathMLQualifiersAndMalformedInput() throws {
         let engine = MathEngine()
         func evaluate(_ xml: String) throws -> Double { try engine.evaluateReal(MathMarkup.parseMathML("<math xmlns=\"http://www.w3.org/1998/Math/MathML\">" + xml + "</math>")) }

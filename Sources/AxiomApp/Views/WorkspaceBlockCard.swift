@@ -13,6 +13,8 @@ struct WorkspaceBlockCard: View {
     var runAction: (String) -> Void
     var timerRunning: Bool
     var toggleTimer: () -> Void
+    var sliderRunning: Bool
+    var toggleSliderAnimation: () -> Void
     var chooseImage: () -> Void
     var showTools: () -> Void
     var duplicate: () -> Void
@@ -119,7 +121,8 @@ struct WorkspaceBlockCard: View {
                 Button("选择图片…", systemImage: "photo", action: chooseImage)
             }
         case .slider:
-            SliderBlockEditor(configuration: Binding(get: { block.slider ?? SliderConfiguration() }, set: { block.slider = $0 }))
+            SliderBlockEditor(configuration: Binding(get: { block.slider ?? SliderConfiguration() }, set: { block.slider = $0 }),
+                              animating: sliderRunning, toggleAnimation: toggleSliderAnimation)
         case .action:
             TextField("a -> a+1; b -> 2*a", text: $block.source, axis: .vertical)
                 .font(.system(.body, design: .monospaced)).textFieldStyle(.roundedBorder)
@@ -193,10 +196,8 @@ private struct SourceErrorFragment: View {
 
 private struct SliderBlockEditor: View {
     @Binding var configuration: SliderConfiguration
-    @Environment(\.undoManager) private var undoManager
-    @State private var animating = false
-    @State private var startValue: Double?
-    @State private var notice: String?
+    var animating: Bool
+    var toggleAnimation: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -205,9 +206,8 @@ private struct SliderBlockEditor: View {
                 Text("=")
                 TextField("值", value: $configuration.value, format: .number).frame(width: 120)
                 Spacer()
-                Button(animating ? "暂停" : "播放", systemImage: animating ? "pause.fill" : "play.fill") {
-                    if animating { stopAnimation() } else { startValue = configuration.value; animating = true }
-                }.disabled(!valid)
+                Button(animating ? "暂停" : "播放", systemImage: animating ? "pause.fill" : "play.fill", action: toggleAnimation)
+                    .disabled(!animating && !valid)
             }
             if valid {
                 Slider(value: $configuration.value, in: configuration.minimum...configuration.maximum, step: configuration.step)
@@ -221,43 +221,13 @@ private struct SliderBlockEditor: View {
             }
             .textFieldStyle(.roundedBorder)
             if !valid { Text("范围必须递增，步长与周期必须为正数。当前值需在范围内。 ").font(.caption).foregroundStyle(.red) }
-            if let notice { Text(notice).font(.caption).foregroundStyle(.secondary) }
         }
-        .task(id: animating) {
-            guard animating, valid else { return }
-            let start = Date(), initial = configuration.value
-            while !Task.isCancelled && animating && valid {
-                let span = configuration.maximum - configuration.minimum
-                let phase = ((initial - configuration.minimum) / span + Date().timeIntervalSince(start) / configuration.period).truncatingRemainder(dividingBy: 1)
-                let value = configuration.minimum + phase * span
-                let snapped = min(configuration.maximum, max(configuration.minimum,
-                    configuration.minimum + ((value - configuration.minimum) / configuration.step).rounded() * configuration.step))
-                undoManager?.disableUndoRegistration()
-                configuration.value = snapped
-                undoManager?.enableUndoRegistration()
-                do { try await Task.sleep(for: .milliseconds(40)) } catch { break }
-            }
-        }
-        .onDisappear { stopAnimation() }
     }
 
     private var valid: Bool {
         [configuration.minimum, configuration.maximum, configuration.value, configuration.step, configuration.period].allSatisfy(\.isFinite)
         && configuration.minimum < configuration.maximum && configuration.step > 0 && configuration.period > 0
         && (configuration.minimum...configuration.maximum).contains(configuration.value)
-    }
-
-    private func stopAnimation() {
-        guard animating else { return }
-        animating = false
-        if let initial = startValue {
-            let final = configuration.value
-            undoManager?.disableUndoRegistration()
-            configuration.value = initial
-            undoManager?.enableUndoRegistration()
-            configuration.value = final
-            startValue = nil
-        }
     }
 }
 #endif

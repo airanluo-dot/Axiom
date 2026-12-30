@@ -42,9 +42,9 @@ extension AutomationService {
             if let json = try MathMarkup.embeddedAxiomJSON(in: text) {
                 let decoded = try DocumentCodec.decode(Data(json.utf8))
                 let parser = try DocumentTextFormats.parsingEngine(decoded, mathModules: mathModules)
-                let expression = try MathMarkup.parseMathML(text, knownFunctions: parser.functionNames)
+                let expression = try MathMarkup.parseMathML(text, knownFunctions: parser.knownFunctions)
                 let generated = try DocumentTextFormats.mathML(decoded, mathModules: mathModules)
-                guard expression == (try MathMarkup.parseMathML(generated, knownFunctions: parser.functionNames)) else { throw AutomationError.invalidArgument("The MathML representation differs from its embedded Axiom source. Resolve the two edited versions before importing; neither has been discarded.") }
+                guard expression == (try MathMarkup.parseMathML(generated, knownFunctions: parser.knownFunctions)) else { throw AutomationError.invalidArgument("The MathML representation differs from its embedded Axiom source. Resolve the two edited versions before importing; neither has been discarded.") }
                 document = decoded
             } else {
                 let parser = try engine([:]), expression = try MathMarkup.parseMathML(text, knownFunctions: parser.functionNames)
@@ -138,18 +138,15 @@ enum DocumentTextFormats {
     static let latexMarker = "% AXIOM-DOCUMENT-BEGIN\n"
     static let latexEnd = "% AXIOM-DOCUMENT-END"
 
-    static func parsingEngine(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> MathEngine {
+    static func parsingEngine(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> MathParser {
         var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians)
         NumericalFunctionBridge.install(into: &engine)
         for module in mathModules { try module.install(into: &engine) }
-        let functions = document.blocks.compactMap(WorkspaceEvaluator.definition).compactMap { definition -> UserFunctionSource? in
-            guard let parameters = definition.parameters else { return nil }
-            return UserFunctionSource(name: definition.name, parameters: parameters, expression: definition.expression)
-        }
+        let functionNames = document.blocks.compactMap(WorkspaceEvaluator.definition).filter { $0.parameters != nil }.map(\.name)
         // Parsing display formulas does not require evaluating table cells or resolving variables.
-        // Invalid function definitions remain intact in the embedded JSON and visible source.
-        try? engine.defineAll(functions)
-        return engine
+        // Reserve syntax without installing executable placeholders. One invalid function
+        // body must not turn a different function application into implicit multiplication.
+        return MathParser(knownFunctions: engine.functionNames.union(functionNames))
     }
 
     static func markdownBody(_ document: WorkspaceDocument) -> String {

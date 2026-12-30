@@ -41,7 +41,7 @@ do {
         try write(.object(["version": .string(ReleaseVersion.current.semver), "build": .string(ReleaseVersion.current.buildNumber), "displayName": .string(ReleaseVersion.current.displayName)]))
     } else if command == "serve" {
         while let line = readLine() {
-            do { try write(.object(["ok": .bool(true), "result": try service.execute(request(line))])) }
+            do { try write(.object(["ok": .bool(true), "result": try await service.executeAsync(request(line))])) }
             catch { try write(.object(["ok": .bool(false), "error": AutomationService.errorValue(error)])) }
         }
     } else {
@@ -57,7 +57,7 @@ do {
             operation = .init(operation: command, arguments: ["expression": .string(remainder)])
         } else if command == "natural" { operation = .init(operation: command, arguments: ["text": .string(remainder)]) }
         else { operation = .init(operation: command) }
-        try write(service.execute(operation))
+        try write(await service.executeAsync(operation))
     }
 } catch {
     let value = AutomationService.errorValue(error)

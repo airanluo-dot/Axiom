@@ -56,7 +56,7 @@ public enum PlotSampler2D {
             if let cached = cache[x] { return cached.point }
             guard evaluations < 300_000 else { throw PlotError.evaluationBudgetExceeded }
             evaluations += 1
-            let value = try? function(x)
+            let value = try evaluatedPlotSample { try function(x) }
             let point = value.flatMap { $0.isFinite && abs($0) < 1e150 ? Point2D(x: x, y: $0) : nil }
             cache[x] = Sample2D(point: point); return point
         }
@@ -84,25 +84,26 @@ public enum PlotSampler2D {
         }
         var ordered: [Point2D?] = []
         for i in 0..<samples {
+            if i % 64 == 0 { try Task.checkCancellation() }
             let left = bounds.xMin + (bounds.xMax - bounds.xMin) * Double(i) / Double(samples)
             let right = bounds.xMin + (bounds.xMax - bounds.xMin) * Double(i + 1) / Double(samples)
             let p = try evaluate(left), q = try evaluate(right)
             let chunk = try refine(left, right, p, q, 0)
             ordered.append(contentsOf: i == 0 ? chunk : Array(chunk.dropFirst()))
         }
-        let segments = assemble(ordered)
+        let segments = try assemble(ordered)
         guard !segments.isEmpty else { throw PlotError.noFiniteSamples }
         return Curve2D(segments: segments, evaluationCount: evaluations, warnings: breaks > 0 ? ["Paths were split at undefined samples or unresolved steep jumps."] : [])
     }
 
     public static func parametric(range: ClosedRange<Double>, samples: Int = 512, function: (Double) throws -> Point2D) throws -> Curve2D {
         try validateRange(range); try validateSamples(samples)
-        let values: [Point2D?] = (0...samples).map { i in
+        let values: [Point2D?] = try (0...samples).map { i in
             let t = range.lowerBound + (range.upperBound - range.lowerBound) * Double(i) / Double(samples)
-            guard let point = try? function(t), point.isFinite else { return nil }
+            guard let point = try evaluatedPlotSample({ try function(t) }), point.isFinite else { return nil }
             return point
         }
-        let segments = assemble(values)
+        let segments = try assemble(values)
         guard !segments.isEmpty else { throw PlotError.noFiniteSamples }
         return Curve2D(segments: segments, evaluationCount: samples + 1, warnings: ["Uniform parameter sampling; features narrower than a sample interval may be unresolved."])
     }
@@ -119,14 +120,14 @@ public enum PlotSampler2D {
         try bounds.validate(); try validateResolution(resolution, maximum: 1024)
         let grid = try sampleGrid(bounds: bounds, resolution: resolution, function: function)
         var segments: [[Point2D]] = [], evaluations = grid.evaluationCount
-        func zeroOnEdge(_ p: Point2D, _ q: Point2D, _ fp: Double, _ fq: Double) -> Point2D? {
+        func zeroOnEdge(_ p: Point2D, _ q: Point2D, _ fp: Double, _ fq: Double) throws -> Point2D? {
             if fp == 0 { return p }; if fq == 0 { return q }
             var left = p, right = q, fl = fp, fr = fq
             let scale = max(abs(fp), abs(fq))
             var best = abs(fl) < abs(fr) ? left : right, bestValue = min(abs(fl), abs(fr))
             for _ in 0..<18 {
                 let mid = Point2D(x: left.x / 2 + right.x / 2, y: left.y / 2 + right.y / 2)
-                let fm = (try? function(mid.x, mid.y)) ?? .nan; evaluations += 1
+                let fm = try evaluatedPlotSample { try function(mid.x, mid.y) } ?? .nan; evaluations += 1
                 if !fm.isFinite { return nil }
                 if abs(fm) < bestValue { best = mid; bestValue = abs(fm) }
                 if fm == 0 { return mid }
@@ -136,6 +137,7 @@ public enum PlotSampler2D {
             return bestValue <= scale * 1e-4 ? best : nil
         }
         for j in 0..<resolution { for i in 0..<resolution {
+            if i % 64 == 0 { try Task.checkCancellation() }
             let points = cellPoints(bounds: bounds, resolution: resolution, i: i, j: j)
             let values = [grid.values[j][i], grid.values[j][i + 1], grid.values[j + 1][i + 1], grid.values[j + 1][i]]
             guard values.allSatisfy(\.isFinite) else { continue }
@@ -144,14 +146,14 @@ public enum PlotSampler2D {
                 let next = (edge + 1) % 4
                 if values[edge] == 0 && values[next] == 0 {
                     segments.append([points[edge], points[next]])
-                } else if (values[edge] < 0) != (values[next] < 0), let crossing = zeroOnEdge(points[edge], points[next], values[edge], values[next]) {
+                } else if (values[edge] < 0) != (values[next] < 0), let crossing = try zeroOnEdge(points[edge], points[next], values[edge], values[next]) {
                     crossings.append((edge, crossing))
                 }
             }
             if crossings.count == 2 { segments.append([crossings[0].1, crossings[1].1]) }
             else if crossings.count == 4 {
                 let cx = (points[0].x + points[2].x) / 2, cy = (points[0].y + points[2].y) / 2
-                let center = (try? function(cx, cy)) ?? .nan; evaluations += 1
+                let center = try evaluatedPlotSample { try function(cx, cy) } ?? .nan; evaluations += 1
                 guard center.isFinite else { continue }
                 // Pair edges around the two corners opposite to the center sign.
                 if (center < 0) == (values[0] < 0) {
@@ -170,6 +172,7 @@ public enum PlotSampler2D {
         let grid = try sampleGrid(bounds: bounds, resolution: resolution, function: function)
         var polygons: [[Point2D]] = []
         for j in 0..<resolution { for i in 0..<resolution {
+            if i % 64 == 0 { try Task.checkCancellation() }
             let points = cellPoints(bounds: bounds, resolution: resolution, i: i, j: j)
             let values = [grid.values[j][i], grid.values[j][i + 1], grid.values[j + 1][i + 1], grid.values[j + 1][i]]
             guard values.allSatisfy(\.isFinite) else { continue }
@@ -188,9 +191,10 @@ public enum PlotSampler2D {
     }
 
     private struct Sample2D { let point: Point2D? }
-    private static func assemble(_ points: [Point2D?]) -> [[Point2D]] {
+    private static func assemble(_ points: [Point2D?]) throws -> [[Point2D]] {
         var segments: [[Point2D]] = [], current: [Point2D] = []
-        for point in points {
+        for (index, point) in points.enumerated() {
+            if index % 1024 == 0 { try Task.checkCancellation() }
             if let point {
                 if current.last != point { current.append(point) }
             } else if !current.isEmpty { segments.append(current); current = [] }
@@ -205,7 +209,7 @@ public enum PlotSampler2D {
             let y = bounds.yMin + (bounds.yMax - bounds.yMin) * Double(j) / Double(resolution)
             for i in 0...resolution {
                 let x = bounds.xMin + (bounds.xMax - bounds.xMin) * Double(i) / Double(resolution)
-                let value = (try? function(x, y)) ?? .nan
+                let value = try evaluatedPlotSample { try function(x, y) } ?? .nan
                 if value.isFinite { values[j][i] = value; finiteCount += 1 }
             }
         }
@@ -222,6 +226,22 @@ public enum PlotSampler2D {
         let fraction = a == b ? 0.5 : a / (a - b)
         let t = min(1, max(0, fraction))
         return Point2D(x: (1 - t) * p.x + t * q.x, y: (1 - t) * p.y + t * q.y)
+    }
+}
+
+/// Ordinary domain failures create plot breaks. Cancellation is control flow and
+/// must reach the caller instead of turning a cancelled job into an empty graph.
+func evaluatedPlotSample<T>(_ operation: () throws -> T) throws -> T? {
+    try Task.checkCancellation()
+    do {
+        let value = try operation()
+        try Task.checkCancellation()
+        return value
+    }
+    catch is CancellationError { throw CancellationError() }
+    catch {
+        try Task.checkCancellation()
+        return nil
     }
 }
 

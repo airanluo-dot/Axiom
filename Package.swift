@@ -10,6 +10,7 @@ let package = Package(
         .library(name: "AxiomPlot", targets: ["AxiomPlot"]),
         .library(name: "AxiomGeometry", targets: ["AxiomGeometry"]),
         .library(name: "AxiomDocument", targets: ["AxiomDocument"]),
+        .library(name: "AxiomRecognition", targets: ["AxiomRecognition"]),
         .library(name: "AxiomAutomation", targets: ["AxiomAutomation"]),
         .library(name: "AxiomVersion", targets: ["AxiomVersion"]),
         .executable(name: "Axiom", targets: ["AxiomApp"]),
@@ -23,8 +24,9 @@ let package = Package(
         .target(name: "AxiomPlot"),
         .target(name: "AxiomGeometry", dependencies: ["AxiomNumerics"]),
         .target(name: "AxiomDocument"),
-        .target(name: "AxiomAutomation", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomVersion"]),
-        .executableTarget(name: "AxiomApp", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomAutomation", "AxiomVersion"]),
+        .target(name: "AxiomRecognition"),
+        .target(name: "AxiomAutomation", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomVersion"]),
+        .executableTarget(name: "AxiomApp", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomAutomation", "AxiomVersion"]),
         .executableTarget(name: "AxiomCLI", dependencies: ["AxiomAutomation", "AxiomVersion"]),
         .executableTarget(name: "AxiomMCP", dependencies: ["AxiomAutomation", "AxiomVersion"]),
         .testTarget(name: "AxiomMathTests", dependencies: ["AxiomMath"]),
@@ -34,6 +36,7 @@ let package = Package(
         .testTarget(name: "AxiomDocumentTests", dependencies: ["AxiomDocument"]),
         .testTarget(name: "AxiomAutomationTests", dependencies: ["AxiomAutomation"]),
         .testTarget(name: "AxiomAppTests", dependencies: ["AxiomApp", "AxiomDocument", "AxiomAutomation"]),
+        .testTarget(name: "AxiomRecognitionTests", dependencies: ["AxiomRecognition"]),
         .testTarget(name: "AxiomVersionTests", dependencies: ["AxiomVersion"])
     ],
     swiftLanguageModes: [.v6]

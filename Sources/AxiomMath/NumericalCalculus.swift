@@ -39,82 +39,65 @@ extension MathEngine {
     public func integrateNumerically(_ source: String, variable: String = "x", lower: Double, upper: Double, tolerance: Double = 1e-9) throws -> NumericalResult {
         try integrateNumerically(parse(source), variable: variable, lower: lower, upper: upper, tolerance: tolerance)
     }
-    public func integrateNumerically(_ expression: MathExpression, variable: String = "x", lower: Double, upper: Double, tolerance: Double = 1e-9) throws -> NumericalResult {
-        guard lower.isFinite, upper.isFinite, (upper - lower).isFinite, tolerance.isFinite, tolerance > 0 else { throw MathError.domain("Integration needs finite bounds and positive tolerance") }
-        if lower == upper { return NumericalResult(value: 0, estimatedError: 0, evaluations: 0, method: "adaptive Simpson") }
-        let a = min(lower, upper), b = max(lower, upper), sign = lower < upper ? 1.0 : -1.0
-        var count = 0
-        func f(_ x: Double) throws -> Double {
-            count += 1; guard count <= 500_000 else { throw MathError.nonConvergence("Quadrature exceeded 500000 evaluations") }
-            return try evaluateReal(expression, variables: [variable: x])
+    public func integrateNumerically(_ expression: MathExpression, variable rawVariable: String = "x", lower: Double, upper: Double, tolerance: Double = 1e-9) throws -> NumericalResult {
+        let variable = Self.canonicalIdentifier(rawVariable)
+        return try NumericalQuadrature.integrate(lower: lower, upper: upper, tolerance: tolerance) { x in
+            try evaluateReal(expression, variables: [variable: x])
         }
-        func recurse(_ a: Double, _ b: Double, _ fa: Double, _ fm: Double, _ fb: Double, _ estimate: Double, _ budget: Double, _ depth: Int) throws -> (Double, Double) {
-            let middle = a + (b - a) / 2
-            let lm = a + (middle - a) / 2, rm = middle + (b - middle) / 2
-            guard lm != a && rm != b else { throw MathError.nonConvergence("Quadrature reached binary64 resolution before tolerance") }
-            let fl = try f(lm), fr = try f(rm)
-            let left = (middle - a) / 6 * (fa + 4 * fl + fm)
-            let right = (b - middle) / 6 * (fm + 4 * fr + fb)
-            let error = abs(left + right - estimate) / 15
-            if error <= budget { return (left + right + (left + right - estimate) / 15, error) }
-            guard depth > 0 else { throw MathError.nonConvergence("Adaptive quadrature did not converge; split the interval at known discontinuities") }
-            let l = try recurse(a, middle, fa, fl, fm, left, budget / 2, depth - 1)
-            let r = try recurse(middle, b, fm, fr, fb, right, budget / 2, depth - 1)
-            return (l.0 + r.0, l.1 + r.1)
-        }
-        var result = 0.0, error = 0.0
-        // Independent initial panels reduce accidental agreement of a single sampling pattern.
-        for panel in 0..<16 {
-            let left = a + (b - a) * Double(panel) / 16, right = a + (b - a) * Double(panel + 1) / 16
-            let middle = left + (right - left) / 2
-            let fa = try f(left), fm = try f(middle), fb = try f(right)
-            let initial = (right - left) / 6 * (fa + 4 * fm + fb)
-            let part = try recurse(left, right, fa, fm, fb, initial, tolerance / 16, 22)
-            result += part.0; error += part.1
-        }
-        guard result.isFinite else { throw MathError.nonConvergence("Quadrature result is not finite") }
-        return NumericalResult(value: sign * result, estimatedError: error, evaluations: count, method: "adaptive Simpson, 16 initial panels")
     }
 
     public enum LimitSide: String, Codable, Sendable { case left, right, both }
-    /// Finite numerical limit estimate. It refuses divergent or unresolved limits.
-    public func limit(_ source: String, variable: String = "x", approaching point: Double, side: LimitSide = .both, tolerance: Double = 1e-8) throws -> NumericalResult {
+    /// Finite numerical limit estimate using three independently offset
+    /// sequences. Agreement is an estimate, not a proof that the limit exists.
+    public func limit(_ source: String, variable rawVariable: String = "x", approaching point: Double, side: LimitSide = .both, tolerance: Double = 1e-8) throws -> NumericalResult {
+        let variable = Self.canonicalIdentifier(rawVariable)
         let expression = try parse(source)
         guard !point.isNaN, tolerance > 0, tolerance.isFinite else { throw MathError.domain("A valid limit point and positive tolerance are required") }
         var evaluations = 0
         func oneSide(_ direction: Double) throws -> (Double, Double) {
-            var previous: Double?, previousExtrapolation: Double?, stable = 0
+            let offsets = [1.0, sqrt(2.0), (1 + sqrt(5.0)) / 2]
+            var previous: [Double]?, previousExtrapolation: [Double]?, stable = 0
             var lastError = Double.infinity
-            for exponent in 4...40 {
+            for exponent in 4...64 {
                 let h = pow(2, -Double(exponent)) * max(1, abs(point.isFinite ? point : 1))
-                let x = point.isFinite ? point + direction * h : (point > 0 ? 1 : -1) * pow(2, Double(exponent))
-                if point.isFinite && x == point { break }
-                evaluations += 1
-                let value = try evaluateReal(expression, variables: [variable: x])
+                let samples = offsets.map { offset in
+                    point.isFinite ? point + direction * h * offset : (point > 0 ? 1 : -1) * pow(2, Double(exponent)) * offset
+                }
+                if point.isFinite && samples.contains(point) { break }
+                let values = try samples.map { x in
+                    evaluations += 1
+                    return try evaluateReal(expression, variables: [variable: x])
+                }
                 if let previous {
-                    let extrapolated = 2 * value - previous
+                    let extrapolated = zip(values, previous).map { value, prior in value + (value - prior) }
+                    guard extrapolated.allSatisfy(\.isFinite) else { throw MathError.nonConvergence("The requested limit is not finite") }
                     if let prior = previousExtrapolation {
-                        lastError = abs(extrapolated - prior)
-                        if lastError <= tolerance * max(1, abs(extrapolated)), abs(value - previous) <= sqrt(tolerance) * max(1, abs(value)) { stable += 1 } else { stable = 0 }
-                        if stable >= 3 { return (extrapolated, lastError) }
+                        let scale = max(1, extrapolated.map(abs).max() ?? 1)
+                        let sequenceError = zip(extrapolated, prior).map { abs($0.0 - $0.1) }.max() ?? .infinity
+                        let disagreement = extrapolated.map { abs($0 - extrapolated[0]) }.max() ?? .infinity
+                        lastError = max(sequenceError, disagreement)
+                        let change = zip(values, previous).map { abs($0.0 - $0.1) }.max() ?? .infinity
+                        if lastError <= tolerance * scale, change <= sqrt(tolerance) * scale { stable += 1 } else { stable = 0 }
+                        if stable >= 3 { return (extrapolated[0], lastError) }
                     }
                     previousExtrapolation = extrapolated
                 }
-                previous = value
+                previous = values
             }
             throw MathError.nonConvergence("The requested limit is divergent, oscillatory, or unresolved at this tolerance")
         }
         if !point.isFinite || side != .both {
             let result = try oneSide(side == .left ? -1 : 1)
-            return NumericalResult(value: result.0, estimatedError: result.1, evaluations: evaluations, method: "one-sided Richardson limit estimate")
+            return NumericalResult(value: result.0, estimatedError: result.1, evaluations: evaluations, method: "one-sided Richardson estimate with three independent approach sequences")
         }
         let left = try oneSide(-1), right = try oneSide(1)
         let discrepancy = abs(left.0 - right.0)
         guard discrepancy <= tolerance * max(1, abs(left.0), abs(right.0)) else { throw MathError.domain("The left and right limits disagree") }
-        return NumericalResult(value: (left.0 + right.0) / 2, estimatedError: max(left.1, right.1, discrepancy / 2), evaluations: evaluations, method: "two-sided Richardson limit estimate")
+        return NumericalResult(value: left.0 + (right.0 - left.0) / 2, estimatedError: max(left.1, right.1, discrepancy / 2), evaluations: evaluations, method: "two-sided Richardson estimate with three independent approach sequences")
     }
 
-    public func series(_ source: String, variable: String = "x", about point: Double = 0, order: Int = 6) throws -> MathExpression {
+    public func series(_ source: String, variable rawVariable: String = "x", about point: Double = 0, order: Int = 6) throws -> MathExpression {
+        let variable = Self.canonicalIdentifier(rawVariable)
         guard point.isFinite, (0...20).contains(order) else { throw MathError.domain("Taylor expansion requires a finite center and order in 0...20") }
         var current = try parse(source); let center = try Rational(decimal: String(point))
         var factorial = BigInteger.one, terms: [MathExpression] = []
@@ -153,7 +136,8 @@ extension MathEngine {
 
     /// Real equation solving with validation against the original unsimplified equation.
     /// Numerical root finding reference: https://dlmf.nist.gov/3.8
-    public func solve(_ equation: String, variable: String = "x", interval: ClosedRange<Double> = -100...100, tolerance: Double = 1e-9) throws -> EquationSolution {
+    public func solve(_ equation: String, variable rawVariable: String = "x", interval: ClosedRange<Double> = -100...100, tolerance: Double = 1e-9) throws -> EquationSolution {
+        let variable = Self.canonicalIdentifier(rawVariable)
         guard interval.lowerBound.isFinite, interval.upperBound.isFinite, interval.lowerBound < interval.upperBound, (interval.upperBound - interval.lowerBound).isFinite, tolerance > 0, tolerance.isFinite else { throw MathError.domain("Solving requires a finite increasing interval and positive tolerance") }
         let parsed = try parse(equation)
         let lhs: MathExpression, rhs: MathExpression
@@ -376,4 +360,64 @@ private func newton(initial: Double, interval: ClosedRange<Double>, tolerance: D
         x = next
     }
     return nil
+}
+
+/// One quadrature implementation shared by direct calculus and expression calls.
+/// The closure preserves lexical scope when integration occurs inside a function.
+enum NumericalQuadrature {
+    static func integrate(lower: Double, upper: Double, tolerance: Double, function: (Double) throws -> Double) throws -> NumericalResult {
+        guard lower.isFinite, upper.isFinite, (upper - lower).isFinite, tolerance.isFinite, tolerance > 0 else { throw MathError.domain("Integration needs finite bounds and positive tolerance") }
+        if lower == upper { return NumericalResult(value: 0, estimatedError: 0, evaluations: 0, method: "adaptive Simpson") }
+        let a = min(lower, upper), b = max(lower, upper), sign = lower < upper ? 1.0 : -1.0
+        var count = 0
+        func f(_ x: Double) throws -> Double {
+            count += 1; guard count <= 500_000 else { throw MathError.nonConvergence("Quadrature exceeded 500000 evaluations") }
+            let value = try function(x)
+            guard value.isFinite else { throw MathError.domain("Integrand is undefined or nonfinite") }
+            return value
+        }
+        func recurse(_ a: Double, _ b: Double, _ fa: Double, _ fm: Double, _ fb: Double, _ estimate: Double, _ budget: Double, _ depth: Int) throws -> (Double, Double) {
+            let middle = a + (b - a) / 2
+            let lm = a + (middle - a) / 2, rm = middle + (b - middle) / 2
+            guard lm != a && rm != b else { throw MathError.nonConvergence("Quadrature reached binary64 resolution before tolerance") }
+            let fl = try f(lm), fr = try f(rm)
+            let left = (middle - a) / 6 * (fa + 4 * fl + fm)
+            let right = (b - middle) / 6 * (fm + 4 * fr + fb)
+            let error = abs(left + right - estimate) / 15
+            if error <= budget { return (left + right + (left + right - estimate) / 15, error) }
+            guard depth > 0 else { throw MathError.nonConvergence("Adaptive quadrature did not converge; split the interval at known discontinuities") }
+            let l = try recurse(a, middle, fa, fl, fm, left, budget / 2, depth - 1)
+            let r = try recurse(middle, b, fm, fr, fb, right, budget / 2, depth - 1)
+            return (l.0 + r.0, l.1 + r.1)
+        }
+        func integrateGrid(panels: Int) throws -> (value: Double, error: Double) {
+            var result = 0.0, error = 0.0
+            for panel in 0..<panels {
+                let left = a + (b - a) * Double(panel) / Double(panels)
+                let right = a + (b - a) * Double(panel + 1) / Double(panels)
+                let middle = left + (right - left) / 2
+                let fa = try f(left), fm = try f(middle), fb = try f(right)
+                let initial = (right - left) / 6 * (fa + 4 * fm + fb)
+                let part = try recurse(left, right, fa, fm, fb, initial, tolerance / (4 * Double(panels)), 22)
+                result += part.0; error += part.1
+            }
+            guard result.isFinite else { throw MathError.nonConvergence("Quadrature result is not finite") }
+            return (result, error)
+        }
+        // Dyadic nodes alone can all coincide with zeros of a periodic
+        // integrand. Require agreement on two nonnested initial grids.
+        var previous: (value: Double, error: Double)?
+        for panels in [16, 17, 31, 47] {
+            let current = try integrateGrid(panels: panels)
+            if let previous {
+                let discrepancy = abs(current.value - previous.value)
+                let error = max(current.error, previous.error, discrepancy)
+                if error <= tolerance {
+                    return NumericalResult(value: sign * current.value, estimatedError: error, evaluations: count, method: "adaptive Simpson with agreement on independent initial grids")
+                }
+            }
+            previous = current
+        }
+        throw MathError.nonConvergence("Independent quadrature grids disagree; subdivide at known discontinuities or oscillations")
+    }
 }

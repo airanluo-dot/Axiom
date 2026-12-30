@@ -22,9 +22,17 @@ jobs:
       - name: Compile and exercise shared offline modules
         run: |
           swift --version
-          swift test --parallel
+          mkdir -p artifacts
+          swift test --parallel --xunit-output artifacts/portable-tests.xml
       - name: Exercise actual CLI and MCP binaries
         run: python3 script/test_interfaces.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Axiom-core-evidence-${{ github.sha }}
+          path: artifacts/portable-tests.xml
+          if-no-files-found: warn
+          retention-days: 14
   native:
     runs-on: xcode-27
     timeout-minutes: 30
@@ -39,7 +47,9 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
       - name: Mathematical and document correctness
-        run: swift test --parallel
+        run: |
+          mkdir -p artifacts
+          swift test --parallel --xunit-output artifacts/native-tests.xml
       - name: CLI and MCP interoperability
         run: python3 script/test_interfaces.py
       - name: Build actual Apple Silicon distribution
@@ -50,6 +60,13 @@ jobs:
           sleep 3
           pgrep -x Axiom
           pkill -x Axiom
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Axiom-native-evidence-${{ github.sha }}
+          path: artifacts/native-tests.xml
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: Axiom-unreleased-${{ github.sha }}

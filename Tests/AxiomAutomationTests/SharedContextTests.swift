@@ -24,6 +24,21 @@ private struct CubeTool: AlgorithmModule {
 }
 
 final class SharedContextTests: XCTestCase {
+    func testUnicodeDependenciesAndAgentVariableEditsUseOneIdentity() throws {
+        let document = WorkspaceDocument(blocks: [MathBlock(source: "θ=α+1"), MathBlock(source: "α=2"), MathBlock(source: "φ(t)=θ*t"), MathBlock(source: "φ(3)")])
+        let result = WorkspaceEvaluator.evaluate(document)
+        XCTAssertTrue(result.diagnostics.isEmpty)
+        XCTAssertEqual(result.results[document.blocks[3].id]?.value?.realValue, 9)
+        let changed = try AutomationService().execute(.init(operation: "document.edit", arguments: ["document": .from(document), "action": .string("setVariable"), "name": .string("theta"), "value": .number(5)] )).decode(WorkspaceDocument.self)
+        XCTAssertTrue(changed.blocks[0].source.hasPrefix("θ="))
+        XCTAssertEqual(WorkspaceEvaluator.evaluate(changed).results[changed.blocks[3].id]?.value?.realValue, 15)
+        let next = try WorkspaceEvaluator.performAction("θ -> theta+1", in: changed)
+        XCTAssertEqual(next.variables["theta"], 6)
+        XCTAssertEqual(WorkspaceEvaluator.evaluate(next).results[next.blocks[3].id]?.value?.realValue, 18)
+        let duplicate = WorkspaceDocument(blocks: [MathBlock(source: "θ=1"), MathBlock(source: "theta=2")])
+        XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(duplicate))
+        XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(WorkspaceDocument(variables: ["θ": 1, "theta": 2])))
+    }
     func testPlotsRetainExactConstantsAndTextColumnsDoNotDisableMath() throws {
         let document = WorkspaceDocument(blocks: [MathBlock(source: "a=10^20"), MathBlock(kind: .table, table: TableData(columns: ["label", "samples"], rows: [["first", "1"], ["second", "2"]]))])
         let output = try AutomationService().execute(.init(operation: "plot2d", arguments: ["expression": .string("(a+1)-a"), "document": .from(document)]))

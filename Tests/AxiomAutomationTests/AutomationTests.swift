@@ -45,6 +45,13 @@ final class AutomationTests: XCTestCase {
         let created = try service.execute(.init(operation: "document.create", arguments: ["path": .string("study.axiom"), "title": .string("Test")]))
         XCTAssertEqual(created["title"], .string("Test"))
         XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("study.axiom").path))
+        let outside = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: outside, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: outside) }
+        try FileManager.default.createSymbolicLink(at: root.appendingPathComponent("outside"), withDestinationURL: outside)
+        XCTAssertThrowsError(try service.execute(.init(operation: "document.create", arguments: ["path": .string("outside/escape.axiom")])))
+        let absolute = root.appendingPathComponent("absolute.axiom").path
+        _ = try service.execute(.init(operation: "document.create", arguments: ["path": .string(absolute)]))
     }
     func testMCPHandshakeAndMathErrors() throws {
         var connection = MCPConnection()
@@ -57,6 +64,15 @@ final class AutomationTests: XCTestCase {
         let result = connection.handle(call)
         XCTAssertEqual(result?["id"], .string("exact")); XCTAssertEqual(result?["result"]["isError"], .bool(false))
         XCTAssertEqual(result?["result"]["structuredContent"]["text"], .string("4"))
+    }
+    func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+        var connection = MCPConnection()
+        _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+        _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+        let invalid = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(2), "method": .string("tools/list"), "params": .array([])]))
+        XCTAssertEqual(invalid?["error"]["code"], .number(-32602))
+        let value = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(3), "method": .string("tools/call"), "params": .object(["name": .string("evaluate"), "arguments": .object(["expression": .string("1/3+1/6")])])]))
+        XCTAssertEqual(value?["result"]["structuredContent"]["text"], .string("1/2"))
     }
     func testMathMLStructuralRoundtrip() throws {
         let engine = try AutomationService().engine([:]), source = "(x^2+1)/(x-2)"

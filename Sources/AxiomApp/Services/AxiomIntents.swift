@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 import Foundation
 import AxiomAutomation
 import AxiomDocument
+import AxiomRecognition
 
 struct CalculateExpressionIntent: AppIntent {
     static let title: LocalizedStringResource = "使用 Axiom 计算"
@@ -28,8 +29,41 @@ struct ExecuteAxiomRequestIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
         let request = try JSONDecoder().decode(AutomationRequest.self, from: Data(requestJSON.utf8))
-        let value = try AutomationService().execute(request)
+        let value = try await AutomationService().executeAsync(request)
         return .result(value: try value.json(pretty: true))
+    }
+}
+
+struct RecognizeAxiomImageIntent: AppIntent {
+    static let title: LocalizedStringResource = "使用 Axiom 识别公式图片"
+    static let description = IntentDescription("在本机识别图片文字，返回包含候选、位置、实际置信度和引擎版本的 JSON。二维公式布局需要校正，计算必须单独执行。")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "图片", supportedContentTypes: [.image]) var input: IntentFile
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let url = input.fileURL
+        let access = url?.startAccessingSecurityScopedResource() ?? false
+        defer { if access { url?.stopAccessingSecurityScopedResource() } }
+        let result = try await AxiomRecognitionEngine.recognizeImage(input.data)
+        return .result(value: try JSONValue.from(result).json(pretty: true))
+    }
+}
+
+struct RecognizeAxiomStrokesIntent: AppIntent {
+    static let title: LocalizedStringResource = "使用 Axiom 识别手写笔迹"
+    static let description = IntentDescription("使用 macOS 27 的 PencilKit 从开放 JSON 笔迹识别文字，不将笔迹栅格化。结果保留原始笔迹并要求校正。")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "笔迹 JSON", supportedContentTypes: [.json]) var input: IntentFile
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let url = input.fileURL
+        let access = url?.startAccessingSecurityScopedResource() ?? false
+        defer { if access { url?.stopAccessingSecurityScopedResource() } }
+        let drawing = try JSONDecoder().decode(StrokeDrawing.self, from: input.data)
+        let result = try await AxiomRecognitionEngine.recognizeStrokes(drawing)
+        return .result(value: try JSONValue.from(result).json(pretty: true))
     }
 }
 

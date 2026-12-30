@@ -27,7 +27,10 @@ enum MathNoteMarkup {
             return [MathNoteRun(range: NSRange(location: 0, length: text.length), original: source, expression: "")]
         }
         var result: [MathNoteRun] = [], cursor = 0
+        let codePattern = try? NSRegularExpression(pattern: #"(?s)(`+)(.*?)\1|~~~.*?~~~"#)
+        let codeRanges = codePattern?.matches(in: source, range: NSRange(location: 0, length: text.length)).map(\.range) ?? []
         for match in pattern.matches(in: source, range: NSRange(location: 0, length: text.length)) {
+            if codeRanges.contains(where: { NSIntersectionRange($0, match.range).length > 0 }) { continue }
             if match.range.location > cursor {
                 let range = NSRange(location: cursor, length: match.range.location - cursor)
                 result.append(MathNoteRun(range: range, original: text.substring(with: range), expression: ""))

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/airanluo-dot/Axiom/blob/main/Schema/strokes.schema.json",
+  "title": "Axiom portable handwriting strokes",
+  "description": "Open point samples; coordinates use points and a top-left origin, time is nonnegative seconds from each stroke's start. Runtime additionally requires nondecreasing point times, unique stroke IDs, finite values and at most 200000 total points. Stylus properties may be absent and are never fabricated as measured data.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "coordinateUnit": {
+      "const": "points"
+    },
+    "origin": {
+      "const": "topLeft"
+    },
+    "strokes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/stroke"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "coordinateUnit",
+    "origin",
+    "strokes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "point": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0
+        },
+        "y": {
+          "type": "number",
+          "minimum": -10000000.0,
+          "maximum": 10000000.0
+        },
+        "time": {
+          "type": "number",
+          "minimum": 0
+        },
+        "force": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "azimuth": {
+          "type": "number"
+        },
+        "altitude": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5707963267948966
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "stroke": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Optional seconds since Unix epoch UTC."
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200000,
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "points"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

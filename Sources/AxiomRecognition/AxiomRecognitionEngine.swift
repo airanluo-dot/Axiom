@@ -1,0 +1,195 @@
+import Foundation
+#if os(macOS)
+import AppKit
+import Vision
+import PencilKit
+import ImageIO
+#endif
+
+public enum AxiomRecognitionEngine {
+    public static var isAvailable: Bool {
+        #if os(macOS)
+        if #available(macOS 27.0, *) { return true }
+        #endif
+        return false
+    }
+
+    public static func recognizeImage(_ data: Data, languages: [String] = []) async throws -> RecognitionResult {
+        #if os(macOS)
+        guard #available(macOS 27.0, *) else { throw RecognitionError.unsupportedPlatform }
+        guard !data.isEmpty else { throw RecognitionError.invalidImage }
+        guard data.count <= 64 * 1024 * 1024 else { throw RecognitionError.resourceLimit("Recognition images must be at most 64 MiB") }
+        let operation = ImageRecognitionOperation(data: data, languages: languages)
+        let worker = Task.detached(priority: .userInitiated) { try operation.perform() }
+        return try await withTaskCancellationHandler {
+            try Task.checkCancellation()
+            let result = try await worker.value
+            try Task.checkCancellation()
+            return result
+        } onCancel: {
+            operation.cancel()
+            worker.cancel()
+        }
+        #else
+        throw RecognitionError.unsupportedPlatform
+        #endif
+    }
+
+    public static func recognizeStrokes(_ drawing: StrokeDrawing, languages: [String] = []) async throws -> RecognitionResult {
+        #if os(macOS)
+        guard #available(macOS 27.0, *) else { throw RecognitionError.unsupportedPlatform }
+        let source = try drawing.validated()
+        try Task.checkCancellation()
+        let available = PKStrokeRecognizer.supportedLanguages
+        let hints = languages.map { Locale.Language(identifier: $0) }
+        for (index, hint) in hints.enumerated() {
+            guard available.contains(hint) || available.contains(where: { $0.languageCode == hint.languageCode }) else {
+                throw RecognitionError.unsupportedLanguage(languages[index])
+            }
+        }
+        let recognizer = PKStrokeRecognizer(preferredLanguages: hints.isEmpty ? nil : hints)
+        let worker = Task.detached(priority: .userInitiated) {
+            try Task.checkCancellation()
+            let native = makeDrawing(source)
+            await recognizer.updateDrawing(native)
+            try Task.checkCancellation()
+            let text = await recognizer.recognizedText(strokeIDs: nil) ?? ""
+            try Task.checkCancellation()
+            let points = source.strokes.flatMap(\.points)
+            let xMin = points.map(\.x).min() ?? 0, xMax = points.map(\.x).max() ?? 0
+            let yMin = points.map(\.y).min() ?? 0, yMax = points.map(\.y).max() ?? 0
+            let bounds = RecognitionBounds(x: xMin, y: yMin, width: xMax - xMin, height: yMax - yMin, unit: "points", origin: "topLeft")
+            let lines = text.isEmpty ? [] : [RecognitionLine(text: text, bounds: bounds)]
+            return RecognitionResult(text: text, lines: lines, source: "pencilkit-strokes",
+                                     engineVersion: "PencilKit.PKStrokeRecognizer \(PKStrokeRecognizer.recognitionVersion)",
+                                     languageHints: languages, notes: [
+                                        "On-device handwriting text recognition; no mathematical layout correctness is certified.",
+                                        "PencilKit exposes one most-likely text interpretation, not character confidence or line geometry.",
+                                        "The original point samples are retained in sourceDrawing. Ink width and unmeasured stylus properties use rendering defaults."
+                                     ], sourceDrawing: source)
+        }
+        return try await withTaskCancellationHandler {
+            let result = try await worker.value
+            try Task.checkCancellation()
+            return result
+        } onCancel: { worker.cancel() }
+        #else
+        throw RecognitionError.unsupportedPlatform
+        #endif
+    }
+}
+
+#if os(macOS)
+@available(macOS 27.0, *)
+private func makeDrawing(_ drawing: StrokeDrawing) -> PKDrawing {
+    let ink = PKInk(.pen, color: .black)
+    return PKDrawing(strokes: drawing.strokes.map { source in
+        let points = source.points
+        func nativePoint(_ location: CGPoint, time: Double, sample: RecognitionPoint) -> PKStrokePoint {
+            PKStrokePoint(location: location, timeOffset: time, size: CGSize(width: 2.5, height: 2.5),
+                          opacity: 1, force: CGFloat(sample.force ?? 1), azimuth: CGFloat(sample.azimuth ?? 0),
+                          altitude: CGFloat(sample.altitude ?? .pi / 2))
+        }
+        let createdAt = source.createdAt ?? Date(timeIntervalSince1970: 0)
+        let path: PKStrokePath
+        if points.count == 1, let point = points.first {
+            path = PKStrokePath(controlPoints: [nativePoint(CGPoint(x: point.x, y: point.y), time: point.time, sample: point)], creationDate: createdAt)
+        } else {
+            let bezier = CGMutablePath()
+            bezier.move(to: CGPoint(x: points[0].x, y: points[0].y))
+            for point in points.dropFirst() { bezier.addLine(to: CGPoint(x: point.x, y: point.y)) }
+            path = PKStrokePath(bezierPath: bezier, creationDate: createdAt) { converted in
+                let sample = points[min(points.count - 1, max(0, converted.bezierSegmentIndex))]
+                let fraction = Double(converted.index) / Double(max(1, converted.pointCount - 1))
+                let time = points[0].time + fraction * ((points.last?.time ?? 0) - points[0].time)
+                return nativePoint(converted.location, time: time, sample: sample)
+            }
+        }
+        return PKStroke(ink: ink, path: path, transform: .identity, mask: nil, randomSeed: 0,
+                        id: source.id, renderGroupID: nil, renderState: nil)
+    })
+}
+
+/// VNRequest is confined to one worker except for its documented cancel method.
+private final class ImageRecognitionOperation: @unchecked Sendable {
+    private let data: Data
+    private let languages: [String]
+    private let lock = NSLock()
+    private var cancelled = false
+    private var request: VNRecognizeTextRequest?
+    init(data: Data, languages: [String]) { self.data = data; self.languages = languages }
+
+    func cancel() {
+        lock.lock()
+        cancelled = true
+        let active = request
+        lock.unlock()
+        active?.cancel()
+    }
+
+    private func checkCancellation() throws {
+        lock.lock()
+        let value = cancelled
+        lock.unlock()
+        if value { throw CancellationError() }
+        try Task.checkCancellation()
+    }
+
+    func perform() throws -> RecognitionResult {
+        try checkCancellation()
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? NSNumber,
+              let height = properties[kCGImagePropertyPixelHeight] as? NSNumber,
+              width.doubleValue > 0, height.doubleValue > 0 else { throw RecognitionError.invalidImage }
+        guard width.doubleValue <= 32_768, height.doubleValue <= 32_768,
+              width.doubleValue * height.doubleValue <= 80_000_000 else {
+            throw RecognitionError.resourceLimit("Recognition images must be at most 80 megapixels with each side at most 32768 pixels")
+        }
+        let orientationValue = (properties[kCGImagePropertyOrientation] as? NSNumber)?.uint32Value ?? 1
+        let orientation = CGImagePropertyOrientation(rawValue: orientationValue) ?? .up
+        let operation = VNRecognizeTextRequest()
+        operation.recognitionLevel = .accurate
+        operation.usesLanguageCorrection = false
+        operation.automaticallyDetectsLanguage = languages.isEmpty
+        let supported = try operation.supportedRecognitionLanguages()
+        let selected = try languages.map { hint -> String in
+            if let exact = supported.first(where: { $0.caseInsensitiveCompare(hint) == .orderedSame }) { return exact }
+            let code = hint.replacingOccurrences(of: "_", with: "-").split(separator: "-").first?.lowercased()
+            if let compatible = supported.first(where: { $0.split(separator: "-").first?.lowercased() == code }) { return compatible }
+            throw RecognitionError.unsupportedLanguage(hint)
+        }
+        if !selected.isEmpty { operation.recognitionLanguages = selected }
+        lock.lock()
+        request = operation
+        let alreadyCancelled = cancelled
+        lock.unlock()
+        if alreadyCancelled { operation.cancel(); throw CancellationError() }
+        let handler = VNImageRequestHandler(data: data, orientation: orientation, options: [:])
+        try handler.perform([operation])
+        try checkCancellation()
+        // A strict ordering avoids inconsistent pairwise "same row" comparisons.
+        // The original rectangles remain available for callers to review spatial layout.
+        let observations = (operation.results ?? []).sorted {
+            if $0.boundingBox.midY != $1.boundingBox.midY { return $0.boundingBox.midY > $1.boundingBox.midY }
+            return $0.boundingBox.minX < $1.boundingBox.minX
+        }
+        let lines = observations.compactMap { observation -> RecognitionLine? in
+            let candidates = observation.topCandidates(3)
+            guard let first = candidates.first else { return nil }
+            let bounds = observation.boundingBox
+            return RecognitionLine(text: first.string, confidence: Double(first.confidence),
+                                   bounds: RecognitionBounds(x: Double(bounds.minX), y: Double(bounds.minY), width: Double(bounds.width), height: Double(bounds.height),
+                                                             unit: "normalized", origin: "bottomLeft"),
+                                   alternatives: candidates.dropFirst().map(\.string))
+        }
+        return RecognitionResult(text: lines.map(\.text).joined(separator: "\n"), lines: lines, source: "vision-image",
+                                 engineVersion: "Vision.VNRecognizeTextRequest revision \(operation.revision)",
+                                 languageHints: selected, notes: [
+                                    "On-device text recognition with language correction disabled.",
+                                    "Reading order is sorted geometrically; fractions, superscripts, matrices and other two-dimensional mathematics require review.",
+                                    "Bounds are normalized image coordinates with a bottomLeft origin."
+                                 ], imageByteCount: data.count)
+    }
+}
+#endif

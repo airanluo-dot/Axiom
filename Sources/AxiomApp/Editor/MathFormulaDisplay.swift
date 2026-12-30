@@ -23,7 +23,14 @@ struct MathFormulaDisplay: View {
             }
             return AnyView(text(value.description))
         case .real(let value): return AnyView(text(String(value)))
-        case .symbol(let name): return AnyView(text(name))
+        case .symbol(let name):
+            if let divider = name.lastIndex(of: "_"), divider != name.startIndex, name.index(after: divider) != name.endIndex {
+                return AnyView(HStack(alignment: .bottom, spacing: 0) {
+                    text(String(name[..<divider])).padding(.bottom, size * 0.2)
+                    text(String(name[name.index(after: divider)...]), scale: 0.7)
+                })
+            }
+            return AnyView(text(["pi": "π", "tau": "τ", "theta": "θ", "phi": "φ", "rho": "ρ"][name] ?? name))
         case .unary(let op, let child):
             if op == "!" || op == "%" {
                 return AnyView(HStack(spacing: 2) { childView(child, grouped: true); text(op) })

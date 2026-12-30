@@ -78,18 +78,19 @@ public enum MeshSampler3D {
             let v = vRange.lowerBound + (vRange.upperBound - vRange.lowerBound) * Double(j) / Double(resolution)
             for i in 0...resolution {
                 let u = uRange.lowerBound + (uRange.upperBound - uRange.lowerBound) * Double(i) / Double(resolution)
-                if let point = try? function(u, v), point.isFinite {
+                if let point = try evaluatedPlotSample({ try function(u, v) }), point.isFinite {
                     indices[j][i] = vertices.count; vertices.append(point)
                 }
             }
         }
         guard !vertices.isEmpty else { throw PlotError.noFiniteSamples }
         for j in 0..<resolution { for i in 0..<resolution {
+            if i % 128 == 0 { try Task.checkCancellation() }
             let a = indices[j][i], b = indices[j][i + 1], c = indices[j + 1][i + 1], d = indices[j + 1][i]
             if a >= 0 && b >= 0 && c >= 0 { triangles.append(Triangle3D(a: a, b: b, c: c)) }
             if a >= 0 && c >= 0 && d >= 0 { triangles.append(Triangle3D(a: a, b: c, c: d)) }
         } }
-        return Mesh3D(vertices: vertices, normals: vertexNormals(vertices: vertices, triangles: triangles), triangles: triangles, evaluationCount: (resolution + 1) * (resolution + 1), warnings: ["Uniform parameter mesh; finite sampling does not prove continuity."])
+        return Mesh3D(vertices: vertices, normals: try vertexNormals(vertices: vertices, triangles: triangles), triangles: triangles, evaluationCount: (resolution + 1) * (resolution + 1), warnings: ["Uniform parameter mesh; finite sampling does not prove continuity."])
     }
 
     public static func curve(range: ClosedRange<Double>, samples: Int = 512, function: (Double) throws -> Point3D) throws -> Curve3D {
@@ -97,7 +98,7 @@ public enum MeshSampler3D {
         var segments: [[Point3D]] = [], current: [Point3D] = []
         for i in 0...samples {
             let t = range.lowerBound + (range.upperBound - range.lowerBound) * Double(i) / Double(samples)
-            if let point = try? function(t), point.isFinite { current.append(point) }
+            if let point = try evaluatedPlotSample({ try function(t) }), point.isFinite { current.append(point) }
             else if !current.isEmpty { segments.append(current); current = [] }
         }
         if !current.isEmpty { segments.append(current) }
@@ -114,7 +115,7 @@ public enum MeshSampler3D {
         func point(_ i: Int, _ j: Int, _ k: Int) -> Point3D { Point3D(x: bounds.xMin + Double(i) * dx, y: bounds.yMin + Double(j) * dy, z: bounds.zMin + Double(k) * dz) }
         var field = Array(repeating: Double.nan, count: side * side * side), finiteCount = 0
         for k in 0...resolution { for j in 0...resolution { for i in 0...resolution {
-            let p = point(i, j, k), f = (try? function(p.x, p.y, p.z)) ?? .nan
+            let p = point(i, j, k), f = try evaluatedPlotSample { try function(p.x, p.y, p.z) } ?? .nan
             if f.isFinite { field[index(i, j, k)] = f; finiteCount += 1 }
         } } }
         guard finiteCount > 0 else { throw PlotError.noFiniteSamples }
@@ -125,7 +126,7 @@ public enum MeshSampler3D {
         struct EdgeKey: Hashable { let first: Int; let second: Int }
         struct EdgeSample { let point: Point3D? }
         var crossings: [EdgeKey: EdgeSample] = [:]
-        func edgeRoot(_ p: Point3D, _ q: Point3D, _ fp: Double, _ fq: Double, _ firstID: Int, _ secondID: Int) -> Point3D? {
+        func edgeRoot(_ p: Point3D, _ q: Point3D, _ fp: Double, _ fq: Double, _ firstID: Int, _ secondID: Int) throws -> Point3D? {
             let key = EdgeKey(first: min(firstID, secondID), second: max(firstID, secondID))
             if let cached = crossings[key] { return cached.point }
             if fp == 0 { crossings[key] = EdgeSample(point: p); return p }
@@ -135,7 +136,7 @@ public enum MeshSampler3D {
             var best = abs(fp) < abs(fq) ? p : q, residual = min(abs(fp), abs(fq))
             for _ in 0..<18 {
                 let middle = left * 0.5 + right * 0.5
-                let value = (try? function(middle.x, middle.y, middle.z)) ?? .nan; evaluations += 1
+                let value = try evaluatedPlotSample { try function(middle.x, middle.y, middle.z) } ?? .nan; evaluations += 1
                 if !value.isFinite { crossings[key] = EdgeSample(point: nil); return nil }
                 if abs(value) < residual { best = middle; residual = abs(value) }
                 if value == 0 { crossings[key] = EdgeSample(point: middle); return middle }
@@ -145,6 +146,7 @@ public enum MeshSampler3D {
             crossings[key] = EdgeSample(point: point); return point
         }
         for k in 0..<resolution { for j in 0..<resolution { for i in 0..<resolution {
+            if i % 32 == 0 { try Task.checkCancellation() }
             let coords = [(i,j,k),(i+1,j,k),(i+1,j+1,k),(i,j+1,k),(i,j,k+1),(i+1,j,k+1),(i+1,j+1,k+1),(i,j+1,k+1)]
             let cubePoints = coords.map { point($0.0, $0.1, $0.2) }, cubeValues = coords.map { field[index($0.0, $0.1, $0.2)] }
             let cubeIDs = coords.map { index($0.0, $0.1, $0.2) }
@@ -153,7 +155,7 @@ public enum MeshSampler3D {
                 var polygon: [Point3D] = []
                 for edge in edges {
                     let a = tetrahedron[edge.0], b = tetrahedron[edge.1], fa = cubeValues[a], fb = cubeValues[b]
-                    if (fa <= 0) != (fb <= 0), let p = edgeRoot(cubePoints[a], cubePoints[b], fa, fb, cubeIDs[a], cubeIDs[b]) {
+                    if (fa <= 0) != (fb <= 0), let p = try edgeRoot(cubePoints[a], cubePoints[b], fa, fb, cubeIDs[a], cubeIDs[b]) {
                         if !polygon.contains(where: { ($0 - p).length < min(dx, min(dy, dz)) * 1e-10 }) { polygon.append(p) }
                     }
                 }
@@ -162,7 +164,8 @@ public enum MeshSampler3D {
                 var normal = (polygon[1] - polygon[0]).cross(polygon[2] - polygon[0]).normalized()
                 if normal.length == 0 { continue }
                 let plus = center + normal * step, minus = center - normal * step
-                let higher = (try? function(plus.x, plus.y, plus.z)) ?? .nan, lower = (try? function(minus.x, minus.y, minus.z)) ?? .nan
+                let higher = try evaluatedPlotSample { try function(plus.x, plus.y, plus.z) } ?? .nan
+                let lower = try evaluatedPlotSample { try function(minus.x, minus.y, minus.z) } ?? .nan
                 evaluations += 2
                 if higher.isFinite && lower.isFinite && higher < lower { normal = normal * -1 }
                 let u = (polygon[0] - center).normalized(), v = normal.cross(u)
@@ -183,7 +186,7 @@ public enum MeshSampler3D {
         var interior: [Point3D] = []
         for k in 0..<resolution { for j in 0..<resolution { for i in 0..<resolution {
             let p = Point3D(x: bounds.xMin + (Double(i) + 0.5) * cell.x, y: bounds.yMin + (Double(j) + 0.5) * cell.y, z: bounds.zMin + (Double(k) + 0.5) * cell.z)
-            if let value = try? function(p.x, p.y, p.z), value.isFinite, value <= 0 { interior.append(p) }
+            if let value = try evaluatedPlotSample({ try function(p.x, p.y, p.z) }), value.isFinite, value <= 0 { interior.append(p) }
         } } }
         return SpatialRegion(interiorSamples: interior, cellSize: cell, estimatedVolume: Double(interior.count) * cell.x * cell.y * cell.z, boundary: try implicit(bounds: bounds, resolution: resolution, function: function))
     }
@@ -208,6 +211,7 @@ public enum MeshSampler3D {
 
     /// Tangent to the level set through `point`; gradient computed with central differences.
     public static func tangentPlane(at point: Point3D, step: Double = 1e-5, function: (Double, Double, Double) throws -> Double) throws -> TangentPlane {
+        try Task.checkCancellation()
         guard point.isFinite, step > 0, step.isFinite else { throw PlotError.invalidArgument("Tangent-plane point and finite-difference step must be valid.") }
         let dx = step * max(1, abs(point.x)), dy = step * max(1, abs(point.y)), dz = step * max(1, abs(point.z))
         let gx = try (function(point.x + dx, point.y, point.z) - function(point.x - dx, point.y, point.z)) / (2 * dx)
@@ -221,12 +225,16 @@ public enum MeshSampler3D {
         return TangentPlane(point: point, normal: normal, basisU: u, basisV: v)
     }
 
-    private static func vertexNormals(vertices: [Point3D], triangles: [Triangle3D]) -> [Point3D] {
+    private static func vertexNormals(vertices: [Point3D], triangles: [Triangle3D]) throws -> [Point3D] {
         var result = Array(repeating: Point3D(x: 0, y: 0, z: 0), count: vertices.count)
-        for triangle in triangles {
+        for (index, triangle) in triangles.enumerated() {
+            if index % 256 == 0 { try Task.checkCancellation() }
             let normal = (vertices[triangle.b] - vertices[triangle.a]).cross(vertices[triangle.c] - vertices[triangle.a])
             result[triangle.a] = result[triangle.a] + normal; result[triangle.b] = result[triangle.b] + normal; result[triangle.c] = result[triangle.c] + normal
         }
-        return result.map { $0.normalized() }
+        return try result.enumerated().map { index, normal in
+            if index % 1024 == 0 { try Task.checkCancellation() }
+            return normal.normalized()
+        }
     }
 }

@@ -77,16 +77,18 @@ public struct Matrix: Codable, Equatable, Sendable {
         return result
     }
 
-    /// LU elimination with partial pivoting. Singular pivots return zero; overflow is an error.
+    /// LU elimination with row/column-scaled pivot selection. Binary exponent
+    /// accumulation avoids intermediate overflow when the determinant itself is finite.
     public func determinant(tolerance: Double = 1e-12) throws -> Double {
         try validateTolerance(tolerance)
         guard isSquare else { throw NumericsError.dimensionMismatch("A determinant requires a square matrix.") }
         var a = values, sign = 1.0
-        let threshold = tolerance * (values.joined().map(abs).max() ?? 0)
+        let scales = pivotLogScales(), threshold = log(tolerance)
+        var rowScales = scales.rows
         for k in 0..<rowCount {
-            let pivot = (k..<rowCount).max { abs(a[$0][k]) < abs(a[$1][k]) }!
-            if abs(a[pivot][k]) <= threshold { return 0 }
-            if pivot != k { a.swapAt(pivot, k); sign = -sign }
+            let pivot = (k..<rowCount).max { pivotScore(a[$0][k], rowScale: rowScales[$0], columnScale: scales.columns[k]) < pivotScore(a[$1][k], rowScale: rowScales[$1], columnScale: scales.columns[k]) }!
+            if pivotScore(a[pivot][k], rowScale: rowScales[pivot], columnScale: scales.columns[k]) <= threshold { return 0 }
+            if pivot != k { a.swapAt(pivot, k); rowScales.swapAt(pivot, k); sign = -sign }
             if k + 1 < rowCount {
                 for i in (k + 1)..<rowCount {
                     let multiplier = a[i][k] / a[k][k]
@@ -94,9 +96,23 @@ public struct Matrix: Codable, Equatable, Sendable {
                     a[i][k] = 0
                 }
             }
+            guard a.joined().allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
         }
-        let result = (0..<rowCount).reduce(sign) { $0 * a[$1][$1] }
+        var significand = 1.0, exponent = 0
+        for i in 0..<rowCount {
+            let diagonal = a[i][i]
+            if diagonal < 0 { sign = -sign }
+            let product = significand * diagonal.significand
+            let combined = exponent.addingReportingOverflow(diagonal.exponent)
+            guard !combined.overflow else { throw NumericsError.nonFiniteResult }
+            let normalizedExponent = combined.partialValue.addingReportingOverflow(product.exponent)
+            guard !normalizedExponent.overflow else { throw NumericsError.nonFiniteResult }
+            exponent = normalizedExponent.partialValue
+            significand = product.significand
+        }
+        let result = Double(sign: sign < 0 ? .minus : .plus, exponent: exponent, significand: significand)
         guard result.isFinite else { throw NumericsError.nonFiniteResult }
+        guard result != 0 else { throw NumericsError.unsupported("The nonzero determinant is smaller than binary64 can represent; it was not classified as zero.") }
         return result
     }
 
@@ -116,9 +132,7 @@ public struct Matrix: Codable, Equatable, Sendable {
     public func solve(_ rightHandSide: [Double], tolerance: Double = 1e-12) throws -> LinearSolution {
         guard rightHandSide.count == rowCount, rightHandSide.allSatisfy(\.isFinite) else { throw NumericsError.dimensionMismatch("The right-hand side must contain one finite value per row.") }
         let reduced = try elimination(augment: rightHandSide.map { [$0] }, tolerance: tolerance)
-        let rhsScale = rightHandSide.map(abs).max() ?? 0
-        let consistencyThreshold = tolerance * max(rhsScale, Double.leastNormalMagnitude)
-        for i in reduced.pivots.count..<rowCount where abs(reduced.rows[i][columnCount]) > consistencyThreshold {
+        for i in reduced.pivots.count..<rowCount where abs(reduced.rows[i][columnCount]) > tolerance * reduced.augmentationScales[i] {
             return LinearSolution(kind: .none, particular: nil, nullspaceBasis: [], rank: reduced.pivots.count, maximumResidual: nil)
         }
         var particular = Array(repeating: 0.0, count: columnCount)
@@ -224,29 +238,51 @@ public struct Matrix: Codable, Equatable, Sendable {
         return EigenDecomposition(eigenvalues: eigenvalues, eigenvectors: vectors, maximumResidual: residual, iterations: iterations)
     }
 
-    private func elimination(augment: [[Double]]?, tolerance: Double) throws -> (rows: [[Double]], pivots: [Int]) {
+    /// Logarithmic equilibration scores avoid underflow while comparing very different units.
+    private func pivotLogScales() -> (rows: [Double], columns: [Double]) {
+        let rows = values.map { row in let scale = row.map(abs).max() ?? 0; return scale > 0 ? log(scale) : -Double.infinity }
+        let columns = (0..<columnCount).map { column in
+            (0..<rowCount).compactMap { row -> Double? in
+                values[row][column] == 0 ? nil : log(abs(values[row][column])) - rows[row]
+            }.max() ?? -Double.infinity
+        }
+        return (rows, columns)
+    }
+    private func pivotScore(_ value: Double, rowScale: Double, columnScale: Double) -> Double {
+        value == 0 ? -Double.infinity : log(abs(value)) - rowScale - columnScale
+    }
+
+    private func elimination(augment: [[Double]]?, tolerance: Double) throws -> (rows: [[Double]], pivots: [Int], augmentationScales: [Double]) {
         try validateTolerance(tolerance)
         var a = values.enumerated().map { index, row in row + (augment?[index] ?? []) }
         let width = a[0].count
-        let threshold = tolerance * (values.joined().map(abs).max() ?? 0)
+        let scales = pivotLogScales(), threshold = log(tolerance)
+        var rowScales = scales.rows
+        var augmentationScales = (0..<rowCount).map { index -> Double in
+            guard let row = augment?[index] else { return 0 }
+            return row.map(abs).max() ?? 0
+        }
         var pivotRow = 0, pivots: [Int] = []
         for column in 0..<columnCount {
             if pivotRow >= rowCount { break }
-            let selected = (pivotRow..<rowCount).max { abs(a[$0][column]) < abs(a[$1][column]) }!
-            if abs(a[selected][column]) <= threshold { continue }
-            if selected != pivotRow { a.swapAt(selected, pivotRow) }
+            let selected = (pivotRow..<rowCount).max { pivotScore(a[$0][column], rowScale: rowScales[$0], columnScale: scales.columns[column]) < pivotScore(a[$1][column], rowScale: rowScales[$1], columnScale: scales.columns[column]) }!
+            if pivotScore(a[selected][column], rowScale: rowScales[selected], columnScale: scales.columns[column]) <= threshold { continue }
+            if selected != pivotRow { a.swapAt(selected, pivotRow); rowScales.swapAt(selected, pivotRow); augmentationScales.swapAt(selected, pivotRow) }
             let divisor = a[pivotRow][column]
             for j in column..<width { a[pivotRow][j] /= divisor }
+            augmentationScales[pivotRow] /= abs(divisor)
             a[pivotRow][column] = 1
             for i in 0..<rowCount where i != pivotRow {
                 let factor = a[i][column]
                 for j in column..<width { a[i][j] -= factor * a[pivotRow][j] }
+                augmentationScales[i] += abs(factor) * augmentationScales[pivotRow]
                 a[i][column] = 0
             }
+            guard a.joined().allSatisfy(\.isFinite), augmentationScales.allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
             pivots.append(column); pivotRow += 1
         }
         guard a.joined().allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
-        return (a, pivots)
+        return (a, pivots, augmentationScales)
     }
 }
 

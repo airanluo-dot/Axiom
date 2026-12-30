@@ -175,18 +175,18 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
     public var symbols: Set<String> {
         switch self {
         case .number, .real: return []
-        case .symbol(let name): return [name]
+        case .symbol(let name): return [MathEngine.canonicalIdentifier(name)]
         case .unary(_, let child): return child.symbols
         case .binary(_, let left, let right): return left.symbols.union(right.symbols)
         case .call(let name, let arguments):
             if name == "with", arguments.count >= 3, arguments.count % 2 == 1 {
                 var result = arguments[0].symbols
-                for index in stride(from: 1, to: arguments.count, by: 2) { if case .symbol(let variable) = arguments[index] { result.remove(variable) } }
+                for index in stride(from: 1, to: arguments.count, by: 2) { if case .symbol(let variable) = arguments[index] { result.remove(MathEngine.canonicalIdentifier(variable)) } }
                 for index in stride(from: 2, to: arguments.count, by: 2) { result.formUnion(arguments[index].symbols) }
                 return result
             }
             if ["sum", "product", "sequence"].contains(name), arguments.count >= 4, case .symbol(let variable) = arguments[1] {
-                var result = arguments[0].symbols; result.remove(variable)
+                var result = arguments[0].symbols; result.remove(MathEngine.canonicalIdentifier(variable))
                 for argument in arguments.dropFirst(2) { result.formUnion(argument.symbols) }
                 return result
             }
@@ -202,7 +202,7 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
         case .number, .real, .symbol: return []
         case .unary(_, let child): return child.functionCalls
         case .binary(_, let a, let b): return a.functionCalls.union(b.functionCalls)
-        case .call(let name, let arguments): return arguments.reduce(into: Set([name])) { $0.formUnion($1.functionCalls) }
+        case .call(let name, let arguments): return arguments.reduce(into: Set([MathEngine.canonicalIdentifier(name)])) { $0.formUnion($1.functionCalls) }
         case .list(let values): return values.reduce(into: Set<String>()) { $0.formUnion($1.functionCalls) }
         case .piecewise(let pieces, let otherwise): return pieces.reduce(into: otherwise?.functionCalls ?? []) { $0.formUnion($1.condition.functionCalls); $0.formUnion($1.value.functionCalls) }
         }

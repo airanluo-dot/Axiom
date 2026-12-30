@@ -14,31 +14,78 @@ public struct HighPrecisionResult: Codable, Sendable, Equatable {
 }
 
 extension MathEngine {
-    /// Decimal fixed-point arithmetic with 24 guard digits. Unlike formatting a
-    /// Double, this computes elementary functions with arbitrary-size integers.
-    /// It is a numerical estimate, not certified interval arithmetic.
+    /// Adaptive decimal fixed-point arithmetic. Intermediate magnitudes and
+    /// small exact inputs increase the working precision; a second computation
+    /// must agree at every requested decimal place. This is a numerical
+    /// stability check, not a certified interval error bound.
     public func highPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:], definitions: [String: String] = [:]) throws -> HighPrecisionResult {
         guard (1...256).contains(digits) else { throw MathError.domain("High-precision decimal places must be in 1...256") }
-        let evaluator = DecimalEvaluator(engine: self, digits: digits)
-        var local: [String: BigInteger] = [:]
-        for (name, value) in bindings { local[name] = try evaluator.arithmetic.from(Rational(decimal: value)) }
-        evaluator.globalBindings = local
-        evaluator.definitionSources = definitions
-        let raw = try evaluator.evaluate(parse(source), variables: local, depth: 0)
-        let decimal = try Rational(raw, evaluator.arithmetic.scale).decimalString(places: digits)
-        return HighPrecisionResult(decimal: decimal, digits: digits, workingDigits: digits + 24, method: "arbitrary-integer fixed-point elementary functions", notes: ["Computed with 24 guard digits; displayed digits are not a certified error bound."] + evaluator.notes.sorted())
+        let expression = try parse(source)
+        let exactBindings = try Self.canonicalBindings(bindings).mapValues { try Rational(decimal: $0) }
+        let definitionSources = Self.canonicalBindings(definitions)
+        var workingDigits = digits + 32, previousDecimal: String?
+        for _ in 0..<12 {
+            guard workingDigits <= 12_000 else { throw MathError.resourceLimit("The requested absolute decimal accuracy requires more than 12000 working places") }
+            let evaluator = DecimalEvaluator(engine: self, digits: digits, workingDigits: workingDigits)
+            let raw: BigInteger
+            do {
+                var local: [String: BigInteger] = [:]
+                for (name, value) in exactBindings { local[name] = try evaluator.arithmetic.from(value) }
+                evaluator.globalBindings = local
+                evaluator.definitionSources = definitionSources
+                raw = try evaluator.arithmetic.observe(evaluator.evaluate(expression, variables: local, depth: 0))
+            } catch {
+                // A rounded-away intermediate can create a spurious domain
+                // error. Retry only when an observed magnitude establishes
+                // that the current precision was insufficient.
+                if evaluator.arithmetic.requiredWorkingDigits > workingDigits {
+                    workingDigits = evaluator.arithmetic.requiredWorkingDigits + 8
+                    previousDecimal = nil
+                    continue
+                }
+                throw error
+            }
+            if evaluator.arithmetic.requiredWorkingDigits > workingDigits {
+                workingDigits = evaluator.arithmetic.requiredWorkingDigits + 8
+                previousDecimal = nil
+                continue
+            }
+            let decimal = try Rational(raw, evaluator.arithmetic.scale).decimalString(places: digits)
+            if previousDecimal == decimal {
+                return HighPrecisionResult(decimal: decimal, digits: digits, workingDigits: workingDigits, method: "adaptive arbitrary-integer fixed-point elementary functions", notes: ["All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."] + evaluator.notes.sorted())
+            }
+            previousDecimal = decimal
+            workingDigits += max(32, workingDigits / 4)
+        }
+        throw MathError.nonConvergence("Requested decimal places did not stabilize after 12 adaptive-precision computations")
     }
     public func evaluateHighPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:], definitions: [String: String] = [:]) throws -> HighPrecisionResult {
         try highPrecision(source, digits: digits, bindings: bindings, definitions: definitions)
     }
 }
 
-private struct DecimalArithmetic {
+private final class DecimalArithmetic {
     let digits: Int
     let scale: BigInteger
-    init(digits: Int) { self.digits = digits; self.scale = try! BigInteger(10).power(digits) }
+    let requestedDigits: Int
+    private(set) var requiredWorkingDigits: Int
+    init(digits: Int, requestedDigits: Int) {
+        self.digits = digits; self.requestedDigits = requestedDigits
+        self.scale = try! BigInteger(10).power(digits)
+        self.requiredWorkingDigits = requestedDigits + 24
+    }
     var one: BigInteger { scale }
     func integer(_ n: Int64) -> BigInteger { BigInteger(n) * scale }
+    /// Reserve enough relative accuracy for large intermediate values while
+    /// retaining the caller's requested absolute fractional accuracy.
+    func observe(_ value: BigInteger) throws -> BigInteger {
+        if !value.isZero {
+            let integerDigits = max(0, value.decimalDigitCount - digits)
+            guard integerDigits <= 10_000 else { throw MathError.resourceLimit("High-precision result exceeds 10000 integer digits") }
+            requiredWorkingDigits = max(requiredWorkingDigits, requestedDigits + 24 + integerDigits)
+        }
+        return value
+    }
     func quotient(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger {
         let division = try a.quotientAndRemainder(dividingBy: b)
         if division.remainder.magnitude * BigInteger(2) >= b.magnitude {
@@ -46,14 +93,20 @@ private struct DecimalArithmetic {
         }
         return division.quotient
     }
-    func from(_ value: Rational) throws -> BigInteger { try quotient(value.numerator * scale, value.denominator) }
-    func multiply(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger { try quotient(a * b, scale) }
-    func divide(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger { try quotient(a * scale, b) }
+    func from(_ value: Rational) throws -> BigInteger {
+        if !value.isZero && value.numerator.magnitude < value.denominator {
+            let fractionalMagnitude = max(0, value.denominator.decimalDigitCount - value.numerator.decimalDigitCount + 1)
+            requiredWorkingDigits = max(requiredWorkingDigits, requestedDigits + 24 + fractionalMagnitude)
+        }
+        return try observe(quotient(value.numerator * scale, value.denominator))
+    }
+    func multiply(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger { try observe(quotient(a * b, scale)) }
+    func divide(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger { try observe(quotient(a * scale, b)) }
     func divideInteger(_ a: BigInteger, _ b: Int64) throws -> BigInteger { try quotient(a, BigInteger(b)) }
     func squareRoot(_ a: BigInteger) throws -> BigInteger {
         guard !a.isNegative else { throw MathError.domain("High-precision real square root requires a nonnegative argument") }
         let result = try (a * scale).squareRoot()
-        return result.root + (result.remainder * BigInteger(4) >= result.root * BigInteger(4) + .one ? .one : .zero)
+        return try observe(result.root + (result.remainder * BigInteger(4) >= result.root * BigInteger(4) + .one ? .one : .zero))
     }
     func power(_ base: BigInteger, _ exponent: Int) throws -> BigInteger {
         guard (-100_000...100_000).contains(exponent) else { throw MathError.resourceLimit("High-precision integer exponent is too large") }
@@ -143,6 +196,7 @@ private struct DecimalArithmetic {
 
 private final class DecimalEvaluator {
     let engine: MathEngine
+    let constants: [String: MathValue]
     let arithmetic: DecimalArithmetic
     let requestedDigits: Int
     var notes = Set<String>()
@@ -153,7 +207,10 @@ private final class DecimalEvaluator {
     var definitions: [String: MathExpression] = [:]
     var resolvedDefinitions: [String: BigInteger] = [:]
     var resolvingDefinitions = Set<String>()
-    init(engine: MathEngine, digits: Int) { self.engine = engine; requestedDigits = digits; arithmetic = DecimalArithmetic(digits: digits + 24) }
+    init(engine: MathEngine, digits: Int, workingDigits: Int) {
+        self.engine = engine; self.constants = MathEngine.canonicalBindings(engine.constants)
+        requestedDigits = digits; arithmetic = DecimalArithmetic(digits: workingDigits, requestedDigits: digits)
+    }
     func pi() throws -> BigInteger {
         if let cachedPi { return cachedPi }
         let result = try arithmetic.pi(); cachedPi = result; return result
@@ -183,7 +240,8 @@ private final class DecimalEvaluator {
         switch expression {
         case .number(let rational): return try arithmetic.from(rational)
         case .real(let real): return try value(.real(real), name: "literal")
-        case .symbol(let name):
+        case .symbol(let originalName):
+            let name = MathEngine.canonicalIdentifier(originalName)
             if let value = variables[name] { return value }
             if let source = definitionSources[name] {
                 if let cached = resolvedDefinitions[name] { return cached }
@@ -199,7 +257,7 @@ private final class DecimalEvaluator {
                 resolvedDefinitions[name] = result
                 return result
             }
-            if let binding = engine.constants[name] { return try value(binding, name: name) }
+            if let binding = constants[name] { return try value(binding, name: name) }
             if name == "pi" { return try pi() }; if name == "tau" { return try pi() * BigInteger(2) }; if name == "e" { return try arithmetic.exponential(arithmetic.one) }
             throw MathError.undefinedSymbol(name)
         case .unary(let op, let child):
@@ -235,14 +293,15 @@ private final class DecimalEvaluator {
             for branch in branches { if try condition(branch.condition, variables: variables, depth: depth + 1) { return try evaluate(branch.value, variables: variables, depth: depth + 1) } }
             if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1) }
             throw MathError.domain("No piecewise branch applies")
-        case .call(let originalName, let arguments):
+        case .call(let unnormalizedName, let arguments):
+            let originalName = MathEngine.canonicalIdentifier(unnormalizedName)
             if originalName == "if" {
                 guard arguments.count == 3 else { throw MathError.functionArity(originalName, expected: "3", actual: arguments.count) }
                 return try evaluate(condition(arguments[0], variables: variables, depth: depth + 1) ? arguments[1] : arguments[2], variables: variables, depth: depth + 1)
             }
             if let function = engine.userFunctions[originalName] {
                 guard function.parameters.count == arguments.count else { throw MathError.functionArity(originalName, expected: String(function.parameters.count), actual: arguments.count) }
-                var local = variables
+                var local = globalBindings
                 for (name, argument) in zip(function.parameters, arguments) { local[name] = try evaluate(argument, variables: variables, depth: depth + 1) }
                 return try evaluate(function.expression, variables: local, depth: depth + 1)
             }

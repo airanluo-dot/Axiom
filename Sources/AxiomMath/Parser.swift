@@ -15,7 +15,11 @@ enum MathInputNormalizer {
         let replacements: [String: String] = [
             "cdot": "*", "times": "*", "div": "/", "pi": "pi", "theta": "theta", "alpha": "alpha", "beta": "beta", "gamma": "gamma", "phi": "phi", "tau": "tau", "infty": "inf", "le": "<=", "leq": "<=", "ge": ">=", "geq": ">=", "ne": "!=", "neq": "!=", "land": " and ", "lor": " or ", "lvert": "|", "rvert": "|", "vert": "|", "left": "", "right": "", "quad": " ", "qquad": " "
         ]
-        let unicode: [Character: String] = ["−": "-", "–": "-", "×": "*", "·": "*", "÷": "/", "π": "pi", "τ": "tau", "θ": "theta", "≤": "<=", "≥": ">=", "≠": "!=", "∞": "inf", "∧": " and ", "∨": " or ", "…": "...", "％": "%"]
+        let unicode: [Character: String] = [
+            "−": "-", "–": "-", "×": "*", "·": "*", "÷": "/", "≤": "<=", "≥": ">=", "≠": "!=", "∞": "inf", "∧": " and ", "∨": " or ", "…": "...", "％": "%",
+            "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "ζ": "zeta", "η": "eta", "θ": "theta", "ι": "iota", "κ": "kappa", "λ": "lambda", "μ": "mu", "ν": "nu", "ξ": "xi", "ο": "omicron", "π": "pi", "ρ": "rho", "σ": "sigma", "τ": "tau", "υ": "upsilon", "φ": "phi", "χ": "chi", "ψ": "psi", "ω": "omega",
+            "Γ": "Gamma", "Δ": "Delta", "Θ": "Theta", "Λ": "Lambda", "Ξ": "Xi", "Π": "Pi", "Σ": "Sigma", "Υ": "Upsilon", "Φ": "Phi", "Ψ": "Psi", "Ω": "Omega"
+        ]
         let superscript: [Character: String] = ["⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+"]
 
         func run(_ lower: Int, _ upper: Int, depth: Int) throws -> NormalizedSource {
@@ -109,7 +113,7 @@ enum MathInputNormalizer {
 
 public struct MathParser: Sendable {
     public var knownFunctions: Set<String>
-    public init(knownFunctions: Set<String> = MathEngine.builtinFunctionNames) { self.knownFunctions = knownFunctions }
+    public init(knownFunctions: Set<String> = MathEngine.builtinFunctionNames) { self.knownFunctions = Set(knownFunctions.map(MathEngine.canonicalIdentifier)) }
     public func parse(_ source: String) throws -> MathExpression {
         guard source.utf8.count <= 1_000_000 else { throw MathError.resourceLimit("Expression exceeds 1 MB") }
         let normalized = try MathInputNormalizer.normalize(source)
@@ -171,7 +175,7 @@ private struct PrattParser {
             if c.isLetter || c == "_" {
                 i += 1
                 while i < characters.count && (characters[i].isLetter || characters[i].isNumber || characters[i] == "_" || characters[i] == "'") { i += 1 }
-                let identifier = String(characters[begin..<i])
+                let identifier = MathEngine.canonicalIdentifier(String(characters[begin..<i]))
                 tokens.append(Token(kind: ["and", "or", "not"].contains(identifier) ? .operation(identifier) : .identifier(identifier), span: sourceSpan(begin, i))); continue
             }
             i += 1

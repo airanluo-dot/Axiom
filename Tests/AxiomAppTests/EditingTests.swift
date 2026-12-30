@@ -44,6 +44,7 @@ import AxiomPlot
         }
     }
     #expect(MathNoteMarkup.runs(#"金额 \$5"#).allSatisfy { $0.kind == nil })
+    #expect(MathNoteMarkup.runs("`$x$` 与 ```\n{{a}}\n```").allSatisfy { $0.kind == nil })
 }
 
 @Test @MainActor func noteAttachmentCopyRetainsEditableSourceAndUTF16Selection() {
@@ -75,5 +76,56 @@ import AxiomPlot
     #expect(throws: (any Error).self) {
         try PlotCoordinateSpace3D(settings: WorkspaceSettings(xMin: 1, xMax: -1))
     }
+}
+
+@Test @MainActor func animationUndoRefreshKeepsEarlierEditsAndOneFinalRedo() {
+    let manager = UndoManager()
+    manager.groupsByEvent = false
+    let history = NativeUndoProbe()
+    manager.beginUndoGrouping()
+    history.replace(WorkspaceDocument(title: "before animation"), manager: manager)
+    manager.endUndoGrouping()
+    var record: ContinuousUndoRegistration? = ContinuousUndoRegistration(original: history.value, name: "animation") { [weak history] old, _, manager in
+        if let manager { history?.replace(old, manager: manager) }
+    }
+    for index in 1...3 {
+        manager.beginUndoGrouping()
+        record?.register(with: manager)
+        history.value.title = "frame \(index)"
+        manager.endUndoGrouping()
+    }
+    record = nil
+    manager.undo()
+    #expect(history.value.title == "before animation")
+    manager.undo()
+    #expect(history.value.title == "Untitled")
+    manager.redo()
+    #expect(history.value.title == "before animation")
+    manager.redo()
+    #expect(history.value.title == "frame 3")
+}
+
+@MainActor private final class NativeUndoProbe {
+    var value = WorkspaceDocument()
+    func replace(_ replacement: WorkspaceDocument, manager: UndoManager) {
+        let previous = value
+        manager.registerUndo(withTarget: self) { [weak manager] target in
+            if let manager { target.replace(previous, manager: manager) }
+        }
+        value = replacement
+    }
+}
+
+@Test @MainActor func capturedHandwritingPreservesUnmeasuredStylusValues() throws {
+    let drawing = HandwritingModel()
+    let start = Date(timeIntervalSince1970: 100)
+    drawing.append(CGPoint(x: 12.5, y: 45.25), at: start)
+    drawing.append(CGPoint(x: 15, y: 50), at: start.addingTimeInterval(0.5))
+    drawing.finish()
+    let source = try drawing.portableDrawing.validated()
+    #expect(source.strokes.count == 1)
+    #expect(source.strokes[0].createdAt == start)
+    #expect(source.strokes[0].points.map(\.time) == [0, 0.5])
+    #expect(source.strokes[0].points.allSatisfy { $0.force == nil && $0.altitude == nil && $0.azimuth == nil })
 }
 #endif

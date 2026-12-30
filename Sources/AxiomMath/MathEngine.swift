@@ -30,8 +30,39 @@ public struct MathEngine: Sendable {
     ]
     public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
     public var functionNames: Set<String> { Self.builtinFunctionNames.union(userFunctions.keys).union(nativeFunctions.keys) }
-    public mutating func setVariable(name: String, value: MathValue) { constants[name] = value }
-    public mutating func removeVariable(name: String) { constants.removeValue(forKey: name) }
+    /// Use this spelling for dependency keys and externally supplied bindings.
+    /// It follows the parser's Unicode, Greek and TeX-subscript normalization.
+    /// Validation is separate so existing nonthrowing variable setters remain
+    /// source compatible; malformed identifiers are not made into valid ones.
+    public static func canonicalIdentifier(_ source: String) -> String {
+        let name = source.trimmingCharacters(in: .whitespacesAndNewlines).precomposedStringWithCanonicalMapping
+        if name.utf8.allSatisfy({ $0 < 128 }), !name.contains("\\"), !name.contains("{") { return name }
+        return (try? MathInputNormalizer.normalize(name).text.trimmingCharacters(in: .whitespacesAndNewlines)) ?? name
+    }
+    public static func validatedIdentifier(_ source: String) throws -> String {
+        let name = canonicalIdentifier(source)
+        guard let first = name.first, first.isLetter || first == "_",
+              name.dropFirst().allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" || $0 == "'" }),
+              !["and", "or", "not"].contains(name) else { throw MathError.domain("Expected one mathematical identifier: \(source)") }
+        return name
+    }
+    static func canonicalBindings<Value>(_ values: [String: Value]) -> [String: Value] {
+        var result: [String: Value] = [:]
+        // Apply canonical spellings first, then aliases deterministically.
+        // Explicit per-call bindings are merged after all persistent constants.
+        for key in values.keys.sorted() where canonicalIdentifier(key) == key { result[key] = values[key] }
+        for key in values.keys.sorted() where canonicalIdentifier(key) != key { result[canonicalIdentifier(key)] = values[key] }
+        return result
+    }
+    public mutating func setVariable(name: String, value: MathValue) {
+        let key = Self.canonicalIdentifier(name)
+        for existing in Array(constants.keys) where Self.canonicalIdentifier(existing) == key { constants.removeValue(forKey: existing) }
+        constants[key] = value
+    }
+    public mutating func removeVariable(name: String) {
+        let key = Self.canonicalIdentifier(name)
+        for existing in Array(constants.keys) where Self.canonicalIdentifier(existing) == key { constants.removeValue(forKey: existing) }
+    }
     public mutating func define(name: String, parameters: [String], expression: String) throws {
         try defineAll([UserFunctionSource(name: name, parameters: parameters, expression: expression)])
     }
@@ -39,13 +70,16 @@ public struct MathEngine: Sendable {
     /// and mutual recursion therefore never depend on document order, and no
     /// executable placeholder is installed if one of the bodies is invalid.
     public mutating func defineAll(_ definitions: [UserFunctionSource]) throws {
-        let names = definitions.map(\.name)
+        let normalized = try definitions.map { definition in
+            UserFunctionSource(name: try Self.validatedIdentifier(definition.name), parameters: try definition.parameters.map(Self.validatedIdentifier), expression: definition.expression)
+        }
+        let names = normalized.map(\.name)
         guard Set(names).count == names.count else { throw MathError.domain("A function definition batch contains duplicate names") }
-        for definition in definitions {
+        for definition in normalized {
             guard !definition.name.isEmpty, Set(definition.parameters).count == definition.parameters.count, !definition.parameters.contains(where: \.isEmpty) else { throw MathError.domain("Function names and unique parameters must be nonempty") }
         }
         let parser = MathParser(knownFunctions: functionNames.union(names))
-        let parsed = try definitions.map { definition in
+        let parsed = try normalized.map { definition in
             UserFunction(name: definition.name, parameters: definition.parameters, expression: try parser.parse(definition.expression))
         }
         for function in parsed { userFunctions[function.name] = function }
@@ -54,7 +88,7 @@ public struct MathEngine: Sendable {
         try defineAll(definitions)
     }
     public mutating func registerFunction(name: String, implementation: @escaping NativeMathFunction) {
-        nativeFunctions[name] = implementation
+        nativeFunctions[Self.canonicalIdentifier(name)] = implementation
     }
     public func parse(_ source: String) throws -> MathExpression { try MathParser(knownFunctions: functionNames).parse(source) }
     public func evaluate(_ source: String, variables: [String: Double] = [:]) throws -> MathValue {
@@ -68,8 +102,9 @@ public struct MathEngine: Sendable {
     }
     public func evaluate(_ expression: MathExpression, bindings: [String: MathValue]) throws -> MathValue {
         guard options.maximumSteps > 0, options.maximumRecursionDepth > 0 else { throw MathError.resourceLimit("Evaluation limits must be positive") }
-        var variables = constants; variables.merge(bindings) { _, new in new }
-        let evaluator = ExpressionEvaluator(engine: self)
+        var variables = Self.canonicalBindings(constants)
+        variables.merge(Self.canonicalBindings(bindings)) { _, new in new }
+        let evaluator = ExpressionEvaluator(engine: self, globalBindings: variables)
         return try evaluator.evaluate(expression, variables: variables, depth: 0)
     }
     public func evaluateReal(_ source: String, variables: [String: Double] = [:]) throws -> Double {
@@ -82,8 +117,9 @@ public struct MathEngine: Sendable {
 
 private final class ExpressionEvaluator {
     let engine: MathEngine
+    var globalBindings: [String: MathValue]
     var steps = 0
-    init(engine: MathEngine) { self.engine = engine }
+    init(engine: MathEngine, globalBindings: [String: MathValue]) { self.engine = engine; self.globalBindings = globalBindings }
     func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> MathValue {
         steps += 1
         guard steps <= engine.options.maximumSteps else { throw MathError.resourceLimit("Evaluation exceeded \(engine.options.maximumSteps) steps") }
@@ -91,7 +127,8 @@ private final class ExpressionEvaluator {
         switch expression {
         case .number(let value): return .exact(value)
         case .real(let value): return try checked(.real(value))
-        case .symbol(let name):
+        case .symbol(let originalName):
+            let name = MathEngine.canonicalIdentifier(originalName)
             if let value = variables[name] { return try checked(value) }
             switch name {
             case "pi": return .real(.pi)
@@ -126,7 +163,8 @@ private final class ExpressionEvaluator {
             let b = try evaluate(right, variables: variables, depth: depth + 1)
             if operation == "and" || operation == "or" { return .boolean(try truth(b)) }
             return try arithmetic(operation, a, b)
-        case .call(let name, let arguments):
+        case .call(let originalName, let arguments):
+            let name = MathEngine.canonicalIdentifier(originalName)
             if name == "if" {
                 guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
                 let condition = try evaluate(arguments[0], variables: variables, depth: depth + 1)
@@ -155,10 +193,16 @@ private final class ExpressionEvaluator {
             if name == "with" {
                 guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, value, ...", actual: arguments.count) }
                 var local = variables
+                var overrides: [String: MathValue] = [:]
                 for index in stride(from: 1, to: arguments.count, by: 2) {
                     guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("with requires variable names in odd argument positions") }
-                    local[variable] = try evaluate(arguments[index + 1], variables: variables, depth: depth + 1)
+                    let key = MathEngine.canonicalIdentifier(variable)
+                    let value = try evaluate(arguments[index + 1], variables: variables, depth: depth + 1)
+                    local[key] = value; overrides[key] = value
                 }
+                let savedGlobals = globalBindings
+                globalBindings.merge(overrides) { _, new in new }
+                defer { globalBindings = savedGlobals }
                 return try evaluate(arguments[0], variables: local, depth: depth + 1)
             }
             if name == "derivative" {
@@ -172,14 +216,20 @@ private final class ExpressionEvaluator {
                 guard arguments.count == 4, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, lower, upper", actual: arguments.count) }
                 let a = try evaluate(arguments[2], variables: variables, depth: depth + 1).requireReal()
                 let b = try evaluate(arguments[3], variables: variables, depth: depth + 1).requireReal()
-                var localEngine = engine; localEngine.constants = variables
-                return .real(try localEngine.integrateNumerically(arguments[0], variable: variable, lower: a, upper: b).value)
+                let globals = globalBindings, key = MathEngine.canonicalIdentifier(variable)
+                return .real(try NumericalQuadrature.integrate(lower: a, upper: b, tolerance: 1e-9) { x in
+                    var local = variables; local[key] = .real(x)
+                    let integrand = ExpressionEvaluator(engine: self.engine, globalBindings: globals)
+                    return try integrand.evaluate(arguments[0], variables: local, depth: depth + 1).requireReal()
+                }.value)
             }
             let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
             if let native = engine.nativeFunctions[name] { return try checked(native(values)) }
             if let function = engine.userFunctions[name] {
                 guard values.count == function.parameters.count else { throw MathError.functionArity(name, expected: String(function.parameters.count), actual: values.count) }
-                var local = variables
+                // Only the function's own parameters shadow document globals.
+                // Caller parameters are not free variables of another function.
+                var local = globalBindings
                 for (parameter, value) in zip(function.parameters, values) { local[parameter] = value }
                 return try evaluate(function.expression, variables: local, depth: depth + 1)
             }
@@ -187,11 +237,18 @@ private final class ExpressionEvaluator {
                 let base = String(name.prefix { $0 != "'" })
                 let order = name.count - base.count
                 guard values.count == 1, order <= 10 else { throw MathError.functionArity(name, expected: "one argument and derivative order <= 10", actual: values.count) }
-                let variable: String; var expression: MathExpression
-                if let function = engine.userFunctions[base], function.parameters.count == 1 { variable = function.parameters[0]; expression = function.expression }
-                else { variable = "x"; expression = .call(base, [.symbol(variable)]) }
+                // Prime notation differentiates the function's formal input,
+                // not a same-named global referenced by another function.
+                var used = Set(globalBindings.keys)
+                for function in engine.userFunctions.values { used.formUnion(function.expression.symbols); used.formUnion(function.parameters) }
+                var suffix = 0, variable = "__axiom_derivative_parameter_0"
+                while used.contains(variable) { suffix += 1; variable = "__axiom_derivative_parameter_\(suffix)" }
+                var expression: MathExpression
+                if let function = engine.userFunctions[base], function.parameters.count == 1 {
+                    expression = engine.substitute(function.expression, bindings: [function.parameters[0]: .symbol(variable)])
+                } else { expression = .call(base, [.symbol(variable)]) }
                 for _ in 0..<order { expression = try engine.derivative(expression, variable: variable) }
-                var local = variables; local[variable] = values[0]
+                var local = globalBindings; local[variable] = values[0]
                 return try evaluate(expression, variables: local, depth: depth + 1)
             }
             return try checked(BuiltinFunctions.apply(name, values, options: engine.options))

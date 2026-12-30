@@ -93,9 +93,10 @@ extension MathEngine {
         guard depth <= 128 else { throw MathError.resourceLimit("Polynomial nesting exceeds 128 levels") }
         switch expression {
         case .number(let value): return (Polynomial([value]), .one)
-        case .symbol(let name):
+        case .symbol(let rawName):
+            let name = Self.canonicalIdentifier(rawName)
             if name == variable { return (.variable, .one) }
-            if let binding = constants[name], case .exact(let value) = binding { return (Polynomial([value]), .one) }
+            if let binding = Self.canonicalBindings(constants)[name], case .exact(let value) = binding { return (Polynomial([value]), .one) }
             return nil
         case .unary("-", let child):
             guard let value = try rationalPolynomial(child, variable: variable, depth: depth + 1) else { return nil }
@@ -128,7 +129,8 @@ extension MathEngine {
 
     /// Factors over the rationals, preserving any irreducible remainder exactly.
     /// Rational-root search is bounded to coefficients with magnitude <= 1e6.
-    public func factor(_ source: String, variable: String = "x") throws -> MathExpression {
+    public func factor(_ source: String, variable rawVariable: String = "x") throws -> MathExpression {
+        let variable = Self.canonicalIdentifier(rawVariable)
         let expression = try parse(source)
         guard var polynomial = try polynomial(expression, variable: variable) else { throw MathError.unsupported("Rational polynomial factorization requires a polynomial in \(variable)") }
         if polynomial.degree == 0 { return expression }

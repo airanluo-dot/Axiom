@@ -16,6 +16,11 @@ struct GeometryEditor: View {
     @State private var parameter = 1.0
     @State private var secondParameter = 0.0
     @State private var showsSource = false
+    @State private var sourceError: String?
+    @State private var constraintResidual: Double?
+    private var validViewport: Bool {
+        (try? PlotBounds2D(xMin: settings.xMin, xMax: settings.xMax, yMin: settings.yMin, yMax: settings.yMax).validate()) != nil
+    }
 
     private enum ConstructionTool: String, CaseIterable {
         case select = "选择", point = "点", line = "直线", segment = "线段", ray = "射线", circle = "圆", midpoint = "中点"
@@ -38,7 +43,7 @@ struct GeometryEditor: View {
             HStack {
                 Picker("工具", selection: $tool) {
                     ForEach(ConstructionTool.allCases, id: \.rawValue) { Text($0.rawValue).tag($0) }
-                }.frame(width: 210)
+                }.frame(width: 210).disabled(sourceError != nil)
                 if [.translate, .rotate, .dilate].contains(tool) {
                     TextField(tool == .rotate ? "弧度" : tool == .dilate ? "比例" : "Δx", value: $parameter, format: .number)
                         .frame(width: 100)
@@ -54,13 +59,17 @@ struct GeometryEditor: View {
                     Button("重合") { addConstraint(GeometryConstraint.coincident) }.disabled(selected.count != 2)
                     Button("平行") { addConstraint(GeometryConstraint.parallel) }.disabled(selected.count != 2)
                     Button("垂直") { addConstraint(GeometryConstraint.perpendicular) }.disabled(selected.count != 2)
-                }.menuStyle(.borderlessButton).fixedSize()
+                }.menuStyle(.borderlessButton).fixedSize().disabled(sourceError != nil)
+                if !scene.constraints.isEmpty { Button("求解约束") { solveConstraints() }.disabled(sourceError != nil) }
                 Toggle("数据", isOn: $showsSource).toggleStyle(.button).controlSize(.small)
             }
             Text(message).font(.callout).foregroundStyle(.secondary)
+            if let sourceError { Text(sourceError).font(.caption).foregroundStyle(.red).textSelection(.enabled) }
+            if !validViewport { Text("请先在检查器设置有限且递增的坐标范围。").font(.caption).foregroundStyle(.red) }
             HSplitView {
                 GeometryReader { geometry in
                     Canvas { context, size in
+                        guard validViewport else { return }
                         context.clip(to: Path(CGRect(origin: .zero, size: size)))
                         var axes = Path()
                         axes.move(to: project(GeometryPoint(x: settings.xMin, y: 0), size))
@@ -77,6 +86,7 @@ struct GeometryEditor: View {
                     .contentShape(Rectangle())
                     .gesture(SpatialTapGesture().onEnded { tap in clicked(tap.location, geometry.size) })
                     .simultaneousGesture(DragGesture(minimumDistance: 3).onChanged { drag in
+                        guard sourceError == nil, validViewport else { return }
                         if dragging == nil { dragging = nearestPoint(drag.startLocation, geometry.size) }
                         guard let dragging else { return }
                         do {
@@ -84,7 +94,11 @@ struct GeometryEditor: View {
                             values = try scene.evaluate()
                             message = "拖动保持构造依赖与约束。"
                         } catch { message = error.localizedDescription }
-                    }.onEnded { _ in dragging = nil; commit() })
+                    }.onEnded { _ in
+                        guard dragging != nil else { return }
+                        dragging = nil
+                        commit()
+                    })
                     .accessibilityLabel("动态几何画布")
                     .accessibilityHint("几何对象与数值坐标也可在右侧对象列表编辑。")
                 }
@@ -117,15 +131,31 @@ struct GeometryEditor: View {
                                 Button("删除对象", role: .destructive) {
                                     var changed = scene
                                     changed.nodes.removeAll { $0.id == node.id }
-                                    do { _ = try changed.evaluate(); scene = changed; commit() }
+                                    do { _ = try changed.evaluate(); _ = try changed.constraintResiduals(); scene = changed; commit() }
                                     catch { message = "该对象仍被构造引用：\(error.localizedDescription)" }
                                 }
                             }
                             Divider()
                         }
-                        if !scene.constraints.isEmpty { Text("\(scene.constraints.count) 个几何约束").font(.caption) }
+                        if !scene.constraints.isEmpty {
+                            Text("\(scene.constraints.count) 个几何约束").font(.caption)
+                            if let constraintResidual {
+                                Text("最大残差：\(AxiomFormatting.number(constraintResidual))")
+                                    .font(.caption).foregroundStyle(constraintResidual <= 1e-8 ? Color.secondary : Color.orange)
+                            }
+                            ForEach(Array(scene.constraints.enumerated()), id: \.offset) { index, constraint in
+                                HStack {
+                                    Text(constraintName(constraint)).font(.caption)
+                                    Spacer()
+                                    Button("移除此约束", systemImage: "trash") {
+                                        scene.constraints.remove(at: index)
+                                        commit()
+                                    }.labelStyle(.iconOnly).buttonStyle(.borderless)
+                                }
+                            }
+                        }
                     }.padding(10)
-                }.frame(minWidth: 180, idealWidth: 215, maxWidth: 300)
+                }.frame(minWidth: 180, idealWidth: 215, maxWidth: 300).disabled(sourceError != nil)
             }
             .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(nsColor: .separatorColor)))
             if showsSource {
@@ -145,19 +175,24 @@ struct GeometryEditor: View {
         do {
             let loaded = source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? GeometryDocument() : try JSONDecoder().decode(GeometryDocument.self, from: Data(source.utf8))
             values = try loaded.evaluate()
+            constraintResidual = try loaded.constraintResiduals().map(abs).max()
             scene = loaded
-        } catch { message = error.localizedDescription }
+            sourceError = nil
+        } catch { sourceError = error.localizedDescription; showsSource = true }
     }
 
     private func commit() {
+        guard sourceError == nil else { return }
         do {
             values = try scene.evaluate()
+            constraintResidual = try scene.constraintResiduals().map(abs).max()
             let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             source = String(decoding: try encoder.encode(scene), as: UTF8.self)
         } catch { message = error.localizedDescription }
     }
 
     private func clicked(_ location: CGPoint, _ size: CGSize) {
+        guard sourceError == nil, validViewport, size.width > 0, size.height > 0 else { return }
         if tool == .point {
             add(.freePoint(unproject(location, size)))
         } else if let point = nearestPoint(location, size) { select(point) }
@@ -182,6 +217,7 @@ struct GeometryEditor: View {
     }
 
     private func construct() {
+        guard sourceError == nil else { return }
         guard selected.count >= tool.required else { return }
         let s = selected
         switch tool {
@@ -224,6 +260,33 @@ struct GeometryEditor: View {
             guard solution.converged else { message = "约束求解未收敛；未修改几何文档。"; return }
             scene = solution.document; commit(); message = "约束已应用。"
         } catch { message = error.localizedDescription }
+    }
+
+    private func solveConstraints() {
+        do {
+            let result = try scene.solvingConstraints()
+            guard result.converged else { message = "约束求解未收敛，保留原有构造。"; return }
+            scene = result.document
+            commit()
+            message = "约束求解已收敛；残差可在对象列表查看。"
+        } catch { message = error.localizedDescription }
+    }
+
+    private func constraintName(_ constraint: GeometryConstraint) -> String {
+        func name(_ id: String) -> String { scene.nodes.first(where: { $0.id == id }).map { $0.label.isEmpty ? String(id.prefix(8)) : $0.label } ?? String(id.prefix(8)) }
+        switch constraint {
+        case .fixedPoint(let point, _): return "固定点 \(name(point))"
+        case .coincident(let a, let b): return "\(name(a)) 与 \(name(b)) 重合"
+        case .distance(let a, let b, let value): return "\(name(a))–\(name(b)) 距离 \(AxiomFormatting.number(value))"
+        case .horizontal(let a, let b): return "\(name(a))–\(name(b)) 水平"
+        case .vertical(let a, let b): return "\(name(a))–\(name(b)) 竖直"
+        case .pointOnLine(let point, let line): return "\(name(point)) 在直线 \(name(line)) 上"
+        case .pointOnCircle(let point, let circle): return "\(name(point)) 在圆 \(name(circle)) 上"
+        case .parallel(let a, let b): return "\(name(a)) 与 \(name(b)) 平行"
+        case .perpendicular(let a, let b): return "\(name(a)) 与 \(name(b)) 垂直"
+        case .angle(let a, let vertex, let b, let radians): return "∠\(name(a))\(name(vertex))\(name(b)) = \(AxiomFormatting.number(radians)) rad"
+        case .equalLength(let a, let b, let c, let d): return "\(name(a))–\(name(b)) = \(name(c))–\(name(d))"
+        }
     }
 
     private func pointBinding(_ id: String, _ point: GeometryPoint, x: Bool) -> Binding<Double> {

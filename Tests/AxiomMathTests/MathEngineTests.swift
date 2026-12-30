@@ -70,6 +70,26 @@ final class MathEngineTests: XCTestCase {
         XCTAssertThrowsError(try MathEngine().parse("1+"))
     }
 
+    func testUnicodeBindingsFunctionsAndCalculusUseOneIdentifierSpelling() throws {
+        var engine = MathEngine()
+        engine.constants["θ"] = .integer(2)
+        XCTAssertEqual(try engine.evaluate("theta+θ").description, "4")
+        XCTAssertEqual(try engine.evaluate("θ", bindings: ["theta": .integer(3)]).description, "3")
+        engine.setVariable(name: "theta", value: .integer(4))
+        XCTAssertEqual(try engine.evaluate("θ").description, "4")
+        XCTAssertEqual(try engine.evaluateReal(#"\alpha+α"#, variables: ["α": 3]), 6)
+        try engine.define(name: "φ", parameters: ["θ"], expression: "θ^2")
+        XCTAssertEqual(try engine.evaluate("φ(3)").description, "9")
+        XCTAssertEqual(try engine.evaluateReal(engine.derivative("θ^3", variable: "θ"), variables: ["θ": 2]), 12)
+        XCTAssertEqual(try engine.solve("θ^2-4=0", variable: "θ").roots, [-2, 2])
+        XCTAssertEqual(try engine.highPrecision("θ", digits: 20, definitions: ["θ": "sqrt(2)"]).decimal, "1.41421356237309504880")
+        XCTAssertEqual(MathEngine.canonicalIdentifier(#"a_{12}"#), "a_12")
+        XCTAssertThrowsError(try engine.define(name: "bad name", parameters: ["x"], expression: "x"))
+        XCTAssertThrowsError(try engine.define(name: "f", parameters: ["θ", "theta"], expression: "theta"))
+        engine.removeVariable(name: "θ")
+        XCTAssertThrowsError(try engine.evaluate("theta"))
+    }
+
     func testComplexPrincipalValuesAndDivision() throws {
         let engine = MathEngine()
         let root = try engine.evaluate("sqrt(-4)")
@@ -158,6 +178,27 @@ final class MathEngineTests: XCTestCase {
         XCTAssertEqual(try engine.highPrecision("f(8)", digits: 20).decimal, "8.00000000000000000000")
     }
 
+    func testUserFunctionsHaveLexicalGlobalsWithoutCallerParameterLeakage() throws {
+        var engine = MathEngine()
+        engine.setVariable(name: "x", value: .integer(2))
+        try engine.defineAll([
+            UserFunctionSource(name: "f", parameters: ["x"], expression: "g(1)"),
+            UserFunctionSource(name: "g", parameters: ["t"], expression: "x+t"),
+            UserFunctionSource(name: "q", parameters: ["x"], expression: "integral(g(t)+x*t,t,0,1)")
+        ])
+        XCTAssertEqual(try engine.evaluate("f(10)").description, "3")
+        XCTAssertEqual(try engine.evaluate("f(10)", bindings: ["x": .integer(7)]).description, "8")
+        XCTAssertEqual(try engine.highPrecision("f(10)", digits: 20).decimal, "3.00000000000000000000")
+        XCTAssertEqual(try engine.highPrecision("f(10)", digits: 20, bindings: ["x": "7"]).decimal, "8.00000000000000000000")
+        XCTAssertEqual(try engine.highPrecision("f(10)", digits: 20, definitions: ["x": "sqrt(2)"]).decimal, "2.41421356237309504880")
+        XCTAssertEqual(try engine.evaluate("with(f(10),x,7)").description, "8")
+        XCTAssertEqual(try engine.evaluate("f(10)").description, "3")
+        XCTAssertEqual(try engine.evaluateReal("q(10)"), 7.5, accuracy: 1e-10)
+        XCTAssertEqual(try engine.evaluateReal("integral(g(x),x,0,1)"), 2.5, accuracy: 1e-10)
+        XCTAssertEqual(try engine.evaluateReal("f'(10)"), 0)
+        XCTAssertEqual(try engine.evaluateReal("g'(10)"), 1)
+    }
+
     func testSymbolicSimplificationPreservesExcludedDomains() throws {
         let engine = MathEngine()
         let cancellation = try engine.simplify("x/x")
@@ -240,6 +281,8 @@ final class MathEngineTests: XCTestCase {
         XCTAssertTrue(integral.converged); XCTAssertEqual(integral.value, 2, accuracy: 1e-9)
         XCTAssertEqual(try engine.integrateNumerically("x^2", lower: 1, upper: 0).value, -1.0 / 3, accuracy: 1e-12)
         XCTAssertThrowsError(try engine.integrateNumerically("1/x", lower: -1, upper: 1))
+        // Every node of the original dyadic grid landed at an integrand zero.
+        XCTAssertEqual(try engine.integrateNumerically("sin(128*pi*x)^2", lower: 0, upper: 1).value, 0.5, accuracy: 1e-9)
     }
 
     func testLimitsAndODEAgainstAnalyticSolutions() throws {
@@ -247,6 +290,8 @@ final class MathEngineTests: XCTestCase {
         XCTAssertEqual(try engine.limit("sin(x)/x", approaching: 0).value, 1, accuracy: 1e-8)
         XCTAssertThrowsError(try engine.limit("sign(x)", approaching: 0))
         XCTAssertThrowsError(try engine.limit("1/x", approaching: 0))
+        XCTAssertThrowsError(try engine.limit("sin(pi/x)", approaching: 0))
+        XCTAssertEqual(try engine.limit("sqrt(x)", approaching: 0, side: .right).value, 0, accuracy: 1e-8)
         let trajectory = try engine.solveODE("y", initialX: 0, initialY: 1, endX: 1, steps: 100)
         XCTAssertEqual(trajectory.last!.y, exp(1), accuracy: 3e-10)
     }
@@ -277,6 +322,18 @@ final class MathEngineTests: XCTestCase {
         XCTAssertThrowsError(try engine.highPrecision("unused", definitions: ["unused": "("])) { error in
             XCTAssertTrue(error.localizedDescription.contains("Definition unused"))
         }
+    }
+
+    func testHighPrecisionAdaptsToMagnitudeAndChecksAllRequestedPlaces() throws {
+        let engine = MathEngine()
+        // Independent reference: Python decimal.exp at 550 significant digits,
+        // rounded to 30 fractional places. The complete integer part matters.
+        let reference = "197007111401704699388887935224332312531693798532384578995280299138506385078244119347497807656302688993096381798752022693598298173054461289923262783660152825232320535169584566756192271567602788071422466826314006855168508653497941660316045367817938092905299728580132869945856470286534375900456564355589156220422320260518826112288638358372248724725214506150418881937494100871264232248436315760560377439930623959705844189509050047074217568.226757808330810207066881891197"
+        let result = try engine.highPrecision("exp(1000)", digits: 30)
+        XCTAssertEqual(result.decimal, reference)
+        XCTAssertGreaterThan(result.workingDigits, 460)
+        XCTAssertEqual(try engine.highPrecision("exp(-1000)*exp(1000)", digits: 30).decimal, "1.000000000000000000000000000000")
+        XCTAssertEqual(try engine.highPrecision("(1e-400+1e-401)*1e400", digits: 30).decimal, "1.100000000000000000000000000000")
     }
 
     func testASTRoundTripKeepsPiecewiseAndExactValues() throws {

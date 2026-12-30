@@ -27,16 +27,13 @@ public enum WorkspaceEvaluator {
         let lhs = String(block.source[..<equal]).trimmingCharacters(in: .whitespacesAndNewlines)
         let rhs = String(block.source[block.source.index(after: equal)...]).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !rhs.hasPrefix("="), !lhs.contains("<"), !lhs.contains(">"), !lhs.contains("!") else { return nil }
-        let namePattern = #"^[\p{L}_][\p{L}\p{N}_]*$"#
-        if lhs.range(of: namePattern, options: .regularExpression) != nil, !["x", "y", "z", "r", "rho"].contains(lhs) {
-            return Definition(name: lhs, parameters: nil, expression: rhs, blockID: block.id)
+        if let name = try? MathEngine.validatedIdentifier(lhs), !["x", "y", "z", "r", "rho"].contains(name) {
+            return Definition(name: name, parameters: nil, expression: rhs, blockID: block.id)
         }
         if let open = lhs.firstIndex(of: "("), lhs.hasSuffix(")") {
-            let name = String(lhs[..<open])
-            guard name.range(of: namePattern, options: .regularExpression) != nil else { return nil }
+            guard let name = try? MathEngine.validatedIdentifier(String(lhs[..<open])) else { return nil }
             let inside = lhs[lhs.index(after: open)..<lhs.index(before: lhs.endIndex)]
-            let parameters = inside.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
-            guard !parameters.isEmpty, Set(parameters).count == parameters.count, parameters.allSatisfy({ $0.range(of: namePattern, options: .regularExpression) != nil }) else { return nil }
+            guard let parameters = try? inside.split(separator: ",", omittingEmptySubsequences: false).map({ try MathEngine.validatedIdentifier(String($0)) }), !parameters.isEmpty else { return nil }
             return Definition(name: name, parameters: parameters, expression: rhs, blockID: block.id)
         }
         return nil
@@ -49,38 +46,61 @@ public enum WorkspaceEvaluator {
     }
 
     public static func sourceDefinitions(_ document: WorkspaceDocument) -> [String: String] {
-        Dictionary(document.blocks.filter(\.enabled).compactMap(definition).filter { $0.parameters == nil }.map { ($0.name, $0.expression) }, uniquingKeysWith: { _, last in last })
+        let grouped = Dictionary(grouping: document.blocks.filter(\.enabled).compactMap(definition), by: \.name)
+        return grouped.compactMapValues { values in values.count == 1 && values[0].parameters == nil ? values[0].expression : nil }
+    }
+
+    static func canonicalVariables(_ input: [String: Double]) throws -> [String: Double] {
+        var result: [String: Double] = [:]
+        for name in input.keys.sorted() {
+            let canonical = try MathEngine.validatedIdentifier(name)
+            guard result[canonical] == nil else { throw AutomationError.invalidArgument("Duplicate variable aliases: \(canonical)") }
+            result[canonical] = input[name]
+        }
+        return result
     }
 
     private static func build(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], evaluateScalarDefinitions: Bool = true) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: MathValue], diagnostics: [String], blockErrors: [UUID: BlockEvaluation]) {
         var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians)
         NumericalFunctionBridge.install(into: &engine)
-        var variables = document.variables
+        var variables: [String: Double] = [:]
         var values: [UUID: MathValue] = [:]; var diagnostics: [String] = []
         var blockErrors: [UUID: BlockEvaluation] = [:]
+        do { variables = try canonicalVariables(document.variables) }
+        catch { diagnostics.append(error.localizedDescription) }
         for module in mathModules {
             do { try module.install(into: &engine) }
             catch { diagnostics.append("\(module.identifier): \(error.localizedDescription)") }
         }
+        var sliderNames = Set<String>()
         for block in document.blocks where block.enabled && block.kind == .slider {
-            if let s = block.slider { variables[s.variable] = s.value }
+            if let s = block.slider {
+                do {
+                    let name = try MathEngine.validatedIdentifier(s.variable)
+                    guard sliderNames.insert(name).inserted else { throw AutomationError.invalidArgument("Duplicate slider variable: \(name)") }
+                    variables[name] = s.value
+                } catch { diagnostics.append(error.localizedDescription); blockErrors[block.id] = .init(text: "", error: error.localizedDescription) }
+            }
         }
-        for (name, value) in variables { engine.constants[name] = .real(value) }
+        for (name, value) in variables { engine.setVariable(name: name, value: .real(value)) }
         for block in document.blocks where block.enabled && block.kind == .table {
             if let table = block.table {
                 for (i, name) in table.columns.enumerated() {
                     // Text columns remain editable data; they do not invalidate an
                     // unrelated graph or pretend to be a numeric list.
-                    guard let numbers = try? table.numericColumn(i) else { continue }
-                    engine.constants[name] = .list(numbers.map(MathValue.real))
+                    guard let numbers = try? table.numericColumn(i), let canonical = try? MathEngine.validatedIdentifier(name) else { continue }
+                    engine.setVariable(name: canonical, value: .list(numbers.map(MathValue.real)))
                 }
             }
         }
-        let definitions = document.blocks.filter(\.enabled).compactMap(definition)
-        var used = Set<String>()
-        for d in definitions {
-            if !used.insert(d.name).inserted { diagnostics.append("Duplicate definition: \(d.name)") }
+        let allDefinitions = document.blocks.filter(\.enabled).compactMap(definition)
+        let groupedDefinitions = Dictionary(grouping: allDefinitions, by: \.name)
+        for (name, values) in groupedDefinitions where values.count > 1 {
+            let message = "Duplicate definition or Unicode alias: \(name)"
+            diagnostics.append(message)
+            for value in values { blockErrors[value.blockID] = .init(text: "", error: message) }
         }
+        let definitions = allDefinitions.filter { groupedDefinitions[$0.name]?.count == 1 }
         do {
             try engine.defineAll(definitions.compactMap { d in
                 guard let parameters = d.parameters else { return nil }
@@ -191,20 +211,31 @@ public enum WorkspaceEvaluator {
         for action in source.replacingOccurrences(of: "→", with: "->").components(separatedBy: ";") {
             let pair = action.components(separatedBy: "->")
             guard pair.count == 2 else { throw AutomationError.invalidArgument("Action syntax: a -> a+1; b -> 2*a") }
-            let name = pair[0].trimmingCharacters(in: .whitespacesAndNewlines)
-            guard name.range(of: #"^[\p{L}_][\p{L}\p{N}_]*$"#, options: .regularExpression) != nil else { throw AutomationError.invalidArgument("Invalid action variable") }
+            let name = try MathEngine.validatedIdentifier(pair[0])
+            guard updates[name] == nil else { throw AutomationError.invalidArgument("Action assigns the same variable more than once: \(name)") }
             updates[name] = try engine.evaluateReal(pair[1])
         }
         var result = document
         for (name, value) in updates {
-            result.variables[name] = value
-            for index in result.blocks.indices where result.blocks[index].enabled {
-                if let definition = definition(result.blocks[index]), definition.parameters == nil, definition.name == name {
-                    result.blocks[index].source = "\(name)=\(value)"
-                }
+            result = try replacingVariable(name, value: value, in: result)
+        }
+        return try result.validated()
+    }
+
+    /// A variable change updates its visible definition and slider as one document edit.
+    public static func replacingVariable(_ originalName: String, value: Double, in document: WorkspaceDocument) throws -> WorkspaceDocument {
+        let name = try MathEngine.validatedIdentifier(originalName)
+        var result = document
+        for key in Array(result.variables.keys) where MathEngine.canonicalIdentifier(key) == name { result.variables.removeValue(forKey: key) }
+        result.variables[name] = value
+        for index in result.blocks.indices where result.blocks[index].enabled {
+            if let d = definition(result.blocks[index]), d.parameters == nil, d.name == name,
+               let equal = result.blocks[index].source.firstIndex(of: "=") {
+                let spelling = result.blocks[index].source[..<equal]
+                result.blocks[index].source = "\(spelling)=\(value)"
             }
-            for index in result.blocks.indices where result.blocks[index].enabled && result.blocks[index].slider?.variable == name {
-                guard let slider = result.blocks[index].slider, (slider.minimum...slider.maximum).contains(value) else { throw AutomationError.invalidArgument("Action result is outside slider bounds for \(name)") }
+            if let slider = result.blocks[index].slider, MathEngine.canonicalIdentifier(slider.variable) == name {
+                guard (slider.minimum...slider.maximum).contains(value) else { throw AutomationError.invalidArgument("Value is outside slider bounds for \(name)") }
                 result.blocks[index].slider?.value = value
             }
         }

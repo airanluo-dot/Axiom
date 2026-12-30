@@ -7,14 +7,17 @@ import AxiomDocument
 extension AutomationService {
     func workspace(_ a: [String: JSONValue]) throws -> WorkspaceDocument {
         var document = try a["document"]?.decode(WorkspaceDocument.self).validated() ?? WorkspaceDocument()
-        let variables = try a.variables()
-        document.variables.merge(variables) { _, new in new }
+        let variables = try WorkspaceEvaluator.canonicalVariables(a.variables())
+        for (name, value) in variables {
+            for key in Array(document.variables.keys) where MathEngine.canonicalIdentifier(key) == name { document.variables.removeValue(forKey: key) }
+            document.variables[name] = value
+        }
         document.blocks.removeAll { block in
             guard let definition = WorkspaceEvaluator.definition(block), definition.parameters == nil else { return false }
             return variables[definition.name] != nil
         }
         for index in document.blocks.indices {
-            if let slider = document.blocks[index].slider, let value = variables[slider.variable] { document.blocks[index].slider?.value = value }
+            if let slider = document.blocks[index].slider, let value = variables[MathEngine.canonicalIdentifier(slider.variable)] { document.blocks[index].slider?.value = value }
         }
         if a["angleMode"] != nil { document.settings.angleMode = try a.string("angleMode") }
         var functions: [UserFunctionSource] = []
@@ -26,7 +29,7 @@ extension AutomationService {
             guard let array = input.arrayValue else { throw AutomationError.invalidArgument("plugins must be an array") }
             for plugin in array { functions += try plugin.decode(FunctionPluginManifest.self).validatedFunctions() }
         }
-        let names = Set(functions.map(\.name))
+        let names = Set(try functions.map { try MathEngine.validatedIdentifier($0.name) })
         guard names.count == functions.count else { throw AutomationError.invalidArgument("Duplicate supplied function definition") }
         document.blocks.removeAll { block in
             guard let definition = WorkspaceEvaluator.definition(block), definition.parameters != nil else { return false }
@@ -83,10 +86,27 @@ extension AutomationService {
     }
     func geometryOperation(_ a: [String: JSONValue]) throws -> JSONValue {
         let op = try a.string("op", default: "evaluate")
+        if op == "conicIntersections" {
+            guard let first = a["first"], let second = a["second"] else { throw AutomationError.invalidArgument("first and second must contain GeometryConic objects") }
+            return try .from(GeometryOperations.conicIntersections(first.decode(GeometryConic.self), second.decode(GeometryConic.self), tolerance: a.number("tolerance", default: 1e-10)))
+        }
         guard let value = a["geometry"] else { throw AutomationError.invalidArgument("geometry must contain a GeometryDocument") }
         var geometry = try value.decode(GeometryDocument.self)
         switch op {
         case "evaluate": return try .from(geometry.evaluate())
+        case "measure":
+            let scene = try geometry.evaluate(), id = try a.string("id")
+            guard let value = scene[id] else { throw GeometryError.missingObject(id) }
+            switch try a.string("measurement") {
+            case "area": return .number(try GeometryMeasurements.area(value))
+            case "length", "perimeter": return .number(try GeometryMeasurements.length(value))
+            default: throw AutomationError.invalidArgument("measurement must be area, length or perimeter")
+            }
+        case "intersections":
+            let scene = try geometry.evaluate(), firstID = try a.string("firstID"), secondID = try a.string("secondID")
+            guard let first = scene[firstID] else { throw GeometryError.missingObject(firstID) }
+            guard let second = scene[secondID] else { throw GeometryError.missingObject(secondID) }
+            return try .from(GeometryOperations.intersections(first, second))
         case "constraints": return try .from(geometry.solvingConstraints(maxIterations: a.integer("iterations", default: 100, range: 1...10000), tolerance: a.number("tolerance", default: 1e-8)))
         case "residuals": return try .from(geometry.constraintResiduals())
         case "move":

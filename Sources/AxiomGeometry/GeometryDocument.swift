@@ -358,7 +358,13 @@ public enum GeometryOperations {
             let bb = 2 * c[0] * p.x * d.x + c[1] * (p.x * d.y + p.y * d.x) + 2 * c[2] * p.y * d.y + c[3] * d.x + c[4] * d.y
             let cc = conic.value(at: p)
             candidates = try realQuadratic(aa, bb, cc).map { p + d * $0 }
-        default: throw GeometryError.unsupported("Intersection supports points, lines, segments, rays, circles, and line–conic pairs.")
+        case (.conic(let firstConic), .conic(let secondConic)):
+            return try conicIntersections(firstConic, secondConic, tolerance: tolerance).points
+        case (.circle(let circle), .conic(let conic)), (.conic(let conic), .circle(let circle)):
+            let center = circle.center
+            let circleConic = GeometryConic.quadratic(a: 1, b: 0, c: 1, d: -2 * center.x, e: -2 * center.y, f: center.x * center.x + center.y * center.y - circle.radius * circle.radius)
+            return try conicIntersections(circleConic, conic, tolerance: tolerance).points
+        default: throw GeometryError.unsupported("Intersection supports points, lines, segments, rays, circles, and conics.")
         }
         return candidates.filter { $0.isFinite && contains($0, in: first) && contains($0, in: second) }.sorted { $0.x == $1.x ? $0.y < $1.y : $0.x < $1.x }
     }

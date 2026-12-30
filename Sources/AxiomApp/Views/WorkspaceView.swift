@@ -22,6 +22,8 @@ struct WorkspaceView: View {
     @State private var importing = false
     @State private var timerBlockID: UUID?
     @State private var timerToken: UUID?
+    @State private var sliderBlockID: UUID?
+    @State private var sliderToken: UUID?
     @AppStorage("appearance") private var appearance = "system"
 
     private var workspace: WorkspaceDocument { document.workspace }
@@ -77,10 +79,12 @@ struct WorkspaceView: View {
         .task(id: document.workspace.revision) { await evaluate() }
         .task(id: evaluationToken) { await evaluate() }
         .task(id: timerToken) { await runActionTimer() }
+        .task(id: sliderToken) { await runSliderAnimation() }
         .onChange(of: document.transientChangeID) { _, token in
             if let timerToken, timerToken != token { stopActionTimer() }
+            if let sliderToken, sliderToken != token { stopSliderAnimation() }
         }
-        .onDisappear { stopActionTimer() }
+        .onDisappear { stopActionTimer(); stopSliderAnimation() }
         .onChange(of: workspace.blocks.map(\.id)) { _, ids in
             if let selectedID, !ids.contains(selectedID) { self.selectedID = ids.first }
         }
@@ -288,6 +292,8 @@ struct WorkspaceView: View {
                            showGraph: { presentation = $0; selectedID = block.id }, runAction: performAction,
                            timerRunning: timerBlockID == block.id && timerToken == document.transientChangeID,
                            toggleTimer: { toggleActionTimer(block.id) },
+                           sliderRunning: sliderBlockID == block.id && sliderToken == document.transientChangeID,
+                           toggleSliderAnimation: { toggleSliderAnimation(block.id) },
                            chooseImage: { chooseImage(for: block.id) }, showTools: { selectedID = block.id; toolsVisible = true },
                            duplicate: { duplicate(block.id) }, remove: { remove(block.id) })
     }
@@ -298,9 +304,17 @@ struct WorkspaceView: View {
 
     private func blockBinding(_ id: UUID) -> Binding<MathBlock> {
         Binding(get: { document.workspace.blocks.first { $0.id == id } ?? MathBlock(id: id) }, set: { replacement in
-            document.change("编辑\(replacement.kind.displayName)", undoManager: undoManager) { workspace in
-                if let index = workspace.blocks.firstIndex(where: { $0.id == id }) { workspace.blocks[index] = replacement }
-            }
+            var changed = document.workspace
+            guard let index = changed.blocks.firstIndex(where: { $0.id == id }) else { return }
+            let previous = changed.blocks[index]
+            changed.blocks[index] = replacement
+            do {
+                if replacement.enabled, let slider = replacement.slider,
+                   previous.slider?.value != slider.value || previous.slider?.variable != slider.variable || !previous.enabled {
+                    changed = try WorkspaceEvaluator.replacingVariable(slider.variable, value: slider.value, in: changed)
+                }
+                document.change("编辑\(replacement.kind.displayName)", undoManager: undoManager) { $0 = changed }
+            } catch { message = AxiomMessage(title: "滑块未更新", detail: error.localizedDescription) }
         })
     }
 
@@ -311,7 +325,12 @@ struct WorkspaceView: View {
     private func insertBlock(_ kind: BlockKind, inColumn column: Int) {
         let block = MathBlock(kind: kind, table: kind == .table ? TableData() : nil,
                               slider: kind == .slider ? SliderConfiguration() : nil, column: column)
-        document.change("插入\(kind.displayName)", undoManager: undoManager) { $0.blocks.append(block) }
+        var changed = workspace
+        changed.blocks.append(block)
+        do {
+            if let slider = block.slider { changed = try WorkspaceEvaluator.replacingVariable(slider.variable, value: slider.value, in: changed) }
+            document.change("插入\(kind.displayName)", undoManager: undoManager) { $0 = changed }
+        } catch { message = AxiomMessage(title: "内容块未插入", detail: error.localizedDescription); return }
         selectedID = block.id
         if kind == .plot2D { presentation = "2d" }
         else if kind == .plot3D { presentation = "3d" }
@@ -358,6 +377,7 @@ struct WorkspaceView: View {
     private func toggleActionTimer(_ id: UUID) {
         if timerBlockID == id { stopActionTimer(); return }
         stopActionTimer()
+        stopSliderAnimation()
         guard let block = workspace.blocks.first(where: { $0.id == id }), block.kind == .action,
               block.enabled, !block.source.isEmpty, let interval = block.timerInterval,
               interval.isFinite, (0.02...86_400).contains(interval) else { return }
@@ -394,6 +414,56 @@ struct WorkspaceView: View {
             do { try await Task.sleep(for: .seconds(interval)) } catch { break }
         }
         if timerToken == token { stopActionTimer() }
+    }
+
+    private func toggleSliderAnimation(_ id: UUID) {
+        if sliderBlockID == id { stopSliderAnimation(); return }
+        stopSliderAnimation()
+        stopActionTimer()
+        guard let block = workspace.blocks.first(where: { $0.id == id }), block.enabled,
+              let slider = block.slider, validAnimation(slider) else { return }
+        sliderBlockID = id
+        sliderToken = document.beginTransientChange("运行滑块动画", undoManager: undoManager)
+    }
+
+    private func stopSliderAnimation() {
+        if let sliderToken { document.endTransientChange(sliderToken) }
+        sliderToken = nil
+        sliderBlockID = nil
+    }
+
+    private func validAnimation(_ slider: SliderConfiguration) -> Bool {
+        [slider.minimum, slider.maximum, slider.value, slider.step, slider.period].allSatisfy(\.isFinite)
+        && slider.minimum < slider.maximum && (slider.maximum - slider.minimum).isFinite
+        && slider.step > 0 && slider.period > 0 && (slider.minimum...slider.maximum).contains(slider.value)
+    }
+
+    private func runSliderAnimation() async {
+        guard let token = sliderToken, let id = sliderBlockID,
+              let initial = workspace.blocks.first(where: { $0.id == id })?.slider, validAnimation(initial) else { return }
+        let clock = ContinuousClock()
+        let start = clock.now
+        while !Task.isCancelled && document.transientChangeID == token {
+            guard let block = workspace.blocks.first(where: { $0.id == id }), block.enabled,
+                  let slider = block.slider, validAnimation(slider) else { break }
+            let elapsed = start.duration(to: clock.now).components
+            let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
+            let span = slider.maximum - slider.minimum
+            let phase = ((initial.value - slider.minimum) / span + seconds / slider.period).truncatingRemainder(dividingBy: 1)
+            let value = slider.minimum + phase * span
+            let steps = ((value - slider.minimum) / slider.step).rounded()
+            let snapped = steps.isFinite ? min(slider.maximum, max(slider.minimum, slider.minimum + steps * slider.step)) : value
+            do {
+                let changed = try WorkspaceEvaluator.replacingVariable(slider.variable, value: snapped, in: workspace)
+                guard document.updateTransientChange(token, with: changed) else { return }
+            } catch {
+                stopSliderAnimation()
+                message = AxiomMessage(title: "动画已停止", detail: error.localizedDescription)
+                return
+            }
+            do { try await Task.sleep(for: .milliseconds(40)) } catch { break }
+        }
+        if sliderToken == token { stopSliderAnimation() }
     }
 
     private func evaluate() async {

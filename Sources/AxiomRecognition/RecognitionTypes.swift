@@ -1,0 +1,132 @@
+import Foundation
+
+public struct RecognitionPoint: Codable, Equatable, Sendable {
+    public var x: Double
+    public var y: Double
+    /// Seconds since this stroke began.
+    public var time: Double
+    public var force: Double?
+    public var azimuth: Double?
+    public var altitude: Double?
+    public init(x: Double, y: Double, time: Double = 0, force: Double? = nil, azimuth: Double? = nil, altitude: Double? = nil) {
+        self.x = x; self.y = y; self.time = time; self.force = force; self.azimuth = azimuth; self.altitude = altitude
+    }
+}
+
+public struct RecognitionStroke: Codable, Identifiable, Equatable, Sendable {
+    public var id: UUID
+    /// Encoded as seconds since the Unix epoch, independent of JSONEncoder date strategies.
+    public var createdAt: Date?
+    public var points: [RecognitionPoint]
+    public init(id: UUID = UUID(), createdAt: Date? = nil, points: [RecognitionPoint]) {
+        self.id = id; self.createdAt = createdAt; self.points = points
+    }
+
+    private enum CodingKeys: String, CodingKey { case id, createdAt, points }
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(UUID.self, forKey: .id)
+        createdAt = try values.decodeIfPresent(Double.self, forKey: .createdAt).map { Date(timeIntervalSince1970: $0) }
+        points = try values.decode([RecognitionPoint].self, forKey: .points)
+    }
+    public func encode(to encoder: any Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(id, forKey: .id)
+        try values.encodeIfPresent(createdAt?.timeIntervalSince1970, forKey: .createdAt)
+        try values.encode(points, forKey: .points)
+    }
+}
+
+/// A portable drawing, independent of PencilKit's archive format.
+public struct StrokeDrawing: Codable, Equatable, Sendable {
+    public var schemaVersion: Int
+    public var coordinateUnit: String
+    public var origin: String
+    public var strokes: [RecognitionStroke]
+    public init(schemaVersion: Int = 1, coordinateUnit: String = "points", origin: String = "topLeft", strokes: [RecognitionStroke] = []) {
+        self.schemaVersion = schemaVersion; self.coordinateUnit = coordinateUnit; self.origin = origin; self.strokes = strokes
+    }
+
+    public func validated() throws -> Self {
+        guard schemaVersion == 1 else { throw RecognitionError.invalidDrawing("Unsupported stroke schema version \(schemaVersion)") }
+        guard coordinateUnit == "points", origin == "topLeft" else { throw RecognitionError.invalidDrawing("Strokes use points with a topLeft origin") }
+        guard !strokes.isEmpty else { throw RecognitionError.invalidDrawing("The drawing has no strokes") }
+        guard strokes.count <= 10_000 else { throw RecognitionError.resourceLimit("A drawing may contain at most 10000 strokes") }
+        guard Set(strokes.map(\.id)).count == strokes.count else { throw RecognitionError.invalidDrawing("Stroke identifiers must be unique") }
+        var total = 0
+        for stroke in strokes {
+            if let createdAt = stroke.createdAt, !createdAt.timeIntervalSince1970.isFinite {
+                throw RecognitionError.invalidDrawing("Stroke creation dates must be finite")
+            }
+            guard !stroke.points.isEmpty else { throw RecognitionError.invalidDrawing("A stroke has no points") }
+            total += stroke.points.count
+            guard total <= 200_000 else { throw RecognitionError.resourceLimit("A drawing may contain at most 200000 sampled points") }
+            var previousTime = 0.0
+            for point in stroke.points {
+                guard [point.x, point.y, point.time].allSatisfy(\.isFinite),
+                      abs(point.x) <= 1e7, abs(point.y) <= 1e7, point.time >= previousTime else {
+                    throw RecognitionError.invalidDrawing("Point coordinates must be finite and within ±10000000 points; time must be nonnegative and nondecreasing")
+                }
+                for value in [point.force, point.azimuth, point.altitude].compactMap({ $0 }) {
+                    guard value.isFinite else { throw RecognitionError.invalidDrawing("Stylus measurements must be finite") }
+                }
+                if let force = point.force, !(0...20).contains(force) { throw RecognitionError.invalidDrawing("Stylus force must be 0...20") }
+                if let altitude = point.altitude, !(0...(Double.pi / 2)).contains(altitude) { throw RecognitionError.invalidDrawing("Stylus altitude must be 0...pi/2 radians") }
+                previousTime = point.time
+            }
+        }
+        return self
+    }
+}
+
+public struct RecognitionBounds: Codable, Equatable, Sendable {
+    public var x: Double
+    public var y: Double
+    public var width: Double
+    public var height: Double
+    public var unit: String
+    public var origin: String
+    public init(x: Double, y: Double, width: Double, height: Double, unit: String, origin: String) {
+        self.x = x; self.y = y; self.width = width; self.height = height; self.unit = unit; self.origin = origin
+    }
+}
+
+public struct RecognitionLine: Codable, Equatable, Sendable {
+    public var text: String
+    /// Nil when the operating-system API does not expose a confidence value.
+    public var confidence: Double?
+    public var bounds: RecognitionBounds?
+    public var alternatives: [String]
+    public init(text: String, confidence: Double? = nil, bounds: RecognitionBounds? = nil, alternatives: [String] = []) {
+        self.text = text; self.confidence = confidence; self.bounds = bounds; self.alternatives = alternatives
+    }
+}
+
+public struct RecognitionResult: Codable, Equatable, Sendable {
+    public var text: String
+    public var lines: [RecognitionLine]
+    public var source: String
+    public var engineVersion: String
+    public var languageHints: [String]
+    public var requiresCorrection: Bool
+    public var notes: [String]
+    public var sourceDrawing: StrokeDrawing?
+    public var imageByteCount: Int?
+    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil) {
+        self.text = text; self.lines = lines; self.source = source; self.engineVersion = engineVersion
+        self.languageHints = languageHints; self.requiresCorrection = requiresCorrection; self.notes = notes
+        self.sourceDrawing = sourceDrawing; self.imageByteCount = imageByteCount
+    }
+}
+
+public enum RecognitionError: Error, LocalizedError, Sendable {
+    case unsupportedPlatform, invalidImage, invalidDrawing(String), unsupportedLanguage(String), resourceLimit(String)
+    public var errorDescription: String? {
+        switch self {
+        case .unsupportedPlatform: return "Native offline recognition requires macOS 27."
+        case .invalidImage: return "The supplied data is not a readable image."
+        case .invalidDrawing(let message), .resourceLimit(let message): return message
+        case .unsupportedLanguage(let language): return "The installed recognition engine does not support language hint \(language)."
+        }
+    }
+}

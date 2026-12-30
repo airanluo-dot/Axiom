@@ -29,7 +29,8 @@ public struct SymbolicDerivation: Codable, Sendable, Equatable {
 extension MathEngine {
     /// Rule explanations come from the same symbolic engine as the result.
     /// No language model produces or verifies the mathematical steps.
-    public func explainDerivative(_ source: String, variable: String = "x") throws -> SymbolicDerivation {
+    public func explainDerivative(_ source: String, variable rawVariable: String = "x") throws -> SymbolicDerivation {
+        let variable = Self.canonicalIdentifier(rawVariable)
         let expression = try parse(source)
         var steps: [DerivationStep] = []
         func visit(_ expression: MathExpression, path: [Int]) throws {
