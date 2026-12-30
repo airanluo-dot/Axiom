@@ -12,6 +12,7 @@ import platform
 import random
 import shlex
 import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PREFIX = ROOT / ".native-math"
@@ -41,6 +42,7 @@ def main():
     library.axiom_bigint_sqrtrem.argtypes = [pointer, pointer_to_pointer, pointer_to_pointer]
     library.axiom_bigint_power.argtypes = [pointer, ctypes.c_uint32, size, pointer_to_pointer]
     library.axiom_decimal_elementary.argtypes = [ctypes.c_char_p, ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, ctypes.POINTER(size)]
+    library.axiom_decimal_interval.argtypes = [ctypes.c_char_p, ctypes.c_char_p, size, ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, pointer_to_pointer]
     library.axiom_polynomial_power.argtypes = [ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, ctypes.POINTER(size)]
     versions = {}
     for kind in ("bigint", "decimal", "polynomial"):
@@ -154,8 +156,45 @@ def main():
     result, length = pointer(1), size(1)
     assert library.axiom_polynomial_power(oversized, len(oversized), 64, ctypes.byref(result), ctypes.byref(length)) == 3
     assert result.value is None and length.value == 0
+    # Upstream URatPoly::pow requires p>=1. A separate process with a finite
+    # timeout proves that the C ABI's zero-power adapter does not hang.
+    zero_power_probe = '''
+import ctypes, sys
+lib=ctypes.CDLL(sys.argv[1]); p=ctypes.c_void_p; s=ctypes.c_size_t
+lib.axiom_polynomial_power.argtypes=[ctypes.c_char_p,s,ctypes.c_uint32,ctypes.POINTER(p),ctypes.POINTER(s)]
+lib.axiom_native_free.argtypes=[p]
+for value in [b"0", b"1", b"2", b"1;2;3"]:
+ out=p(); length=s()
+ assert lib.axiom_polynomial_power(value,len(value),0,ctypes.byref(out),ctypes.byref(length))==0
+ assert ctypes.string_at(out,length.value)==b"1"
+ lib.axiom_native_free(out)
+'''
+    subprocess.run([sys.executable, "-c", zero_power_probe, str(library_path)], check=True, timeout=5)
+    interval_checks = 0
+    for operation, lower, upper, expected_low, expected_high in (
+        (b"sin", b"10000000000000000000000000000000000000000", b"20000000000000000000000000000000000000000", None, 10**40),
+        (b"cos", b"-10000000000000000000000000000000000000000", b"10000000000000000000000000000000000000000", None, 10**40),
+        (b"cos", b"-40000000000000000000000000000000000000000", b"-20000000000000000000000000000000000000000", -10**40, None),
+        (b"cosh", b"-10000000000000000000000000000000000000000", b"10000000000000000000000000000000000000000", 10**40, None),
+    ):
+        low_result, high_result = pointer(), pointer()
+        status = library.axiom_decimal_interval(operation, lower, len(lower), upper, len(upper), 40, ctypes.byref(low_result), ctypes.byref(high_result))
+        assert status == 0
+        try:
+            low, high = int(ctypes.string_at(low_result)), int(ctypes.string_at(high_result))
+            assert low <= high
+            if expected_low is not None: assert low <= expected_low <= high
+            if expected_high is not None: assert low <= expected_high <= high
+        finally:
+            library.axiom_native_free(low_result); library.axiom_native_free(high_result)
+        interval_checks += 1
+    for operation, lower, upper, expected_status in ((b"sqrt", b"-1", b"1", 8), (b"sqrt", b"-2", b"-1", 2), (b"log", b"0", b"1", 8), (b"log", b"-1", b"0", 2)):
+        low_result, high_result = pointer(1), pointer(1)
+        assert library.axiom_decimal_interval(operation, lower, len(lower), upper, len(upper), 40, ctypes.byref(low_result), ctypes.byref(high_result)) == expected_status
+        assert low_result.value is None and high_result.value is None
+        interval_checks += 1
     receipt = {"system": platform.system(), "architecture": platform.machine(), "versions": versions,
-               "integerReferenceChecks": checks, "elementaryReferenceChecks": decimal_checks, "polynomialReferenceChecks": 2,
+               "integerReferenceChecks": checks, "elementaryReferenceChecks": decimal_checks, "polynomialReferenceChecks": 6, "intervalBoundaryChecks": interval_checks,
                "reference": "Python arbitrary-precision integers, math.gcd and Decimal at 300 significant digits; exact binomial coefficients",
                "bridgePath": str(library_path), "bridgeSHA256": hashlib.sha256(library_path.read_bytes()).hexdigest(), "result": "passed"}
     (OUTPUT / "IndependentReferenceResults.json").write_text(json.dumps(receipt, indent=2) + "\n")

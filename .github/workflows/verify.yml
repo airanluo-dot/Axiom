@@ -38,7 +38,9 @@ jobs:
           mkdir -p artifacts
           swift test --parallel --xunit-output artifacts/portable-tests.xml
       - name: Exercise actual CLI and MCP binaries
-        run: python3 script/test_interfaces.py
+        run: |
+          python3 script/test_interfaces.py
+          python3 script/test_precision_reference.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
@@ -46,6 +48,7 @@ jobs:
           path: |
             artifacts/portable-tests.xml
             artifacts/native-math/IndependentReferenceResults.json
+            artifacts/precision/BoundaryReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
@@ -81,7 +84,9 @@ jobs:
           swift test --parallel --xunit-output artifacts/native-tests.xml
       - name: CLI and MCP interoperability
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
-        run: python3 script/test_interfaces.py
+        run: |
+          python3 script/test_interfaces.py
+          python3 script/test_precision_reference.py
       - name: Build actual Apple Silicon distribution
         id: distribution
         # Continue collecting real build evidence when an OS integration test
@@ -103,6 +108,7 @@ jobs:
             artifacts/native-tests.xml
             artifacts/recognition/
             artifacts/rendering/
+            artifacts/precision/BoundaryReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/

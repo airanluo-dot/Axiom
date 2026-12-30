@@ -47,6 +47,17 @@ AxiomNativeStatus axiom_polynomial_power(const char *coefficients, size_t length
         }
         while (values.size() > 1 && values.back() == 0) values.pop_back();
         if ((values.size() - 1) * exponent > 64) return AXIOM_NATIVE_RESOURCE_LIMIT;
+        // SymEngine's URatPoly pow helper is not defined for exponent zero.
+        // Polynomial-ring exponentiation has unit result here, including the
+        // zero polynomial. User-expression 0^0 remains rejected by Axiom's
+        // original domain checks before it reaches this internal operation.
+        if (exponent == 0) {
+            auto *buffer = static_cast<char *>(std::malloc(2));
+            if (!buffer) return AXIOM_NATIVE_ALLOCATION_FAILURE;
+            buffer[0] = '1'; buffer[1] = '\0';
+            *output = buffer; *output_length = 1;
+            return AXIOM_NATIVE_SUCCESS;
+        }
         if (exponent != 0) {
             // The highest and lowest nonzero coefficients of a power are exact
             // powers of those endpoints. Their reduced numerator/denominator

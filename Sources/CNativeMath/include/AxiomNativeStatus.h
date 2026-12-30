@@ -19,7 +19,8 @@ typedef enum AxiomNativeStatus {
     AXIOM_NATIVE_NON_CONVERGENCE = 4,
     AXIOM_NATIVE_ALLOCATION_FAILURE = 5,
     AXIOM_NATIVE_INTERNAL_FAILURE = 6,
-    AXIOM_NATIVE_UNSUPPORTED = 7
+    AXIOM_NATIVE_UNSUPPORTED = 7,
+    AXIOM_NATIVE_INDETERMINATE = 8
 } AxiomNativeStatus;
 
 /* Frees only buffers explicitly documented as owned Axiom native outputs.

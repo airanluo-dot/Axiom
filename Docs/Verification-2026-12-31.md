@@ -1,8 +1,44 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
-## Scope and source
+## Build 42 current validation
 
-The current implementation checkpoint is Build 41 of unreleased
+Source: the Build 42 checkpoint on the existing `main`, parent
+`be2a8e079dba32c441f6a235ea78ac23cfa5be9f`. Resolve the exact implementation
+commit using `git log -1 --format=%H -- Sources`. No release was published.
+
+| Check | Actual result |
+| --- | --- |
+| Full shared Swift suite | 631 XCTest cases, 0 failures/errors; 49 Swift Testing cases passed |
+| Actual CLI and MCP | Original transport, document, domain and capability checks passed |
+| Independent precision transport | 40/40 CLI and 40/40 MCP cases passed, with full decimal/error-code equality |
+| Native ABI checks | 629 integer, 15 elementary, 6 polynomial, 8 interval checks passed |
+| Additional independent interval/polynomial review | 31 interval cases; 8 polynomials with 190 coefficients; 4 zero-exponent calls passed |
+| Native macOS 27 / physical use | Pending; Linux results do not establish this |
+
+The precision repair uses outward-rounded real intervals, resolves predicates
+before branches and requires both bounds to round to the same requested decimal.
+Exact rational and supported elementary/π origins preserve genuine boundaries.
+Actual CLI/MCP results and the source/fixture fingerprints are retained in
+`Evidence/HighPrecision-Build42-ReferenceResults.json`. Detailed independent native
+results and reproduction are in `Evidence/NativeArithmeticIndependentReview.json`.
+The fixed reference fixture is `ValidationCases/HighPrecisionCancellation.json`.
+
+The first full run detected one misleading generic note mentioning binary64 even
+when exact source definitions were used. The text was corrected; the original
+source-provenance assertion remains and the subsequent complete suite passed.
+The SymEngine 0.16.1 polynomial exponent-zero loop was independently reproduced
+with a subprocess timeout, then repaired in the adapter after input validation.
+Actual zero-polynomial and nonzero-polynomial cases now return the unit polynomial
+promptly; the expression evaluator still rejects undefined `0^0`.
+
+The original Build 41 failures and their actual responses remain below and in
+`Evidence/HighPrecision-Build41-Counterexamples.json`, preserving the full audit
+trail. All 358 requirements remain mandatory; this is selected mathematical and
+integration verification, not complete product acceptance.
+
+## Build 41 historical checkpoint
+
+The preceding implementation checkpoint was Build 41 of unreleased
 `0.1.0-beta.1`, on the existing `main` history. Its implementation commit is
 `51a4b30bfd8ae28340aba49ecb0d801c6aaef297`, with parent
 `b19d07e694f0f09d7d312a28446509ea024a1623` (Build 40). Resolve the exact
@@ -38,9 +74,9 @@ calculation path.
 
 The same 624 XCTest + 49 Swift Testing cases and executable checks also passed
 in [Build 41 portable CI](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412),
-job `163521055677`. Native job `163524624586` is queued, not yet passed.
+job `163521055677`. Native job `163524624586` has started; its completed result is still pending.
 
-## Open correctness defect found after the suite
+## Build 41 defect, fixed by the Build 42 interval checkpoint
 
 Independent review and a second actual CLI reproduction found a gap in the
 existing adaptive fixed-point evaluator. At 20 requested decimal places:
@@ -54,10 +90,9 @@ if(1-cos(1e-100)=0,1,2)       -> 1.00000000000000000000 (incorrect)
 For the exact positive input `1e-100`, `cos(x) < 1`; the conditional must choose
 2. The first expression reported agreement at 191 working decimal places, but
 the difference is of order `1e-200`. Agreement of two insufficient-precision
-runs cannot certify zero or a branch predicate. This is a release-blocking
-correctness issue, not a reason to loosen the tests. Fix cancellation-aware
-precision requirements or bounded/uncertain predicate evaluation, then add the
-reproductions and exact-zero controls before accepting this capability. The expanded independent fixture contains
+runs cannot certify zero or a branch predicate. This was a release-blocking
+correctness issue. The Build 42 interval implementation and preserved reference
+fixtures above fix the recorded failures without loosening their expected values. The expanded independent fixture contains
 40 cases; actual CLI and MCP each passed 16 and failed 24 on Build 41. Raw
 results and precise version/source identity are in
 `Evidence/HighPrecision-Build41-Counterexamples.json`; the fixed expected values

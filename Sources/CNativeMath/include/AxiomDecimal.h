@@ -20,6 +20,16 @@ AxiomNativeStatus axiom_decimal_elementary(const char *operation,
                                             uint32_t places, char **output,
                                             size_t *output_length)
     AXIOM_NATIVE_NOEXCEPT;
+/* Outward-rounded enclosure for a real input interval. Endpoints and outputs
+ * use the same decimal fixed-point scale. An interval straddling a domain
+ * boundary returns INDETERMINATE; an entirely invalid interval returns DOMAIN.
+ * sin/cos use a global derivative bound, including interior extrema. */
+AxiomNativeStatus axiom_decimal_interval(const char *operation,
+                                         const char *lower, size_t lower_length,
+                                         const char *upper, size_t upper_length,
+                                         uint32_t places, char **output_lower,
+                                         char **output_upper)
+    AXIOM_NATIVE_NOEXCEPT;
 #ifdef __cplusplus
 }
 #endif

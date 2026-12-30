@@ -3,13 +3,16 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **41**, exclusively sourced from
+- Existing branch: `main`; numeric build: **42**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Latest implementation commit: `51a4b30bfd8ae28340aba49ecb0d801c6aaef297`
-  (Build 41); [CI 52825307412](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412).
-  Its portable job `163521055677` passed; native job `163524624586` is queued.
-  Prior Build 40 is `b19d07e694f0f09d7d312a28446509ea024a1623`.
+- Current implementation: **Build 42**, the source checkpoint containing this
+  record. Resolve its exact commit with `git log -1 --format=%H -- Sources`.
+  Parent checkpoint: `be2a8e079dba32c441f6a235ea78ac23cfa5be9f`; preceding
+  implementation: `51a4b30bfd8ae28340aba49ecb0d801c6aaef297` (Build 41).
+  [Build 41 CI 52825307412](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412):
+  portable job `163521055677` passed; native job `163524624586` has started.
+  Build 42 CI must be recorded after this source is pushed.
 - The implementation checkpoint containing this file adds the native dependency
   integration and repairs below. Resolve current source with
   `git log -1 --format='%H %s'` and the latest implementation revision with
@@ -45,32 +48,54 @@ New implementation:
 6. Geometry sampling compiler fix and typed-value regression; corrected geometry
    and MCP fixtures retain strong original assertions and add transport checks.
 
-Actual local tests: **624 XCTest + 49 Swift Testing cases passed** on Linux
+Build 42 adds propagated real intervals for high precision and an explicit
+validated zero-exponent identity before SymEngine polynomial powers. See the
+correctness checkpoint below.
+
+Actual local tests: **631 XCTest + 49 Swift Testing cases passed** on Linux
 Swift 6.2. Actual CLI/MCP transport passed. Independent ABI references: **629
-integer, 15 MPFR, 2 SymEngine checks passed**. GMP upstream: **177 pass / 1 skip**;
+integer, 15 MPFR, 6 SymEngine and 8 interval checks passed**. GMP upstream: **177 pass / 1 skip**;
 MPFR: **198 pass**. SymEngine full upstream tests were not run. SwiftMath's **39
 fixed files** passed hashes and mapped upstream byte comparisons.
 
-These results do not cover every possible expression. An independent numerical
-counterexample below was discovered after that suite. The detailed record is
+These results do not cover every possible expression. The independent numerical
+counterexamples below were discovered after the earlier Build 41 suite and are
+now preserved as Build 42 regressions. The detailed record is
 `Verification-2026-12-31.md`; source-selection details are `NativeMathLibraries.md`
 and `FormulaTechnology.md`.
 
-## First next task: high-precision cancellation correctness
+## Build 42 correctness checkpoint
 
-The actual CLI currently returns the wrong branch for
-`if(1-cos(1e-100)=0,1,2)` at 20 digits (1 instead of 2), and reports division by
-zero for `1/(1-cos(1e-100))`. The adaptive fixed-point layer can mistake a rounded
-zero for an exact zero when two insufficient-precision passes agree. This is an
-**open release blocker**. Preserve its reproduction and exact-zero controls;
-implement appropriate precision escalation/uncertainty, rather than lowering
-assertions or rewriting just this one expression. Two independent agents/root
-have reproduced it. `ValidationCases/HighPrecisionCancellation.json` now records
-40 independent analytic/900-digit reference cases. Actual Build 41 CLI and MCP
-each passed 16 and failed 24; full before-fix results are retained in
-`Evidence/HighPrecision-Build41-Counterexamples.json`. The interval-propagation
-repair is in development and must pass these cases before this blocker closes. The mature MPFR primitive is actually invoked; the issue is
-how the enclosing evaluator propagates precision and predicates.
+Build 41 compared two fixed-point approximations, which could agree on a rounded
+zero before resolving catastrophic cancellation. Its actual CLI and MCP each
+failed 24 of 40 independent reference cases. Original failures remain in
+`Evidence/HighPrecision-Build41-Counterexamples.json`.
+
+The shared high-precision interpreter now propagates outward-rounded GMP rational
+bounds and MPFR elementary bounds. It resolves comparisons, integral predicates
+and domains before selecting branches; it increases working precision when a
+bound remains ambiguous. It only returns a decimal when both bounds round to the
+same requested value. Exact rational/elementary/π provenance retains genuine
+zeros, known poles and identities; original definitions and lexical function
+scope remain. Unresolved cases at the documented work limit return an explicit
+non-convergence error.
+
+The same **40 cases passed through both actual CLI and MCP**, including amplified
+small values, cancellation, poles, rounding boundaries, lazy conditionals and
+real-domain failures. `Evidence/HighPrecision-Build42-ReferenceResults.json`
+records source fingerprint, fixture hash, actual version and every response.
+`ValidationCases/HighPrecisionCancellation.json` retains full expected decimals
+and analytic/reference provenance. CI runs this same transport check.
+
+Independent native review additionally checked 31 interval values/statuses and
+190 polynomial coefficients. Four zero-exponent subprocess checks prevent the
+SymEngine 0.16.1 upstream `pow_upoly(..., 0)` nonterminating loop from recurring.
+The adapter validates input before returning the constant polynomial one; user
+expression `0^0` retains its separate domain error. Reproduction and full results
+are in `Evidence/NativeArithmeticIndependentReview.json`.
+
+These fixes close the recorded counterexamples, not the entire mathematical or
+native acceptance scope. SCI-007 therefore remains partial and acceptance pending.
 
 ## Native/remaining blockers
 
@@ -106,6 +131,7 @@ python3 script/check_repository.py
 python3 script/test_native_math.py
 swift test --jobs 2 --parallel --xunit-output artifacts/tests.xml
 python3 script/test_interfaces.py
+python3 script/test_precision_reference.py
 ```
 
 `build_native_math.py` accepts `--source-cache PATH` for already obtained locked

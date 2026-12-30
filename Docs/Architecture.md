@@ -35,9 +35,15 @@ elementary functions used by the existing decimal evaluator; SymEngine supplies
 exact rational polynomial powers. These libraries are actually linked and their
 running versions are available in `capabilities.nativeMath`. They do not replace
 the parser, lexical function scopes, domain restrictions or extraneous-root checks.
-High precision resolves original source definitions under a decimal
-context and increases working precision until independent recomputation stabilizes
-the requested output. Stability is not a certified interval bound.
+High precision resolves original source definitions using outward-rounded real
+intervals. GMP preserves rational bounds; MPFR supplies directed elementary
+function bounds. Working precision increases until both endpoints round to the
+same requested decimal result and every executed comparison/domain decision is
+resolved. Agreement between two approximate calculations is insufficient. Exact
+rational and supported elementary/\(\pi\) provenance preserve known boundaries;
+unresolved enclosures at the work limit produce `non_convergence`, not a guessed
+branch, zero or domain error. This controls rounding for the represented input;
+it does not add information to measured or previously rounded input data.
 
 Native sources, versions, hashes and license choices are locked in
 `ThirdParty/native-math.lock.json`; build and installed-library receipts record

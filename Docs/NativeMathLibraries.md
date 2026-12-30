@@ -9,7 +9,7 @@ mark the complete product or a physical Mac acceptance as finished.
 | Library | Locked version / license | Actual Axiom use | What remains outside it |
 |---|---|---|---|
 | GMP | 6.3.0; selected LGPL-3.0-or-later alternative | `BigInteger` immutable C handles call `mpz_add/sub/mul/tdiv_qr/gcd/pow_ui/sqrtrem`; exact rational normalization and arithmetic use these native integers | Axiom's public rational representation, decimal serialization, user-language semantics and resource diagnostics stay compatible |
-| MPFR | 4.2.2; LGPL-3.0-or-later | Existing high-precision expression evaluation calls `mpfr_sqrt/exp/log/atan/sin/cos/const_pi` with explicit precision; hand-written elementary-function series were removed | Domain checking, lexical user-function scope, original definition sources, decimal tie-away rounding, adaptive precision and result metadata stay in Axiom |
+| MPFR | 4.2.2; LGPL-3.0-or-later | High-precision expression evaluation calls `mpfr_sqrt/exp/log/atan/asin/acos/sin/cos/sinh/cosh/tanh/const_pi` with explicit per-value precision and directed rounding; hand-written elementary-function series were removed | Outward interval arithmetic, exact provenance, domain checking, lexical user-function scope, original definition sources, decimal tie-away rounding and adaptive precision stay in Axiom |
 | SymEngine | 0.16.1; MIT plus upstream BSD notices | `Polynomial.power` passes typed scalar rational coefficients to `URatPoly::from_vec` and `pow_upoly`, then returns exact normalized coefficients | Axiom's original expression parser, function binding, equation classifications, denominator restrictions and extraneous-root checks remain authoritative |
 | Apple Accelerate / LAPACK | macOS system framework selected by the actual SDK | Existing `DGEEV` general eigenpairs and `DGESVD` SVD/pseudoinverse integration is retained | Portable Linux paths deliberately have narrower capabilities; a Linux test is not a LAPACK-on-macOS verification |
 
@@ -31,21 +31,75 @@ CLI, MCP and App Intents use exactly the same arithmetic path.
 
 MPFR correctly rounds its individual binary operations at a chosen precision.
 That fact alone does not certify the accumulated error of an entire expression.
-Axiom retains its independent recomputation at increasing working precision and
-states that the result is a numerical stability check, **not an interval proof**.
-Binary64-origin constants retain their precision-warning notes. MPFR calls use
-per-value precision and a thread-safe build; no global precision, exponent range
-or allocation callbacks are changed.
+The high-precision scalar evaluator now propagates outward enclosures through
+the expression, retaining exact rational values and selected proven identities.
+A result is returned only when exact arithmetic determines its decimal value or
+both enclosure endpoints round to the same requested decimal string. Overlap
+with a comparison, rounding or domain boundary requests more working precision;
+an unresolved result at the budget is `non_convergence`, never a guessed equality.
+Binary64-origin constants retain their dedicated precision-warning notes. This
+certifies rounding for the represented input, not extra measurement precision.
+MPFR calls use per-value precision and a thread-safe build; no global precision,
+exponent range or allocation callbacks are changed.
 
 GMP values are immutable after creation. Swift ARC owns each C handle, and every
 operation returns a fresh handle. Cancellation is cooperative at the entry/exit
 of bounded native operations; a running GMP/MPFR call is not claimed to be
 interruptible. SymEngine expansion checks input work and endpoint-power lower
-bounds before allocating the power result. Division truncates toward zero, with remainder
-sign matching the dividend. Decimal-to-Double conversion retains the Swift
+bounds before allocating the power result. The bridge handles exponent zero
+directly as the polynomial-ring constant one: SymEngine 0.16.1's internal
+`Wrapper::pow` requires a positive exponent and otherwise fails to terminate.
+This internal convention does not remove the user-expression `0^0` domain error.
+GMP integer division truncates toward zero, with remainder sign matching the
+dividend; interval division explicitly adjusts to floor and ceiling as needed.
+Decimal-to-Double conversion retains the Swift
 standard library's rounding rather than substituting GMP's truncating conversion.
 `Int64.min`, leading signs, negative zero, invalid input, concurrent reads and
 large exact values are explicitly checked.
+
+### Precision repair and limits
+
+Independent actual-CLI review of the first MPFR integration exposed an inherited
+failure in the previous stability-based evaluator. For example,
+`if(1-cos(1e-100)=0,1,2)` returned the wrong branch, and a reciprocal could report
+division by zero because two insufficient-precision evaluations agreed after
+cancellation. The following repair changes the error model across expressions;
+it is not a rewrite of just those example formulas.
+
+- Decimal endpoints are scaled GMP integers. Addition and subtraction propagate
+  bounds; multiplication and division include all four endpoint combinations,
+  using outward floor/ceiling. A divisor enclosure containing zero is unresolved
+  unless exact provenance decides the case.
+- Native elementary input conversion, function evaluation and conversion back
+  to decimal endpoints all use explicit `MPFR_RNDD` / `MPFR_RNDU`. Monotone
+  functions use the appropriate endpoints. `cosh` includes its interior minimum
+  at zero. `sin` and `cos` use their global Lipschitz bound of one around a
+  directed center evaluation, so the enclosure includes internal extrema and
+  multiple periods rather than relying only on endpoint values.
+- Exact rational values, rational multiples of pi, identical deterministic
+  elementary functions at exact inputs and supported square-root identities
+  retain mathematical provenance. Source domains are evaluated before common
+  expressions cancel. Known true poles remain errors; an interval that merely
+  includes a pole requests more precision. Lazy branches and user-function
+  lexical scope are preserved.
+- Integral exponents, factorial, Boolean comparisons and floor/ceil/trunc/round
+  require a proven decision. Inverse trigonometric and hyperbolic functions call
+  MPFR directly, retaining bounds at singular or nearly flat derivatives.
+- Requested output remains 1–256 fractional places. Working precision grows
+  adaptively up to 12000 places, with existing work, nesting and magnitude
+  budgets. Dependency overestimation can leave a mathematically exact identity
+  unresolved when it is not among the implemented proven identities. The
+  evaluator reports that limitation rather than calling overlapping estimates
+  equal. It is not a complete symbolic decision procedure or a complex-ball
+  implementation.
+
+The permanent reference fixture is
+[`ValidationCases/HighPrecisionCancellation.json`](ValidationCases/HighPrecisionCancellation.json).
+Its 40 cases cover branches, domains, integer decisions, powers, amplified
+cancellation, true/near poles and exact/lazy controls. Analytic inequalities and
+stable identities determine the branch/domain expectations; numeric constants
+were independently computed with mpmath 1.3.0 at 900 significant digits. Python
+and mpmath are verification tools only and are absent from the engine runtime.
 
 ## Evaluated additional libraries
 
@@ -53,9 +107,10 @@ FLINT's current documented 3.6 release and its integrated Arb components provide
 exact polynomial/matrix algorithms and real/complex ball arithmetic. Arb was
 merged into FLINT 3 rather than remaining an independently maintained current
 dependency. FLINT is LGPL-3.0-or-later. These are candidates for a subsequent
-internal implementation step within the same first-Beta scope: certified
-enclosures and broader exact polynomial algorithms require a result model that
-retains their error bounds and independent validation. FLINT/Arb are **not
+internal implementation step within the same first-Beta scope: complex ball
+arithmetic and broader exact polynomial algorithms require result models that
+retain their bounds and independent validation. The implemented real scalar
+MPFR enclosures do not imply integration of FLINT/Arb. They are **not
 currently linked**, and no existing coverage row should claim otherwise.
 
 SymEngine is not assumed to be a drop-in implementation of all requested
@@ -87,6 +142,7 @@ python3 script/build_native_math.py --check
 python3 script/test_native_math.py
 swift test --jobs 2
 python3 script/test_interfaces.py
+python3 script/test_precision_reference.py
 ```
 
 The script downloads only the locked archives, verifies SHA256 before extraction,
@@ -113,8 +169,10 @@ library replacement and corresponding-source instructions.
 
 ## Actual verification in this continuation
 
-The first dependency/bridge run used Linux x86_64, GCC 12.2 and Swift 6.2. Its
-evidence is under `artifacts/native-math/`, with build logs under
+The dependency receipt records Linux x86_64 and the actual compilers
+`cc (Debian 14.2.0-19) 14.2.0` / `c++ (Debian 14.2.0-19) 14.2.0`; the shared
+Swift test run used Swift 6.2. Evidence is under `artifacts/native-math/` and
+`artifacts/continuation/`, with dependency build logs under
 `.native-math/logs/`. These files are generated evidence and are not source.
 
 | Check | Observed result |
@@ -124,14 +182,26 @@ evidence is under `artifacts/native-math/`, with build logs under
 | SymEngine native build | Completed with GMP/MPFR from `.native-math`; upstream suite not run |
 | Real C ABI integer checks | 629 passed, using independent Python integer/GCD arithmetic and concurrent immutable-handle reads |
 | Real C ABI elementary checks | 15 passed, including independent 300-digit Python Decimal references and rejection of invalid domains/unsupported operations |
-| Real C ABI polynomial checks | 2 passed: exact cubic coefficients `(1/2+x/3)^3 = 1/8+x/4+x²/6+x³/27`, and oversized endpoint-power rejection before expansion |
-| Swift integration and existing domain/precision suites | The integrating thread compiled the complete package and ran the suites; high-precision/domain regressions passed. A newly added factor fixture exceeded the pre-existing polynomial-only contract and was corrected to a genuine zero-power domain hole; its final result is recorded in the continuation evidence. |
+| Real C ABI polynomial checks | 6 passed: exact cubic coefficients `(1/2+x/3)^3 = 1/8+x/4+x²/6+x³/27`, oversized endpoint-power rejection, and four zero-exponent inputs in a separate process with a five-second timeout |
+| Real C ABI interval regression checks | 8 passed, covering enclosure values, domain/indeterminate status, and cleared outputs on error |
+| Additional independent native interval review | 31 passed: 23 range-enclosure checks against 900-digit mpmath plus complete monotonic/trigonometric critical-point ranges, and 8 status/output checks; includes internal extrema, inverse-function boundaries and very small positive outputs |
+| Additional independent polynomial review | 8 positive-exponent coefficient sets matched Python `Fraction` convolution; four zero-exponent inputs returned immediately after the bridge fix |
+| Swift integration and domain/precision suites | Build 42 working tree: 631 XCTest cases and 49 Swift Testing cases passed. This includes 7 grouped regression methods consuming all 40 independent precision fixtures; exact-definition input notes and original domain restrictions remain checked |
+| Actual CLI / MCP | Shared interface tests passed; each protocol passed all 40 precision fixtures. The result records the source fingerprint and fixture hash so uncommitted work is not attributed to an earlier commit |
 | Apple Silicon build, relocation/signing and physical UI performance | Must be recorded by native CI and actual Mac acceptance; no Linux equivalence claimed |
 
 An early local Swift attempt exhausted the temporary filesystem; it was stopped,
 and the integrating thread runs the shared build on the workspace filesystem.
 That environmental failure is not recorded as a passing Swift test. No Mac
 latency or speedup is claimed from the portable bridge tests.
+
+`artifacts/native-math/IndependentReferenceResults.json` records actual bridge
+versions, its path and hash, and the check counts. The independent review files
+`independent-interval-review.json` and `independent-polynomial-review.json` under
+`artifacts/continuation/` preserve actual inputs, returned bounds and reference
+results. The latter retains the original zero-exponent timeout as well as the
+successful repair. The continuation document and CI artifacts carry the final
+commit/build association; generated local evidence alone is not release approval.
 
 ## Primary sources reviewed
 

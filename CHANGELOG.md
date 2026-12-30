@@ -16,8 +16,12 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   formula display; retained Axiom domains, editor semantics and shared adapters.
 - Connected persisted 3D camera gestures, typed graph actions and an explicit
   coordinate-variable definition control. Added durable continuation/evidence.
-- Native/physical acceptance and a discovered high-precision cancellation defect
-  still block this unreleased target; see the current development record.
+- Replaced high-precision convergence-by-agreement with propagated real interval
+  bounds; preserved exact boundary/domain semantics and corrected all 40 recorded
+  independent precision cases through CLI and MCP. Prevented an upstream
+  SymEngine zero-exponent loop at the validated native adapter boundary.
+- Native/physical acceptance and the remaining full-scope requirements still
+  block this unreleased target; see the current development record.
 
 This is a development record. Full requirement coverage and Mac acceptance remain
 mandatory for this same first Beta. Later Beta notes compare with the previous

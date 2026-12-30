@@ -12,7 +12,7 @@ def source_fingerprint():
     digest = hashlib.sha256()
     files = [ROOT/'Package.swift', ROOT/'Package.resolved']
     for directory in ['Sources', 'Tests', 'Axiom.xcodeproj', 'script', 'Schema',
-                      'ThirdParty', 'Vendor', '.github/workflows']:
+                      'ThirdParty', 'Vendor', '.github/workflows', 'Docs/ValidationCases']:
         files.extend(file for file in (ROOT/directory).rglob('*') if file.is_file() and '__pycache__' not in file.parts)
     files = sorted(files)
     for file in files:

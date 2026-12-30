@@ -1,0 +1,1105 @@
+{
+  "sourceCommit": "be2a8e079dba32c441f6a235ea78ac23cfa5be9f",
+  "sourceFingerprint": "7412a89b029df0e86ce2b69bc90de535ee83021581b5544d0289dd89e35b2155",
+  "worktreeChanges": [
+    " M .github/workflows/release.yml",
+    " M .github/workflows/verify.yml",
+    " M CHANGELOG.md",
+    " M Docs/Architecture.md",
+    " M Docs/Coverage.json",
+    " M Docs/DevelopmentProgress.md",
+    " M Docs/NativeMathLibraries.md",
+    " M Docs/Verification-2026-12-31.md",
+    " M Sources/AxiomMath/HighPrecision.swift",
+    " M Sources/AxiomVersion/Resources/Version.json",
+    " M Sources/CNativeMath/Decimal.cpp",
+    " M Sources/CNativeMath/Polynomial.cpp",
+    " M Sources/CNativeMath/include/AxiomDecimal.h",
+    " M Sources/CNativeMath/include/AxiomNativeStatus.h",
+    " M script/release_gate.py",
+    " M script/test_interfaces.py",
+    " M script/test_native_math.py",
+    "?? Docs/Evidence/NativeArithmeticIndependentReview.json",
+    "?? Sources/AxiomMath/DecimalInterval.swift",
+    "?? Tests/AxiomMathTests/HighPrecisionBoundaryRegressionTests.swift",
+    "?? script/review_native_math_boundaries.py",
+    "?? script/test_precision_reference.py"
+  ],
+  "version": {
+    "build": "42",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "fixture": "Docs/ValidationCases/HighPrecisionCancellation.json",
+  "fixtureSHA256": "2c5887ea4b43b7ec56d5b595135459a9df7158796c30976d6590737ca52709c5",
+  "caseCount": 40,
+  "cliPassed": 40,
+  "mcpPassed": 40,
+  "failedCases": [],
+  "results": [
+    {
+      "id": "cosine-nonzero-branch",
+      "expression": "if(1-cos(1e-100)=0,1,2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "cosine-positive-branch",
+      "expression": "if(1-cos(1e-100)>0,2,1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "absolute-nonzero",
+      "expression": "if(abs(1-cos(1e-100))=0,1,2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "exponential-cancellation",
+      "expression": "if(exp(1e-100)-1-1e-100=0,1,2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "sine-cubic-cancellation",
+      "expression": "if(sin(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "atan-cubic-cancellation",
+      "expression": "if(atan(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "negative-radicand",
+      "expression": "sqrt(cos(1e-100)-1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Invalid real domain for high-precision sqrt"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "Invalid real domain for high-precision sqrt"
+        }
+      }
+    },
+    {
+      "id": "outside-asin-domain",
+      "expression": "asin(1+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Invalid real domain for high-precision asin"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "Invalid real domain for high-precision asin"
+        }
+      }
+    },
+    {
+      "id": "round-near-half",
+      "expression": "round(0.5+(sin(1e-100)-1e-100))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "floor-near-integer",
+      "expression": "floor(1+(sin(1e-100)-1e-100))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "ceil-near-integer",
+      "expression": "ceil(1+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "trunc-near-integer",
+      "expression": "trunc(-1+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "noninteger-factorial",
+      "expression": "(1+(1-cos(1e-100)))!",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "The decimal value is not an integer"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "The decimal value is not an integer"
+        }
+      }
+    },
+    {
+      "id": "noninteger-negative-base",
+      "expression": "(-1)^(2+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "The decimal value is not an integer"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "The decimal value is not an integer"
+        }
+      }
+    },
+    {
+      "id": "nonzero-base-zero-exponent",
+      "expression": "(1-cos(1e-100))^0",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "reciprocal-cancellation",
+      "expression": "1/(1-cos(1e-100))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.16666666666666666667",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 612
+        }
+      },
+      "mcpStructured": {
+        "decimal": "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.16666666666666666667",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 612
+      }
+    },
+    {
+      "id": "true-exact-cancellation",
+      "expression": "if(sqrt(2)-sqrt(2)=0,1,2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 52
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 52
+      }
+    },
+    {
+      "id": "domain-before-cancellation",
+      "expression": "sqrt(-1)-sqrt(-1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "High-precision real square root requires a nonnegative argument"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "High-precision real square root requires a nonnegative argument"
+        }
+      }
+    },
+    {
+      "id": "lazy-valid-branch",
+      "expression": "if(0=0,1,1/0)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 52
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 52
+      }
+    },
+    {
+      "id": "tan-right-near-pole",
+      "expression": "tan(pi/2+1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "tan-left-near-pole",
+      "expression": "tan(pi/2-1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "sec-right-near-pole",
+      "expression": "sec(pi/2+1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "csc-small-nonzero",
+      "expression": "csc(1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "cot-small-nonzero",
+      "expression": "cot(1e-100)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "tan-near-pole-cancellation",
+      "expression": "tan(pi/2+(1-cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.16666666666666666667",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 612
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.16666666666666666667",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 612
+      }
+    },
+    {
+      "id": "cubic-reciprocal",
+      "expression": "1/(1e-100-sin(1e-100))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "6000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 1224
+        }
+      },
+      "mcpStructured": {
+        "decimal": "6000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 1224
+      }
+    },
+    {
+      "id": "ln-small-positive",
+      "expression": "ln(1-cos(1e-100))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-461.21016577936908211302",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-461.21016577936908211302",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "tanh-cubic-inequality",
+      "expression": "if(tanh(1e-100)<1e-100,2,1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "tan-exact-pole",
+      "expression": "tan(pi/2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole"
+        }
+      }
+    },
+    {
+      "id": "cot-exact-pole",
+      "expression": "cot(0)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole"
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "domain_error",
+          "message": "Trigonometric pole"
+        }
+      }
+    },
+    {
+      "id": "tiny-exp-positive",
+      "expression": "if(exp(-1000)>0,2,1)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 832
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 832
+      }
+    },
+    {
+      "id": "exact-round-half",
+      "expression": "round(0.5)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 52
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 52
+      }
+    },
+    {
+      "id": "exact-round-negative-half",
+      "expression": "round(-0.5)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "-1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 52
+        }
+      },
+      "mcpStructured": {
+        "decimal": "-1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 52
+      }
+    },
+    {
+      "id": "factorial-exact-expression",
+      "expression": "(sqrt(4))!",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "2.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 52
+        }
+      },
+      "mcpStructured": {
+        "decimal": "2.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 52
+      }
+    },
+    {
+      "id": "amplified-square-root",
+      "expression": "1e100*sqrt(1-cos(1e-100))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.70710678118654752440",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.70710678118654752440",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "amplified-cubic-square-root",
+      "expression": "1e150*sqrt(1e-100-sin(1e-100))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.40824829046386301637",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 406
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.40824829046386301637",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 406
+      }
+    },
+    {
+      "id": "inverse-cos-boundary",
+      "expression": "1e100*acos(cos(1e-100))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "inverse-sin-boundary",
+      "expression": "1e100*(pi/2-asin(cos(1e-100)))",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "1.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 306
+        }
+      },
+      "mcpStructured": {
+        "decimal": "1.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 306
+      }
+    },
+    {
+      "id": "normal-exact-zero-result",
+      "expression": "sqrt(2)-sqrt(2)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 52
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 52
+      }
+    },
+    {
+      "id": "nontrivial-exact-zero-result",
+      "expression": "sin(pi)",
+      "digits": 20,
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cli": {
+        "ok": true,
+        "result": {
+          "decimal": "0.00000000000000000000",
+          "digits": 20,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 52
+        }
+      },
+      "mcpStructured": {
+        "decimal": "0.00000000000000000000",
+        "digits": 20,
+        "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+        "notes": [
+          "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+        ],
+        "workingDigits": 52
+      }
+    }
+  ]
+}

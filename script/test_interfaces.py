@@ -6,8 +6,8 @@ import subprocess
 import tempfile
 import uuid
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-subprocess.run(['swift', 'build', '--product', 'axiom'], cwd=ROOT, check=True)
-subprocess.run(['swift', 'build', '--product', 'axiom-mcp'], cwd=ROOT, check=True)
+subprocess.run(['swift', 'build', '--jobs', '2', '--product', 'axiom'], cwd=ROOT, check=True)
+subprocess.run(['swift', 'build', '--jobs', '2', '--product', 'axiom-mcp'], cwd=ROOT, check=True)
 binary = pathlib.Path(subprocess.check_output(['swift', 'build', '--show-bin-path'], cwd=ROOT, text=True).strip())
 cli = binary / 'axiom'
 def call(operation, arguments=None):
