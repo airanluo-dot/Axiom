@@ -19,6 +19,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Install protocol test runtime
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3
       - name: Compile and exercise shared offline modules
         run: |
           swift --version
