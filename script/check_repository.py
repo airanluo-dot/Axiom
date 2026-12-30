@@ -10,6 +10,9 @@ v = version()
 required = ['Package.swift', 'AGENTS.md', 'Schema/workspace.schema.json', 'Schema/function-plugin.schema.json', 'Docs/ProductRequirements.md', 'Docs/Coverage.json', 'Docs/AgentAPI.md', 'Docs/Acceptance.md']
 for name in required:
     if not (ROOT / name).is_file(): raise SystemExit('Required project file missing: ' + name)
+products = re.findall(r'\.executable\(name:\s*"([^"]+)"', (ROOT / 'Package.swift').read_text())
+if len({name.casefold() for name in products}) != len(products):
+    raise SystemExit('SwiftPM executable product names collide on a case-insensitive macOS filesystem')
 for file in (ROOT / 'Sources').rglob('*.swift'):
     text = file.read_text()
     if re.search(r'\b(import\s+(?:WebKit|Electron)|WKWebView|UIWebView)\b', text):

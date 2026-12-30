@@ -178,7 +178,7 @@ private struct SourceErrorFragment: View {
         if let fragment {
             VStack(alignment: .leading, spacing: 4) {
                 Text("原始输入中的错误位置").font(.caption).foregroundStyle(.secondary)
-                (Text(fragment.0) + Text(fragment.1).foregroundColor(.red).underline() + Text(fragment.2))
+                Text("\(fragment.0)\(Text(fragment.1).foregroundColor(.red).underline())\(fragment.2)")
                     .font(.system(.callout, design: .monospaced)).textSelection(.enabled)
             }
         }

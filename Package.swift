@@ -13,7 +13,7 @@ let package = Package(
         .library(name: "AxiomRecognition", targets: ["AxiomRecognition"]),
         .library(name: "AxiomAutomation", targets: ["AxiomAutomation"]),
         .library(name: "AxiomVersion", targets: ["AxiomVersion"]),
-        .executable(name: "Axiom", targets: ["AxiomApp"]),
+        .executable(name: "AxiomApp", targets: ["AxiomApp"]),
         .executable(name: "axiom", targets: ["AxiomCLI"]),
         .executable(name: "axiom-mcp", targets: ["AxiomMCP"])
     ],

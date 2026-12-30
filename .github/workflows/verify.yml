@@ -8,12 +8,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: axiom-verify-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   portable-core:
     name: Shared engine and protocol portability
+    concurrency:
+      group: axiom-portable-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     container: swift:6.2-noble
     timeout-minutes: 20
@@ -39,6 +39,9 @@ jobs:
           retention-days: 14
   native:
     runs-on: xcode-27
+    concurrency:
+      group: axiom-native-${{ github.ref }}
+      cancel-in-progress: false
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
