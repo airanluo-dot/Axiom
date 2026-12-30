@@ -33,7 +33,7 @@ public enum WorkspaceEvaluator {
         let lhs = String(block.source[..<equal]).trimmingCharacters(in: .whitespacesAndNewlines)
         let rhs = String(block.source[block.source.index(after: equal)...]).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !rhs.hasPrefix("="), !lhs.contains("<"), !lhs.contains(">"), !lhs.contains("!") else { return nil }
-        if let name = try? MathEngine.validatedIdentifier(lhs), !["x", "y", "z", "r", "rho"].contains(name) {
+        if let name = try? MathEngine.validatedIdentifier(lhs), block.isValueDefinition == true || !["x", "y", "z", "r", "rho"].contains(name) {
             return Definition(name: name, parameters: nil, expression: rhs, blockID: block.id)
         }
         if let open = lhs.firstIndex(of: "("), lhs.hasSuffix(")") {
@@ -51,6 +51,16 @@ public enum WorkspaceEvaluator {
         try Task.checkCancellation()
         if let diagnostic = built.diagnostics.first { throw AutomationError.invalidArgument(diagnostic) }
         return (built.engine, built.variables)
+    }
+
+    /// Syntax-aware editors need registered function names without evaluating
+    /// values, fitting regressions, or triggering any document computation.
+    public static func functionNames(in document: WorkspaceDocument) -> Set<String> {
+        var engine = MathEngine()
+        NumericalFunctionBridge.install(into: &engine)
+        let declared = document.blocks.filter(\.enabled).compactMap(definition)
+            .filter { $0.parameters != nil }.map(\.name)
+        return engine.functionNames.union(declared)
     }
 
     public static func sourceDefinitions(_ document: WorkspaceDocument) -> [String: String] {
@@ -236,7 +246,7 @@ public enum WorkspaceEvaluator {
             case .number, .real: return false
             case .symbol(let spelling):
                 let name = MathEngine.canonicalIdentifier(spelling)
-                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.colorValue != nil || value.regressionValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
+                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.spatialValue != nil || value.colorValue != nil || value.regressionValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
                 guard visited.insert("variable:" + name).inserted, let source = definitions[name] else { return false }
                 return try usesCollections(engine.parse(source))
             case .unary(_, let child): return try usesCollections(child)
@@ -244,7 +254,7 @@ public enum WorkspaceEvaluator {
                 if operation == "~" { return true }
                 return try usesCollections(left) || usesCollections(right)
             case .call(let name, let arguments):
-                if ["matrix", "identity", "zeros", "point", "rgb", "hsv", "okhsv", "oklab", "oklch", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
+                if ["matrix", "identity", "zeros", "point", "segment", "triangle", "sphere", "vector", "midpoint", "rgb", "hsv", "okhsv", "oklab", "oklch", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
                 for argument in arguments { if try usesCollections(argument) { return true } }
                 if visited.insert("function:" + name).inserted, let function = engine.userFunctions[name] { return try usesCollections(function.expression) }
                 return false
@@ -289,6 +299,7 @@ public enum WorkspaceEvaluator {
             return real(number.real) + (number.imaginary < 0 ? " - " : " + ") + real(abs(number.imaginary)) + "i"
         case .list(let values): return "[" + values.map { display($0, precision: digits) }.joined(separator: ", ") + "]"
         case .point(let point): return "(" + point.coordinates.map { display($0, precision: digits) }.joined(separator: ", ") + ")"
+        case .spatial(let primitive): return primitive.description
         case .matrix(let matrix):
             let rows = matrix.values.map { "[" + $0.map { display($0, precision: digits) }.joined(separator: ", ") + "]" }
             return "matrix([" + rows.joined(separator: ", ") + "])"
@@ -298,20 +309,7 @@ public enum WorkspaceEvaluator {
 
     /// Actions update all right-hand sides against the same prior state.
     public static func performAction(_ source: String, in document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> WorkspaceDocument {
-        let (engine, _) = try makeEngine(document, mathModules: mathModules)
-        var updates: [String: Double] = [:]
-        for action in source.replacingOccurrences(of: "→", with: "->").components(separatedBy: ";") {
-            let pair = action.components(separatedBy: "->")
-            guard pair.count == 2 else { throw AutomationError.invalidArgument("Action syntax: a -> a+1; b -> 2*a") }
-            let name = try MathEngine.validatedIdentifier(pair[0])
-            guard updates[name] == nil else { throw AutomationError.invalidArgument("Action assigns the same variable more than once: \(name)") }
-            updates[name] = try engine.evaluateReal(pair[1])
-        }
-        var result = document
-        for (name, value) in updates {
-            result = try replacingVariable(name, value: value, in: result)
-        }
-        return try result.validated()
+        try WorkspaceActions.perform(source, in: document, mathModules: mathModules)
     }
 
     /// A variable change updates its visible definition and slider as one document edit.

@@ -109,6 +109,13 @@
           "minimum": 0,
           "maximum": 3,
           "description": "Zero-based notebook column; must be smaller than settings.notebookColumns (default 1). Missing means 0."
+        },
+        "isValueDefinition": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Explicit source value assignment. True allows a coordinate name such as x to bind a value in an expression block; absent/false preserves ordinary plotting-equation semantics."
         }
       },
       "required": [
@@ -159,6 +166,18 @@
           ],
           "maxLength": 65536,
           "description": "Shared-engine color formula evaluated at real sample coordinates; missing or blank uses the fixed color."
+        },
+        "colorScope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "samples",
+            "objects",
+            null
+          ],
+          "description": "Missing means samples: one color or a list aligned with retained samples. Objects maps a color list by stable mathematical object order; unmatched objects remain in the result with an explicit hidden-by-color state."
         }
       },
       "required": [

@@ -7,6 +7,7 @@ public enum DocumentSchemas {
     public enum Name: String, Codable, CaseIterable, Sendable {
         case workspace, geometry, strokes
         case functionPlugin = "function-plugin"
+        case plotSeries = "plot-series"
     }
     public static func data(for name: Name) throws -> Data {
         guard let url = Bundle.module.url(forResource: name.rawValue + ".schema", withExtension: "json") else {

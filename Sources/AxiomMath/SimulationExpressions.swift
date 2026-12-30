@@ -25,7 +25,7 @@ enum SimulationSeed {
         case .matrix(let matrix): return "m:[" + (try matrix.values.map { try $0.map(key).joined(separator: ";") }).joined(separator: "/") + "]"
         case .point(let point): return "p:(" + (try point.coordinates.map(key)).joined(separator: ";") + ")"
         case .regressionParameter(let parameter): return try key(.real(parameter.estimate))
-        case .color, .regression, .distribution, .inferenceTest, .confidenceInterval:
+        case .spatial, .color, .regression, .distribution, .inferenceTest, .confidenceInterval:
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             return String(decoding: try encoder.encode(value), as: UTF8.self)
         }

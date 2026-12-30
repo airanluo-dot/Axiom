@@ -1,0 +1,716 @@
+import Foundation
+
+extension MathEngine {
+    public func componentPlan(_ source: String, independentVariables: Set<String>, maximumComponents: Int = 1024) throws -> MathComponentPlan {
+        try ComponentPlanner(engine: self, independentVariables: independentVariables, maximumComponents: maximumComponents)
+            .plan(parse(source), source: source)
+    }
+
+    public func componentPlan(_ expression: MathExpression, independentVariables: Set<String>, maximumComponents: Int = 1024) throws -> MathComponentPlan {
+        try ComponentPlanner(engine: self, independentVariables: independentVariables, maximumComponents: maximumComponents)
+            .plan(expression, source: expression.description)
+    }
+}
+
+private struct ComponentTree {
+    enum Content { case leaf(Int), list([ComponentTree]) }
+    let content: Content
+    let shape: ComponentShape
+    let symbols: Set<String>
+    let exactShape: Bool
+    var list: [ComponentTree]? { if case .list(let values) = content { return values }; return nil }
+    var leaf: Int? { if case .leaf(let index) = content { return index }; return nil }
+    var isList: Bool { list != nil }
+
+    func at(_ path: [Int]) -> ComponentTree? {
+        var tree = self
+        for index in path {
+            guard let children = tree.list, index >= 1, index <= children.count else { return nil }
+            tree = children[index - 1]
+        }
+        return tree
+    }
+    func leaves(path: [Int] = []) -> [(path: [Int], node: Int)] {
+        switch content {
+        case .leaf(let index): return [(path, index)]
+        case .list(let values): return values.enumerated().flatMap { $0.element.leaves(path: path + [$0.offset + 1]) }
+        }
+    }
+}
+
+/// The compiler only distributes known list structure. It never replaces an
+/// operation's mathematical implementation: every leaf still calls the shared
+/// evaluator, including native overrides and typed point/matrix arithmetic.
+private final class ComponentPlanner {
+    struct Environment {
+        var local: [String: ComponentTree] = [:]
+        var global: [String: ComponentTree] = [:]
+    }
+    let engine: MathEngine
+    let independentVariables: Set<String>
+    let maximumComponents: Int
+    let constants: [String: MathValue]
+    var nodes: [ComponentNode] = []
+    var globalTrees: [String: ComponentTree] = [:]
+    var globalShapes: [String: ComponentShape] = [:]
+    var functionStack: [String] = []
+    var diagnostics: [String] = []
+    var staticSteps = 0
+    var nextSlot = 0
+
+    init(engine: MathEngine, independentVariables: Set<String>, maximumComponents: Int) throws {
+        guard (1...100_000).contains(maximumComponents), engine.options.maximumSteps > 0, engine.options.maximumRecursionDepth > 0 else {
+            throw MathError.resourceLimit("Component planning needs positive evaluation limits and 1...100000 components")
+        }
+        self.engine = engine
+        self.independentVariables = try Set(independentVariables.map(MathEngine.validatedIdentifier))
+        self.maximumComponents = maximumComponents
+        constants = MathEngine.canonicalBindings(engine.constants)
+    }
+
+    func plan(_ expression: MathExpression, source: String) throws -> MathComponentPlan {
+        let root = try compile(expression, environment: .init(), depth: 0)
+        let leaves = root.leaves()
+        guard leaves.count <= maximumComponents else { throw MathError.resourceLimit("The expression exceeds \(maximumComponents) planned components") }
+        var roots: [MathComponentPath: Int] = [:]
+        let descriptors = leaves.map { item -> MathComponentDescriptor in
+            let path = MathComponentPath(indices: item.path)
+            roots[path] = item.node
+            return .init(path: path, label: item.path.isEmpty ? "scalar" : "[" + item.path.map(String.init).joined(separator: ",") + "]",
+                         valueKind: nodes[item.node].kind, independentSymbols: nodes[item.node].symbols)
+        }
+        return .init(source: source, isList: root.isList, components: descriptors, diagnostics: diagnostics,
+                     independentSymbols: root.symbols, engine: engine, nodes: nodes, roots: roots,
+                     globalShapes: globalShapes, candidates: independentVariables)
+    }
+
+    func node(_ operation: ComponentNode.Operation, symbols: Set<String> = [], kind: MathComponentValueKind = .unknown, boolean: Bool = false) throws -> Int {
+        if nodes.count & 255 == 0 { try Task.checkCancellation() }
+        guard nodes.count < 250_000 else { throw MathError.resourceLimit("Component planning exceeded 250000 expression nodes") }
+        nodes.append(.init(operation: operation, symbols: symbols, kind: kind, isBoolean: boolean))
+        return nodes.count - 1
+    }
+    func leaf(_ id: Int) -> ComponentTree {
+        .init(content: .leaf(id), shape: .atom(nodes[id].kind), symbols: nodes[id].symbols, exactShape: true)
+    }
+    func list(_ values: [ComponentTree], extraSymbols: Set<String> = [], exact: Bool = true) throws -> ComponentTree {
+        guard values.count <= 100_000 else { throw MathError.resourceLimit("A planned list exceeds 100000 entries") }
+        var symbols = extraSymbols
+        for value in values { symbols.formUnion(value.symbols) }
+        return .init(content: .list(values), shape: .list(values.map(\.shape)), symbols: symbols,
+                     exactShape: exact && values.allSatisfy(\.exactShape))
+    }
+    func literal(_ value: MathValue) throws -> ComponentTree {
+        if let values = value.listValue { return try list(values.map(literal)) }
+        let boolean: Bool
+        if case .boolean = value { boolean = true } else { boolean = false }
+        return try leaf(node(.literal(value), kind: ComponentShape.kind(value), boolean: boolean))
+    }
+    func materialize(_ tree: ComponentTree) throws -> Int {
+        if let id = tree.leaf { return id }
+        guard tree.exactShape else { throw MathError.unsupported("This operation consumes a list whose length changes with the input; bind a fixed list or use direct component operations") }
+        return try node(.list(tree.list!.map(materialize)), symbols: tree.symbols)
+    }
+    func symbols(_ arguments: [Int]) -> Set<String> { arguments.reduce(into: Set<String>()) { $0.formUnion(nodes[$1].symbols) } }
+    func scalar(_ tree: ComponentTree, operation: String) throws -> Int {
+        guard let id = tree.leaf else { throw MathError.domain("\(operation) requires an atomic value at this position") }
+        return id
+    }
+
+    func binding(_ name: String, environment: Environment) throws -> ComponentTree {
+        if let value = environment.local[name] { return value }
+        if let value = environment.global[name] { return value }
+        if let value = globalTrees[name] { return value }
+        let tree: ComponentTree
+        if let value = constants[name] {
+            globalShapes[name] = ComponentShape(value)
+            tree = try bindingValue(value, name: name, path: [])
+        } else if MathEngine.builtinConstantNames.contains(name) {
+            let value = try MathEngine(options: engine.options).evaluate(.symbol(name))
+            globalShapes[name] = ComponentShape(value)
+            tree = try bindingValue(value, name: name, path: [])
+        } else if independentVariables.contains(name) {
+            tree = try leaf(node(.binding(name, path: []), symbols: [name], kind: .scalar))
+        } else { throw MathError.undefinedSymbol(name) }
+        globalTrees[name] = tree
+        return tree
+    }
+    func bindingValue(_ value: MathValue, name: String, path: [Int]) throws -> ComponentTree {
+        if let values = value.listValue {
+            return try list(values.enumerated().map { try bindingValue($0.element, name: name, path: path + [$0.offset + 1]) })
+        }
+        let boolean: Bool
+        if case .boolean = value { boolean = true } else { boolean = false }
+        return try leaf(node(.binding(name, path: path), kind: ComponentShape.kind(value), boolean: boolean))
+    }
+
+    func compile(_ expression: MathExpression, environment: Environment, depth: Int) throws -> ComponentTree {
+        try Task.checkCancellation()
+        guard depth <= engine.options.maximumRecursionDepth else { throw MathError.resourceLimit("Component structure exceeds the engine recursion limit") }
+        switch expression {
+        case .number(let value): return try literal(.exact(value))
+        case .real(let value): return try literal(.real(value))
+        case .symbol(let name): return try binding(MathEngine.canonicalIdentifier(name), environment: environment)
+        case .list(let expressions): return try list(expressions.map { try compile($0, environment: environment, depth: depth + 1) })
+        case .unary(let operation, let child):
+            let argument = try compile(child, environment: environment, depth: depth + 1)
+            if operation == "not" {
+                let value = try scalar(argument, operation: "not")
+                return try leaf(node(.unary(operation, value), symbols: argument.symbols, kind: .scalar, boolean: true))
+            }
+            return try broadcast([argument], eligible: [0]) { values in
+                let kind: MathComponentValueKind = operation == "!" ? .scalar : self.nodes[values[0]].kind
+                return try self.leaf(self.node(.unary(operation, values[0]), symbols: self.symbols(values), kind: kind))
+            }
+        case .binary(let operation, let left, let right):
+            guard operation != "~" else { throw MathError.unsupported("A regression relation is a fitted data operation; graph its published model or coefficients") }
+            let a = try compile(left, environment: environment, depth: depth + 1)
+            if operation == "^", case .symbol("T") = right, let source = a.leaf {
+                let fallback: Int?
+                if constants["T"] != nil || environment.local["T"] != nil || environment.global["T"] != nil || independentVariables.contains("T") {
+                    fallback = try materialize(binding("T", environment: environment))
+                } else { fallback = nil }
+                return try leaf(node(.transposePower(source, fallback: fallback), symbols: symbols([source] + (fallback.map { [$0] } ?? []))))
+            }
+            if operation == "and" || operation == "or" {
+                let first = try scalar(a, operation: operation)
+                if let known = try knownTruth(first), (operation == "and" && !known) || (operation == "or" && known) {
+                    return try require(a, before: literal(.boolean(known)))
+                }
+                let b = try compile(right, environment: environment, depth: depth + 1)
+                let second = try scalar(b, operation: operation)
+                return try leaf(node(.binary(operation, first, second), symbols: symbols([first, second]), kind: .scalar, boolean: true))
+            }
+            let b = try compile(right, environment: environment, depth: depth + 1)
+            return try binary(operation, a, b)
+        case .piecewise(let branches, let otherwise):
+            var choices: [(condition: Int, value: ComponentTree)] = []
+            for branch in branches {
+                let condition = try scalar(compile(branch.condition, environment: environment, depth: depth + 1), operation: "A piecewise condition")
+                if let known = try knownTruth(condition) {
+                    if !known { continue }
+                    let selected = try require(leaf(condition), before: compile(branch.value, environment: environment, depth: depth + 1))
+                    if choices.isEmpty { return selected }
+                    return try choice(choices, otherwise: selected)
+                }
+                choices.append((condition, try compile(branch.value, environment: environment, depth: depth + 1)))
+            }
+            let fallback = try otherwise.map { try compile($0, environment: environment, depth: depth + 1) }
+            return try choice(choices, otherwise: fallback)
+        case .call(let originalName, let arguments):
+            return try call(MathEngine.canonicalIdentifier(originalName), arguments, environment: environment, depth: depth + 1)
+        }
+    }
+
+    func binary(_ operation: String, _ a: ComponentTree, _ b: ComponentTree) throws -> ComponentTree {
+        try broadcast([a, b], eligible: [0, 1]) { values in
+            let kinds = values.map { self.nodes[$0].kind }
+            let comparison = ["=", "!=", "<", "<=", ">", ">="].contains(operation)
+            let kind: MathComponentValueKind
+            if comparison || kinds.allSatisfy({ $0 == .scalar }) { kind = .scalar }
+            else if let point = kinds.first(where: { $0 == .point2D || $0 == .point3D }), kinds.allSatisfy({ $0 == point || $0 == .scalar }) { kind = point }
+            else if let spatial = kinds.first(where: { $0 == .spatial2D || $0 == .spatial3D }), ["+", "-", "*", "/"].contains(operation) {
+                let point: MathComponentValueKind = spatial == .spatial2D ? .point2D : .point3D
+                kind = kinds.allSatisfy({ $0 == spatial || $0 == point || $0 == .scalar }) ? spatial : .unknown
+            }
+            else { kind = .unknown }
+            return try self.leaf(self.node(.binary(operation, values[0], values[1]), symbols: self.symbols(values), kind: kind, boolean: comparison))
+        }
+    }
+
+    /// The argument positions eligible for broadcasting are the same metadata
+    /// passed to `broadcastArguments`, including native data-list exclusions.
+    func broadcast(_ arguments: [ComponentTree], eligible: Set<Int>, build: ([Int]) throws -> ComponentTree) throws -> ComponentTree {
+        let listArguments = arguments.enumerated().filter { eligible.contains($0.offset) && $0.element.isList }
+        guard let first = listArguments.first?.element.list else { return try build(arguments.map(materialize)) }
+        guard listArguments.count == 1 || listArguments.allSatisfy({ $0.element.exactShape }) else {
+            throw MathError.unsupported("Broadcasting lists with input-dependent lengths requires a fixed structural shape")
+        }
+        guard listArguments.allSatisfy({ $0.element.list!.count == first.count }) else { throw MathError.dimensionMismatch("Broadcast lists must have equal lengths") }
+        var output: [ComponentTree] = []
+        for index in first.indices {
+            let values = arguments.enumerated().map { item in
+                eligible.contains(item.offset) ? (item.element.list?[index] ?? item.element) : item.element
+            }
+            output.append(try broadcast(values, eligible: eligible, build: build))
+        }
+        return try list(output, extraSymbols: arguments.reduce(into: Set<String>()) { $0.formUnion($1.symbols) }, exact: listArguments.allSatisfy { $0.element.exactShape })
+    }
+
+    func choice(_ branches: [(condition: Int, value: ComponentTree)], otherwise: ComponentTree?) throws -> ComponentTree {
+        let trees = branches.map(\.value) + (otherwise.map { [$0] } ?? [])
+        guard !trees.isEmpty else { return try leaf(node(.choice([], otherwise: nil))) }
+        let controls = symbols(branches.map(\.condition))
+        let result = try merge(trees.map(Optional.some)) { _, candidates in
+            let values = candidates.map { $0?.leaf }
+            var mapped: [ComponentBranch] = []
+            for (index, branch) in branches.enumerated() { mapped.append(.init(condition: branch.condition, value: values[index])) }
+            let fallback: Int? = otherwise == nil ? nil : values.last!
+            let available = values.compactMap { $0 }
+            let kind = self.commonKind(available)
+            let id = try self.node(.choice(mapped, otherwise: fallback), symbols: controls.union(self.symbols(available)), kind: kind,
+                                   boolean: !available.isEmpty && available.allSatisfy { self.nodes[$0].isBoolean })
+            return self.leaf(id)
+        }
+        return .init(content: result.content, shape: result.shape, symbols: result.symbols.union(controls), exactShape: result.exactShape)
+    }
+
+    /// A structural union preserves absent entries as conditional domain holes.
+    /// Scalar/list rank conflicts cannot share one stable family path.
+    func merge(_ trees: [ComponentTree?], path: [Int] = [], build: ([Int], [ComponentTree?]) throws -> ComponentTree) throws -> ComponentTree {
+        let present = trees.compactMap { $0 }
+        guard let first = present.first else { throw MathError.unsupported("A component has no structural branch") }
+        if first.isList {
+            guard present.allSatisfy(\.isList) else { throw MathError.unsupported("A piecewise result mixes a scalar and a list at the same component path") }
+            let count = present.compactMap { $0.list?.count }.max() ?? 0
+            var children: [ComponentTree] = []
+            for index in 0..<count {
+                let candidates = trees.map { tree -> ComponentTree? in
+                    guard let values = tree?.list, index < values.count else { return nil }
+                    return values[index]
+                }
+                children.append(try merge(candidates, path: path + [index + 1], build: build))
+            }
+            let exact = present.count == trees.count && present.allSatisfy { $0.shape == first.shape && $0.exactShape }
+            return try list(children, extraSymbols: present.reduce(into: Set<String>()) { $0.formUnion($1.symbols) }, exact: exact)
+        }
+        guard present.allSatisfy({ !$0.isList }) else { throw MathError.unsupported("A component path is both a list and a scalar in different branches") }
+        return try build(path, trees)
+    }
+    func commonKind(_ values: [Int]) -> MathComponentValueKind {
+        guard let first = values.first else { return .unknown }
+        let kind = nodes[first].kind
+        return values.allSatisfy({ nodes[$0].kind == kind }) ? kind : .unknown
+    }
+
+    func call(_ name: String, _ arguments: [MathExpression], environment: Environment, depth: Int) throws -> ComponentTree {
+        // These special forms have the same precedence as ExpressionEvaluator:
+        // they bind names or preserve laziness before ordinary function lookup.
+        if name == "if" {
+            guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
+            let condition = try scalar(compile(arguments[0], environment: environment, depth: depth), operation: "if")
+            if let known = try knownTruth(condition) {
+                if known { return try require(leaf(condition), before: compile(arguments[1], environment: environment, depth: depth)) }
+                if arguments.count == 3 { return try require(leaf(condition), before: compile(arguments[2], environment: environment, depth: depth)) }
+                return try leaf(node(.choice([], otherwise: nil), symbols: nodes[condition].symbols))
+            }
+            let branch = try compile(arguments[1], environment: environment, depth: depth)
+            let fallback: ComponentTree?
+            if arguments.count == 3 { fallback = try compile(arguments[2], environment: environment, depth: depth) }
+            else { fallback = nil }
+            return try choice([(condition, branch)], otherwise: fallback)
+        }
+        if name == "with" { return try scoped(arguments, environment: environment, depth: depth) }
+        if name == "for" { return try comprehension(arguments, environment: environment, depth: depth) }
+        if ["sum", "product", "sequence"].contains(name), arguments.count == 4 || arguments.count == 5 {
+            return try sequence(name, arguments, environment: environment, depth: depth)
+        }
+        if name == "onDomain" {
+            guard arguments.count == 2 else { throw MathError.functionArity(name, expected: "2", actual: arguments.count) }
+            let source = try compile(arguments[0], environment: environment, depth: depth)
+            let value = try compile(arguments[1], environment: environment, depth: depth)
+            return try require(source, before: value)
+        }
+        if name == "derivative" {
+            guard arguments.count == 2 || arguments.count == 3, case .symbol(let variable) = arguments[1] else {
+                throw MathError.functionArity(name, expected: "expression, variable, [point]", actual: arguments.count)
+            }
+            var local = environment
+            if arguments.count == 3 { local.local[MathEngine.canonicalIdentifier(variable)] = try compile(arguments[2], environment: environment, depth: depth) }
+            return try compile(engine.derivative(arguments[0], variable: variable), environment: local, depth: depth)
+        }
+        if name == "integral" {
+            guard arguments.count == 4, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, lower, upper", actual: arguments.count) }
+            let lower = try scalar(compile(arguments[2], environment: environment, depth: depth), operation: "An integral bound")
+            let upper = try scalar(compile(arguments[3], environment: environment, depth: depth), operation: "An integral bound")
+            let slot = nextSlot; nextSlot += 1
+            var local = environment; local.local[MathEngine.canonicalIdentifier(variable)] = try leaf(node(.slot(slot), kind: .scalar))
+            let integrand = try materialize(compile(arguments[0], environment: local, depth: depth))
+            return try leaf(node(.integral(integrand: integrand, slot: slot, lower: lower, upper: upper), symbols: symbols([integrand, lower, upper]), kind: .scalar))
+        }
+        if name == "member" { return try member(arguments, environment: environment, depth: depth) }
+        var actualName = name, actualArguments = arguments, builtinOnly = name == "point"
+        if name == "builtin" {
+            guard let first = arguments.first, case .symbol(let function) = first else { throw MathError.domain("builtin requires a standard function name") }
+            actualName = MathEngine.canonicalIdentifier(function); actualArguments = Array(arguments.dropFirst()); builtinOnly = true
+            if actualArguments.isEmpty, MathEngine.builtinConstantNames.contains(actualName), !["true", "false"].contains(actualName) {
+                return try literal(MathEngine(options: engine.options).evaluate(.symbol(actualName)))
+            }
+        }
+        let values = try actualArguments.map { try compile($0, environment: environment, depth: depth) }
+        if !builtinOnly, engine.nativeFunctions[actualName] == nil, let function = engine.userFunctions[actualName] {
+            return try userCall(function, arguments: values, environment: environment, depth: depth)
+        }
+        let native = !builtinOnly && engine.nativeFunctions[actualName] != nil
+        if !native, !builtinOnly, let reference = engine.primeReference(actualName) {
+            let derivative = try engine.functionDerivative(reference.name, order: reference.order)
+            let function = UserFunction(name: actualName, parameters: [derivative.parameter], expression: derivative.expression)
+            return try userCall(function, arguments: values, environment: environment, depth: depth)
+        }
+        if !native, ["random", "shuffle"].contains(actualName.lowercased()) {
+            throw MathError.unsupported("Materialize seeded random/shuffled results as a document list before planning components; selected evaluation must not change random call order")
+        }
+        if !native, !builtinOnly || name == "builtin" {
+            if let result = try listCall(actualName, values, environment: environment) { return result }
+        }
+        let mode: FunctionBroadcast
+        if native { mode = engine.nativeBroadcasts[actualName] ?? .none }
+        else if !builtinOnly, StatisticalConstructors.distributionNames.contains(actualName.lowercased()), actualName.lowercased() != "discretedist" { mode = .all }
+        else if !builtinOnly, engine.primeReference(actualName) != nil { mode = .all }
+        else { mode = BuiltinFunctions.broadcastMode(actualName) }
+        let eligible = eligibleArguments(mode, count: values.count)
+        let global = try environment.global.mapValues(materialize)
+        return try broadcast(values, eligible: eligible) { arguments in
+            let kind = native ? MathComponentValueKind.unknown : self.callKind(actualName, arguments)
+            let id = try self.node(.call(actualName, arguments, builtinOnly: builtinOnly, globals: global),
+                                   symbols: self.symbols(arguments + Array(global.values)), kind: kind)
+            return try self.opaque(id)
+        }
+    }
+
+    func eligibleArguments(_ mode: FunctionBroadcast, count: Int) -> Set<Int> {
+        switch mode { case .none: return []; case .all: return Set(0..<count); case .arguments(let positions): return positions }
+    }
+    func callKind(_ name: String, _ arguments: [Int]) -> MathComponentValueKind {
+        let name = name.lowercased()
+        if name == "point" { return arguments.count == 2 ? .point2D : (arguments.count == 3 ? .point3D : .unknown) }
+        if name == "sphere", arguments.count == 2, nodes[arguments[0]].kind == .point3D { return .spatial3D }
+        if ["segment", "triangle"].contains(name), let first = arguments.first {
+            let kind = nodes[first].kind
+            if arguments.allSatisfy({ nodes[$0].kind == kind }) {
+                if kind == .point2D { return .spatial2D }
+                if kind == .point3D { return .spatial3D }
+            }
+        }
+        if name == "vector" {
+            if arguments.count == 2 || arguments.count == 3, arguments.allSatisfy({ nodes[$0].kind == .scalar }) {
+                return arguments.count == 2 ? .spatial2D : .spatial3D
+            }
+            if let first = arguments.first {
+                let kind = nodes[first].kind
+                if kind == .point2D || kind == .spatial2D { return .spatial2D }
+                if kind == .point3D || kind == .spatial3D { return .spatial3D }
+            }
+        }
+        if BuiltinFunctions.scalarUnaryNames.contains(name) || BuiltinFunctions.scalarBinaryNames.contains(name) || name.hasPrefix("log_") { return .scalar }
+        if ["round", "log", "clamp", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr", "gcd", "lcm", "det", "determinant", "trace", "rank", "distance", "dot", "norm", "area", "perimeter"].contains(name) { return .scalar }
+        if ["translate", "dilate", "rotate", "rotate3d", "reflect", "normalize", "midpoint"].contains(name), let first = arguments.first {
+            let kind = nodes[first].kind
+            if kind == .point2D || kind == .point3D { return kind }
+            if name != "midpoint", kind == .spatial2D || kind == .spatial3D { return kind }
+        }
+        if name == "cross", arguments.count == 2, arguments.allSatisfy({ nodes[$0].kind == .point3D }) { return .point3D }
+        return .unknown
+    }
+
+    func userCall(_ function: UserFunction, arguments: [ComponentTree], environment: Environment, depth: Int) throws -> ComponentTree {
+        guard arguments.count == function.parameters.count else { throw MathError.functionArity(function.name, expected: String(function.parameters.count), actual: arguments.count) }
+        if functionStack.contains(function.name) {
+            // Recursive scalar calls retain the original evaluator and recursion
+            // limit. A list returned by an opaque recursion is rejected at run
+            // time rather than guessing its shape at a sample coordinate.
+            let values = try arguments.map(materialize), global = try environment.global.mapValues(materialize)
+            var dependencies = symbols(values + Array(global.values))
+            for name in recursiveGlobals(function.name, seen: []) {
+                dependencies.formUnion(try binding(name, environment: .init(global: environment.global)).symbols)
+            }
+            let id = try node(.call(function.name, values, builtinOnly: false, globals: global), symbols: dependencies)
+            return try opaque(id)
+        }
+        functionStack.append(function.name)
+        defer { functionStack.removeLast() }
+        var local = Environment(global: environment.global)
+        for (parameter, argument) in zip(function.parameters, arguments) { local.local[parameter] = argument }
+        var result = try compile(function.expression, environment: local, depth: depth + 1)
+        let used = reachable(result.leaves().map(\.node))
+        for argument in arguments {
+            // Scalar call arguments remain eager even if the body ignores them.
+            // List arguments are demand-driven only where the body actually
+            // selects their members; an entirely unused argument is still read.
+            if !argument.isList || used.isDisjoint(with: Set(argument.leaves().map(\.node))) {
+                result = try require(argument, before: result)
+            }
+        }
+        return result
+    }
+    func recursiveGlobals(_ name: String, seen: Set<String>) -> Set<String> {
+        guard !seen.contains(name), let function = engine.userFunctions[name] else { return [] }
+        var result = function.expression.symbols.subtracting(function.parameters)
+        for call in function.expression.functionCalls where engine.nativeFunctions[call] == nil {
+            result.formUnion(recursiveGlobals(call, seen: seen.union([name])))
+        }
+        return result
+    }
+
+    func scoped(_ arguments: [MathExpression], environment: Environment, depth: Int) throws -> ComponentTree {
+        guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity("with", expected: "expression, variable, value, ...", actual: arguments.count) }
+        var local = environment, values: [ComponentTree] = []
+        for index in stride(from: 1, to: arguments.count, by: 2) {
+            guard case .symbol(let rawName) = arguments[index] else { throw MathError.domain("with requires variable names") }
+            let name = MathEngine.canonicalIdentifier(rawName)
+            let value = try compile(arguments[index + 1], environment: environment, depth: depth)
+            local.local[name] = value; local.global[name] = value; values.append(value)
+        }
+        var result = try compile(arguments[0], environment: local, depth: depth)
+        let used = reachable(result.leaves().map(\.node))
+        for value in values where !value.isList || used.isDisjoint(with: Set(value.leaves().map(\.node))) { result = try require(value, before: result) }
+        return result
+    }
+
+    func require(_ source: ComponentTree, before value: ComponentTree, path: [Int] = []) throws -> ComponentTree {
+        if let children = value.list {
+            return try list(children.enumerated().map { try require(source, before: $0.element, path: path + [$0.offset + 1]) }, extraSymbols: source.symbols.union(value.symbols), exact: value.exactShape)
+        }
+        let guardTree = source.at(path) ?? source
+        let guardID = try materialize(guardTree), valueID = value.leaf!
+        return try leaf(node(.required([guardID], value: valueID), symbols: nodes[guardID].symbols.union(nodes[valueID].symbols),
+                             kind: nodes[valueID].kind, boolean: nodes[valueID].isBoolean))
+    }
+
+    func comprehension(_ arguments: [MathExpression], environment: Environment, depth: Int) throws -> ComponentTree {
+        guard arguments.count >= 3, arguments.count % 2 == 1, arguments.count <= 129 else { throw MathError.functionArity("for", expected: "expression and 1...64 variable/list pairs", actual: arguments.count) }
+        var names: [String] = [], collections: [[ComponentTree]] = []
+        var controls = Set<String>(), count = 1
+        for index in stride(from: 1, to: arguments.count, by: 2) {
+            guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("A comprehension binder must be a variable name") }
+            let name = MathEngine.canonicalIdentifier(variable)
+            guard !names.contains(name) else { throw MathError.domain("A comprehension cannot bind the same variable twice") }
+            let source = try compile(arguments[index + 1], environment: environment, depth: depth)
+            guard let values = source.list else { throw MathError.domain("A comprehension requires list collections") }
+            guard source.exactShape else { throw MathError.unsupported("A Cartesian comprehension requires collections with fixed structural lengths") }
+            let multiplied = count.multipliedReportingOverflow(by: values.count)
+            guard !multiplied.overflow, multiplied.partialValue <= 100_000 else { throw MathError.resourceLimit("A comprehension exceeds 100000 combinations") }
+            count = multiplied.partialValue; names.append(name); collections.append(values); controls.formUnion(source.symbols)
+        }
+        var output: [ComponentTree] = []
+        func visit(_ index: Int, _ local: Environment, bound: [ComponentTree]) throws {
+            if index == names.count {
+                var value = try compile(arguments[0], environment: local, depth: depth + 1)
+                let used = reachable(value.leaves().map(\.node))
+                for input in bound where !input.isList || used.isDisjoint(with: Set(input.leaves().map(\.node))) { value = try require(input, before: value) }
+                output.append(value); return
+            }
+            for value in collections[index] {
+                var nested = local; nested.local[names[index]] = value
+                try visit(index + 1, nested, bound: bound + [value])
+            }
+        }
+        try visit(0, environment, bound: [])
+        return try list(output, extraSymbols: controls)
+    }
+
+    func sequence(_ name: String, _ arguments: [MathExpression], environment: Environment, depth: Int) throws -> ComponentTree {
+        guard case .symbol(let variable) = arguments[1] else { throw MathError.domain("A sequence index must be a variable name") }
+        let start = try scalar(compile(arguments[2], environment: environment, depth: depth), operation: "A sequence bound")
+        let end = try scalar(compile(arguments[3], environment: environment, depth: depth), operation: "A sequence bound")
+        let step: Int?
+        if arguments.count == 5 { step = try scalar(compile(arguments[4], environment: environment, depth: depth), operation: "A sequence stride") }
+        else { step = nil }
+        let dependencies = symbols([start, end] + (step.map { [$0] } ?? []))
+        let indices = try node(.sequenceIndices(start: start, end: end, step: step), symbols: dependencies)
+        guard let value = try constantValue(indices) else { throw MathError.unsupported("Sequence bounds depending on a plot coordinate have no fixed list shape") }
+        let indexTree = try projected(indices, value: value)
+        var output: [ComponentTree] = []
+        for index in indexTree.list! {
+            var local = environment; local.local[MathEngine.canonicalIdentifier(variable)] = index
+            output.append(try require(index, before: compile(arguments[0], environment: local, depth: depth + 1)))
+        }
+        if name == "sequence" { return try list(output, extraSymbols: dependencies) }
+        guard !output.isEmpty else {
+            let guardID = try node(.projection(indices, path: [], shape: ComponentShape(value)), symbols: dependencies)
+            return try require(leaf(guardID), before: literal(.integer(name == "product" ? 1 : 0)))
+        }
+        return try reduce(name, output)
+    }
+
+    func member(_ arguments: [MathExpression], environment: Environment, depth: Int) throws -> ComponentTree {
+        guard arguments.count >= 2, case .symbol(let member) = arguments[1] else { throw MathError.domain("A member call requires a receiver and property name") }
+        if ["random", "shuffle"].contains(member.lowercased()) { throw MathError.unsupported("Materialize seeded simulations in the document before selective component evaluation") }
+        let values = try ([arguments[0]] + Array(arguments.dropFirst(2))).map { try compile($0, environment: environment, depth: depth) }
+        return try broadcast(values, eligible: Set(values.indices)) { inputs in
+            let numeric = ["x", "y", "z", "pdf", "pmf", "cdf", "inversecdf", "quantile", "mean", "median", "var", "variance", "stdev", "stddev", "p", "pleft", "pright", "score", "statistic", "dof", "df", "stderr", "estimate", "lower", "upper", "confidence", "level", "red", "green", "blue", "length", "magnitude", "radius", "area", "perimeter"].contains(member.lowercased())
+            let id = try self.node(.member(member, inputs), symbols: self.symbols(inputs), kind: numeric ? .scalar : .unknown)
+            return try self.opaque(id)
+        }
+    }
+
+    func listCall(_ originalName: String, _ values: [ComponentTree], environment: Environment) throws -> ComponentTree? {
+        let name = originalName.lowercased()
+        if name == "join" {
+            guard values.allSatisfy(\.exactShape) else { throw MathError.unsupported("Joining variable-length graph lists needs an explicitly fixed list") }
+            return try list(values.flatMap { $0.list ?? [$0] })
+        }
+        if name == "reverse" {
+            guard values.count == 1, let children = values[0].list else { throw MathError.domain("reverse requires one list") }
+            guard values[0].exactShape else { throw MathError.unsupported("Reversing a variable-length graph list has no fixed structural index mapping") }
+            return try list(Array(children.reversed()))
+        }
+        if name == "repeat" {
+            guard values.count == 2 else { throw MathError.functionArity(name, expected: "2", actual: values.count) }
+            let countID = try materialize(values[1])
+            guard let counts = try constantValue(countID) else { throw MathError.unsupported("Repeat counts depending on a plot coordinate have no fixed structural bound") }
+            let indexSource: MathValue
+            if counts.listValue != nil {
+                guard let children = values[0].list else { throw MathError.domain("Frequency repeat requires a list of values") }
+                indexSource = .list(children.indices.map { .integer(Int64($0 + 1)) })
+            } else { indexSource = .integer(1) }
+            let indices = try node(.call("repeat", [materialize(literal(indexSource)), countID], builtinOnly: true, globals: [:]), symbols: nodes[countID].symbols)
+            let expected = try constantValue(indices)!
+            let indexTree = try projected(indices, value: expected)
+            let source = counts.listValue == nil ? [values[0]] : values[0].list!
+            return try list(indexTree.list!.map { try selected(source, index: scalar($0, operation: "Repeat index")) })
+        }
+        if name == "range" || name == "rangepattern" || name == "unique" {
+            let ids = try values.map(materialize)
+            let id = try node(.call(originalName, ids, builtinOnly: true, globals: [:]), symbols: symbols(ids))
+            guard let result = try constantValue(id) else { throw MathError.unsupported("\(originalName) has an input-dependent list shape; materialize it in a document list before plotting components") }
+            return try projected(id, value: result)
+        }
+        if name == "at" {
+            guard values.count == 2, let source = values[0].list else { throw MathError.domain("at requires a list and one-based indices") }
+            if let indices = values[1].list {
+                guard values[0].exactShape, values[1].exactShape else { throw MathError.unsupported("List filtering needs fixed source/index shapes") }
+                let sourceIndices = try literal(.list(source.indices.map { .integer(Int64($0 + 1)) }))
+                let selection = try node(.call("at", [materialize(sourceIndices), materialize(values[1])], builtinOnly: true, globals: [:]), symbols: values[1].symbols)
+                if let actual = try constantValue(selection) {
+                    let selectors = try projected(selection, value: actual)
+                    return try list(selectors.list!.map { try selected(source, index: scalar($0, operation: "List index")) })
+                }
+                var output: [ComponentTree] = []
+                for index in indices.indices {
+                    let selector = try node(.projection(selection, path: [index + 1], shape: nil), symbols: nodes[selection].symbols, kind: .scalar)
+                    output.append(try selected(source, index: selector))
+                }
+                return try list(output, extraSymbols: values[1].symbols, exact: false)
+            }
+            return try selected(source, index: scalar(values[1], operation: "A list index"))
+        }
+        if name == "slice" {
+            guard values.count == 2 || values.count == 3, let source = values[0].list else { throw MathError.domain("slice requires a list and one-based endpoints") }
+            guard values[0].exactShape else { throw MathError.unsupported("A slice requires a source list of fixed structural length") }
+            let first = try scalar(values[1], operation: "Slice start")
+            let last: Int?
+            if values.count == 3 { last = try scalar(values[2], operation: "Slice end") }
+            else { last = nil }
+            let parameters = [first] + (last.map { [$0] } ?? [])
+            let sourceIndices = try materialize(literal(.list(source.indices.map { .integer(Int64($0 + 1)) })))
+            let indexList = try node(.call("slice", [sourceIndices] + parameters, builtinOnly: true, globals: [:]), symbols: symbols(parameters))
+            if let actual = try constantValue(indexList) {
+                let selectors = try projected(indexList, value: actual)
+                return try list(selectors.list!.map { try selected(source, index: scalar($0, operation: "Slice index")) })
+            }
+            var output: [ComponentTree] = []
+            for offset in source.indices {
+                let index = try node(.sliceIndex(first: first, last: last, count: source.count, offset: offset), symbols: symbols(parameters), kind: .scalar)
+                output.append(try selected(source, index: index))
+            }
+            return try list(output, extraSymbols: symbols(parameters), exact: false)
+        }
+        if name == "sort" {
+            guard values.count == 1 || values.count == 2, let source = values[0].list else { throw MathError.domain("sort requires a list and optional keys") }
+            guard values.allSatisfy(\.exactShape) else { throw MathError.unsupported("Sorting requires a fixed structural list length") }
+            let keys = values.count == 2 ? values[1] : values[0]
+            let indices = try literal(.list(source.indices.map { .integer(Int64($0 + 1)) }))
+            let order = try node(.call("sort", [materialize(indices), materialize(keys)], builtinOnly: true, globals: [:]), symbols: keys.symbols)
+            var output: [ComponentTree] = []
+            for index in source.indices {
+                let selector = try node(.projection(order, path: [index + 1], shape: nil), symbols: keys.symbols, kind: .scalar)
+                output.append(try selected(source, index: selector))
+            }
+            return try list(output)
+        }
+        if ["sum", "total", "product", "mean"].contains(name) {
+            let elements = values.flatMap { $0.list ?? [$0] }
+            guard values.allSatisfy(\.exactShape) else { throw MathError.unsupported("Reducing a variable-length graph list requires a fixed list") }
+            guard !elements.isEmpty else {
+                if name == "mean" { throw MathError.domain("mean requires at least one value") }
+                return try literal(.integer(name == "product" ? 1 : 0))
+            }
+            return try reduce(name, elements)
+        }
+        return nil
+    }
+
+    func reduce(_ name: String, _ elements: [ComponentTree]) throws -> ComponentTree {
+        // The shared reducer preserves its original left-to-right rounding and
+        // iteration budget. Expanding a long sum into a deeply nested AST would
+        // incorrectly spend recursion depth on ordinary data-list elements.
+        try broadcast(elements, eligible: Set(elements.indices)) { arguments in
+            let kind = arguments.allSatisfy({ self.nodes[$0].kind == .scalar }) ? MathComponentValueKind.scalar : self.commonKind(arguments)
+            return try self.leaf(self.node(.call(name, arguments, builtinOnly: true, globals: [:]), symbols: self.symbols(arguments), kind: kind))
+        }
+    }
+
+    func selected(_ candidates: [ComponentTree], index: Int) throws -> ComponentTree {
+        if immutable(index) {
+            do {
+                if let constant = try constantValue(index) {
+                    let position = try BuiltinFunctions.integer(constant)
+                    if position >= 1, position <= candidates.count { return try require(leaf(index), before: candidates[position - 1]) }
+                }
+            } catch MathError.domain { /* A domain error remains local to this component. */ }
+            catch MathError.divisionByZero { /* Evaluated only if this component is requested. */ }
+        }
+        guard !candidates.isEmpty else { return try leaf(node(.selection(index: index, candidates: []), symbols: nodes[index].symbols)) }
+        return try merge(candidates.map(Optional.some)) { _, leaves in
+            let choices = leaves.map { $0?.leaf }
+            let available = choices.compactMap { $0 }
+            return try self.leaf(self.node(.selection(index: index, candidates: choices), symbols: self.nodes[index].symbols.union(self.symbols(available)), kind: self.commonKind(available)))
+        }
+    }
+
+    func immutable(_ index: Int) -> Bool {
+        !reachable([index]).contains { identifier in
+            switch nodes[identifier].operation {
+            case .binding, .slot: return true
+            case .call(let name, _, let builtinOnly, _): return !builtinOnly && (engine.nativeFunctions[name] != nil || engine.userFunctions[name] != nil)
+            default: return false
+            }
+        }
+    }
+    func knownTruth(_ index: Int) throws -> Bool? {
+        guard immutable(index) else { return nil }
+        do { return try constantValue(index).map(truth) }
+        catch MathError.domain { return nil }
+        catch MathError.divisionByZero { return nil }
+    }
+
+    /// Shape evaluation is permitted only when all actual inputs are already
+    /// bound. In particular, an internal integration slot is not a sample at 0.
+    func constantValue(_ index: Int) throws -> MathValue? {
+        guard nodes[index].symbols.isEmpty else { return nil }
+        let visited = reachable([index])
+        if visited.contains(where: { if case .slot = nodes[$0].operation { return true }; return false }) { return nil }
+        var configured = engine
+        let remaining = min(engine.options.maximumSteps, 1_000_000) - staticSteps
+        guard remaining > 0 else { throw MathError.resourceLimit("Structural component preparation exhausted its step budget") }
+        configured.options.maximumSteps = remaining
+        let evaluator = ExpressionEvaluator(engine: configured, globalBindings: constants)
+        defer { staticSteps += evaluator.steps }
+        return try ComponentEvaluationFrame(nodes: nodes, evaluator: evaluator, bindings: constants).evaluate(index)
+    }
+    func opaque(_ index: Int) throws -> ComponentTree {
+        if nodes[index].kind != .unknown { return leaf(index) }
+        do {
+            if let value = try constantValue(index) { return try projected(index, value: value) }
+        } catch MathError.domain { return leaf(index) }
+        catch MathError.divisionByZero { return leaf(index) }
+        catch MathError.notReal { return leaf(index) }
+        return leaf(index)
+    }
+    func projected(_ index: Int, value: MathValue, path: [Int] = [], shape: ComponentShape? = nil) throws -> ComponentTree {
+        let shape = shape ?? ComponentShape(value)
+        if let values = value.listValue {
+            return try list(values.enumerated().map { try projected(index, value: $0.element, path: path + [$0.offset + 1], shape: shape) }, extraSymbols: nodes[index].symbols)
+        }
+        let id = try node(.projection(index, path: path, shape: shape), symbols: nodes[index].symbols, kind: ComponentShape.kind(value))
+        return leaf(id)
+    }
+    func reachable(_ roots: [Int]) -> Set<Int> {
+        var found = Set<Int>(), stack = roots
+        while let value = stack.popLast() {
+            if found.insert(value).inserted { stack.append(contentsOf: nodes[value].children) }
+        }
+        return found
+    }
+}

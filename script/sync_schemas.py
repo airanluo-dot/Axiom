@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("workspace", "geometry", "strokes", "function-plugin")
+NAMES = ("workspace", "geometry", "strokes", "function-plugin", "plot-series")
 
 def synchronize(check=False):
     destination = ROOT / "Sources/AxiomDocument/Resources"

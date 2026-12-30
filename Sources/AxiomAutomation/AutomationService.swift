@@ -151,6 +151,7 @@ public struct AutomationService: Sendable {
         case "regression.fit": return try inlineRegressionOperation(a)
         case "plot2d": return try plot2DOperation(a)
         case "plot.colors": return try plotColorsOperation(a)
+        case "plot.primitives": return try primitivePlotOperation(a)
         case "plot3d": return try plot3DOperation(a)
         case "geometry": return try geometryOperation(a)
         case "convert": return try UnitConversions.convert(a)

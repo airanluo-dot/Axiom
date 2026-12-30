@@ -157,22 +157,30 @@ enum NativePlotColors {
         }
         let allPositions = positions + additional
         let result = try PlotColorResolver.resolve(style: style, document: document, coordinates: allPositions)
-        guard result.colors.count == allPositions.count, result.opacities.count == allPositions.count else {
+        return try mapping(colors: result.colors, opacities: result.opacities, groupCounts: groupCounts,
+                           additionalCount: additional.count, diagnostics: result.diagnostics)
+    }
+
+    static func mapping(colors: [MathColor], opacities: [Double], groupCounts: [Int],
+                        additionalCount: Int, diagnostics: [String]) throws -> NativePlotColorMapping {
+        guard additionalCount >= 0, groupCounts.allSatisfy({ $0 >= 0 }),
+              groupCounts.reduce(0, +) + additionalCount == colors.count, opacities.count == colors.count,
+              opacities.allSatisfy({ $0.isFinite && (0...1).contains($0) }) else {
             throw PlotError.invalidArgument("The color evaluator returned a different number of colors than sampled coordinates")
         }
-        var colors: [NativePlotColor] = []
-        colors.reserveCapacity(result.colors.count)
-        for index in result.colors.indices {
+        var mapped: [NativePlotColor] = []
+        mapped.reserveCapacity(colors.count)
+        for index in colors.indices {
             if index % 1024 == 0 { try Task.checkCancellation() }
-            colors.append(NativePlotColor(result.colors[index], opacity: result.opacities[index]))
+            mapped.append(NativePlotColor(colors[index], opacity: opacities[index]))
         }
         var offset = 0
         let grouped = groupCounts.map { count -> [NativePlotColor] in
             let end = offset + count
             defer { offset = end }
-            return Array(colors[offset..<end])
+            return Array(mapped[offset..<end])
         }
-        return NativePlotColorMapping(groups: grouped, additional: Array(colors[offset...]), diagnostics: result.diagnostics)
+        return NativePlotColorMapping(groups: grouped, additional: Array(mapped[offset...]), diagnostics: diagnostics)
     }
 
     private static func mean(_ values: [Double]) throws -> Double {

@@ -2,6 +2,7 @@ import Foundation
 
 public enum WorkspaceMode: String, Codable, Sendable, CaseIterable { case learning, professional }
 public enum BlockKind: String, Codable, Sendable, CaseIterable { case expression, plot2D, plot3D, geometry, table, note, image, slider, action }
+public enum PlotColorScope: String, Codable, Sendable, CaseIterable { case samples, objects }
 
 public struct BlockStyle: Codable, Equatable, Sendable {
     public var color: String
@@ -9,8 +10,11 @@ public struct BlockStyle: Codable, Equatable, Sendable {
     public var opacity: Double
     /// Optional shared-engine color formula. Missing/blank uses the fixed color.
     public var colorExpression: String?
-    public init(color: String = "#0A84FF", lineWidth: Double = 2, opacity: Double = 1, colorExpression: String? = nil) {
+    /// Nil retains the original per-sample color-list semantics.
+    public var colorScope: PlotColorScope?
+    public init(color: String = "#0A84FF", lineWidth: Double = 2, opacity: Double = 1, colorExpression: String? = nil, colorScope: PlotColorScope? = nil) {
         self.color = color; self.lineWidth = lineWidth; self.opacity = opacity; self.colorExpression = colorExpression
+        self.colorScope = colorScope
     }
 }
 public struct TableData: Codable, Equatable, Sendable {
@@ -58,8 +62,12 @@ public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
     public var timerInterval: Double?
     /// Zero-based notebook column. Missing values place the block in the first column.
     public var column: Int?
-    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil) {
+    /// An explicit value assignment may bind a coordinate name such as x;
+    /// ordinary expression equations keep their existing plotting semantics.
+    public var isValueDefinition: Bool?
+    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil, isValueDefinition: Bool? = nil) {
         self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind; self.timerInterval = timerInterval; self.column = column
+        self.isValueDefinition = isValueDefinition
     }
 }
 public struct WorkspaceSettings: Codable, Equatable, Sendable {
@@ -105,6 +113,7 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         let columns = settings.notebookColumns ?? 1
         guard (1...4).contains(columns) else { throw DocumentError.invalid("Notebook columns must be 1...4") }
         for block in blocks {
+            if block.isValueDefinition == true, block.kind != .expression { throw DocumentError.invalid("Explicit value definitions require an expression block") }
             guard (0..<columns).contains(block.column ?? 0) else { throw DocumentError.invalid("A block's column must exist in the notebook layout") }
             guard block.style.lineWidth.isFinite, block.style.lineWidth > 0, block.style.opacity.isFinite, (0...1).contains(block.style.opacity) else { throw DocumentError.invalid("Invalid block style") }
             if let expression = block.style.colorExpression, expression.utf8.count > 65_536 { throw DocumentError.invalid("A color formula may contain at most 65536 UTF-8 bytes") }

@@ -1,9 +1,8 @@
-#if os(macOS)
 import Foundation
 
-enum FormulaNavigationDirection: Equatable { case left, right, up, down, next, previous }
-enum FormulaCaretPosition: Equatable { case start, end, offset(Int) }
-struct FormulaNavigationTarget: Equatable { var id: UUID; var caret: FormulaCaretPosition }
+enum FormulaNavigationDirection: Equatable, Sendable { case left, right, up, down, next, previous }
+enum FormulaCaretPosition: Equatable, Sendable { case start, end, offset(Int) }
+struct FormulaNavigationTarget: Equatable, Sendable { var id: UUID; var caret: FormulaCaretPosition }
 
 extension FormulaTree {
     var atomIDs: [UUID] { kind == .atom ? [id] : children.flatMap(\.atomIDs) }
@@ -27,7 +26,7 @@ extension FormulaTree {
                 case .fraction, .subscripted:
                     if down && branch == 0 { target = ancestor.children[safe: 1] }
                     if !down && branch == 1 { target = ancestor.children[safe: 0] }
-                case .power:
+                case .power, .indexedRoot:
                     if !down && branch == 0 { target = ancestor.children[safe: 1] }
                     if down && branch == 1 { target = ancestor.children[safe: 0] }
                 case .matrix, .cases:
@@ -55,7 +54,7 @@ extension FormulaTree {
         }
     }
 
-    private func path(to target: UUID) -> [Int]? {
+    func path(to target: UUID) -> [Int]? {
         if id == target { return [] }
         for index in children.indices {
             if let suffix = children[index].path(to: target) { return [index] + suffix }
@@ -63,7 +62,7 @@ extension FormulaTree {
         return nil
     }
 
-    private func node(at path: [Int]) -> FormulaTree? {
+    func node(at path: [Int]) -> FormulaTree? {
         guard let first = path.first else { return self }
         return children[safe: first]?.node(at: Array(path.dropFirst()))
     }
@@ -72,4 +71,3 @@ extension FormulaTree {
 private extension Array {
     subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
 }
-#endif

@@ -12,6 +12,7 @@ private struct RenderedMesh: Sendable {
     var interior: [Point3D] = []
     var isRegion = false
     var strictBoundary = false
+    var path: [Int] = []
 }
 
 private struct PlotSnapshot3D: Sendable {
@@ -29,6 +30,7 @@ private struct RenderedSpaceCurve: Sendable {
     /// Original callback inputs remain attached after display normalization.
     /// Colors are evaluated against the original coordinates before this step.
     var parameters: [[PlotSampleParameters]]?
+    var path: [Int] = []
 }
 
 private struct PlotCameraCommand {
@@ -110,28 +112,75 @@ struct Plot3DView: View {
             for block in document.blocks where block.enabled && block.kind == .plot3D && !block.source.isEmpty {
                 if Task.isCancelled { break }
                 do {
-                    var warnings: [String]
-                    if block.plotKind == "curve" {
-                        let curve = try WorkspacePlotter.curve3D(source: block.source, document: document, range: settings.xMin...settings.xMax)
-                        let colors = try NativePlotColors.curve3D(curve, style: block.style, document: document)
-                        result.curves.append(RenderedSpaceCurve(block: block,
-                            segments: try curve.segments.map { try $0.map(space.point) }, colors: colors,
-                            parameters: curve.parameters))
-                        warnings = curve.warnings + colors.diagnostics
+                    let title = block.title.isEmpty ? block.source : block.title
+                    let warnings: [String]
+                    let isPrimitive: Bool
+                    if block.plotKind == "primitive" { isPrimitive = true }
+                    else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document) }
+                    if isPrimitive {
+                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 3)
+                        let presentation = try NativePrimitivePlotColors.threeDimensional(primitives.series, style: block.style, document: document)
+                        for member in presentation.visibleMembers {
+                            do {
+                                if let curve = member.curve, let colors = member.curveColors {
+                                    result.curves.append(RenderedSpaceCurve(block: block,
+                                        segments: try curve.segments.map { try $0.map(space.point) }, colors: colors,
+                                        parameters: curve.parameters, path: member.path))
+                                }
+                                if let mesh = member.mesh, let colors = member.meshColors {
+                                    result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(mesh), colors: colors, path: member.path))
+                                }
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
+                    } else if block.plotKind == "curve" {
+                        let series = try WorkspacePlotter.curveSeries3D(source: block.source, document: document, range: settings.xMin...settings.xMax)
+                        let presentation = try NativePlotSeriesColors.curve3D(series, style: block.style, document: document)
+                        for member in presentation.visibleMembers {
+                            do {
+                                let curve = member.geometry
+                                result.curves.append(RenderedSpaceCurve(block: block,
+                                    segments: try curve.segments.map { try $0.map(space.point) }, colors: member.colors,
+                                    parameters: curve.parameters, path: member.path))
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
                     } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
-                        let region = try WorkspacePlotter.region3D(source: block.source, document: document, bounds: bounds)
-                        let colors = try NativePlotColors.mesh3D(region.boundary, interior: region.interiorSamples, style: block.style, document: document)
-                        result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(region.boundary), colors: colors, interior: try region.interiorSamples.map(space.point),
-                                                          isRegion: true, strictBoundary: relation.op == "<" || relation.op == ">"))
-                        warnings = region.warnings + region.boundary.warnings + colors.diagnostics
+                        let series = try WorkspacePlotter.regionSeries3D(source: block.source, document: document, bounds: bounds)
+                        let presentation = try NativePlotSeriesColors.region3D(series, style: block.style, document: document)
+                        for member in presentation.visibleMembers {
+                            do {
+                                let region = member.geometry
+                                result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(region.boundary),
+                                    colors: member.colors, interior: try region.interiorSamples.map(space.point),
+                                    isRegion: true, strictBoundary: relation.op == "<" || relation.op == ">", path: member.path))
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
                     } else {
-                        let mesh = try WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds)
-                        let colors = try NativePlotColors.mesh3D(mesh, style: block.style, document: document)
-                        result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(mesh), colors: colors))
-                        warnings = mesh.warnings + colors.diagnostics
+                        let series = try WorkspacePlotter.meshSeries3D(source: block.source, document: document, bounds: bounds)
+                        let presentation = try NativePlotSeriesColors.mesh3D(series, style: block.style, document: document)
+                        for member in presentation.visibleMembers {
+                            do {
+                                result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(member.geometry), colors: member.colors, path: member.path))
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
                     }
                     for warning in warnings {
-                        let message = "\(block.title.isEmpty ? block.source : block.title)：\(warning)"
+                        let message = title + "：" + warning
                         if !result.errors.contains(message) { result.errors.append(message) }
                     }
                 } catch { result.errors.append("\(block.title.isEmpty ? block.source : block.title)：\(error.localizedDescription)") }
@@ -170,9 +219,11 @@ private struct NativeSurfaceView: NSViewRepresentable {
         if context.coordinator.snapshot != snapshot.id || context.coordinator.wireframe != wireframe {
             scene.rootNode.childNodes.filter { $0.name == "surface" || $0.name == "axes" }.forEach { $0.removeFromParentNode() }
             view.setCurves(snapshot.curves.map { item in
-                NativeSpaceCurveSource(id: item.block.id, title: item.block.title.isEmpty ? item.block.source : item.block.title,
+                let title = item.block.title.isEmpty ? item.block.source : item.block.title
+                let identity = NativePlotMemberID(blockID: item.block.id, path: item.path)
+                return NativeSpaceCurveSource(id: item.block.id, title: identity.label(title: title),
                     segments: item.segments.map { $0.map { Point3D(x: $0.x, y: $0.z, z: -$0.y) } },
-                    colors: item.colors.groups, lineWidth: item.block.style.lineWidth)
+                    colors: item.colors.groups, lineWidth: item.block.style.lineWidth, path: item.path)
             })
             for item in snapshot.meshes {
                 if !item.interior.isEmpty {
@@ -194,24 +245,9 @@ private struct NativeSurfaceView: NSViewRepresentable {
                     scene.rootNode.addChildNode(node)
                 }
                 guard !item.mesh.vertices.isEmpty, !item.mesh.triangles.isEmpty else { continue }
-                let vertices = item.mesh.vertices.map { SCNVector3(Float($0.x), Float($0.z), Float(-$0.y)) }
-                let normals = item.mesh.normals.map { SCNVector3(Float($0.x), Float($0.z), Float(-$0.y)) }
-                let indices = item.mesh.triangles.flatMap { [UInt32($0.a), UInt32($0.b), UInt32($0.c)] }
-                let data = indices.withUnsafeBytes { Data($0) }
-                let element = SCNGeometryElement(data: data, primitiveType: .triangles,
-                                                primitiveCount: item.mesh.triangles.count, bytesPerIndex: MemoryLayout<UInt32>.size)
-                var sources = [SCNGeometrySource(vertices: vertices)]
-                if normals.count == vertices.count { sources.append(SCNGeometrySource(normals: normals)) }
                 let colors = item.colors.groups[0]
                 let opacityScale = item.isRegion ? (item.strictBoundary ? 0.12 : 0.3) : 1.0
-                sources.append(NativeSceneColors.source(colors, opacityScale: opacityScale))
-                let geometry = SCNGeometry(sources: sources, elements: [element])
-                let material = NativeSceneColors.material(colors: colors, opacityScale: opacityScale, lightingModel: .physicallyBased)
-                material.isDoubleSided = true
-                material.fillMode = wireframe ? .lines : .fill
-                material.roughness.contents = 0.75
-                material.metalness.contents = 0.0
-                geometry.materials = [material]
+                let geometry = NativeMeshGeometry.make(item.mesh, colors: colors, opacityScale: opacityScale, wireframe: wireframe)
                 let node = SCNNode(geometry: geometry)
                 node.name = "surface"
                 scene.rootNode.addChildNode(node)

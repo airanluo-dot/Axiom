@@ -48,19 +48,56 @@ extension AutomationService {
     }
     func plot2DOperation(_ a: [String: JSONValue]) throws -> JSONValue {
         let document = try workspace(a), expression = try a.string("expression"), bounds = try bounds2D(a)
+        try bounds.validate()
+        let kind = try a.string("kind", default: "auto")
+        guard ["auto", "primitive"].contains(kind) else { throw AutomationError.invalidArgument("2D plot kind must be auto or primitive") }
+        let primitive = kind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
+        if primitive {
+            var arguments = a; arguments["dimension"] = .number(2)
+            return .object(["kind": .string("primitiveSeries"), "dimension": .number(2), "primitive": try primitivePlotOperation(arguments), "bounds": try .from(bounds)])
+        }
         let relation = WorkspacePlotter.relation(expression)
         let isInequality = relation.map { ["<", "<=", ">", ">="].contains($0.op) } ?? false
         if isInequality {
-            return .object(["kind": .string("region"), "strict": .bool(relation?.op == "<" || relation?.op == ">"), "region": try .from(WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 96, range: 8...512), mathModules: mathModules)), "bounds": try .from(bounds)])
+            let series = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds,
+                resolution: a.integer("resolution", default: 96, range: 8...512), mathModules: mathModules,
+                maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+            return try plotSeriesResult(series, kind: "region", field: "region", dimension: 2,
+                extra: ["strict": .bool(relation?.op == "<" || relation?.op == ">"), "bounds": .from(bounds)])
         }
-        let curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: a.integer("samples", default: 256, range: 16...8192), mathModules: mathModules)
-        return .object(["kind": .string("curve"), "curve": try .from(curve), "bounds": try .from(bounds)])
+        let series = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds,
+            samples: a.integer("samples", default: 256, range: 16...8192), mathModules: mathModules,
+            maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
+            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+        return try plotSeriesResult(series, kind: "curve", field: "curve", dimension: 2, extra: ["bounds": .from(bounds)])
     }
     func plot3DOperation(_ a: [String: JSONValue]) throws -> JSONValue {
         let document = try workspace(a), expression = try a.string("expression"), bounds = try bounds3D(a)
+        try bounds.validate()
         let kind = try a.string("kind", default: "surface")
-        if kind == "curve" { return .object(["kind": .string(kind), "curve": try .from(WorkspacePlotter.curve3D(source: expression, document: document, range: interval(a, defaultLower: 0, defaultUpper: 2 * .pi), samples: a.integer("samples", default: 512, range: 2...8192), mathModules: mathModules))]) }
-        if kind == "region" { return .object(["kind": .string(kind), "region": try .from(WorkspacePlotter.region3D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 24, range: 4...64), mathModules: mathModules))]) }
+        let primitive: Bool
+        if kind == "primitive" { primitive = true }
+        else if ["surface", "implicit", "parametric", "curve"].contains(kind) { primitive = try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules) }
+        else { primitive = false }
+        if primitive {
+            var arguments = a; arguments["dimension"] = .number(3)
+            return .object(["kind": .string("primitiveSeries"), "dimension": .number(3), "primitive": try primitivePlotOperation(arguments)])
+        }
+        if kind == "curve" {
+            let series = try WorkspacePlotter.curveSeries3D(source: expression, document: document,
+                range: interval(a, defaultLower: 0, defaultUpper: 2 * .pi), samples: a.integer("samples", default: 512, range: 2...8192), mathModules: mathModules,
+                maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+            return try plotSeriesResult(series, kind: "curve", field: "curve", dimension: 3)
+        }
+        if kind == "region" {
+            let series = try WorkspacePlotter.regionSeries3D(source: expression, document: document, bounds: bounds,
+                resolution: a.integer("resolution", default: 24, range: 4...64), mathModules: mathModules,
+                maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+            return try plotSeriesResult(series, kind: "region", field: "region", dimension: 3)
+        }
         if ["tangent", "section", "revolution"].contains(kind) {
             let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
             let residual = WorkspacePlotter.relation(expression).map(WorkspacePlotter.residual) ?? expression
@@ -82,7 +119,29 @@ extension AutomationService {
             }
         }
         guard ["surface", "implicit", "parametric"].contains(kind) else { throw AutomationError.invalidArgument("Unknown 3D plot kind") }
-        return .object(["kind": .string("mesh"), "mesh": try .from(WorkspacePlotter.mesh3D(source: expression, document: document, bounds: bounds, resolution: a.integer("resolution", default: 40, range: 4...128), mathModules: mathModules))])
+        let series = try WorkspacePlotter.meshSeries3D(source: expression, document: document, bounds: bounds,
+            resolution: a.integer("resolution", default: 40, range: 4...128), mathModules: mathModules,
+            maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
+            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+        return try plotSeriesResult(series, kind: "mesh", field: "mesh", dimension: 3)
+    }
+
+    private func plotSeriesResult<G: Codable & Sendable>(_ series: PlotSeries<G>, kind: String, field: String,
+        dimension: Int, extra: [String: JSONValue] = [:]) throws -> JSONValue {
+        try series.validate()
+        var response = extra
+        if series.isList {
+            response["kind"] = .string(kind + "Series")
+            response["dimension"] = .number(Double(dimension))
+            response["series"] = try .from(series)
+        } else {
+            guard let member = series.members.first else { throw PlotError.noFiniteSamples }
+            if let error = member.componentError { throw AutomationError.invalidArgument(error.message) }
+            guard let geometry = member.geometry else { throw PlotError.noFiniteSamples }
+            response["kind"] = .string(kind)
+            response[field] = try .from(geometry)
+        }
+        return .object(response)
     }
     func geometryOperation(_ a: [String: JSONValue]) throws -> JSONValue {
         let op = try a.string("op", default: "evaluate")

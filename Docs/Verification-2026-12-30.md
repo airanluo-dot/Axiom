@@ -329,3 +329,57 @@ The same snapshot checks structured formula navigation before an AppKit edit
 transaction begins, preserving existing slot navigation while retaining the
 new undo transaction boundary. Actual command-dispatch tests cover navigation
 without creating text changes or spurious undo registrations.
+
+### Build 32 actual results
+
+Build 32 (`34e3d56847dce9f7b2ebfd1e6464139767ac2ca9`) passed all **411 XCTest
+cases and 31 Swift Testing cases** in the shared job, followed by the actual CLI
+and MCP subprocess harness. Native job 163451592064 then compiled successfully
+on macOS 27.0.1/Xcode 27.1/Swift 6.4 in 127.67 seconds. Its xUnit artifact
+contains **430 XCTest cases: 424 passed and six failed**. Five failures concern
+PDF logical text/search, including the new rewrite fixture. The sixth is the
+actual pixel-color fixture for coincident three-dimensional parameter points.
+The PDF rewrite did not satisfy PDFKit extraction, so its passing lexical tests
+and unchanged pixels are not sufficient acceptance.
+
+All **35 native app Swift Testing cases passed**, including the actual IME
+commit, marked text, deletion/undo/redo, Unicode arrow selections and structural
+command transaction tests. This verifies those specific AppKit fixtures; it is
+not physical Chinese-input or accessibility acceptance. Of 16 recognition
+Swift Testing cases, the two real-image cases still failed. Both the original
+accurate Vision request and the explicitly selected CPU retry returned
+`Foundation._GenericObjCError.nilError`; the retry output now records
+`VNComputeStageMain:cpu` as the actual requested assignment and preserves the
+preceding failure. Recognition remains unresolved. The one math-note token
+Swift Testing case passed separately.
+
+The failed native test step prevented native CLI, distribution packaging and
+app-launch steps from running. Build 31's queued native job was subsequently
+reported cancelled with no executed steps. No successful installer, signature,
+notarization, physical test or GitHub Release is asserted.
+
+[Build 32 shared job](https://github.com/airanluo-dot/Axiom/actions/runs/52804544633/job/163450319686),
+[native job](https://github.com/airanluo-dot/Axiom/actions/runs/52804544633/job/163451592064),
+[native evidence archive](https://github.com/airanluo-dot/Axiom/actions/runs/52804544633/artifacts/18264088893).
+The downloaded native archive was independently checked against GitHub's digest:
+`c265f1e46b5faa62d3e839f12def4f7643a4d7a995c6c9fd17ad5754e644bfe6`.
+It retains the original recognition PNGs/failure JSON, PDF/PNG/text-bound fixtures
+and native xUnit report. These observations were recorded at approximately
+02:05 Beijing on 31 December.
+
+## Build 33 candidate: shared components and native structural editing
+
+The next coherent snapshot adds the shared mathematical component planner,
+independent list plots, complete component-path color mapping, typed spatial
+primitives with retained boundaries and fills, primitive API/export/native
+consumers, structural formula selection/templates/clipboard, and simultaneous
+typed/indexed/table actions. Its new tests include actual CLI/MCP list and
+primitive requests, exact typed disk actions, geometry topology, extreme-range
+clipping, object colors and native editable structure interactions.
+
+At preparation time, repository metadata, schema synchronization, Python syntax
+and whitespace checks pass locally. This Linux editor has no Swift compiler or
+macOS SDK. New Swift compilation, mathematics, AppKit and Metal assertions must
+run in the corresponding CI jobs before any pass is recorded. The preceding
+build's pass counts do not cover this snapshot. Known shape-planning, timer and
+recognition limits remain part of the same unreleased first-Beta target.

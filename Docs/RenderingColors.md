@@ -64,11 +64,12 @@ vertex is not represented as a new function evaluation. Its color interpolates
 the two resolved source colors. Coincident stationary dots are painted in source
 order, so later samples may cover earlier samples at the same pixel.
 
-`PlotColorResolver.coordinates(for:)` is the common mapping for the native UI,
-SVG/PDF/PNG exports and structured tools. `plot.colors` accepts exactly one of
-`coordinates`, `curve2D`, `curve3D` or `mesh3D`; the latter three accept the full
-curve/mesh returned by the plot operations and validate its provenance before
-resolving colors. A document variable remains an ordinary variable where no
+`PlotColorResolver.coordinates(for:)` and `PlotSeriesColorResolver` provide the
+common mapping for native UI, SVG/PDF/PNG exports and structured tools.
+`plot.colors` accepts exactly one of `coordinates`, `curve2D`, `curve3D`,
+`mesh3D`, `curveSeries2D`, `regionSeries2D`, `curveSeries3D`, `meshSeries3D`,
+`regionSeries3D` or `primitiveSeries`. Geometry inputs retain and validate the
+complete provenance returned by the plot operations. A document variable remains an ordinary variable where no
 local parameter exists; an undefined name remains an error.
 
 2D line attributes interpolate encoded sRGB between sampled vertices. SceneKit
@@ -84,6 +85,31 @@ once. A filled inequality applies its additional area-fill attenuation after
 that. Cropping never joins separate source segments. Very large 2D intersections
 use exact binary-rational construction before final binary64 rounding so a
 rounded interpolation fraction cannot move the visible line.
+
+## Lists of objects and primitive surfaces
+
+`BlockStyle.colorScope` selects `samples` or `objects`; absence preserves
+`samples`. Sample colors use the retained vertices of the whole family in
+member order before splitting native display buffers. Object colors evaluate
+once for the whole family. One color broadcasts to every object; a color list
+matches original leaf-object order. A singleton color list colors only the
+first object. Missing list entries set `hiddenByColor:true`, without deleting
+the mathematical geometry. An earlier component error still occupies its
+original object index. Nested component paths are retained in the color result.
+
+Object coloring does not manufacture x/y/z or t/u/v coordinates. Such names
+must exist in the document if the expression uses them. Sample coloring receives
+only genuine coordinates and parameter provenance from that geometry.
+
+A two-dimensional primitive maps boundary vertices first, then one actual
+polygon center per fill. A three-dimensional primitive maps curve vertices
+first, then mesh vertices. These exact orders are shared by `PrimitivePlotLayout`
+and the native/export consumers. A triangle has a real face and closed boundary;
+its fill uses the resolved style opacity directly. The separate 0.18 attenuation
+belongs to inequality-region fills. Polygon clipping occurs after resolving
+original colors and before screen projection, retaining component/color indices
+even for fully clipped faces. Static primitive tessellation has no invented
+function parameters.
 
 ## References and licensing
 

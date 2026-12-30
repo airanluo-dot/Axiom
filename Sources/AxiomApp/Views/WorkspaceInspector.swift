@@ -81,28 +81,42 @@ struct WorkspaceInspector: View {
                         .disabled([.plot2D, .plot3D].contains(workspace.blocks[index].kind)
                                   && !(workspace.blocks[index].style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     if [.plot2D, .plot3D].contains(workspace.blocks[index].kind) {
+                        Picker("颜色对应", selection: colorScopeBinding(index)) {
+                            Text("每个采样点").tag(PlotColorScope.samples)
+                            Text("每个图形对象").tag(PlotColorScope.objects)
+                        }
+                        .accessibilityHint("明确选择颜色列表对应采样点还是数学列表中的图形对象。切换不会改变图形表达式。")
                         TextField("颜色表达式", text: colorExpressionBinding(index), axis: .vertical)
                             .font(.system(.body, design: .monospaced))
                             .lineLimit(1...5)
-                            .accessibilityHint("留空时使用色板。颜色表达式可引用文档变量和真实采样坐标。")
+                            .accessibilityHint(colorScope(index) == .objects
+                                ? "留空时使用色板。图形对象模式使用文档变量和颜色列表，不注入采样坐标。"
+                                : "留空时使用色板。采样点模式可引用文档变量和真实采样坐标。")
                         HStack {
                             Menu("插入颜色表达式") {
                                 Button("RGB") { workspace.blocks[index].style.colorExpression = "rgb(10,132,255)" }
-                                Button("HSV") { workspace.blocks[index].style.colorExpression = "hsv(30*x,1,1)" }
-                                Button("OKHSV") { workspace.blocks[index].style.colorExpression = "okhsv(30*x,0.8,0.9)" }
+                                Button("HSV") { workspace.blocks[index].style.colorExpression = colorScope(index) == .objects ? "hsv([0,120,240],1,1)" : "hsv(30*x,1,1)" }
+                                Button("OKHSV") { workspace.blocks[index].style.colorExpression = colorScope(index) == .objects ? "okhsv([0,120,240],0.8,0.9)" : "okhsv(30*x,0.8,0.9)" }
                                 Button("OKLab") { workspace.blocks[index].style.colorExpression = "oklab(0.7,0.1,-0.1)" }
-                                Button("OKLCH") { workspace.blocks[index].style.colorExpression = "oklch(0.7,0.15,30*x)" }
+                                Button("OKLCH") { workspace.blocks[index].style.colorExpression = colorScope(index) == .objects ? "oklch(0.7,0.15,[0,120,240])" : "oklch(0.7,0.15,30*x)" }
                             }
                             if workspace.blocks[index].style.colorExpression != nil {
                                 Button("使用色板") { workspace.blocks[index].style.colorExpression = nil }
                             }
                         }
-                        Text(workspace.blocks[index].kind == .plot3D
-                             ? "可使用 x、y、z 和文档变量。颜色在原始数学坐标上计算，随后插值到网格；曲面受光照影响。"
-                             : "可使用 x、y 和文档变量。曲线在采样点上计算颜色并沿边插值；不等式区域在每个网格多边形中心取色。")
-                            .font(.caption).foregroundStyle(.secondary)
-                        Text("参数曲线还提供真实 t；参数曲面提供 u、v；极坐标曲线提供原 theta 和带符号的 r，theta 遵循文档角度单位。其他图形不补造参数。支持单色或与采样数量一致的颜色列表；色相始终使用度数。计算错误及色域调整显示在图形旁。")
-                            .font(.caption).foregroundStyle(.secondary)
+                        if colorScope(index) == .objects {
+                            Text("单个颜色应用于所有图形对象；颜色列表按数学列表的分量顺序对应。没有匹配颜色的对象会隐藏，计算结果与分量编号保留，并在图形旁说明。空采样分量仍占用原位置。")
+                                .font(.caption).foregroundStyle(.secondary)
+                            Text("此模式只使用文档上下文，不注入 x、y、z 或 t、u、v 等采样参数。polyline 的点列表共同组成一个连线对象。")
+                                .font(.caption).foregroundStyle(.secondary)
+                        } else {
+                            Text(workspace.blocks[index].kind == .plot3D
+                                 ? "可使用 x、y、z 和文档变量。颜色在原始数学坐标上计算，随后插值到网格；曲面受光照影响。"
+                                 : "可使用 x、y 和文档变量。曲线在采样点上计算颜色并沿边插值；不等式区域在每个网格多边形中心取色。")
+                                .font(.caption).foregroundStyle(.secondary)
+                            Text("参数曲线提供真实 t，参数曲面提供 u、v，极坐标提供原 theta 和带符号的 r。其他图形不补造参数。颜色列表须为单色或匹配所有分量的总采样数，不按图形数量解释。theta 遵循文档角度单位；色相始终为度数。")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                     Slider(value: $workspace.blocks[index].style.opacity, in: 0...1) { Text("不透明度") }
                     Stepper("线宽：\(AxiomFormatting.number(workspace.blocks[index].style.lineWidth))", value: $workspace.blocks[index].style.lineWidth, in: 0.5...12, step: 0.5)
@@ -177,6 +191,14 @@ struct WorkspaceInspector: View {
         Binding(get: { workspace.blocks[index].style.colorExpression ?? "" }, set: { value in
             workspace.blocks[index].style.colorExpression = value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : value
         })
+    }
+
+    private func colorScope(_ index: Int) -> PlotColorScope {
+        workspace.blocks[index].style.colorScope ?? .samples
+    }
+
+    private func colorScopeBinding(_ index: Int) -> Binding<PlotColorScope> {
+        Binding(get: { colorScope(index) }, set: { workspace.blocks[index].style.colorScope = $0 })
     }
 
     @ViewBuilder private func analysisInformation(_ information: JSONValue) -> some View {

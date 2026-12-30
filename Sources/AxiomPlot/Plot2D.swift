@@ -1,5 +1,9 @@
 import Foundation
 
+/// A host's structural or resource failure must escape sampling instead of
+/// becoming a local undefined-domain hole. Ordinary domain errors stay local.
+public protocol PlotUnrecoverableSampleError: Error {}
+
 public enum PlotError: Error, LocalizedError, Sendable, CustomStringConvertible {
     case invalidArgument(String), noFiniteSamples, evaluationBudgetExceeded
     public var errorDescription: String? { description }
@@ -432,6 +436,7 @@ func evaluatedPlotSample<T>(_ operation: () throws -> T) throws -> T? {
     }
     catch is CancellationError { throw CancellationError() }
     catch PlotError.evaluationBudgetExceeded { throw PlotError.evaluationBudgetExceeded }
+    catch let error as any PlotUnrecoverableSampleError { throw error }
     catch {
         try Task.checkCancellation()
         return nil

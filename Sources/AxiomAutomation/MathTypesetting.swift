@@ -294,7 +294,7 @@ private final class NativeMathTypesetter {
                 boxes.append(try layout(value: value, size: size, precision: precision, depth: depth + 1))
             }
             return fenced(row(boxes), style: .parentheses, size: size)
-        case .color, .regression, .distribution, .inferenceTest, .confidenceInterval:
+        case .spatial, .color, .regression, .distribution, .inferenceTest, .confidenceInterval:
             return text(value.description, size)
         }
     }

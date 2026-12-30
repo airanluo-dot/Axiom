@@ -1,6 +1,17 @@
 import Foundation
 
 enum BuiltinFunctions {
+    static let scalarUnaryNames: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot", "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh", "sqrt", "cbrt", "exp", "ln", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "trunc", "factorial", "real", "imag", "imaginary", "conj", "arg", "degrees", "radians", "erf", "gamma", "lgamma"]
+    static let scalarBinaryNames: Set<String> = ["atan2", "hypot", "mod", "remainder", "root", "nthroot", "ncr", "npr", "complex", "polar"]
+    /// Broadcasting is semantic metadata, shared with component planning.
+    /// Reducers and data-list functions deliberately remain `.none`.
+    static func broadcastMode(_ rawName: String) -> FunctionBroadcast {
+        let name = rawName.lowercased()
+        if SpatialFunctions.names.contains(name) { return .all }
+        if scalarUnaryNames.contains(name) || scalarBinaryNames.contains(name) || ["round", "log", "clamp", "point", "rgb", "hsv", "okhsv", "oklab", "oklch"].contains(name) { return .all }
+        if name.hasPrefix("log_"), Double(name.dropFirst(4)) != nil { return .all }
+        return .none
+    }
     static func arity(_ name: String, _ values: [MathValue], _ range: ClosedRange<Int>) throws {
         guard range.contains(values.count) else { throw MathError.functionArity(name, expected: range.lowerBound == range.upperBound ? String(range.lowerBound) : "\(range.lowerBound)...\(range.upperBound)", actual: values.count) }
     }
@@ -52,6 +63,7 @@ enum BuiltinFunctions {
         let name = originalName.lowercased()
         if MatrixBuiltins.names.contains(name) { return try MatrixBuiltins.apply(name, values, backend: matrixBackend) }
         if ListOperations.names.contains(name) { return try ListOperations.apply(name, values) }
+        if let spatial = try SpatialFunctions.apply(name, values, options: options) { return spatial }
         if let color = try ColorFunctions.apply(name, values) { return color }
         if name == "point" {
             try arity(name, values, 2...3)
@@ -61,11 +73,9 @@ enum BuiltinFunctions {
             try arity(name, values, 1...1)
             return try apply("log", [values[0], .real(base)], options: options)
         }
-        let scalarNames: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot", "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh", "sqrt", "cbrt", "exp", "ln", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "trunc", "factorial", "real", "imag", "imaginary", "conj", "arg", "degrees", "radians", "erf", "gamma", "lgamma"]
-        let scalarBinary: Set<String> = ["atan2", "hypot", "mod", "remainder", "root", "nthroot", "ncr", "npr", "complex", "polar"]
-        let scalarFunction = scalarNames.contains(name) || scalarBinary.contains(name) || ["round", "log", "clamp"].contains(name)
+        let scalarFunction = scalarUnaryNames.contains(name) || scalarBinaryNames.contains(name) || ["round", "log", "clamp"].contains(name)
         if scalarFunction {
-            let expected = scalarNames.contains(name) ? 1...1 : (scalarBinary.contains(name) ? 2...2 : (name == "clamp" ? 3...3 : 1...2))
+            let expected = scalarUnaryNames.contains(name) ? 1...1 : (scalarBinaryNames.contains(name) ? 2...2 : (name == "clamp" ? 3...3 : 1...2))
             try arity(name, values, expected)
             if values.contains(where: { $0.listValue != nil }) {
                 return try broadcastArguments(values) { try apply(originalName, $0, options: options, matrixBackend: matrixBackend) }

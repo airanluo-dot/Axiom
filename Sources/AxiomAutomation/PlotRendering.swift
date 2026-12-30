@@ -35,6 +35,55 @@ struct ClippedCurve2D: Sendable {
 }
 
 public enum PlotRendering {
+    /// Clip filled geometry before conversion to pixel coordinates. The caller
+    /// keeps the original polygon's color and identity; these constructed
+    /// vertices are presentation geometry, never new mathematical samples.
+    public static func clipPolygon(_ vertices: [Point2D], bounds: PlotBounds2D) throws -> [Point2D] {
+        try Task.checkCancellation(); try bounds.validate()
+        guard vertices.allSatisfy(\.isFinite), vertices.count <= 1_000_000 else { throw PlotError.invalidArgument("Polygon clipping requires at most one million finite vertices") }
+        guard vertices.count >= 3 else { return [] }
+        if vertices.allSatisfy({ (bounds.xMin...bounds.xMax).contains($0.x) && (bounds.yMin...bounds.yMax).contains($0.y) }) { return vertices }
+        var polygon = vertices
+        let sides: [(axis: Int, boundary: Double, keepGreater: Bool)] = [
+            (0, bounds.xMin, true), (0, bounds.xMax, false), (1, bounds.yMin, true), (1, bounds.yMax, false)
+        ]
+        for side in sides {
+            guard let last = polygon.last else { return [] }
+            func coordinate(_ point: Point2D) -> Double { side.axis == 0 ? point.x : point.y }
+            func inside(_ point: Point2D) -> Bool { side.keepGreater ? coordinate(point) >= side.boundary : coordinate(point) <= side.boundary }
+            func intersection(_ a: Point2D, _ b: Point2D) throws -> Point2D {
+                let first = try Rational(exactBinary64: coordinate(a)), second = try Rational(exactBinary64: coordinate(b))
+                let boundary = try Rational(exactBinary64: side.boundary)
+                let fraction = try (boundary - first).divided(by: second - first)
+                guard fraction >= 0, fraction <= 1 else { throw PlotError.invalidArgument("Polygon crossing lies outside its source edge") }
+                let otherA = side.axis == 0 ? a.y : a.x, otherB = side.axis == 0 ? b.y : b.x
+                let lower = min(otherA, otherB), upper = max(otherA, otherB)
+                let exactA = try Rational(exactBinary64: otherA), exactB = try Rational(exactBinary64: otherB)
+                let exact = exactA + (exactB - exactA) * fraction
+                let approximate = exact.doubleValue
+                guard approximate.isFinite, approximate != 0 || exact.isZero else { throw PlotError.invalidArgument("Polygon intersection is outside the numerical rendering range") }
+                // Convex interpolation is provably between these endpoints;
+                // range clamping only removes conversion roundoff at an endpoint.
+                let other = min(upper, max(lower, approximate))
+                return side.axis == 0 ? .init(x: side.boundary, y: other) : .init(x: other, y: side.boundary)
+            }
+            var result: [Point2D] = [], previous = last, previousInside = inside(last)
+            for current in polygon {
+                try Task.checkCancellation()
+                let currentInside = inside(current)
+                if currentInside != previousInside { result.append(try intersection(previous, current)) }
+                if currentInside { result.append(current) }
+                previous = current; previousInside = currentInside
+            }
+            polygon = []
+            for point in result where polygon.last != point { polygon.append(point) }
+            if polygon.count > 1, polygon.first == polygon.last { polygon.removeLast() }
+        }
+        guard polygon.count >= 3 else { return [] }
+        guard polygon.allSatisfy({ (bounds.xMin...bounds.xMax).contains($0.x) && (bounds.yMin...bounds.yMax).contains($0.y) }) else { throw PlotError.invalidArgument("Clipped polygon cannot be represented inside the requested viewport") }
+        return polygon
+    }
+
     /// Clip real source geometry before native pixel conversion. Fractions
     /// interpolate source vertex attributes, including colors and opacity.
     public static func clipSegment(from first: Point2D, to last: Point2D, bounds: PlotBounds2D) throws -> ClippedPlotSegment? {
@@ -157,9 +206,10 @@ public enum PlotRendering {
         // independently and must never be reconstructed from these fractions.
         return try .init(start: start, end: end, startFraction: rounded(enter), endFraction: rounded(exit))
     }
-    public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900, style: BlockStyle = .init(), mathModules: [any MathFunctionModule] = []) throws -> String {
-        if !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return try ColorPlotRendering.svg(expression: expression, document: document, bounds: bounds, width: width, height: height, style: style, mathModules: mathModules)
+    public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900, style: BlockStyle = .init(), mathModules: [any MathFunctionModule] = [], primitiveMode: Bool = false) throws -> String {
+        let primitive = primitiveMode ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
+        if primitive || !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return try ColorPlotRendering.svg(expression: expression, document: document, bounds: bounds, width: width, height: height, style: style, mathModules: mathModules, primitiveMode: primitive)
         }
         try bounds.validate()
         guard (100...16_384).contains(width), (100...16_384).contains(height) else { throw AutomationError.invalidArgument("Export dimensions must be 100...16384 pixels") }
@@ -180,22 +230,39 @@ public enum PlotRendering {
             let y = (1 - (try normalized(Point2D(x: bounds.xMin, y: 0), bounds: bounds)).y) * h
             content += "<line x1=\"0\" y1=\"\(y)\" x2=\"\(w)\" y2=\"\(y)\" stroke=\"#8e8e93\"/>"
         }
-        let curve: Curve2D
+        var curves: [Curve2D] = [], diagnostics: [String] = []
         if inequality {
-            let region = try WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds, mathModules: mathModules)
-            curve = region.boundary
-            for polygon in region.polygons { content += "<polygon points=\"" + (try polygon.map(point)).joined(separator: " ") + "\" fill=\"\(color.hex)\" fill-opacity=\"\(0.18 * color.alpha)\"/>" }
-        } else { curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules) }
-        let dash = relation?.op == "<" || relation?.op == ">" ? " stroke-dasharray=\"7 5\"" : ""
-        for segment in try clipped(curve, bounds: bounds).segments where !segment.isEmpty {
-            if let first = segment.first, segment.allSatisfy({ $0 == first }) {
-                let p = try normalized(first, bounds: bounds)
-                content += "<circle cx=\"\(p.x * w)\" cy=\"\((1 - p.y) * h)\" r=\"\(max(3, style.lineWidth * 1.8))\" fill=\"\(color.hex)\" fill-opacity=\"\(color.alpha)\"/>"
-            } else {
-                content += "<polyline points=\"" + (try segment.map(point)).joined(separator: " ") + "\" fill=\"none\" stroke=\"\(color.hex)\" stroke-width=\"\(style.lineWidth)\" stroke-opacity=\"\(color.alpha)\"\(dash)/>"
+            let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules)
+            diagnostics += family.diagnostics
+            for member in family.members {
+                diagnostics += member.diagnostics
+                if let error = member.componentError { diagnostics.append("Component \(member.path): " + error.message) }
+                guard let region = member.geometry else { continue }
+                curves.append(region.boundary); diagnostics += region.warnings
+                for polygon in region.polygons { content += "<polygon points=\"" + (try polygon.map(point)).joined(separator: " ") + "\" fill=\"\(color.hex)\" fill-opacity=\"\(0.18 * color.alpha)\"/>" }
+            }
+        } else {
+            let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules)
+            diagnostics += family.diagnostics
+            for member in family.members {
+                diagnostics += member.diagnostics
+                if let error = member.componentError { diagnostics.append("Component \(member.path): " + error.message) }
+                if let curve = member.geometry { curves.append(curve); diagnostics += curve.warnings }
             }
         }
-        return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(width)\" height=\"\(height)\" viewBox=\"0 0 \(width) \(height)\" role=\"img\"><title>\(MathMarkup.escapeXML(expression))</title><desc>Axiom sampled graph; editable source and viewport remain in the .axiom document. Finite sampling is an approximation.</desc><defs><clipPath id=\"viewport\"><rect width=\"\(width)\" height=\"\(height)\"/></clipPath></defs><g clip-path=\"url(#viewport)\">\(content)</g></svg>"
+        let dash = relation?.op == "<" || relation?.op == ">" ? " stroke-dasharray=\"7 5\"" : ""
+        for curve in curves {
+            for segment in try clipped(curve, bounds: bounds).segments where !segment.isEmpty {
+                if let first = segment.first, segment.allSatisfy({ $0 == first }) {
+                    let p = try normalized(first, bounds: bounds)
+                    content += "<circle cx=\"\(p.x * w)\" cy=\"\((1 - p.y) * h)\" r=\"\(max(3, style.lineWidth * 1.8))\" fill=\"\(color.hex)\" fill-opacity=\"\(color.alpha)\"/>"
+                } else {
+                    content += "<polyline points=\"" + (try segment.map(point)).joined(separator: " ") + "\" fill=\"none\" stroke=\"\(color.hex)\" stroke-width=\"\(style.lineWidth)\" stroke-opacity=\"\(color.alpha)\"\(dash)/>"
+                }
+            }
+        }
+        let description = "Axiom sampled graph; editable source and viewport remain in the .axiom document. Finite sampling is an approximation. " + diagnostics.joined(separator: " ")
+        return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(width)\" height=\"\(height)\" viewBox=\"0 0 \(width) \(height)\" role=\"img\"><title>\(MathMarkup.escapeXML(expression))</title><desc>\(MathMarkup.escapeXML(description))</desc><defs><clipPath id=\"viewport\"><rect width=\"\(width)\" height=\"\(height)\"/></clipPath></defs><g clip-path=\"url(#viewport)\">\(content)</g></svg>"
     }
 
     public static func rasterOrPDF(format: String, document: WorkspaceDocument, expression: String?, bounds: PlotBounds2D, blockID: UUID? = nil, mathModules: [any MathFunctionModule] = []) throws -> Data {
@@ -222,7 +289,7 @@ public enum PlotRendering {
             try layout.formula(expression, mathematics: mathematics, size: 22)
             let style = selected?.style ?? document.blocks.first(where: { $0.source == expression && [.expression, .plot2D].contains($0.kind) })?.style ?? .init()
             let frame = try layout.frame(height: 600)
-            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules)
+            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: selected?.plotKind == "primitive")
         } else {
             for block in selected.map({ [$0] }) ?? document.blocks {
                 try Task.checkCancellation()
@@ -249,7 +316,7 @@ public enum PlotRendering {
                 case .plot2D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     let frame = try layout.frame(height: 430)
-                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules)
+                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules, primitiveMode: block.plotKind == "primitive")
                 case .plot3D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     try layout.text("[default isometric view]", size: 12)
@@ -277,7 +344,10 @@ public enum PlotRendering {
                 layout.y -= 18
             }
         }
-        if format == "pdf" { context.endPDFPage(); context.closePDF(); return try PDFLogicalText.preserveGeneratedPDF(output as Data) }
+        if format == "pdf" {
+            context.endPDFPage(); context.closePDF()
+            return try PDFLogicalText.preserveGeneratedPDF(output as Data)
+        }
         guard let image = context.makeImage(), let destination = CGImageDestinationCreateWithData(output as CFMutableData, UTType.png.identifier as CFString, 1, nil) else { throw AutomationError.invalidArgument("Cannot encode PNG") }
         CGImageDestinationAddImage(destination, image, nil)
         guard CGImageDestinationFinalize(destination) else { throw AutomationError.invalidArgument("PNG encoding failed") }
@@ -601,24 +671,12 @@ public enum PlotRendering {
             } else { context.addLines(between: try segment.map(map)); context.strokePath() }
         }
     }
-    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule]) throws {
-        if !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            try drawAxes(bounds: bounds, context: context, frame: frame)
-            try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules)
-            return
-        }
-        let color = try RenderColor(style), map = mapper(bounds: bounds, frame: frame)
+    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws {
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         try drawAxes(bounds: bounds, context: context, frame: frame)
-        let relation = WorkspacePlotter.relation(expression), curve: Curve2D
-        if let relation, ["<", "<=", ">", ">="].contains(relation.op) {
-            let region = try WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds, mathModules: mathModules); curve = region.boundary
-            context.setFillColor(color.cgColor(alphaMultiplier: 0.18))
-            for polygon in region.polygons { context.addLines(between: try polygon.map(map)); context.closePath(); context.fillPath() }
-            if relation.op == "<" || relation.op == ">" { context.setLineDash(phase: 0, lengths: [7, 5]) }
-        } else { curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules) }
-        try drawCurve(curve, bounds: bounds, style: style, context: context, frame: frame)
+        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode)
     }
+
     private static func drawAsset(_ asset: DocumentAsset, layout: PageLayout) throws {
         let context = layout.context
         if asset.mimeType.lowercased() == "application/pdf" {
@@ -683,7 +741,7 @@ public enum PlotRendering {
         try bounds.validate()
         let center = Point3D(x: bounds.xMin / 2 + bounds.xMax / 2, y: bounds.yMin / 2 + bounds.yMax / 2, z: bounds.zMin / 2 + bounds.zMax / 2)
         let span = max(bounds.xMax - bounds.xMin, max(bounds.yMax - bounds.yMin, bounds.zMax - bounds.zMin))
-        let scale = min(frame.width, frame.height) * 0.8, color = try RenderColor(block.style)
+        let scale = min(frame.width, frame.height) * 0.8
         func normalized(_ p: Point3D) throws -> Point3D {
             func coordinate(_ v: Double, _ origin: Double) -> Double { let difference = v - origin; return difference.isFinite ? difference / span : v / span - origin / span }
             let n = Point3D(x: coordinate(p.x, center.x), y: coordinate(p.y, center.y), z: coordinate(p.z, center.z))
@@ -693,75 +751,97 @@ public enum PlotRendering {
         func projected(_ p: Point3D) -> CGPoint { CGPoint(x: frame.midX + (p.x - p.y) * sqrt(0.5) * scale, y: frame.midY + (p.z * sqrt(2.0 / 3) - (p.x + p.y) / sqrt(6)) * scale) }
         func depth(_ p: Point3D) -> Double { p.x + p.y + p.z }
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
-        let usesFormula = !(block.style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        if block.plotKind == "curve" {
-            let curve = try WorkspacePlotter.curve3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, mathModules: mathModules)
-            if usesFormula {
-                let result = try PlotColorResolver.resolve(style: block.style, document: document,
-                    coordinates: PlotColorResolver.coordinates(for: curve), mathModules: mathModules)
-                let colors = zip(result.colors, result.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
-                var cursor = 0
-                for segment in curve.segments {
-                    defer { cursor += segment.count }
-                    if let first = segment.first, segment.allSatisfy({ $0 == first }) {
-                        let p = try projected(normalized(first))
-                        for index in segment.indices {
-                            context.setFillColor(colors[cursor + index].cgColor())
-                            context.fillEllipse(in: CGRect(x: p.x - 2, y: p.y - 2, width: 4, height: 4))
-                        }
-                    } else if segment.count > 1 {
-                        for i in 1..<segment.count {
-                            try Task.checkCancellation()
-                            try ColorPlotRendering.drawLine(from: projected(normalized(segment[i - 1])), to: projected(normalized(segment[i])),
-                                first: colors[cursor + i - 1], second: colors[cursor + i], width: block.style.lineWidth, context: context)
-                        }
-                    }
+        var curves: [(curve: Curve3D, palette: ResolvedPlotSeriesMemberColors)] = []
+        var surfaces: [(mesh: Mesh3D, interior: [Point3D], palette: ResolvedPlotSeriesMemberColors)] = []
+        let primitive = block.plotKind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: block.source, document: document, mathModules: mathModules)
+        if primitive {
+            let result = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 3, mathModules: mathModules)
+            let colors = try PlotSeriesColorResolver.resolve(series: result.series, style: block.style, document: document, mathModules: mathModules)
+            for (member, palette) in zip(result.series.members, colors.members) {
+                guard let geometry = member.geometry, !palette.hiddenByColor else { continue }
+                let layout = try PrimitivePlotLayout(geometry)
+                let curveCount = layout.curve3D?.segments.reduce(0, { $0 + $1.count }) ?? 0
+                let meshCount = layout.mesh3D?.vertices.count ?? 0
+                guard palette.colors.count == curveCount + meshCount, palette.opacities.count == curveCount + meshCount else { throw AutomationError.invalidArgument("Primitive colors do not match retained geometry") }
+                func part(_ range: Range<Int>) -> ResolvedPlotSeriesMemberColors {
+                    .init(path: member.path, colors: Array(palette.colors[range]), opacities: Array(palette.opacities[range]), hiddenByColor: false, diagnostics: palette.diagnostics)
                 }
-                return
+                if let curve = layout.curve3D { curves.append((curve, part(0..<curveCount))) }
+                if let mesh = layout.mesh3D { surfaces.append((mesh, [], part(curveCount..<(curveCount + meshCount)))) }
             }
-            context.setStrokeColor(color.cgColor()); context.setFillColor(color.cgColor()); context.setLineWidth(block.style.lineWidth)
+        } else if block.plotKind == "curve" {
+            let family = try WorkspacePlotter.curveSeries3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, mathModules: mathModules)
+            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
+            for (member, palette) in zip(family.members, colors.members) {
+                if let curve = member.geometry, !palette.hiddenByColor { curves.append((curve, palette)) }
+            }
+        } else if let relation = WorkspacePlotter.relation(block.source), ["<","<=",">",">="].contains(relation.op) {
+            let family = try WorkspacePlotter.regionSeries3D(source: block.source, document: document, bounds: bounds, resolution: 24, mathModules: mathModules)
+            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
+            for (member, palette) in zip(family.members, colors.members) {
+                if let region = member.geometry, !palette.hiddenByColor { surfaces.append((region.boundary, region.interiorSamples, palette)) }
+            }
+        } else {
+            let family = try WorkspacePlotter.meshSeries3D(source: block.source, document: document, bounds: bounds, resolution: 40, mathModules: mathModules)
+            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
+            for (member, palette) in zip(family.members, colors.members) {
+                if let mesh = member.geometry, !palette.hiddenByColor { surfaces.append((mesh, [], palette)) }
+            }
+        }
+        // Keep each member's indexed topology. Sorting finished triangles for
+        // the isometric projection never joins unrelated surfaces.
+        struct Face {
+            let a: Point3D, b: Point3D, c: Point3D
+            let colors: [PlotRGBA]
+            let depth: Double
+        }
+        var faces: [Face] = []
+        for surface in surfaces {
+            let mesh = surface.mesh
+            let colors = zip(surface.palette.colors, surface.palette.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
+            guard colors.count == mesh.vertices.count + surface.interior.count else { throw AutomationError.invalidArgument("3D surface colors do not match retained samples") }
+            for (index, p) in surface.interior.enumerated() {
+                let point = projected(try normalized(p))
+                context.setFillColor(colors[mesh.vertices.count + index].cgColor(multiplier: 0.12))
+                context.fillEllipse(in: CGRect(x: point.x - 1.2, y: point.y - 1.2, width: 2.4, height: 2.4))
+            }
+            let vertices = try mesh.vertices.map(normalized)
+            for triangle in mesh.triangles {
+                let a = vertices[triangle.a], b = vertices[triangle.b], c = vertices[triangle.c]
+                faces.append(.init(a: a, b: b, c: c,
+                    colors: [colors[triangle.a], colors[triangle.b], colors[triangle.c]], depth: depth(a + b + c)))
+            }
+        }
+        for face in faces.sorted(by: { $0.depth < $1.depth }) {
+            try Task.checkCancellation()
+            let normal = (face.b - face.a).cross(face.c - face.a).normalized()
+            let brightness = 0.42 + 0.58 * abs(normal.dot(Point3D(x: 0.3, y: -0.4, z: 0.8660254)))
+            try ColorPlotRendering.drawTriangle([projected(face.a), projected(face.b), projected(face.c)],
+                colors: face.colors, brightness: brightness, context: context)
+        }
+        for item in curves {
+            let curve = item.curve
+            let colors = zip(item.palette.colors, item.palette.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
+            guard colors.count == curve.segments.reduce(0, { $0 + $1.count }) else { throw AutomationError.invalidArgument("3D curve colors do not match retained samples") }
+            var cursor = 0
             for segment in curve.segments {
+                defer { cursor += segment.count }
                 if let first = segment.first, segment.allSatisfy({ $0 == first }) {
                     let p = try projected(normalized(first))
-                    context.fillEllipse(in: CGRect(x: p.x - 2, y: p.y - 2, width: 4, height: 4))
-                } else {
-                    context.addLines(between: try segment.map { projected(try normalized($0)) }); context.strokePath()
+                    for index in segment.indices {
+                        context.setFillColor(colors[cursor + index].cgColor())
+                        context.fillEllipse(in: CGRect(x: p.x - 2, y: p.y - 2, width: 4, height: 4))
+                    }
+                } else if segment.count > 1 {
+                    for i in 1..<segment.count {
+                        try Task.checkCancellation()
+                        try ColorPlotRendering.drawLine(from: projected(normalized(segment[i - 1])), to: projected(normalized(segment[i])),
+                            first: colors[cursor + i - 1], second: colors[cursor + i], width: block.style.lineWidth, context: context)
+                    }
                 }
             }
-            return
         }
-        let mesh: Mesh3D
-        var interiorSamples: [Point3D] = []
-        if let relation = WorkspacePlotter.relation(block.source), ["<","<=",">",">="].contains(relation.op) {
-            let region = try WorkspacePlotter.region3D(source: block.source, document: document, bounds: bounds, resolution: 24, mathModules: mathModules)
-            mesh = region.boundary; interiorSamples = region.interiorSamples
-        } else { mesh = try WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds, resolution: 40, mathModules: mathModules) }
-        let sampledColors: [PlotRGBA]?
-        if usesFormula {
-            let coordinates = try PlotColorResolver.coordinates(for: mesh) + interiorSamples.map { ["x": $0.x, "y": $0.y, "z": $0.z] }
-            let result = try PlotColorResolver.resolve(style: block.style, document: document,
-                coordinates: coordinates, mathModules: mathModules)
-            sampledColors = zip(result.colors, result.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
-        } else { sampledColors = nil }
-        for (index, p) in interiorSamples.enumerated() {
-            let point = projected(try normalized(p))
-            context.setFillColor(sampledColors.map { $0[mesh.vertices.count + index].cgColor(multiplier: 0.12) } ?? color.cgColor(alphaMultiplier: 0.12))
-            context.fillEllipse(in: CGRect(x: point.x - 1.2, y: point.y - 1.2, width: 2.4, height: 2.4))
-        }
-        let vertices = try mesh.vertices.map(normalized)
-        let triangles = mesh.triangles.sorted { depth(vertices[$0.a] + vertices[$0.b] + vertices[$0.c]) < depth(vertices[$1.a] + vertices[$1.b] + vertices[$1.c]) }
-        for triangle in triangles {
-            try Task.checkCancellation()
-            let a = vertices[triangle.a], b = vertices[triangle.b], c = vertices[triangle.c]
-            let normal = (b - a).cross(c - a).normalized(), brightness = 0.42 + 0.58 * abs(normal.dot(Point3D(x: 0.3, y: -0.4, z: 0.8660254)))
-            if let sampledColors {
-                try ColorPlotRendering.drawTriangle([projected(a), projected(b), projected(c)],
-                    colors: [sampledColors[triangle.a], sampledColors[triangle.b], sampledColors[triangle.c]], brightness: brightness, context: context)
-                continue
-            }
-            context.setFillColor(CGColor(red: color.red * brightness, green: color.green * brightness, blue: color.blue * brightness, alpha: color.alpha))
-            context.addLines(between: [projected(a), projected(b), projected(c)]); context.closePath(); context.fillPath()
-        }
+
     }
     #endif
 }

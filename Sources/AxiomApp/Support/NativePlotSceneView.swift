@@ -5,12 +5,20 @@ import SceneKit
 import AxiomPlot
 
 struct NativeSpaceCurveSource {
-    let id: UUID
+    let id: NativePlotMemberID
     let title: String
     /// Already normalized display positions in SceneKit's world axes.
     let segments: [[Point3D]]
     let colors: [[NativePlotColor]]
     let lineWidth: Double
+
+    init(id: UUID, title: String, segments: [[Point3D]], colors: [[NativePlotColor]], lineWidth: Double, path: [Int] = []) {
+        self.id = NativePlotMemberID(blockID: id, path: path)
+        self.title = title
+        self.segments = segments
+        self.colors = colors
+        self.lineWidth = lineWidth
+    }
 }
 
 /// SceneKit documents project/unproject coordinates as renderer coordinates,
@@ -87,7 +95,7 @@ struct NativeSpaceCurveSource {
 
 @MainActor final class NativePlotSceneView: SCNView {
     private var curveSources: [NativeSpaceCurveSource] = []
-    private var curveNodes: [UUID: SCNNode] = [:]
+    private var curveNodes: [NativePlotMemberID: SCNNode] = [:]
     private var displayUpdates: CADisplayLink?
     private lazy var displayTarget = DisplayTarget(owner: self)
     private var lastProjectionState: [Double]?

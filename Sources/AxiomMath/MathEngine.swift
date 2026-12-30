@@ -30,7 +30,7 @@ public struct MathEngine: Sendable {
         self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
         distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; self.randomSeed = randomSeed
     }
-    public static let builtinFunctionNames: Set<String> = [
+    public static let builtinFunctionNames: Set<String> = Set([
         "sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "atan2", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot",
         "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh",
         "sqrt", "root", "nthroot", "cbrt", "exp", "ln", "log", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "round", "trunc", "mod", "remainder", "factorial", "nCr", "nPr", "ncr", "npr", "gcd", "lcm",
@@ -40,7 +40,7 @@ public struct MathEngine: Sendable {
         "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist",
         "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof", "member", "random", "shuffle",
         "point", "rgb", "hsv", "okhsv", "oklab", "oklch"
-    ]
+    ]).union(SpatialFunctions.names)
     public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
     public var functionNames: Set<String> { Self.builtinFunctionNames.union(userFunctions.keys).union(nativeFunctions.keys) }
     /// Use this spelling for dependency keys and externally supplied bindings.
@@ -134,7 +134,7 @@ public struct MathEngine: Sendable {
     }
 }
 
-private final class ExpressionEvaluator {
+final class ExpressionEvaluator {
     let engine: MathEngine
     var globalBindings: [String: MathValue]
     var steps = 0
@@ -174,10 +174,7 @@ private final class ExpressionEvaluator {
         }
     }
     func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> MathValue {
-        steps += 1
-        if steps == 1 || steps & 255 == 0 { try Task.checkCancellation() }
-        guard steps <= engine.options.maximumSteps else { throw MathError.resourceLimit("Evaluation exceeded \(engine.options.maximumSteps) steps") }
-        guard depth <= engine.options.maximumRecursionDepth else { throw MathError.resourceLimit("Function recursion exceeded \(engine.options.maximumRecursionDepth) levels") }
+        try consumeStep(depth: depth)
         switch expression {
         case .number(let value): return .exact(value)
         case .real(let value): return try checked(.real(value))
@@ -201,15 +198,7 @@ private final class ExpressionEvaluator {
             if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1) }
             throw MathError.domain("No piecewise branch applies at this point")
         case .unary(let operation, let child):
-            let value = try evaluate(child, variables: variables, depth: depth + 1)
-            switch operation {
-            case "+": return value
-            case "-": return try arithmetic("*", .integer(-1), value)
-            case "not": return .boolean(try !truth(value))
-            case "%": return try arithmetic("/", value, .integer(100))
-            case "!": return try BuiltinFunctions.apply("factorial", [value], options: engine.options)
-            default: throw MathError.unsupported("Unary operator \(operation)")
-            }
+            return try applyUnary(operation, value: evaluate(child, variables: variables, depth: depth + 1))
         case .binary(let operation, let left, let right):
             if operation == "~" {
                 guard variables == globalBindings else { throw MathError.unsupported("A regression relation requires a standalone global scope; publish its coefficients before using them inside a function or comprehension") }
@@ -248,11 +237,7 @@ private final class ExpressionEvaluator {
                 guard arguments.count >= 2, case .symbol(let member) = arguments[1] else { throw MathError.domain("A member call requires a receiver and a property name") }
                 let receiver = try evaluate(arguments[0], variables: variables, depth: depth + 1)
                 let values = try arguments.dropFirst(2).map { try evaluate($0, variables: variables, depth: depth + 1) }
-                if member.lowercased() == "random" { return try random(receiver: receiver, arguments: values) }
-                if member.lowercased() == "shuffle" { return try shuffled(receiver: receiver, arguments: values) }
-                if let value = try ColorFunctions.member(member, receiver: receiver, arguments: values) { return value }
-                if let value = try RegressionExpressions.member(member, receiver: receiver, arguments: values) { return value }
-                return try engine.statisticalMember(member, receiver: receiver, arguments: values)
+                return try applyMember(member, receiver: receiver, arguments: values)
             }
             if name == "point" {
                 guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "two or three real coordinates", actual: arguments.count) }
@@ -349,37 +334,74 @@ private final class ExpressionEvaluator {
                 }.value)
             }
             let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
-            if let native = engine.nativeFunctions[name] {
-                return try broadcastArguments(values, mode: engine.nativeBroadcasts[name] ?? .none, function: native)
-            }
-            if let function = engine.userFunctions[name] {
-                guard values.count == function.parameters.count else { throw MathError.functionArity(name, expected: String(function.parameters.count), actual: values.count) }
-                // Only the function's own parameters shadow document globals.
-                // Caller parameters are not free variables of another function.
-                var local = globalBindings
-                for (parameter, value) in zip(function.parameters, values) { local[parameter] = value }
-                let savedSeed = randomFrameSeed, savedOrdinal = randomOrdinal
-                randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["function", name] + (try values.map(SimulationSeed.key)))
-                randomOrdinal = 0
-                defer { randomFrameSeed = savedSeed; randomOrdinal = savedOrdinal }
-                return try evaluate(function.expression, variables: local, depth: depth + 1)
-            }
-            if name.lowercased() == "random" { return try random(receiver: nil, arguments: values) }
-            if name.lowercased() == "shuffle" {
-                try BuiltinFunctions.arity(name, values, 1...2)
-                return try shuffled(receiver: values[0], arguments: Array(values.dropFirst()))
-            }
-            if let result = try StatisticalConstructors.apply(name, values, engine: engine) { return result }
-            if let reference = engine.primeReference(name) {
-                guard values.count == 1 else { throw MathError.functionArity(name, expected: "one argument", actual: values.count) }
-                let function = try engine.functionDerivative(reference.name, order: reference.order)
-                return try broadcastArguments(values) { inputs in
-                    var local = globalBindings; local[function.parameter] = inputs[0]
-                    return try evaluate(function.expression, variables: local, depth: depth + 1)
-                }
-            }
+            return try applyCall(name, values: values, variables: variables, depth: depth)
+        }
+    }
+
+    func consumeStep(depth: Int) throws {
+        steps += 1
+        if steps == 1 || steps & 255 == 0 { try Task.checkCancellation() }
+        guard steps <= engine.options.maximumSteps else { throw MathError.resourceLimit("Evaluation exceeded \(engine.options.maximumSteps) steps") }
+        guard depth <= engine.options.maximumRecursionDepth else { throw MathError.resourceLimit("Function recursion exceeded \(engine.options.maximumRecursionDepth) levels") }
+    }
+
+    func applyUnary(_ operation: String, value: MathValue) throws -> MathValue {
+        switch operation {
+        case "+": return value
+        case "-": return try arithmetic("*", .integer(-1), value)
+        case "not": return .boolean(try !truth(value))
+        case "%": return try arithmetic("/", value, .integer(100))
+        case "!": return try BuiltinFunctions.apply("factorial", [value], options: engine.options)
+        default: throw MathError.unsupported("Unary operator \(operation)")
+        }
+    }
+
+    func applyMember(_ member: String, receiver: MathValue, arguments: [MathValue]) throws -> MathValue {
+        if member.lowercased() == "random" { return try random(receiver: receiver, arguments: arguments) }
+        if member.lowercased() == "shuffle" { return try shuffled(receiver: receiver, arguments: arguments) }
+        if let value = try SpatialFunctions.member(member, receiver: receiver, arguments: arguments, options: engine.options) { return value }
+        if let value = try ColorFunctions.member(member, receiver: receiver, arguments: arguments) { return value }
+        if let value = try RegressionExpressions.member(member, receiver: receiver, arguments: arguments) { return value }
+        return try engine.statisticalMember(member, receiver: receiver, arguments: arguments)
+    }
+
+    /// The ordinary evaluator and selective list-component evaluator use this
+    /// same dispatcher; a native override must never become a builtin guess.
+    func applyCall(_ name: String, values: [MathValue], variables: [String: MathValue], depth: Int, builtinOnly: Bool = false) throws -> MathValue {
+        try Task.checkCancellation()
+        if builtinOnly || name == "point" {
             return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend))
         }
+        if let native = engine.nativeFunctions[name] {
+            return try broadcastArguments(values, mode: engine.nativeBroadcasts[name] ?? .none, function: native)
+        }
+        if let function = engine.userFunctions[name] {
+            guard values.count == function.parameters.count else { throw MathError.functionArity(name, expected: String(function.parameters.count), actual: values.count) }
+            // Only the function's own parameters shadow document globals.
+            // Caller parameters are not free variables of another function.
+            var local = globalBindings
+            for (parameter, value) in zip(function.parameters, values) { local[parameter] = value }
+            let savedSeed = randomFrameSeed, savedOrdinal = randomOrdinal
+            randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["function", name] + (try values.map(SimulationSeed.key)))
+            randomOrdinal = 0
+            defer { randomFrameSeed = savedSeed; randomOrdinal = savedOrdinal }
+            return try evaluate(function.expression, variables: local, depth: depth + 1)
+        }
+        if name.lowercased() == "random" { return try random(receiver: nil, arguments: values) }
+        if name.lowercased() == "shuffle" {
+            try BuiltinFunctions.arity(name, values, 1...2)
+            return try shuffled(receiver: values[0], arguments: Array(values.dropFirst()))
+        }
+        if let result = try StatisticalConstructors.apply(name, values, engine: engine) { return result }
+        if let reference = engine.primeReference(name) {
+            guard values.count == 1 else { throw MathError.functionArity(name, expected: "one argument", actual: values.count) }
+            let function = try engine.functionDerivative(reference.name, order: reference.order)
+            return try broadcastArguments(values) { inputs in
+                var local = globalBindings; local[function.parameter] = inputs[0]
+                return try evaluate(function.expression, variables: local, depth: depth + 1)
+            }
+        }
+        return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend))
     }
 }
 
@@ -394,7 +416,7 @@ func checked(_ value: MathValue) throws -> MathValue {
     case .complex(let value): guard value.isFinite else { throw MathError.domain("Complex result is undefined or exceeds binary64 range") }
     case .exact(let value): guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact result exceeds 100000 digits") }
     case .list(let values): guard values.count <= 100_000 else { throw MathError.resourceLimit("List exceeds 100000 entries") }; for value in values { _ = try checked(value) }
-    case .matrix, .point, .color, .regression, .regressionParameter, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
+    case .matrix, .point, .spatial, .color, .regression, .regressionParameter, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
     case .boolean: break
     }
     return value
@@ -409,6 +431,7 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         return .list(try left.map { try arithmetic(operation, $0, b, matrixBackend: matrixBackend) })
     }
     if case .list(let right) = b { return .list(try right.map { try arithmetic(operation, a, $0, matrixBackend: matrixBackend) }) }
+    if let result = try spatialArithmetic(operation, a, b) { return result }
     if a.pointValue != nil || b.pointValue != nil { return try pointArithmetic(operation, a, b) }
     if a.matrixValue != nil || b.matrixValue != nil { return try matrixArithmetic(operation, a, b, backend: matrixBackend) }
     if ["=", "!=", "<", ">", "<=", ">="].contains(operation) {

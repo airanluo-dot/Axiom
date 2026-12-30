@@ -31,9 +31,10 @@ struct PlotRGBA: Sendable {
 struct ColoredPlotLine: Sendable {
     let start: Point2D, end: Point2D
     let first: PlotRGBA, second: PlotRGBA
+    let pathID: Int
 }
 struct ColoredPlotDot: Sendable { let point: Point2D; let color: PlotRGBA }
-struct ColoredPlotPolygon: Sendable { let points: [Point2D]; let color: PlotRGBA }
+struct ColoredPlotPolygon: Sendable { let points: [Point2D]; let color: PlotRGBA; let opacityScale: Double }
 struct ColoredPlotScene2D: Sendable {
     let lines: [ColoredPlotLine]
     let dots: [ColoredPlotDot]
@@ -44,64 +45,91 @@ struct ColoredPlotScene2D: Sendable {
 
 enum ColorPlotRendering {
     static func scene(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle,
-                      mathModules: [any MathFunctionModule]) throws -> ColoredPlotScene2D {
+                      mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws -> ColoredPlotScene2D {
         try bounds.validate()
         let relation = WorkspacePlotter.relation(expression)
         let inequality = relation.map { ["<", "<=", ">", ">="].contains($0.op) } ?? false
-        let curve: Curve2D, polygons: [[Point2D]]
-        if inequality {
-            let region = try WorkspacePlotter.region2D(source: expression, document: document, bounds: bounds, mathModules: mathModules)
-            curve = region.boundary; polygons = region.polygons
-        } else {
-            curve = try WorkspacePlotter.curve2D(source: expression, document: document, bounds: bounds, samples: 256, mathModules: mathModules)
-            polygons = []
-        }
-        let points = Array(curve.segments.joined())
-        func mean(_ values: [Double]) -> Double {
-            guard let smallest = values.min(), let largest = values.max() else { return 0 }
-            let scale = max(abs(smallest), abs(largest))
-            guard scale > 0 else { return 0 }
-            let normalized = values.reduce(0) { $0 + ($1 / scale) / Double(values.count) }
-            return min(largest, max(smallest, scale * min(1, max(-1, normalized))))
-        }
-        let centers = polygons.map { polygon in Point2D(x: mean(polygon.map(\.x)), y: mean(polygon.map(\.y))) }
-        let coordinates = try PlotColorResolver.coordinates(for: curve) + centers.map { ["x": $0.x, "y": $0.y] }
-        let resolved = try PlotColorResolver.resolve(style: style, document: document,
-            coordinates: coordinates, mathModules: mathModules)
-        let colors = zip(resolved.colors, resolved.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
-        var lines: [ColoredPlotLine] = [], dots: [ColoredPlotDot] = [], cursor = 0
-        for segment in curve.segments {
-            defer { cursor += segment.count }
-            guard let first = segment.first else { continue }
-            if segment.allSatisfy({ $0 == first }) {
-                if (bounds.xMin...bounds.xMax).contains(first.x), (bounds.yMin...bounds.yMax).contains(first.y) {
-                    // Stationary parameter samples can carry different colors.
-                    // Keep their actual order; the last coincident dot is drawn
-                    // last rather than silently forcing the first t's color.
-                    for index in segment.indices { dots.append(.init(point: first, color: colors[cursor + index])) }
+        var inputs: [(Curve2D, [[Point2D]], ResolvedPlotSeriesMemberColors, Double)] = []
+        var diagnostics: [String] = []
+        let primitive = primitiveMode ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
+        if primitive {
+            let result = try WorkspacePrimitivePlotter.evaluate(source: expression, document: document, dimension: 2, mathModules: mathModules)
+            let mapping = try PlotSeriesColorResolver.resolve(series: result.series, style: style, document: document, mathModules: mathModules)
+            diagnostics += result.series.diagnostics + mapping.diagnostics
+            for (member, palette) in zip(result.series.members, mapping.members) {
+                diagnostics += member.diagnostics + palette.diagnostics
+                if let error = member.componentError { diagnostics.append("Component \(member.path): " + error.message) }
+                if let geometry = member.geometry, !palette.hiddenByColor {
+                    let layout = try PrimitivePlotLayout(geometry)
+                    diagnostics += geometry.warnings
+                    if let curve = layout.curve2D { inputs.append((curve, layout.polygons2D, palette, 1)) }
                 }
-                continue
             }
-            for index in 1..<segment.count {
-                try Task.checkCancellation()
-                let a = segment[index - 1], b = segment[index]
-                guard let kept = try PlotRendering.clipSegment(from: a, to: b, bounds: bounds), kept.start != kept.end else { continue }
-                let ca = colors[cursor + index - 1], cb = colors[cursor + index]
-                lines.append(.init(start: kept.start, end: kept.end,
-                    first: ca.interpolated(to: cb, fraction: kept.startFraction),
-                    second: ca.interpolated(to: cb, fraction: kept.endFraction)))
+        } else if inequality {
+            let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules)
+            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules)
+            diagnostics += family.diagnostics + mapping.diagnostics
+            for (member, palette) in zip(family.members, mapping.members) {
+                diagnostics += member.diagnostics + palette.diagnostics
+                if let error = member.componentError { diagnostics.append("Component \(member.path): " + error.message) }
+                if let region = member.geometry, !palette.hiddenByColor {
+                    diagnostics += region.warnings
+                    inputs.append((region.boundary, region.polygons, palette, 0.18))
+                }
+            }
+        } else {
+            let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 256, mathModules: mathModules)
+            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules)
+            diagnostics += family.diagnostics + mapping.diagnostics
+            for (member, palette) in zip(family.members, mapping.members) {
+                diagnostics += member.diagnostics + palette.diagnostics
+                if let error = member.componentError { diagnostics.append("Component \(member.path): " + error.message) }
+                if let curve = member.geometry, !palette.hiddenByColor {
+                    diagnostics += curve.warnings
+                    inputs.append((curve, [], palette, 0.18))
+                }
             }
         }
-        let fills = polygons.enumerated().map { ColoredPlotPolygon(points: $0.element, color: colors[points.count + $0.offset]) }
+        var lines: [ColoredPlotLine] = [], dots: [ColoredPlotDot] = [], fills: [ColoredPlotPolygon] = []
+        var pathID = 0
+        for (curve, polygons, palette, fillOpacity) in inputs {
+            let colors = zip(palette.colors, palette.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
+            let pointCount = curve.segments.reduce(0) { $0 + $1.count }
+            guard colors.count == pointCount + polygons.count else { throw PlotError.invalidArgument("Series colors do not match retained geometry") }
+            var cursor = 0
+            for segment in curve.segments {
+                pathID += 1
+                defer { cursor += segment.count }
+                guard let first = segment.first else { continue }
+                if segment.allSatisfy({ $0 == first }) {
+                    if (bounds.xMin...bounds.xMax).contains(first.x), (bounds.yMin...bounds.yMax).contains(first.y) {
+                        for index in segment.indices { dots.append(.init(point: first, color: colors[cursor + index])) }
+                    }
+                    continue
+                }
+                for index in 1..<segment.count {
+                    try Task.checkCancellation()
+                    let a = segment[index - 1], b = segment[index]
+                    guard let kept = try PlotRendering.clipSegment(from: a, to: b, bounds: bounds), kept.start != kept.end else { pathID += 1; continue }
+                    let ca = colors[cursor + index - 1], cb = colors[cursor + index]
+                    lines.append(.init(start: kept.start, end: kept.end,
+                        first: ca.interpolated(to: cb, fraction: kept.startFraction),
+                        second: ca.interpolated(to: cb, fraction: kept.endFraction), pathID: pathID))
+                }
+            }
+            for (index, polygon) in polygons.enumerated() {
+                let clipped = try PlotRendering.clipPolygon(polygon, bounds: bounds)
+                if !clipped.isEmpty { fills.append(.init(points: clipped, color: colors[pointCount + index], opacityScale: fillOpacity)) }
+            }
+        }
         return .init(lines: lines, dots: dots, polygons: fills,
-            strictBoundary: relation?.op == "<" || relation?.op == ">",
-            diagnostics: curve.warnings + resolved.diagnostics)
+            strictBoundary: relation?.op == "<" || relation?.op == ">", diagnostics: diagnostics)
     }
 
     static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D,
-                    width: Int, height: Int, style: BlockStyle, mathModules: [any MathFunctionModule]) throws -> String {
+                    width: Int, height: Int, style: BlockStyle, mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws -> String {
         guard (100...16_384).contains(width), (100...16_384).contains(height) else { throw AutomationError.invalidArgument("Export dimensions must be 100...16384 pixels") }
-        let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules)
+        let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules, primitiveMode: primitiveMode)
         let w = Double(width), h = Double(height)
         func mapped(_ point: Point2D) throws -> Point2D {
             let n = try PlotRendering.normalized(point, bounds: bounds)
@@ -119,19 +147,19 @@ enum ColorPlotRendering {
             content += "<line x1=\"0\" y1=\"\(y)\" x2=\"\(w)\" y2=\"\(y)\" stroke=\"#8e8e93\"/>"
         }
         for polygon in scene.polygons {
-            content += "<polygon points=\"" + (try polygon.points.map(position)).joined(separator: " ") + "\" fill=\"\(polygon.color.css)\" fill-opacity=\"\(polygon.color.alpha * 0.18)\"/>"
+            content += "<polygon points=\"" + (try polygon.points.map(position)).joined(separator: " ") + "\" fill=\"\(polygon.color.css)\" fill-opacity=\"\(polygon.color.alpha * polygon.opacityScale)\"/>"
         }
-        var previous: Point2D?, phase = 0.0
+        var previous: Point2D?, previousPath: Int?, phase = 0.0
         for (index, line) in scene.lines.enumerated() {
             try Task.checkCancellation()
             let a = try mapped(line.start), b = try mapped(line.end)
-            if previous != line.start { phase = 0 }
+            if previous != line.start || previousPath != line.pathID { phase = 0 }
             let id = "color-edge-\(index)"
             definitions += "<linearGradient id=\"\(id)\" gradientUnits=\"userSpaceOnUse\" x1=\"\(a.x)\" y1=\"\(a.y)\" x2=\"\(b.x)\" y2=\"\(b.y)\" color-interpolation=\"sRGB\"><stop offset=\"0\" stop-color=\"\(line.first.css)\" stop-opacity=\"\(line.first.alpha)\"/><stop offset=\"1\" stop-color=\"\(line.second.css)\" stop-opacity=\"\(line.second.alpha)\"/></linearGradient>"
             let dash = scene.strictBoundary ? " stroke-dasharray=\"7 5\" stroke-dashoffset=\"\(-phase)\"" : ""
             content += "<line x1=\"\(a.x)\" y1=\"\(a.y)\" x2=\"\(b.x)\" y2=\"\(b.y)\" stroke=\"url(#\(id))\" stroke-width=\"\(style.lineWidth)\" stroke-linecap=\"round\"\(dash)/>"
             phase = (phase + hypot(b.x - a.x, b.y - a.y)).truncatingRemainder(dividingBy: 12)
-            previous = line.end
+            previous = line.end; previousPath = line.pathID
         }
         for dot in scene.dots {
             let p = try mapped(dot.point)
@@ -143,22 +171,22 @@ enum ColorPlotRendering {
 
     #if os(macOS)
     static func draw2D(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle,
-                       context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule]) throws {
-        let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules)
+                       context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws {
+        let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules, primitiveMode: primitiveMode)
         func mapped(_ point: Point2D) throws -> CGPoint {
             let n = try PlotRendering.normalized(point, bounds: bounds)
             return CGPoint(x: frame.minX + n.x * frame.width, y: frame.minY + n.y * frame.height)
         }
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         for polygon in scene.polygons {
-            context.setFillColor(polygon.color.cgColor(multiplier: 0.18))
+            context.setFillColor(polygon.color.cgColor(multiplier: polygon.opacityScale))
             context.addLines(between: try polygon.points.map(mapped)); context.closePath(); context.fillPath()
         }
-        var previous: Point2D?, phase = 0.0
+        var previous: Point2D?, previousPath: Int?, phase = 0.0
         for line in scene.lines {
             try Task.checkCancellation()
             let a = try mapped(line.start), b = try mapped(line.end)
-            if previous != line.start { phase = 0 }
+            if previous != line.start || previousPath != line.pathID { phase = 0 }
             context.saveGState()
             context.setLineWidth(style.lineWidth); context.setLineCap(.round)
             if scene.strictBoundary { context.setLineDash(phase: phase, lengths: [7, 5]) }
@@ -170,7 +198,7 @@ enum ColorPlotRendering {
             context.drawLinearGradient(gradient, start: a, end: b, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
             context.restoreGState()
             phase = (phase + hypot(b.x - a.x, b.y - a.y)).truncatingRemainder(dividingBy: 12)
-            previous = line.end
+            previous = line.end; previousPath = line.pathID
         }
         for dot in scene.dots {
             let p = try mapped(dot.point), radius = max(3, style.lineWidth * 1.8)

@@ -156,9 +156,21 @@ extension AutomationService {
             guard let block = document.blocks.first(where: { $0.id.uuidString.lowercased() == id.lowercased() }) else { throw AutomationError.invalidArgument("The color blockID was not found") }
             style = block.style
         } else { throw AutomationError.invalidArgument("plot.colors requires style or a document blockID") }
-        let inputKeys = ["coordinates", "curve2D", "curve3D", "mesh3D"].filter { arguments[$0] != nil }
+        let inputKeys = ["coordinates", "curve2D", "curve3D", "mesh3D", "curveSeries2D", "regionSeries2D", "curveSeries3D", "meshSeries3D", "regionSeries3D", "primitiveSeries"].filter { arguments[$0] != nil }
         guard inputKeys.count == 1 else {
-            throw AutomationError.invalidArgument("plot.colors requires exactly one of coordinates, curve2D, curve3D or mesh3D")
+            throw AutomationError.invalidArgument("plot.colors requires exactly one coordinate, geometry, or typed plot-series input")
+        }
+        switch inputKeys[0] {
+        case "primitiveSeries": return try .from(PlotSeriesColorResolver.resolve(series: arguments["primitiveSeries"]!.decode(PlotSeries<SpatialPrimitiveRenderResult>.self), style: style, document: document, mathModules: mathModules))
+        case "curveSeries2D": return try .from(PlotSeriesColorResolver.resolve(series: arguments["curveSeries2D"]!.decode(PlotSeries<Curve2D>.self), style: style, document: document, mathModules: mathModules))
+        case "regionSeries2D": return try .from(PlotSeriesColorResolver.resolve(series: arguments["regionSeries2D"]!.decode(PlotSeries<Region2D>.self), style: style, document: document, mathModules: mathModules))
+        case "curveSeries3D": return try .from(PlotSeriesColorResolver.resolve(series: arguments["curveSeries3D"]!.decode(PlotSeries<Curve3D>.self), style: style, document: document, mathModules: mathModules))
+        case "meshSeries3D": return try .from(PlotSeriesColorResolver.resolve(series: arguments["meshSeries3D"]!.decode(PlotSeries<Mesh3D>.self), style: style, document: document, mathModules: mathModules))
+        case "regionSeries3D": return try .from(PlotSeriesColorResolver.resolve(series: arguments["regionSeries3D"]!.decode(PlotSeries<SpatialRegion>.self), style: style, document: document, mathModules: mathModules))
+        default: break
+        }
+        guard (style.colorScope ?? .samples) == .samples else {
+            throw AutomationError.invalidArgument("Object colors require a typed plot-series input so object identities are explicit")
         }
         let coordinates: [[String: Double]]
         switch inputKeys[0] {

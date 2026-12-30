@@ -71,7 +71,7 @@ struct MathToolsView: View {
                         }.pickerStyle(.segmented)
                     }
                     if usesExpression {
-                        FormulaEditor(source: $expression)
+                        FormulaEditor(source: $expression, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
                         if operation == "natural" { Text("例如：求导 x^3，或 integrate x^2。解释器只接受可确定解析的指令。")
                             .font(.caption).foregroundStyle(.secondary) }
                         if operation == "regression.fit" {

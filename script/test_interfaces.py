@@ -32,6 +32,20 @@ series = call('series.analyze', {'expression':'1/2^n', 'from':0, 'maximumTerms':
 assert series['convergence'] == 'absolute' and series['toleranceCertified']
 assert series['stopReason'] == 'tolerance' and series['evaluations'] == series['termsSummed']
 assert series['lastIndex'] == series['termsSummed'] - 1 and series.get('remainderBound') is not None
+family = call('plot2d', {'expression':'y=[x,2*x]', 'samples':16})
+assert family['kind'] == 'curveSeries' and family['dimension'] == 2
+assert [member['path'] for member in family['series']['members']] == [[1],[2]]
+for index, member in enumerate(family['series']['members'], 1):
+    points = [point for segment in member['geometry']['segments'] for point in segment]
+    assert len(points) > 2 and all(abs(point['y'] - index*point['x']) < 1e-12 for point in points)
+primitive = call('plot.primitives', {'expression':'[triangle((0,0),(2,0),(0,3)),sphere((1,2,3),0)]'})
+assert [member['path'] for member in primitive['series']['members']] == [[1],[2]]
+assert len(primitive['values']) == 2 and primitive['series']['evaluationCount'] == 2
+assert primitive['series']['members'][1]['geometry']['point3D'] == {'x':1,'y':2,'z':3}
+sphere = call('plot3d', {'expression':'sphere((0,0,0),1)', 'options':{'sphereResolution':8}})
+assert sphere['kind'] == 'primitiveSeries'
+assert len(sphere['primitive']['series']['members'][0]['geometry']['mesh3D']['triangles']) == 224
+assert 'primitiveSeries' in call('schema', {'name':'plot-series'})['$defs']
 assert call('convert', {'value':180,'from':'deg','to':'rad'})['value'] > 3.14
 high = call('evaluate', {'expression':'sqrt(2)','digits':50})
 assert high['decimal'].startswith('1.4142135623730950488016887242096980785696718753769')
@@ -44,6 +58,10 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     document['variables'] = {'a':3}
     saved = call('document.save', {'path':path,'document':document,'expectedRevision':document['revision']})
     assert saved['revision'] != document['revision']
+    typed = call('document.action', {'path':path, 'expectedRevision':saved['revision'], 'expression':'L->[1/3,2/3],P->(1,2)'})
+    reopened = call('document.open', {'path':path})
+    assert typed == reopened and len(typed['blocks']) == 2
+    assert call('evaluate', {'expression':'sum(L)', 'document':reopened})['text'] == '1'
     messages = [
         {'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25','capabilities':{},'clientInfo':{'name':'axiom-integration','version':'1'}}},
         {'jsonrpc':'2.0','method':'notifications/initialized'},
@@ -52,21 +70,27 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
         {'jsonrpc':'2.0','id':4,'method':'tools/call','params':{'name':'evaluate','arguments':{'expression':'sin(pi/2)'}}},
         {'jsonrpc':'2.0','id':5,'method':'tools/call','params':{'name':'evaluate','arguments':{'expression':'1/0'}}},
         {'jsonrpc':'2.0','id':6,'method':'tools/call','params':{'name':'limit.analyze','arguments':{'expression':'(3*x^2+1)/(2*x^2-7)','point':{'kind':'positiveInfinity'}}}},
+        {'jsonrpc':'2.0','id':7,'method':'tools/call','params':{'name':'plot.primitives','arguments':{'expression':'vector((1,2),(4,2))','dimension':2}}},
+        {'jsonrpc':'2.0','id':8,'method':'tools/call','params':{'name':'plot2d','arguments':{'expression':'[x,x^2]','samples':16}}},
     ]
     process = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in messages)+'\n', text=True,capture_output=True,timeout=60,check=True)
     replies = [json.loads(line) for line in process.stdout.splitlines()]
-    assert len(replies) == 6 and not process.stderr.strip()
+    assert len(replies) == 8 and not process.stderr.strip()
     by_id = {reply['id']:reply for reply in replies}
     assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
     assert len(by_id[2]['result']['tools']) >= 25
     tool_names = {tool['name'] for tool in by_id[2]['result']['tools']}
-    assert {'regression.fit', 'limit.analyze', 'integrate.improper', 'series.analyze'} <= tool_names
+    assert {'regression.fit', 'limit.analyze', 'integrate.improper', 'series.analyze', 'plot.primitives', 'plot.colors'} <= tool_names
     assert by_id[3]['result']['structuredContent']['variables']['a'] == 3
     assert by_id[4]['result']['isError'] is False
     assert by_id[5]['result']['isError'] is True
     assert by_id[6]['result']['isError'] is False
     limit = by_id[6]['result']['structuredContent']
     assert limit['exactValue'] == '3/2' and limit['isProven'] and limit['classification'] == 'finite'
+    assert by_id[7]['result']['isError'] is False and by_id[8]['result']['isError'] is False
+    arrow = by_id[7]['result']['structuredContent']['series']['members'][0]['geometry']['curve2D']
+    assert len(arrow['segments']) == 3 and arrow['segments'][0] == [{'x':1,'y':2},{'x':4,'y':2}]
+    assert [member['path'] for member in by_id[8]['result']['structuredContent']['series']['members']] == [[1],[2]]
     cancellation = messages[:2] + [
         {'jsonrpc':'2.0','id':'mesh','method':'tools/call','params':{'name':'plot3d','arguments':{'kind':'implicit','expression':'x^2+y^2+z^2=1','resolution':128}}},
         {'jsonrpc':'2.0','method':'notifications/cancelled','params':{'requestId':'mesh','reason':'Integration cancellation check'}},
@@ -75,5 +99,5 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     cancelled = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in cancellation)+'\n', text=True,capture_output=True,timeout=10,check=True)
     responses = [json.loads(line) for line in cancelled.stdout.splitlines()]
     assert {item['id'] for item in responses} == {1,'ping'} and not cancelled.stderr.strip()
-print('CLI, actual decimal precision, disk revisions and MCP stdio interoperability passed.')
+print('CLI, actual decimal precision, typed disk actions, plot families/primitives and MCP stdio interoperability passed.')
 

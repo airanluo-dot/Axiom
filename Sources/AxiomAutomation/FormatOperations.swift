@@ -141,7 +141,7 @@ extension AutomationService {
             } else {
                 guard let source = explicitExpression ?? block?.source, !source.isEmpty else { throw AutomationError.invalidArgument("SVG exports one 2D graph or configured table chart. Supply expression or select its blockID.") }
                 guard explicitExpression != nil || block?.kind == .expression || block?.kind == .plot2D else { throw AutomationError.invalidArgument("SVG graph export requires a 2D expression block or configured table chart") }
-                data = Data(try PlotRendering.svg(expression: source, document: document, bounds: bounds, style: block?.style ?? .init(), mathModules: mathModules).utf8)
+                data = Data(try PlotRendering.svg(expression: source, document: document, bounds: bounds, style: block?.style ?? .init(), mathModules: mathModules, primitiveMode: block?.plotKind == "primitive").utf8)
                 scope = "graph"
                 representation = "Rendered 2D graph; save an editable format to preserve mathematical source"
             }

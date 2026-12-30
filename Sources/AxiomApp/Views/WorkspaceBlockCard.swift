@@ -92,20 +92,26 @@ struct WorkspaceBlockCard: View {
     @ViewBuilder private var content: some View {
         switch block.kind {
         case .expression:
-            FormulaEditor(source: $block.source, usesDocumentUndo: true)
+            FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
         case .plot2D, .plot3D:
-            FormulaEditor(source: $block.source, usesDocumentUndo: true)
+            FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
             HStack {
-                if block.kind == .plot3D {
-                    Picker("图形类型", selection: Binding(get: { block.plotKind ?? "surface" }, set: { block.plotKind = $0 })) {
+                Picker("图形类型", selection: Binding(get: { block.plotKind ?? (block.kind == .plot3D ? "surface" : "automatic") },
+                                                    set: { block.plotKind = $0 == "automatic" ? nil : $0 })) {
+                    if block.kind == .plot3D {
                         Text("曲面／隐式曲面").tag("surface")
                         Text("空间参数曲线").tag("curve")
-                    }.frame(maxWidth: 280)
-                }
+                    } else { Text("自动识别表达式").tag("automatic") }
+                    Text("几何图元").tag("primitive")
+                }.frame(maxWidth: 280)
                 Button("查看图像", systemImage: block.kind.symbol) { showGraph(block.kind == .plot2D ? "2d" : "3d") }
                 Spacer()
             }
-            Text(block.kind == .plot2D ? "支持 y=、隐式关系、极坐标 r=、参数坐标 (x(t),y(t))、不等式和点列表。polyline(点列表) 可连接已有采样点。" : block.plotKind == "curve" ? "输入 (x(t),y(t),z(t))、三维点或点列表；polyline(点列表) 可按顺序连接。参数 t 使用文档 x 轴的范围。" : "支持 z=f(x,y)、空间隐式关系、(x(u,v),y(u,v),z(u,v)) 及不等式。")
+            Text(block.plotKind == "primitive"
+                 ? "输入 segment(A,B)、triangle(A,B,C)、vector(A,B) 或 sphere(C,r)，也可与点组成列表。坐标维数须与图像一致；二维图支持线段、三角形和向量。图元保持各自边界，不连接不同列表项。"
+                 : block.kind == .plot2D ? "支持 y=、隐式关系、极坐标 r=、参数坐标 (x(t),y(t))、不等式、点及数字列表。polyline(点列表) 可连接已有采样点；静态几何图元会自动识别。"
+                 : block.plotKind == "curve" ? "输入 (x(t),y(t),z(t))、三维点或点列表；polyline(点列表) 可按顺序连接。参数 t 使用文档 x 轴的范围；静态几何图元会自动识别。"
+                 : "支持 z=f(x,y)、空间隐式关系、(x(u,v),y(u,v),z(u,v))、不等式与列表曲面；静态几何图元会自动识别。")
                 .font(.caption).foregroundStyle(.secondary)
         case .geometry:
             GeometryEditor(source: $block.source, settings: workspace.settings)

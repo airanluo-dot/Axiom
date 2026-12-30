@@ -2,21 +2,38 @@
 import AppKit
 import SwiftUI
 import Observation
+import AxiomMath
 
 @MainActor @Observable
 final class FormulaKeyboardController {
     var focusedID: UUID?
+    private(set) var selectedStructureID: UUID?
+    private(set) var lastSelection: FormulaTextSelection?
     private(set) var composingIDs: Set<UUID> = []
     var isComposing: Bool { !composingIDs.isEmpty }
     @ObservationIgnored private var tree = FormulaTree.atom()
     @ObservationIgnored private var fields: [UUID: WeakFormulaField] = [:]
     @ObservationIgnored private var pending: FormulaNavigationTarget?
+    @ObservationIgnored private var selectionOwner: UUID?
+    @ObservationIgnored var insertTemplate: ((FormulaTree.Kind, FormulaTextSelection?, UUID?) -> Void)?
+    @ObservationIgnored var insertContent: ((FormulaTree, FormulaTextSelection?, UUID?) -> Void)?
+    @ObservationIgnored var editGrid: ((FormulaGridEdit, UUID, UUID?) -> Void)?
+    @ObservationIgnored var reportError: ((String) -> Void)?
+    @ObservationIgnored var knownFunctions = MathEngine.builtinFunctionNames
+
+    var currentSelection: FormulaTextSelection? {
+        if let focusedID, let field = fields[focusedID]?.value {
+            return FormulaTextSelection(id: focusedID, range: field.selectedRange())
+        }
+        return lastSelection.flatMap { tree.node(id: $0.id) == nil ? nil : $0 }
+    }
 
     func configure(_ tree: FormulaTree) {
         self.tree = tree
         let valid = Set(tree.atomIDs)
         fields = fields.filter { valid.contains($0.key) && $0.value.value != nil }
         composingIDs.formIntersection(valid)
+        if let selectedStructureID, tree.node(id: selectedStructureID) == nil { clearStructuralSelection() }
         if let focusedID, !valid.contains(focusedID) {
             self.focusedID = nil
             if let first = tree.firstAtomID { pending = FormulaNavigationTarget(id: first, caret: .end) }
@@ -24,6 +41,7 @@ final class FormulaKeyboardController {
     }
 
     func register(_ field: NativeFormulaTextView, id: UUID) {
+        fields = fields.filter { $0.key == id || $0.value.value !== field }
         fields[id] = WeakFormulaField(field)
         if let pending, pending.id == id {
             Task { @MainActor [weak self, weak field] in
@@ -44,7 +62,101 @@ final class FormulaKeyboardController {
         if value { composingIDs.insert(id) } else { composingIDs.remove(id) }
     }
 
+    func recordSelection(id: UUID, range: NSRange) {
+        if focusedID != id {
+            guard let field = fields[id]?.value, field.window?.firstResponder === field else { return }
+        }
+        lastSelection = FormulaTextSelection(id: id, range: range)
+        if let owner = selectionOwner, owner == id, let field = fields[id]?.value,
+           !field.isPerformingTextTransaction, !field.hasMarkedText(), range != NSRange(location: 0, length: field.string.utf16.count) {
+            clearStructuralSelection()
+        }
+    }
+
+    func becameFocused(_ id: UUID) {
+        if let owner = selectionOwner, owner != id { clearStructuralSelection() }
+        focusedID = id
+        if let field = fields[id]?.value { lastSelection = FormulaTextSelection(id: id, range: field.selectedRange()) }
+    }
+
+    func requestTemplate(_ kind: FormulaTree.Kind) {
+        guard !isComposing else { return }
+        insertTemplate?(kind, currentSelection, selectedStructureID)
+    }
+
+    func requestGrid(_ edit: FormulaGridEdit, id: UUID) {
+        guard !isComposing else { return }
+        editGrid?(edit, id, currentSelection?.id)
+    }
+
+    @discardableResult func selectStructure(_ id: UUID, from atom: UUID? = nil) -> Bool {
+        guard !isComposing, let node = tree.node(id: id), node.kind != .atom,
+              let owner = atom ?? currentSelection?.id ?? node.firstAtomID,
+              let field = fields[owner]?.value else { return false }
+        clearStructuralSelection()
+        selectedStructureID = id; selectionOwner = owner
+        field.structuralSelectionActive = true
+        field.setSelectedRange(NSRange(location: 0, length: field.string.utf16.count))
+        lastSelection = FormulaTextSelection(id: owner, range: field.selectedRange())
+        return true
+    }
+
+    @discardableResult func selectParent(from atom: UUID) -> Bool {
+        guard let parent = tree.enclosingStructure(of: selectedStructureID ?? atom) else { return false }
+        return selectStructure(parent, from: atom)
+    }
+
+    @discardableResult func selectAll(from atom: UUID) -> Bool { selectStructure(tree.id, from: atom) }
+
+    @discardableResult func extendSelection(from atom: UUID, direction: FormulaNavigationDirection) -> Bool {
+        if selectedStructureID != nil { return selectParent(from: atom) }
+        if let next = tree.navigationTarget(from: atom, direction: direction, caretOffset: 0),
+           let parent = tree.commonStructure(atom, next.id) { return selectStructure(parent, from: atom) }
+        return selectParent(from: atom)
+    }
+
+    func clearStructuralSelection() {
+        if let owner = selectionOwner { fields[owner]?.value?.structuralSelectionActive = false }
+        selectedStructureID = nil; selectionOwner = nil
+    }
+
+    @discardableResult func replaceSelectedStructure(with text: String, from atom: UUID) -> Bool {
+        guard let selectedStructureID, selectionOwner == atom else { return false }
+        insertContent?(.fromSource(text, knownFunctions: knownFunctions), nil, selectedStructureID)
+        return true
+    }
+
+    @discardableResult func deleteSelectedStructure() -> Bool {
+        guard !isComposing, let selectedStructureID else { return false }
+        insertContent?(.atom(), nil, selectedStructureID)
+        return true
+    }
+
+    func selectedSource(fallback: String) -> String {
+        if let selectedStructureID, let node = tree.node(id: selectedStructureID) { return node.source }
+        if let selection = currentSelection, selection.range.length > 0,
+           let node = tree.node(id: selection.id), let range = Range(selection.range, in: node.text) { return String(node.text[range]) }
+        return fallback
+    }
+
+    @discardableResult func paste(_ text: String, format: FormulaClipboardFormat?, at selection: FormulaTextSelection) -> Bool {
+        guard !isComposing else { return false }
+        do {
+            let source = try FormulaClipboard.importedSource(text, format: format, knownFunctions: knownFunctions)
+            insertContent?(.fromSource(source, knownFunctions: knownFunctions), selection, selectedStructureID)
+        } catch { reportError?(error.localizedDescription) }
+        return true
+    }
+
     @discardableResult func navigate(from id: UUID, direction: FormulaNavigationDirection, caretOffset: Int) -> Bool {
+        if let selectedStructureID, let node = tree.node(id: selectedStructureID) {
+            let backwards = [.left, .previous, .up].contains(direction)
+            if let destination = backwards ? node.atomIDs.first : node.atomIDs.last {
+                clearStructuralSelection()
+                focus(FormulaNavigationTarget(id: destination, caret: backwards ? .start : .end))
+                return true
+            }
+        }
         guard !isComposing, let destination = tree.navigationTarget(from: id, direction: direction, caretOffset: caretOffset) else { return false }
         focus(destination)
         return true
@@ -60,6 +172,7 @@ final class FormulaKeyboardController {
         let location: Int
         switch target.caret { case .start: location = 0; case .end: location = length; case .offset(let value): location = min(max(0, value), length) }
         field.setSelectedRange(NSRange(location: field.validCaretBoundary(location), length: 0))
+        lastSelection = FormulaTextSelection(id: target.id, range: field.selectedRange())
         field.scrollRangeToVisible(field.selectedRange())
         pending = nil
     }
@@ -111,6 +224,16 @@ final class FormulaKeyboardController {
     var onComposition: ((Bool) -> Void)?
     var onFocus: ((Bool) -> Void)?
     var onNavigate: ((FormulaNavigationDirection, Int) -> Bool)?
+    var onExtendSelection: ((FormulaNavigationDirection) -> Bool)?
+    var onSelectParent: (() -> Bool)?
+    var onSelectAllStructure: (() -> Bool)?
+    var onClearStructuralSelection: (() -> Bool)?
+    var onDeleteStructure: (() -> Bool)?
+    var onCopyStructure: ((NSPasteboard) -> Bool)?
+    var onPasteFormula: ((String, FormulaClipboardFormat?, NSRange) -> Bool)?
+    var onTemplate: ((FormulaTree.Kind) -> Void)?
+    var onSelectionChanged: ((NSRange) -> Void)?
+    var structuralSelectionActive = false
     var allowsLineBreaks = false
     var showsEmptySlot = true
     var wantsInitialFocus = false
@@ -120,6 +243,7 @@ final class FormulaKeyboardController {
     private var previousComposition = false
     private var configuredFontSize: CGFloat?
     private var configuredMonospaced = false
+    var isPerformingTextTransaction: Bool { inputDepth > 0 || applyingModel }
     override var undoManager: UndoManager? { sharedUndoManager ?? super.undoManager }
 
     func configure(fontSize: CGFloat, monospaced: Bool = false) {
@@ -176,7 +300,7 @@ final class FormulaKeyboardController {
 
     override func insertText(_ insertString: Any, replacementRange: NSRange) {
         performAppKitEdit { super.insertText(insertString, replacementRange: replacementRange) }
-        publishCompletedEdit()
+        publishCompletedEdit(force: structuralSelectionActive)
     }
 
     override func unmarkText() {
@@ -185,23 +309,59 @@ final class FormulaKeyboardController {
     }
 
     override func deleteBackward(_ sender: Any?) {
+        if !hasMarkedText(), onDeleteStructure?() == true { return }
         performAppKitEdit { super.deleteBackward(sender) }
         publishCompletedEdit()
     }
 
     override func deleteForward(_ sender: Any?) {
+        if !hasMarkedText(), onDeleteStructure?() == true { return }
         performAppKitEdit { super.deleteForward(sender) }
         publishCompletedEdit()
     }
 
     override func cut(_ sender: Any?) {
+        if !hasMarkedText(), onCopyStructure?(NSPasteboard.general) == true { _ = onDeleteStructure?(); return }
         performAppKitEdit { super.cut(sender) }
         publishCompletedEdit()
     }
 
     override func paste(_ sender: Any?) {
+        if !hasMarkedText(), let input = FormulaClipboard.input(from: .general),
+           onPasteFormula?(input.text, input.format, selectedRange()) == true { return }
         performAppKitEdit { super.paste(sender) }
         publishCompletedEdit()
+    }
+
+    override func copy(_ sender: Any?) {
+        if onCopyStructure?(NSPasteboard.general) == true { return }
+        super.copy(sender)
+    }
+
+    override func selectAll(_ sender: Any?) {
+        if !hasMarkedText(), onSelectAllStructure?() == true { return }
+        super.selectAll(sender)
+    }
+
+    override var readablePasteboardTypes: [NSPasteboard.PasteboardType] {
+        FormulaClipboard.mathMLTypes + super.readablePasteboardTypes
+    }
+
+    override func readSelection(from pasteboard: NSPasteboard, type: NSPasteboard.PasteboardType) -> Bool {
+        if !hasMarkedText(), let input = FormulaClipboard.input(from: pasteboard),
+           onPasteFormula?(input.text, input.format, selectedRange()) == true { return true }
+        return super.readSelection(from: pasteboard, type: type)
+    }
+
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        let modifiers = event.modifierFlags.intersection([.command, .option, .control, .shift])
+        let shortcuts: [String: FormulaTree.Kind] = ["f": .fraction, "r": .root, "p": .power, "i": .subscripted, "m": .matrix, "b": .cases]
+        if window?.firstResponder === self, !hasMarkedText(), modifiers == [.command, .option],
+           let key = event.charactersIgnoringModifiers?.lowercased(), let onTemplate,
+           let kind = shortcuts[key] {
+            onTemplate(kind); return true
+        }
+        return super.performKeyEquivalent(with: event)
     }
 
     override func doCommand(by selector: Selector) {
@@ -216,7 +376,7 @@ final class FormulaKeyboardController {
         // their entire transaction, just as for text-input/IME commits.
         // History actions must stay outside the registration-suppressed scope.
         switch NSStringFromSelector(selector) {
-        case "undo:", "redo:": super.doCommand(by: selector)
+        case "undo:", "redo:", "copy:", "cut:", "paste:", "selectAll:": super.doCommand(by: selector)
         default:
             performAppKitEdit { super.doCommand(by: selector) }
             publishCompletedEdit()
@@ -263,12 +423,23 @@ final class FormulaKeyboardController {
 
     override func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
         if let allowed = validateHistoryAction(menuItem.action) { return allowed }
+        if let allowed = validateStructuralAction(menuItem.action) { return allowed }
         return super.validateMenuItem(menuItem)
     }
 
     override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
         if let allowed = validateHistoryAction(item.action) { return allowed }
+        if let allowed = validateStructuralAction(item.action) { return allowed }
         return super.validateUserInterfaceItem(item)
+    }
+
+    private func validateStructuralAction(_ action: Selector?) -> Bool? {
+        guard structuralSelectionActive, let action else { return nil }
+        switch NSStringFromSelector(action) {
+        case "copy:": return !hasMarkedText() && onCopyStructure != nil
+        case "cut:": return !hasMarkedText() && onCopyStructure != nil && onDeleteStructure != nil
+        default: return nil
+        }
     }
 
     private func validateHistoryAction(_ action: Selector?) -> Bool? {
@@ -308,9 +479,9 @@ final class FormulaKeyboardController {
         }
     }
 
-    private func publishCompletedEdit() {
+    private func publishCompletedEdit(force: Bool = false) {
         guard !applyingModel, inputDepth == 0 else { return }
-        if !hasMarkedText(), publishedText != string {
+        if !hasMarkedText(), publishedText != string || force {
             publishedText = string
             onCommittedText?(string)
         }
@@ -324,13 +495,34 @@ final class FormulaKeyboardController {
         onComposition?(value)
     }
 
-    /// Only unmodified arrows at field/line boundaries cross mathematical slots.
-    /// Shift-selection and IME candidate navigation stay entirely with AppKit.
+    /// Character movement stays with AppKit. Boundary movement crosses slots;
+    /// boundary Shift-arrows select a visible complete structure. Candidate
+    /// navigation during marked text remains entirely with the input method.
     func handleCommand(_ selector: Selector) -> Bool {
         guard !hasMarkedText(), inputDepth == 0 else { return false }
         let selected = selectedRange(), length = (string as NSString).length
         let offset = min(max(0, selected.location == NSNotFound ? 0 : selected.location), length)
+        if structuralSelectionActive {
+            let directions: [String: FormulaNavigationDirection] = ["moveLeft:": .left, "moveRight:": .right, "moveUp:": .up, "moveDown:": .down]
+            if let direction = directions[NSStringFromSelector(selector)], onNavigate?(direction, offset) == true { return true }
+        }
         switch NSStringFromSelector(selector) {
+        case "deleteBackward:", "deleteForward:": return onDeleteStructure?() == true
+        case "cancelOperation:":
+            guard onClearStructuralSelection?() == true else { return false }
+            setSelectedRange(NSRange(location: min(length, offset + selected.length), length: 0)); return true
+        case "moveToBeginningOfParagraph:":
+            // Option-Up is an explicit select-enclosing-structure action only
+            // in a single-line formula field; source text keeps AppKit motion.
+            return !allowsLineBreaks && onSelectParent?() == true
+        case "moveLeftAndModifySelection:":
+            return offset == 0 && onExtendSelection?(.left) == true
+        case "moveRightAndModifySelection:":
+            return offset + selected.length == length && onExtendSelection?(.right) == true
+        case "moveUpAndModifySelection:":
+            return !(string as NSString).substring(to: offset).contains("\n") && onExtendSelection?(.up) == true
+        case "moveDownAndModifySelection:":
+            return !(string as NSString).substring(from: min(length, offset + selected.length)).contains("\n") && onExtendSelection?(.down) == true
         case "insertTab:":
             if onNavigate?(.next, offset) == true { return true }
             guard let window else { return false }
@@ -381,6 +573,10 @@ final class FormulaKeyboardController {
     func textView(_ textView: NSTextView, doCommandBy commandSelector: Selector) -> Bool {
         (textView as? NativeFormulaTextView)?.handleCommand(commandSelector) ?? false
     }
+    func textViewDidChangeSelection(_ notification: Notification) {
+        guard let view = notification.object as? NativeFormulaTextView else { return }
+        view.onSelectionChanged?(view.selectedRange())
+    }
 }
 
 struct NativeFormulaField: NSViewRepresentable {
@@ -390,6 +586,7 @@ struct NativeFormulaField: NSViewRepresentable {
     var label: String
     var keyboard: FormulaKeyboardController
     var undoManager: UndoManager?
+    var showsEmptySlot = true
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
     func makeNSView(context: Context) -> NativeFormulaTextView {
@@ -410,22 +607,58 @@ struct NativeFormulaField: NSViewRepresentable {
 
     private func install(_ view: NativeFormulaTextView, coordinator: Coordinator) {
         view.sharedUndoManager = undoManager
+        view.showsEmptySlot = showsEmptySlot
         view.configure(fontSize: fontSize)
         view.setAccessibilityLabel(label)
-        view.onCommittedText = { [weak coordinator] value in coordinator?.parent.text = value }
+        view.onCommittedText = { [weak coordinator] value in
+            guard let parent = coordinator?.parent else { return }
+            if !parent.keyboard.replaceSelectedStructure(with: value, from: parent.id) { coordinator?.parent.text = value }
+        }
         view.onComposition = { [weak coordinator] value in
             guard let parent = coordinator?.parent else { return }
             parent.keyboard.setComposing(value, id: parent.id)
         }
         view.onFocus = { [weak coordinator] value in
             guard let parent = coordinator?.parent else { return }
-            if value { parent.keyboard.focusedID = parent.id }
+            if value { parent.keyboard.becameFocused(parent.id) }
             else if parent.keyboard.focusedID == parent.id { parent.keyboard.focusedID = nil }
         }
         view.onNavigate = { [weak coordinator] direction, offset in
             guard let parent = coordinator?.parent else { return false }
             return parent.keyboard.navigate(from: parent.id, direction: direction, caretOffset: offset)
         }
+        view.onSelectionChanged = { [weak coordinator] range in
+            guard let parent = coordinator?.parent else { return }
+            parent.keyboard.recordSelection(id: parent.id, range: range)
+        }
+        view.onExtendSelection = { [weak coordinator] direction in
+            guard let parent = coordinator?.parent else { return false }
+            return parent.keyboard.extendSelection(from: parent.id, direction: direction)
+        }
+        view.onSelectParent = { [weak coordinator] in
+            guard let parent = coordinator?.parent else { return false }
+            return parent.keyboard.selectParent(from: parent.id)
+        }
+        view.onSelectAllStructure = { [weak coordinator] in
+            guard let parent = coordinator?.parent else { return false }
+            return parent.keyboard.selectAll(from: parent.id)
+        }
+        view.onClearStructuralSelection = { [weak coordinator] in
+            guard let keyboard = coordinator?.parent.keyboard, keyboard.selectedStructureID != nil else { return false }
+            keyboard.clearStructuralSelection(); return true
+        }
+        view.onDeleteStructure = { [weak coordinator] in coordinator?.parent.keyboard.deleteSelectedStructure() ?? false }
+        view.onCopyStructure = { [weak coordinator] pasteboard in
+            guard let keyboard = coordinator?.parent.keyboard, keyboard.selectedStructureID != nil else { return false }
+            do { try FormulaClipboard.write(keyboard.selectedSource(fallback: ""), to: pasteboard, knownFunctions: keyboard.knownFunctions) }
+            catch { keyboard.reportError?(error.localizedDescription) }
+            return true
+        }
+        view.onPasteFormula = { [weak coordinator] text, format, range in
+            guard let parent = coordinator?.parent else { return false }
+            return parent.keyboard.paste(text, format: format, at: FormulaTextSelection(id: parent.id, range: range))
+        }
+        view.onTemplate = { [weak coordinator] kind in coordinator?.parent.keyboard.requestTemplate(kind) }
         view.applyModelText(text)
         keyboard.register(view, id: id)
     }
@@ -434,6 +667,9 @@ struct NativeFormulaField: NSViewRepresentable {
     static func dismantleNSView(_ view: NativeFormulaTextView, coordinator: Coordinator) {
         coordinator.parent.keyboard.unregister(view, id: coordinator.parent.id)
         view.onCommittedText = nil; view.onComposition = nil; view.onFocus = nil; view.onNavigate = nil
+        view.onExtendSelection = nil; view.onSelectParent = nil; view.onSelectAllStructure = nil
+        view.onClearStructuralSelection = nil; view.onDeleteStructure = nil; view.onCopyStructure = nil
+        view.onPasteFormula = nil; view.onTemplate = nil; view.onSelectionChanged = nil
     }
     @MainActor final class Coordinator: FormulaFieldDelegate {
         var parent: NativeFormulaField
@@ -445,6 +681,8 @@ struct NativeFormulaSourceEditor: NSViewRepresentable {
     @Binding var text: String
     var undoManager: UndoManager?
     var composing: (Bool) -> Void
+    var knownFunctions = MathEngine.builtinFunctionNames
+    var reportError: (String) -> Void = { _ in }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
     func makeNSView(context: Context) -> NSScrollView {
@@ -472,10 +710,18 @@ struct NativeFormulaSourceEditor: NSViewRepresentable {
         view.setAccessibilityLabel("公式源表达式")
         view.onCommittedText = { [weak coordinator] value in coordinator?.parent.text = value }
         view.onComposition = { [weak coordinator] value in coordinator?.parent.composing(value) }
+        view.onPasteFormula = { [weak coordinator, weak view] text, format, range in
+            guard let parent = coordinator?.parent, let view else { return false }
+            do {
+                let source = try FormulaClipboard.importedSource(text, format: format, knownFunctions: parent.knownFunctions)
+                view.insertText(source, replacementRange: range)
+            } catch { parent.reportError(error.localizedDescription) }
+            return true
+        }
         view.applyModelText(text)
     }
     static func dismantleNSView(_ scroll: NSScrollView, coordinator: Coordinator) {
-        if let view = scroll.documentView as? NativeFormulaTextView { view.onCommittedText = nil; view.onComposition = nil }
+        if let view = scroll.documentView as? NativeFormulaTextView { view.onCommittedText = nil; view.onComposition = nil; view.onPasteFormula = nil }
         coordinator.parent.composing(false)
     }
     @MainActor final class Coordinator: FormulaFieldDelegate {

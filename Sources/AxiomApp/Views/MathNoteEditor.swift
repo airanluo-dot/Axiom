@@ -62,7 +62,7 @@ struct MathNoteEditor: View {
         }
         .task(id: EvaluationKey(revision: workspace.revision, source: source)) { await evaluateValues() }
         .sheet(item: $editing) { edit in
-            MathNoteEditSheet(edit: edit) { kind, expression in
+            MathNoteEditSheet(edit: edit, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace)) { kind, expression in
                 let original = source as NSString
                 guard edit.range.location >= 0, NSMaxRange(edit.range) <= original.length,
                       original.substring(with: edit.range) == edit.original else {
@@ -125,6 +125,7 @@ struct MathNoteEditor: View {
 private struct MathNoteEditSheet: View {
     @Environment(\.dismiss) private var dismiss
     var edit: MathNoteEdit
+    var knownFunctions: Set<String>
     var apply: (MathNoteTokenKind, String) -> Void
     @State private var expression = ""
     @State private var kind = MathNoteTokenKind.inlineFormula
@@ -137,7 +138,7 @@ private struct MathNoteEditSheet: View {
                 Text("大号公式").tag(MathNoteTokenKind.displayedFormula)
                 Text("动态计算值").tag(MathNoteTokenKind.value)
             }.pickerStyle(.segmented)
-            FormulaEditor(source: $expression)
+            FormulaEditor(source: $expression, knownFunctions: knownFunctions)
             if kind == .value {
                 Text("使用工作区中的变量、函数与角度设置计算；内容会随文档更新。").font(.caption).foregroundStyle(.secondary)
             }

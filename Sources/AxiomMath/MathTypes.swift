@@ -120,6 +120,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     case list([MathValue])
     case matrix(MathMatrix)
     case point(MathPoint)
+    case spatial(MathSpatialPrimitive)
     case color(MathColor)
     case regression(MathRegressionFit)
     case regressionParameter(MathRegressionParameter)
@@ -140,6 +141,11 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     public var listValue: [MathValue]? { if case .list(let value) = self { return value }; return nil }
     public var matrixValue: MathMatrix? { if case .matrix(let value) = self { return value }; return nil }
     public var pointValue: MathPoint? { if case .point(let value) = self { return value }; return nil }
+    public var spatialValue: MathSpatialPrimitive? { if case .spatial(let value) = self { return value }; return nil }
+    public var segmentValue: MathSegment? { if case .spatial(.segment(let value)) = self { return value }; return nil }
+    public var triangleValue: MathTriangle? { if case .spatial(.triangle(let value)) = self { return value }; return nil }
+    public var sphereValue: MathSphere? { if case .spatial(.sphere(let value)) = self { return value }; return nil }
+    public var vectorValue: MathVector? { if case .spatial(.vector(let value)) = self { return value }; return nil }
     public var colorValue: MathColor? { if case .color(let value) = self { return value }; return nil }
     public var regressionValue: MathRegressionFit? { if case .regression(let value) = self { return value }; return nil }
     public var regressionParameterValue: MathRegressionParameter? { if case .regressionParameter(let value) = self { return value }; return nil }
@@ -151,6 +157,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .exact: return true
         case .matrix(let matrix): return matrix.isExact
         case .point(let point): return point.isExact
+        case .spatial(let value): return value.isExact
         case .list(let values): return values.allSatisfy(\.isExact)
         default: return false
         }
@@ -173,6 +180,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .list(let values): return "[" + values.map(\.description).joined(separator: ", ") + "]"
         case .matrix(let value): return value.description
         case .point(let value): return value.description
+        case .spatial(let value): return value.description
         case .color(let value): return value.description
         case .regression(let value): return value.description
         case .regressionParameter(let value): return value.description

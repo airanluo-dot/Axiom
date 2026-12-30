@@ -11,6 +11,11 @@ private struct RenderedCurve: Sendable {
     var drawing: NativePlotDrawing2D
     var polygons: [[Point2D]] = []
     var strictBoundary = false
+    var path: [Int] = []
+    var fillOpacityScale = 0.18
+
+    var id: NativePlotMemberID { .init(blockID: block.id, path: path) }
+    var label: String { id.label(title: block.title.isEmpty ? block.source : block.title) }
 }
 
 private struct PlotSnapshot2D: Sendable {
@@ -30,6 +35,8 @@ struct Plot2DView: View {
     @State private var tone = TraceTonePlayer()
     @State private var graphSize = CGSize(width: 600, height: 500)
     @State private var traceIndex = 0
+    @State private var traceSelection: NativePlotMemberID?
+    @State private var lastTracedMember: NativePlotMemberID?
     @State private var dragOffset = CGSize.zero
     @State private var gestureScale: CGFloat = 1
 
@@ -47,6 +54,7 @@ struct Plot2DView: View {
                         .monospacedDigit().textSelection(.enabled)
                 } else { Text("拖动平移 · 双指缩放 · 移动指针追踪坐标").foregroundStyle(.secondary) }
                 Spacer()
+                if snapshot.curves.count > 1 { tracePicker }
                 if isRendering { ProgressView().controlSize(.small) }
                 Toggle("声音追踪", systemImage: "waveform", isOn: $audioEnabled)
                     .toggleStyle(.button).controlSize(.small)
@@ -70,7 +78,7 @@ struct Plot2DView: View {
                             fill.move(to: project(polygon[0], size: size))
                             for point in polygon.dropFirst() { fill.addLine(to: project(point, size: size)) }
                             fill.closeSubpath()
-                            context.fill(fill, with: .color(item.colors.additional[index].color(opacityScale: 0.18)))
+                            context.fill(fill, with: .color(item.colors.additional[index].color(opacityScale: item.fillOpacityScale)))
                         }
                         drawCurve(item, context: &context, size: size)
                     }
@@ -107,9 +115,9 @@ struct Plot2DView: View {
                 .onKeyPress(.leftArrow) { moveTrace(-1); return .handled }
                 .onKeyPress(.rightArrow) { moveTrace(1); return .handled }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("二维数学图像，\(snapshot.curves.count) 条曲线")
+                .accessibilityLabel("二维数学图像，\(snapshot.curves.count) 个图形分量")
                 .accessibilityValue(traceDescription)
-                .accessibilityHint("使用左右方向键或调整操作追踪第一条曲线。声音追踪可将高度映射为音调。")
+                .accessibilityHint("在追踪图形菜单中选择分量，使用左右方向键或调整操作追踪。自动选择会沿最近追踪的图形移动。声音追踪可将高度映射为音调。")
                 .accessibilityAdjustableAction { direction in moveTrace(direction == .increment ? 1 : -1) }
                 .overlay(alignment: .bottomLeading) {
                     if !snapshot.errors.isEmpty {
@@ -127,7 +135,23 @@ struct Plot2DView: View {
         }
         .task(id: workspace.revision) { await render() }
         .onChange(of: audioEnabled) { _, enabled in if !enabled { tone.stop() } }
+        .onChange(of: traceSelection) { _, selected in
+            trace = nil; traceLabel = ""; traceIndex = 0
+            lastTracedMember = selected
+            tone.stop()
+        }
         .onDisappear { tone.stop() }
+    }
+
+    private var tracePicker: some View {
+        Picker("追踪图形", selection: $traceSelection) {
+            Text("自动选择").tag(Optional<NativePlotMemberID>.none)
+            ForEach(snapshot.curves, id: \.id) { curve in
+                Text(curve.label).tag(Optional(curve.id))
+            }
+        }
+        .pickerStyle(.menu).controlSize(.small).frame(maxWidth: 240)
+        .accessibilityHint("选择文档中的一个图形或列表分量，以便键盘、坐标与声音追踪。")
     }
 
     private var traceDescription: String {
@@ -146,25 +170,62 @@ struct Plot2DView: View {
             for block in document.blocks where block.enabled && block.kind == .plot2D && !block.source.isEmpty {
                 if Task.isCancelled { break }
                 do {
-                    let item: RenderedCurve
-                    var warnings: [String]
-                    if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
-                        let region = try WorkspacePlotter.region2D(source: block.source, document: document, bounds: bounds)
-                        let colors = try NativePlotColors.curve2D(region.boundary, polygons: region.polygons, style: block.style, document: document)
-                        let drawing = try NativePlotColors.drawing2D(region.boundary, colors: colors, bounds: bounds)
-                        item = RenderedCurve(block: block, curve: region.boundary, colors: colors, drawing: drawing, polygons: region.polygons,
-                                             strictBoundary: relation.op == "<" || relation.op == ">")
-                        warnings = region.warnings + region.boundary.warnings + colors.diagnostics
+                    let title = block.title.isEmpty ? block.source : block.title
+                    let warnings: [String]
+                    let isPrimitive: Bool
+                    if block.plotKind == "primitive" { isPrimitive = true }
+                    else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document) }
+                    if isPrimitive {
+                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 2)
+                        let presentation = try NativePrimitivePlotColors.twoDimensional(primitives.series, style: block.style, document: document)
+                        for member in presentation.visibleMembers {
+                            do {
+                                let region = member.geometry
+                                let drawing = try NativePlotColors.drawing2D(region.boundary, colors: member.colors, bounds: bounds)
+                                // Fill colors belong to the original polygons.
+                                // Keep an empty slot when clipping removes one.
+                                let polygons = try region.polygons.map { try PlotRendering.clipPolygon($0, bounds: bounds) }
+                                result.curves.append(RenderedCurve(block: block, curve: region.boundary, colors: member.colors,
+                                    drawing: drawing, polygons: polygons, path: member.path, fillOpacityScale: 1))
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
+                    } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
+                        let series = try WorkspacePlotter.regionSeries2D(source: block.source, document: document, bounds: bounds)
+                        let presentation = try NativePlotSeriesColors.region2D(series, style: block.style, document: document)
+                        for member in presentation.visibleMembers {
+                            do {
+                                let region = member.geometry
+                                let drawing = try NativePlotColors.drawing2D(region.boundary, colors: member.colors, bounds: bounds)
+                                result.curves.append(RenderedCurve(block: block, curve: region.boundary, colors: member.colors,
+                                    drawing: drawing, polygons: region.polygons,
+                                    strictBoundary: relation.op == "<" || relation.op == ">", path: member.path))
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
                     } else {
-                        let curve = try WorkspacePlotter.curve2D(source: block.source, document: document, bounds: bounds)
-                        let colors = try NativePlotColors.curve2D(curve, style: block.style, document: document)
-                        let drawing = try NativePlotColors.drawing2D(curve, colors: colors, bounds: bounds)
-                        item = RenderedCurve(block: block, curve: curve, colors: colors, drawing: drawing)
-                        warnings = curve.warnings + colors.diagnostics
+                        let series = try WorkspacePlotter.curveSeries2D(source: block.source, document: document, bounds: bounds)
+                        let presentation = try NativePlotSeriesColors.curve2D(series, style: block.style, document: document)
+                        for member in presentation.visibleMembers {
+                            do {
+                                let drawing = try NativePlotColors.drawing2D(member.geometry, colors: member.colors, bounds: bounds)
+                                result.curves.append(RenderedCurve(block: block, curve: member.geometry, colors: member.colors,
+                                    drawing: drawing, path: member.path))
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
                     }
-                    result.curves.append(item)
                     for warning in warnings {
-                        let message = "\(block.title.isEmpty ? block.source : block.title)：\(warning)"
+                        let message = title + "：" + warning
                         if !result.errors.contains(message) { result.errors.append(message) }
                     }
                 } catch { result.errors.append("\(block.title.isEmpty ? block.source : block.title)：\(error.localizedDescription)") }
@@ -172,7 +233,13 @@ struct Plot2DView: View {
             return result
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        if !Task.isCancelled { snapshot = result; isRendering = false }
+        if !Task.isCancelled {
+            snapshot = result; isRendering = false
+            if let selected = traceSelection, !result.curves.contains(where: { $0.id == selected }) { traceSelection = nil }
+            if let previous = lastTracedMember, !result.curves.contains(where: { $0.id == previous }) { lastTracedMember = nil }
+            trace = nil; traceLabel = ""; traceIndex = 0
+            tone.stop()
+        }
     }
 
     private func drawCurve(_ item: RenderedCurve, context: inout GraphicsContext, size: CGSize) {
@@ -289,24 +356,34 @@ struct Plot2DView: View {
 
     private func updateTrace(_ location: CGPoint, size: CGSize) {
         guard validViewport, snapshot.bounds == bounds else { return }
-        var nearest: (Point2D, String, Double)?
-        for curve in snapshot.curves {
+        var nearest: (point: Point2D, label: String, distance: Double, id: NativePlotMemberID, index: Int)?
+        for curve in snapshot.curves where traceSelection == nil || curve.id == traceSelection {
+            var pointIndex = 0
             for point in curve.curve.segments.joined() where contains(point) {
                 let projected = project(point, size: size)
                 let distance = pow(projected.x - location.x, 2) + pow(projected.y - location.y, 2)
-                if nearest == nil || distance < nearest!.2 { nearest = (point, curve.block.title.isEmpty ? curve.block.source : curve.block.title, distance) }
+                if nearest == nil || distance < nearest!.distance { nearest = (point, curve.label, distance, curve.id, pointIndex) }
+                pointIndex += 1
             }
         }
-        if let nearest, nearest.2 < 2500 { trace = nearest.0; traceLabel = nearest.1; playTrace() }
+        if let nearest, nearest.distance < 2500 {
+            trace = nearest.point; traceLabel = nearest.label
+            traceIndex = nearest.index; lastTracedMember = nearest.id
+            playTrace()
+        }
     }
 
     private func moveTrace(_ step: Int) {
-        guard snapshot.bounds == bounds, let curve = snapshot.curves.first else { return }
+        guard snapshot.bounds == bounds else { return }
+        let preferred = traceSelection ?? lastTracedMember
+        let chosen = preferred.flatMap { identity in snapshot.curves.first { $0.id == identity } } ?? snapshot.curves.first
+        guard let curve = chosen else { return }
         let points = curve.curve.segments.joined().filter(contains)
         guard !points.isEmpty else { return }
         traceIndex = max(0, min(points.count - 1, traceIndex + step))
         trace = points[traceIndex]
-        traceLabel = curve.block.title.isEmpty ? curve.block.source : curve.block.title
+        traceLabel = curve.label
+        lastTracedMember = curve.id
         playTrace()
     }
 
