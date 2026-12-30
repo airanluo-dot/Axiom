@@ -11,6 +11,12 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
 
     public init(_ values: [[MathValue]]) throws {
         try Task.checkCancellation()
+        let values = try values.map { row in
+            try row.map { value -> MathValue in
+                if let angle = value.geometryValue, angle.isAngle { return try angle.measure }
+                return value
+            }
+        }
         guard let first = values.first, !first.isEmpty, values.allSatisfy({ $0.count == first.count }) else {
             throw MathError.dimensionMismatch("A matrix requires nonempty rows of equal length")
         }

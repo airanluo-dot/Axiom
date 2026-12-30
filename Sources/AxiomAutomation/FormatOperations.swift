@@ -188,7 +188,7 @@ enum DocumentTextFormats {
             case .table:
                 if let table = block.table { text += "```csv\n" + DelimitedText.encode(table).replacingOccurrences(of: "\r\n", with: "\n") + "```\n\n" }
             case .slider:
-                if let slider = block.slider { text += "\(slider.variable) = \(slider.value), range [\(slider.minimum), \(slider.maximum)], step \(slider.step), period \(slider.period) s\n\n" }
+                if let slider = block.slider { text += slider.sourceDescription + "\n\n" }
             case .image:
                 if let asset = block.asset { text += "Image: \(asset.name) (\(asset.mimeType), \(asset.data.count) bytes; original data in editable source)\n\n" }
                 if !block.source.isEmpty { text += block.source + "\n\n" }
@@ -244,7 +244,7 @@ enum DocumentTextFormats {
                 if let asset = block.asset { text += escapeTeX("Image: \(asset.name) (\(asset.mimeType), \(asset.data.count) bytes; original data in editable source comments)") + "\\par\n" }
                 if !block.source.isEmpty { text += escapeTeX(block.source) + "\\par\n" }
             case .slider:
-                if let slider = block.slider { text += escapeTeX("\(slider.variable) = \(slider.value), range [\(slider.minimum), \(slider.maximum)], step \(slider.step), period \(slider.period) s") + "\\par\n" }
+                if let slider = block.slider { text += escapeTeX(slider.sourceDescription) + "\\par\n" }
             default: text += "\\texttt{" + escapeTeX(block.kind.rawValue + ": " + block.source) + "}\\par\n"
             }
         }

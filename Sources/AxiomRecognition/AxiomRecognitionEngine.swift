@@ -69,32 +69,13 @@ public enum AxiomRecognitionEngine {
         let source = try drawing.validated()
         try Task.checkCancellation()
         let available = PKStrokeRecognizer.supportedLanguages
-        let hints = languages.map { Locale.Language(identifier: $0) }
-        for (index, hint) in hints.enumerated() {
-            guard available.contains(hint) || available.contains(where: { $0.languageCode == hint.languageCode }) else {
-                throw RecognitionError.unsupportedLanguage(languages[index])
-            }
-        }
+        let selected = try RecognitionRecoveryPolicy.selectedLanguages(languages, supported: available.map(\.minimalIdentifier).sorted())
+        let hints = selected.map { Locale.Language(identifier: $0) }
         let recognizer = PKStrokeRecognizer(preferredLanguages: hints.isEmpty ? nil : hints)
         let worker = Task.detached(priority: .userInitiated) {
             try Task.checkCancellation()
             let native = makeDrawing(source)
-            await recognizer.updateDrawing(native)
-            try Task.checkCancellation()
-            let text = await recognizer.recognizedText(strokeIDs: nil) ?? ""
-            try Task.checkCancellation()
-            let points = source.strokes.flatMap(\.points)
-            let xMin = points.map(\.x).min() ?? 0, xMax = points.map(\.x).max() ?? 0
-            let yMin = points.map(\.y).min() ?? 0, yMax = points.map(\.y).max() ?? 0
-            let bounds = RecognitionBounds(x: xMin, y: yMin, width: xMax - xMin, height: yMax - yMin, unit: "points", origin: "topLeft")
-            let lines = text.isEmpty ? [] : [RecognitionLine(text: text, bounds: bounds)]
-            return RecognitionResult(text: text, lines: lines, source: "pencilkit-strokes",
-                                     engineVersion: "PencilKit.PKStrokeRecognizer \(PKStrokeRecognizer.recognitionVersion)",
-                                     languageHints: languages, notes: [
-                                        "On-device handwriting text recognition; no mathematical layout correctness is certified.",
-                                        "PencilKit exposes one most-likely text interpretation, not character confidence or line geometry.",
-                                        "The original point samples are retained in sourceDrawing. Ink width and unmeasured stylus properties use rendering defaults."
-                                     ], sourceDrawing: source)
+            return try await NativeStrokeRecognition.recognize(source: source, native: native, recognizer: recognizer, languages: languages)
         }
         return try await withTaskCancellationHandler {
             let result = try await worker.value

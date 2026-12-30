@@ -13,6 +13,10 @@ public struct MathPoint: Codable, Sendable, Equatable, CustomStringConvertible {
     /// for the origin after conversion to binary64.
     public var isOrigin: Bool { coordinates.allSatisfy(SpatialMath.isZero) }
     public init(_ coordinates: [MathValue]) throws {
+        let coordinates = try coordinates.map { value -> MathValue in
+            if let angle = value.geometryValue, angle.isAngle { return try angle.measure }
+            return value
+        }
         guard coordinates.count == 2 || coordinates.count == 3 else { throw MathError.dimensionMismatch("A point has two or three coordinates") }
         for coordinate in coordinates {
             switch coordinate {

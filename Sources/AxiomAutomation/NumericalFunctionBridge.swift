@@ -69,6 +69,7 @@ public enum NumericalFunctionBridge {
         }
     }
     public static func install(into engine: inout MathEngine) {
+        GeometryFunctionBridge.install(into: &engine)
         StatisticalValueBridge.install(into: &engine)
         RegressionFunctionBridge.install(into: &engine)
         // Named matrix functions and exact arithmetic belong to AxiomMath. The

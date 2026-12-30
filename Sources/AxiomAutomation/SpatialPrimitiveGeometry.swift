@@ -45,11 +45,14 @@ public struct SpatialPrimitiveRenderResult: Codable, Sendable {
     public let point2D: Point2D?
     public let point3D: Point3D?
     public let warnings: [String]
+    /// Present only for a genuinely viewport-clipped unbounded object/contour.
+    public let viewportBounds2D: PlotBounds2D?
 
-    init(dimension: Int, curve2D: Curve2D? = nil, region2D: Region2D? = nil, curve3D: Curve3D? = nil, mesh3D: Mesh3D? = nil, point2D: Point2D? = nil, point3D: Point3D? = nil, warnings: [String] = []) {
+    init(dimension: Int, curve2D: Curve2D? = nil, region2D: Region2D? = nil, curve3D: Curve3D? = nil, mesh3D: Mesh3D? = nil, point2D: Point2D? = nil, point3D: Point3D? = nil, viewportBounds2D: PlotBounds2D? = nil, warnings: [String] = []) {
         self.dimension = dimension; self.curve2D = curve2D; self.region2D = region2D
         self.curve3D = curve3D; self.mesh3D = mesh3D; self.point2D = point2D; self.point3D = point3D
         self.warnings = warnings
+        self.viewportBounds2D = viewportBounds2D
     }
 }
 

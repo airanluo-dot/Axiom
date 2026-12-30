@@ -13,6 +13,11 @@ public struct WorkspaceSessionSnapshot: Codable, Sendable {
     public var timerRunning: Bool
     public var timerTicks: Int
     public var lastTimerError: String?
+    public var sliderRunning: Bool
+    public var sliderBlockID: UUID?
+    public var sliderState: SliderAnimationState?
+    public var sliderTicks: Int
+    public var lastSliderError: String?
 }
 
 /// Process-local, explicitly opened workspaces for long-lived CLI/MCP clients.
@@ -29,26 +34,40 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
         var timerTicks = 0
         var timerRecordedUndo = false
         var lastTimerError: String?
+        var activeSliderID: UUID?
+        var sliderState: SliderAnimationState?
+        var sliderTicks = 0
+        var lastSliderError: String?
     }
     private var entries: [UUID: Entry] = [:]
     private let lock = NSLock()
     private let timerQueue = DispatchQueue(label: "io.github.airanluo-dot.Axiom.agent-timers", qos: .userInitiated)
+    private let animationClockFactory: @Sendable () -> WorkspaceActionClock
 
-    public init() {}
+    public init() { animationClockFactory = { WorkspaceActionClock() } }
+    init(animationClockFactory: @escaping @Sendable () -> WorkspaceActionClock) {
+        self.animationClockFactory = animationClockFactory
+    }
     deinit { for entry in entries.values { entry.timer?.cancel() } }
 
     private func snapshot(_ id: UUID, _ entry: Entry) -> WorkspaceSessionSnapshot {
         .init(id: id, document: entry.history.current, path: entry.url?.path,
               diskRevision: entry.diskRevision, dirty: entry.diskRevision != entry.history.current.revision,
               canUndo: entry.history.canUndo, canRedo: entry.history.canRedo,
-              timerRunning: entry.timer != nil, timerTicks: entry.timerTicks, lastTimerError: entry.lastTimerError)
+              timerRunning: entry.timer != nil && entry.activeSliderID == nil,
+              timerTicks: entry.timerTicks, lastTimerError: entry.lastTimerError,
+              sliderRunning: entry.timer != nil && entry.activeSliderID != nil,
+              sliderBlockID: entry.activeSliderID ?? entry.sliderState?.blockID,
+              sliderState: entry.sliderState, sliderTicks: entry.sliderTicks, lastSliderError: entry.lastSliderError)
     }
     private func entry(_ id: UUID) throws -> Entry {
         guard let result = entries[id] else { throw AutomationError.invalidArgument("Unknown workspace session: \(id)") }
         return result
     }
-    private func stop(_ entry: inout Entry) {
+    private func stop(_ entry: inout Entry, preserveSliderState: Bool = false) {
         entry.timer?.cancel(); entry.timer = nil; entry.timerToken = nil; entry.actionClock = nil
+        entry.activeSliderID = nil
+        if !preserveSliderState { entry.sliderState = nil }
     }
     public func open(_ document: WorkspaceDocument, at url: URL? = nil) throws -> WorkspaceSessionSnapshot {
         let valid = try document.validated()
@@ -120,7 +139,78 @@ public final class WorkspaceSessionRegistry: @unchecked Sendable {
     }
     public func stopTimer(_ id: UUID) throws -> WorkspaceSessionSnapshot {
         lock.lock(); defer { lock.unlock() }
-        var entry = try entry(id); stop(&entry); entries[id] = entry; return snapshot(id, entry)
+        var entry = try entry(id)
+        guard entry.activeSliderID == nil else { throw AutomationError.invalidArgument("A slider animation is running; use session.slider.stop") }
+        stop(&entry, preserveSliderState: true); entries[id] = entry; return snapshot(id, entry)
+    }
+
+    public func startSlider(_ id: UUID, blockID: UUID, interval: Double = 0.04,
+                            maximumTicks: Int? = nil, resume: Bool = true,
+                            mathModules: [any MathFunctionModule] = []) throws -> WorkspaceSessionSnapshot {
+        guard interval.isFinite, (0.02...86_400).contains(interval), maximumTicks.map({ $0 > 0 }) ?? true else {
+            throw AutomationError.invalidArgument("Animation interval must be 0.02...86400 seconds and maximumTicks, when supplied, must be positive")
+        }
+        lock.lock(); defer { lock.unlock() }
+        var entry = try entry(id)
+        let previous = resume && entry.sliderState?.blockID == blockID ? entry.sliderState : nil
+        let initial = try WorkspaceSliders.advance(blockID: blockID, in: entry.history.current,
+            elapsedSeconds: 0, state: previous, mathModules: mathModules)
+        stop(&entry)
+        entry.sliderState = initial.state; entry.sliderTicks = 0; entry.lastSliderError = nil
+        entry.timerRecordedUndo = false
+        if initial.completed {
+            entries[id] = entry
+            return snapshot(id, entry)
+        }
+        let token = UUID(), timer = DispatchSource.makeTimerSource(queue: timerQueue)
+        entry.timer = timer; entry.timerToken = token; entry.activeSliderID = blockID
+        entry.actionClock = animationClockFactory()
+        timer.schedule(deadline: .now() + interval, repeating: interval)
+        timer.setEventHandler { [weak self] in
+            self?.tickSlider(id, token: token, blockID: blockID, maximumTicks: maximumTicks, mathModules: mathModules)
+        }
+        entries[id] = entry; timer.resume()
+        return snapshot(id, entry)
+    }
+
+    public func stopSlider(_ id: UUID) throws -> WorkspaceSessionSnapshot {
+        lock.lock(); defer { lock.unlock() }
+        var entry = try entry(id)
+        guard entry.timer == nil || entry.activeSliderID != nil else {
+            throw AutomationError.invalidArgument("An action timer is running; use session.timer.stop")
+        }
+        stop(&entry, preserveSliderState: true)
+        entries[id] = entry; return snapshot(id, entry)
+    }
+
+    private func tickSlider(_ id: UUID, token: UUID, blockID: UUID, maximumTicks: Int?, mathModules: [any MathFunctionModule]) {
+        lock.lock(); defer { lock.unlock() }
+        guard var entry = entries[id], entry.timerToken == token, entry.activeSliderID == blockID else { return }
+        do {
+            guard var clock = entry.actionClock, entry.sliderTicks < Int.max else {
+                throw AutomationError.invalidArgument("The slider animation clock is unavailable or exhausted")
+            }
+            let tick = try clock.tick()
+            guard let milliseconds = tick.context.elapsedMilliseconds else {
+                throw AutomationError.invalidArgument("The animation clock did not measure an elapsed duration")
+            }
+            let advanced = try WorkspaceSliders.advance(blockID: blockID, in: entry.history.current,
+                elapsedSeconds: milliseconds / 1000, state: entry.sliderState, mathModules: mathModules)
+            try clock.commit(tick)
+            if advanced.document != entry.history.current {
+                var changed = advanced.document; changed.revision = UUID()
+                entry.history.replace(with: changed, recordUndo: !entry.timerRecordedUndo)
+                entry.timerRecordedUndo = true
+            }
+            entry.sliderState = advanced.state; entry.actionClock = clock; entry.sliderTicks += 1
+            if advanced.completed || maximumTicks.map({ entry.sliderTicks >= $0 }) == true {
+                stop(&entry, preserveSliderState: true)
+            }
+        } catch {
+            entry.lastSliderError = error.localizedDescription
+            stop(&entry, preserveSliderState: true)
+        }
+        entries[id] = entry
     }
     private func tick(_ id: UUID, token: UUID, expression: String, maximumTicks: Int?, mathModules: [any MathFunctionModule]) {
         lock.lock(); defer { lock.unlock() }
@@ -172,6 +262,13 @@ extension AutomationService {
             let limit = a["maximumTicks"] == nil ? nil : try a.integer("maximumTicks", range: 1...1_000_000)
             return try .from(sessions.startTimer(id, expression: a.string("expression"), interval: a.number("interval", default: 1), maximumTicks: limit, mathModules: mathModules))
         case "session.timer.stop": return try .from(sessions.stopTimer(id))
+        case "session.slider.start":
+            guard let blockID = UUID(uuidString: try a.string("blockID")) else { throw AutomationError.invalidArgument("blockID must be a UUID") }
+            let limit = a["maximumTicks"] == nil ? nil : try a.integer("maximumTicks", range: 1...1_000_000)
+            if let resume = a["resume"], resume.boolValue == nil { throw AutomationError.invalidArgument("resume must be a Boolean") }
+            return try .from(sessions.startSlider(id, blockID: blockID, interval: a.number("interval", default: 0.04),
+                maximumTicks: limit, resume: a["resume"]?.boolValue ?? true, mathModules: mathModules))
+        case "session.slider.stop": return try .from(sessions.stopSlider(id))
         case "session.edit", "session.action":
             return try .from(sessions.edit(id, expectedRevision: sessionRevision(a, key: "expectedRevision")) { document in
                 var arguments = a

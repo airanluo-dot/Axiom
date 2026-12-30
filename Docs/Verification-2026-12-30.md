@@ -537,3 +537,48 @@ actual structured request, sharing parameter resolution and document context
 with execution. New recognition and grammar tests are source additions until
 the actual build 38 run completes. Version remains `v0.1.0-beta.1` with build 38;
 no Release or installer is published.
+
+### Build 38 actual results
+
+[Build 38](https://github.com/airanluo-dot/Axiom/actions/runs/52816173880),
+commit `e672574878753a717c1de2a380f3d1937dcce8fa`, passed **569 portable
+XCTest cases and 37 portable Swift Testing cases** plus the actual CLI/MCP
+executable checks. Native compilation succeeded in **134.28 seconds** on
+macOS 27.0.1 (26A434). The native xUnit artifact has **591 cases, no failures,
+errors or skips**. Native Swift Testing reports **41 App cases and one note
+case passing**, and **21 recognition cases with 19 passing and two failing**.
+
+Both real PNG failures remain OS recognition failures. Supported accurate
+revisions 1 and 2, including explicit CPU attempts, returned the preserved
+`Foundation._GenericObjCError.nilError`; the modern revision 3 attempt still
+records `CRImageReaderError.e5rtError("e5rt_e5_compiler_compile call failed",11)`.
+The tests were not skipped, weakened or replaced with supplied text.
+
+Both artifact archives were downloaded and independently hashed. Native
+artifact `18267793933` has SHA256
+`a88dd78cbc892546a728588f74489675e399ced17bbde13be442f592bb96a4ba`;
+portable artifact `18268256539` has SHA256
+`3c141c13494ad790c465df09b7bae4b3c8beef74c208cc47411f6ce153a26ee6`.
+
+The next workflow will also collect real packaging, CLI and launch evidence
+after an OS integration test fails. Such a run remains failed, its artifacts
+remain explicitly unreleased, and the complete release acceptance gate is
+unchanged. This separates missing build evidence from a known test failure;
+it does not turn failed recognition into acceptance.
+
+### Build 39 candidate and native-kernel reassessment
+
+This snapshot connects typed planar geometry to the shared variable/function/fit
+dependency graph, graph dragging/click actions, dynamic-range slider animation,
+and real stroke-level handwriting layout. It adds a persisted camera model
+and shared camera API; the native 3D camera gesture consumer remains pending.
+The focused new tests have not run at the time this candidate is recorded.
+Native integration and physical acceptance are still required.
+
+The user's December 31 kernel directive retains this entire Beta goal and all
+existing native UI/document/Agent work. The next internal work replaces mature
+algorithm duplicates where verified native C/C++ libraries provide a better
+implementation. SymEngine, GMP, MPFR, Boost.Math and existing Accelerate paths
+are being checked with fixed-source builds and unchanged mathematical-domain
+regressions. This build is the integration baseline before that replacement,
+not a reduced release or a declaration of complete feature coverage.

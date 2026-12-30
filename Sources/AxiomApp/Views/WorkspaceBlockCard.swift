@@ -114,7 +114,7 @@ struct WorkspaceBlockCard: View {
                  : "支持 z=f(x,y)、空间隐式关系、(x(u,v),y(u,v),z(u,v))、不等式与列表曲面；静态几何图元会自动识别。")
                 .font(.caption).foregroundStyle(.secondary)
         case .geometry:
-            GeometryEditor(source: $block.source, settings: workspace.settings)
+            GeometryEditor(source: $block.source, settings: workspace.settings, workspace: workspace, blockID: block.id)
         case .table:
             DataTableEditor(table: Binding(get: { block.table ?? TableData() }, set: { block.table = $0 }))
         case .note:
@@ -130,6 +130,7 @@ struct WorkspaceBlockCard: View {
             }
         case .slider:
             SliderBlockEditor(configuration: Binding(get: { block.slider ?? SliderConfiguration() }, set: { block.slider = $0 }),
+                              workspace: workspace, blockID: block.id,
                               animating: sliderRunning, toggleAnimation: toggleSliderAnimation)
         case .action:
             TextField("a -> a+1; b -> 2*a", text: $block.source, axis: .vertical)
@@ -202,40 +203,4 @@ private struct SourceErrorFragment: View {
     }
 }
 
-private struct SliderBlockEditor: View {
-    @Binding var configuration: SliderConfiguration
-    var animating: Bool
-    var toggleAnimation: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                TextField("变量", text: $configuration.variable).frame(width: 80).font(.system(.title3, design: .serif))
-                Text("=")
-                TextField("值", value: $configuration.value, format: .number).frame(width: 120)
-                Spacer()
-                Button(animating ? "暂停" : "播放", systemImage: animating ? "pause.fill" : "play.fill", action: toggleAnimation)
-                    .disabled(!animating && !valid)
-            }
-            if valid {
-                Slider(value: $configuration.value, in: configuration.minimum...configuration.maximum, step: configuration.step)
-                    .accessibilityLabel("变量 \(configuration.variable)")
-            }
-            HStack {
-                TextField("最小", value: $configuration.minimum, format: .number)
-                TextField("最大", value: $configuration.maximum, format: .number)
-                TextField("步长", value: $configuration.step, format: .number)
-                TextField("周期（秒）", value: $configuration.period, format: .number)
-            }
-            .textFieldStyle(.roundedBorder)
-            if !valid { Text("范围必须递增，步长与周期必须为正数。当前值需在范围内。 ").font(.caption).foregroundStyle(.red) }
-        }
-    }
-
-    private var valid: Bool {
-        [configuration.minimum, configuration.maximum, configuration.value, configuration.step, configuration.period].allSatisfy(\.isFinite)
-        && configuration.minimum < configuration.maximum && configuration.step > 0 && configuration.period > 0
-        && (configuration.minimum...configuration.maximum).contains(configuration.value)
-    }
-}
 #endif

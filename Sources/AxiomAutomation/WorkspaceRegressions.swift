@@ -13,8 +13,10 @@ enum WorkspaceRegressions {
         let name: String?
         let parameters: [String]?
         let dependencies: Set<String>
+        var isGeometry: Bool = false
+        var diagnosticLabel: String? = nil
         var outputs: Set<String> { Set(parameters ?? []).union(name.map { [$0] } ?? []) }
-        var label: String { name ?? "Regression" }
+        var label: String { diagnosticLabel ?? name ?? "Regression" }
     }
 
     static func resolve(_ document: WorkspaceDocument, definitions: [WorkspaceEvaluator.Definition],
@@ -72,7 +74,8 @@ enum WorkspaceRegressions {
         let definitionsByName = Dictionary(uniqueKeysWithValues: scalarDefinitions.map { ($0.name, $0) })
         var selected = evaluateScalarDefinitions ? Set(definitionsByName.keys) : Set<String>()
         if !evaluateScalarDefinitions {
-            var needed = fits.flatMap { Array($0.dependencies) }, visited = Set<String>()
+            var needed = fits.flatMap { Array($0.dependencies) } + scalarDefinitions.filter(\.isGeometry).map(\.name)
+            var visited = Set<String>()
             while let name = needed.popLast() {
                 if Task.isCancelled { return }
                 guard visited.insert(name).inserted, let definition = definitionsByName[name] else { continue }
@@ -91,13 +94,15 @@ enum WorkspaceRegressions {
                 let expression = try engine.parse(definition.expression)
                 let dependencies = try engine.regressionDependencies(expression, parameters: [])
                 scalar.append(.init(blockID: definition.blockID, source: definition.expression, expression: expression,
-                                    name: definition.name, parameters: nil, dependencies: dependencies))
+                                    name: definition.name, parameters: nil, dependencies: dependencies,
+                                    isGeometry: definition.isGeometry, diagnosticLabel: definition.diagnosticLabel))
             } catch {
                 record(error, blockID: definition.blockID, label: definition.name, diagnostics: &diagnostics, blockErrors: &blockErrors)
             }
         }
 
         var pending = scalar + fits
+        var unresolvedSymbols: [String: String] = [:]
         let expectedOutputs = Set(producers.keys).union(selected)
         // Explicit sources own these names. Clear stale document-variable
         // caches before resolving, then let the evaluator's actual lazy branch
@@ -124,6 +129,7 @@ enum WorkspaceRegressions {
                         }
                     } else {
                         value = try engine.evaluate(work.expression)
+                        if work.isGeometry { try WorkspaceGeometryBindings.validate(value) }
                         values[work.blockID] = value
                     }
                     if let name = work.name {
@@ -132,7 +138,8 @@ enum WorkspaceRegressions {
                         else { variables.removeValue(forKey: name) }
                     }
                     progressed = true
-                } catch MathError.undefinedSymbol {
+                } catch MathError.undefinedSymbol(let name) {
+                    unresolvedSymbols[work.name ?? work.blockID.uuidString] = MathEngine.canonicalIdentifier(name)
                     remaining.append(work)
                 } catch is CancellationError {
                     return
@@ -146,8 +153,12 @@ enum WorkspaceRegressions {
                     if let parameters = work.parameters { return parameters.joined(separator: ", ") }
                     return work.label
                 }
-                let error = MathError.domain("Unresolved or cyclic definitions/regressions: " + labels.joined(separator: "; "))
-                for work in remaining { record(error, blockID: work.blockID, label: work.label, diagnostics: &diagnostics, blockErrors: &blockErrors) }
+                let cycle = MathError.domain("Unresolved or cyclic definitions/geometry/regressions: " + labels.joined(separator: "; "))
+                for work in remaining {
+                    let missing = unresolvedSymbols[work.name ?? work.blockID.uuidString]
+                    let error: MathError = missing.map { expectedOutputs.contains($0) ? cycle : .undefinedSymbol($0) } ?? cycle
+                    record(error, blockID: work.blockID, label: work.label, diagnostics: &diagnostics, blockErrors: &blockErrors)
+                }
                 break
             }
             pending = remaining

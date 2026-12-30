@@ -86,6 +86,7 @@ enum WorkspaceActions {
         // Constructors can refer to globals that this same action changes.
         // Verify the final workspace, not only each literal in the prior one.
         let finalEngine = try WorkspaceEvaluator.makeEngine(candidate, mathModules: mathModules).0
+        try WorkspaceSliders.validate(candidate, engine: finalEngine)
         for (name, value) in expected {
             try Task.checkCancellation()
             guard try finalEngine.evaluate(.symbol(name)) == value else {
@@ -97,6 +98,7 @@ enum WorkspaceActions {
 
     static func replacing(_ name: String, value: MathValue, in document: WorkspaceDocument, context: MathEngine) throws -> WorkspaceDocument {
         try validateTargetName(name, document: document)
+        if let result = try WorkspaceGeometryBindings.replacing(name, value: value, in: document, context: context) { return result }
         let definitions = document.blocks.filter(\.enabled).compactMap(WorkspaceEvaluator.definition).filter { $0.name == name && $0.parameters == nil }
         let hadScalarMirror = document.variables.keys.contains { MathEngine.canonicalIdentifier($0) == name }
         let stored: MathValue
@@ -104,7 +106,7 @@ enum WorkspaceActions {
         if hasSlider(name, document: document) {
             // Sliders are explicitly binary64 controls with visible bounds.
             let number = try binary64Storage(value, target: "slider " + name)
-            result = try WorkspaceEvaluator.replacingVariable(name, value: number, in: document)
+            result = try WorkspaceEvaluator.replacingVariableUnchecked(name, value: number, in: document)
             if definitions.isEmpty { return result }
             stored = .real(number)
         } else {
@@ -112,7 +114,7 @@ enum WorkspaceActions {
             // Explicit document variables already preserve the binary64 type.
             // Source definitions must go through the typed literal path below.
             if case .real(let number) = value, definitions.isEmpty {
-                return try WorkspaceEvaluator.replacingVariable(name, value: number, in: document)
+                return try WorkspaceEvaluator.replacingVariableUnchecked(name, value: number, in: document)
             }
         }
         let source = try literal(stored)
@@ -155,7 +157,8 @@ enum WorkspaceActions {
             guard block.enabled, block.kind == .table, let table = block.table else { return false }
             return table.columns.contains { MathEngine.canonicalIdentifier($0) == name }
         }
-        let explicitlyBound = variableBound || valueBound || columnBound || hasSlider(name, document: document)
+        let geometryBound = try WorkspaceGeometryBindings.target(name, in: document) != nil
+        let explicitlyBound = variableBound || valueBound || columnBound || geometryBound || hasSlider(name, document: document)
         guard !MathEngine.builtinConstantNames.contains(name) || explicitlyBound else {
             throw AutomationError.invalidArgument("An action cannot replace the unshadowed mathematical constant " + name)
         }
@@ -351,6 +354,14 @@ enum WorkspaceActions {
                 }
                 try append("])")
             case .color(let color): try append(color.description)
+            case .geometry(let geometry):
+                let constructor = geometry.constructor
+                try append(constructor.name + "(")
+                for (index, argument) in constructor.arguments.enumerated() {
+                    if index > 0 { try append(",") }
+                    try emit(argument, depth: depth + 1)
+                }
+                try append(")")
             case .distribution(let distribution): try append(distribution.description)
             case .spatial(let primitive):
                 switch primitive {

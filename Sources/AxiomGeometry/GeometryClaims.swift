@@ -107,12 +107,12 @@ public struct GeometryClaimReport: Codable, Sendable, Identifiable {
 extension GeometryConstruction {
     var dependencyIDs: [String] {
         switch self {
-        case .freePoint, .conic: return []
-        case .line(let a, let b), .segment(let a, let b), .ray(let a, let b), .circle(let a, let b),
+        case .freePoint, .conic, .expression: return []
+        case .line(let a, let b), .segment(let a, let b), .vector(let a, let b), .ray(let a, let b), .circle(let a, let b),
              .midpoint(let a, let b), .perpendicular(let a, let b), .parallel(let a, let b), .perpendicularBisector(let a, let b): return [a, b]
         case .circleRadius(let center, _), .pointOnLine(let center, _), .pointOnSegment(let center, _), .pointOnCircle(let center, _),
              .pointOnConic(let center, _, _): return [center]
-        case .angleBisector(let a, let b, let c, _), .circumcircle(let a, let b, let c), .arc(let a, let b, let c, _): return [a, b, c]
+        case .angleBisector(let a, let b, let c, _), .angle(let a, let b, let c, _), .circumcircle(let a, let b, let c), .arc(let a, let b, let c, _): return [a, b, c]
         case .intersection(let a, let b, _): return [a, b]
         case .polygon(let points): return points
         case .translate(let object, _, _): return [object]

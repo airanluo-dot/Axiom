@@ -124,6 +124,27 @@ struct WorkspaceInspector: View {
                     Slider(value: $workspace.blocks[index].style.opacity, in: 0...1) { Text("不透明度") }
                     Stepper("线宽：\(AxiomFormatting.number(workspace.blocks[index].style.lineWidth))", value: $workspace.blocks[index].style.lineWidth, in: 0.5...12, step: 0.5)
                 }
+                if [.plot2D, .plot3D].contains(workspace.blocks[index].kind) {
+                    Section("图形交互") {
+                        if workspace.blocks[index].kind == .plot2D {
+                            Picker("点拖动", selection: interactionMode(index)) {
+                                Text("自动识别坐标").tag(PlotDragMode.automatic)
+                                Text("关闭").tag(PlotDragMode.none)
+                                Text("仅横向").tag(PlotDragMode.x)
+                                Text("仅纵向").tag(PlotDragMode.y)
+                                Text("双向").tag(PlotDragMode.xy)
+                            }
+                            TextField("横坐标赋给", text: interactionText(index, field: \.xTarget), prompt: Text("例如 a 或 L[index]"))
+                            TextField("纵坐标赋给", text: interactionText(index, field: \.yTarget), prompt: Text("例如 b"))
+                            Text("留空时调整点的直接坐标、点变量或列表项。拖动派生点会保留函数关系；无法直接确定时可填写目标变量。Option 与方向键移动当前追踪点。")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        TextField("点击动作", text: interactionText(index, field: \.clickAction), prompt: Text("例如 a -> a+1"), axis: .vertical)
+                            .font(.system(.body, design: .monospaced)).lineLimit(1...5)
+                        Text("动作使用原始列表分量的一基 index。图形被隐藏或某个分量计算失败时，其他分量的编号保持不变。")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
                 if [.expression, .plot2D].contains(workspace.blocks[index].kind), !analysisSource.isEmpty {
                     Section("数学信息") {
                         if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
@@ -205,6 +226,21 @@ struct WorkspaceInspector: View {
 
     private func colorScopeBinding(_ index: Int) -> Binding<PlotColorScope> {
         Binding(get: { colorScope(index) }, set: { workspace.blocks[index].style.colorScope = $0 })
+    }
+
+    private func interactionMode(_ index: Int) -> Binding<PlotDragMode> {
+        Binding(get: { workspace.blocks[index].interaction?.dragMode ?? .automatic }, set: { mode in
+            var value = workspace.blocks[index].interaction ?? .init(); value.dragMode = mode
+            workspace.blocks[index].interaction = value
+        })
+    }
+
+    private func interactionText(_ index: Int, field: WritableKeyPath<PlotInteractionConfiguration, String?>) -> Binding<String> {
+        Binding(get: { workspace.blocks[index].interaction?[keyPath: field] ?? "" }, set: { text in
+            var value = workspace.blocks[index].interaction ?? .init()
+            value[keyPath: field] = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : text
+            workspace.blocks[index].interaction = value
+        })
     }
 
     private func analyze() async {

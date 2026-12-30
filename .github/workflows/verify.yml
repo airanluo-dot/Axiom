@@ -45,6 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Confirm native SDK and version metadata
+        id: native-environment
         run: |
           uname -m
           xcodebuild -version
@@ -53,6 +54,7 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
       - name: Mathematical and document correctness
+        id: native-tests
         env:
           AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
           AXIOM_RENDER_FIXTURE_OUTPUT: artifacts/rendering
@@ -60,10 +62,16 @@ jobs:
           mkdir -p artifacts
           swift test --parallel --xunit-output artifacts/native-tests.xml
       - name: CLI and MCP interoperability
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_interfaces.py
       - name: Build actual Apple Silicon distribution
+        id: distribution
+        # Continue collecting real build evidence when an OS integration test
+        # fails. The job stays failed; these are unreleased CI artifacts only.
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: ./script/make_distribution.sh
       - name: Launch app process
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: |
           open -n dist/Axiom.app
           sleep 3
@@ -80,6 +88,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         with:
           name: Axiom-unreleased-${{ github.sha }}
           path: |

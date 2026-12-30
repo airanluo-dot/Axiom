@@ -41,7 +41,12 @@ public struct PrimitivePlotLayout: Sendable {
             let meshPositions = try result.mesh3D.map { try PlotColorResolver.coordinates(for: $0) } ?? []
             coordinates = curvePositions + meshPositions
         } else { throw PlotError.invalidArgument("Primitive dimension must be two or three") }
-        guard !coordinates.isEmpty else { throw PlotError.invalidArgument("A rendered primitive requires actual geometry") }
+        if coordinates.isEmpty {
+            guard result.dimension == 2, result.curve2D?.segments.isEmpty == true, let bounds = result.viewportBounds2D else {
+                throw PlotError.invalidArgument("A rendered primitive requires actual geometry or an explicitly empty viewport intersection")
+            }
+            try bounds.validate()
+        }
     }
 }
 
@@ -56,15 +61,16 @@ public enum WorkspacePrimitivePlotter {
         let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         if case .call("polyline", _) = try engine.parse(source), !engine.functionNames.contains("polyline") { return false }
         let plan = try engine.componentPlan(source, independentVariables: ["x", "y", "z", "t", "u", "v", "r", "rho", "theta", "phi"])
-        let known: [MathComponentValueKind] = [.point2D, .point3D, .spatial2D, .spatial3D]
+        let known: [MathComponentValueKind] = [.point2D, .point3D, .spatial2D, .spatial3D, .angle2D]
         return plan.independentSymbols.isEmpty && plan.components.allSatisfy { known.contains($0.valueKind) }
-            && plan.components.contains { $0.valueKind == .spatial2D || $0.valueKind == .spatial3D }
+            && plan.components.contains { $0.valueKind == .spatial2D || $0.valueKind == .spatial3D || $0.valueKind == .angle2D }
     }
 
-    public static func evaluate(source: String, document: WorkspaceDocument, dimension: Int? = nil,
+    public static func evaluate(source: String, document: WorkspaceDocument, dimension: Int? = nil, bounds2D: PlotBounds2D? = nil,
         options: SpatialPrimitiveRenderOptions = .init(), mathModules: [any MathFunctionModule] = [],
         maximumComponents: Int = 1024, maximumVertices: Int = 1_000_000) throws -> PrimitivePlotResult {
         try options.validate()
+        try bounds2D?.validate()
         guard dimension == nil || dimension == 2 || dimension == 3 else { throw PlotError.invalidArgument("Primitive dimension must be two or three") }
         guard (1...1024).contains(maximumComponents), (1...10_000_000).contains(maximumVertices) else { throw PlotError.invalidArgument("Primitive limits require 1...1024 components and 1...10000000 retained vertices") }
         let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
@@ -79,11 +85,15 @@ public enum WorkspacePrimitivePlotter {
                 values.append(.init(path: component.path.indices, value: value))
                 let rendered: SpatialPrimitiveRenderResult
                 if let primitive = value.spatialValue { rendered = try SpatialPrimitiveGeometry.render(primitive, options: options) }
+                else if let geometry = value.geometryValue {
+                    let settings = document.settings
+                    rendered = try PlanarPrimitiveGeometry.render(geometry, bounds: bounds2D ?? PlotBounds2D(xMin: settings.xMin, xMax: settings.xMax, yMin: settings.yMin, yMax: settings.yMax))
+                }
                 else if let point = value.pointValue {
                     let coordinates = try point.coordinates.map { try $0.requireReal() }
                     if point.dimension == 2 { rendered = .init(dimension: 2, point2D: .init(x: coordinates[0], y: coordinates[1])) }
                     else { rendered = .init(dimension: 3, point3D: .init(x: coordinates[0], y: coordinates[1], z: coordinates[2])) }
-                } else { throw PlotError.invalidArgument("Primitive plots require points, segments, triangles, spheres or vectors") }
+                } else { throw PlotError.invalidArgument("Primitive plots require points or typed planar/spatial geometry objects") }
                 guard dimension == nil || dimension == rendered.dimension else { throw PlotError.invalidArgument("This primitive has dimension \(rendered.dimension), outside the requested \(dimension!)D graph") }
                 let layout = try PrimitivePlotLayout(rendered)
                 retained += layout.coordinates.count
@@ -106,8 +116,9 @@ extension AutomationService {
     func primitivePlotOperation(_ arguments: [String: JSONValue]) throws -> JSONValue {
         let dimension = try arguments["dimension"].map { _ in try arguments.integer("dimension", range: 2...3) }
         let options = try arguments["options"].map { try $0.decode(SpatialPrimitiveRenderOptions.self) } ?? .init()
+        let bounds = try arguments["bounds"].map { _ in try bounds2D(arguments) }
         return try .from(WorkspacePrimitivePlotter.evaluate(source: arguments.string("expression"), document: workspace(arguments),
-            dimension: dimension, options: options, mathModules: mathModules,
+            dimension: dimension, bounds2D: bounds, options: options, mathModules: mathModules,
             maximumComponents: arguments.integer("maximumComponents", default: 1024, range: 1...1024),
             maximumVertices: arguments.integer("maximumVertices", default: 1_000_000, range: 1...10_000_000)))
     }

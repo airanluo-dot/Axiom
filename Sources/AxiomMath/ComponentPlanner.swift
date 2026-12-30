@@ -159,7 +159,8 @@ private final class ComponentPlanner {
                 return try leaf(node(.unary(operation, value), symbols: argument.symbols, kind: .scalar, boolean: true))
             }
             return try broadcast([argument], eligible: [0]) { values in
-                let kind: MathComponentValueKind = operation == "!" ? .scalar : self.nodes[values[0]].kind
+                let originalKind = self.nodes[values[0]].kind
+                let kind: MathComponentValueKind = operation == "!" || (originalKind == .angle2D && operation != "+") ? .scalar : originalKind
                 return try self.leaf(self.node(.unary(operation, values[0]), symbols: self.symbols(values), kind: kind))
             }
         case .binary(let operation, let left, let right):
@@ -204,7 +205,7 @@ private final class ComponentPlanner {
 
     func binary(_ operation: String, _ a: ComponentTree, _ b: ComponentTree) throws -> ComponentTree {
         try broadcast([a, b], eligible: [0, 1]) { values in
-            let kinds = values.map { self.nodes[$0].kind }
+            let kinds = values.map { self.nodes[$0].kind == .angle2D ? MathComponentValueKind.scalar : self.nodes[$0].kind }
             let comparison = ["=", "!=", "<", "<=", ">", ">="].contains(operation)
             let kind: MathComponentValueKind
             if comparison || kinds.allSatisfy({ $0 == .scalar }) { kind = .scalar }
@@ -373,6 +374,18 @@ private final class ComponentPlanner {
     }
     func callKind(_ name: String, _ arguments: [Int]) -> MathComponentValueKind {
         let name = name.lowercased()
+        if ["angle", "directedangle", "angleobject", "coterminal", "supplement"].contains(name) { return .angle2D }
+        if ["line", "linecoefficients", "supportingline", "ray", "raydirection", "circle", "polygon", "arc", "arccenter", "arcradians", "ellipse", "ellipseradians", "hyperbola", "hyperbolaradians", "parabola", "parabolaradians", "conic", "parallel", "perpendicular", "perpendicularbisector", "anglebisector", "circumcircle"].contains(name) { return .spatial2D }
+        if ["radius", "measure", "signedarea"].contains(name) { return .scalar }
+        // Zero dilation can turn an entire geometric object into its center.
+        // Do not promise a fixed spatial kind for a varying scale factor.
+        if name == "dilate", let first = arguments.first,
+           nodes[first].kind == .spatial2D || nodes[first].kind == .angle2D { return .unknown }
+        if ["center", "glider", "gliderradians"].contains(name), let first = arguments.first {
+            let kind = nodes[first].kind
+            if kind == .spatial2D || kind == .point2D { return .point2D }
+            if kind == .spatial3D || kind == .point3D { return .point3D }
+        }
         if name == "point" { return arguments.count == 2 ? .point2D : (arguments.count == 3 ? .point3D : .unknown) }
         if name == "sphere", arguments.count == 2, nodes[arguments[0]].kind == .point3D { return .spatial3D }
         if ["segment", "triangle"].contains(name), let first = arguments.first {
@@ -396,6 +409,7 @@ private final class ComponentPlanner {
         if ["round", "log", "clamp", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr", "gcd", "lcm", "det", "determinant", "trace", "rank", "distance", "dot", "norm", "area", "perimeter"].contains(name) { return .scalar }
         if ["translate", "dilate", "rotate", "rotate3d", "reflect", "normalize", "midpoint"].contains(name), let first = arguments.first {
             let kind = nodes[first].kind
+            if kind == .angle2D && name != "normalize" && name != "midpoint" { return .angle2D }
             if kind == .point2D || kind == .point3D { return kind }
             if name != "midpoint", kind == .spatial2D || kind == .spatial3D { return kind }
         }
@@ -528,7 +542,7 @@ private final class ComponentPlanner {
         if ["random", "shuffle"].contains(member.lowercased()) { throw MathError.unsupported("Materialize seeded simulations in the document before selective component evaluation") }
         let values = try ([arguments[0]] + Array(arguments.dropFirst(2))).map { try compile($0, environment: environment, depth: depth) }
         return try broadcast(values, eligible: Set(values.indices)) { inputs in
-            let numeric = ["x", "y", "z", "pdf", "pmf", "cdf", "inversecdf", "quantile", "mean", "median", "var", "variance", "stdev", "stddev", "p", "pleft", "pright", "score", "statistic", "dof", "df", "stderr", "estimate", "lower", "upper", "confidence", "level", "red", "green", "blue", "length", "magnitude", "radius", "area", "perimeter"].contains(member.lowercased())
+            let numeric = ["x", "y", "z", "pdf", "pmf", "cdf", "inversecdf", "quantile", "mean", "median", "var", "variance", "stdev", "stddev", "p", "pleft", "pright", "score", "statistic", "dof", "df", "stderr", "estimate", "lower", "upper", "confidence", "level", "red", "green", "blue", "length", "magnitude", "radius", "area", "perimeter", "measure", "radians", "signedarea"].contains(member.lowercased())
             let id = try self.node(.member(member, inputs), symbols: self.symbols(inputs), kind: numeric ? .scalar : .unknown)
             return try self.opaque(id)
         }

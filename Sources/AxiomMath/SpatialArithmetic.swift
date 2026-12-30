@@ -12,6 +12,7 @@ enum SpatialMath {
         switch value {
         case .exact, .real, .regressionParameter: _ = try checked(value)
         case .complex(let number) where number.imaginary == 0: _ = try checked(value)
+        case .geometry(let angle) where angle.isAngle: _ = try angle.measure
         default: throw MathError.notReal("Geometry coordinates and scale factors require real scalars")
         }
     }
@@ -21,6 +22,7 @@ enum SpatialMath {
         case .real(let number): return number == 0
         case .complex(let number): return number.real == 0 && number.imaginary == 0
         case .regressionParameter(let parameter): return parameter.estimate == 0
+        case .geometry(let angle) where angle.isAngle: return angle.scalarValue == 0
         default: return false
         }
     }

@@ -13,6 +13,7 @@ private struct RenderedCurve: Sendable {
     var strictBoundary = false
     var path: [Int] = []
     var fillOpacityScale = 0.18
+    var interaction: PlotInteractionMember?
 
     var id: NativePlotMemberID { .init(blockID: block.id, path: path) }
     var label: String { id.label(title: block.title.isEmpty ? block.source : block.title) }
@@ -22,11 +23,16 @@ private struct PlotSnapshot2D: Sendable {
     var curves: [RenderedCurve] = []
     var errors: [String] = []
     var bounds: PlotBounds2D?
+    var revision: UUID?
 }
 
 struct Plot2DView: View {
     var workspace: WorkspaceDocument
     var setBounds: (PlotBounds2D, String) -> Void
+    var beginInteraction: (String) -> UUID
+    var updateInteraction: (UUID, WorkspaceDocument, UUID) -> Bool
+    var endInteraction: (UUID) -> Void
+    var commitInteraction: (WorkspaceDocument, String, UUID) -> Bool
     @State private var snapshot = PlotSnapshot2D()
     @State private var isRendering = false
     @State private var trace: Point2D?
@@ -39,6 +45,11 @@ struct Plot2DView: View {
     @State private var lastTracedMember: NativePlotMemberID?
     @State private var dragOffset = CGSize.zero
     @State private var gestureScale: CGFloat = 1
+    @State private var draggedMember: NativePlotMemberID?
+    @State private var pointDragToken: UUID?
+    @State private var interactionWorker: Task<Void, Never>?
+    @State private var interactionError: String?
+    @State private var gestureIsPan = false
 
     private var bounds: PlotBounds2D {
         PlotBounds2D(xMin: workspace.settings.xMin, xMax: workspace.settings.xMax,
@@ -52,7 +63,7 @@ struct Plot2DView: View {
                 if let trace {
                     Text("\(traceLabel)  (\(AxiomFormatting.number(trace.x)), \(AxiomFormatting.number(trace.y)))")
                         .monospacedDigit().textSelection(.enabled)
-                } else { Text("拖动平移 · 双指缩放 · 移动指针追踪坐标").foregroundStyle(.secondary) }
+                } else { Text("拖动点或平移 · 双指缩放 · 指针追踪").foregroundStyle(.secondary) }
                 Spacer()
                 if snapshot.curves.count > 1 { tracePicker }
                 if isRendering { ProgressView().controlSize(.small) }
@@ -92,12 +103,36 @@ struct Plot2DView: View {
                 .onContinuousHover { phase in
                     if case .active(let location) = phase { updateTrace(location, size: geometry.size) }
                 }
-                .gesture(DragGesture(minimumDistance: 3)
+                .gesture(DragGesture(minimumDistance: 0)
                     .onChanged { value in
+                        guard hypot(value.translation.width, value.translation.height) >= 3 else { return }
+                        guard gestureScale == 1 else { return }
+                        guard pointDragToken != nil || snapshot.revision == workspace.revision else { return }
+                        if !gestureIsPan, draggedMember == nil, pointDragToken == nil,
+                           let item = hit(value.startLocation, size: geometry.size, pointOnly: true) {
+                            draggedMember = item.id
+                            pointDragToken = beginInteraction("拖动图形点")
+                            dragOffset = .zero
+                        }
+                        if let member = draggedMember, let token = pointDragToken {
+                            queuePointDrag(member, token: token, location: value.location, size: geometry.size, final: false)
+                            return
+                        }
+                        gestureIsPan = true
                         if value.translation.width.isFinite, value.translation.height.isFinite { dragOffset = value.translation }
                     }
                     .onEnded { value in
-                        guard validViewport, geometry.size.width > 0, geometry.size.height > 0 else { return }
+                        let wasPan = gestureIsPan
+                        gestureIsPan = false
+                        if let member = draggedMember, let token = pointDragToken {
+                            queuePointDrag(member, token: token, location: value.location, size: geometry.size, final: true)
+                            return
+                        }
+                        if hypot(value.translation.width, value.translation.height) < 3 {
+                            if let item = hit(value.location, size: geometry.size, pointOnly: false), item.interaction?.canClick == true { click(item.id) }
+                            return
+                        }
+                        guard wasPan, snapshot.revision == workspace.revision, validViewport, geometry.size.width > 0, geometry.size.height > 0 else { dragOffset = .zero; return }
                         let dx = -Double(value.translation.width / geometry.size.width) * (bounds.xMax - bounds.xMin)
                         let dy = Double(value.translation.height / geometry.size.height) * (bounds.yMax - bounds.yMin)
                         dragOffset = .zero
@@ -106,24 +141,49 @@ struct Plot2DView: View {
                         if (try? next.validate()) != nil { setBounds(next, "平移图像") }
                     })
                 .simultaneousGesture(MagnifyGesture().onChanged { value in
+                    if let token = pointDragToken { interactionWorker?.cancel(); finishPointDrag(token) }
                     if value.magnification.isFinite { gestureScale = min(10_000, max(0.0001, value.magnification)) }
                 }
                     .onEnded { value in gestureScale = 1; zoom(1 / Double(value.magnification)) })
                 .onAppear { graphSize = geometry.size }
                 .onChange(of: geometry.size) { _, value in graphSize = value }
                 .focusable()
-                .onKeyPress(.leftArrow) { moveTrace(-1); return .handled }
-                .onKeyPress(.rightArrow) { moveTrace(1); return .handled }
+                .onKeyPress(.leftArrow, phases: [.down, .repeat]) { press in
+                    if press.modifiers.contains(.option) { nudge(x: -1, y: 0) } else { moveTrace(-1) }
+                    return .handled
+                }
+                .onKeyPress(.rightArrow, phases: [.down, .repeat]) { press in
+                    if press.modifiers.contains(.option) { nudge(x: 1, y: 0) } else { moveTrace(1) }
+                    return .handled
+                }
+                .onKeyPress(.upArrow, phases: [.down, .repeat]) { press in
+                    guard press.modifiers.contains(.option) else { return .ignored }
+                    nudge(x: 0, y: 1); return .handled
+                }
+                .onKeyPress(.downArrow, phases: [.down, .repeat]) { press in
+                    guard press.modifiers.contains(.option) else { return .ignored }
+                    nudge(x: 0, y: -1); return .handled
+                }
+                .onKeyPress(.return) {
+                    guard let member = traceSelection ?? lastTracedMember else { return .ignored }
+                    click(member); return .handled
+                }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("二维数学图像，\(snapshot.curves.count) 个图形分量")
                 .accessibilityValue(traceDescription)
                 .accessibilityHint("在追踪图形菜单中选择分量，使用左右方向键或调整操作追踪。自动选择会沿最近追踪的图形移动。声音追踪可将高度映射为音调。")
                 .accessibilityAdjustableAction { direction in moveTrace(direction == .increment ? 1 : -1) }
+                .accessibilityAction(named: Text("执行所选图形点击动作")) { if let member = traceSelection ?? lastTracedMember { click(member) } }
+                .accessibilityAction(named: Text("向左移动所选点")) { nudge(x: -1, y: 0) }
+                .accessibilityAction(named: Text("向右移动所选点")) { nudge(x: 1, y: 0) }
+                .accessibilityAction(named: Text("向上移动所选点")) { nudge(x: 0, y: 1) }
+                .accessibilityAction(named: Text("向下移动所选点")) { nudge(x: 0, y: -1) }
                 .overlay(alignment: .bottomLeading) {
-                    if !snapshot.errors.isEmpty {
+                    if !snapshot.errors.isEmpty || interactionError != nil {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 4) {
                                 ForEach(snapshot.errors, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
+                                if let interactionError { Text(interactionError).font(.caption).textSelection(.enabled) }
                             }.padding(10)
                         }
                         .frame(maxHeight: 120)
@@ -140,7 +200,11 @@ struct Plot2DView: View {
             lastTracedMember = selected
             tone.stop()
         }
-        .onDisappear { tone.stop() }
+        .onDisappear {
+            tone.stop(); interactionWorker?.cancel()
+            if let token = pointDragToken { finishPointDrag(token) }
+            interactionWorker = nil; gestureIsPan = false; dragOffset = .zero; gestureScale = 1
+        }
     }
 
     private var tracePicker: some View {
@@ -164,6 +228,7 @@ struct Plot2DView: View {
         let document = workspace, bounds = bounds
         let worker = Task.detached(priority: .userInitiated) {
             var result = PlotSnapshot2D()
+            result.revision = document.revision
             do { try bounds.validate() }
             catch { result.errors.append(error.localizedDescription); return result }
             result.bounds = bounds
@@ -171,12 +236,19 @@ struct Plot2DView: View {
                 if Task.isCancelled { break }
                 do {
                     let title = block.title.isEmpty ? block.source : block.title
+                    let interaction: PlotInteractionDescription?
+                    do { interaction = try WorkspacePlotInteractions.describe(blockID: block.id, in: document) }
+                    catch {
+                        interaction = nil
+                        if block.interaction != nil { result.errors.append(title + "：" + error.localizedDescription) }
+                    }
+                    let start = result.curves.count
                     let warnings: [String]
                     let isPrimitive: Bool
                     if block.plotKind == "primitive" { isPrimitive = true }
                     else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document) }
                     if isPrimitive {
-                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 2)
+                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 2, bounds2D: bounds)
                         let presentation = try NativePrimitivePlotColors.twoDimensional(primitives.series, style: block.style, document: document)
                         for member in presentation.visibleMembers {
                             do {
@@ -228,6 +300,10 @@ struct Plot2DView: View {
                         let message = title + "：" + warning
                         if !result.errors.contains(message) { result.errors.append(message) }
                     }
+                    for index in start..<result.curves.count {
+                        let path = result.curves[index].path
+                        result.curves[index].interaction = interaction?.members.first { $0.path == path }
+                    }
                 } catch { result.errors.append("\(block.title.isEmpty ? block.source : block.title)：\(error.localizedDescription)") }
             }
             return result
@@ -240,6 +316,92 @@ struct Plot2DView: View {
             trace = nil; traceLabel = ""; traceIndex = 0
             tone.stop()
         }
+    }
+
+    private func hit(_ location: CGPoint, size: CGSize, pointOnly: Bool) -> RenderedCurve? {
+        guard snapshot.bounds == bounds, snapshot.revision == workspace.revision else { return nil }
+        for item in snapshot.curves.reversed() {
+            if pointOnly {
+                guard let point = item.interaction?.point, item.interaction?.dragAxes.isEmpty == false else { continue }
+                let pixel = project(point, size: size)
+                if hypot(pixel.x - location.x, pixel.y - location.y) <= 12 { return item }
+            } else {
+                guard item.interaction?.canClick == true else { continue }
+                for dot in item.drawing.dots {
+                    let pixel = project(dot.point, size: size)
+                    if hypot(pixel.x - location.x, pixel.y - location.y) <= 10 { return item }
+                }
+                for group in item.drawing.groups {
+                    for edge in group {
+                        let a = project(edge.start, size: size), b = project(edge.end, size: size)
+                        let dx = b.x - a.x, dy = b.y - a.y, norm = dx * dx + dy * dy
+                        let t = norm > 0 ? min(1, max(0, ((location.x - a.x) * dx + (location.y - a.y) * dy) / norm)) : 0
+                        if hypot(location.x - a.x - t * dx, location.y - a.y - t * dy) <= CGFloat(max(6, item.block.style.lineWidth)) { return item }
+                    }
+                }
+                for polygon in item.polygons where !polygon.isEmpty {
+                    var shape = Path(); shape.move(to: project(polygon[0], size: size))
+                    for point in polygon.dropFirst() { shape.addLine(to: project(point, size: size)) }
+                    shape.closeSubpath()
+                    if shape.contains(location) { return item }
+                }
+            }
+        }
+        return nil
+    }
+
+    private func queuePointDrag(_ member: NativePlotMemberID, token: UUID, location: CGPoint, size: CGSize, final: Bool) {
+        guard validViewport, size.width > 0, size.height > 0 else { return }
+        let position = Point2D(x: bounds.xMin + Double(location.x / size.width) * (bounds.xMax - bounds.xMin),
+                               y: bounds.yMax - Double(location.y / size.height) * (bounds.yMax - bounds.yMin))
+        interactionWorker?.cancel()
+        let original = workspace
+        interactionWorker = Task {
+            let worker = Task.detached(priority: .userInitiated) {
+                Result { try WorkspacePlotInteractions.drag(blockID: member.blockID, path: member.path, to: position, in: original) }
+            }
+            let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled, pointDragToken == token else { return }
+            switch result {
+            case .success(let changed):
+                if updateInteraction(token, changed, original.revision) { interactionError = nil }
+                else { interactionError = "文档已发生其他编辑，本次拖动已停止。"; finishPointDrag(token); return }
+            case .failure(let error): interactionError = error.localizedDescription
+            }
+            if final { finishPointDrag(token) }
+        }
+    }
+
+    private func finishPointDrag(_ token: UUID) {
+        endInteraction(token); pointDragToken = nil; draggedMember = nil; dragOffset = .zero
+    }
+
+    private func click(_ member: NativePlotMemberID) {
+        guard pointDragToken == nil, snapshot.revision == workspace.revision,
+              snapshot.curves.first(where: { $0.id == member })?.interaction?.canClick == true else { return }
+        interactionWorker?.cancel()
+        let original = workspace
+        interactionWorker = Task {
+            let worker = Task.detached(priority: .userInitiated) {
+                Result { try WorkspacePlotInteractions.click(blockID: member.blockID, path: member.path, in: original) }
+            }
+            let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled else { return }
+            switch result {
+            case .success(let changed): interactionError = commitInteraction(changed, "点击图形动作", original.revision) ? nil : "文档已改变，请重新点击。"
+            case .failure(let error): interactionError = error.localizedDescription
+            }
+        }
+    }
+
+    private func nudge(x: Double, y: Double) {
+        guard pointDragToken == nil, snapshot.revision == workspace.revision,
+              let member = traceSelection ?? lastTracedMember,
+              let point = snapshot.curves.first(where: { $0.id == member })?.interaction?.point else { return }
+        let token = beginInteraction("移动图形点")
+        pointDragToken = token; draggedMember = member
+        let target = Point2D(x: point.x + x * (bounds.xMax - bounds.xMin) / 100, y: point.y + y * (bounds.yMax - bounds.yMin) / 100)
+        queuePointDrag(member, token: token, location: project(target, size: graphSize), size: graphSize, final: true)
     }
 
     private func drawCurve(_ item: RenderedCurve, context: inout GraphicsContext, size: CGSize) {
@@ -348,6 +510,7 @@ struct Plot2DView: View {
     private func zoom(_ factor: Double) {
         guard factor.isFinite, factor > 0 else { return }
         guard validViewport else { return }
+        if let token = pointDragToken { interactionWorker?.cancel(); finishPointDrag(token) }
         let cx = bounds.xMin / 2 + bounds.xMax / 2, cy = bounds.yMin / 2 + bounds.yMax / 2
         let rx = ((bounds.xMax - bounds.xMin) / 2) * factor, ry = ((bounds.yMax - bounds.yMin) / 2) * factor
         let next = PlotBounds2D(xMin: cx - rx, xMax: cx + rx, yMin: cy - ry, yMax: cy + ry)
@@ -355,7 +518,7 @@ struct Plot2DView: View {
     }
 
     private func updateTrace(_ location: CGPoint, size: CGSize) {
-        guard validViewport, snapshot.bounds == bounds else { return }
+        guard validViewport, snapshot.bounds == bounds, snapshot.revision == workspace.revision else { return }
         var nearest: (point: Point2D, label: String, distance: Double, id: NativePlotMemberID, index: Int)?
         for curve in snapshot.curves where traceSelection == nil || curve.id == traceSelection {
             var pointIndex = 0
@@ -374,7 +537,7 @@ struct Plot2DView: View {
     }
 
     private func moveTrace(_ step: Int) {
-        guard snapshot.bounds == bounds else { return }
+        guard snapshot.bounds == bounds, snapshot.revision == workspace.revision else { return }
         let preferred = traceSelection ?? lastTracedMember
         let chosen = preferred.flatMap { identity in snapshot.curves.first { $0.id == identity } } ?? snapshot.curves.first
         guard let curve = chosen else { return }

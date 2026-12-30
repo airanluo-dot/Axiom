@@ -15,6 +15,7 @@ public struct MathEngine: Sendable {
     var distributionBackend: DistributionBackend?
     var inferenceBackend: InferenceBackend?
     var regressionBackend: RegressionBackend?
+    var geometryBackend: GeometryBackend?
     /// Persist this seed in the owning document to reproduce simulation results.
     public var randomSeed: UInt64
     public var angleMode: AngleMode {
@@ -24,11 +25,11 @@ public struct MathEngine: Sendable {
     public init(angleMode: AngleMode = .radians, randomSeed: UInt64 = 0) {
         options = EvaluationOptions(angleUnit: angleMode)
         constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
-        distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; self.randomSeed = randomSeed
+        distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; geometryBackend = nil; self.randomSeed = randomSeed
     }
     public init(options: EvaluationOptions, randomSeed: UInt64 = 0) {
         self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
-        distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; self.randomSeed = randomSeed
+        distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; geometryBackend = nil; self.randomSeed = randomSeed
     }
     public static let builtinFunctionNames: Set<String> = Set([
         "sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "atan2", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot",
@@ -40,9 +41,13 @@ public struct MathEngine: Sendable {
         "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist",
         "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof", "member", "random", "shuffle",
         "point", "rgb", "hsv", "okhsv", "oklab", "oklch"
-    ]).union(SpatialFunctions.names)
+    ]).union(SpatialFunctions.names).union(GeometryFunctions.names)
     public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
+    public static let geometryFunctionNames: Set<String> = GeometryFunctions.names
     public var functionNames: Set<String> { Self.builtinFunctionNames.union(userFunctions.keys).union(nativeFunctions.keys) }
+    /// User and installed native functions, excluding built-ins and special forms.
+    /// Consumers use this dispatch metadata before interpreting a call structurally.
+    public var customFunctionNames: Set<String> { Set(userFunctions.keys).union(nativeFunctions.keys) }
     /// Use this spelling for dependency keys and externally supplied bindings.
     /// It follows the parser's Unicode, Greek and TeX-subscript normalization.
     /// Validation is separate so existing nonthrowing variable setters remain
@@ -226,7 +231,7 @@ final class ExpressionEvaluator {
                     default: break
                     }
                 }
-                return try checked(BuiltinFunctions.apply(function, values, options: engine.options, matrixBackend: engine.matrixBackend))
+                return try checked(BuiltinFunctions.apply(function, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
             }
             if name == "onDomain" {
                 guard arguments.count == 2 else { throw MathError.functionArity(name, expected: "source, value", actual: arguments.count) }
@@ -359,6 +364,7 @@ final class ExpressionEvaluator {
     func applyMember(_ member: String, receiver: MathValue, arguments: [MathValue]) throws -> MathValue {
         if member.lowercased() == "random" { return try random(receiver: receiver, arguments: arguments) }
         if member.lowercased() == "shuffle" { return try shuffled(receiver: receiver, arguments: arguments) }
+        if let value = try GeometryFunctions.member(member, receiver: receiver, arguments: arguments, options: engine.options) { return value }
         if let value = try SpatialFunctions.member(member, receiver: receiver, arguments: arguments, options: engine.options) { return value }
         if let value = try ColorFunctions.member(member, receiver: receiver, arguments: arguments) { return value }
         if let value = try RegressionExpressions.member(member, receiver: receiver, arguments: arguments) { return value }
@@ -370,7 +376,7 @@ final class ExpressionEvaluator {
     func applyCall(_ name: String, values: [MathValue], variables: [String: MathValue], depth: Int, builtinOnly: Bool = false) throws -> MathValue {
         try Task.checkCancellation()
         if builtinOnly || name == "point" {
-            return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend))
+            return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
         }
         if let native = engine.nativeFunctions[name] {
             return try broadcastArguments(values, mode: engine.nativeBroadcasts[name] ?? .none, function: native)
@@ -401,7 +407,7 @@ final class ExpressionEvaluator {
                 return try evaluate(function.expression, variables: local, depth: depth + 1)
             }
         }
-        return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend))
+        return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
     }
 }
 
@@ -416,7 +422,7 @@ func checked(_ value: MathValue) throws -> MathValue {
     case .complex(let value): guard value.isFinite else { throw MathError.domain("Complex result is undefined or exceeds binary64 range") }
     case .exact(let value): guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact result exceeds 100000 digits") }
     case .list(let values): guard values.count <= 100_000 else { throw MathError.resourceLimit("List exceeds 100000 entries") }; for value in values { _ = try checked(value) }
-    case .matrix, .point, .spatial, .color, .regression, .regressionParameter, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
+    case .matrix, .point, .spatial, .geometry, .color, .regression, .regressionParameter, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
     case .boolean: break
     }
     return value
@@ -431,6 +437,7 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         return .list(try left.map { try arithmetic(operation, $0, b, matrixBackend: matrixBackend) })
     }
     if case .list(let right) = b { return .list(try right.map { try arithmetic(operation, a, $0, matrixBackend: matrixBackend) }) }
+    if let result = try geometryArithmetic(operation, a, b, matrixBackend: matrixBackend) { return result }
     if let result = try spatialArithmetic(operation, a, b) { return result }
     if a.pointValue != nil || b.pointValue != nil { return try pointArithmetic(operation, a, b) }
     if a.matrixValue != nil || b.matrixValue != nil { return try matrixArithmetic(operation, a, b, backend: matrixBackend) }

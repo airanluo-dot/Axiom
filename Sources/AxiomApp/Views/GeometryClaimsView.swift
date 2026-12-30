@@ -2,12 +2,21 @@
 import SwiftUI
 import AppKit
 import AxiomGeometry
+import AxiomDocument
+import AxiomAutomation
+
+private struct GeometryClaimEvaluationIdentity: Equatable {
+    let geometry: GeometryDocument
+    let workspace: WorkspaceDocument
+}
 
 struct GeometryClaimsPanel: View {
     var document: GeometryDocument
     var values: [String: GeometryValue]
     var selection: [String]
     var replace: (GeometryDocument, GeometryDocument) -> Bool
+    var workspace: WorkspaceDocument = .init()
+    var blockID: UUID? = nil
     @State private var composerVisible = false
     @State private var reports: [GeometryClaimReport] = []
     @State private var evaluatedDocument: GeometryDocument?
@@ -72,7 +81,7 @@ struct GeometryClaimsPanel: View {
         }
         .onAppear { toleranceText = String(document.claimTolerance ?? 1e-9) }
         .onChange(of: document.claimTolerance) { _, value in toleranceText = String(value ?? 1e-9); toleranceError = nil }
-        .task(id: document) { await evaluate() }
+        .task(id: GeometryClaimEvaluationIdentity(geometry: document, workspace: workspace)) { await evaluate() }
         .sheet(isPresented: $composerVisible) {
             GeometryClaimComposer(document: document, values: values, selection: selection) { claim in
                 var changed = document
@@ -101,11 +110,11 @@ struct GeometryClaimsPanel: View {
         else { toleranceError = "文档已改变；请检查当前对象后重新应用容差。" }
     }
     private func evaluate() async {
-        let snapshot = document, claims = document.claims ?? []
+        let snapshot = document, claims = document.claims ?? [], workspaceSnapshot = workspace, id = blockID
         guard !claims.isEmpty else { reports = []; evaluatedDocument = snapshot; evaluationError = nil; return }
         do { try await Task.sleep(for: .milliseconds(80)) } catch { return }
         let worker = Task.detached(priority: .userInitiated) {
-            Result { try GeometryProofAssistant.evaluate(claims, in: snapshot, tolerance: snapshot.claimTolerance ?? 1e-9) }
+            Result { try WorkspaceGeometryEvaluator.claims(claims, in: snapshot, workspace: workspaceSnapshot, blockID: id, tolerance: snapshot.claimTolerance ?? 1e-9) }
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
         guard !Task.isCancelled else { return }

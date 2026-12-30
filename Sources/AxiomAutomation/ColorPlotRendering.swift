@@ -53,7 +53,7 @@ enum ColorPlotRendering {
         var diagnostics: [String] = []
         let primitive = primitiveMode ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
         if primitive {
-            let result = try WorkspacePrimitivePlotter.evaluate(source: expression, document: document, dimension: 2, mathModules: mathModules)
+            let result = try WorkspacePrimitivePlotter.evaluate(source: expression, document: document, dimension: 2, bounds2D: bounds, mathModules: mathModules)
             let mapping = try PlotSeriesColorResolver.resolve(series: result.series, style: style, document: document, mathModules: mathModules)
             diagnostics += result.series.diagnostics + mapping.diagnostics
             for (member, palette) in zip(result.series.members, mapping.members) {

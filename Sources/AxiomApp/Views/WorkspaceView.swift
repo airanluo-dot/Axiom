@@ -27,6 +27,8 @@ struct WorkspaceView: View {
     @State private var timerToken: UUID?
     @State private var sliderBlockID: UUID?
     @State private var sliderToken: UUID?
+    @State private var sliderContinuation: SliderAnimationState?
+    @State private var sliderContinuationRevision: UUID?
     @AppStorage("appearance") private var appearance = "system"
 
     private var workspace: WorkspaceDocument { document.workspace }
@@ -173,7 +175,19 @@ struct WorkspaceView: View {
                         compactEditor(block)
                         Divider()
                     }
-                    Plot2DView(workspace: workspace, setBounds: setBounds)
+                    Plot2DView(workspace: workspace, setBounds: setBounds,
+                        beginInteraction: { name in
+                            stopActionTimer(); stopSliderAnimation()
+                            return document.beginTransientChange(name, undoManager: undoManager)
+                        }, updateInteraction: { token, replacement, revision in
+                            guard workspace.revision == revision else { return false }
+                            return document.updateTransientChange(token, with: replacement)
+                        }, endInteraction: { document.endTransientChange($0) },
+                        commitInteraction: { replacement, name, revision in
+                            guard workspace.revision == revision else { return false }
+                            document.change(name, undoManager: undoManager) { $0 = replacement }
+                            return true
+                        })
                 }
             case "3d":
                 VStack(spacing: 0) {
@@ -309,7 +323,7 @@ struct WorkspaceView: View {
     }
 
     private func compactEditor(_ block: MathBlock) -> some View {
-        ScrollView { card(block).padding(12) }.frame(maxHeight: block.kind == .slider ? 210 : 240)
+        ScrollView { card(block).padding(12) }.frame(maxHeight: block.kind == .slider ? 340 : 240)
     }
 
     private func blockBinding(_ id: UUID) -> Binding<MathBlock> {
@@ -457,7 +471,10 @@ struct WorkspaceView: View {
         stopSliderAnimation()
         stopActionTimer()
         guard let block = workspace.blocks.first(where: { $0.id == id }), block.enabled,
-              let slider = block.slider, validAnimation(slider) else { return }
+              block.kind == .slider, block.slider != nil else { return }
+        if sliderContinuationRevision != workspace.revision || sliderContinuation?.blockID != id {
+            sliderContinuation = nil
+        }
         sliderBlockID = id
         sliderToken = document.beginTransientChange("运行滑块动画", undoManager: undoManager)
     }
@@ -468,36 +485,46 @@ struct WorkspaceView: View {
         sliderBlockID = nil
     }
 
-    private func validAnimation(_ slider: SliderConfiguration) -> Bool {
-        [slider.minimum, slider.maximum, slider.value, slider.step, slider.period].allSatisfy(\.isFinite)
-        && slider.minimum < slider.maximum && (slider.maximum - slider.minimum).isFinite
-        && slider.step > 0 && slider.period > 0 && (slider.minimum...slider.maximum).contains(slider.value)
-    }
-
     private func runSliderAnimation() async {
-        guard let token = sliderToken, let id = sliderBlockID,
-              let initial = workspace.blocks.first(where: { $0.id == id })?.slider, validAnimation(initial) else { return }
-        let clock = ContinuousClock()
-        let start = clock.now
+        guard let token = sliderToken, let id = sliderBlockID else { return }
+        var clock = WorkspaceActionClock()
         while !Task.isCancelled && document.transientChangeID == token {
-            guard let block = workspace.blocks.first(where: { $0.id == id }), block.enabled,
-                  let slider = block.slider, validAnimation(slider) else { break }
-            let elapsed = start.duration(to: clock.now).components
-            let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
-            let span = slider.maximum - slider.minimum
-            let phase = ((initial.value - slider.minimum) / span + seconds / slider.period).truncatingRemainder(dividingBy: 1)
-            let value = slider.minimum + phase * span
-            let steps = ((value - slider.minimum) / slider.step).rounded()
-            let snapped = steps.isFinite ? min(slider.maximum, max(slider.minimum, slider.minimum + steps * slider.step)) : value
+            do { try await Task.sleep(for: .milliseconds(40)) } catch { break }
+            guard !Task.isCancelled, document.transientChangeID == token else { break }
+            let snapshot = document.workspace, continuation = sliderContinuation
+            let tick: WorkspaceActionTick
             do {
-                let changed = try WorkspaceEvaluator.replacingVariable(slider.variable, value: snapped, in: workspace)
-                guard document.updateTransientChange(token, with: changed) else { return }
+                tick = try clock.tick()
             } catch {
                 stopSliderAnimation()
                 message = AxiomMessage(title: "动画已停止", detail: error.localizedDescription)
                 return
             }
-            do { try await Task.sleep(for: .milliseconds(40)) } catch { break }
+            guard let milliseconds = tick.context.elapsedMilliseconds else { break }
+            let worker = Task.detached(priority: .userInitiated) {
+                Result { try WorkspaceSliders.advance(blockID: id, in: snapshot,
+                    elapsedSeconds: milliseconds / 1000, state: continuation) }
+            }
+            let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled, document.transientChangeID == token,
+                  document.workspace.revision == snapshot.revision else { break }
+            switch result {
+            case .success(let advanced):
+                do { try clock.commit(tick) }
+                catch {
+                    stopSliderAnimation()
+                    message = AxiomMessage(title: "动画已停止", detail: error.localizedDescription)
+                    return
+                }
+                guard document.updateTransientChange(token, with: advanced.document) else { return }
+                sliderContinuation = advanced.state
+                sliderContinuationRevision = document.workspace.revision
+                if advanced.completed { stopSliderAnimation(); return }
+            case .failure(let error):
+                stopSliderAnimation()
+                message = AxiomMessage(title: "动画已停止", detail: error.localizedDescription)
+                return
+            }
         }
         if sliderToken == token { stopSliderAnimation() }
     }

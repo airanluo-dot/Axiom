@@ -1,6 +1,8 @@
 import Foundation
 
-/// An actual rectangle returned by the recognizer for a range of its own text.
+/// A rectangle linked to an exact range of the recognizer's own text. Image
+/// tokens use native character rectangles. Stroke tokens use the actual union
+/// of a queried stroke group's rendered ink and retain its identifiers.
 /// The range uses UTF-16 code units in `observations[observationIndex].text`.
 public struct RecognitionLayoutToken: Codable, Equatable, Sendable, Identifiable {
     public var id: String
@@ -9,27 +11,32 @@ public struct RecognitionLayoutToken: Codable, Equatable, Sendable, Identifiable
     public var rangeLocation: Int
     public var rangeLength: Int
     public var bounds: RecognitionBounds
-    public init(id: String, text: String, observationIndex: Int, rangeLocation: Int, rangeLength: Int, bounds: RecognitionBounds) {
+    public var sourceStrokeIDs: [UUID]?
+    public init(id: String, text: String, observationIndex: Int, rangeLocation: Int, rangeLength: Int, bounds: RecognitionBounds, sourceStrokeIDs: [UUID]? = nil) {
         self.id = id; self.text = text; self.observationIndex = observationIndex
         self.rangeLocation = rangeLocation; self.rangeLength = rangeLength; self.bounds = bounds
+        self.sourceStrokeIDs = sourceStrokeIDs
     }
 }
 
-/// The auxiliary OCR pass is retained separately from the primary text. Its
-/// glyphs are never silently substituted into the more accurate text pass.
+/// Auxiliary image or stroke-subset evidence is retained separately from the
+/// primary text. Its tokens never silently replace that primary transcript.
 public struct RecognitionLayoutSource: Codable, Equatable, Sendable {
     public var engineVersion: String
     public var recognitionLevel: String
     public var observations: [RecognitionLine]
     public var tokens: [RecognitionLayoutToken]
     public var notes: [String]
-    public init(engineVersion: String, recognitionLevel: String, observations: [RecognitionLine], tokens: [RecognitionLayoutToken], notes: [String] = []) {
+    public var coordinateFrame: RecognitionBounds?
+    public var sourceStrokeIDs: [UUID]?
+    public init(engineVersion: String, recognitionLevel: String, observations: [RecognitionLine], tokens: [RecognitionLayoutToken], notes: [String] = [], coordinateFrame: RecognitionBounds? = nil, sourceStrokeIDs: [UUID]? = nil) {
         self.engineVersion = engineVersion; self.recognitionLevel = recognitionLevel
         self.observations = observations; self.tokens = tokens; self.notes = notes
+        self.coordinateFrame = coordinateFrame; self.sourceStrokeIDs = sourceStrokeIDs
     }
 }
 
-/// A reviewable hypothesis about a small region of an image, not a verified
+/// A reviewable hypothesis about a region of an image or drawing, not a verified
 /// transcription. No numerical confidence is invented for geometric rules.
 public struct RecognitionLayoutCandidate: Codable, Equatable, Sendable, Identifiable {
     public var id: String
@@ -39,15 +46,17 @@ public struct RecognitionLayoutCandidate: Codable, Equatable, Sendable, Identifi
     public var bounds: RecognitionBounds
     public var sourceTokenIDs: [String]
     public var sourceObservationIndices: [Int]
+    public var sourceStrokeIDs: [UUID]?
     public var evidence: [String]
     public var limitations: [String]
     public var requiresCorrection: Bool
     public var heuristicVersion: String
     public init(id: String, kind: String, expression: String, latex: String, bounds: RecognitionBounds,
-                sourceTokenIDs: [String], sourceObservationIndices: [Int], evidence: [String], limitations: [String]) {
+                sourceTokenIDs: [String], sourceObservationIndices: [Int], evidence: [String], limitations: [String], sourceStrokeIDs: [UUID]? = nil) {
         self.id = id; self.kind = kind; self.expression = expression; self.latex = latex; self.bounds = bounds
         self.sourceTokenIDs = sourceTokenIDs; self.sourceObservationIndices = sourceObservationIndices
-        self.evidence = evidence; self.limitations = limitations; requiresCorrection = true; heuristicVersion = "geometry-1"
+        self.sourceStrokeIDs = sourceStrokeIDs
+        self.evidence = evidence; self.limitations = limitations; requiresCorrection = true; heuristicVersion = "geometry-2"
     }
 }
 
@@ -59,7 +68,20 @@ public enum MathLayoutRecognition {
         try Task.checkCancellation()
         guard source.tokens.count <= 2_048 else { throw RecognitionError.resourceLimit("Layout proposals are limited to 2048 observed glyphs") }
         guard Set(source.tokens.map(\.id)).count == source.tokens.count else { throw RecognitionError.invalidLayout("Layout token identifiers must be unique") }
+        let strokeInventory = source.sourceStrokeIDs.map { Set($0) }
+        if let frame = source.coordinateFrame {
+            guard frame.unit == "points", frame.origin == "topLeft", frame.width > 0, frame.height > 0,
+                  [frame.x, frame.y, frame.width, frame.height].allSatisfy(\.isFinite), strokeInventory != nil else {
+                throw RecognitionError.invalidLayout("A stroke layout coordinate frame needs its real stroke inventory and finite drawing-point bounds")
+            }
+        }
         for token in source.tokens {
+            if let ids = token.sourceStrokeIDs {
+                guard !ids.isEmpty, Set(ids).count == ids.count, let strokeInventory,
+                      Set(ids).isSubset(of: strokeInventory), source.coordinateFrame != nil else {
+                    throw RecognitionError.invalidLayout("A stroke layout token refers to missing or duplicate input strokes")
+                }
+            }
             guard source.observations.indices.contains(token.observationIndex) else { throw RecognitionError.invalidLayout("A layout token refers to a missing text observation") }
             let originalText = source.observations[token.observationIndex].text
             let original = originalText as NSString
@@ -93,6 +115,7 @@ private struct LayoutProposer {
         try scripts()
         try radicals()
         try matrices()
+        try piecewise()
         return results
     }
 
@@ -103,11 +126,13 @@ private struct LayoutProposer {
         guard seen.insert(key).inserted else { return }
         let minX = unique.map(\.minX).min()!, maxX = unique.map(\.maxX).max()!
         let minY = unique.map(\.minY).min()!, maxY = unique.map(\.maxY).max()!
+        let strokeIDs = Array(Set(unique.flatMap { $0.sourceStrokeIDs ?? [] })).sorted { $0.uuidString < $1.uuidString }
         results.append(RecognitionLayoutCandidate(id: "layout-\(results.count + 1)", kind: kind, expression: expression, latex: latex,
             bounds: RecognitionBounds(x: minX, y: minY, width: maxX - minX, height: maxY - minY, unit: "normalized", origin: "bottomLeft"),
             sourceTokenIDs: unique.map(\.id), sourceObservationIndices: Array(Set(unique.map(\.observationIndex))).sorted(),
             evidence: evidence, limitations: ["This is a geometric hypothesis for the highlighted region, not a verified transcription.",
-                "OCR symbol errors and approximate character rectangles can change the mathematical meaning."] + limitations))
+                "Recognition errors and approximate glyph or stroke-group boundaries can change the mathematical meaning."] + limitations,
+            sourceStrokeIDs: strokeIDs.isEmpty ? nil : strokeIDs))
     }
 
     private mutating func fractions() throws {
@@ -180,7 +205,7 @@ private struct LayoutProposer {
                 guard !radicand.isEmpty else { continue }
                 add(kind: "radical", expression: "sqrt(\(radicand))", latex: "\\sqrt{\(radicand)}", using: [root] + choice,
                     evidence: ["A square-root glyph was recognized, followed by a nearby aligned text run."],
-                    limitations: ["Vision character rectangles do not identify the radical overbar's endpoint. Alternative radicand extents are hypotheses; verify which terms lie under the bar."])
+                    limitations: ["Recognized glyph or stroke-group rectangles do not establish the radical overbar's endpoint. Alternative radicand extents are hypotheses; verify which terms lie under the bar."])
             }
         }
     }
@@ -213,6 +238,41 @@ private struct LayoutProposer {
                     limitations: ["Column boundaries are inferred from whitespace. Multi-term entries, determinants, cases, and split bracket strokes may need manual correction."])
                 break
             }
+        }
+    }
+
+    private mutating func piecewise() throws {
+        let reference = height
+        for brace in tokens where ["{", "⎧", "⎨", "⎩"].contains(brace.text) && brace.bounds.height >= reference * 1.45 {
+            try Task.checkCancellation()
+            let interior = tokens.filter { $0.id != brace.id && $0.minX >= brace.maxX - reference * 0.1 &&
+                $0.midY >= brace.minY - reference * 0.2 && $0.midY <= brace.maxY + reference * 0.2 }
+            let grouped = rows(interior)
+            guard (2...16).contains(grouped.count) else { continue }
+            var branches: [String] = [], latexRows: [String] = [], valid = true
+            for (index, row) in grouped.enumerated() {
+                let cells = splitCells(row.items, scale: reference)
+                guard cells.count == 2 else { valid = false; break }
+                let value = linear(cells[0]), condition = linear(cells[1])
+                guard !value.isEmpty, !condition.isEmpty else { valid = false; break }
+                let fallback = ["otherwise", "else", "其他", "其它"].contains(condition.lowercased())
+                if fallback {
+                    guard index == grouped.count - 1 else { valid = false; break }
+                    branches.append(value)
+                } else {
+                    // A condition must actually contain a recognized comparison;
+                    // a second column of arbitrary values is not promoted to one.
+                    guard condition.contains(where: { "<>=≤≥≠".contains($0) }) else { valid = false; break }
+                    branches.append("\(condition):\(value)")
+                }
+                latexRows.append("\(value) & \(condition)")
+            }
+            guard valid, branches.count == grouped.count else { continue }
+            add(kind: "piecewise", expression: "{" + branches.joined(separator: ",") + "}",
+                latex: "\\begin{cases}" + latexRows.joined(separator: " \\\\ ") + "\\end{cases}", using: [brace] + interior,
+                evidence: ["A tall left brace was recognized beside multiple rows.", "Each row has a value column and an explicitly recognized comparison or final otherwise label."],
+                limitations: ["Whitespace determines the two columns; verify every comparison, row order and endpoint.",
+                    "Overlapping conditions and missing branches are not repaired or filled automatically."])
         }
     }
 

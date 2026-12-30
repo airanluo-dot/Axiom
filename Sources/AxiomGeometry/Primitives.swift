@@ -143,8 +143,42 @@ public enum GeometryConic: Codable, Equatable, Sendable {
     }
 }
 
+public struct GeometryAngle: Codable, Equatable, Sendable {
+    public let first: GeometryPoint
+    public let vertex: GeometryPoint
+    public let second: GeometryPoint
+    public let directed: Bool
+    public let turns: Int
+    public init(first: GeometryPoint, vertex: GeometryPoint, second: GeometryPoint, directed: Bool = false, turns: Int = 0) throws {
+        guard first.isFinite, vertex.isFinite, second.isFinite, first != vertex, second != vertex,
+              (-1000...1000).contains(turns) else { throw GeometryError.invalid("An angle requires finite points, nonzero rays and bounded full turns.") }
+        self.first = first; self.vertex = vertex; self.second = second; self.directed = directed; self.turns = turns
+    }
+    private enum CodingKeys: String, CodingKey { case first, vertex, second, directed, turns }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(first: c.decode(GeometryPoint.self, forKey: .first), vertex: c.decode(GeometryPoint.self, forKey: .vertex),
+                      second: c.decode(GeometryPoint.self, forKey: .second), directed: c.decodeIfPresent(Bool.self, forKey: .directed) ?? false,
+                      turns: c.decodeIfPresent(Int.self, forKey: .turns) ?? 0)
+    }
+    public var radians: Double {
+        func direction(_ point: GeometryPoint) -> GeometryPoint {
+            var difference = point - vertex
+            if !difference.isFinite {
+                let scale = max(abs(point.x), max(abs(point.y), max(abs(vertex.x), abs(vertex.y))))
+                difference = GeometryPoint(x: point.x / scale - vertex.x / scale, y: point.y / scale - vertex.y / scale)
+            }
+            let scale = max(abs(difference.x), abs(difference.y))
+            return GeometryPoint(x: difference.x / scale, y: difference.y / scale)
+        }
+        let a = direction(first), b = direction(second), signed = atan2(a.cross(b), a.dot(b))
+        return (directed ? signed : abs(signed)) + Double(turns) * 2 * .pi
+    }
+}
+
 public enum GeometryValue: Codable, Equatable, Sendable {
     case point(GeometryPoint), line(GeometryLine), segment(GeometrySegment), ray(GeometryRay), circle(GeometryCircle), polygon([GeometryPoint]), arc(GeometryArc), conic(GeometryConic)
+    case angle(GeometryAngle), vector(GeometrySegment)
 }
 
 public enum GeometryMeasurements {

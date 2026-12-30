@@ -3,12 +3,21 @@ import SwiftUI
 import AxiomGeometry
 import AxiomDocument
 import AxiomPlot
+import AxiomMath
+import AxiomAutomation
 
 struct GeometryEditor: View {
     @Binding var source: String
     var settings: WorkspaceSettings
+    var workspace: WorkspaceDocument
+    var blockID: UUID
     @State private var scene = GeometryDocument()
     @State private var values: [String: GeometryValue] = [:]
+    @State private var typedValues: [String: MathValue] = [:]
+    @State private var renderings: [String: SpatialPrimitiveRenderResult] = [:]
+    @State private var renderErrors: [String: String] = [:]
+    @State private var expressionSource = ""
+    @State private var symbolDrafts: [String: String] = [:]
     @State private var selected: [String] = []
     @State private var tool = ConstructionTool.select
     @State private var message = "选择“点”后点击画布，或拖动已有的自由点。"
@@ -26,7 +35,7 @@ struct GeometryEditor: View {
     }
 
     private enum ConstructionTool: String, CaseIterable {
-        case select = "选择", point = "点", line = "直线", segment = "线段", ray = "射线", circle = "圆", midpoint = "中点"
+        case select = "选择", point = "点", line = "直线", segment = "线段", vector = "向量", angle = "角", directedAngle = "有向角", ray = "射线", circle = "圆", midpoint = "中点"
         case perpendicular = "垂线", parallel = "平行线", perpendicularBisector = "垂直平分线", intersection = "交点"
         case polygon = "多边形", circumcircle = "三点圆", angleBisector = "角平分线", arc = "圆弧"
         case translate = "平移", rotate = "旋转", reflect = "轴对称", dilate = "位似"
@@ -35,7 +44,7 @@ struct GeometryEditor: View {
             switch self {
             case .select, .point, .polygon: return 0
             case .translate: return 1
-            case .circumcircle, .angleBisector, .arc: return 3
+            case .circumcircle, .angleBisector, .arc, .angle, .directedAngle: return 3
             default: return 2
             }
         }
@@ -76,10 +85,10 @@ struct GeometryEditor: View {
                         Button("应用保留的拖动版本") {
                             guard let preserved = pendingDragScene else { return }
                             do {
-                                let checked = try preserved.evaluate()
+                                let checked = try checked(preserved)
                                 let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
                                 let saved = String(decoding: try encoder.encode(preserved), as: UTF8.self)
-                                scene = preserved; values = checked; sourceError = nil; pendingDragScene = nil; source = saved
+                                scene = preserved; install(checked); sourceError = nil; pendingDragScene = nil; source = saved
                                 message = "已应用保留的拖动；可通过撤销恢复此前文档版本。"
                             } catch { message = error.localizedDescription }
                         }
@@ -94,13 +103,17 @@ struct GeometryEditor: View {
                         guard validViewport else { return }
                         context.clip(to: Path(CGRect(origin: .zero, size: size)))
                         var axes = Path()
-                        axes.move(to: project(GeometryPoint(x: settings.xMin, y: 0), size))
-                        axes.addLine(to: project(GeometryPoint(x: settings.xMax, y: 0), size))
-                        axes.move(to: project(GeometryPoint(x: 0, y: settings.yMin), size))
-                        axes.addLine(to: project(GeometryPoint(x: 0, y: settings.yMax), size))
+                        if settings.yMin <= 0, settings.yMax >= 0 {
+                            axes.move(to: project(GeometryPoint(x: settings.xMin, y: 0), size))
+                            axes.addLine(to: project(GeometryPoint(x: settings.xMax, y: 0), size))
+                        }
+                        if settings.xMin <= 0, settings.xMax >= 0 {
+                            axes.move(to: project(GeometryPoint(x: 0, y: settings.yMin), size))
+                            axes.addLine(to: project(GeometryPoint(x: 0, y: settings.yMax), size))
+                        }
                         context.stroke(axes, with: .color(.secondary.opacity(0.25)), lineWidth: 1)
                         for node in scene.nodes {
-                            guard let value = values[node.id] else { continue }
+                            guard let value = renderings[node.id] else { continue }
                             draw(value, label: node.label, selected: selected.contains(node.id), context: &context, size: size)
                         }
                     }
@@ -117,8 +130,8 @@ struct GeometryEditor: View {
                         guard dragOriginalSource == source else { message = "文档在拖动期间改变；松开后可选择保留哪个版本。"; return }
                         do {
                             let before = scene
-                            try scene.movePoint(id: dragging, to: unproject(drag.location, geometry.size))
-                            values = try scene.evaluate()
+                            scene = try WorkspaceGeometryEvaluator.movingPoint(dragging, to: unproject(drag.location, geometry.size), in: scene, workspace: workspace, blockID: blockID)
+                            install(try checked(scene))
                             if scene != before { dragChanged = true }
                             message = "拖动保持构造依赖与约束。"
                         } catch { message = error.localizedDescription }
@@ -152,7 +165,7 @@ struct GeometryEditor: View {
                                     }
                                 }.buttonStyle(.plain)
                                 if let value = values[node.id] {
-                                    Text(measurement(value)).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                                    Text(measurement(typedValues[node.id])).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                                     if case .point(let point) = value, selected.contains(node.id) {
                                         HStack {
                                             TextField("x", value: pointBinding(node.id, point, x: true), format: .number)
@@ -160,12 +173,20 @@ struct GeometryEditor: View {
                                         }.textFieldStyle(.roundedBorder)
                                     }
                                 }
+                                if let error = renderErrors[node.id] { Text(error).font(.caption).foregroundStyle(.orange) }
+                                if selected.contains(node.id) {
+                                    HStack {
+                                        TextField("表达式中的名称", text: Binding(get: { symbolDrafts[node.id] ?? node.symbol ?? "" }, set: { symbolDrafts[node.id] = $0 }))
+                                            .textFieldStyle(.roundedBorder).onSubmit { publishSymbol(node) }
+                                        Button("应用") { publishSymbol(node) }.controlSize(.small)
+                                    }
+                                }
                             }
                             .contextMenu {
                                 Button("删除对象", role: .destructive) {
                                     var changed = scene
                                     changed.nodes.removeAll { $0.id == node.id }
-                                    do { _ = try changed.evaluate(); _ = try changed.constraintResiduals(); scene = changed; commit() }
+                                    do { _ = try checked(changed); _ = try residuals(changed); scene = changed; commit() }
                                     catch { message = "该对象仍被构造引用：\(error.localizedDescription)" }
                                 }
                             }
@@ -193,11 +214,16 @@ struct GeometryEditor: View {
             }
             .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(nsColor: .separatorColor)))
             if sourceError == nil {
-                GeometryClaimsPanel(document: scene, values: values, selection: selected, replace: applyGeometryChange)
+                GeometryClaimsPanel(document: scene, values: values, selection: selected, replace: applyGeometryChange, workspace: workspace, blockID: blockID)
                     .disabled(dragging != nil || pendingDragScene != nil)
             } else {
                 Text("画布保留上一有效版本。修正源数据后可重新检验几何命题。")
                     .font(.caption).foregroundStyle(.secondary)
+            }
+            HStack {
+                TextField("几何表达式，如 circle((0,0),r) 或 angle(A,B,C)", text: $expressionSource)
+                    .textFieldStyle(.roundedBorder).onSubmit(addExpression)
+                Button("添加构造", action: addExpression).disabled(expressionSource.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || sourceError != nil)
             }
             if showsSource {
                 TextEditor(text: $source).font(.system(.caption, design: .monospaced)).frame(minHeight: 150, maxHeight: 250)
@@ -209,6 +235,7 @@ struct GeometryEditor: View {
             if dragging == nil { load() }
             else if value != dragOriginalSource { message = "文档在拖动期间改变；当前拖动将在松开后保留，尚未覆盖文档。" }
         }
+        .onChange(of: workspace) { _, _ in if dragging == nil { load() } }
         .onChange(of: tool) { _, value in
             selected = []
             message = value == .point ? "点击画布放置点。" : value == .select ? "选择对象或拖动自由点；右侧可编辑坐标。" : "依次选择 \(value.required == 0 ? "多个" : String(value.required)) 个对象以构造\(value.rawValue)。"
@@ -218,8 +245,8 @@ struct GeometryEditor: View {
     private func load() {
         do {
             let loaded = source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? GeometryDocument() : try JSONDecoder().decode(GeometryDocument.self, from: Data(source.utf8))
-            values = try loaded.evaluate()
-            constraintResidual = try loaded.constraintResiduals().map(abs).max()
+            install(try checked(loaded))
+            constraintResidual = try residuals(loaded).map(abs).max()
             scene = loaded
             sourceError = nil
         } catch { sourceError = error.localizedDescription; showsSource = true }
@@ -228,8 +255,8 @@ struct GeometryEditor: View {
     private func commit() {
         guard sourceError == nil else { return }
         do {
-            values = try scene.evaluate()
-            constraintResidual = try scene.constraintResiduals().map(abs).max()
+            install(try checked(scene))
+            constraintResidual = try residuals(scene).map(abs).max()
             let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             source = String(decoding: try encoder.encode(scene), as: UTF8.self)
         } catch { message = error.localizedDescription }
@@ -240,11 +267,11 @@ struct GeometryEditor: View {
             message = "几何文档已改变；请检查当前对象后重新应用这项编辑。"; return false
         }
         do {
-            let checked = try replacement.evaluate()
-            let residual = try replacement.constraintResiduals().map(abs).max()
+            let snapshot = try checked(replacement)
+            let residual = try residuals(replacement).map(abs).max()
             let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             let saved = String(decoding: try encoder.encode(replacement), as: UTF8.self)
-            scene = replacement; values = checked; constraintResidual = residual; source = saved
+            scene = replacement; install(snapshot); constraintResidual = residual; source = saved
             return true
         } catch { message = error.localizedDescription; return false }
     }
@@ -282,6 +309,9 @@ struct GeometryEditor: View {
         case .select, .point: return
         case .line: add(.line(through: s[0], and: s[1]))
         case .segment: add(.segment(from: s[0], to: s[1]))
+        case .vector: add(.vector(from: s[0], to: s[1]))
+        case .angle: add(.angle(first: s[0], vertex: s[1], second: s[2], directed: false))
+        case .directedAngle: add(.angle(first: s[0], vertex: s[1], second: s[2], directed: true))
         case .ray: add(.ray(origin: s[0], through: s[1]))
         case .circle: add(.circle(center: s[0], through: s[1]))
         case .midpoint: add(.midpoint(s[0], s[1]))
@@ -304,7 +334,7 @@ struct GeometryEditor: View {
         var replacement = scene
         replacement.nodes.append(GeometryNode(label: "\(scene.nodes.count + 1)", construction: construction))
         do {
-            _ = try replacement.evaluate()
+            _ = try checked(replacement)
             scene = replacement; selected = []; commit(); message = "已构造\(tool.rawValue)。"
         } catch { message = error.localizedDescription; selected = [] }
     }
@@ -314,7 +344,7 @@ struct GeometryEditor: View {
         var candidate = scene
         candidate.constraints.append(make(selected[0], selected[1]))
         do {
-            let solution = try candidate.solvingConstraints()
+            let solution = try WorkspaceGeometryEvaluator.solveConstraints(candidate, in: workspace, blockID: blockID)
             guard solution.converged else { message = "约束求解未收敛；未修改几何文档。"; return }
             scene = solution.document; commit(); message = "约束已应用。"
         } catch { message = error.localizedDescription }
@@ -322,7 +352,7 @@ struct GeometryEditor: View {
 
     private func solveConstraints() {
         do {
-            let result = try scene.solvingConstraints()
+            let result = try WorkspaceGeometryEvaluator.solveConstraints(scene, in: workspace, blockID: blockID)
             guard result.converged else { message = "约束求解未收敛，保留原有构造。"; return }
             scene = result.document
             commit()
@@ -350,7 +380,7 @@ struct GeometryEditor: View {
     private func pointBinding(_ id: String, _ point: GeometryPoint, x: Bool) -> Binding<Double> {
         Binding(get: { x ? point.x : point.y }, set: { number in
             do {
-                try scene.movePoint(id: id, to: GeometryPoint(x: x ? number : point.x, y: x ? point.y : number))
+                scene = try WorkspaceGeometryEvaluator.movingPoint(id, to: GeometryPoint(x: x ? number : point.x, y: x ? point.y : number), in: scene, workspace: workspace, blockID: blockID)
                 commit()
             } catch { message = error.localizedDescription }
         })
@@ -374,44 +404,79 @@ struct GeometryEditor: View {
                       y: settings.yMax - Double(point.y / size.height) * (settings.yMax - settings.yMin))
     }
 
-    private func draw(_ value: GeometryValue, label: String, selected: Bool, context: inout GraphicsContext, size: CGSize) {
-        let color: Color = selected ? .orange : .accentColor
-        var path = Path()
-        let span = max(settings.xMax - settings.xMin, settings.yMax - settings.yMin) * 3
-        func line(_ a: GeometryPoint, _ b: GeometryPoint) { path.move(to: project(a, size)); path.addLine(to: project(b, size)) }
-        func sampled(_ points: [GeometryPoint]) {
-            guard let first = points.first else { return }
-            path.move(to: project(first, size)); for p in points.dropFirst() { path.addLine(to: project(p, size)) }
-        }
-        switch value {
-        case .point(let point):
-            let p = project(point, size)
-            context.fill(Path(ellipseIn: CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10)), with: .color(color))
-            context.draw(Text(label).font(.caption).foregroundStyle(color), at: CGPoint(x: p.x + 10, y: p.y - 10), anchor: .leading)
-        case .line(let lineValue): line(lineValue.origin - lineValue.direction * span, lineValue.origin + lineValue.direction * span)
-        case .segment(let segment): line(segment.start, segment.end)
-        case .ray(let ray): line(ray.origin, ray.origin + ray.direction * span)
-        case .circle(let circle): sampled((0...180).map { circle.point(at: Double($0) * 2 * .pi / 180) })
-        case .polygon(let points):
-            sampled(points); path.closeSubpath(); context.fill(path, with: .color(color.opacity(0.10)))
-        case .arc(let arc): sampled((0...120).map { arc.point(at: Double($0) / 120) })
-        case .conic(let conic):
-            if let curve = try? PlotSampler2D.implicit(bounds: PlotBounds2D(xMin: settings.xMin, xMax: settings.xMax,
-                                                                            yMin: settings.yMin, yMax: settings.yMax), resolution: 72,
-                                                       function: { conic.value(at: GeometryPoint(x: $0, y: $1)) }) {
-                for segment in curve.segments { sampled(segment.map { GeometryPoint(x: $0.x, y: $0.y) }) }
+    private func checked(_ geometry: GeometryDocument) throws -> WorkspaceGeometryEvaluation {
+        try WorkspaceGeometryEvaluator.evaluate(geometry, in: workspace, blockID: blockID)
+    }
+    private func residuals(_ geometry: GeometryDocument) throws -> [Double] {
+        if geometry.constraints.isEmpty { return [] }
+        return try WorkspaceGeometryEvaluator.residuals(geometry, in: workspace, blockID: blockID)
+    }
+    private func install(_ snapshot: WorkspaceGeometryEvaluation) {
+        values = snapshot.renderValues; typedValues = snapshot.values
+        var sampled: [String: SpatialPrimitiveRenderResult] = [:], errors = snapshot.renderErrors
+        if validViewport {
+            let bounds = PlotBounds2D(xMin: settings.xMin, xMax: settings.xMax, yMin: settings.yMin, yMax: settings.yMax)
+            for (id, value) in snapshot.values {
+                do { sampled[id] = try PlanarPrimitiveGeometry.render(value, bounds: bounds); errors[id] = nil }
+                catch { errors[id] = error.localizedDescription }
             }
         }
-        context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: selected ? 2.5 : 1.5, lineCap: .round, lineJoin: .round))
+        renderings = sampled; renderErrors = errors
     }
-
-    private func measurement(_ value: GeometryValue) -> String {
-        if case .point(let point) = value { return "(\(AxiomFormatting.number(point.x)), \(AxiomFormatting.number(point.y)))" }
+    private func publishSymbol(_ node: GeometryNode) {
+        var replacement = scene
+        guard let index = replacement.nodes.firstIndex(where: { $0.id == node.id }) else { return }
+        let text = (symbolDrafts[node.id] ?? node.symbol ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        replacement.nodes[index].symbol = text.isEmpty ? nil : text
+        if applyGeometryChange(replacement, expected: scene) { symbolDrafts[node.id] = nil }
+    }
+    private func addExpression() {
+        let expression = expressionSource.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !expression.isEmpty else { return }
+        var replacement = scene
+        replacement.nodes.append(GeometryNode(label: "\(scene.nodes.count + 1)", construction: .expression(expression)))
+        if applyGeometryChange(replacement, expected: scene) { expressionSource = ""; message = "已通过共享计算引擎添加构造。" }
+    }
+    private func draw(_ value: SpatialPrimitiveRenderResult, label: String, selected: Bool, context: inout GraphicsContext, size: CGSize) {
+        let color: Color = selected ? .orange : .accentColor
+        let bounds = PlotBounds2D(xMin: settings.xMin, xMax: settings.xMax, yMin: settings.yMin, yMax: settings.yMax)
+        func mapped(_ point: Point2D) -> CGPoint { project(GeometryPoint(x: point.x, y: point.y), size) }
+        if let region = value.region2D {
+            for polygon in region.polygons {
+                guard let points = try? PlotRendering.clipPolygon(polygon, bounds: bounds), let first = points.first else { continue }
+                var fill = Path(); fill.move(to: mapped(first)); for point in points.dropFirst() { fill.addLine(to: mapped(point)) }; fill.closeSubpath()
+                context.fill(fill, with: .color(color.opacity(0.12)), style: FillStyle(eoFill: true))
+            }
+        }
+        if let curve = value.curve2D {
+            var path = Path()
+            for points in curve.segments {
+                if let first = points.first, points.count == 1,
+                   (bounds.xMin...bounds.xMax).contains(first.x), (bounds.yMin...bounds.yMax).contains(first.y) {
+                    let p = mapped(first)
+                    context.fill(Path(ellipseIn: CGRect(x: p.x - 3, y: p.y - 3, width: 6, height: 6)), with: .color(color))
+                }
+                for pair in zip(points, points.dropFirst()) {
+                    guard let segment = try? PlotRendering.clipSegment(from: pair.0, to: pair.1, bounds: bounds) else { continue }
+                    path.move(to: mapped(segment.start)); path.addLine(to: mapped(segment.end))
+                }
+            }
+            context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: selected ? 2.5 : 1.5, lineCap: .round, lineJoin: .round))
+        }
+        if let point = value.point2D, (bounds.xMin...bounds.xMax).contains(point.x), (bounds.yMin...bounds.yMax).contains(point.y) {
+            let p = mapped(point)
+            context.fill(Path(ellipseIn: CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10)), with: .color(color))
+            context.draw(Text(label).font(.caption).foregroundStyle(color), at: CGPoint(x: p.x + 10, y: p.y - 10), anchor: .leading)
+        }
+    }
+    private func measurement(_ value: MathValue?) -> String {
+        guard let value else { return "" }
+        if value.pointValue != nil || value.geometryValue?.isAngle == true { return value.description }
         var parts: [String] = []
-        if let length = try? GeometryMeasurements.length(value) { parts.append("长度 \(AxiomFormatting.number(length))") }
-        if let area = try? GeometryMeasurements.area(value) { parts.append("面积 \(AxiomFormatting.number(area))") }
-        if case .line(let line) = value { parts.append("\(AxiomFormatting.number(line.a))x + \(AxiomFormatting.number(line.b))y + \(AxiomFormatting.number(line.c)) = 0") }
-        return parts.joined(separator: " · ")
+        for (property, title) in [("length", "长度"), ("area", "面积")] {
+            if let result = try? WorkspaceGeometryEvaluator.property(property, of: value) { parts.append(title + " " + result.description) }
+        }
+        return parts.isEmpty ? value.description : parts.joined(separator: " · ")
     }
 }
 #endif

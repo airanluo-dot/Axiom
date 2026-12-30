@@ -7,6 +7,7 @@ enum BuiltinFunctions {
     /// Reducers and data-list functions deliberately remain `.none`.
     static func broadcastMode(_ rawName: String) -> FunctionBroadcast {
         let name = rawName.lowercased()
+        if GeometryFunctions.names.contains(name) { return GeometryFunctions.broadcastMode(name) }
         if SpatialFunctions.names.contains(name) { return .all }
         if scalarUnaryNames.contains(name) || scalarBinaryNames.contains(name) || ["round", "log", "clamp", "point", "rgb", "hsv", "okhsv", "oklab", "oklch"].contains(name) { return .all }
         if name.hasPrefix("log_"), Double(name.dropFirst(4)) != nil { return .all }
@@ -58,11 +59,12 @@ enum BuiltinFunctions {
         let cross = sum(zip(da, db).map { $0 * $1 })
         return max(-1, min(1, cross / sqrt(aa) / sqrt(bb)))
     }
-    static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions, matrixBackend: MatrixBackend? = nil) throws -> MathValue {
+    static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions, matrixBackend: MatrixBackend? = nil, geometryBackend: GeometryBackend? = nil) throws -> MathValue {
         try Task.checkCancellation()
         let name = originalName.lowercased()
         if MatrixBuiltins.names.contains(name) { return try MatrixBuiltins.apply(name, values, backend: matrixBackend) }
         if ListOperations.names.contains(name) { return try ListOperations.apply(name, values) }
+        if let geometry = try GeometryFunctions.apply(name, values, options: options, backend: geometryBackend) { return geometry }
         if let spatial = try SpatialFunctions.apply(name, values, options: options) { return spatial }
         if let color = try ColorFunctions.apply(name, values) { return color }
         if name == "point" {

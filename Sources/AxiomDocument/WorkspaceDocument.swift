@@ -36,17 +36,6 @@ public struct DocumentAsset: Codable, Equatable, Sendable {
     public var data: Data
     public init(name: String, mimeType: String, data: Data) { self.name = name; self.mimeType = mimeType; self.data = data }
 }
-public struct SliderConfiguration: Codable, Equatable, Sendable {
-    public var variable: String
-    public var minimum: Double
-    public var maximum: Double
-    public var step: Double
-    public var value: Double
-    public var period: Double
-    public init(variable: String = "a", minimum: Double = -10, maximum: Double = 10, step: Double = 0.1, value: Double = 1, period: Double = 4) {
-        self.variable = variable; self.minimum = minimum; self.maximum = maximum; self.step = step; self.value = value; self.period = period
-    }
-}
 public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
     public var id: UUID
     public var kind: BlockKind
@@ -65,9 +54,11 @@ public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
     /// An explicit value assignment may bind a coordinate name such as x;
     /// ordinary expression equations keep their existing plotting semantics.
     public var isValueDefinition: Bool?
-    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil, isValueDefinition: Bool? = nil) {
+    public var interaction: PlotInteractionConfiguration?
+    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil, isValueDefinition: Bool? = nil, interaction: PlotInteractionConfiguration? = nil) {
         self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind; self.timerInterval = timerInterval; self.column = column
         self.isValueDefinition = isValueDefinition
+        self.interaction = interaction
     }
 }
 public struct WorkspaceSettings: Codable, Equatable, Sendable {
@@ -84,9 +75,11 @@ public struct WorkspaceSettings: Codable, Equatable, Sendable {
     /// Decimal UInt64 text preserves the seed through JSON tools that use Double.
     /// Missing means zero; recalculation does not silently reseed a simulation.
     public var randomSeed: String?
-    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true, notebookColumns: Int? = nil, randomSeed: String? = nil) {
+    public var camera3D: CameraConfiguration?
+    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true, notebookColumns: Int? = nil, randomSeed: String? = nil, camera3D: CameraConfiguration? = nil) {
         self.angleMode = angleMode; self.precision = precision; self.xMin = xMin; self.xMax = xMax; self.yMin = yMin; self.yMax = yMax; self.zMin = zMin; self.zMax = zMax; self.showGrid = showGrid; self.notebookColumns = notebookColumns
         self.randomSeed = randomSeed
+        self.camera3D = camera3D
     }
 }
 public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
@@ -106,6 +99,7 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
     public func validated() throws -> Self {
         guard schemaVersion == 1 else { throw DocumentError.unsupportedVersion(schemaVersion) }
         _ = try actionState?.validated()
+        _ = try settings.camera3D?.validated()
         guard Set(blocks.map(\.id)).count == blocks.count else { throw DocumentError.invalid("Block identifiers must be unique") }
         guard [settings.xMin, settings.xMax, settings.yMin, settings.yMax, settings.zMin, settings.zMax].allSatisfy(\.isFinite), settings.xMin < settings.xMax, settings.yMin < settings.yMax, settings.zMin < settings.zMax else { throw DocumentError.invalid("Plot bounds must be finite and ordered") }
         guard (1...256).contains(settings.precision), ["radians", "degrees"].contains(settings.angleMode) else { throw DocumentError.invalid("Precision must be 1...256 and angleMode radians or degrees") }
@@ -116,15 +110,17 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         let columns = settings.notebookColumns ?? 1
         guard (1...4).contains(columns) else { throw DocumentError.invalid("Notebook columns must be 1...4") }
         for block in blocks {
+            if let interaction = block.interaction {
+                guard [.plot2D, .plot3D].contains(block.kind) else { throw DocumentError.invalid("Plot interactions require a graph block") }
+                _ = try interaction.validated()
+            }
             if block.isValueDefinition == true, block.kind != .expression { throw DocumentError.invalid("Explicit value definitions require an expression block") }
             guard (0..<columns).contains(block.column ?? 0) else { throw DocumentError.invalid("A block's column must exist in the notebook layout") }
             guard block.style.lineWidth.isFinite, block.style.lineWidth > 0, block.style.opacity.isFinite, (0...1).contains(block.style.opacity) else { throw DocumentError.invalid("Invalid block style") }
             if let expression = block.style.colorExpression, expression.utf8.count > 65_536 { throw DocumentError.invalid("A color formula may contain at most 65536 UTF-8 bytes") }
             if let table = block.table, !table.rows.allSatisfy({ $0.count == table.columns.count }) { throw DocumentError.invalid("Table rows have inconsistent column counts") }
             if let table = block.table, let chart = table.chart { _ = try chart.validated(columnCount: table.columns.count) }
-            if let s = block.slider {
-                guard !s.variable.isEmpty, [s.minimum, s.maximum, s.value, s.step, s.period].allSatisfy(\.isFinite), s.minimum < s.maximum, s.step > 0, s.period > 0, (s.minimum...s.maximum).contains(s.value) else { throw DocumentError.invalid("Invalid slider range, value or timing") }
-            }
+            if let slider = block.slider { _ = try slider.validated() }
             if let interval = block.timerInterval {
                 guard block.kind == .action, interval.isFinite, (0.02...86_400).contains(interval) else { throw DocumentError.invalid("Timer intervals require an action block and must be 0.02...86400 seconds") }
             }

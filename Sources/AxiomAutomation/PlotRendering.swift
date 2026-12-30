@@ -323,7 +323,7 @@ public enum PlotRendering {
                     let frame = try layout.frame(height: 430)
                     try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules)
                 case .geometry:
-                    let geometry = try JSONDecoder().decode(GeometryDocument.self, from: Data(block.source.utf8))
+                    let geometry = try WorkspaceGeometryEvaluator.evaluate(blockID: block.id, in: document, mathModules: mathModules)
                     let frame = try layout.frame(height: 430)
                     try drawGeometry(geometry, bounds: bounds, style: block.style, context: context, frame: frame, pdfTaggedText: layout.isPDF)
                 case .image:
@@ -333,7 +333,7 @@ public enum PlotRendering {
                     try drawAsset(asset, layout: layout)
                 case .slider:
                     guard let slider = block.slider else { throw AutomationError.invalidArgument("A slider block has no configuration") }
-                    try layout.text("\(slider.variable) = \(slider.value), range [\(slider.minimum), \(slider.maximum)], step \(slider.step), period \(slider.period) s", size: 17)
+                    try layout.text(slider.sourceDescription, size: 17)
                     if !block.source.isEmpty { try layout.text(block.source, size: 16) }
                 case .action:
                     try layout.text(block.source, size: 17)
@@ -704,35 +704,31 @@ public enum PlotRendering {
             context.draw(image, in: rendered)
         }
     }
-    private static func drawGeometry(_ document: GeometryDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, pdfTaggedText: Bool) throws {
-        let scene = try document.evaluate(), map = mapper(bounds: bounds, frame: frame)
+    private static func drawGeometry(_ snapshot: WorkspaceGeometryEvaluation, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, pdfTaggedText: Bool) throws {
+        let map = mapper(bounds: bounds, frame: frame), color = try RenderColor(style)
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         try drawAxes(bounds: bounds, context: context, frame: frame)
-        func point(_ p: GeometryPoint) -> Point2D { Point2D(x: p.x, y: p.y) }
-        func curve(_ points: [GeometryPoint]) -> Curve2D { Curve2D(segments: [points.map(point)], evaluationCount: points.count) }
-        for node in document.nodes {
-            guard let value = scene[node.id] else { throw GeometryError.missingObject(node.id) }
-            let sampled: Curve2D
-            switch value {
-            case .point(let p):
-                sampled = curve([p])
-                if (bounds.xMin...bounds.xMax).contains(p.x), (bounds.yMin...bounds.yMax).contains(p.y) {
-                    let position = try map(point(p))
+        for node in snapshot.geometry.nodes {
+            try Task.checkCancellation()
+            guard let value = snapshot.values[node.id] else { throw GeometryError.missingObject(node.id) }
+            let rendered = try PlanarPrimitiveGeometry.render(value, bounds: bounds)
+            if let region = rendered.region2D {
+                context.setFillColor(color.cgColor(alphaMultiplier: 0.12))
+                for polygon in region.polygons {
+                    let clipped = try clipPolygon(polygon, bounds: bounds)
+                    if clipped.count >= 3 {
+                        context.addLines(between: try clipped.map(map)); context.closePath(); context.fillPath(using: .evenOdd)
+                    }
+                }
+            }
+            if let curve = rendered.curve2D { try drawCurve(curve, bounds: bounds, style: style, context: context, frame: frame) }
+            if let point = rendered.point2D {
+                try drawCurve(Curve2D(segments: [[point]], evaluationCount: 0), bounds: bounds, style: style, context: context, frame: frame)
+                if (bounds.xMin...bounds.xMax).contains(point.x), (bounds.yMin...bounds.yMax).contains(point.y) {
+                    let position = try map(point)
                     drawLabel(node.label.isEmpty ? node.id : node.label, context: context, at: CGPoint(x: position.x + 6, y: position.y + 6), pdfTaggedText: pdfTaggedText)
                 }
-            case .segment(let segment): sampled = curve([segment.start, segment.end])
-            case .ray(let ray):
-                let span = hypot(bounds.xMax - bounds.xMin, bounds.yMax - bounds.yMin)
-                let center = GeometryPoint(x: bounds.xMin / 2 + bounds.xMax / 2, y: bounds.yMin / 2 + bounds.yMax / 2)
-                let distance = max(0, (center - ray.origin).dot(ray.direction)) + span
-                sampled = curve([ray.origin, ray.origin + ray.direction * distance])
-            case .line(let line): sampled = try PlotSampler2D.implicit(bounds: bounds, resolution: 96) { x, y in line.a * x + line.b * y + line.c }
-            case .circle(let circle): sampled = curve((0...256).map { circle.point(at: Double($0) * 2 * .pi / 256) })
-            case .arc(let arc): sampled = curve((0...256).map { arc.point(at: Double($0) / 256) })
-            case .polygon(let vertices): sampled = curve(vertices + (vertices.first.map { [$0] } ?? []))
-            case .conic(let conic): sampled = try PlotSampler2D.implicit(bounds: bounds, resolution: 192) { x, y in conic.value(at: GeometryPoint(x: x, y: y)) }
             }
-            try drawCurve(sampled, bounds: bounds, style: style, context: context, frame: frame)
         }
     }
     private static func draw3D(_ block: MathBlock, document: WorkspaceDocument, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule]) throws {

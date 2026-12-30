@@ -146,7 +146,8 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
     /// PencilKit that do not expose this setting and for older saved results.
     public var recognitionLevel: String?
     public var requestConfiguration: RecognitionRequestConfiguration?
-    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil, recognitionLevel: String? = nil, requestConfiguration: RecognitionRequestConfiguration? = nil) {
+    public var strokeLayout: HandwritingRecognitionLayout?
+    public init(text: String, lines: [RecognitionLine], source: String, engineVersion: String, languageHints: [String], requiresCorrection: Bool = true, notes: [String] = [], sourceDrawing: StrokeDrawing? = nil, imageByteCount: Int? = nil, layoutSource: RecognitionLayoutSource? = nil, layoutCandidates: [RecognitionLayoutCandidate]? = nil, nativeFailures: [RecognitionFailure]? = nil, recognitionLevel: String? = nil, requestConfiguration: RecognitionRequestConfiguration? = nil, strokeLayout: HandwritingRecognitionLayout? = nil) {
         self.text = text; self.lines = lines; self.source = source; self.engineVersion = engineVersion
         self.languageHints = languageHints; self.requiresCorrection = requiresCorrection; self.notes = notes
         self.sourceDrawing = sourceDrawing; self.imageByteCount = imageByteCount
@@ -154,6 +155,7 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
         self.nativeFailures = nativeFailures
         self.recognitionLevel = recognitionLevel
         self.requestConfiguration = requestConfiguration
+        self.strokeLayout = strokeLayout
     }
 }
 

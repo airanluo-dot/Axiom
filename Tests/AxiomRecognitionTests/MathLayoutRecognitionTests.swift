@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 import AxiomRecognition
+import AxiomMath
 
 private struct GlyphFixture {
     var text: String
@@ -91,6 +92,25 @@ private func source(_ glyphs: [GlyphFixture]) -> RecognitionLayoutSource {
     #expect(try MathLayoutRecognition.candidates(from: fixture).isEmpty)
     fixture.tokens[0].rangeLocation = 1
     #expect(throws: (any Error).self) { try MathLayoutRecognition.candidates(from: fixture) }
+}
+
+@Test func piecewiseProposalsRequireARecognizedBraceAndActualConditions() throws {
+    let fixture = source([GlyphFixture("{", 0.08, 0.25, 0.04, 0.5),
+        GlyphFixture("1", 0.20, 0.57, 0.04, 0.08), GlyphFixture("x≥0", 0.39, 0.57, 0.18, 0.08),
+        GlyphFixture("-1", 0.20, 0.34, 0.06, 0.08), GlyphFixture("x<0", 0.39, 0.34, 0.18, 0.08)])
+    let candidate = try #require(MathLayoutRecognition.candidates(from: fixture).first { $0.kind == "piecewise" })
+    #expect(candidate.expression == "{x≥0:1,x<0:-1}" && candidate.requiresCorrection)
+    let engine = MathEngine()
+    #expect(try engine.evaluateReal(candidate.expression, variables: ["x": 0]) == 1)
+    #expect(try engine.evaluateReal(candidate.expression, variables: ["x": -1]) == -1)
+    var noBrace = fixture
+    noBrace.tokens.removeFirst()
+    #expect(try !MathLayoutRecognition.candidates(from: noBrace).contains { $0.kind == "piecewise" })
+    var noConditions = fixture
+    noConditions.tokens[2].text = "123"
+    noConditions.observations[2].text = "123"
+    noConditions.tokens[2].rangeLength = 3
+    #expect(try !MathLayoutRecognition.candidates(from: noConditions).contains { $0.kind == "piecewise" })
 }
 
 @Test func optionalLayoutFieldsPreserveLegacyRecognitionJSON() throws {

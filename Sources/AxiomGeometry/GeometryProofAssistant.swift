@@ -3,7 +3,8 @@ import Foundation
 public enum GeometryProofAssistant {
     /// Each report checks only the claim's dependency subgraph; an unrelated
     /// undefined object cannot turn a valid claim into an apparent failure.
-    public static func evaluate(_ claims: [GeometryClaim], in document: GeometryDocument, tolerance: Double = 1e-9) throws -> [GeometryClaimReport] {
+    public static func evaluate(_ claims: [GeometryClaim], in document: GeometryDocument, tolerance: Double = 1e-9,
+                                evaluator: ((GeometryDocument) throws -> [String: GeometryValue])? = nil) throws -> [GeometryClaimReport] {
         try document.validateClaimSettings()
         guard tolerance.isFinite, tolerance > 0 else { throw GeometryError.invalid("Claim tolerance must be finite and positive.") }
         guard claims.count <= 1000, document.nodes.count <= 10000 else { throw GeometryError.invalid("At most 1000 claims and 10000 construction nodes are supported per evaluation.") }
@@ -19,18 +20,33 @@ public enum GeometryProofAssistant {
                 for node in dependencies {
                     if case .freePoint(let point) = node.construction, point.isFinite { witness[node.id] = .point(point) }
                 }
-                let evaluated = try GeometryDocument(nodes: dependencies).evaluate()
+                let dependencyDocument = GeometryDocument(nodes: dependencies)
+                let evaluated = try evaluator?(dependencyDocument) ?? dependencyDocument.evaluate()
                 witness = evaluated.filter { finite($0.value) }
                 guard witness.count == evaluated.count else { throw GeometryProofIssue.undefined("A construction overflowed binary64; nonfinite objects are omitted from the witness.") }
                 let context = GeometryClaimEvaluation(values: evaluated, nodes: nodes)
                 let measurement = try context.measure(claim.relation, tolerance: tolerance)
                 var certificate: GeometryConstructionCertificate?
                 var notes = measurement.notes
-                if let steps = try checker.derive(claim.relation) {
+                let hasExpressionParameters = dependencies.contains { node in
+                    if !(node.parameterExpressions ?? [:]).isEmpty { return true }
+                    if case .expression = node.construction { return true }
+                    return false
+                }
+                if hasExpressionParameters {
+                    notes.append("This dependency graph contains workspace expressions. Its current values are checked, but no context-free construction certificate is issued.")
+                }
+                if !hasExpressionParameters, let steps = try checker.derive(claim.relation) {
                     do {
                         let roots = claim.relation.objectIDs + steps.flatMap(\.inputs)
                         let certifiedNodes = try geometryDependencyNodes(roots, byID: nodes)
-                        let extra = try GeometryDocument(nodes: certifiedNodes).evaluate()
+                        guard !certifiedNodes.contains(where: { node in
+                            if !(node.parameterExpressions ?? [:]).isEmpty { return true }
+                            if case .expression = node.construction { return true }
+                            return false
+                        }) else { throw GeometryProofIssue.undefined("A derivation dependency contains a workspace expression.") }
+                        let certificateDocument = GeometryDocument(nodes: certifiedNodes)
+                        let extra = try evaluator?(certificateDocument) ?? certificateDocument.evaluate()
                         guard extra.values.allSatisfy(finite) else { throw GeometryProofIssue.undefined("A derivation dependency is nonfinite.") }
                         witness.merge(extra) { first, _ in first }
                         certificate = GeometryConstructionCertificate(conclusion: claim.relation, steps: steps, dependencies: certifiedNodes)
@@ -67,6 +83,11 @@ public enum GeometryProofAssistant {
         let nodes = try indexed(document)
         guard let steps = try GeometryConstructionProof(nodes: nodes).derive(certificate.conclusion) else { return false }
         let dependencies = try geometryDependencyNodes(certificate.conclusion.objectIDs + steps.flatMap(\.inputs), byID: nodes)
+        guard !dependencies.contains(where: { node in
+            if !(node.parameterExpressions ?? [:]).isEmpty { return true }
+            if case .expression = node.construction { return true }
+            return false
+        }) else { return false }
         guard GeometryConstructionCertificate(conclusion: certificate.conclusion, steps: steps, dependencies: dependencies) == certificate else { return false }
         return try GeometryDocument(nodes: dependencies).evaluate().values.allSatisfy(finite)
     }
@@ -82,6 +103,8 @@ public enum GeometryProofAssistant {
         case .point(let p): return p.isFinite
         case .line(let l): return [l.a, l.b, l.c].allSatisfy(\.isFinite)
         case .segment(let s): return s.start.isFinite && s.end.isFinite
+        case .vector(let s): return s.start.isFinite && s.end.isFinite
+        case .angle(let a): return a.first.isFinite && a.vertex.isFinite && a.second.isFinite && a.radians.isFinite
         case .ray(let r): return r.origin.isFinite && r.direction.isFinite
         case .circle(let c): return c.center.isFinite && c.radius.isFinite
         case .polygon(let points): return points.allSatisfy(\.isFinite)

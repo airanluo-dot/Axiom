@@ -20,6 +20,8 @@ public struct WorkspaceEvaluation: Sendable {
 public enum WorkspaceEvaluator {
     struct Definition {
         var name: String; var parameters: [String]?; var expression: String; var blockID: UUID
+        var isGeometry: Bool = false
+        var diagnosticLabel: String? = nil
     }
     private struct NumericTableColumn {
         let name: String
@@ -101,8 +103,20 @@ public enum WorkspaceEvaluator {
             }
         }
         for (name, value) in variables { engine.setVariable(name: name, value: .real(value)) }
-        let allDefinitions = document.blocks.filter(\.enabled).compactMap(definition)
+        var allDefinitions = document.blocks.filter(\.enabled).compactMap(definition)
+        for block in document.blocks where block.enabled && block.kind == .geometry {
+            do { allDefinitions += try WorkspaceGeometryBindings.definitions(block, engine: engine) }
+            catch is CancellationError { return (engine, variables, values, diagnostics, blockErrors) }
+            catch {
+                let message = "Geometry \(block.title.isEmpty ? String(block.id.uuidString.prefix(8)) : block.title): " + error.localizedDescription
+                diagnostics.append(message); blockErrors[block.id] = .init(text: "", error: message)
+            }
+        }
         let groupedDefinitions = Dictionary(grouping: allDefinitions, by: \.name)
+        for definition in allDefinitions where definition.isGeometry && variables[definition.name] != nil {
+            let message = "Geometry symbol '" + definition.name + "' conflicts with a variable or slider. Rename one binding."
+            diagnostics.append(message); blockErrors[definition.blockID] = .init(text: "", error: message)
+        }
         var numericColumns: [NumericTableColumn] = []
         for (blockIndex, block) in document.blocks.enumerated() where block.enabled && block.kind == .table {
             if let table = block.table {
@@ -176,6 +190,16 @@ public enum WorkspaceEvaluator {
         for block in document.blocks where block.enabled {
             if Task.isCancelled { return .init(results: results, variables: state.variables, diagnostics: state.diagnostics + ["Evaluation cancelled."]) }
             if let error = state.blockErrors[block.id] { results[block.id] = error; continue }
+            if block.kind == .geometry {
+                do {
+                    let geometry = try WorkspaceGeometryBindings.decode(block)
+                    let snapshot = try WorkspaceGeometryBindings.snapshot(geometry, blockID: block.id, engine: state.engine)
+                    let values = geometry.nodes.compactMap { snapshot.values[$0.id] }
+                    results[block.id] = .init(text: "\(values.count) geometric objects; \(snapshot.bindings.count) shared symbols", value: .list(values),
+                        notes: snapshot.renderErrors.keys.sorted().map { $0 + ": " + snapshot.renderErrors[$0]! })
+                } catch { results[block.id] = .init(text: "", error: error.localizedDescription) }
+                continue
+            }
             if let d = definition(block), d.parameters != nil { results[block.id] = .init(text: block.source); continue }
             guard block.kind == .expression, !block.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
             do {
@@ -246,7 +270,7 @@ public enum WorkspaceEvaluator {
             case .number, .real: return false
             case .symbol(let spelling):
                 let name = MathEngine.canonicalIdentifier(spelling)
-                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.spatialValue != nil || value.colorValue != nil || value.regressionValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
+                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.spatialValue != nil || value.geometryValue != nil || value.colorValue != nil || value.regressionValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
                 guard visited.insert("variable:" + name).inserted, let source = definitions[name] else { return false }
                 return try usesCollections(engine.parse(source))
             case .unary(_, let child): return try usesCollections(child)
@@ -254,6 +278,7 @@ public enum WorkspaceEvaluator {
                 if operation == "~" { return true }
                 return try usesCollections(left) || usesCollections(right)
             case .call(let name, let arguments):
+                if MathEngine.geometryFunctionNames.contains(name.lowercased()) { return true }
                 if ["matrix", "identity", "zeros", "point", "segment", "triangle", "sphere", "vector", "midpoint", "rgb", "hsv", "okhsv", "oklab", "oklch", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
                 for argument in arguments { if try usesCollections(argument) { return true } }
                 if visited.insert("function:" + name).inserted, let function = engine.userFunctions[name] { return try usesCollections(function.expression) }
@@ -320,8 +345,17 @@ public enum WorkspaceEvaluator {
     }
 
     /// A variable change updates its visible definition and slider as one document edit.
-    public static func replacingVariable(_ originalName: String, value: Double, in document: WorkspaceDocument) throws -> WorkspaceDocument {
+    public static func replacingVariable(_ originalName: String, value: Double, in document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> WorkspaceDocument {
+        let result = try replacingVariableUnchecked(originalName, value: value, in: document)
+        try WorkspaceSliders.validate(result, mathModules: mathModules)
+        return result
+    }
+
+    /// Atomic actions stage all their writes before resolving dependent slider
+    /// bounds. Kept internal so an API caller cannot bypass the final check.
+    static func replacingVariableUnchecked(_ originalName: String, value: Double, in document: WorkspaceDocument) throws -> WorkspaceDocument {
         let name = try MathEngine.validatedIdentifier(originalName)
+        guard value.isFinite else { throw AutomationError.invalidArgument("A document variable must be finite") }
         var result = document
         for key in Array(result.variables.keys) where MathEngine.canonicalIdentifier(key) == name { result.variables.removeValue(forKey: key) }
         result.variables[name] = value
@@ -332,7 +366,6 @@ public enum WorkspaceEvaluator {
                 result.blocks[index].source = "\(spelling)=\(value)"
             }
             if let slider = result.blocks[index].slider, MathEngine.canonicalIdentifier(slider.variable) == name {
-                guard (slider.minimum...slider.maximum).contains(value) else { throw AutomationError.invalidArgument("Value is outside slider bounds for \(name)") }
                 result.blocks[index].slider?.value = value
             }
         }

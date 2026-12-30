@@ -55,7 +55,7 @@ extension AutomationService {
                     guard !document.blocks.isEmpty else { throw AutomationError.invalidArgument("Document has no blocks") }
                     let block = document.blocks.remove(at: from); document.blocks.insert(block, at: to)
                 case "setVariable":
-                    document = try WorkspaceEvaluator.replacingVariable(a.string("name"), value: a.number("value"), in: document)
+                    document = try WorkspaceEvaluator.replacingVariable(a.string("name"), value: a.number("value"), in: document, mathModules: mathModules)
                 case "rename": document.title = try a.string("title")
                 case "settings":
                     guard let settings = a["settings"] else { throw AutomationError.invalidArgument("settings is required") }

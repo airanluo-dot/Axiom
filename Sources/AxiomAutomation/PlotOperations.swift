@@ -54,6 +54,7 @@ extension AutomationService {
         let primitive = kind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
         if primitive {
             var arguments = a; arguments["dimension"] = .number(2)
+            arguments["bounds"] = try .from(bounds)
             return .object(["kind": .string("primitiveSeries"), "dimension": .number(2), "primitive": try primitivePlotOperation(arguments), "bounds": try .from(bounds)])
         }
         let relation = WorkspacePlotter.relation(expression)
@@ -142,44 +143,6 @@ extension AutomationService {
             response[field] = try .from(geometry)
         }
         return .object(response)
-    }
-    func geometryOperation(_ a: [String: JSONValue]) throws -> JSONValue {
-        let op = try a.string("op", default: "evaluate")
-        if op == "conicIntersections" {
-            guard let first = a["first"], let second = a["second"] else { throw AutomationError.invalidArgument("first and second must contain GeometryConic objects") }
-            return try .from(GeometryOperations.conicIntersections(first.decode(GeometryConic.self), second.decode(GeometryConic.self), tolerance: a.number("tolerance", default: 1e-10)))
-        }
-        guard let value = a["geometry"] else { throw AutomationError.invalidArgument("geometry must contain a GeometryDocument") }
-        var geometry = try value.decode(GeometryDocument.self)
-        switch op {
-        case "evaluate": return try .from(geometry.evaluate())
-        case "claims":
-            let claims = try a["claims"].map { try $0.decode([GeometryClaim].self) } ?? geometry.claims ?? []
-            return try .from(GeometryProofAssistant.evaluate(claims, in: geometry, tolerance: a.number("tolerance", default: geometry.claimTolerance ?? 1e-9)))
-        case "measure":
-            let scene = try geometry.evaluate(), id = try a.string("id")
-            guard let value = scene[id] else { throw GeometryError.missingObject(id) }
-            switch try a.string("measurement") {
-            case "area": return .number(try GeometryMeasurements.area(value))
-            case "length", "perimeter": return .number(try GeometryMeasurements.length(value))
-            default: throw AutomationError.invalidArgument("measurement must be area, length or perimeter")
-            }
-        case "intersections":
-            let scene = try geometry.evaluate(), firstID = try a.string("firstID"), secondID = try a.string("secondID")
-            guard let first = scene[firstID] else { throw GeometryError.missingObject(firstID) }
-            guard let second = scene[secondID] else { throw GeometryError.missingObject(secondID) }
-            return try .from(GeometryOperations.intersections(first, second))
-        case "constraints": return try .from(geometry.solvingConstraints(maxIterations: a.integer("iterations", default: 100, range: 1...10000), tolerance: a.number("tolerance", default: 1e-8)))
-        case "residuals": return try .from(geometry.constraintResiduals())
-        case "move":
-            let id = try a.string("id")
-            try geometry.movePoint(id: id, to: GeometryPoint(x: try a.number("x"), y: try a.number("y")))
-            return try .from(geometry)
-        case "append":
-            guard let node = a["node"] else { throw AutomationError.invalidArgument("node is required") }
-            geometry.nodes.append(try node.decode(GeometryNode.self)); _ = try geometry.evaluate(); return try .from(geometry)
-        default: throw AutomationError.invalidArgument("Unknown geometry op")
-        }
     }
 }
 

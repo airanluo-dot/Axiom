@@ -5,6 +5,8 @@ public enum GeometryConstruction: Codable, Equatable, Sendable {
     case freePoint(GeometryPoint)
     case line(through: String, and: String)
     case segment(from: String, to: String)
+    case vector(from: String, to: String)
+    case angle(first: String, vertex: String, second: String, directed: Bool)
     case ray(origin: String, through: String)
     case circle(center: String, through: String)
     case circleRadius(center: String, radius: Double)
@@ -26,14 +28,21 @@ public enum GeometryConstruction: Codable, Equatable, Sendable {
     case rotate(object: String, center: String, angle: Double)
     case reflect(object: String, line: String)
     case dilate(object: String, center: String, factor: Double)
+    /// A mathematical geometry expression is evaluated by the shared workspace
+    /// kernel. This module never substitutes a second expression interpreter.
+    case expression(String)
 }
 
 public struct GeometryNode: Codable, Equatable, Sendable, Identifiable {
     public var id: String
     public var label: String
     public var construction: GeometryConstruction
-    public init(id: String = UUID().uuidString, label: String = "", construction: GeometryConstruction) {
+    public var symbol: String?
+    public var parameterExpressions: [String: String]?
+    public init(id: String = UUID().uuidString, label: String = "", construction: GeometryConstruction,
+                symbol: String? = nil, parameterExpressions: [String: String]? = nil) {
         self.id = id; self.label = label; self.construction = construction
+        self.symbol = symbol; self.parameterExpressions = parameterExpressions
     }
 }
 
@@ -84,6 +93,9 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
     /// Resolves the construction DAG without relying on node ordering.
     public func evaluate() throws -> [String: GeometryValue] {
         try validateClaimSettings()
+        guard !nodes.contains(where: { !($0.parameterExpressions ?? [:]).isEmpty }) else {
+            throw GeometryError.unsupported("Geometry parameter expressions require the shared workspace evaluator.")
+        }
         guard Set(nodes.map(\.id)).count == nodes.count, nodes.allSatisfy({ !$0.id.isEmpty }) else { throw GeometryError.invalid("Geometry node identifiers must be nonempty and unique.") }
         let byID = Dictionary(uniqueKeysWithValues: nodes.map { ($0.id, $0) })
         var result: [String: GeometryValue] = [:], visiting: Set<String> = []
@@ -108,6 +120,9 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 guard p.isFinite else { throw GeometryError.invalid("Point coordinates must be finite.") }; value = .point(p)
             case .line(let a, let b): value = .line(try GeometryLine(through: point(a), and: point(b)))
             case .segment(let a, let b): value = .segment(try GeometrySegment(start: point(a), end: point(b)))
+            case .vector(let a, let b): value = .vector(try GeometrySegment(start: point(a), end: point(b)))
+            case .angle(let a, let vertex, let b, let directed):
+                value = .angle(try GeometryAngle(first: point(a), vertex: point(vertex), second: point(b), directed: directed))
             case .ray(let origin, let through):
                 let a = try point(origin); value = .ray(try GeometryRay(origin: a, direction: point(through) - a))
             case .circle(let center, let through):
@@ -168,6 +183,7 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 guard factor.isFinite, factor != 0 else { throw GeometryError.invalid("A dilation factor must be finite and nonzero.") }
                 let c = try point(center)
                 value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: factor, m12: 0, m21: 0, m22: factor, tx: c.x * (1 - factor), ty: c.y * (1 - factor)))
+            case .expression: throw GeometryError.unsupported("Geometry expressions require the shared workspace evaluator.")
             }
             result[id] = value; return value
         }
@@ -177,39 +193,71 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
 
     /// Free points move directly; gliders project to their supporting line, segment or circle.
     /// Derived constructions are never silently replaced by free points.
-    public mutating func movePoint(id: String, to newPosition: GeometryPoint) throws {
+    public mutating func movePoint(id: String, to newPosition: GeometryPoint,
+                                   evaluator: ((GeometryDocument) throws -> [String: GeometryValue])? = nil) throws {
         guard newPosition.isFinite, let index = nodes.firstIndex(where: { $0.id == id }) else { throw GeometryError.missingObject(id) }
+        guard (nodes[index].parameterExpressions ?? [:]).isEmpty else {
+            throw GeometryError.invalid("This point is driven by parameter expressions. Change those expressions or their variables instead of overwriting an unused literal.")
+        }
+        let values = try evaluator.map { try $0(self) } ?? evaluate()
         var updated = self
         switch nodes[index].construction {
         case .freePoint: updated.nodes[index].construction = .freePoint(newPosition)
         case .pointOnLine(let source, _):
-            guard case .line(let line)? = try evaluate()[source] else { throw GeometryError.wrongType(source) }
+            guard case .line(let line)? = values[source] else { throw GeometryError.wrongType(source) }
             updated.nodes[index].construction = .pointOnLine(line: source, parameter: (newPosition - line.origin).dot(line.direction))
         case .pointOnSegment(let source, _):
-            guard case .segment(let segment)? = try evaluate()[source] else { throw GeometryError.wrongType(source) }
+            guard case .segment(let segment)? = values[source] else { throw GeometryError.wrongType(source) }
             let direction = segment.end - segment.start
             guard direction.length > 0 else { throw GeometryError.invalid("Cannot drag a glider on a zero-length segment.") }
             let parameter = (newPosition - segment.start).dot(direction) / direction.dot(direction)
             updated.nodes[index].construction = .pointOnSegment(segment: source, parameter: min(1, max(0, parameter)))
         case .pointOnCircle(let source, _):
-            guard case .circle(let circle)? = try evaluate()[source] else { throw GeometryError.wrongType(source) }
+            guard case .circle(let circle)? = values[source] else { throw GeometryError.wrongType(source) }
             updated.nodes[index].construction = .pointOnCircle(circle: source, angle: atan2(newPosition.y - circle.center.y, newPosition.x - circle.center.x))
+        case .pointOnConic(let source, _, let previousBranch):
+            guard case .conic(let conic)? = values[source] else { throw GeometryError.wrongType(source) }
+            func local(_ center: GeometryPoint, _ rotation: Double) -> GeometryPoint {
+                let delta = newPosition - center, c = cos(rotation), s = sin(rotation)
+                return GeometryPoint(x: delta.x * c + delta.y * s, y: -delta.x * s + delta.y * c)
+            }
+            let parameter: Double, branch: Int
+            switch conic {
+            case .ellipse(let center, let a, let b, let rotation):
+                let point = local(center, rotation); parameter = atan2(point.y / b, point.x / a); branch = 1
+            case .hyperbola(let center, _, let b, let rotation):
+                let point = local(center, rotation); parameter = asinh(point.y / b); branch = point.x < 0 ? -1 : 1
+            case .parabola(let vertex, _, let rotation): parameter = local(vertex, rotation).y; branch = 1
+            case .quadratic:
+                parameter = newPosition.x
+                let positive = try? conic.point(at: parameter, branch: 1)
+                let negative = try? conic.point(at: parameter, branch: -1)
+                switch (positive, negative) {
+                case (let p?, let n?): branch = abs(p.y - newPosition.y) <= abs(n.y - newPosition.y) ? 1 : -1
+                case (_?, nil): branch = 1
+                case (nil, _?): branch = -1
+                case (nil, nil): branch = previousBranch
+                }
+            }
+            let point = try conic.point(at: parameter, branch: branch)
+            guard point.isFinite else { throw GeometryError.invalid("The conic glider is outside the numerical coordinate range") }
+            updated.nodes[index].construction = .pointOnConic(conic: source, parameter: parameter, branch: branch)
         default: throw GeometryError.invalid("This point is determined by a construction; move its free inputs instead.")
         }
-        _ = try updated.evaluate()
+        let updatedValues = try evaluator.map { try $0(updated) } ?? updated.evaluate()
         if !constraints.isEmpty {
             var constrained = updated
-            guard case .point(let projected)? = try updated.evaluate()[id] else { throw GeometryError.wrongType(id) }
+            guard case .point(let projected)? = updatedValues[id] else { throw GeometryError.wrongType(id) }
             constrained.constraints.append(.fixedPoint(point: id, position: projected))
-            let solution = try constrained.solvingConstraints()
+            let solution = try constrained.solvingConstraints(evaluator: evaluator)
             guard solution.converged else { throw GeometryError.invalid("The requested drag is incompatible with the current constraints to the requested tolerance.") }
             updated.nodes = solution.document.nodes
         }
         self = updated
     }
 
-    public func constraintResiduals() throws -> [Double] {
-        let scene = try evaluate()
+    public func constraintResiduals(evaluator: ((GeometryDocument) throws -> [String: GeometryValue])? = nil) throws -> [Double] {
+        let scene = try evaluator.map { try $0(self) } ?? evaluate()
         func point(_ id: String) throws -> GeometryPoint { guard case .point(let p)? = scene[id] else { throw GeometryError.wrongType(id) }; return p }
         func line(_ id: String) throws -> GeometryLine { guard case .line(let l)? = scene[id] else { throw GeometryError.wrongType(id) }; return l }
         var residuals: [Double] = []
@@ -244,10 +292,14 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
     }
 
     /// Local damped least-squares solve of free point coordinates. Never reports a nonconverged iterate as satisfied.
-    public func solvingConstraints(maxIterations: Int = 100, tolerance: Double = 1e-8) throws -> GeometryConstraintSolution {
+    public func solvingConstraints(maxIterations: Int = 100, tolerance: Double = 1e-8,
+                                   evaluator: ((GeometryDocument) throws -> [String: GeometryValue])? = nil) throws -> GeometryConstraintSolution {
         guard maxIterations > 0, tolerance > 0, tolerance.isFinite else { throw GeometryError.invalid("Constraint solver limits must be positive and finite.") }
-        let freeIndices = nodes.indices.filter { if case .freePoint = nodes[$0].construction { return true }; return false }
-        var current = self, residuals = try constraintResiduals(), damping = 1e-5, iterations = 0
+        let freeIndices = nodes.indices.filter {
+            if case .freePoint = nodes[$0].construction { return (nodes[$0].parameterExpressions ?? [:]).isEmpty }
+            return false
+        }
+        var current = self, residuals = try constraintResiduals(evaluator: evaluator), damping = 1e-5, iterations = 0
         if residuals.isEmpty { return GeometryConstraintSolution(document: self, residuals: [], converged: true, iterations: 0) }
         let coordinateCount = freeIndices.count * 2
         if coordinateCount == 0 { return GeometryConstraintSolution(document: self, residuals: residuals, converged: (residuals.map(abs).max() ?? 0) <= tolerance, iterations: 0) }
@@ -258,6 +310,7 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             return copy
         }
         for iteration in 0..<maxIterations {
+            try Task.checkCancellation()
             if (residuals.map(abs).max() ?? 0) <= tolerance { break }
             iterations = iteration + 1
             var jacobian = Array(repeating: Array(repeating: 0.0, count: coordinateCount), count: residuals.count)
@@ -265,8 +318,8 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 let index = freeIndices[column / 2]
                 guard case .freePoint(let p) = current.nodes[index].construction else { continue }
                 let h = 1e-6 * max(1, abs(column % 2 == 0 ? p.x : p.y))
-                let plus = try changing(current, coordinate: column, by: h).constraintResiduals()
-                let minus = try changing(current, coordinate: column, by: -h).constraintResiduals()
+                let plus = try changing(current, coordinate: column, by: h).constraintResiduals(evaluator: evaluator)
+                let minus = try changing(current, coordinate: column, by: -h).constraintResiduals(evaluator: evaluator)
                 for row in residuals.indices { jacobian[row][column] = (plus[row] - minus[row]) / (2 * h) }
             }
             let j = try Matrix(jacobian), jt = try j.transposed(), normal = try jt.multiplied(by: j)
@@ -277,7 +330,10 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             guard step.kind == .unique, let delta = step.particular else { damping *= 10; continue }
             var candidate = current
             for coordinate in 0..<coordinateCount { candidate = changing(candidate, coordinate: coordinate, by: delta[coordinate]) }
-            guard let candidateResiduals = try? candidate.constraintResiduals() else { damping *= 10; continue }
+            let candidateResiduals: [Double]
+            do { candidateResiduals = try candidate.constraintResiduals(evaluator: evaluator) }
+            catch is CancellationError { throw CancellationError() }
+            catch { damping *= 10; continue }
             let before = residuals.reduce(0) { $0 + $1 * $1 }, after = candidateResiduals.reduce(0) { $0 + $1 * $1 }
             if after < before { current = candidate; residuals = candidateResiduals; damping = max(1e-15, damping / 3) } else { damping *= 10 }
             if !damping.isFinite { break }
@@ -401,6 +457,8 @@ public enum GeometryOperations {
         case .point(let p): return .point(transform.apply(p))
         case .line(let l): return .line(try GeometryLine(through: transform.apply(l.origin), and: transform.apply(l.origin + l.direction)))
         case .segment(let s): return .segment(GeometrySegment(start: transform.apply(s.start), end: transform.apply(s.end)))
+        case .vector(let s): return .vector(GeometrySegment(start: transform.apply(s.start), end: transform.apply(s.end)))
+        case .angle(let a): return .angle(try GeometryAngle(first: transform.apply(a.first), vertex: transform.apply(a.vertex), second: transform.apply(a.second), directed: a.directed, turns: a.directed && transform.determinant < 0 ? -a.turns : a.turns))
         case .ray(let r): return .ray(try GeometryRay(origin: transform.apply(r.origin), direction: transform.apply(r.origin + r.direction) - transform.apply(r.origin)))
         case .circle(let c): return .circle(try GeometryCircle(center: transform.apply(c.center), radius: c.radius * transform.scale))
         case .polygon(let points): return .polygon(points.map(transform.apply))

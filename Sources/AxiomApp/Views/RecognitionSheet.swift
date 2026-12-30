@@ -26,6 +26,7 @@ struct RecognitionSheet: View {
     @State private var recognitionResult: RecognitionResult?
     @State private var recognitionFailure: RecognitionFailure?
     @State private var selectedLayoutID: String?
+    @State private var selectedStrokeGroupID: String?
     @State private var validation = ""
 
     var body: some View {
@@ -76,8 +77,8 @@ struct RecognitionSheet: View {
             Text("语言由本机识别引擎验证。自动检测无法运行时，可选择原图实际使用的语言后重试；不会擅自替换为其他语言。")
                 .font(.caption).foregroundStyle(.secondary)
             Group {
-                if isDrawing { HandwritingCanvas(model: drawing).allowsHitTesting(!isRecognizing) }
-                else if let image { RecognitionImagePreview(image: image, highlighted: selectedLayout?.bounds) }
+                if isDrawing { HandwritingCanvas(model: drawing, highlightedStrokeIDs: highlightedStrokeIDs).allowsHitTesting(!isRecognizing) }
+                else if let image { RecognitionImagePreview(image: image, highlighted: recognitionResult?.source == "vision-image" ? selectedLayout?.bounds : nil) }
                 else { ContentUnavailableView("导入公式图片", systemImage: "photo", description: Text("支持 PNG、JPEG、HEIC 等系统图片格式。")) }
             }
             .frame(maxWidth: .infinity, minHeight: 220, maxHeight: 280)
@@ -127,11 +128,16 @@ struct RecognitionSheet: View {
                 if let candidates = result.layoutCandidates, !candidates.isEmpty {
                     RecognitionLayoutReview(source: result.layoutSource, candidates: candidates, selectedID: $selectedLayoutID, recognized: $recognized)
                 }
+                if let layout = result.strokeLayout {
+                    HandwritingGroupReview(layout: layout, highlight: { group in
+                        selectedLayoutID = nil; selectedStrokeGroupID = group.id; isDrawing = true
+                    }, adopt: { recognized = $0 })
+                }
             }
             Text("确认识别结果").font(.headline)
             Text("文字与二维布局候选都需要校正。选用候选后请核对高亮区域、运算符及括号；数学引擎能计算表达式，但不能证明识别与原图一致。")
                 .font(.caption).foregroundStyle(.secondary)
-            FormulaEditor(source: $recognized)
+            FormulaEditor(source: $recognized, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace))
                 .padding(12)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(nsColor: .separatorColor)))
                 }
@@ -149,11 +155,24 @@ struct RecognitionSheet: View {
         .frame(width: 760, height: 760)
         .task(id: recognized) { await validate() }
         .task(id: workspace.revision) { await validate() }
+        .onChange(of: selectedLayoutID) { _, value in
+            if value != nil { isDrawing = recognitionResult?.sourceDrawing != nil }
+        }
+        .onChange(of: drawing.strokes) { _, _ in
+            if let original = recognitionResult?.sourceDrawing, original != drawing.portableDrawing {
+                recognitionResult = nil; selectedLayoutID = nil; selectedStrokeGroupID = nil
+            }
+        }
         .onDisappear { cancelRecognition() }
     }
 
     private var selectedLayout: RecognitionLayoutCandidate? {
         recognitionResult?.layoutCandidates?.first { $0.id == selectedLayoutID }
+    }
+
+    private var highlightedStrokeIDs: Set<UUID> {
+        if let selectedLayout { return Set(selectedLayout.sourceStrokeIDs ?? []) }
+        return Set(recognitionResult?.strokeLayout?.groups.first { $0.id == selectedStrokeGroupID }?.strokeIDs ?? [])
     }
 
     private func validate() async {
@@ -183,6 +202,8 @@ struct RecognitionSheet: View {
                 let data = try Data(contentsOf: url)
                 image = Self.orientedPreview(data)
                 imageData = data
+                recognitionResult = nil; recognitionFailure = nil
+                selectedLayoutID = nil; selectedStrokeGroupID = nil
                 isDrawing = false
                 recognize(.image(data))
             } catch { notice = error.localizedDescription }
@@ -242,6 +263,8 @@ struct RecognitionSheet: View {
                 guard size <= 64 * 1024 * 1024 else { throw RecognitionError.resourceLimit("笔迹文件不能超过 64 MiB。") }
                 let value = try JSONDecoder().decode(StrokeDrawing.self, from: Data(contentsOf: url)).validated()
                 drawing.load(value)
+                recognitionResult = nil; recognitionFailure = nil
+                selectedLayoutID = nil; selectedStrokeGroupID = nil
                 isDrawing = true
                 notice = "已载入 \(value.strokes.count) 个原始笔画。"
             } catch { notice = error.localizedDescription }
@@ -274,6 +297,7 @@ struct RecognitionSheet: View {
         recognitionResult = nil
         recognitionFailure = nil
         selectedLayoutID = nil
+        selectedStrokeGroupID = nil
         recognized = ""
         validation = ""
         let token = UUID()
@@ -288,7 +312,15 @@ struct RecognitionSheet: View {
                 guard !Task.isCancelled, recognitionToken == token else { return }
                 recognitionResult = result
                 recognized = result.text
-                notice = result.text.isEmpty ? "未识别到文字。请检查图片清晰度或重新书写。" : "识别已返回文字候选，请校对公式的符号与布局后插入。"
+                if result.text.isEmpty, result.layoutSource?.tokens.isEmpty == false {
+                    notice = result.sourceDrawing != nil
+                        ? "整段文字未返回，但有真实笔画分组结果。可查看二维候选或分组，手动校正后插入。"
+                        : "主要文字识别没有返回文字，但辅助字符识别仍有结果。可查看二维候选并手动校正。"
+                } else {
+                    notice = result.text.isEmpty
+                        ? (result.sourceDrawing != nil ? "系统未返回文字。可重新书写或手动输入；未识别笔画仍保留在结果中。" : "系统未返回文字。请检查图片清晰度或手动输入公式。")
+                        : "识别已返回文字候选，请校对公式的符号与布局后插入。"
+                }
             } catch is CancellationError {
                 if recognitionToken == token { notice = "识别已取消。" }
             } catch {
@@ -349,7 +381,9 @@ private struct RecognitionLayoutReview: View {
     @State private var expanded = true
     var body: some View {
         DisclosureGroup("二维布局候选（需校正）", isExpanded: $expanded) {
-            Text("候选只描述框选区域，可能只覆盖完整公式的一部分。字符布局来自独立的快速识别结果，不会自动替换上方原文。")
+            Text(source?.recognitionLevel == "stroke-subsets"
+                 ? "候选由真实笔画子集的识别文字和墨迹范围提出，只覆盖高亮笔画。分组可能有误，置信度不可用；不会自动替换整段原文。"
+                 : "候选只描述框选区域，可能只覆盖完整公式的一部分。字符布局来自独立的快速识别结果，不会自动替换上方原文。")
                 .font(.caption).foregroundStyle(.secondary)
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 12) {
@@ -382,7 +416,36 @@ private struct RecognitionLayoutReview: View {
         }
     }
     private func kindName(_ kind: String) -> String {
-        ["fraction": "可能的分数", "superscript": "可能的上标", "subscript": "可能的下标", "radical": "可能的根式", "matrix": "可能的矩阵"][kind] ?? kind
+        ["fraction": "可能的分数", "superscript": "可能的上标", "subscript": "可能的下标", "radical": "可能的根式", "matrix": "可能的矩阵", "piecewise": "可能的分段函数"][kind] ?? kind
+    }
+}
+
+private struct HandwritingGroupReview: View {
+    var layout: HandwritingRecognitionLayout
+    var highlight: (HandwritingStrokeGroup) -> Void
+    var adopt: (String) -> Void
+
+    var body: some View {
+        DisclosureGroup("笔画分组与未识别内容") {
+            Text("分组按真实笔画几何提出，可能拆开或合并字符。系统不提供置信度；未返回文字的组也保留原始笔画。")
+                .font(.caption).foregroundStyle(.secondary)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 8) {
+                    ForEach(layout.groups) { group in
+                        HStack(alignment: .top) {
+                            Text(group.recognitionAttempted ? (group.text ?? "系统未返回文字") : "本组尚未查询（识别预算限制）")
+                                .font(.caption).textSelection(.enabled)
+                            Spacer()
+                            Text("\(group.strokeIDs.count) 笔").font(.caption).foregroundStyle(.secondary)
+                            Button("高亮笔画") { highlight(group) }.controlSize(.small)
+                            if let text = group.text, !text.isEmpty {
+                                Button("采用并校正") { adopt(text) }.controlSize(.small)
+                            }
+                        }
+                    }
+                }
+            }.frame(maxHeight: 120)
+        }
     }
 }
 
@@ -411,18 +474,11 @@ final class HandwritingModel {
 
 private struct HandwritingCanvas: View {
     var model: HandwritingModel
+    var highlightedStrokeIDs: Set<UUID> = []
     var body: some View {
         Canvas { context, _ in
-            for stroke in model.strokes.map(\.points) + [model.current] where !stroke.isEmpty {
-                if stroke.count == 1, let point = stroke.first {
-                    context.fill(Path(ellipseIn: CGRect(x: point.x - 1.25, y: point.y - 1.25, width: 2.5, height: 2.5)), with: .color(.primary))
-                } else {
-                    var path = Path()
-                    path.move(to: CGPoint(x: stroke[0].x, y: stroke[0].y))
-                    for point in stroke.dropFirst() { path.addLine(to: CGPoint(x: point.x, y: point.y)) }
-                    context.stroke(path, with: .color(.primary), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
-                }
-            }
+            for stroke in model.strokes { draw(stroke.points, highlighted: highlightedStrokeIDs.contains(stroke.id), in: context) }
+            draw(model.current, highlighted: false, in: context)
         }
         .contentShape(Rectangle())
         .gesture(DragGesture(minimumDistance: 0).onChanged { value in
@@ -433,8 +489,22 @@ private struct HandwritingCanvas: View {
         })
         .clipped()
         .accessibilityLabel("手写公式区域")
-        .accessibilityValue("\(model.strokes.count) 个笔画")
+        .accessibilityValue("\(model.strokes.count) 个笔画，高亮 \(model.strokes.filter { highlightedStrokeIDs.contains($0.id) }.count) 个")
         .accessibilityHint("可用鼠标或触控板书写；也可选择打开图片、导入笔迹 JSON 或直接输入公式。")
+    }
+
+    private func draw(_ points: [RecognitionPoint], highlighted: Bool, in context: GraphicsContext) {
+        guard let first = points.first else { return }
+        if points.count == 1 {
+            if highlighted { context.fill(Path(ellipseIn: CGRect(x: first.x - 4, y: first.y - 4, width: 8, height: 8)), with: .color(.accentColor.opacity(0.35))) }
+            context.fill(Path(ellipseIn: CGRect(x: first.x - 1.25, y: first.y - 1.25, width: 2.5, height: 2.5)), with: .color(.primary))
+        } else {
+            var path = Path()
+            path.move(to: CGPoint(x: first.x, y: first.y))
+            for point in points.dropFirst() { path.addLine(to: CGPoint(x: point.x, y: point.y)) }
+            if highlighted { context.stroke(path, with: .color(.accentColor.opacity(0.35)), style: StrokeStyle(lineWidth: 8, lineCap: .round, lineJoin: .round)) }
+            context.stroke(path, with: .color(.primary), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+        }
     }
 }
 #endif

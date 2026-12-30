@@ -119,6 +119,9 @@
             "null"
           ],
           "description": "Explicit source value assignment. True allows a coordinate name such as x to bind a value in an expression block; absent/false preserves ordinary plotting-equation semantics."
+        },
+        "interaction": {
+          "$ref": "#/$defs/plotInteraction"
         }
       },
       "required": [
@@ -260,7 +263,54 @@
         },
         "period": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "description": "Seconds for one traversal of the resolved range. A pingPong cycle takes twice this duration."
+        },
+        "minimumExpression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Nonblank workspace expression overriding minimum. At most 65536 UTF-8 bytes; evaluated with document variables, functions and angle mode."
+        },
+        "maximumExpression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Nonblank workspace expression overriding maximum. At most 65536 UTF-8 bytes."
+        },
+        "stepExpression": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Nonblank workspace expression overriding step. Must resolve to a positive finite real; at most 65536 UTF-8 bytes."
+        },
+        "animationMode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "loop",
+            "pingPong",
+            "once",
+            null
+          ],
+          "description": "Missing/null means loop. Stored configuration never starts an animation on file open."
+        },
+        "animationDirection": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "forward",
+            "reverse",
+            null
+          ],
+          "description": "Initial direction; missing/null means forward. A paused pingPong run retains its current direction in runtime state."
         }
       },
       "required": [
@@ -319,6 +369,17 @@
           "type": "string",
           "pattern": "^[0-9]{1,20}$",
           "description": "Unsigned 64-bit decimal simulation seed. Missing means 0. Text preserves every bit through generic JSON tools."
+        },
+        "camera3D": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/camera3D"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stored 3D camera; missing/null uses the documented default. Opening a file never invents a live camera observation."
         }
       },
       "required": [
@@ -333,6 +394,123 @@
         "showGrid"
       ],
       "additionalProperties": false
+    },
+    "cameraVector3": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "cameraOrientation": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "additionalProperties": false,
+      "description": "Unit quaternion from camera-local (+x right,+y up,-z forward) into normalized mathematical axes. If present it uniquely determines viewing direction/roll; target remains the independent orbit focus."
+    },
+    "camera3D": {
+      "type": "object",
+      "properties": {
+        "coordinateSpace": {
+          "const": "normalizedPlot",
+          "description": "Mathematical axes. normalized=(point-center)/span, center is the current bounds midpoint and span=max(xMax-xMin,yMax-yMin,zMax-zMin). SceneKit applies the reversible axis map (x,z,-y)."
+        },
+        "position": {
+          "$ref": "#/$defs/cameraVector3"
+        },
+        "target": {
+          "$ref": "#/$defs/cameraVector3"
+        },
+        "up": {
+          "$ref": "#/$defs/cameraVector3",
+          "description": "Nonzero reference/orbit up; also used for look-at when orientation is absent."
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cameraOrientation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projection": {
+          "enum": [
+            "perspective",
+            "orthographic"
+          ]
+        },
+        "projectionAxis": {
+          "enum": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        "fieldOfViewDegrees": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 180
+        },
+        "orthographicScale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "nearClip": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "farClip": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "coordinateSpace",
+        "position",
+        "target",
+        "up",
+        "projection",
+        "projectionAxis",
+        "fieldOfViewDegrees",
+        "orthographicScale",
+        "nearClip",
+        "farClip"
+      ],
+      "additionalProperties": false,
+      "description": "Finite normalized render coordinates; position and target must remain distinct at Float precision. farClip>nearClip>0. Without orientation, up and viewing direction cannot be parallel. Values must fit native render precision; detailed dependent constraints are checked by the shared document model."
     },
     "statisticalChart": {
       "type": "object",
@@ -424,6 +602,33 @@
       ],
       "additionalProperties": false,
       "description": "Optional replayable action state; absent means a fresh event stream for settings.randomSeed (default zero). Undo/redo restores it with the document. Changing the configured seed starts a fresh event stream at zero."
+    },
+    "plotInteraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dragMode": {
+          "enum": [
+            "automatic",
+            "none",
+            "x",
+            "y",
+            "xy"
+          ]
+        },
+        "xTarget": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "yTarget": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "clickAction": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
     }
   }
 }

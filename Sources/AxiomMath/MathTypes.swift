@@ -121,6 +121,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     case matrix(MathMatrix)
     case point(MathPoint)
     case spatial(MathSpatialPrimitive)
+    case geometry(MathGeometryObject)
     case color(MathColor)
     case regression(MathRegressionFit)
     case regressionParameter(MathRegressionParameter)
@@ -134,6 +135,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .real(let value): return value
         case .complex(let value): return value.imaginary == 0 ? value.real : nil
         case .regressionParameter(let value): return value.estimate
+        case .geometry(let value): return value.scalarValue
         default: return nil
         }
     }
@@ -142,6 +144,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     public var matrixValue: MathMatrix? { if case .matrix(let value) = self { return value }; return nil }
     public var pointValue: MathPoint? { if case .point(let value) = self { return value }; return nil }
     public var spatialValue: MathSpatialPrimitive? { if case .spatial(let value) = self { return value }; return nil }
+    public var geometryValue: MathGeometryObject? { if case .geometry(let value) = self { return value }; return nil }
     public var segmentValue: MathSegment? { if case .spatial(.segment(let value)) = self { return value }; return nil }
     public var triangleValue: MathTriangle? { if case .spatial(.triangle(let value)) = self { return value }; return nil }
     public var sphereValue: MathSphere? { if case .spatial(.sphere(let value)) = self { return value }; return nil }
@@ -158,6 +161,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .matrix(let matrix): return matrix.isExact
         case .point(let point): return point.isExact
         case .spatial(let value): return value.isExact
+        case .geometry(let value): return value.isExact
         case .list(let values): return values.allSatisfy(\.isExact)
         default: return false
         }
@@ -168,6 +172,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .real(let value): return ComplexNumber(real: value)
         case .complex(let value): return value
         case .regressionParameter(let value): return ComplexNumber(real: value.estimate)
+        case .geometry(let value): return value.scalarValue.map { ComplexNumber(real: $0) }
         default: return nil
         }
     }
@@ -181,6 +186,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .matrix(let value): return value.description
         case .point(let value): return value.description
         case .spatial(let value): return value.description
+        case .geometry(let value): return value.description
         case .color(let value): return value.description
         case .regression(let value): return value.description
         case .regressionParameter(let value): return value.description

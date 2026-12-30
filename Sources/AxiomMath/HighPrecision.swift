@@ -231,6 +231,9 @@ private final class DecimalEvaluator {
         case .regressionParameter(let parameter):
             notes.insert("Binding \(name) is a binary64 fitted coefficient; extra decimal places do not improve the fit's precision or statistical uncertainty.")
             return try arithmetic.from(Rational(decimal: String(parameter.estimate)))
+        case .geometry(let angle) where angle.isAngle:
+            notes.insert("Binding \(name) is a binary64 geometric angle measurement; extra decimal places do not improve its precision.")
+            return try arithmetic.from(Rational(decimal: String(angle.measure.requireReal())))
         default: throw MathError.unsupported("High-precision evaluation currently requires real scalar bindings")
         }
     }
