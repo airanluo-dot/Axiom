@@ -1,0 +1,150 @@
+#if os(macOS)
+import SwiftUI
+import AppKit
+import AxiomDocument
+import AxiomAutomation
+
+struct WorkspaceInspector: View {
+    @Binding var workspace: WorkspaceDocument
+    var selectedID: UUID?
+    var evaluation: WorkspaceEvaluation?
+    @State private var analysis: JSONValue?
+    @State private var analyzing = false
+    @State private var analysisError: String?
+    @AppStorage("showBilingualTerms") private var bilingual = true
+
+    private var selectedIndex: Int? { workspace.blocks.firstIndex { $0.id == selectedID } }
+    private var analysisSource: String { selectedIndex.map { workspace.blocks[$0].source } ?? "" }
+
+    var body: some View {
+        Form {
+            Section("文档") {
+                TextField("标题", text: $workspace.title)
+                Picker("模式", selection: $workspace.mode) {
+                    Text("学习模式").tag(WorkspaceMode.learning)
+                    Text("专业模式").tag(WorkspaceMode.professional)
+                }
+                Picker("角度", selection: $workspace.settings.angleMode) {
+                    Text("弧度 / Radians").tag("radians")
+                    Text("角度 / Degrees").tag("degrees")
+                }
+                Stepper("有效数字：\(workspace.settings.precision)", value: $workspace.settings.precision, in: workspace.mode == .professional ? 1...256 : 1...15)
+                Text(workspace.mode == .professional && workspace.settings.precision > 15
+                     ? "标量高精度计算使用指定精度；不支持的运算会明确报告。绘图和数值算法使用二进制 64 位精度。"
+                     : "整数与分数使用精确运算；数值算法与超越函数使用二进制 64 位精度。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section("坐标范围") {
+                coordinateFields("x", minimum: $workspace.settings.xMin, maximum: $workspace.settings.xMax)
+                coordinateFields("y", minimum: $workspace.settings.yMin, maximum: $workspace.settings.yMax)
+                coordinateFields("z", minimum: $workspace.settings.zMin, maximum: $workspace.settings.zMax)
+                Toggle("显示网格", isOn: $workspace.settings.showGrid)
+            }
+            if let index = selectedIndex {
+                Section("样式") {
+                    ColorPicker("颜色", selection: colorBinding(index), supportsOpacity: false)
+                    Slider(value: $workspace.blocks[index].style.opacity, in: 0...1) { Text("不透明度") }
+                    Stepper("线宽：\(AxiomFormatting.number(workspace.blocks[index].style.lineWidth))", value: $workspace.blocks[index].style.lineWidth, in: 0.5...12, step: 0.5)
+                }
+                if [.expression, .plot2D].contains(workspace.blocks[index].kind), !analysisSource.isEmpty {
+                    Section("数学信息") {
+                        if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
+                        if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
+                        if let analysis {
+                            analysisInformation(analysis)
+                        }
+                    }
+                }
+            }
+            if let evaluation, !evaluation.variables.isEmpty {
+                Section("当前变量") {
+                    ForEach(evaluation.variables.keys.sorted(), id: \.self) { name in
+                        if let value = evaluation.variables[name] { LabeledContent(name, value: AxiomFormatting.number(value, digits: workspace.settings.precision)) }
+                    }
+                }
+            }
+            if workspace.mode == .learning {
+                Section(bilingual ? "术语 / Concepts" : "术语") {
+                    Text("定义域：表达式有意义的输入集合。")
+                    Text("零点：函数值为 0 的位置。")
+                    Text("驻点：可导函数的导数为 0 的候选点；不一定是极值。")
+                    Text("交点：两条关系同时成立的坐标。")
+                }
+                .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .formStyle(.grouped)
+        .task(id: workspace.revision) { await analyze() }
+        .task(id: selectedID) { await analyze() }
+    }
+
+    private func coordinateFields(_ axis: String, minimum: Binding<Double>, maximum: Binding<Double>) -> some View {
+        HStack {
+            Text(axis).font(.system(.body, design: .serif)).frame(width: 14)
+            TextField("下界", value: minimum, format: .number)
+            Text("…").foregroundStyle(.secondary)
+            TextField("上界", value: maximum, format: .number)
+        }
+    }
+
+    private func colorBinding(_ index: Int) -> Binding<Color> {
+        Binding(get: { Color(axiomHex: workspace.blocks[index].style.color) }, set: { value in
+            guard let rgb = NSColor(value).usingColorSpace(.deviceRGB) else { return }
+            workspace.blocks[index].style.color = String(format: "#%02X%02X%02X", Int(rgb.redComponent * 255), Int(rgb.greenComponent * 255), Int(rgb.blueComponent * 255))
+        })
+    }
+
+    @ViewBuilder private func analysisInformation(_ information: JSONValue) -> some View {
+        if let classification = information["classification"].stringValue {
+            LabeledContent("类型", value: ["function":"函数", "relation":"关系式", "constant":"常量"][classification] ?? classification)
+        }
+        if let conditions = information["domainConditions"].arrayValue, !conditions.isEmpty {
+            Text(bilingual ? "定义域条件 / Domain" : "定义域条件").font(.headline)
+            ForEach(Array(conditions.enumerated()), id: \.offset) { Text($0.element.stringValue ?? "").font(.caption).textSelection(.enabled) }
+        }
+        Text("条件与数值搜索不等同于完整的定义域证明。搜索范围使用文档的 x 范围。")
+            .font(.caption).foregroundStyle(.secondary)
+        if let derivative = information["derivative"].stringValue {
+            LabeledContent(bilingual ? "导数 / Derivative" : "导数") { Text(derivative).textSelection(.enabled) }
+        }
+        if let roots = information["zeros"]["roots"].arrayValue {
+            Text("零点").font(.headline)
+            Text(roots.isEmpty ? "搜索范围内未找到" : roots.compactMap(\.numberValue).map { AxiomFormatting.number($0) }.joined(separator: ", "))
+                .font(.caption).textSelection(.enabled)
+        }
+        if let roots = information["stationaryCandidates"]["roots"].arrayValue {
+            Text("驻点候选").font(.headline)
+            Text(roots.isEmpty ? "搜索范围内未找到" : roots.compactMap(\.numberValue).map { AxiomFormatting.number($0) }.joined(separator: ", "))
+                .font(.caption).textSelection(.enabled)
+        }
+        if let exclusions = information["excludedCandidates"].arrayValue, !exclusions.isEmpty {
+            Text("排除点候选：" + exclusions.compactMap(\.numberValue).map { AxiomFormatting.number($0) }.joined(separator: ", "))
+                .font(.caption).textSelection(.enabled)
+        }
+    }
+
+    private func analyze() async {
+        guard let index = selectedIndex, [.expression, .plot2D].contains(workspace.blocks[index].kind), !analysisSource.isEmpty else {
+            analysis = nil; analysisError = nil; return
+        }
+        do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
+        analyzing = true
+        let document = workspace, expression = analysisSource
+        let worker = Task.detached(priority: .utility) {
+            Result {
+                try AutomationService().execute(AutomationRequest(operation: "analyze", arguments: [
+                    "document": try .from(document), "expression": .string(expression),
+                    "lower": .number(document.settings.xMin), "upper": .number(document.settings.xMax)
+                ]))
+            }
+        }
+        let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+        guard !Task.isCancelled else { return }
+        switch result {
+        case .success(let value): analysis = value; analysisError = nil
+        case .failure(let error): analysis = nil; analysisError = error.localizedDescription
+        }
+        analyzing = false
+    }
+}
+#endif

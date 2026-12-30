@@ -1,0 +1,133 @@
+import Foundation
+import AxiomMath
+import AxiomNumerics
+import AxiomPlot
+import AxiomGeometry
+import AxiomDocument
+import AxiomVersion
+
+public struct AutomationRequest: Codable, Sendable {
+    public var operation: String
+    public var arguments: [String: JSONValue]
+    public init(operation: String, arguments: [String: JSONValue] = [:]) { self.operation = operation; self.arguments = arguments }
+}
+
+/// All external adapters call this dispatcher; no UI-only mathematics exists.
+public struct AutomationService: Sendable {
+    public let rootURL: URL?
+    private let modules: [String: any AlgorithmModule]
+    public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = []) {
+        self.rootURL = rootURL?.standardizedFileURL.resolvingSymlinksInPath()
+        self.modules = Dictionary(modules.map { ($0.descriptor.name, $0) }, uniquingKeysWith: { _, last in last })
+    }
+    public func execute(_ request: AutomationRequest) throws -> JSONValue {
+        let a = request.arguments
+        if let module = modules[request.operation] { return try module.execute(arguments: a) }
+        switch request.operation {
+        case "version": return try .from(ReleaseVersion.current)
+        case "capabilities":
+            return .object(["version": .string(ReleaseVersion.current.semver), "documentSchema": .number(1), "offline": .bool(true), "tools": try .from(ToolRegistry.tools), "arithmetic": .string("arbitrary-size exact rationals; IEEE 754 binary64 numerical algorithms; optional 1...256-place decimal elementary functions")])
+        case "evaluate":
+            let engine = try engine(a); let source = try a.string("expression")
+            if a["digits"] != nil {
+                let digits = try a.integer("digits", range: 1...256)
+                let bindings = a["decimalBindings"]?.objectValue ?? [:]
+                let decimals = try bindings.mapValues { item -> String in
+                    guard let value = item.stringValue else { throw AutomationError.invalidArgument("decimalBindings values must be decimal strings") }; return value
+                }
+                return try .from(engine.highPrecision(source, digits: digits, bindings: decimals))
+            }
+            let value = try engine.evaluate(source, variables: a.variables())
+            return .object(["value": try .from(value), "text": .string(value.description), "exact": .bool({ if case .exact = value { return true }; return false }())])
+        case "parse": return try .from(engine(a).parse(a.string("expression")))
+        case "simplify": return try symbolic(engine(a).simplify(a.string("expression")))
+        case "expand": return try symbolic(engine(a).expand(a.string("expression")))
+        case "factor": return try symbolic(engine(a).factor(a.string("expression"), variable: a.string("variable", default: "x")))
+        case "differentiate":
+            return try symbolic(engine(a).derivative(a.string("expression"), variable: a.string("variable", default: "x")))
+        case "integrate":
+            let e = try engine(a), expression = try a.string("expression"), variable = try a.string("variable", default: "x")
+            if a["lower"] != nil || a["upper"] != nil {
+                return try .from(e.integrateNumerically(expression, variable: variable, lower: a.number("lower"), upper: a.number("upper"), tolerance: a.number("tolerance", default: 1e-9)))
+            }
+            var result = try symbolic(e.integrateSymbolically(expression, variable: variable)).objectValue ?? [:]
+            result["integrationConstant"] = .string("C"); return .object(result)
+        case "solve":
+            return try .from(engine(a).solve(a.string("expression"), variable: a.string("variable", default: "x"), interval: interval(a)))
+        case "limit":
+            return try .from(engine(a).limit(a.string("expression"), variable: a.string("variable", default: "x"), approaching: a.number("point")))
+        case "series":
+            return try symbolic(engine(a).series(a.string("expression"), variable: a.string("variable", default: "x"), about: a.number("point", default: 0), order: a.integer("order", default: 5, range: 0...20)))
+        case "ode":
+            return try .from(engine(a).solveODE(a.string("expression"), initialX: a.number("x0", default: 0), initialY: a.number("y0"), endX: a.number("upper"), steps: a.integer("steps", default: 1000, range: 1...100_000)))
+        case "analyze": return try analyze(a)
+        case "matrix": return try matrixOperation(a)
+        case "statistics": return try statisticsOperation(a)
+        case "distribution": return try distributionOperation(a)
+        case "regression": return try regressionOperation(a)
+        case "plot2d": return try plot2DOperation(a)
+        case "plot3d": return try plot3DOperation(a)
+        case "geometry": return try geometryOperation(a)
+        case "convert": return try UnitConversions.convert(a)
+        case "document.create", "document.open", "document.save", "document.edit", "document.evaluate", "document.search", "document.list", "document.action": return try documentOperation(request)
+        case "import": return try importOperation(a)
+        case "export": return try exportOperation(a)
+        case "natural": return try execute(NaturalLanguageInterpreter.interpret(a.string("text")))
+        case "batch":
+            guard let operations = a["requests"]?.arrayValue else { throw AutomationError.invalidArgument("requests must be an array") }
+            guard operations.count <= 1000 else { throw AutomationError.invalidArgument("A batch may contain at most 1000 requests") }
+            let results = try operations.map { operation -> JSONValue in
+                let item = try operation.decode(AutomationRequest.self)
+                guard item.operation != "batch" else { throw AutomationError.invalidArgument("Nested batches are not supported") }
+                do { return .object(["ok": .bool(true), "result": try execute(item)]) }
+                catch { return .object(["ok": .bool(false), "error": Self.errorValue(error)]) }
+            }
+            return .object(["results": .array(results), "atomic": .bool(false)])
+        default: throw AutomationError.unknownOperation(request.operation)
+        }
+    }
+    func engine(_ args: [String: JSONValue]) throws -> MathEngine {
+        var engine: MathEngine
+        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated()).0 }
+        else {
+            let angle = try args.string("angleMode", default: "radians")
+            guard ["radians", "degrees"].contains(angle) else { throw AutomationError.invalidArgument("angleMode must be radians or degrees") }
+            engine = MathEngine(angleMode: angle == "degrees" ? .degrees : .radians)
+            NumericalFunctionBridge.install(into: &engine)
+        }
+        for (key, value) in try args.variables() { engine.constants[key] = .real(value) }
+        if let functions = args["functions"]?.arrayValue {
+            for item in functions {
+                let function = try item.decode(FunctionPluginManifest.Function.self)
+                try engine.define(name: function.name, parameters: function.parameters, expression: function.expression)
+            }
+        }
+        if let plugins = args["plugins"]?.arrayValue {
+            for item in plugins { try item.decode(FunctionPluginManifest.self).install(into: &engine) }
+        }
+        return engine
+    }
+    func interval(_ a: [String: JSONValue], defaultLower: Double = -100, defaultUpper: Double = 100) throws -> ClosedRange<Double> {
+        let lower = try a.number("lower", default: defaultLower), upper = try a.number("upper", default: defaultUpper)
+        guard lower < upper else { throw AutomationError.invalidArgument("lower must be less than upper") }
+        return lower...upper
+    }
+    func symbolic(_ expression: MathExpression) throws -> JSONValue { .object(["expression": .string(expression.description), "ast": try .from(expression)]) }
+    func resolvedURL(_ path: String) throws -> URL {
+        let url = URL(fileURLWithPath: path, relativeTo: rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)).standardizedFileURL.resolvingSymlinksInPath()
+        if let rootURL {
+            let base = rootURL.path
+            guard url.path == base || url.path.hasPrefix(base == "/" ? "/" : base + "/") else { throw AutomationError.pathOutsideRoot(path) }
+        }
+        return url
+    }
+    public static func errorValue(_ error: Error) -> JSONValue {
+        if let e = error as? MathError {
+            var value: [String: JSONValue] = ["code": .string(e.code), "message": .string(e.localizedDescription)]
+            if let span = e.sourceSpan { value["sourceRange"] = .object(["start": .number(Double(span.start)), "end": .number(Double(span.end)), "unit": .string("utf8")]) }
+            return .object(value)
+        }
+        return .object(["code": .string("operation_error"), "message": .string(String(describing: error))])
+    }
+}
+

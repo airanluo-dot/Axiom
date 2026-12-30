@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "3C48798D-AF7F-4166-A6C6-74D17A18B0E5",
+  "title": "Pre-Calculus · Functions and domains",
+  "revision": "D49B345F-8B6E-4638-92D8-3341D68DDE90",
+  "mode": "learning",
+  "variables": {},
+  "settings": {
+    "angleMode": "radians",
+    "precision": 15,
+    "xMin": -8,
+    "xMax": 8,
+    "yMin": -5,
+    "yMax": 12,
+    "zMin": -5,
+    "zMax": 5,
+    "showGrid": true
+  },
+  "blocks": [
+    {
+      "id": "A37137C8-070C-5697-A74A-F87EA2F8E4B1",
+      "kind": "note",
+      "title": "Read me",
+      "source": "Compare a rational expression with its cancelled form. The original domain still excludes x=2.",
+      "enabled": true,
+      "style": {
+        "color": "#0A84FF",
+        "lineWidth": 2,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "91EB8809-0E68-5992-B041-45C5E027575A",
+      "kind": "expression",
+      "title": "Exact arithmetic",
+      "source": "1/3+1/6",
+      "enabled": true,
+      "style": {
+        "color": "#0A84FF",
+        "lineWidth": 2,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "67528487-7B2D-5A52-A38D-DABFC4BF737B",
+      "kind": "plot2D",
+      "title": "A removable discontinuity",
+      "source": "(x^2-4)/(x-2)",
+      "enabled": true,
+      "style": {
+        "color": "#0A84FF",
+        "lineWidth": 2,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "AB8CF721-71E7-5309-AE89-A3A3B2B72B07",
+      "kind": "plot2D",
+      "title": "A pole",
+      "source": "1/x",
+      "enabled": true,
+      "style": {
+        "color": "#0A84FF",
+        "lineWidth": 2,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "8FA0C311-C858-52BB-A7FE-87CE79664161",
+      "kind": "plot3D",
+      "title": "Saddle surface",
+      "source": "z=x^2-y^2",
+      "enabled": true,
+      "style": {
+        "color": "#0A84FF",
+        "lineWidth": 2,
+        "opacity": 1
+      }
+    }
+  ]
+}

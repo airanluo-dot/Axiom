@@ -1,0 +1,67 @@
+import Foundation
+
+public struct ToolDescriptor: Codable, Sendable {
+    public var name: String
+    public var title: String
+    public var description: String
+    public var inputSchema: JSONValue
+    public var annotations: JSONValue
+    public init(name: String, title: String, description: String, inputSchema: JSONValue, annotations: JSONValue = .object([:])) {
+        self.name = name; self.title = title; self.description = description; self.inputSchema = inputSchema; self.annotations = annotations
+    }
+}
+
+public enum ToolRegistry {
+    static let string: JSONValue = .object(["type": .string("string")])
+    static let number: JSONValue = .object(["type": .string("number")])
+    static let boolean: JSONValue = .object(["type": .string("boolean")])
+    static let object: JSONValue = .object(["type": .string("object")])
+    static let numbers: JSONValue = .object(["type": .string("array"), "items": number])
+    static let strings: JSONValue = .object(["type": .string("array"), "items": string])
+    static let matrix: JSONValue = .object(["type": .string("array"), "items": numbers])
+    static func enumeration(_ values: [String]) -> JSONValue { .object(["type": .string("string"), "enum": .array(values.map(JSONValue.string))]) }
+    static func schema(_ properties: [String: JSONValue], required: [String] = []) -> JSONValue {
+        .object(["type": .string("object"), "properties": .object(properties), "required": .array(required.map(JSONValue.string)), "additionalProperties": .bool(false)])
+    }
+    static let common: [String: JSONValue] = ["expression": string, "variable": string, "variables": .object(["type": .string("object"), "additionalProperties": number]), "angleMode": enumeration(["radians", "degrees"]), "document": object, "functions": .object(["type": .string("array"), "items": object]), "plugins": .object(["type": .string("array"), "items": object])]
+    static func tool(_ name: String, _ description: String, properties: [String: JSONValue] = [:], required: [String] = [], math: Bool = false, writes: Bool = false) -> ToolDescriptor {
+        var p = math ? common : [:]; p.merge(properties) { _, new in new }
+        return .init(name: name, title: "Axiom · " + name, description: description, inputSchema: schema(p, required: required), annotations: .object(["readOnlyHint": .bool(!writes), "destructiveHint": .bool(writes), "idempotentHint": .bool(!writes), "openWorldHint": .bool(false)]))
+    }
+    public static let tools: [ToolDescriptor] = [
+        tool("version", "Read the single-source Axiom release and build metadata."),
+        tool("capabilities", "List real operations, input schemas and precision semantics."),
+        tool("evaluate", "Evaluate exact rational/complex functions, or supply digits=1...256 for actual arbitrary-decimal scalar computation. Returns typed values or a high-precision decimal result.", properties: ["digits": number, "decimalBindings": object], required: ["expression"], math: true),
+        tool("parse", "Parse supported Unicode/LaTeX to a serializable expression AST with errors located in the source.", required: ["expression"], math: true),
+        tool("simplify", "Simplify using implemented algebraic rules, preserving undefined subexpressions.", required: ["expression"], math: true),
+        tool("expand", "Distribute products and bounded nonnegative integer powers.", required: ["expression"], math: true),
+        tool("factor", "Factor supported univariate polynomials using exact arithmetic; unsupported forms produce a diagnostic.", required: ["expression"], math: true),
+        tool("differentiate", "Symbolically differentiate supported elementary expressions.", required: ["expression"], math: true),
+        tool("integrate", "Find a supported antiderivative or use adaptive numerical integration when lower/upper are supplied.", properties: ["lower": number, "upper": number, "tolerance": number], required: ["expression"], math: true),
+        tool("solve", "Solve supported polynomial equations exactly or find validated numerical candidates within a finite interval. An undetermined result is not proof of no solutions.", properties: ["lower": number, "upper": number], required: ["expression"], math: true),
+        tool("limit", "Estimate a finite two-sided limit; numerical convergence is not a proof.", properties: ["point": number], required: ["expression", "point"], math: true),
+        tool("series", "Build a finite Taylor polynomial from symbolic derivatives.", properties: ["point": number, "order": number], required: ["expression"], math: true),
+        tool("ode", "Solve a scalar initial-value ODE dy/dx=f(x,y) with RK4.", properties: ["x0": number, "y0": number, "upper": number, "steps": number], required: ["expression", "y0", "upper"], math: true),
+        tool("analyze", "Return structural domain conditions, interval root and stationary candidates, and diagnostics without claiming completeness.", properties: ["lower": number, "upper": number], required: ["expression"], math: true),
+        tool("matrix", "Real matrix arithmetic, row reduction, solution classification, QR least squares, nullspace and complex eigenpairs/SVD.", properties: ["op": enumeration(["identity", "determinant", "det", "inverse", "transpose", "rref", "solve", "nullspace", "eigen", "eigenSymmetric", "svd", "pseudoinverse", "leastSquares", "add", "subtract", "multiply", "scale", "power", "trace"]), "values": matrix, "other": matrix, "rhs": numbers, "scalar": number, "exponent": number, "size": number, "tolerance": number]),
+        tool("statistics", "Descriptive statistics, plots, regressions-independent inference, Wilson intervals and chi-square tests. See API documentation for statistical assumptions.", properties: ["op": string, "data": numbers, "x": numbers, "y": numbers, "values": matrix, "expected": numbers, "sample": boolean, "probability": number, "bins": number, "null": number, "sigma": number, "sigmaX": number, "sigmaY": number, "confidence": number, "alternative": enumeration(["twoSided", "less", "greater"]), "equalVariances": boolean, "successes": number, "trials": number, "successesX": number, "trialsX": number, "successesY": number, "trialsY": number, "estimatedParameters": number]),
+        tool("distribution", "Evaluate probability density/mass, CDF, quantile, interval probability or deterministic seeded samples.", properties: ["name": enumeration(["normal", "t", "chiSquare", "uniform", "binomial", "poisson", "geometric", "exponential", "gamma", "beta", "f", "discrete"]), "op": enumeration(["pdf", "pmf", "cdf", "quantile", "inversecdf", "probability", "sample", "summary"]), "x": number, "p": number, "mean": number, "sd": number, "df": number, "shift": number, "scale": number, "df1": number, "df2": number, "minimum": number, "maximum": number, "trials": number, "probability": number, "rate": number, "shape": number, "alpha": number, "beta": number, "values": numbers, "weights": numbers, "lower": number, "upper": number, "seed": number, "count": number], required: ["name"]),
+        tool("regression", "Fit linear/polynomial models using QR, or a custom model using local Levenberg-Marquardt. Custom convergence is local.", properties: ["op": enumeration(["linear", "polynomial", "custom"]), "x": numbers, "y": numbers, "degree": number, "parameters": strings, "initial": numbers], required: ["x", "y"], math: true),
+        tool("plot2d", "Sample shared explicit, polar, parametric, implicit or inequality algorithms. Segments preserve detected discontinuities.", properties: ["bounds": object, "samples": number, "resolution": number], required: ["expression"], math: true),
+        tool("plot3d", "Build actual 3D mesh, curve, spatial region, tangent plane, cross-section or surface of revolution.", properties: ["kind": enumeration(["surface", "implicit", "parametric", "curve", "region", "tangent", "section", "revolution"]), "bounds": object, "samples": number, "resolution": number, "lower": number, "upper": number, "x": number, "y": number, "z": number, "axis": enumeration(["x", "y", "z"]), "value": number], required: ["expression"], math: true),
+        tool("geometry", "Evaluate dynamic construction dependencies, move/append nodes or solve geometric constraints with residuals.", properties: ["geometry": object, "op": enumeration(["evaluate", "constraints", "residuals", "move", "append"]), "node": object, "id": string, "x": number, "y": number, "iterations": number, "tolerance": number], required: ["geometry"]),
+        tool("convert", "Convert dimensionally compatible named units, including affine temperature units.", properties: ["value": number, "from": string, "to": string], required: ["value", "from", "to"]),
+        tool("document.create", "Create a versioned, editable JSON math document; optionally save a new file without overwriting.", properties: ["title": string, "path": string, "blocks": .object(["type": .string("array"), "items": object])], writes: true),
+        tool("document.open", "Read and validate an Axiom document.", properties: ["path": string], required: ["path"]),
+        tool("document.save", "Atomically save a document, requiring expectedRevision to replace an existing file.", properties: ["path": string, "document": object, "expectedRevision": string], required: ["path", "document"], writes: true),
+        tool("document.edit", "Append/replace/remove/reorder blocks, rename, change settings or set variables using the shared document model.", properties: ["path": string, "document": object, "expectedRevision": string, "action": enumeration(["append", "replace", "remove", "move", "rename", "setVariable", "settings"]), "block": object, "id": string, "from": number, "to": number, "title": string, "name": string, "value": number, "settings": object], required: ["action"], writes: true),
+        tool("document.action", "Perform simultaneous variable updates such as a -> a+1; b -> 2*a using the current workspace.", properties: ["path": string, "document": object, "expression": string, "expectedRevision": string], required: ["expression"], writes: true),
+        tool("document.evaluate", "Recalculate the shared variable/function dependency graph and expressions.", properties: ["path": string, "document": object]),
+        tool("document.search", "Search notes, expression source and table contents.", properties: ["path": string, "document": object, "query": string], required: ["query"]),
+        tool("document.list", "List Axiom files under the requested directory.", properties: ["path": string]),
+        tool("import", "Import editable JSON/Markdown/LaTeX/MathML/CSV/TSV, or embed image/PDF assets as rendered material. Does not imply OCR of arbitrary files.", properties: ["path": string, "text": string, "format": string, "title": string, "destination": string]),
+        tool("export", "Export editable or presentation formats; PNG/PDF/SVG are rendered results. Existing destinations require overwrite=true.", properties: ["path": string, "document": object, "destination": string, "format": string, "overwrite": boolean, "expression": string, "bounds": object], required: ["destination", "format"], writes: true),
+        tool("natural", "Interpret documented Chinese/English offline command phrases, then execute with verified math.", properties: ["text": string], required: ["text"]),
+        tool("batch", "Run up to 1000 requests in order and return independent successes/errors. Batch is not a filesystem transaction.", properties: ["requests": .object(["type": .string("array"), "maxItems": .number(1000), "items": object])], required: ["requests"], writes: true)
+    ]
+}

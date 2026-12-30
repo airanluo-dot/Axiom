@@ -1,0 +1,17 @@
+# Changelog
+
+## Axiom 0.1.0 Beta 1 — UNRELEASED
+
+Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
+
+- Introduced modular native mathematical, numerical, plotting, geometry,
+  document and Agent source implementations from the initial repository README.
+- Added a native macOS document workspace and shared CLI/MCP/App Intents adapters.
+- Established one version source, numeric SemVer update selection, native build
+  and distribution scripts, open schemas, requirement coverage and release gates.
+- Added focused mathematical and interoperability test sources. Actual test and
+  physical acceptance outcomes belong to the evidence records, not this draft.
+
+This is a development record. Full requirement coverage and Mac acceptance remain
+mandatory for this same first Beta. Later Beta notes compare with the previous
+Beta, and Stable notes with the previous Stable.

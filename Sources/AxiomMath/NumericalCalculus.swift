@@ -1,0 +1,310 @@
+import Foundation
+
+public struct NumericalResult: Codable, Sendable, Equatable {
+    public var value: Double
+    public var estimatedError: Double?
+    public var evaluations: Int
+    public var method: String
+    public var converged: Bool
+    public init(value: Double, estimatedError: Double?, evaluations: Int, method: String, converged: Bool = true) {
+        self.value = value; self.estimatedError = estimatedError; self.evaluations = evaluations; self.method = method; self.converged = converged
+    }
+}
+
+public struct EquationSolution: Codable, Sendable, Equatable {
+    public enum Status: String, Codable, Sendable { case finite, none, identity, undetermined }
+    public var status: Status
+    public var roots: [Double]
+    public var exactRoots: [String]
+    public var excludedPoints: [Double]
+    public var method: String
+    public var notes: [String]
+    /// True only when the implemented algebraic method establishes all real solutions in the requested interval.
+    public var isComplete: Bool
+    public init(status: Status, roots: [Double], exactRoots: [String] = [], excludedPoints: [Double] = [], method: String, notes: [String] = [], isComplete: Bool = false) {
+        self.status = status; self.roots = roots; self.exactRoots = exactRoots; self.excludedPoints = excludedPoints; self.method = method; self.notes = notes; self.isComplete = isComplete
+    }
+}
+
+public struct ODEPoint: Codable, Sendable, Equatable {
+    public var x: Double
+    public var y: Double
+    public init(x: Double, y: Double) { self.x = x; self.y = y }
+}
+
+extension MathEngine {
+    /// Adaptive Simpson quadrature over a finite interval. The reported error is
+    /// an estimator, not a proof; discontinuities and nonconvergence are surfaced.
+    /// Numerical reference: https://dlmf.nist.gov/3.5
+    public func integrateNumerically(_ source: String, variable: String = "x", lower: Double, upper: Double, tolerance: Double = 1e-9) throws -> NumericalResult {
+        try integrateNumerically(parse(source), variable: variable, lower: lower, upper: upper, tolerance: tolerance)
+    }
+    public func integrateNumerically(_ expression: MathExpression, variable: String = "x", lower: Double, upper: Double, tolerance: Double = 1e-9) throws -> NumericalResult {
+        guard lower.isFinite, upper.isFinite, (upper - lower).isFinite, tolerance.isFinite, tolerance > 0 else { throw MathError.domain("Integration needs finite bounds and positive tolerance") }
+        if lower == upper { return NumericalResult(value: 0, estimatedError: 0, evaluations: 0, method: "adaptive Simpson") }
+        let a = min(lower, upper), b = max(lower, upper), sign = lower < upper ? 1.0 : -1.0
+        var count = 0
+        func f(_ x: Double) throws -> Double {
+            count += 1; guard count <= 500_000 else { throw MathError.nonConvergence("Quadrature exceeded 500000 evaluations") }
+            return try evaluateReal(expression, variables: [variable: x])
+        }
+        func recurse(_ a: Double, _ b: Double, _ fa: Double, _ fm: Double, _ fb: Double, _ estimate: Double, _ budget: Double, _ depth: Int) throws -> (Double, Double) {
+            let middle = a + (b - a) / 2
+            let lm = a + (middle - a) / 2, rm = middle + (b - middle) / 2
+            guard lm != a && rm != b else { throw MathError.nonConvergence("Quadrature reached binary64 resolution before tolerance") }
+            let fl = try f(lm), fr = try f(rm)
+            let left = (middle - a) / 6 * (fa + 4 * fl + fm)
+            let right = (b - middle) / 6 * (fm + 4 * fr + fb)
+            let error = abs(left + right - estimate) / 15
+            if error <= budget { return (left + right + (left + right - estimate) / 15, error) }
+            guard depth > 0 else { throw MathError.nonConvergence("Adaptive quadrature did not converge; split the interval at known discontinuities") }
+            let l = try recurse(a, middle, fa, fl, fm, left, budget / 2, depth - 1)
+            let r = try recurse(middle, b, fm, fr, fb, right, budget / 2, depth - 1)
+            return (l.0 + r.0, l.1 + r.1)
+        }
+        var result = 0.0, error = 0.0
+        // Independent initial panels reduce accidental agreement of a single sampling pattern.
+        for panel in 0..<16 {
+            let left = a + (b - a) * Double(panel) / 16, right = a + (b - a) * Double(panel + 1) / 16
+            let middle = left + (right - left) / 2
+            let fa = try f(left), fm = try f(middle), fb = try f(right)
+            let initial = (right - left) / 6 * (fa + 4 * fm + fb)
+            let part = try recurse(left, right, fa, fm, fb, initial, tolerance / 16, 22)
+            result += part.0; error += part.1
+        }
+        guard result.isFinite else { throw MathError.nonConvergence("Quadrature result is not finite") }
+        return NumericalResult(value: sign * result, estimatedError: error, evaluations: count, method: "adaptive Simpson, 16 initial panels")
+    }
+
+    public enum LimitSide: String, Codable, Sendable { case left, right, both }
+    /// Finite numerical limit estimate. It refuses divergent or unresolved limits.
+    public func limit(_ source: String, variable: String = "x", approaching point: Double, side: LimitSide = .both, tolerance: Double = 1e-8) throws -> NumericalResult {
+        let expression = try parse(source)
+        guard !point.isNaN, tolerance > 0, tolerance.isFinite else { throw MathError.domain("A valid limit point and positive tolerance are required") }
+        var evaluations = 0
+        func oneSide(_ direction: Double) throws -> (Double, Double) {
+            var previous: Double?, previousExtrapolation: Double?, stable = 0
+            var lastError = Double.infinity
+            for exponent in 4...40 {
+                let h = pow(2, -Double(exponent)) * max(1, abs(point.isFinite ? point : 1))
+                let x = point.isFinite ? point + direction * h : (point > 0 ? 1 : -1) * pow(2, Double(exponent))
+                if point.isFinite && x == point { break }
+                evaluations += 1
+                let value = try evaluateReal(expression, variables: [variable: x])
+                if let previous {
+                    let extrapolated = 2 * value - previous
+                    if let prior = previousExtrapolation {
+                        lastError = abs(extrapolated - prior)
+                        if lastError <= tolerance * max(1, abs(extrapolated)), abs(value - previous) <= sqrt(tolerance) * max(1, abs(value)) { stable += 1 } else { stable = 0 }
+                        if stable >= 3 { return (extrapolated, lastError) }
+                    }
+                    previousExtrapolation = extrapolated
+                }
+                previous = value
+            }
+            throw MathError.nonConvergence("The requested limit is divergent, oscillatory, or unresolved at this tolerance")
+        }
+        if !point.isFinite || side != .both {
+            let result = try oneSide(side == .left ? -1 : 1)
+            return NumericalResult(value: result.0, estimatedError: result.1, evaluations: evaluations, method: "one-sided Richardson limit estimate")
+        }
+        let left = try oneSide(-1), right = try oneSide(1)
+        let discrepancy = abs(left.0 - right.0)
+        guard discrepancy <= tolerance * max(1, abs(left.0), abs(right.0)) else { throw MathError.domain("The left and right limits disagree") }
+        return NumericalResult(value: (left.0 + right.0) / 2, estimatedError: max(left.1, right.1, discrepancy / 2), evaluations: evaluations, method: "two-sided Richardson limit estimate")
+    }
+
+    public func series(_ source: String, variable: String = "x", about point: Double = 0, order: Int = 6) throws -> MathExpression {
+        guard point.isFinite, (0...20).contains(order) else { throw MathError.domain("Taylor expansion requires a finite center and order in 0...20") }
+        var current = try parse(source); let center = try Rational(decimal: String(point))
+        var factorial = BigInteger.one, terms: [MathExpression] = []
+        for degree in 0...order {
+            if degree > 0 { current = try derivative(current, variable: variable); factorial = factorial * BigInteger(Int64(degree)) }
+            let value = try evaluate(current, bindings: [variable: .exact(center)])
+            let coefficientValue = try arithmetic("/", value, .exact(Rational(factorial)))
+            let coefficient: MathExpression
+            switch coefficientValue {
+            case .exact(let rational): coefficient = .number(rational)
+            case .real(let number): coefficient = .real(number)
+            default: throw MathError.unsupported("Taylor coefficients must be real")
+            }
+            if degree == 0 { terms.append(coefficient) }
+            else { terms.append(.binary("*", coefficient, .binary("^", .binary("-", .symbol(variable), .number(center)), .number(Rational(Int64(degree)))))) }
+        }
+        return try simplify(terms.dropFirst().reduce(terms[0]) { .binary("+", $0, $1) })
+    }
+
+    /// Fixed-step fourth-order Runge–Kutta for y' = f(x,y). No error bound is claimed.
+    public func solveODE(_ source: String, initialX: Double, initialY: Double, endX: Double, steps: Int = 1000) throws -> [ODEPoint] {
+        guard initialX.isFinite, initialY.isFinite, endX.isFinite, (1...100_000).contains(steps) else { throw MathError.domain("ODE needs finite initial data and steps in 1...100000") }
+        let expression = try parse(source), h = (endX - initialX) / Double(steps)
+        guard h.isFinite else { throw MathError.domain("ODE interval overflows binary64") }
+        func f(_ x: Double, _ y: Double) throws -> Double { try evaluateReal(expression, variables: ["x": x, "t": x, "y": y]) }
+        var x = initialX, y = initialY, result = [ODEPoint(x: initialX, y: initialY)]
+        for index in 0..<steps {
+            let k1 = try f(x, y), k2 = try f(x + h / 2, y + h * k1 / 2)
+            let k3 = try f(x + h / 2, y + h * k2 / 2), k4 = try f(x + h, y + h * k3)
+            y += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); x = initialX + Double(index + 1) * h
+            guard y.isFinite else { throw MathError.nonConvergence("ODE solution became nonfinite") }
+            result.append(ODEPoint(x: x, y: y))
+        }
+        return result
+    }
+
+    /// Real equation solving with validation against the original unsimplified equation.
+    /// Numerical root finding reference: https://dlmf.nist.gov/3.8
+    public func solve(_ equation: String, variable: String = "x", interval: ClosedRange<Double> = -100...100, tolerance: Double = 1e-9) throws -> EquationSolution {
+        guard interval.lowerBound.isFinite, interval.upperBound.isFinite, interval.lowerBound < interval.upperBound, (interval.upperBound - interval.lowerBound).isFinite, tolerance > 0, tolerance.isFinite else { throw MathError.domain("Solving requires a finite increasing interval and positive tolerance") }
+        let parsed = try parse(equation)
+        let lhs: MathExpression, rhs: MathExpression
+        if case .binary("=", let a, let b) = parsed { lhs = a; rhs = b } else { lhs = parsed; rhs = .number(0) }
+        let residual = MathExpression.binary("-", lhs, rhs)
+        func scale(_ expression: MathExpression, root: Double) -> Double {
+            switch expression {
+            case .binary(let op, let a, let b) where op == "+" || op == "-":
+                let sum = scale(a, root: root) + scale(b, root: root)
+                return sum.isFinite ? sum : .greatestFiniteMagnitude
+            case .unary(_, let value): return scale(value, root: root)
+            default: return abs((try? evaluateReal(expression, variables: [variable: root])) ?? 0)
+            }
+        }
+        func valid(_ root: Double) -> Bool {
+            guard interval.contains(root), let a = try? evaluateReal(lhs, variables: [variable: root]), let b = try? evaluateReal(rhs, variables: [variable: root]) else { return false }
+            let normalization = max(1, scale(lhs, root: root), scale(rhs, root: root))
+            return abs(a - b) / normalization <= tolerance * 10
+        }
+        var excluded = try excludedRoots(lhs, variable: variable, interval: interval, tolerance: tolerance) + excludedRoots(rhs, variable: variable, interval: interval, tolerance: tolerance)
+        excluded = uniqueRoots(excluded, tolerance: tolerance)
+        if let form = try rationalPolynomial(residual, variable: variable) {
+            if form.denominator.isZero { return EquationSolution(status: .none, roots: [], excludedPoints: excluded, method: "exact rational polynomial", notes: ["The equation is undefined for every value of the variable."], isComplete: true) }
+            excluded = uniqueRoots(excluded + (try polynomialRoots(form.denominator, interval: interval, tolerance: tolerance)), tolerance: tolerance)
+            if form.numerator.isZero {
+                return EquationSolution(status: .identity, roots: [], excludedPoints: excluded, method: "exact rational polynomial identity", notes: ["Every value in the requested interval where the original equation is defined is a solution.", "Excluded points are retained from the original denominators."], isComplete: true)
+            }
+            let roots = try polynomialRoots(form.numerator, interval: interval, tolerance: tolerance).filter(valid)
+            var exact: [String] = []
+            if form.numerator.degree == 1 {
+                let root = try (-form.numerator.coefficients[0]).divided(by: form.numerator.coefficients[1])
+                if valid(root.doubleValue) { exact.append(root.description) }
+            } else if form.numerator.degree == 2 {
+                let a = form.numerator.coefficients[2], b = form.numerator.coefficients[1], c = form.numerator.coefficients[0], discriminant = b * b - Rational(4) * a * c
+                if discriminant >= 0 {
+                    for sign in [-1.0, 1.0] {
+                        let root = (-b.doubleValue + sign * sqrt(discriminant.doubleValue)) / (2 * a.doubleValue)
+                        if valid(root) { exact.append("(-\(b.description) \(sign < 0 ? "-" : "+") sqrt(\(discriminant.description)))/(2*(\(a.description)))") }
+                    }
+                    exact = Array(Set(exact)).sorted()
+                }
+            }
+            return EquationSolution(status: roots.isEmpty ? (form.numerator.degree <= 2 ? .none : .undetermined) : .finite, roots: roots, exactRoots: exact, excludedPoints: excluded, method: "rational polynomial isolation with original-domain validation", notes: ["Real solutions within [\(interval.lowerBound), \(interval.upperBound)].", "Higher-degree roots are numerical approximations."], isComplete: form.numerator.degree <= 2)
+        }
+        func f(_ x: Double) -> Double? { try? evaluateReal(residual, variables: [variable: x]) }
+        let count = 2048, width = interval.upperBound - interval.lowerBound
+        var roots: [Double] = [], previous: (Double, Double)?, beforePrevious: (Double, Double)?
+        for index in 0...count {
+            let x = interval.lowerBound + width * Double(index) / Double(count)
+            guard let y = f(x), y.isFinite else { previous = nil; beforePrevious = nil; continue }
+            if y == 0 && valid(x) { roots.append(x) }
+            if let previous {
+                if previous.1.sign != y.sign, let root = bisect(lower: previous.0, upper: x, tolerance: tolerance, function: f), valid(root) { roots.append(root) }
+                if let beforePrevious, abs(previous.1) < abs(beforePrevious.1), abs(previous.1) < abs(y), let root = newton(initial: previous.0, interval: interval, tolerance: tolerance, function: f), valid(root) { roots.append(root) }
+            }
+            beforePrevious = previous; previous = (x, y)
+        }
+        roots = uniqueRoots(roots.filter(valid), tolerance: tolerance)
+        return EquationSolution(status: roots.isEmpty ? .undetermined : .finite, roots: roots, excludedPoints: excluded, method: "sampled brackets and safeguarded Newton with original-domain validation", notes: ["The search is limited to the requested interval; completeness is not established.", roots.isEmpty ? "No root was confirmed. This does not prove that no solution exists." : "Every returned root was checked in the original equation."], isComplete: false)
+    }
+
+    private func excludedRoots(_ expression: MathExpression, variable: String, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
+        switch expression {
+        case .binary(let operation, let a, let b):
+            var roots = try excludedRoots(a, variable: variable, interval: interval, tolerance: tolerance) + excludedRoots(b, variable: variable, interval: interval, tolerance: tolerance)
+            let denominator: MathExpression?
+            if operation == "/" { denominator = b }
+            else if operation == "^", case .number(let power) = b, power <= 0 { denominator = a }
+            else { denominator = nil }
+            if let denominator, let form = try rationalPolynomial(denominator, variable: variable) { roots += try polynomialRoots(form.numerator, interval: interval, tolerance: tolerance) }
+            return roots
+        case .unary(_, let value): return try excludedRoots(value, variable: variable, interval: interval, tolerance: tolerance)
+        case .call(_, let arguments), .list(let arguments): return try arguments.flatMap { try excludedRoots($0, variable: variable, interval: interval, tolerance: tolerance) }
+        default: return []
+        }
+    }
+    private func polynomialRoots(_ polynomial: Polynomial, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
+        if polynomial.degree == 0 { return [] }
+        let coefficients = polynomial.coefficients.map(\.doubleValue)
+        guard coefficients.allSatisfy(\.isFinite), coefficients.last != 0 else { throw MathError.resourceLimit("Polynomial coefficients cannot be represented reliably in binary64") }
+        if polynomial.degree == 1 {
+            let root = -coefficients[0] / coefficients[1]
+            return root.isFinite && interval.contains(root) ? [root] : []
+        }
+        if polynomial.degree == 2 {
+            let a = polynomial.coefficients[2], b = polynomial.coefficients[1], c = polynomial.coefficients[0]
+            let discriminant = b * b - Rational(4) * a * c
+            if discriminant < 0 { return [] }
+            if discriminant.isZero { let root = -b.doubleValue / (2 * a.doubleValue); return interval.contains(root) ? [root] : [] }
+            let radical = sqrt(discriminant.doubleValue)
+            guard radical.isFinite else { throw MathError.resourceLimit("Quadratic discriminant exceeds binary64 range") }
+            let q = -0.5 * (b.doubleValue + (b.numerator.isNegative ? -radical : radical))
+            // A positive exact discriminant establishes two distinct roots even
+            // when their separation is below an absolute numerical tolerance.
+            return [q / a.doubleValue, c.doubleValue / q].filter { $0.isFinite && interval.contains($0) }.sorted()
+        }
+        let repeated = try Polynomial.gcd(polynomial, polynomial.derivative)
+        if repeated.degree > 0 {
+            let quotient = try polynomial.divided(by: repeated).quotient
+            return uniqueRoots(try polynomialRoots(quotient, interval: interval, tolerance: tolerance) + polynomialRoots(repeated, interval: interval, tolerance: tolerance), tolerance: tolerance)
+        }
+        let critical = try polynomialRoots(polynomial.derivative, interval: interval, tolerance: tolerance)
+        let bounds = [interval.lowerBound] + critical + [interval.upperBound]
+        func f(_ x: Double) -> Double? { let value = polynomial.value(at: x); return value.isFinite ? value : nil }
+        var roots: [Double] = []
+        for x in bounds {
+            let exactX = try Rational(decimal: String(x))
+            if polynomial.value(at: exactX).isZero { roots.append(x) }
+        }
+        for index in 0..<(bounds.count - 1) {
+            if let a = f(bounds[index]), let b = f(bounds[index + 1]), a.sign != b.sign, let root = bisect(lower: bounds[index], upper: bounds[index + 1], tolerance: tolerance, function: f) { roots.append(root) }
+        }
+        return uniqueRoots(roots, tolerance: tolerance)
+    }
+}
+
+private func uniqueRoots(_ values: [Double], tolerance: Double) -> [Double] {
+    var result: [Double] = []
+    for value in values.sorted() {
+        if let last = result.last, abs(value - last) <= tolerance * 20 * max(1, abs(value), abs(last)) { continue }
+        result.append(value)
+    }
+    return result
+}
+
+private func bisect(lower: Double, upper: Double, tolerance: Double, function: (Double) -> Double?) -> Double? {
+    var a = lower, b = upper
+    guard var fa = function(a), let fb = function(b), fa.sign != fb.sign else { return nil }
+    for _ in 0..<160 {
+        let middle = a + (b - a) / 2
+        guard let fm = function(middle), fm.isFinite else { return nil }
+        if fm == 0 { return middle }
+        if abs(b - a) <= tolerance * max(1, abs(middle)) { return middle }
+        if fa.sign == fm.sign { a = middle; fa = fm } else { b = middle }
+    }
+    return nil
+}
+
+private func newton(initial: Double, interval: ClosedRange<Double>, tolerance: Double, function: (Double) -> Double?) -> Double? {
+    var x = initial
+    for _ in 0..<100 {
+        guard let value = function(x) else { return nil }
+        if value == 0 { return x }
+        let h = pow(Double.ulpOfOne, 1.0 / 3) * max(1, abs(x))
+        guard let above = function(x + h), let below = function(x - h) else { return nil }
+        let derivative = (above - below) / (2 * h)
+        guard derivative.isFinite, derivative != 0 else { return nil }
+        let next = x - value / derivative
+        guard next.isFinite, interval.contains(next) else { return nil }
+        if abs(next - x) <= tolerance * max(1, abs(next)), let residual = function(next), abs(residual) <= tolerance { return next }
+        x = next
+    }
+    return nil
+}

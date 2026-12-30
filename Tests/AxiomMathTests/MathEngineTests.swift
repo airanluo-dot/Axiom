@@ -1,0 +1,226 @@
+import XCTest
+@testable import AxiomMath
+
+final class MathEngineTests: XCTestCase {
+    func testExactFractionsAndLargeIntegerCancellation() throws {
+        let engine = MathEngine()
+        XCTAssertEqual(try engine.evaluate("1/3+1/6").description, "1/2")
+        XCTAssertEqual(try engine.evaluate("0.1+0.2").description, "3/10")
+        XCTAssertEqual(try engine.evaluate("(10^80+7)-10^80").description, "7")
+        XCTAssertEqual(try engine.evaluate("nCr(100,50)").description, "100891344545564193334812497256")
+        XCTAssertEqual(try engine.evaluate("sqrt(81/100)").description, "9/10")
+    }
+
+    func testSignedBigIntegerDivisionAndSquareRoots() throws {
+        let division = try BigInteger(-17).quotientAndRemainder(dividingBy: BigInteger(5))
+        XCTAssertEqual(division.quotient, BigInteger(-3)); XCTAssertEqual(division.remainder, BigInteger(-2))
+        let n = try BigInteger("1234567890123456789012345678901234567890")
+        let d = try BigInteger("9876543210987654321")
+        let qr = try n.quotientAndRemainder(dividingBy: d)
+        XCTAssertEqual(qr.quotient * d + qr.remainder, n)
+        XCTAssertTrue(qr.remainder >= .zero && qr.remainder < d)
+        let square = try BigInteger(10).power(100)
+        let root = try square.squareRoot()
+        XCTAssertEqual(root.root, try BigInteger(10).power(50)); XCTAssertTrue(root.remainder.isZero)
+        XCTAssertThrowsError(try BigInteger(-1).squareRoot())
+    }
+
+    func testRationalDecodingValidatesDenominatorAndNormalizes() throws {
+        let bad = Data(#"{"numerator":"1","denominator":"0"}"#.utf8)
+        XCTAssertThrowsError(try JSONDecoder().decode(Rational.self, from: bad))
+        let rational = try JSONDecoder().decode(Rational.self, from: Data(#"{"numerator":"4","denominator":"-8"}"#.utf8))
+        XCTAssertEqual(rational.description, "-1/2")
+        XCTAssertEqual(try Rational(BigInteger(-1), BigInteger(8)).decimalString(places: 2), "-0.13")
+    }
+
+    func testExponentUnaryPrecedenceAndImplicitMultiplication() throws {
+        let engine = MathEngine()
+        XCTAssertEqual(try engine.evaluate("-2^2").description, "-4")
+        XCTAssertEqual(try engine.evaluate("(-2)^2").description, "4")
+        XCTAssertEqual(try engine.evaluate("2^3^2").description, "512")
+        XCTAssertEqual(try engine.evaluateReal("2x+3(x-1)", variables: ["x": 2]), 7)
+        XCTAssertEqual(try engine.evaluateReal("x(x+1)", variables: ["x": 2]), 6)
+        XCTAssertEqual(try engine.evaluateReal("(x+1)(x-1)", variables: ["x": 3]), 8)
+    }
+
+    func testUnicodeAndLaTeXInputs() throws {
+        let engine = MathEngine()
+        XCTAssertEqual(try engine.evaluate(#"\frac{1}{3}+\frac{1}{6}"#).description, "1/2")
+        XCTAssertEqual(try engine.evaluate(#"\sqrt{\frac{9}{16}}"#).description, "3/4")
+        XCTAssertEqual(try engine.evaluate("√9 + 2³").description, "11")
+        XCTAssertEqual(try engine.evaluateReal(#"\sin^{2}(\pi/2)"#), 1, accuracy: 1e-14)
+        XCTAssertEqual(try engine.evaluateReal(#"\sin^{-1}(1)"#), .pi / 2, accuracy: 1e-14)
+        XCTAssertEqual(try engine.evaluate(#"\begin{bmatrix}1&2\\3&4\end{bmatrix}"#).description, "[[1, 2], [3, 4]]")
+        XCTAssertEqual(try engine.evaluateReal(#"\begin{cases}x^2&x<0\\x&\text{otherwise}\end{cases}"#, variables: ["x": -3]), 9)
+    }
+
+    func testDiagnosticsUseOriginalUTF8SourceOffsets() throws {
+        let source = "π + @"
+        XCTAssertThrowsError(try MathEngine().parse(source)) { error in
+            guard let mathError = error as? MathError, let span = mathError.sourceSpan else { return XCTFail("Expected source diagnostic") }
+            XCTAssertEqual(span.start, 5); XCTAssertEqual(span.end, 6)
+        }
+        XCTAssertThrowsError(try MathEngine().parse("(x+1"))
+        XCTAssertThrowsError(try MathEngine().parse("1+"))
+    }
+
+    func testComplexPrincipalValuesAndDivision() throws {
+        let engine = MathEngine()
+        let root = try engine.evaluate("sqrt(-4)")
+        XCTAssertEqual(root.complexValue?.real, 0)
+        XCTAssertEqual(root.complexValue?.imaginary, 2)
+        let quotient = try engine.evaluate("(1+i)/(1-i)").complexValue
+        XCTAssertEqual(quotient?.real, 0); XCTAssertEqual(quotient?.imaginary, 1)
+        XCTAssertEqual(try engine.evaluate("ln(-1)").complexValue?.imaginary, .pi)
+        XCTAssertThrowsError(try engine.evaluateReal("sqrt(-1)"))
+        XCTAssertThrowsError(try engine.evaluate("1/0"))
+        XCTAssertThrowsError(try engine.evaluate("0^0"))
+    }
+
+    func testDegreesAndRadianConversions() throws {
+        let engine = MathEngine(angleMode: .degrees)
+        XCTAssertEqual(try engine.evaluateReal("sin(30)"), 0.5, accuracy: 1e-14)
+        XCTAssertEqual(try engine.evaluateReal("asin(0.5)"), 30, accuracy: 1e-12)
+        XCTAssertEqual(try engine.evaluateReal("radians(180)"), .pi, accuracy: 1e-14)
+        XCTAssertThrowsError(try engine.evaluate("tan(90)"))
+        let derivative = try engine.derivative("sin(x)")
+        XCTAssertEqual(try engine.evaluateReal(derivative, variables: ["x": 0]), .pi / 180, accuracy: 1e-14)
+    }
+
+    func testListsSequencesAndStatisticalConventions() throws {
+        let engine = MathEngine()
+        XCTAssertEqual(try engine.evaluate("[1...5]").description, "[1, 2, 3, 4, 5]")
+        XCTAssertEqual(try engine.evaluate("[1,2,3]*2").description, "[2, 4, 6]")
+        XCTAssertEqual(try engine.evaluate("sum(k^2,k,1,10)").description, "385")
+        XCTAssertEqual(try engine.evaluate("sequence(k^2,k,1,3)").description, "[1, 4, 9]")
+        XCTAssertEqual(try engine.evaluate("mean([1,2,3,4])").description, "5/2")
+        XCTAssertEqual(try engine.evaluateReal("stdevp([1,2,3])"), sqrt(2.0 / 3), accuracy: 1e-14)
+        XCTAssertEqual(try engine.evaluateReal("stdev([1,2,3])"), 1, accuracy: 1e-14)
+        XCTAssertThrowsError(try engine.evaluate("stdev([1])"))
+        XCTAssertEqual(try engine.evaluate("[10,20,30][[true,false,true]]").description, "[10, 30]")
+        XCTAssertThrowsError(try engine.evaluate("[1,2][0]"))
+    }
+
+    func testPiecewiseAndDomainRestrictionsAreLazy() throws {
+        let engine = MathEngine()
+        XCTAssertEqual(try engine.evaluate("{x=0:0,1/x}", variables: ["x": 0]).description, "0")
+        XCTAssertEqual(try engine.evaluate("if(false,1/0,5)").description, "5")
+        XCTAssertEqual(try engine.evaluateReal("x^2 {0<x<3}", variables: ["x": 2]), 4)
+        XCTAssertThrowsError(try engine.evaluate("x^2 {0<x<3}", variables: ["x": -1]))
+        XCTAssertEqual(try engine.evaluate("false and 1/0=2"), .boolean(false))
+    }
+
+    func testUserFunctionsRecursionAndTypedBindings() throws {
+        var engine = MathEngine()
+        try engine.define(name: "f", parameters: ["n"], expression: "{n<=1:1,n*f(n-1)}")
+        XCTAssertEqual(try engine.evaluate("f(10)").description, "3628800")
+        engine.constants["a"] = .exact(try Rational(BigInteger(1), BigInteger(3)))
+        engine.constants["L"] = .list([.integer(1), .integer(2)])
+        XCTAssertEqual(try engine.evaluate("a+a").description, "2/3")
+        XCTAssertEqual(try engine.evaluate("L+1").description, "[2, 3]")
+        engine.registerFunction(name: "doubleIt") { values in
+            guard values.count == 1 else { throw MathError.domain("One input required") }
+            return .real(try values[0].requireReal() * 2)
+        }
+        XCTAssertEqual(try engine.evaluateReal("doubleIt(7)"), 14)
+        try engine.define(name: "loop", parameters: ["x"], expression: "loop(x)")
+        XCTAssertThrowsError(try engine.evaluate("loop(1)"))
+    }
+
+    func testSymbolicSimplificationPreservesExcludedDomains() throws {
+        let engine = MathEngine()
+        let cancellation = try engine.simplify("x/x")
+        XCTAssertThrowsError(try engine.evaluate(cancellation, variables: ["x": 0]))
+        let product = try engine.simplify("0*(1/x)")
+        XCTAssertThrowsError(try engine.evaluate(product, variables: ["x": 0]))
+        let zerothPower = try engine.simplify("x^0")
+        XCTAssertThrowsError(try engine.evaluate(zerothPower, variables: ["x": 0]))
+        XCTAssertEqual(try engine.evaluateReal(engine.expand("(x+1)^3"), variables: ["x": 2]), 27)
+        XCTAssertEqual(try engine.evaluateReal(engine.factor("x^2-2*x-35"), variables: ["x": 4]), -27)
+    }
+
+    func testSymbolicDerivativesAgainstKnownValues() throws {
+        let engine = MathEngine()
+        XCTAssertEqual(try engine.evaluateReal(engine.derivative("x^3+sin(x)"), variables: ["x": 0]), 1, accuracy: 1e-13)
+        XCTAssertEqual(try engine.evaluateReal(engine.derivative("x^1"), variables: ["x": 0]), 1)
+        XCTAssertEqual(try engine.evaluateReal(engine.derivative("ln(x)/x"), variables: ["x": 1]), 1, accuracy: 1e-13)
+        XCTAssertEqual(try engine.evaluateReal(engine.derivative("exp(x^2)"), variables: ["x": 1]), 2 * exp(1), accuracy: 1e-12)
+        XCTAssertThrowsError(try engine.evaluate(engine.derivative("abs(x)"), variables: ["x": 0]))
+        XCTAssertThrowsError(try engine.evaluate(engine.derivative("{x<=0:x^2,x}"), variables: ["x": 0]))
+    }
+
+    func testAntiderivativeAndTaylor() throws {
+        let engine = MathEngine()
+        let integral = try engine.integrateSymbolically("x*x+2*x+1")
+        let derivative = try engine.derivative(integral)
+        XCTAssertEqual(try engine.evaluateReal(derivative, variables: ["x": 3]), 16, accuracy: 1e-12)
+        let series = try engine.series("exp(x)", order: 5)
+        XCTAssertEqual(try engine.evaluateReal(series, variables: ["x": 0.1]), 1.1051709166666667, accuracy: 1e-14)
+        XCTAssertThrowsError(try engine.integrateSymbolically("sin(x^2)"))
+    }
+
+    func testEquationRootDomainValidationAndIdentity() throws {
+        let engine = MathEngine()
+        let rational = try engine.solve("(x^2-1)/(x-1)=0")
+        XCTAssertEqual(rational.roots.count, 1); XCTAssertEqual(rational.roots[0], -1, accuracy: 1e-12)
+        XCTAssertTrue(rational.excludedPoints.contains(1))
+        let identity = try engine.solve("(x^2-1)/(x-1)=x+1")
+        XCTAssertEqual(identity.status, .identity); XCTAssertTrue(identity.excludedPoints.contains(1))
+        let nested = try engine.solve("1/(1/x)=x")
+        XCTAssertEqual(nested.status, .identity); XCTAssertTrue(nested.excludedPoints.contains(0))
+        let noReal = try engine.solve("x^2+1=0")
+        XCTAssertEqual(noReal.status, .none); XCTAssertTrue(noReal.isComplete)
+        let radical = try engine.solve("sqrt(x)=x-2", interval: 0...10)
+        XCTAssertEqual(radical.roots.count, 1); XCTAssertEqual(radical.roots[0], 4, accuracy: 1e-7)
+        XCTAssertTrue(try engine.solve("1/x=0", interval: -1...1).roots.isEmpty)
+    }
+
+    func testRepeatedRootsAndNearZeroNonRoot() throws {
+        let engine = MathEngine()
+        let repeated = try engine.solve("(x^2-2)^2=0", interval: -3...3)
+        XCTAssertEqual(repeated.roots.count, 2)
+        XCTAssertEqual(repeated.roots[0], -sqrt(2), accuracy: 1e-8)
+        XCTAssertEqual(repeated.roots[1], sqrt(2), accuracy: 1e-8)
+        XCTAssertTrue(try engine.solve("x^4+1e-30=0", interval: -1...1).roots.isEmpty)
+        XCTAssertEqual(try engine.solve("x^2-1e-24=0", interval: -1...1).roots.count, 2)
+        let conditioned = try engine.solve("x^2+1e16*x+1=0", interval: -2e16...1)
+        XCTAssertEqual(conditioned.roots.count, 2)
+        XCTAssertEqual(conditioned.roots.last!, -1e-16, accuracy: 1e-30)
+    }
+
+    func testDefiniteQuadratureAndSingularities() throws {
+        let engine = MathEngine()
+        let integral = try engine.integrateNumerically("sin(x)", lower: 0, upper: .pi)
+        XCTAssertTrue(integral.converged); XCTAssertEqual(integral.value, 2, accuracy: 1e-9)
+        XCTAssertEqual(try engine.integrateNumerically("x^2", lower: 1, upper: 0).value, -1.0 / 3, accuracy: 1e-12)
+        XCTAssertThrowsError(try engine.integrateNumerically("1/x", lower: -1, upper: 1))
+    }
+
+    func testLimitsAndODEAgainstAnalyticSolutions() throws {
+        let engine = MathEngine()
+        XCTAssertEqual(try engine.limit("sin(x)/x", approaching: 0).value, 1, accuracy: 1e-8)
+        XCTAssertThrowsError(try engine.limit("sign(x)", approaching: 0))
+        XCTAssertThrowsError(try engine.limit("1/x", approaching: 0))
+        let trajectory = try engine.solveODE("y", initialX: 0, initialY: 1, endX: 1, steps: 100)
+        XCTAssertEqual(trajectory.last!.y, exp(1), accuracy: 3e-10)
+    }
+
+    func testHighPrecisionComputesBeyondBinary64() throws {
+        let engine = MathEngine()
+        XCTAssertEqual(try engine.highPrecision("pi", digits: 50).decimal, "3.14159265358979323846264338327950288419716939937511")
+        XCTAssertEqual(try engine.highPrecision("sqrt(2)", digits: 50).decimal, "1.41421356237309504880168872420969807856967187537695")
+        XCTAssertEqual(try engine.highPrecision("e", digits: 50).decimal, "2.71828182845904523536028747135266249775724709369996")
+        XCTAssertEqual(try engine.highPrecision("ln(2)", digits: 50).decimal, "0.69314718055994530941723212145817656807550013436026")
+        XCTAssertEqual(try engine.highPrecision("(10^40+1)-10^40", digits: 30).decimal, "1.000000000000000000000000000000")
+        XCTAssertEqual(try engine.highPrecision("sin(pi/6)", digits: 40).decimal, "0.5000000000000000000000000000000000000000")
+        XCTAssertThrowsError(try engine.highPrecision("tan(pi/2)", digits: 50))
+        XCTAssertThrowsError(try engine.highPrecision("gamma(0.5)", digits: 50))
+    }
+
+    func testASTRoundTripKeepsPiecewiseAndExactValues() throws {
+        let engine = MathEngine(), expression = try engine.parse("{x<0:-x,x/3}")
+        let copy = try JSONDecoder().decode(MathExpression.self, from: JSONEncoder().encode(expression))
+        XCTAssertEqual(copy, expression)
+        XCTAssertEqual(try engine.evaluate(copy, bindings: ["x": .integer(1)]).description, "1/3")
+    }
+}

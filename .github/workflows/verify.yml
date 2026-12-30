@@ -1,0 +1,50 @@
+name: Verify native Axiom
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['Docs/**', '**.md']
+  pull_request:
+    paths-ignore: ['Docs/**', '**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axiom-verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm native SDK and version metadata
+        run: |
+          uname -m
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          swift --version
+          python3 script/version.py
+          python3 script/check_repository.py
+      - name: Mathematical and document correctness
+        run: swift test --parallel
+      - name: CLI and MCP interoperability
+        run: python3 script/test_interfaces.py
+      - name: Build actual Apple Silicon distribution
+        run: ./script/make_distribution.sh
+      - name: Launch app process
+        run: |
+          open -n dist/Axiom.app
+          sleep 3
+          pgrep -x Axiom
+          pkill -x Axiom
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Axiom-unreleased-${{ github.sha }}
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/SHA256SUMS.txt
+            dist/BuildManifest.json
+          if-no-files-found: error
+          retention-days: 14
+

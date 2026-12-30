@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "identifier": "org.axiom.examples.precalculus",
+  "version": "1.0.0",
+  "license": "MIT",
+  "functions": [
+    {
+      "name": "smoothstep",
+      "parameters": [
+        "x"
+      ],
+      "expression": "{x<0:0,x>1:1,3*x^2-2*x^3}"
+    }
+  ]
+}

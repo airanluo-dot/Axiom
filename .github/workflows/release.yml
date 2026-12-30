@@ -1,0 +1,41 @@
+name: Publish accepted Axiom release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: axiom-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 script/check_repository.py
+      - run: swift test --parallel
+      - run: python3 script/test_interfaces.py
+      - run: ./script/make_distribution.sh
+      - name: Full scope and evidence gate
+        run: python3 script/release_gate.py
+      - name: Publish new version and real assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$(python3 script/version.py --field tag)"
+          TITLE="$(python3 script/version.py --field title)"
+          CHANNEL="$(python3 script/version.py --field channel)"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists; releases are immutable." >&2
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; choose a new version." >&2
+            exit 1
+          fi
+          FLAGS=()
+          if [[ "$CHANNEL" == beta ]]; then FLAGS+=(--prerelease --latest=false); fi
+          gh release create "$TAG" dist/*.dmg dist/*.zip dist/SHA256SUMS.txt dist/BuildManifest.json --title "$TITLE" --notes-file "Docs/ReleaseNotes/$TAG.md" --target "$GITHUB_SHA" "${FLAGS[@]}"
+

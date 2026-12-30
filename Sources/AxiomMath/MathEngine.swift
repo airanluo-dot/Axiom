@@ -1,0 +1,266 @@
+import Foundation
+
+public typealias AngleMode = EvaluationOptions.AngleUnit
+public typealias NativeMathFunction = @Sendable ([MathValue]) throws -> MathValue
+
+/// Shared, deterministic calculation engine used by the GUI, CLI and MCP.
+/// Rational operations are arbitrary precision; transcendental operations use IEEE binary64.
+public struct MathEngine: Sendable {
+    public var options: EvaluationOptions
+    public var constants: [String: MathValue]
+    public private(set) var userFunctions: [String: UserFunction]
+    var nativeFunctions: [String: NativeMathFunction]
+    public var angleMode: AngleMode {
+        get { options.angleUnit }
+        set { options.angleUnit = newValue }
+    }
+    public init(angleMode: AngleMode = .radians) {
+        options = EvaluationOptions(angleUnit: angleMode)
+        constants = [:]; userFunctions = [:]; nativeFunctions = [:]
+    }
+    public init(options: EvaluationOptions) {
+        self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]
+    }
+    public static let builtinFunctionNames: Set<String> = [
+        "sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "atan2", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot",
+        "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh",
+        "sqrt", "root", "nthroot", "cbrt", "exp", "ln", "log", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "round", "trunc", "mod", "remainder", "factorial", "nCr", "nPr", "ncr", "npr", "gcd", "lcm",
+        "real", "imag", "imaginary", "conj", "arg", "complex", "polar", "degrees", "radians", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "join", "sort", "reverse", "unique", "repeat", "range", "sequence", "at", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr",
+        "if", "with", "derivative", "integral", "erf", "gamma", "lgamma", "hypot", "clamp"
+    ]
+    public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
+    public var functionNames: Set<String> { Self.builtinFunctionNames.union(userFunctions.keys).union(nativeFunctions.keys) }
+    public mutating func setVariable(name: String, value: MathValue) { constants[name] = value }
+    public mutating func removeVariable(name: String) { constants.removeValue(forKey: name) }
+    public mutating func define(name: String, parameters: [String], expression: String) throws {
+        guard !name.isEmpty, Set(parameters).count == parameters.count, !parameters.contains(where: \.isEmpty) else { throw MathError.domain("Function names and unique parameters must be nonempty") }
+        let parser = MathParser(knownFunctions: functionNames.union([name]))
+        userFunctions[name] = UserFunction(name: name, parameters: parameters, expression: try parser.parse(expression))
+    }
+    public mutating func registerFunction(name: String, implementation: @escaping NativeMathFunction) {
+        nativeFunctions[name] = implementation
+    }
+    public func parse(_ source: String) throws -> MathExpression { try MathParser(knownFunctions: functionNames).parse(source) }
+    public func evaluate(_ source: String, variables: [String: Double] = [:]) throws -> MathValue {
+        try evaluate(parse(source), variables: variables)
+    }
+    public func evaluate(_ expression: MathExpression, variables: [String: Double] = [:]) throws -> MathValue {
+        try evaluate(expression, bindings: variables.mapValues(MathValue.real))
+    }
+    public func evaluate(_ source: String, bindings: [String: MathValue]) throws -> MathValue {
+        try evaluate(parse(source), bindings: bindings)
+    }
+    public func evaluate(_ expression: MathExpression, bindings: [String: MathValue]) throws -> MathValue {
+        guard options.maximumSteps > 0, options.maximumRecursionDepth > 0 else { throw MathError.resourceLimit("Evaluation limits must be positive") }
+        var variables = constants; variables.merge(bindings) { _, new in new }
+        let evaluator = ExpressionEvaluator(engine: self)
+        return try evaluator.evaluate(expression, variables: variables, depth: 0)
+    }
+    public func evaluateReal(_ source: String, variables: [String: Double] = [:]) throws -> Double {
+        try evaluate(source, variables: variables).requireReal()
+    }
+    public func evaluateReal(_ expression: MathExpression, variables: [String: Double] = [:]) throws -> Double {
+        try evaluate(expression, variables: variables).requireReal()
+    }
+}
+
+private final class ExpressionEvaluator {
+    let engine: MathEngine
+    var steps = 0
+    init(engine: MathEngine) { self.engine = engine }
+    func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> MathValue {
+        steps += 1
+        guard steps <= engine.options.maximumSteps else { throw MathError.resourceLimit("Evaluation exceeded \(engine.options.maximumSteps) steps") }
+        guard depth <= engine.options.maximumRecursionDepth else { throw MathError.resourceLimit("Function recursion exceeded \(engine.options.maximumRecursionDepth) levels") }
+        switch expression {
+        case .number(let value): return .exact(value)
+        case .real(let value): return try checked(.real(value))
+        case .symbol(let name):
+            if let value = variables[name] { return try checked(value) }
+            switch name {
+            case "pi": return .real(.pi)
+            case "tau": return .real(2 * .pi)
+            case "e": return .real(exp(1))
+            case "i": return .complex(ComplexNumber(real: 0, imaginary: 1))
+            case "true": return .boolean(true)
+            case "false": return .boolean(false)
+            default: throw MathError.undefinedSymbol(name)
+            }
+        case .list(let values): return .list(try values.map { try evaluate($0, variables: variables, depth: depth + 1) })
+        case .piecewise(let branches, let otherwise):
+            for branch in branches {
+                if try truth(evaluate(branch.condition, variables: variables, depth: depth + 1)) { return try evaluate(branch.value, variables: variables, depth: depth + 1) }
+            }
+            if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1) }
+            throw MathError.domain("No piecewise branch applies at this point")
+        case .unary(let operation, let child):
+            let value = try evaluate(child, variables: variables, depth: depth + 1)
+            switch operation {
+            case "+": return value
+            case "-": return try arithmetic("*", .integer(-1), value)
+            case "not": return .boolean(try !truth(value))
+            case "%": return try arithmetic("/", value, .integer(100))
+            case "!": return try BuiltinFunctions.apply("factorial", [value], options: engine.options)
+            default: throw MathError.unsupported("Unary operator \(operation)")
+            }
+        case .binary(let operation, let left, let right):
+            let a = try evaluate(left, variables: variables, depth: depth + 1)
+            if operation == "and", try !truth(a) { return .boolean(false) }
+            if operation == "or", try truth(a) { return .boolean(true) }
+            let b = try evaluate(right, variables: variables, depth: depth + 1)
+            if operation == "and" || operation == "or" { return .boolean(try truth(b)) }
+            return try arithmetic(operation, a, b)
+        case .call(let name, let arguments):
+            if name == "if" {
+                guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
+                let condition = try evaluate(arguments[0], variables: variables, depth: depth + 1)
+                if try truth(condition) { return try evaluate(arguments[1], variables: variables, depth: depth + 1) }
+                guard arguments.count == 3 else { throw MathError.domain("Condition does not hold") }
+                return try evaluate(arguments[2], variables: variables, depth: depth + 1)
+            }
+            if ["sum", "product", "sequence"].contains(name), arguments.count == 4 || arguments.count == 5 {
+                guard case .symbol(let variable) = arguments[1] else { throw MathError.domain("The second argument must name the sequence index") }
+                let start = try BuiltinFunctions.integer(evaluate(arguments[2], variables: variables, depth: depth + 1))
+                let end = try BuiltinFunctions.integer(evaluate(arguments[3], variables: variables, depth: depth + 1))
+                let stride = arguments.count == 5 ? try BuiltinFunctions.integer(evaluate(arguments[4], variables: variables, depth: depth + 1)) : 1
+                guard stride != 0 else { throw MathError.domain("Sequence step cannot be zero") }
+                var index = start; var result = MathValue.integer(name == "product" ? 1 : 0); var values: [MathValue] = []
+                var local = variables
+                while stride > 0 ? index <= end : index >= end {
+                    local[variable] = .integer(Int64(index))
+                    let value = try evaluate(arguments[0], variables: local, depth: depth + 1)
+                    if name == "sequence" { values.append(value) } else { result = try arithmetic(name == "sum" ? "+" : "*", result, value) }
+                    let next = index.addingReportingOverflow(stride)
+                    guard !next.overflow else { throw MathError.resourceLimit("Sequence index overflow") }
+                    index = next.partialValue
+                }
+                return name == "sequence" ? .list(values) : result
+            }
+            if name == "with" {
+                guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, value, ...", actual: arguments.count) }
+                var local = variables
+                for index in stride(from: 1, to: arguments.count, by: 2) {
+                    guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("with requires variable names in odd argument positions") }
+                    local[variable] = try evaluate(arguments[index + 1], variables: variables, depth: depth + 1)
+                }
+                return try evaluate(arguments[0], variables: local, depth: depth + 1)
+            }
+            if name == "derivative" {
+                guard arguments.count == 2 || arguments.count == 3, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, [point]", actual: arguments.count) }
+                var local = variables
+                if arguments.count == 3 { local[variable] = try evaluate(arguments[2], variables: variables, depth: depth + 1) }
+                let derived = try engine.derivative(arguments[0], variable: variable)
+                return try evaluate(derived, variables: local, depth: depth + 1)
+            }
+            if name == "integral" {
+                guard arguments.count == 4, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, lower, upper", actual: arguments.count) }
+                let a = try evaluate(arguments[2], variables: variables, depth: depth + 1).requireReal()
+                let b = try evaluate(arguments[3], variables: variables, depth: depth + 1).requireReal()
+                var localEngine = engine; localEngine.constants = variables
+                return .real(try localEngine.integrateNumerically(arguments[0], variable: variable, lower: a, upper: b).value)
+            }
+            let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
+            if let native = engine.nativeFunctions[name] { return try checked(native(values)) }
+            if let function = engine.userFunctions[name] {
+                guard values.count == function.parameters.count else { throw MathError.functionArity(name, expected: String(function.parameters.count), actual: values.count) }
+                var local = variables
+                for (parameter, value) in zip(function.parameters, values) { local[parameter] = value }
+                return try evaluate(function.expression, variables: local, depth: depth + 1)
+            }
+            if name.hasSuffix("'") {
+                let base = String(name.prefix { $0 != "'" })
+                let order = name.count - base.count
+                guard values.count == 1, order <= 10 else { throw MathError.functionArity(name, expected: "one argument and derivative order <= 10", actual: values.count) }
+                let variable: String; var expression: MathExpression
+                if let function = engine.userFunctions[base], function.parameters.count == 1 { variable = function.parameters[0]; expression = function.expression }
+                else { variable = "x"; expression = .call(base, [.symbol(variable)]) }
+                for _ in 0..<order { expression = try engine.derivative(expression, variable: variable) }
+                var local = variables; local[variable] = values[0]
+                return try evaluate(expression, variables: local, depth: depth + 1)
+            }
+            return try checked(BuiltinFunctions.apply(name, values, options: engine.options))
+        }
+    }
+}
+
+func truth(_ value: MathValue) throws -> Bool {
+    guard case .boolean(let truth) = value else { throw MathError.domain("A comparison or Boolean condition is required") }
+    return truth
+}
+
+func checked(_ value: MathValue) throws -> MathValue {
+    switch value {
+    case .real(let value): guard value.isFinite else { throw MathError.domain("Result is undefined or exceeds binary64 range") }
+    case .complex(let value): guard value.isFinite else { throw MathError.domain("Complex result is undefined or exceeds binary64 range") }
+    case .exact(let value): guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact result exceeds 100000 digits") }
+    case .list(let values): guard values.count <= 100_000 else { throw MathError.resourceLimit("List exceeds 100000 entries") }; for value in values { _ = try checked(value) }
+    case .boolean: break
+    }
+    return value
+}
+
+func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue) throws -> MathValue {
+    if case .list(let left) = a {
+        if case .list(let right) = b {
+            guard left.count == right.count else { throw MathError.dimensionMismatch("List lengths must match") }
+            return .list(try zip(left, right).map { try arithmetic(operation, $0, $1) })
+        }
+        return .list(try left.map { try arithmetic(operation, $0, b) })
+    }
+    if case .list(let right) = b { return .list(try right.map { try arithmetic(operation, a, $0) }) }
+    if ["=", "!=", "<", ">", "<=", ">="].contains(operation) {
+        if case .exact(let left) = a, case .exact(let right) = b {
+            switch operation {
+            case "=": return .boolean(left == right)
+            case "!=": return .boolean(left != right)
+            case "<": return .boolean(left < right)
+            case ">": return .boolean(left > right)
+            case "<=": return .boolean(left <= right)
+            default: return .boolean(left >= right)
+            }
+        }
+        if operation == "=" || operation == "!=" {
+            let equal: Bool
+            if let left = a.complexValue, let right = b.complexValue { equal = left == right } else { equal = a == b }
+            return .boolean(operation == "=" ? equal : !equal)
+        }
+        let left = try a.requireReal(), right = try b.requireReal()
+        switch operation { case "<": return .boolean(left < right); case ">": return .boolean(left > right); case "<=": return .boolean(left <= right); default: return .boolean(left >= right) }
+    }
+    if case .exact(let left) = a, case .exact(let right) = b {
+        switch operation {
+        case "+": return try checked(.exact(left + right))
+        case "-": return try checked(.exact(left - right))
+        case "*": return try checked(.exact(left * right))
+        case "/": return try checked(.exact(left.divided(by: right)))
+        case "^" where right.isInteger:
+            guard let integer = right.numerator.int64Value, integer >= -100_000, integer <= 100_000 else { throw MathError.resourceLimit("Exact exponent must be in -100000...100000") }
+            guard !(left.isZero && integer == 0) else { throw MathError.domain("0^0 is undefined") }
+            return try checked(.exact(left.power(Int(integer))))
+        default: break
+        }
+    }
+    if let left = a.realValue, let right = b.realValue, operation != "^" || left >= 0 || right.rounded() == right {
+        let result: Double
+        switch operation {
+        case "+": result = left + right
+        case "-": result = left - right
+        case "*": result = left * right
+        case "/": guard right != 0 else { throw MathError.divisionByZero }; result = left / right
+        case "^": guard !(left == 0 && right <= 0) else { throw MathError.domain("Zero to a nonpositive power is undefined") }; result = pow(left, right)
+        default: throw MathError.unsupported("Unknown operation: \(operation)")
+        }
+        return try checked(.real(result))
+    }
+    guard let left = a.complexValue, let right = b.complexValue else { throw MathError.domain("Arithmetic requires numeric values") }
+    let result: ComplexNumber
+    switch operation {
+    case "+": result = left + right
+    case "-": result = left - right
+    case "*": result = left * right
+    case "/": result = try left.divided(by: right)
+    case "^": result = try left.power(right)
+    default: throw MathError.unsupported("Unknown operation: \(operation)")
+    }
+    return try checked(result.imaginary == 0 ? .real(result.real) : .complex(result))
+}

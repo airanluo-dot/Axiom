@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/airanluo-dot/Axiom/schema/workspace-v1",
+  "title": "Axiom open math workspace schema 1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "title": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "learning",
+        "professional"
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    },
+    "variables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "settings": {
+      "$ref": "#/$defs/settings"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "revision",
+    "mode",
+    "blocks",
+    "variables",
+    "settings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "block": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "expression",
+            "plot2D",
+            "plot3D",
+            "geometry",
+            "table",
+            "note",
+            "image",
+            "slider",
+            "action"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        },
+        "table": {
+          "$ref": "#/$defs/table"
+        },
+        "asset": {
+          "$ref": "#/$defs/asset"
+        },
+        "slider": {
+          "$ref": "#/$defs/slider"
+        },
+        "plotKind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "source",
+        "enabled",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "lineWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "color",
+        "lineWidth",
+        "opacity"
+      ],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "columns",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "mimeType": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string",
+          "contentEncoding": "base64"
+        }
+      },
+      "required": [
+        "name",
+        "mimeType",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "slider": {
+      "type": "object",
+      "properties": {
+        "variable": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "value": {
+          "type": "number"
+        },
+        "period": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "variable",
+        "minimum",
+        "maximum",
+        "step",
+        "value",
+        "period"
+      ],
+      "additionalProperties": false
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "angleMode": {
+          "type": "string",
+          "enum": [
+            "radians",
+            "degrees"
+          ]
+        },
+        "precision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "xMin": {
+          "type": "number"
+        },
+        "xMax": {
+          "type": "number"
+        },
+        "yMin": {
+          "type": "number"
+        },
+        "yMax": {
+          "type": "number"
+        },
+        "zMin": {
+          "type": "number"
+        },
+        "zMax": {
+          "type": "number"
+        },
+        "showGrid": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "angleMode",
+        "precision",
+        "xMin",
+        "xMax",
+        "yMin",
+        "yMax",
+        "zMin",
+        "zMax",
+        "showGrid"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

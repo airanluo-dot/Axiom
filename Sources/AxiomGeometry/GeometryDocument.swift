@@ -1,0 +1,410 @@
+import Foundation
+import AxiomNumerics
+
+public enum GeometryConstruction: Codable, Equatable, Sendable {
+    case freePoint(GeometryPoint)
+    case line(through: String, and: String)
+    case segment(from: String, to: String)
+    case ray(origin: String, through: String)
+    case circle(center: String, through: String)
+    case circleRadius(center: String, radius: Double)
+    case midpoint(String, String)
+    case perpendicular(line: String, through: String)
+    case parallel(line: String, through: String)
+    case perpendicularBisector(String, String)
+    case angleBisector(first: String, vertex: String, second: String, external: Bool)
+    case intersection(first: String, second: String, branch: Int)
+    case polygon([String])
+    case pointOnLine(line: String, parameter: Double)
+    case pointOnSegment(segment: String, parameter: Double)
+    case pointOnCircle(circle: String, angle: Double)
+    case pointOnConic(conic: String, parameter: Double, branch: Int)
+    case circumcircle(String, String, String)
+    case arc(center: String, start: String, end: String, counterclockwise: Bool)
+    case conic(GeometryConic)
+    case translate(object: String, dx: Double, dy: Double)
+    case rotate(object: String, center: String, angle: Double)
+    case reflect(object: String, line: String)
+    case dilate(object: String, center: String, factor: Double)
+}
+
+public struct GeometryNode: Codable, Equatable, Sendable, Identifiable {
+    public var id: String
+    public var label: String
+    public var construction: GeometryConstruction
+    public init(id: String = UUID().uuidString, label: String = "", construction: GeometryConstruction) {
+        self.id = id; self.label = label; self.construction = construction
+    }
+}
+
+public enum GeometryConstraint: Codable, Equatable, Sendable {
+    case fixedPoint(point: String, position: GeometryPoint)
+    case coincident(String, String)
+    case distance(first: String, second: String, value: Double)
+    case horizontal(String, String)
+    case vertical(String, String)
+    case pointOnLine(point: String, line: String)
+    case pointOnCircle(point: String, circle: String)
+    case parallel(String, String)
+    case perpendicular(String, String)
+    case angle(first: String, vertex: String, second: String, radians: Double)
+    case equalLength(firstStart: String, firstEnd: String, secondStart: String, secondEnd: String)
+}
+
+public struct GeometryDocument: Codable, Equatable, Sendable {
+    public var nodes: [GeometryNode]
+    public var constraints: [GeometryConstraint]
+    public init(nodes: [GeometryNode] = [], constraints: [GeometryConstraint] = []) { self.nodes = nodes; self.constraints = constraints }
+
+    /// Resolves the construction DAG without relying on node ordering.
+    public func evaluate() throws -> [String: GeometryValue] {
+        guard Set(nodes.map(\.id)).count == nodes.count, nodes.allSatisfy({ !$0.id.isEmpty }) else { throw GeometryError.invalid("Geometry node identifiers must be nonempty and unique.") }
+        let byID = Dictionary(uniqueKeysWithValues: nodes.map { ($0.id, $0) })
+        var result: [String: GeometryValue] = [:], visiting: Set<String> = []
+        func point(_ id: String) throws -> GeometryPoint {
+            guard case .point(let value) = try resolve(id) else { throw GeometryError.wrongType(id) }; return value
+        }
+        func line(_ id: String) throws -> GeometryLine {
+            guard case .line(let value) = try resolve(id) else { throw GeometryError.wrongType(id) }; return value
+        }
+        func circle(_ id: String) throws -> GeometryCircle {
+            guard case .circle(let value) = try resolve(id) else { throw GeometryError.wrongType(id) }; return value
+        }
+        func resolve(_ id: String) throws -> GeometryValue {
+            if let cached = result[id] { return cached }
+            guard let node = byID[id] else { throw GeometryError.missingObject(id) }
+            guard !visiting.contains(id) else { throw GeometryError.cyclicDependency(id) }
+            visiting.insert(id)
+            defer { visiting.remove(id) }
+            let value: GeometryValue
+            switch node.construction {
+            case .freePoint(let p):
+                guard p.isFinite else { throw GeometryError.invalid("Point coordinates must be finite.") }; value = .point(p)
+            case .line(let a, let b): value = .line(try GeometryLine(through: point(a), and: point(b)))
+            case .segment(let a, let b): value = .segment(try GeometrySegment(start: point(a), end: point(b)))
+            case .ray(let origin, let through):
+                let a = try point(origin); value = .ray(try GeometryRay(origin: a, direction: point(through) - a))
+            case .circle(let center, let through):
+                let c = try point(center); value = .circle(try GeometryCircle(center: c, radius: c.distance(to: point(through))))
+            case .circleRadius(let center, let radius): value = .circle(try GeometryCircle(center: point(center), radius: radius))
+            case .midpoint(let a, let b): value = .point(try (point(a) + point(b)) * 0.5)
+            case .perpendicular(let source, let through):
+                let l = try line(source), p = try point(through)
+                value = .line(try GeometryLine(a: -l.b, b: l.a, c: l.b * p.x - l.a * p.y))
+            case .parallel(let source, let through):
+                let l = try line(source), p = try point(through)
+                value = .line(try GeometryLine(a: l.a, b: l.b, c: -l.a * p.x - l.b * p.y))
+            case .perpendicularBisector(let first, let second):
+                let a = try point(first), b = try point(second), middle = (a + b) * 0.5, d = b - a
+                value = .line(try GeometryLine(a: d.x, b: d.y, c: -d.dot(middle)))
+            case .angleBisector(let first, let vertex, let second, let external):
+                let v = try point(vertex), u = try point(first) - v, w = try point(second) - v
+                guard u.length > 0, w.length > 0 else { throw GeometryError.invalid("Angle-bisector rays must be nonzero.") }
+                let direction = u * (1 / u.length) + w * ((external ? -1 : 1) / w.length)
+                guard direction.length > 1e-12 else { throw GeometryError.invalid("The requested angle bisector is not uniquely oriented for these coincident or opposite rays.") }
+                value = .line(try GeometryLine(through: v, and: v + direction))
+            case .intersection(let first, let second, let branch):
+                let intersections = try GeometryOperations.intersections(resolve(first), resolve(second))
+                guard branch >= 0, branch < intersections.count else { throw GeometryError.noIntersection }
+                value = .point(intersections[branch])
+            case .polygon(let identifiers):
+                let points = try identifiers.map(point)
+                guard points.count >= 3 else { throw GeometryError.invalid("A polygon requires at least three vertices.") }; value = .polygon(points)
+            case .pointOnLine(let source, let parameter):
+                guard parameter.isFinite else { throw GeometryError.invalid("A glider parameter must be finite.") }
+                let l = try line(source); value = .point(l.origin + l.direction * parameter)
+            case .pointOnSegment(let source, let parameter):
+                guard case .segment(let s) = try resolve(source) else { throw GeometryError.wrongType(source) }
+                guard parameter.isFinite, parameter >= 0, parameter <= 1 else { throw GeometryError.invalid("A segment glider parameter must be between zero and one.") }
+                value = .point(s.point(at: parameter))
+            case .pointOnCircle(let source, let angle):
+                guard angle.isFinite else { throw GeometryError.invalid("A glider angle must be finite.") }; value = .point(try circle(source).point(at: angle))
+            case .pointOnConic(let source, let parameter, let branch):
+                guard case .conic(let c) = try resolve(source) else { throw GeometryError.wrongType(source) }; value = .point(try c.point(at: parameter, branch: branch))
+            case .circumcircle(let first, let second, let third):
+                value = .circle(try GeometryOperations.circumcircle(point(first), point(second), point(third)))
+            case .arc(let center, let start, let end, let counterclockwise):
+                let c = try point(center), s = try point(start) - c, e = try point(end) - c
+                guard abs(s.length - e.length) <= 1e-10 * max(1, s.length) else { throw GeometryError.invalid("Arc endpoints must be at the same distance from the center.") }
+                var sweep = atan2(e.y, e.x) - atan2(s.y, s.x)
+                if counterclockwise { while sweep < 0 { sweep += 2 * .pi } } else { while sweep > 0 { sweep -= 2 * .pi } }
+                value = .arc(try GeometryArc(center: c, radius: s.length, startAngle: atan2(s.y, s.x), sweepAngle: sweep))
+            case .conic(let conic): try conic.validate(); value = .conic(conic)
+            case .translate(let object, let dx, let dy):
+                value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: 1, m12: 0, m21: 0, m22: 1, tx: dx, ty: dy))
+            case .rotate(let object, let center, let angle):
+                let c = try point(center), cosine = cos(angle), sine = sin(angle)
+                value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: cosine, m12: -sine, m21: sine, m22: cosine, tx: c.x - cosine * c.x + sine * c.y, ty: c.y - sine * c.x - cosine * c.y))
+            case .reflect(let object, let source):
+                let l = try line(source)
+                value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: 1 - 2 * l.a * l.a, m12: -2 * l.a * l.b, m21: -2 * l.a * l.b, m22: 1 - 2 * l.b * l.b, tx: -2 * l.a * l.c, ty: -2 * l.b * l.c))
+            case .dilate(let object, let center, let factor):
+                guard factor.isFinite, factor != 0 else { throw GeometryError.invalid("A dilation factor must be finite and nonzero.") }
+                let c = try point(center)
+                value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: factor, m12: 0, m21: 0, m22: factor, tx: c.x * (1 - factor), ty: c.y * (1 - factor)))
+            }
+            result[id] = value; return value
+        }
+        for node in nodes { _ = try resolve(node.id) }
+        return result
+    }
+
+    /// Free points move directly; gliders project to their supporting line, segment or circle.
+    /// Derived constructions are never silently replaced by free points.
+    public mutating func movePoint(id: String, to newPosition: GeometryPoint) throws {
+        guard newPosition.isFinite, let index = nodes.firstIndex(where: { $0.id == id }) else { throw GeometryError.missingObject(id) }
+        var updated = self
+        switch nodes[index].construction {
+        case .freePoint: updated.nodes[index].construction = .freePoint(newPosition)
+        case .pointOnLine(let source, _):
+            guard case .line(let line)? = try evaluate()[source] else { throw GeometryError.wrongType(source) }
+            updated.nodes[index].construction = .pointOnLine(line: source, parameter: (newPosition - line.origin).dot(line.direction))
+        case .pointOnSegment(let source, _):
+            guard case .segment(let segment)? = try evaluate()[source] else { throw GeometryError.wrongType(source) }
+            let direction = segment.end - segment.start
+            guard direction.length > 0 else { throw GeometryError.invalid("Cannot drag a glider on a zero-length segment.") }
+            let parameter = (newPosition - segment.start).dot(direction) / direction.dot(direction)
+            updated.nodes[index].construction = .pointOnSegment(segment: source, parameter: min(1, max(0, parameter)))
+        case .pointOnCircle(let source, _):
+            guard case .circle(let circle)? = try evaluate()[source] else { throw GeometryError.wrongType(source) }
+            updated.nodes[index].construction = .pointOnCircle(circle: source, angle: atan2(newPosition.y - circle.center.y, newPosition.x - circle.center.x))
+        default: throw GeometryError.invalid("This point is determined by a construction; move its free inputs instead.")
+        }
+        _ = try updated.evaluate()
+        if !constraints.isEmpty {
+            var constrained = updated
+            guard case .point(let projected)? = try updated.evaluate()[id] else { throw GeometryError.wrongType(id) }
+            constrained.constraints.append(.fixedPoint(point: id, position: projected))
+            let solution = try constrained.solvingConstraints()
+            guard solution.converged else { throw GeometryError.invalid("The requested drag is incompatible with the current constraints to the requested tolerance.") }
+            updated.nodes = solution.document.nodes
+        }
+        self = updated
+    }
+
+    public func constraintResiduals() throws -> [Double] {
+        let scene = try evaluate()
+        func point(_ id: String) throws -> GeometryPoint { guard case .point(let p)? = scene[id] else { throw GeometryError.wrongType(id) }; return p }
+        func line(_ id: String) throws -> GeometryLine { guard case .line(let l)? = scene[id] else { throw GeometryError.wrongType(id) }; return l }
+        var residuals: [Double] = []
+        for constraint in constraints {
+            switch constraint {
+            case .fixedPoint(let id, let position):
+                let difference = try point(id) - position; residuals += [difference.x, difference.y]
+            case .coincident(let a, let b):
+                let difference = try point(a) - point(b); residuals += [difference.x, difference.y]
+            case .distance(let a, let b, let value):
+                guard value >= 0, value.isFinite else { throw GeometryError.invalid("Distance constraints require nonnegative finite lengths.") }
+                residuals.append(try point(a).distance(to: point(b)) - value)
+            case .horizontal(let a, let b): residuals.append(try point(a).y - point(b).y)
+            case .vertical(let a, let b): residuals.append(try point(a).x - point(b).x)
+            case .pointOnLine(let id, let source): residuals.append(try line(source).signedDistance(to: point(id)))
+            case .pointOnCircle(let id, let source):
+                guard case .circle(let circle)? = scene[source] else { throw GeometryError.wrongType(source) }
+                residuals.append(try point(id).distance(to: circle.center) - circle.radius)
+            case .parallel(let a, let b):
+                let first = try line(a), second = try line(b); residuals.append(first.a * second.b - first.b * second.a)
+            case .perpendicular(let a, let b):
+                let first = try line(a), second = try line(b); residuals.append(first.a * second.a + first.b * second.b)
+            case .angle(let first, let vertex, let second, let radians):
+                guard radians.isFinite else { throw GeometryError.invalid("Angle constraints must be finite.") }
+                var difference = try GeometryMeasurements.directedAngle(point(first), vertex: point(vertex), point(second)) - radians
+                difference = atan2(sin(difference), cos(difference)); residuals.append(difference)
+            case .equalLength(let a, let b, let c, let d): residuals.append(try point(a).distance(to: point(b)) - point(c).distance(to: point(d)))
+            }
+        }
+        guard residuals.allSatisfy(\.isFinite) else { throw GeometryError.invalid("Constraint residuals overflowed.") }
+        return residuals
+    }
+
+    /// Local damped least-squares solve of free point coordinates. Never reports a nonconverged iterate as satisfied.
+    public func solvingConstraints(maxIterations: Int = 100, tolerance: Double = 1e-8) throws -> GeometryConstraintSolution {
+        guard maxIterations > 0, tolerance > 0, tolerance.isFinite else { throw GeometryError.invalid("Constraint solver limits must be positive and finite.") }
+        let freeIndices = nodes.indices.filter { if case .freePoint = nodes[$0].construction { return true }; return false }
+        var current = self, residuals = try constraintResiduals(), damping = 1e-5, iterations = 0
+        if residuals.isEmpty { return GeometryConstraintSolution(document: self, residuals: [], converged: true, iterations: 0) }
+        let coordinateCount = freeIndices.count * 2
+        if coordinateCount == 0 { return GeometryConstraintSolution(document: self, residuals: residuals, converged: (residuals.map(abs).max() ?? 0) <= tolerance, iterations: 0) }
+        func changing(_ document: GeometryDocument, coordinate: Int, by amount: Double) -> GeometryDocument {
+            var copy = document
+            let index = freeIndices[coordinate / 2]
+            if case .freePoint(var p) = copy.nodes[index].construction { if coordinate % 2 == 0 { p.x += amount } else { p.y += amount }; copy.nodes[index].construction = .freePoint(p) }
+            return copy
+        }
+        for iteration in 0..<maxIterations {
+            if (residuals.map(abs).max() ?? 0) <= tolerance { break }
+            iterations = iteration + 1
+            var jacobian = Array(repeating: Array(repeating: 0.0, count: coordinateCount), count: residuals.count)
+            for column in 0..<coordinateCount {
+                let index = freeIndices[column / 2]
+                guard case .freePoint(let p) = current.nodes[index].construction else { continue }
+                let h = 1e-6 * max(1, abs(column % 2 == 0 ? p.x : p.y))
+                let plus = try changing(current, coordinate: column, by: h).constraintResiduals()
+                let minus = try changing(current, coordinate: column, by: -h).constraintResiduals()
+                for row in residuals.indices { jacobian[row][column] = (plus[row] - minus[row]) / (2 * h) }
+            }
+            let j = try Matrix(jacobian), jt = try j.transposed(), normal = try jt.multiplied(by: j)
+            let gradient = try jt.multiplied(by: residuals.map { -$0 })
+            var regularized = normal.values
+            for i in 0..<coordinateCount { regularized[i][i] += damping * max(1, abs(regularized[i][i])) }
+            let step = try Matrix(regularized).solve(gradient)
+            guard step.kind == .unique, let delta = step.particular else { damping *= 10; continue }
+            var candidate = current
+            for coordinate in 0..<coordinateCount { candidate = changing(candidate, coordinate: coordinate, by: delta[coordinate]) }
+            guard let candidateResiduals = try? candidate.constraintResiduals() else { damping *= 10; continue }
+            let before = residuals.reduce(0) { $0 + $1 * $1 }, after = candidateResiduals.reduce(0) { $0 + $1 * $1 }
+            if after < before { current = candidate; residuals = candidateResiduals; damping = max(1e-15, damping / 3) } else { damping *= 10 }
+            if !damping.isFinite { break }
+        }
+        return GeometryConstraintSolution(document: current, residuals: residuals, converged: (residuals.map(abs).max() ?? 0) <= tolerance, iterations: iterations)
+    }
+}
+
+public struct GeometryConstraintSolution: Codable, Sendable {
+    public let document: GeometryDocument
+    public let residuals: [Double]
+    public let converged: Bool
+    public let iterations: Int
+}
+
+public struct SimilarityTransform: Codable, Sendable {
+    public let m11: Double, m12: Double, m21: Double, m22: Double, tx: Double, ty: Double
+    public init(m11: Double, m12: Double, m21: Double, m22: Double, tx: Double, ty: Double) {
+        self.m11 = m11; self.m12 = m12; self.m21 = m21; self.m22 = m22; self.tx = tx; self.ty = ty
+    }
+    public func apply(_ p: GeometryPoint) -> GeometryPoint { GeometryPoint(x: m11 * p.x + m12 * p.y + tx, y: m21 * p.x + m22 * p.y + ty) }
+    public var determinant: Double { m11 * m22 - m12 * m21 }
+    public var scale: Double { hypot(m11, m21) }
+    public func validate() throws {
+        let firstLength = hypot(m11, m21), secondLength = hypot(m12, m22)
+        guard [m11,m12,m21,m22,tx,ty].allSatisfy(\.isFinite), firstLength > 0, abs(firstLength - secondLength) <= 1e-10 * firstLength, abs(m11 * m12 + m21 * m22) <= 1e-10 * firstLength * firstLength else { throw GeometryError.invalid("This transform must be a nonsingular Euclidean similarity.") }
+    }
+}
+
+public enum GeometryOperations {
+    public static func circumcircle(_ a: GeometryPoint, _ b: GeometryPoint, _ c: GeometryPoint) throws -> GeometryCircle {
+        let u = b - a, v = c - a, determinant = 2 * u.cross(v)
+        guard abs(determinant) > 1e-12 * u.length * v.length else { throw GeometryError.invalid("Three distinct, noncollinear points define a circumcircle.") }
+        let uu = u.dot(u), vv = v.dot(v)
+        let center = a + GeometryPoint(x: (v.y * uu - u.y * vv) / determinant, y: (u.x * vv - v.x * uu) / determinant)
+        return try GeometryCircle(center: center, radius: center.distance(to: a))
+    }
+
+    public static func intersections(_ first: GeometryValue, _ second: GeometryValue, tolerance: Double = 1e-10) throws -> [GeometryPoint] {
+        guard tolerance > 0, tolerance.isFinite else { throw GeometryError.invalid("Intersection tolerance must be positive.") }
+        func carrier(_ value: GeometryValue) throws -> GeometryValue {
+            switch value {
+            case .segment(let segment): return segment.length == 0 ? .point(segment.start) : .line(try GeometryLine(through: segment.start, and: segment.end))
+            case .ray(let ray): return .line(try GeometryLine(through: ray.origin, and: ray.origin + ray.direction))
+            default: return value
+            }
+        }
+        func contains(_ point: GeometryPoint, in value: GeometryValue) -> Bool {
+            switch value {
+            case .point(let p): return point.distance(to: p) <= tolerance
+            case .line(let line): return abs(line.signedDistance(to: point)) <= tolerance
+            case .segment(let segment): return point.distance(to: segment.start) + point.distance(to: segment.end) <= segment.length + tolerance
+            case .ray(let ray): return abs((point - ray.origin).cross(ray.direction)) <= tolerance && (point - ray.origin).dot(ray.direction) >= -tolerance
+            case .circle(let circle): return abs(point.distance(to: circle.center) - circle.radius) <= tolerance
+            case .conic(let conic): return abs(conic.value(at: point)) <= tolerance
+            default: return false
+            }
+        }
+        let a = try carrier(first), b = try carrier(second), candidates: [GeometryPoint]
+        switch (a, b) {
+        case (.point(let point), _): candidates = contains(point, in: b) ? [point] : []
+        case (_, .point(let point)): candidates = contains(point, in: a) ? [point] : []
+        case (.line(let l), .line(let m)):
+            let determinant = l.a * m.b - l.b * m.a
+            if abs(determinant) <= tolerance {
+                if abs(l.signedDistance(to: m.origin)) <= tolerance {
+                    if case .line = first { throw GeometryError.nonUniqueIntersection }
+                    if case .line = second { throw GeometryError.nonUniqueIntersection }
+                    if case .ray(let firstRay) = first, case .ray(let secondRay) = second, firstRay.direction.dot(secondRay.direction) > 0 { throw GeometryError.nonUniqueIntersection }
+                    func endpoints(_ value: GeometryValue) -> [GeometryPoint] {
+                        switch value { case .segment(let segment): [segment.start, segment.end]; case .ray(let ray): [ray.origin]; default: [] }
+                    }
+                    var common: [GeometryPoint] = []
+                    for point in endpoints(first) + endpoints(second) where contains(point, in: first) && contains(point, in: second) {
+                        if !common.contains(where: { $0.distance(to: point) <= tolerance }) { common.append(point) }
+                    }
+                    if common.count > 1 { throw GeometryError.nonUniqueIntersection }
+                    return common
+                }
+                return []
+            }
+            candidates = [GeometryPoint(x: (l.b * m.c - l.c * m.b) / determinant, y: (l.c * m.a - l.a * m.c) / determinant)]
+        case (.line(let line), .circle(let circle)), (.circle(let circle), .line(let line)):
+            let distance = line.signedDistance(to: circle.center)
+            let squared = circle.radius * circle.radius - distance * distance
+            if squared < -tolerance * max(1, circle.radius * circle.radius) { return [] }
+            let center = line.projection(of: circle.center)
+            if abs(squared) <= tolerance * max(1, circle.radius * circle.radius) { candidates = [center] }
+            else { let offset = line.direction * sqrt(max(0, squared)); candidates = [center - offset, center + offset] }
+        case (.circle(let firstCircle), .circle(let secondCircle)):
+            let delta = secondCircle.center - firstCircle.center, distance = delta.length, r = firstCircle.radius, s = secondCircle.radius
+            if distance <= tolerance {
+                if abs(r - s) <= tolerance { if r == 0 { return [firstCircle.center] }; throw GeometryError.nonUniqueIntersection }
+                return []
+            }
+            if distance > r + s + tolerance || distance < abs(r - s) - tolerance { return [] }
+            let along = (r * r - s * s + distance * distance) / (2 * distance), h2 = r * r - along * along
+            let direction = delta * (1 / distance), center = firstCircle.center + direction * along
+            if h2 <= tolerance * max(1, r * r) { candidates = [center] }
+            else { let offset = GeometryPoint(x: -direction.y, y: direction.x) * sqrt(h2); candidates = [center - offset, center + offset] }
+        case (.line(let line), .conic(let conic)), (.conic(let conic), .line(let line)):
+            let p = line.origin, d = line.direction, c = conic.coefficients
+            let aa = c[0] * d.x * d.x + c[1] * d.x * d.y + c[2] * d.y * d.y
+            let bb = 2 * c[0] * p.x * d.x + c[1] * (p.x * d.y + p.y * d.x) + 2 * c[2] * p.y * d.y + c[3] * d.x + c[4] * d.y
+            let cc = conic.value(at: p)
+            candidates = try realQuadratic(aa, bb, cc).map { p + d * $0 }
+        default: throw GeometryError.unsupported("Intersection supports points, lines, segments, rays, circles, and line–conic pairs.")
+        }
+        return candidates.filter { $0.isFinite && contains($0, in: first) && contains($0, in: second) }.sorted { $0.x == $1.x ? $0.y < $1.y : $0.x < $1.x }
+    }
+
+    public static func transform(_ value: GeometryValue, by transform: SimilarityTransform) throws -> GeometryValue {
+        try transform.validate()
+        switch value {
+        case .point(let p): return .point(transform.apply(p))
+        case .line(let l): return .line(try GeometryLine(through: transform.apply(l.origin), and: transform.apply(l.origin + l.direction)))
+        case .segment(let s): return .segment(GeometrySegment(start: transform.apply(s.start), end: transform.apply(s.end)))
+        case .ray(let r): return .ray(try GeometryRay(origin: transform.apply(r.origin), direction: transform.apply(r.origin + r.direction) - transform.apply(r.origin)))
+        case .circle(let c): return .circle(try GeometryCircle(center: transform.apply(c.center), radius: c.radius * transform.scale))
+        case .polygon(let points): return .polygon(points.map(transform.apply))
+        case .arc(let a):
+            let center = transform.apply(a.center), start = transform.apply(a.point(at: 0)) - center
+            return .arc(try GeometryArc(center: center, radius: a.radius * transform.scale, startAngle: atan2(start.y, start.x), sweepAngle: (transform.determinant < 0 ? -1 : 1) * a.sweepAngle))
+        case .conic(let conic):
+            let c = conic.coefficients
+            let q = try Matrix([[c[0], c[1] / 2, c[3] / 2], [c[1] / 2, c[2], c[4] / 2], [c[3] / 2, c[4] / 2, c[5]]])
+            let determinant = transform.determinant
+            let ia = transform.m22 / determinant, ib = -transform.m12 / determinant, ic = -transform.m21 / determinant, id = transform.m11 / determinant
+            let inverse = try Matrix([[ia, ib, -ia * transform.tx - ib * transform.ty], [ic, id, -ic * transform.tx - id * transform.ty], [0,0,1]])
+            let result = try inverse.transposed().multiplied(by: q).multiplied(by: inverse).values
+            return .conic(.quadratic(a: result[0][0], b: 2 * result[0][1], c: result[1][1], d: 2 * result[0][2], e: 2 * result[1][2], f: result[2][2]))
+        }
+    }
+}
+
+public extension GeometryConic {
+    /// Coefficients A, B, C, D, E, F of the implicit quadratic polynomial.
+    var coefficients: [Double] {
+        switch self {
+        case .ellipse(let center, let a, let b, let rotation): return expanded(center: center, xSquared: 1 / (a * a), ySquared: 1 / (b * b), xLinear: 0, constant: -1, rotation: rotation)
+        case .hyperbola(let center, let a, let b, let rotation): return expanded(center: center, xSquared: 1 / (a * a), ySquared: -1 / (b * b), xLinear: 0, constant: -1, rotation: rotation)
+        case .parabola(let vertex, let p, let rotation): return expanded(center: vertex, xSquared: 0, ySquared: 1, xLinear: -4 * p, constant: 0, rotation: rotation)
+        case .quadratic(let a, let b, let c, let d, let e, let f): return [a,b,c,d,e,f]
+        }
+    }
+    private func expanded(center: GeometryPoint, xSquared: Double, ySquared: Double, xLinear: Double, constant: Double, rotation: Double) -> [Double] {
+        let cosine = cos(rotation), sine = sin(rotation)
+        let a = xSquared * cosine * cosine + ySquared * sine * sine
+        let b = 2 * cosine * sine * (xSquared - ySquared)
+        let c = xSquared * sine * sine + ySquared * cosine * cosine
+        let d = -2 * a * center.x - b * center.y + xLinear * cosine
+        let e = -b * center.x - 2 * c * center.y + xLinear * sine
+        let f = a * center.x * center.x + b * center.x * center.y + c * center.y * center.y - xLinear * (cosine * center.x + sine * center.y) + constant
+        return [a,b,c,d,e,f]
+    }
+}

@@ -1,0 +1,283 @@
+import Foundation
+
+public struct HighPrecisionResult: Codable, Sendable, Equatable {
+    /// Decimal rounded half away from zero, with `digits` fractional digits.
+    public var decimal: String
+    public var digits: Int
+    public var workingDigits: Int
+    public var method: String
+    public var notes: [String]
+    public var text: String { decimal }
+    public init(decimal: String, digits: Int, workingDigits: Int, method: String, notes: [String]) {
+        self.decimal = decimal; self.digits = digits; self.workingDigits = workingDigits; self.method = method; self.notes = notes
+    }
+}
+
+extension MathEngine {
+    /// Decimal fixed-point arithmetic with 24 guard digits. Unlike formatting a
+    /// Double, this computes elementary functions with arbitrary-size integers.
+    /// It is a numerical estimate, not certified interval arithmetic.
+    public func highPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:]) throws -> HighPrecisionResult {
+        guard (1...256).contains(digits) else { throw MathError.domain("High-precision decimal places must be in 1...256") }
+        let evaluator = DecimalEvaluator(engine: self, digits: digits)
+        var local: [String: BigInteger] = [:]
+        for (name, value) in bindings { local[name] = try evaluator.arithmetic.from(Rational(decimal: value)) }
+        let raw = try evaluator.evaluate(parse(source), variables: local, depth: 0)
+        let decimal = try Rational(raw, evaluator.arithmetic.scale).decimalString(places: digits)
+        return HighPrecisionResult(decimal: decimal, digits: digits, workingDigits: digits + 24, method: "arbitrary-integer fixed-point elementary functions", notes: ["Computed with 24 guard digits; displayed digits are not a certified error bound."] + evaluator.notes.sorted())
+    }
+    public func evaluateHighPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:]) throws -> HighPrecisionResult {
+        try highPrecision(source, digits: digits, bindings: bindings)
+    }
+}
+
+private struct DecimalArithmetic {
+    let digits: Int
+    let scale: BigInteger
+    init(digits: Int) { self.digits = digits; self.scale = try! BigInteger(10).power(digits) }
+    var one: BigInteger { scale }
+    func integer(_ n: Int64) -> BigInteger { BigInteger(n) * scale }
+    func quotient(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger {
+        let division = try a.quotientAndRemainder(dividingBy: b)
+        if division.remainder.magnitude * BigInteger(2) >= b.magnitude {
+            return division.quotient + BigInteger(a.isNegative != b.isNegative ? -1 : 1)
+        }
+        return division.quotient
+    }
+    func from(_ value: Rational) throws -> BigInteger { try quotient(value.numerator * scale, value.denominator) }
+    func multiply(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger { try quotient(a * b, scale) }
+    func divide(_ a: BigInteger, _ b: BigInteger) throws -> BigInteger { try quotient(a * scale, b) }
+    func divideInteger(_ a: BigInteger, _ b: Int64) throws -> BigInteger { try quotient(a, BigInteger(b)) }
+    func squareRoot(_ a: BigInteger) throws -> BigInteger {
+        guard !a.isNegative else { throw MathError.domain("High-precision real square root requires a nonnegative argument") }
+        let result = try (a * scale).squareRoot()
+        return result.root + (result.remainder * BigInteger(4) >= result.root * BigInteger(4) + .one ? .one : .zero)
+    }
+    func power(_ base: BigInteger, _ exponent: Int) throws -> BigInteger {
+        guard (-100_000...100_000).contains(exponent) else { throw MathError.resourceLimit("High-precision integer exponent is too large") }
+        if base.isZero && exponent <= 0 { throw MathError.domain("Zero to a nonpositive power is undefined") }
+        var n = abs(exponent), value = base, result = one
+        while n > 0 {
+            if n % 2 == 1 { result = try multiply(result, value) }
+            n /= 2
+            if n > 0 { value = try multiply(value, value) }
+            guard result.decimalDigitCount <= digits + 10_000, value.decimalDigitCount <= digits + 10_000 else { throw MathError.resourceLimit("High-precision result exceeds 10000 integer digits") }
+        }
+        return exponent < 0 ? try divide(one, result) : result
+    }
+    func exponential(_ a: BigInteger) throws -> BigInteger {
+        guard a.magnitude <= integer(10_000) else { throw MathError.resourceLimit("High-precision exponential requires |x| <= 10000") }
+        if a.isNegative { return try divide(one, exponential(-a)) }
+        var reduced = a, squarings = 0
+        let threshold = try divideInteger(one, 8)
+        while reduced > threshold { reduced = try divideInteger(reduced, 2); squarings += 1 }
+        var term = one, sum = one
+        for n in 1...(digits * 4 + 128) {
+            term = try divideInteger(multiply(term, reduced), Int64(n)); sum = sum + term
+            if term.magnitude <= .one {
+                for _ in 0..<squarings { sum = try multiply(sum, sum) }
+                return sum
+            }
+        }
+        throw MathError.nonConvergence("High-precision exponential series did not converge")
+    }
+    func logarithm(_ a: BigInteger) throws -> BigInteger {
+        guard a > .zero else { throw MathError.domain("High-precision real logarithm requires x > 0") }
+        var reduced = a, roots = 0
+        let lower = try divideInteger(one * BigInteger(4), 5), upper = try divideInteger(one * BigInteger(5), 4)
+        while reduced < lower || reduced > upper {
+            reduced = try squareRoot(reduced); roots += 1
+            guard roots <= 32 else { throw MathError.nonConvergence("Logarithm argument reduction did not converge") }
+        }
+        let z = try divide(reduced - one, reduced + one), square = try multiply(z, z)
+        var power = z, sum = z
+        for n in 1...(digits * 3 + 128) {
+            power = try multiply(power, square)
+            let term = try divideInteger(power, Int64(2 * n + 1)); sum = sum + term
+            if term.magnitude <= .one { return sum * (try BigInteger(2).power(roots + 1)) }
+        }
+        throw MathError.nonConvergence("High-precision logarithm series did not converge")
+    }
+    func arctangentSeries(_ a: BigInteger) throws -> BigInteger {
+        let square = try multiply(a, a)
+        var power = a, sum = a
+        for n in 1...(digits * 4 + 128) {
+            power = try multiply(power, square)
+            let term = try divideInteger(power, Int64(2 * n + 1))
+            sum = n % 2 == 1 ? sum - term : sum + term
+            if term.magnitude <= .one { return sum }
+        }
+        throw MathError.nonConvergence("High-precision arctangent series did not converge")
+    }
+    func pi() throws -> BigInteger {
+        let a = try arctangentSeries(divideInteger(one, 5)), b = try arctangentSeries(divideInteger(one, 239))
+        return a * BigInteger(16) - b * BigInteger(4)
+    }
+    func arctangent(_ a: BigInteger, pi: BigInteger) throws -> BigInteger {
+        if a.isNegative { return try -arctangent(-a, pi: pi) }
+        if a > one { return try divideInteger(pi, 2) - arctangent(divide(one, a), pi: pi) }
+        var reduced = a, doublings = 0
+        while reduced > (try divideInteger(one, 4)) {
+            reduced = try divide(reduced, one + squareRoot(one + multiply(reduced, reduced))); doublings += 1
+        }
+        return try arctangentSeries(reduced) * BigInteger(2).power(doublings)
+    }
+    func sineCosine(_ a: BigInteger, pi: BigInteger) throws -> (sin: BigInteger, cos: BigInteger) {
+        guard a.magnitude <= integer(1_000_000) else { throw MathError.resourceLimit("High-precision trigonometry requires |radians| <= 1000000") }
+        let fullTurn = pi * BigInteger(2)
+        var x = try a.quotientAndRemainder(dividingBy: fullTurn).remainder
+        if x > pi { x = x - fullTurn }; if x < -pi { x = x + fullTurn }
+        let square = try multiply(x, x)
+        var sinTerm = x, sinSum = x, cosTerm = one, cosSum = one
+        for n in 1...(digits * 4 + 128) {
+            sinTerm = try -divideInteger(multiply(sinTerm, square), Int64((2 * n) * (2 * n + 1)))
+            cosTerm = try -divideInteger(multiply(cosTerm, square), Int64((2 * n - 1) * (2 * n)))
+            sinSum = sinSum + sinTerm; cosSum = cosSum + cosTerm
+            if sinTerm.magnitude <= .one && cosTerm.magnitude <= .one { return (sinSum, cosSum) }
+        }
+        throw MathError.nonConvergence("High-precision trigonometric series did not converge")
+    }
+}
+
+private final class DecimalEvaluator {
+    let engine: MathEngine
+    let arithmetic: DecimalArithmetic
+    let requestedDigits: Int
+    var notes = Set<String>()
+    var steps = 0
+    var cachedPi: BigInteger?
+    init(engine: MathEngine, digits: Int) { self.engine = engine; requestedDigits = digits; arithmetic = DecimalArithmetic(digits: digits + 24) }
+    func pi() throws -> BigInteger {
+        if let cachedPi { return cachedPi }
+        let result = try arithmetic.pi(); cachedPi = result; return result
+    }
+    func value(_ binding: MathValue, name: String) throws -> BigInteger {
+        switch binding {
+        case .exact(let rational): return try arithmetic.from(rational)
+        case .real(let real):
+            guard real.isFinite else { throw MathError.domain("Nonfinite decimal binding") }
+            notes.insert("Binding \(name) originated as binary64; extra displayed digits cannot recover lost input precision.")
+            return try arithmetic.from(Rational(decimal: String(real)))
+        default: throw MathError.unsupported("High-precision evaluation currently requires real scalar bindings")
+        }
+    }
+    func condition(_ expression: MathExpression, variables: [String: BigInteger], depth: Int) throws -> Bool {
+        if case .symbol("true") = expression { return true }; if case .symbol("false") = expression { return false }
+        if case .unary("not", let child) = expression { return try !condition(child, variables: variables, depth: depth + 1) }
+        guard case .binary(let op, let lhs, let rhs) = expression else { throw MathError.domain("A Boolean condition is required") }
+        if op == "and" { return try condition(lhs, variables: variables, depth: depth + 1) && condition(rhs, variables: variables, depth: depth + 1) }
+        if op == "or" { return try condition(lhs, variables: variables, depth: depth + 1) || condition(rhs, variables: variables, depth: depth + 1) }
+        let a = try evaluate(lhs, variables: variables, depth: depth + 1), b = try evaluate(rhs, variables: variables, depth: depth + 1)
+        switch op { case "=": return a == b; case "!=": return a != b; case "<": return a < b; case ">": return a > b; case "<=": return a <= b; case ">=": return a >= b; default: throw MathError.domain("Unsupported decimal condition") }
+    }
+    func evaluate(_ expression: MathExpression, variables: [String: BigInteger], depth: Int) throws -> BigInteger {
+        steps += 1
+        guard steps <= 100_000, depth <= 128 else { throw MathError.resourceLimit("High-precision evaluation exceeded its work budget") }
+        switch expression {
+        case .number(let rational): return try arithmetic.from(rational)
+        case .real(let real): return try value(.real(real), name: "literal")
+        case .symbol(let name):
+            if let value = variables[name] { return value }
+            if let binding = engine.constants[name] { return try value(binding, name: name) }
+            if name == "pi" { return try pi() }; if name == "tau" { return try pi() * BigInteger(2) }; if name == "e" { return try arithmetic.exponential(arithmetic.one) }
+            throw MathError.undefinedSymbol(name)
+        case .unary(let op, let child):
+            let x = try evaluate(child, variables: variables, depth: depth + 1)
+            switch op {
+            case "+": return x
+            case "-": return -x
+            case "%": return try arithmetic.divideInteger(x, 100)
+            case "!":
+                let division = try x.quotientAndRemainder(dividingBy: arithmetic.scale)
+                guard division.remainder.isZero, let n = division.quotient.int64Value, n >= 0, n <= 10_000 else { throw MathError.domain("Decimal factorial needs an integer in 0...10000") }
+                var result = BigInteger.one
+                if n >= 2 { for i in 2...n { result = result * BigInteger(i) } }
+                return result * arithmetic.scale
+            default: throw MathError.unsupported("Unsupported high-precision unary operation")
+            }
+        case .binary(let op, let lhs, let rhs):
+            let a = try evaluate(lhs, variables: variables, depth: depth + 1), b = try evaluate(rhs, variables: variables, depth: depth + 1)
+            switch op {
+            case "+": return a + b
+            case "-": return a - b
+            case "*": return try arithmetic.multiply(a, b)
+            case "/": return try arithmetic.divide(a, b)
+            case "^":
+                let exponent = try b.quotientAndRemainder(dividingBy: arithmetic.scale)
+                if exponent.remainder.isZero, let n = exponent.quotient.int64Value, n >= -100_000, n <= 100_000 { return try arithmetic.power(a, Int(n)) }
+                if a.isZero && b > .zero { return .zero }
+                guard a > .zero else { throw MathError.domain("A positive base is required for a noninteger real decimal power") }
+                return try arithmetic.exponential(arithmetic.multiply(b, arithmetic.logarithm(a)))
+            default: throw MathError.unsupported("High-precision result must be a real scalar")
+            }
+        case .piecewise(let branches, let otherwise):
+            for branch in branches { if try condition(branch.condition, variables: variables, depth: depth + 1) { return try evaluate(branch.value, variables: variables, depth: depth + 1) } }
+            if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1) }
+            throw MathError.domain("No piecewise branch applies")
+        case .call(let originalName, let arguments):
+            if originalName == "if" {
+                guard arguments.count == 3 else { throw MathError.functionArity(originalName, expected: "3", actual: arguments.count) }
+                return try evaluate(condition(arguments[0], variables: variables, depth: depth + 1) ? arguments[1] : arguments[2], variables: variables, depth: depth + 1)
+            }
+            if let function = engine.userFunctions[originalName] {
+                guard function.parameters.count == arguments.count else { throw MathError.functionArity(originalName, expected: String(function.parameters.count), actual: arguments.count) }
+                var local = variables
+                for (name, argument) in zip(function.parameters, arguments) { local[name] = try evaluate(argument, variables: variables, depth: depth + 1) }
+                return try evaluate(function.expression, variables: local, depth: depth + 1)
+            }
+            let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
+            let name = originalName.lowercased()
+            if name == "log", values.count == 2 {
+                guard values[1] > .zero, values[1] != arithmetic.one else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
+                return try arithmetic.divide(arithmetic.logarithm(values[0]), arithmetic.logarithm(values[1]))
+            }
+            guard values.count == 1 else { throw MathError.functionArity(originalName, expected: "1 (or log(value, base))", actual: values.count) }
+            let x = values[0], one = arithmetic.one
+            switch name {
+            case "abs": return x.magnitude
+            case "sqrt": return try arithmetic.squareRoot(x)
+            case "exp": return try arithmetic.exponential(x)
+            case "ln": return try arithmetic.logarithm(x)
+            case "log", "log10": return try arithmetic.divide(arithmetic.logarithm(x), arithmetic.logarithm(arithmetic.integer(10)))
+            case "log2": return try arithmetic.divide(arithmetic.logarithm(x), arithmetic.logarithm(arithmetic.integer(2)))
+            case "sin", "cos", "tan", "sec", "csc", "cot":
+                let pi = try pi(), angle = engine.angleMode == .degrees ? try arithmetic.divideInteger(arithmetic.multiply(x, pi), 180) : x
+                let result = try arithmetic.sineCosine(angle, pi: pi)
+                let threshold = try BigInteger(10).power(12)
+                if ["tan", "sec"].contains(name), result.cos.magnitude <= threshold { throw MathError.domain("Trigonometric pole at the requested precision") }
+                if ["csc", "cot"].contains(name), result.sin.magnitude <= threshold { throw MathError.domain("Trigonometric pole at the requested precision") }
+                switch name { case "sin": return result.sin; case "cos": return result.cos; case "tan": return try arithmetic.divide(result.sin, result.cos); case "sec": return try arithmetic.divide(one, result.cos); case "csc": return try arithmetic.divide(one, result.sin); default: return try arithmetic.divide(result.cos, result.sin) }
+            case "atan", "arctan", "asin", "arcsin", "acos", "arccos":
+                let pi = try pi(), result: BigInteger
+                if name == "atan" || name == "arctan" { result = try arithmetic.arctangent(x, pi: pi) }
+                else {
+                    guard x.magnitude <= one else { throw MathError.domain("Inverse sine/cosine requires x in [-1,1]") }
+                    let sineInverse: BigInteger
+                    if x == one { sineInverse = try arithmetic.divideInteger(pi, 2) }
+                    else if x == -one { sineInverse = try -arithmetic.divideInteger(pi, 2) }
+                    else { sineInverse = try arithmetic.arctangent(arithmetic.divide(x, arithmetic.squareRoot(one - arithmetic.multiply(x, x))), pi: pi) }
+                    result = name == "acos" || name == "arccos" ? try arithmetic.divideInteger(pi, 2) - sineInverse : sineInverse
+                }
+                return engine.angleMode == .degrees ? try arithmetic.divide(result * BigInteger(180), pi) : result
+            case "sinh", "cosh", "tanh":
+                let positive = try arithmetic.exponential(x), negative = try arithmetic.exponential(-x)
+                if name == "sinh" { return try arithmetic.divideInteger(positive - negative, 2) }
+                if name == "cosh" { return try arithmetic.divideInteger(positive + negative, 2) }
+                return try arithmetic.divide(positive - negative, positive + negative)
+            case "degrees": return try arithmetic.divide(x * BigInteger(180), pi())
+            case "radians": return try arithmetic.divideInteger(arithmetic.multiply(x, pi()), 180)
+            case "floor", "ceil", "trunc", "round":
+                let division = try x.quotientAndRemainder(dividingBy: one)
+                var result = division.quotient
+                if name == "round" { result = try arithmetic.quotient(x, one) }
+                else if !division.remainder.isZero {
+                    if name == "floor" && x.isNegative { result = result - .one }
+                    if name == "ceil" && !x.isNegative { result = result + .one }
+                }
+                return result * one
+            default: throw MathError.unsupported("\(originalName) has no arbitrary-decimal implementation; binary64 fallback is deliberately not used")
+            }
+        case .list: throw MathError.unsupported("High-precision evaluation returns one real scalar; evaluate list items individually")
+        }
+    }
+}

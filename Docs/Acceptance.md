@@ -1,0 +1,59 @@
+# Acceptance for the complete 0.1.0 Beta 1 target
+
+`Coverage.json` is the machine-readable scope ledger. Implementation, tests and
+acceptance are different facts. Pending or partial rows block a release. The
+initial source checkpoint does not count as a completed Beta.
+
+## Automated evidence
+
+Run `swift test --parallel`, then `python3 script/test_interfaces.py`. Record the
+actual toolchain, source fingerprint (`python3 script/release_gate.py
+--fingerprint`), test results and workflow URL. Run Xcode's real macOS app target
+and `script/make_distribution.sh`. Artifact manifests must describe actual
+signature/notarization state. A successful CI launch is not physical UI testing.
+
+Mathematical checks include exact arithmetic, domain-preserving transformations,
+repeated/extraneous/no/infinite solutions, non-roots near zero, singular
+integrals, discontinuous limits, pole-safe plotting, complex eigenpairs,
+residuals, regression, distributions, constraints and high-precision fixtures.
+Transport checks execute the actual CLI and MCP binaries and exercise file
+revisions; they do not merely call the same method twice in a unit test.
+
+## Actual Mac acceptance to record
+
+Use an Apple Silicon Mac running macOS 27. Record model, RAM, OS, Xcode, display
+scale/refresh, build number, source fingerprint, date, exact actions and evidence.
+Use examples and synthetic data; no private classroom files are needed.
+
+1. Launch from a clean user profile and Finder; open/save/close/reopen multiple
+   documents; autosave and undo/redo across formula/table/geometry/slider edits.
+2. Move the app away from its build folder; run bundled CLI/MCP and verify version
+   resources. Confirm App Intents are discoverable and executable in Shortcuts.
+3. Edit the same document from CLI while native UI has unsaved edits. Verify a
+   conflict choice, no silent data loss, and coordinated saves.
+4. Type and navigate nested fractions, radicals, scripts, matrices and cases with
+   keyboard/Chinese IME. Select, replace, delete, paste LaTeX/Unicode; verify exact
+   expression roundtrip and correct focus/selection after undo.
+5. Check plot discontinuities, strict/non-strict inequality fill, tracing,
+   trackpad pan/pinch, 3D orbit/zoom, movable geometry, slider/timer changes and
+   crossings. Track errors and work cancellation under rapid edits.
+6. Disable external network and keep optional local AI off. Exercise every core
+   feature. Local model explanations must refer to verified results and remain
+   optional. No output from a language model is a proof or numeric oracle.
+7. Validate recognition against a labeled set of printed and handwritten
+   fractions/matrices/cases with measured expression accuracy and correction
+   workflow. Generic Vision text OCR alone does not satisfy general 2D math OCR.
+8. Full keyboard use, VoiceOver reading order/labels, audio trace, reduced motion,
+   reduced transparency, high contrast, Retina, light/dark, multiple windows.
+9. Export/import all declared editable formats; verify any loss explicitly.
+   Inspect PDF/PNG/SVG visually and confirm rendered exports are not advertised
+   as editable mathematical documents.
+10. Measure representative load (1000 expressions, 100k data points, 3D mesh),
+    p50/p95 responsiveness, peak memory, cancellation latency and frame pacing.
+    Record actual workloads and results; do not claim a frame rate from CPU-only
+    sampling or CI timing.
+
+The release gate additionally requires accurate release notes, immutable tags,
+complete per-feature evidence, native artifacts and matching hashes. Optional
+Developer ID credentials are not fabricated; ad-hoc artifacts must be labeled
+as such. No release is created while any full-scope requirement is missing.

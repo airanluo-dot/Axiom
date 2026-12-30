@@ -1,0 +1,266 @@
+import Foundation
+
+enum BuiltinFunctions {
+    static func arity(_ name: String, _ values: [MathValue], _ range: ClosedRange<Int>) throws {
+        guard range.contains(values.count) else { throw MathError.functionArity(name, expected: range.lowerBound == range.upperBound ? String(range.lowerBound) : "\(range.lowerBound)...\(range.upperBound)", actual: values.count) }
+    }
+    static func integer(_ value: MathValue) throws -> Int {
+        if case .exact(let rational) = value, rational.isInteger, let integer = rational.numerator.int64Value {
+            guard integer >= Int64(Int.min), integer <= Int64(Int.max) else { throw MathError.resourceLimit("Integer is outside machine index range") }
+            return Int(integer)
+        }
+        let real = try value.requireReal()
+        guard real.rounded() == real, abs(real) <= 9_007_199_254_740_991 else { throw MathError.domain("An exactly representable integer is required") }
+        return Int(real)
+    }
+    static func exactInteger(_ value: MathValue) throws -> BigInteger {
+        if case .exact(let rational) = value, rational.isInteger { return rational.numerator }
+        return BigInteger(Int64(try integer(value)))
+    }
+    static func flattened(_ values: [MathValue]) -> [MathValue] {
+        values.flatMap { if case .list(let list) = $0 { return list }; return [$0] }
+    }
+    static func sum(_ values: [Double]) -> Double {
+        var result = 0.0, correction = 0.0
+        for value in values { let adjusted = value - correction; let next = result + adjusted; correction = (next - result) - adjusted; result = next }
+        return result
+    }
+    static func numericList(_ value: MathValue) throws -> [Double] { try value.requireList().map { try $0.requireReal() } }
+    static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions) throws -> MathValue {
+        let name = originalName.lowercased()
+        let scalarNames: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot", "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh", "sqrt", "cbrt", "exp", "ln", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "trunc", "factorial", "real", "imag", "imaginary", "conj", "arg", "degrees", "radians", "erf", "gamma", "lgamma"]
+        if scalarNames.contains(name), values.count == 1, case .list(let list) = values[0] {
+            return .list(try list.map { try checked(apply(originalName, [$0], options: options)) })
+        }
+        switch name {
+        case "sum", "total", "product", "mean", "count", "length", "median", "min", "max", "stdev", "stdevp", "variance", "var", "varp", "mad":
+            let list = flattened(values)
+            if name == "count" || name == "length" { return .integer(Int64(list.count)) }
+            if name == "sum" || name == "total" || name == "product" {
+                return try list.reduce(.integer(name == "product" ? 1 : 0)) { try arithmetic(name == "product" ? "*" : "+", $0, $1) }
+            }
+            guard !list.isEmpty else { throw MathError.domain("\(name) requires at least one value") }
+            if name == "mean" { return try arithmetic("/", apply("total", list, options: options), .integer(Int64(list.count))) }
+            let sorted = try list.map { ($0, try $0.requireReal()) }.sorted { $0.1 < $1.1 }
+            if name == "min" { return sorted.first!.0 }; if name == "max" { return sorted.last!.0 }
+            if name == "median" {
+                let middle = sorted.count / 2
+                if sorted.count % 2 == 1 { return sorted[middle].0 }
+                return try arithmetic("/", arithmetic("+", sorted[middle - 1].0, sorted[middle].0), .integer(2))
+            }
+            let reals = sorted.map(\.1), mean = sum(sorted.map(\.1)) / Double(sorted.count)
+            if name == "mad" { return .real(sum(reals.map { abs($0 - mean) }) / Double(reals.count)) }
+            let population = name == "stdevp" || name == "varp"
+            guard population || reals.count >= 2 else { throw MathError.domain("Sample variance requires at least two values") }
+            let result = sum(reals.map { ($0 - mean) * ($0 - mean) }) / Double(reals.count - (population ? 0 : 1))
+            return .real(name == "stdev" || name == "stdevp" ? sqrt(result) : result)
+        case "quantile", "quartile":
+            try arity(name, values, 2...2)
+            let sorted = try numericList(values[0]).sorted(); var probability = try values[1].requireReal()
+            if name == "quartile" { probability /= 4 }
+            guard !sorted.isEmpty, (0...1).contains(probability) else { throw MathError.domain("Quantile requires nonempty data and probability in [0,1]") }
+            let index = probability * Double(sorted.count - 1), lower = Int(floor(index)), upper = Int(ceil(index))
+            return .real(sorted[lower] + (sorted[upper] - sorted[lower]) * (index - Double(lower)))
+        case "cov", "covp", "corr":
+            try arity(name, values, 2...2); let x = try numericList(values[0]), y = try numericList(values[1])
+            guard x.count == y.count, x.count >= (name == "covp" ? 1 : 2) else { throw MathError.dimensionMismatch("Paired data must have equal lengths and sufficient observations") }
+            let mx = sum(x) / Double(x.count), my = sum(y) / Double(y.count)
+            let cross = sum(zip(x, y).map { ($0 - mx) * ($1 - my) })
+            if name == "corr" {
+                let denominator = sqrt(sum(x.map { ($0 - mx) * ($0 - mx) }) * sum(y.map { ($0 - my) * ($0 - my) }))
+                guard denominator > 0 else { throw MathError.domain("Correlation is undefined for constant data") }
+                return .real(cross / denominator)
+            }
+            return .real(cross / Double(x.count - (name == "covp" ? 0 : 1)))
+        case "join": return .list(flattened(values))
+        case "sort", "reverse", "unique":
+            try arity(name, values, name == "sort" ? 1...2 : 1...1)
+            let list = try values[0].requireList()
+            if name == "reverse" { return .list(Array(list.reversed())) }
+            if name == "unique" {
+                var result: [MathValue] = []
+                for value in list { if !result.contains(value) { result.append(value) } }
+                return .list(result)
+            }
+            let keys = try (values.count == 2 ? values[1].requireList() : list).map { try $0.requireReal() }
+            guard keys.count == list.count else { throw MathError.dimensionMismatch("Sort keys must match the list length") }
+            return .list(list.indices.sorted { keys[$0] == keys[$1] ? $0 < $1 : keys[$0] < keys[$1] }.map { list[$0] })
+        case "repeat":
+            try arity(name, values, 2...2); let count = try integer(values[1])
+            guard (0...100_000).contains(count) else { throw MathError.resourceLimit("Repeat count must be in 0...100000") }
+            return .list(Array(repeating: values[0], count: count))
+        case "range":
+            try arity(name, values, 2...3); let first = try values[0].requireReal(), last = try values[1].requireReal()
+            let step = values.count == 3 ? try values[2].requireReal() : 1
+            guard step != 0 else { throw MathError.domain("Range step cannot be zero") }
+            let size = (last - first) / step
+            if size < 0 { return .list([]) }
+            guard size.isFinite, size < 100_000 else { throw MathError.resourceLimit("Range exceeds 100000 elements") }
+            return .list(try (0...Int(floor(size))).map { try arithmetic("+", values[0], arithmetic("*", values.count == 3 ? values[2] : .integer(1), .integer(Int64($0)))) })
+        case "at":
+            try arity(name, values, 2...2); let list = try values[0].requireList()
+            if case .list(let indices) = values[1] {
+                if indices.allSatisfy({ if case .boolean = $0 { return true }; return false }) {
+                    guard indices.count == list.count else { throw MathError.dimensionMismatch("List filter must match the list length") }
+                    return .list(try zip(list, indices).filter { try truth($0.1) }.map(\.0))
+                }
+                return .list(try indices.map { try apply("at", [values[0], $0], options: options) })
+            }
+            let index = try integer(values[1]); guard index >= 1, index <= list.count else { throw MathError.domain("List indices start at 1 and must not exceed the list length") }
+            return list[index - 1]
+        case "gcd", "lcm":
+            let items = flattened(values); guard !items.isEmpty else { throw MathError.domain("\(name) requires integers") }
+            let integers = try items.map(exactInteger)
+            var result = name == "gcd" ? BigInteger.zero : BigInteger.one
+            for integer in integers {
+                if name == "gcd" { result = BigInteger.gcd(result, integer) }
+                else if result.isZero || integer.isZero { result = .zero }
+                else { result = try (result.magnitude * integer.magnitude).quotientAndRemainder(dividingBy: BigInteger.gcd(result, integer)).quotient }
+            }
+            return .exact(Rational(result))
+        case "factorial":
+            try arity(name, values, 1...1); let n = try integer(values[0])
+            guard (0...10_000).contains(n) else { throw MathError.domain("Integer factorial requires n in 0...10000; use gamma for noninteger arguments") }
+            var result = BigInteger.one
+            if n >= 2 { for index in 2...n { result = result * BigInteger(Int64(index)) } }
+            return .exact(Rational(result))
+        case "ncr", "npr":
+            try arity(name, values, 2...2); let n = try integer(values[0]), r = try integer(values[1])
+            guard n >= 0, r >= 0, n <= 100_000 else { throw MathError.domain("Combinatorics requires nonnegative integers with n <= 100000") }
+            if r > n { return .integer(0) }
+            let count = name == "ncr" ? min(r, n - r) : r
+            var result = BigInteger.one
+            if count > 0 {
+                for index in 1...count {
+                    result = result * BigInteger(Int64(n - index + 1))
+                    if name == "ncr" { result = try result.quotientAndRemainder(dividingBy: BigInteger(Int64(index))).quotient }
+                    guard result.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Combinatoric result exceeds 100000 digits") }
+                }
+            }
+            return .exact(Rational(result))
+        case "complex": try arity(name, values, 2...2); return .complex(ComplexNumber(real: try values[0].requireReal(), imaginary: try values[1].requireReal()))
+        case "polar":
+            try arity(name, values, 2...2); let radius = try values[0].requireReal(), angle = try values[1].requireReal() * (options.angleUnit == .degrees ? .pi / 180 : 1)
+            return .complex(ComplexNumber(real: radius * cos(angle), imaginary: radius * sin(angle)))
+        case "root", "nthroot":
+            try arity(name, values, 2...2); let x = try values[0].requireReal(), n = try values[1].requireReal()
+            guard n != 0 else { throw MathError.domain("Zeroth root is undefined") }
+            if x < 0, n.rounded() == n, abs(n.truncatingRemainder(dividingBy: 2)) == 1 { return .real(-pow(-x, 1 / n)) }
+            return try arithmetic("^", values[0], .real(1 / n))
+        case "log":
+            try arity(name, values, 1...2)
+            let base = values.count == 2 ? try values[1].requireReal() : 10
+            guard base > 0, base != 1 else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
+            return try arithmetic("/", apply("ln", [values[0]], options: options), .real(log(base)))
+        case "atan2", "hypot", "mod", "remainder":
+            try arity(name, values, 2...2); let a = try values[0].requireReal(), b = try values[1].requireReal()
+            switch name {
+            case "atan2": guard a != 0 || b != 0 else { throw MathError.domain("atan2(0,0) is undefined") }; return .real(atan2(a, b) * (options.angleUnit == .degrees ? 180 / .pi : 1))
+            case "hypot": return .real(hypot(a, b))
+            default:
+                guard b != 0 else { throw MathError.divisionByZero }
+                if case .exact(let x) = values[0], case .exact(let y) = values[1], x.isInteger, y.isInteger {
+                    var remainder = try x.numerator.quotientAndRemainder(dividingBy: y.numerator).remainder
+                    if name == "mod", !remainder.isZero, remainder.isNegative != y.numerator.isNegative { remainder = remainder + y.numerator }
+                    return .exact(Rational(remainder))
+                }
+                return .real(name == "mod" ? a - b * floor(a / b) : a.truncatingRemainder(dividingBy: b))
+            }
+        case "round":
+            try arity(name, values, 1...2); let places = values.count == 2 ? try integer(values[1]) : 0
+            guard (-300...300).contains(places) else { throw MathError.domain("Binary64 round digits must be in -300...300") }
+            let factor = pow(10, Double(places)); return try checked(.real((values[0].requireReal() * factor).rounded() / factor))
+        case "clamp":
+            try arity(name, values, 3...3); let x = try values[0].requireReal(), a = try values[1].requireReal(), b = try values[2].requireReal()
+            guard a <= b else { throw MathError.domain("Clamp lower bound exceeds upper bound") }; return .real(max(a, min(b, x)))
+        default: break
+        }
+
+        guard scalarNames.contains(name) else { throw MathError.unknownFunction(originalName) }
+        try arity(name, values, 1...1)
+        let value = values[0]
+        if ["real", "imag", "imaginary", "conj", "arg", "abs"].contains(name) {
+            guard let complex = value.complexValue else { throw MathError.domain("\(name) requires a numeric value") }
+            switch name {
+            case "real": if case .exact = value { return value }; return .real(complex.real)
+            case "imag", "imaginary": return .real(complex.imaginary)
+            case "conj": return complex.imaginary == 0 ? value : .complex(complex.conjugate)
+            case "arg": guard complex.magnitude > 0 else { throw MathError.domain("arg(0) is undefined") }; return .real(complex.argument * (options.angleUnit == .degrees ? 180 / .pi : 1))
+            default: if case .exact(let rational) = value { return .exact(rational.numerator.isNegative ? -rational : rational) }; return .real(complex.magnitude)
+            }
+        }
+        if name == "sqrt" {
+            if case .exact(let rational) = value, !rational.numerator.isNegative {
+                let n = try rational.numerator.squareRoot(), d = try rational.denominator.squareRoot()
+                if n.remainder.isZero && d.remainder.isZero { return .exact(try Rational(n.root, d.root)) }
+            }
+            guard let complex = value.complexValue else { throw MathError.domain("sqrt requires a number") }
+            let result = complex.squareRoot()
+            return result.imaginary == 0 ? .real(result.real) : .complex(result)
+        }
+        if name == "ln", let complex = value.complexValue {
+            let result = try complex.logarithm(); return result.imaginary == 0 ? .real(result.real) : .complex(result)
+        }
+        if let complex = value.complexValue, complex.imaginary != 0, ["sin", "cos", "tan", "exp"].contains(name) {
+            let adjusted = options.angleUnit == .degrees && name != "exp" ? complex * ComplexNumber(real: .pi / 180) : complex
+            switch name {
+            case "sin": return .complex(adjusted.sine())
+            case "cos": return .complex(adjusted.cosine())
+            case "tan": return .complex(try adjusted.sine().divided(by: adjusted.cosine()))
+            default: return .complex(adjusted.exponential())
+            }
+        }
+        let x = try value.requireReal(), angle = x * (options.angleUnit == .degrees ? .pi / 180 : 1)
+        let outputAngle = options.angleUnit == .degrees ? 180 / Double.pi : 1
+        let result: Double
+        switch name {
+        case "sin": result = sin(angle)
+        case "cos": result = cos(angle)
+        case "tan": guard abs(cos(angle)) > 4 * Double.ulpOfOne else { throw MathError.domain("Tangent is undefined at an odd multiple of π/2") }; result = tan(angle)
+        case "sec": guard abs(cos(angle)) > 4 * Double.ulpOfOne else { throw MathError.divisionByZero }; result = 1 / cos(angle)
+        case "csc": guard abs(sin(angle)) > 4 * Double.ulpOfOne else { throw MathError.divisionByZero }; result = 1 / sin(angle)
+        case "cot": guard abs(sin(angle)) > 4 * Double.ulpOfOne else { throw MathError.divisionByZero }; result = cos(angle) / sin(angle)
+        case "asin", "arcsin": result = asin(x) * outputAngle
+        case "acos", "arccos": result = acos(x) * outputAngle
+        case "atan", "arctan": result = atan(x) * outputAngle
+        case "asec", "arcsec": guard abs(x) >= 1 else { throw MathError.domain("arcsec requires |x| >= 1") }; result = acos(1 / x) * outputAngle
+        case "acsc", "arccsc": guard abs(x) >= 1 else { throw MathError.domain("arccsc requires |x| >= 1") }; result = asin(1 / x) * outputAngle
+        case "acot", "arccot": result = atan2(1, x) * outputAngle
+        case "sinh": result = sinh(x)
+        case "cosh": result = cosh(x)
+        case "tanh": result = tanh(x)
+        case "sech": result = 1 / cosh(x)
+        case "csch": guard x != 0 else { throw MathError.divisionByZero }; result = 1 / sinh(x)
+        case "coth": guard x != 0 else { throw MathError.divisionByZero }; result = 1 / tanh(x)
+        case "asinh", "arcsinh": result = asinh(x)
+        case "acosh", "arccosh": result = acosh(x)
+        case "atanh", "arctanh": result = atanh(x)
+        case "asech": result = acosh(1 / x)
+        case "acsch": guard x != 0 else { throw MathError.divisionByZero }; result = asinh(1 / x)
+        case "acoth": result = atanh(1 / x)
+        case "exp": result = exp(x)
+        case "log10": result = log10(x)
+        case "log2": result = log2(x)
+        case "cbrt": result = cbrt(x)
+        case "sign", "sgn": return .integer(x == 0 ? 0 : (x < 0 ? -1 : 1))
+        case "floor", "ceil", "trunc":
+            if case .exact(let rational) = value {
+                let division = try rational.numerator.quotientAndRemainder(dividingBy: rational.denominator)
+                var integer = division.quotient
+                if !division.remainder.isZero {
+                    if name == "floor" && rational.numerator.isNegative { integer = integer - .one }
+                    if name == "ceil" && !rational.numerator.isNegative { integer = integer + .one }
+                }
+                return .exact(Rational(integer))
+            }
+            result = name == "floor" ? floor(x) : (name == "ceil" ? ceil(x) : x.rounded(.towardZero))
+        case "degrees": result = x * 180 / .pi
+        case "radians": result = x * .pi / 180
+        case "erf": result = erf(x)
+        case "gamma": result = tgamma(x)
+        case "lgamma": result = lgamma(x)
+        default: throw MathError.unknownFunction(originalName)
+        }
+        return try checked(.real(result))
+    }
+}

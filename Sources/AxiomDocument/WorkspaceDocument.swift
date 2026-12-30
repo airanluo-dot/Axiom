@@ -1,0 +1,113 @@
+import Foundation
+
+public enum WorkspaceMode: String, Codable, Sendable, CaseIterable { case learning, professional }
+public enum BlockKind: String, Codable, Sendable, CaseIterable { case expression, plot2D, plot3D, geometry, table, note, image, slider, action }
+
+public struct BlockStyle: Codable, Equatable, Sendable {
+    public var color: String
+    public var lineWidth: Double
+    public var opacity: Double
+    public init(color: String = "#0A84FF", lineWidth: Double = 2, opacity: Double = 1) { self.color = color; self.lineWidth = lineWidth; self.opacity = opacity }
+}
+public struct TableData: Codable, Equatable, Sendable {
+    public var columns: [String]
+    public var rows: [[String]]
+    public init(columns: [String] = ["x", "y"], rows: [[String]] = []) { self.columns = columns; self.rows = rows }
+    public func numericColumn(_ index: Int) throws -> [Double] {
+        guard columns.indices.contains(index) else { throw DocumentError.invalid("Column index is outside the table") }
+        return try rows.enumerated().map { row, cells in
+            guard cells.indices.contains(index), let number = Double(cells[index]), number.isFinite else { throw DocumentError.invalid("Row \(row + 1), column \(index + 1) is not a finite number") }
+            return number
+        }
+    }
+}
+public struct DocumentAsset: Codable, Equatable, Sendable {
+    public var name: String
+    public var mimeType: String
+    public var data: Data
+    public init(name: String, mimeType: String, data: Data) { self.name = name; self.mimeType = mimeType; self.data = data }
+}
+public struct SliderConfiguration: Codable, Equatable, Sendable {
+    public var variable: String
+    public var minimum: Double
+    public var maximum: Double
+    public var step: Double
+    public var value: Double
+    public var period: Double
+    public init(variable: String = "a", minimum: Double = -10, maximum: Double = 10, step: Double = 0.1, value: Double = 1, period: Double = 4) {
+        self.variable = variable; self.minimum = minimum; self.maximum = maximum; self.step = step; self.value = value; self.period = period
+    }
+}
+public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
+    public var id: UUID
+    public var kind: BlockKind
+    public var title: String
+    public var source: String
+    public var enabled: Bool
+    public var style: BlockStyle
+    public var table: TableData?
+    public var asset: DocumentAsset?
+    public var slider: SliderConfiguration?
+    public var plotKind: String?
+    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil) {
+        self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind
+    }
+}
+public struct WorkspaceSettings: Codable, Equatable, Sendable {
+    public var angleMode: String
+    public var precision: Int
+    public var xMin: Double
+    public var xMax: Double
+    public var yMin: Double
+    public var yMax: Double
+    public var zMin: Double
+    public var zMax: Double
+    public var showGrid: Bool
+    public init(angleMode: String = "radians", precision: Int = 15, xMin: Double = -10, xMax: Double = 10, yMin: Double = -10, yMax: Double = 10, zMin: Double = -10, zMax: Double = 10, showGrid: Bool = true) {
+        self.angleMode = angleMode; self.precision = precision; self.xMin = xMin; self.xMax = xMax; self.yMin = yMin; self.yMax = yMax; self.zMin = zMin; self.zMax = zMax; self.showGrid = showGrid
+    }
+}
+public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
+    public var schemaVersion: Int
+    public var id: UUID
+    public var title: String
+    public var revision: UUID
+    public var mode: WorkspaceMode
+    public var blocks: [MathBlock]
+    public var variables: [String: Double]
+    public var settings: WorkspaceSettings
+    public init(schemaVersion: Int = 1, id: UUID = UUID(), title: String = "Untitled", revision: UUID = UUID(), mode: WorkspaceMode = .learning, blocks: [MathBlock] = [], variables: [String: Double] = [:], settings: WorkspaceSettings = .init()) {
+        self.schemaVersion = schemaVersion; self.id = id; self.title = title; self.revision = revision; self.mode = mode; self.blocks = blocks; self.variables = variables; self.settings = settings
+    }
+    public func validated() throws -> Self {
+        guard schemaVersion == 1 else { throw DocumentError.unsupportedVersion(schemaVersion) }
+        guard Set(blocks.map(\.id)).count == blocks.count else { throw DocumentError.invalid("Block identifiers must be unique") }
+        guard [settings.xMin, settings.xMax, settings.yMin, settings.yMax, settings.zMin, settings.zMax].allSatisfy(\.isFinite), settings.xMin < settings.xMax, settings.yMin < settings.yMax, settings.zMin < settings.zMax else { throw DocumentError.invalid("Plot bounds must be finite and ordered") }
+        guard (1...256).contains(settings.precision), ["radians", "degrees"].contains(settings.angleMode) else { throw DocumentError.invalid("Precision must be 1...256 and angleMode radians or degrees") }
+        guard variables.values.allSatisfy(\.isFinite) else { throw DocumentError.invalid("Variables must be finite") }
+        for block in blocks {
+            guard block.style.lineWidth.isFinite, block.style.lineWidth > 0, block.style.opacity.isFinite, (0...1).contains(block.style.opacity) else { throw DocumentError.invalid("Invalid block style") }
+            if let table = block.table, !table.rows.allSatisfy({ $0.count == table.columns.count }) { throw DocumentError.invalid("Table rows have inconsistent column counts") }
+            if let s = block.slider {
+                guard !s.variable.isEmpty, [s.minimum, s.maximum, s.value, s.step, s.period].allSatisfy(\.isFinite), s.minimum < s.maximum, s.step > 0, s.period > 0, (s.minimum...s.maximum).contains(s.value) else { throw DocumentError.invalid("Invalid slider range, value or timing") }
+            }
+        }
+        return self
+    }
+    public func search(_ query: String) -> [MathBlock] {
+        blocks.filter { $0.title.localizedCaseInsensitiveContains(query) || $0.source.localizedCaseInsensitiveContains(query) || ($0.table?.rows.flatMap { $0 }.contains { $0.localizedCaseInsensitiveContains(query) } ?? false) }
+    }
+}
+public enum DocumentError: Error, LocalizedError, Sendable {
+    case invalid(String), unsupportedVersion(Int), conflict(expected: UUID, actual: UUID), exists(String), missing(String)
+    public var errorDescription: String? {
+        switch self {
+        case .invalid(let message): return message
+        case .unsupportedVersion(let version): return "Document schema \(version) is newer than this reader supports"
+        case .conflict(let expected, let actual): return "External changes detected; expected revision \(expected), found \(actual). Reload before saving."
+        case .exists(let path): return "A file already exists at \(path)"
+        case .missing(let path): return "No document exists at \(path)"
+        }
+    }
+}
+

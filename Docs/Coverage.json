@@ -1,0 +1,3587 @@
+{
+  "target": "v0.1.0-beta.1",
+  "referenceDate": "2026-12-30",
+  "scopePolicy": "All rows remain mandatory for the same complete first Beta. Source presence is not acceptance.",
+  "requirements": [
+    {
+      "id": "SCI-001",
+      "requirement": "arithmetic",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-002",
+      "requirement": "fractions",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-003",
+      "requirement": "radicals",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-004",
+      "requirement": "exponentials",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-005",
+      "requirement": "logarithms",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-006",
+      "requirement": "complex",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-007",
+      "requirement": "high-precision",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-008",
+      "requirement": "units",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-009",
+      "requirement": "degrees",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-010",
+      "requirement": "radians",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-011",
+      "requirement": "custom-functions",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-012",
+      "requirement": "lists",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-013",
+      "requirement": "sequences",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-014",
+      "requirement": "recursion",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-015",
+      "requirement": "percent",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "SCI-016",
+      "requirement": "ans",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-001",
+      "requirement": "sin",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-002",
+      "requirement": "cos",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-003",
+      "requirement": "tan",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-004",
+      "requirement": "csc",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-005",
+      "requirement": "sec",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-006",
+      "requirement": "cot",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-007",
+      "requirement": "asin",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-008",
+      "requirement": "acos",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-009",
+      "requirement": "atan",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-010",
+      "requirement": "acsc",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-011",
+      "requirement": "asec",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-012",
+      "requirement": "acot",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-013",
+      "requirement": "sinh",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-014",
+      "requirement": "cosh",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-015",
+      "requirement": "tanh",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-016",
+      "requirement": "csch",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-017",
+      "requirement": "sech",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-018",
+      "requirement": "coth",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-019",
+      "requirement": "exp",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-020",
+      "requirement": "ln",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-021",
+      "requirement": "log",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-022",
+      "requirement": "log-base",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-023",
+      "requirement": "derivative",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-024",
+      "requirement": "prime-derivative",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-025",
+      "requirement": "integral",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-026",
+      "requirement": "sum",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-027",
+      "requirement": "product",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-028",
+      "requirement": "lcm",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-029",
+      "requirement": "gcd",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-030",
+      "requirement": "mod",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-031",
+      "requirement": "ceil",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-032",
+      "requirement": "floor",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-033",
+      "requirement": "round",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-034",
+      "requirement": "sign",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-035",
+      "requirement": "nthroot",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-036",
+      "requirement": "nPr",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-037",
+      "requirement": "nCr",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-038",
+      "requirement": "factorial",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-039",
+      "requirement": "abs",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FN-040",
+      "requirement": "sqrt",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-001",
+      "requirement": "mean",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-002",
+      "requirement": "median",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-003",
+      "requirement": "min",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-004",
+      "requirement": "max",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-005",
+      "requirement": "quartile",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-006",
+      "requirement": "quantile",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-007",
+      "requirement": "stdev",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-008",
+      "requirement": "stdevp",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-009",
+      "requirement": "var",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-010",
+      "requirement": "cov",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-011",
+      "requirement": "covp",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-012",
+      "requirement": "mad",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-013",
+      "requirement": "corr",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-014",
+      "requirement": "spearman",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-015",
+      "requirement": "stats",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-016",
+      "requirement": "count",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-017",
+      "requirement": "total",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-018",
+      "requirement": "repeat",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-019",
+      "requirement": "join",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-020",
+      "requirement": "sort",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-021",
+      "requirement": "shuffle",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-022",
+      "requirement": "unique",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-023",
+      "requirement": "for",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-024",
+      "requirement": "with",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-025",
+      "requirement": "and",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LIST-026",
+      "requirement": "or",
+      "module": "AxiomMath",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-001",
+      "requirement": "normaldist",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-002",
+      "requirement": "tdist",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-003",
+      "requirement": "chisqdist",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-004",
+      "requirement": "uniformdist",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-005",
+      "requirement": "binomialdist",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-006",
+      "requirement": "poissondist",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-007",
+      "requirement": "geodist",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-008",
+      "requirement": "discretedist",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-009",
+      "requirement": "pdf",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-010",
+      "requirement": "cdf",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-011",
+      "requirement": "inversecdf",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "DIST-012",
+      "requirement": "seeded-random",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-001",
+      "requirement": "one-sample-z",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-002",
+      "requirement": "two-sample-z",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-003",
+      "requirement": "one-sample-t",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-004",
+      "requirement": "two-sample-t",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-005",
+      "requirement": "one-proportion-z",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-006",
+      "requirement": "two-proportion-z",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-007",
+      "requirement": "chisq-independence",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-008",
+      "requirement": "chisq-goodness-of-fit",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-009",
+      "requirement": "null-diagram",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-010",
+      "requirement": "p",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-011",
+      "requirement": "pleft",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-012",
+      "requirement": "pright",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-013",
+      "requirement": "score",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-014",
+      "requirement": "dof",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-015",
+      "requirement": "stderr",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-016",
+      "requirement": "confidence-interval",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-017",
+      "requirement": "lower",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-018",
+      "requirement": "upper",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INFER-019",
+      "requirement": "estimate",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-001",
+      "requirement": "explicit",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-002",
+      "requirement": "implicit",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-003",
+      "requirement": "polar",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-004",
+      "requirement": "parametric",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-005",
+      "requirement": "piecewise",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-006",
+      "requirement": "inequalities",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-007",
+      "requirement": "domain-restrictions",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-008",
+      "requirement": "asymptotes",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-009",
+      "requirement": "zero-points",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-010",
+      "requirement": "extrema",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-011",
+      "requirement": "intersections",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-012",
+      "requirement": "draggable-points",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-013",
+      "requirement": "coordinate-tracing",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-014",
+      "requirement": "sliders",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-015",
+      "requirement": "animation",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-016",
+      "requirement": "graph-styles",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-017",
+      "requirement": "histogram",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-018",
+      "requirement": "dotplot",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT2-019",
+      "requirement": "boxplot",
+      "module": "AxiomPlot",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "COLOR-001",
+      "requirement": "rgb",
+      "module": "AxiomAutomation",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "COLOR-002",
+      "requirement": "hsv",
+      "module": "AxiomAutomation",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "COLOR-003",
+      "requirement": "okhsv",
+      "module": "AxiomAutomation",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "COLOR-004",
+      "requirement": "oklab",
+      "module": "AxiomAutomation",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "COLOR-005",
+      "requirement": "oklch",
+      "module": "AxiomAutomation",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-001",
+      "requirement": "space-curves",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-002",
+      "requirement": "explicit-surfaces",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-003",
+      "requirement": "parametric-surfaces",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-004",
+      "requirement": "implicit-surfaces",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-005",
+      "requirement": "spatial-inequalities",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-006",
+      "requirement": "vectors",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-007",
+      "requirement": "tangent-planes",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-008",
+      "requirement": "cross-sections",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-009",
+      "requirement": "revolution",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-010",
+      "requirement": "spherical-coordinates",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-011",
+      "requirement": "cylindrical-coordinates",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-012",
+      "requirement": "camera",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-013",
+      "requirement": "segment",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-014",
+      "requirement": "triangle",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-015",
+      "requirement": "sphere",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-016",
+      "requirement": "distance",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-017",
+      "requirement": "midpoint",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-018",
+      "requirement": "vector-start",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "PLOT3-019",
+      "requirement": "vector-end",
+      "module": "AxiomPlot",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-001",
+      "requirement": "point",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-002",
+      "requirement": "line",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-003",
+      "requirement": "ray",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-004",
+      "requirement": "segment",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-005",
+      "requirement": "circle",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-006",
+      "requirement": "conics",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-007",
+      "requirement": "polygon",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-008",
+      "requirement": "midpoint",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-009",
+      "requirement": "intersection",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-010",
+      "requirement": "parallel",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-011",
+      "requirement": "perpendicular",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-012",
+      "requirement": "angle-bisector",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-013",
+      "requirement": "arc",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-014",
+      "requirement": "angle",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-015",
+      "requirement": "directed-angle",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-016",
+      "requirement": "glider",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-017",
+      "requirement": "vector",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-018",
+      "requirement": "length",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-019",
+      "requirement": "distance",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-020",
+      "requirement": "area",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-021",
+      "requirement": "perimeter",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-022",
+      "requirement": "vertices",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-023",
+      "requirement": "angles",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-024",
+      "requirement": "directed-angles",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-025",
+      "requirement": "segments",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-026",
+      "requirement": "radius",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-027",
+      "requirement": "center",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-028",
+      "requirement": "coterminal",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-029",
+      "requirement": "supplement",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-030",
+      "requirement": "vector-start",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-031",
+      "requirement": "vector-end",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-032",
+      "requirement": "dilate",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-033",
+      "requirement": "rotate",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-034",
+      "requirement": "reflect",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-035",
+      "requirement": "translate",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-036",
+      "requirement": "constraints",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "GEO-037",
+      "requirement": "proof-assistance",
+      "module": "AxiomGeometry",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-001",
+      "requirement": "equations",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-002",
+      "requirement": "systems",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-003",
+      "requirement": "factor",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-004",
+      "requirement": "expand",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-005",
+      "requirement": "simplify",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-006",
+      "requirement": "exact-solutions",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-007",
+      "requirement": "numeric-solutions",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-008",
+      "requirement": "limits",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-009",
+      "requirement": "derivatives",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-010",
+      "requirement": "antiderivatives",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-011",
+      "requirement": "definite-integrals",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-012",
+      "requirement": "series",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-013",
+      "requirement": "differential-equations",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-014",
+      "requirement": "extraneous-roots",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-015",
+      "requirement": "no-solutions",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-016",
+      "requirement": "infinite-solutions",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "CAS-017",
+      "requirement": "singularities",
+      "module": "AxiomMath",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-001",
+      "requirement": "add",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-002",
+      "requirement": "subtract",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-003",
+      "requirement": "multiply",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-004",
+      "requirement": "scale",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-005",
+      "requirement": "powers",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-006",
+      "requirement": "trace",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-007",
+      "requirement": "determinant",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-008",
+      "requirement": "inverse",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-009",
+      "requirement": "transpose",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-010",
+      "requirement": "rref",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-011",
+      "requirement": "rows",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-012",
+      "requirement": "columns",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-013",
+      "requirement": "matrix-creation",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-014",
+      "requirement": "matrix-indexing",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-015",
+      "requirement": "eigenvalues",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-016",
+      "requirement": "eigenvectors",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "MAT-017",
+      "requirement": "vector-spaces",
+      "module": "AxiomNumerics",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-001",
+      "requirement": "dependency-graph",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-002",
+      "requirement": "linked-variables",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-003",
+      "requirement": "actions",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-004",
+      "requirement": "timers",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-005",
+      "requirement": "notes",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-006",
+      "requirement": "tables",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-007",
+      "requirement": "images",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-008",
+      "requirement": "mixed-editing",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-009",
+      "requirement": "undo",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-010",
+      "requirement": "redo",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-011",
+      "requirement": "expression-management",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-012",
+      "requirement": "notebook-columns",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-013",
+      "requirement": "inline-math",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-014",
+      "requirement": "styled-text",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-015",
+      "requirement": "headings",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "WORK-016",
+      "requirement": "variable-tokens",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-001",
+      "requirement": "native-wysiwyg",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-002",
+      "requirement": "fractions",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-003",
+      "requirement": "roots",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-004",
+      "requirement": "subscripts",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-005",
+      "requirement": "powers",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-006",
+      "requirement": "matrices",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-007",
+      "requirement": "piecewise",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-008",
+      "requirement": "keyboard-shortcuts",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-009",
+      "requirement": "latex",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-010",
+      "requirement": "unicode",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-011",
+      "requirement": "natural-language",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-012",
+      "requirement": "image-ocr",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-013",
+      "requirement": "handwriting-ocr",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "INPUT-014",
+      "requirement": "editable-recognition",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-001",
+      "requirement": "automatic-classification",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-002",
+      "requirement": "domain-information",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-003",
+      "requirement": "solution-information",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-004",
+      "requirement": "intersection-information",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-005",
+      "requirement": "extrema-information",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-006",
+      "requirement": "learning-mode",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-007",
+      "requirement": "professional-mode",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-008",
+      "requirement": "chinese-english-terms",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-009",
+      "requirement": "verified-step-derivations",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-010",
+      "requirement": "concept-explanations",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-011",
+      "requirement": "error-location",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-012",
+      "requirement": "precision-controls",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "LEARN-013",
+      "requirement": "optional-local-ai",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-001",
+      "requirement": "macos27",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-002",
+      "requirement": "apple-silicon",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-003",
+      "requirement": "offline",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-004",
+      "requirement": "no-account",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-005",
+      "requirement": "liquid-glass",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-006",
+      "requirement": "keyboard",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-007",
+      "requirement": "trackpad",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-008",
+      "requirement": "retina",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-009",
+      "requirement": "multiwindow",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-010",
+      "requirement": "dark-light",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-011",
+      "requirement": "voiceover",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-012",
+      "requirement": "audio-trace",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-013",
+      "requirement": "reduced-motion",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "NATIVE-014",
+      "requirement": "reduced-transparency",
+      "module": "AxiomApp",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-001",
+      "requirement": "local-first",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-002",
+      "requirement": "readable-json",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-003",
+      "requirement": "schema-version",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-004",
+      "requirement": "third-party-editing",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-005",
+      "requirement": "finder",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-006",
+      "requirement": "drag-drop",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-007",
+      "requirement": "batch-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-008",
+      "requirement": "full-text-search",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-009",
+      "requirement": "autosave",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-010",
+      "requirement": "external-changes",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-011",
+      "requirement": "migration",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-012",
+      "requirement": "markdown-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-013",
+      "requirement": "markdown-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-014",
+      "requirement": "latex-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-015",
+      "requirement": "latex-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-016",
+      "requirement": "mathml-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-017",
+      "requirement": "mathml-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-018",
+      "requirement": "json-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-019",
+      "requirement": "json-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-020",
+      "requirement": "csv-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-021",
+      "requirement": "csv-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-022",
+      "requirement": "tsv-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-023",
+      "requirement": "tsv-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-024",
+      "requirement": "svg-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-025",
+      "requirement": "svg-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-026",
+      "requirement": "pdf-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-027",
+      "requirement": "pdf-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-028",
+      "requirement": "png-import",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-029",
+      "requirement": "png-export",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "FILES-030",
+      "requirement": "editable-vs-rendered",
+      "module": "AxiomDocument",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "EXT-001",
+      "requirement": "function-plugins",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "EXT-002",
+      "requirement": "algorithm-plugins",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "EXT-003",
+      "requirement": "plot-plugins",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "EXT-004",
+      "requirement": "importer-plugins",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "EXT-005",
+      "requirement": "tool-plugins",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "not_complete",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-001",
+      "requirement": "cli",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-002",
+      "requirement": "structured-api",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-003",
+      "requirement": "mcp",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-004",
+      "requirement": "app-intents",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-005",
+      "requirement": "create-document",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-006",
+      "requirement": "edit-document",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-007",
+      "requirement": "calculate",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-008",
+      "requirement": "solve",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-009",
+      "requirement": "plot",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-010",
+      "requirement": "generate-formulas",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-011",
+      "requirement": "graph-properties",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-012",
+      "requirement": "file-management",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-013",
+      "requirement": "import",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-014",
+      "requirement": "export",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-015",
+      "requirement": "batch",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-016",
+      "requirement": "structured-results",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-017",
+      "requirement": "schemas",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-018",
+      "requirement": "documentation",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-019",
+      "requirement": "shared-engine",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AGENT-020",
+      "requirement": "shared-documents",
+      "module": "AxiomAutomation",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-001",
+      "requirement": "single-version-source",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-002",
+      "requirement": "numeric-platform-fields",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-003",
+      "requirement": "monotonic-build",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-004",
+      "requirement": "semver-order",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-005",
+      "requirement": "beta-sequence",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-006",
+      "requirement": "stable-order",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-007",
+      "requirement": "no-downgrade",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-008",
+      "requirement": "beta-channel",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-009",
+      "requirement": "stable-channel",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-010",
+      "requirement": "notes-comparison",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-011",
+      "requirement": "actual-installer",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-012",
+      "requirement": "sha256",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-013",
+      "requirement": "immutable-tags",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-014",
+      "requirement": "truthful-signing",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-015",
+      "requirement": "truthful-notarization",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-016",
+      "requirement": "native-build",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-017",
+      "requirement": "physical-acceptance",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "RELEASE-018",
+      "requirement": "complete-first-beta",
+      "module": "AxiomVersion",
+      "source": "Docs/ProductRequirements.md",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    },
+    {
+      "id": "AUDIO-001",
+      "requirement": "tone frequency/gain and audio graph exploration",
+      "module": "AxiomApp",
+      "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+      "implementation": "partial",
+      "automatedVerification": "not_run",
+      "acceptance": "pending",
+      "evidence": []
+    }
+  ]
+}

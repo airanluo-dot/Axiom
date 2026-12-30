@@ -1,0 +1,73 @@
+# Axiom contributor and Agent contract
+
+Work in this repository. Its existing `main` history is the only project base.
+The single delivery goal is **Axiom 0.1.0 Beta 1**, tag `v0.1.0-beta.1`.
+The entire product requirement is in `Docs/ProductRequirements.md`; do not shrink
+the first Beta into an MVP or turn internal module work into separate releases.
+
+## Architecture
+
+- `AxiomMath`: parser, source diagnostics, exact arithmetic, complex values, symbolic calculus.
+- `AxiomNumerics`: linear algebra, distributions, statistics, regression and simulation.
+- `AxiomPlot`: 2D sampling and 3D meshes; the UI and machine API share these algorithms.
+- `AxiomGeometry`: construction dependency graph, constraints and measurements.
+- `AxiomDocument`: open JSON documents, revisions, CSV/TSV, common file semantics.
+- `AxiomAutomation`: shared operation dispatcher, workspace evaluation and format adapters.
+- `AxiomApp`: macOS 27 SwiftUI/AppKit; use system controls and Liquid Glass.
+- `axiom` and `axiom-mcp`: adapters over the same dispatcher, never separate solvers.
+
+Use `swift test` for core correctness. Use `./script/build_and_run.sh` on an Apple
+Silicon Mac with Xcode 27 to build an actual app bundle and launch it. The Codex
+Run action points at that script. `./script/make_distribution.sh` builds real
+DMG/ZIP artifacts and their checksums. A Linux/source check is not a Mac build or
+physical acceptance result. CI launch proves only that a process launches.
+
+## Native and offline requirements
+
+Swift, SwiftUI, AppKit, Core Graphics, Metal, Accelerate, Vision and other Apple
+frameworks are allowed. Compatible licensed native C/C++ math libraries are
+allowed after recording source/license/version. No Electron, Tauri, WebView,
+WKWebView, cross-platform UI, remote math API or account dependency. Optional
+localhost language models explain verified computation only. No proprietary
+Desmos code, assets, reverse engineering or copied branding.
+
+## Correctness and evidence
+
+Respect domains when simplifying or solving; distinguish identity, no solution,
+finite solutions and undetermined. Numerical sampling cannot establish global
+completeness or prove a limit. Report convergence, intervals, precision and
+residuals. Tests should target real mathematical and integration risks.
+Never replace an unsupported operation with fabricated output. Record remaining
+scope in `Docs/Coverage.json`; `implemented`, `tested`, and `accepted` are separate.
+Do not mark a row accepted without a reproducible evidence link.
+
+## Versions and publishing
+
+Edit only `Sources/AxiomVersion/Resources/Version.json` for version metadata.
+Run `python3 script/version.py` to generate Xcode and bundle fields.
+`MARKETING_VERSION`/`CFBundleShortVersionString` contain numeric `0.1.0`.
+`CURRENT_PROJECT_VERSION`/`CFBundleVersion` contain a monotonically increasing
+legal numeric build. Beta metadata stays separate. Compare SemVer numerically;
+Stable follows all Betas for the same core version. Never overwrite a published
+tag or release, and never downgrade. Beta accepts later Betas and Stable; Stable
+defaults to Stable only. Release notes compare a Beta to the preceding Beta and
+a Stable to the preceding Stable. The first Beta must meet every requirement.
+
+Publishing is gated by `script/release_gate.py`, complete feature evidence,
+actual native build/tests, physical acceptance, real artifacts, checksums and
+accurate release notes. Do not publish an empty release or claim a Developer ID,
+notarization, accessibility/performance result that was not actually obtained.
+
+## Agent operation
+
+Use `axiom capabilities` or MCP `tools/list` for machine descriptions.
+`axiom request '{"operation":"evaluate","arguments":{"expression":"1/3+1/6"}}'`
+returns structured JSON from the shared evaluator. Files are ordinary UTF-8
+`.axiom` JSON; see `Schema/workspace.schema.json`. Revision preconditions prevent
+silent overwrites of outside edits. Preserve unknown future schema files and
+report a version incompatibility instead of rewriting them.
+
+Routine technical decisions and parallel agent work are authorized. Coordinate
+file ownership; keep a single coherent build. Preserve all user work. Do not
+send messages or post comments on behalf of the user without authorization.
+

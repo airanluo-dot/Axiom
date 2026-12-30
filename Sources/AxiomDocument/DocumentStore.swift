@@ -1,0 +1,64 @@
+import Foundation
+#if canImport(Darwin)
+import Darwin
+#else
+import Glibc
+#endif
+
+/// The same JSON codec and version validation are used by the app, CLI and MCP.
+public enum DocumentCodec {
+    public static func encode(_ document: WorkspaceDocument) throws -> Data {
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        return try encoder.encode(document.validated())
+    }
+    public static func decode(_ data: Data) throws -> WorkspaceDocument {
+        try JSONDecoder().decode(WorkspaceDocument.self, from: data).validated()
+    }
+}
+
+public struct DocumentStore: Sendable {
+    public init() {}
+    public func load(from url: URL) throws -> WorkspaceDocument { try DocumentCodec.decode(Data(contentsOf: url)) }
+    /// Serializes cooperating process writers; expected revision protects against lost edits.
+    @discardableResult public func save(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID? = nil) throws -> WorkspaceDocument {
+        let parent = url.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+        let lockURL = url.appendingPathExtension("lock")
+        let descriptor = open(lockURL.path, O_CREAT | O_RDWR, mode_t(0o600))
+        guard descriptor >= 0 else { throw DocumentError.invalid("Cannot open document writer lock") }
+        defer { _ = close(descriptor) }
+        guard flock(descriptor, LOCK_EX) == 0 else { throw DocumentError.invalid("Cannot acquire document writer lock") }
+        defer { _ = flock(descriptor, LOCK_UN) }
+        if FileManager.default.fileExists(atPath: url.path) {
+            let existing = try load(from: url)
+            guard let expectedRevision else { throw DocumentError.exists(url.path) }
+            guard existing.revision == expectedRevision else { throw DocumentError.conflict(expected: expectedRevision, actual: existing.revision) }
+        } else if expectedRevision != nil { throw DocumentError.missing(url.path) }
+        var saved = document; saved.revision = UUID()
+        try DocumentCodec.encode(saved).write(to: url, options: .atomic)
+        return saved
+    }
+    public func list(in directory: URL, recursive: Bool = true) throws -> [URL] {
+        let values: [URL]
+        if recursive {
+            guard let enumerator = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles]) else { throw DocumentError.missing(directory.path) }
+            values = enumerator.compactMap { $0 as? URL }
+        } else { values = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) }
+        return values.filter { $0.pathExtension.lowercased() == "axiom" }.sorted { $0.path < $1.path }
+    }
+}
+
+public struct DocumentHistory: Sendable {
+    private var past: [WorkspaceDocument] = []
+    private var future: [WorkspaceDocument] = []
+    public private(set) var current: WorkspaceDocument
+    public init(_ document: WorkspaceDocument) { current = document }
+    public var canUndo: Bool { !past.isEmpty }
+    public var canRedo: Bool { !future.isEmpty }
+    public mutating func replace(with document: WorkspaceDocument) {
+        guard document != current else { return }; past.append(current); future.removeAll(); current = document
+    }
+    public mutating func undo() { guard let previous = past.popLast() else { return }; future.append(current); current = previous }
+    public mutating func redo() { guard let next = future.popLast() else { return }; past.append(current); current = next }
+}
+
