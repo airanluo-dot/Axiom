@@ -233,7 +233,7 @@ enum BuiltinFunctions {
         default: break
         }
 
-        guard scalarNames.contains(name) else { throw MathError.unknownFunction(originalName) }
+        guard scalarUnaryNames.contains(name) else { throw MathError.unknownFunction(originalName) }
         try arity(name, values, 1...1)
         let value = values[0]
         if case .exact(let rational) = value {

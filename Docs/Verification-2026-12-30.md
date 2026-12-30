@@ -383,3 +383,13 @@ macOS SDK. New Swift compilation, mathematics, AppKit and Metal assertions must
 run in the corresponding CI jobs before any pass is recorded. The preceding
 build's pass counts do not cover this snapshot. Known shape-planning, timer and
 recognition limits remain part of the same unreleased first-Beta target.
+
+### Build 33 compilation and build 34 repair
+
+[Build 33](https://github.com/airanluo-dot/Axiom/actions/runs/52809538030)
+stopped during shared Swift compilation. `BuiltinFunctions` retained one old
+`scalarNames` reference after exposing its shared broadcast metadata as
+`scalarUnaryNames`. A slice-planning integer-array concatenation was inferred
+as Foundation `IndexPath` rather than `[Int]`. Build 34 fixes that name and
+explicitly annotates the integer array. No Swift tests, CLI/MCP harness, native
+job or packaging step passed in build 33; no assertions were changed.

@@ -592,7 +592,7 @@ private final class ComponentPlanner {
             let last: Int?
             if values.count == 3 { last = try scalar(values[2], operation: "Slice end") }
             else { last = nil }
-            let parameters = [first] + (last.map { [$0] } ?? [])
+            let parameters: [Int] = [first] + (last.map { [$0] } ?? [])
             let sourceIndices = try materialize(literal(.list(source.indices.map { .integer(Int64($0 + 1)) })))
             let indexList = try node(.call("slice", [sourceIndices] + parameters, builtinOnly: true, globals: [:]), symbols: symbols(parameters))
             if let actual = try constantValue(indexList) {
