@@ -40,10 +40,10 @@ public struct MCPConnection: Sendable {
         switch method {
         case "tools/list":
             if params["cursor"] != nil { return Self.error(id: responseID, code: -32602, message: "This server returns the complete list without pagination") }
-            do { return result(.object(["tools": try .from(ToolRegistry.tools)])) }
+            do { return result(.object(["tools": try .from(service.toolDescriptors)])) }
             catch { return Self.error(id: responseID, code: -32603, message: "Tool description encoding failed") }
         case "tools/call":
-            guard let name = params["name"]?.stringValue, ToolRegistry.tools.contains(where: { $0.name == name }) else {
+            guard let name = params["name"]?.stringValue, service.toolDescriptors.contains(where: { $0.name == name }) else {
                 return Self.error(id: responseID, code: -32602, message: "Unknown tool")
             }
             guard params["arguments"] == nil || params["arguments"]?.objectValue != nil else { return Self.error(id: responseID, code: -32602, message: "arguments must be an object") }

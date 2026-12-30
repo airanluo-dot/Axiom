@@ -106,8 +106,8 @@ final class NumericsTests: XCTestCase {
         XCTAssertEqual(try discrete.pdf(3), 4.0 / 6, accuracy: 1e-15)
         XCTAssertEqual(try discrete.quantile(0), 1)
         XCTAssertEqual(try discrete.quantile(1), 3)
-        XCTAssertEqual(try discrete.sample(count: 100, seed: 7), discrete.sample(count: 100, seed: 7))
-        XCTAssertNotEqual(try discrete.sample(count: 100, seed: 7), discrete.sample(count: 100, seed: 8))
+        XCTAssertEqual(try discrete.sample(count: 100, seed: 7), try discrete.sample(count: 100, seed: 7))
+        XCTAssertNotEqual(try discrete.sample(count: 100, seed: 7), try discrete.sample(count: 100, seed: 8))
     }
     func testInvalidDistributionsAndUnboundedQuantileAreErrors() {
         XCTAssertThrowsError(try Distribution.normal(mean: 0, standardDeviation: 0).cdf(0))

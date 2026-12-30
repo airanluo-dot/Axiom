@@ -151,7 +151,7 @@ struct WorkspaceInspector: View {
             }
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled, workspace.revision == document.revision, analysisSource == expression else { return }
         switch result {
         case .success(let value): analysis = value; analysisError = nil
         case .failure(let error): analysis = nil; analysisError = error.localizedDescription

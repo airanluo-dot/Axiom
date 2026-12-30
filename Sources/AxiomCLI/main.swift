@@ -53,7 +53,7 @@ do {
         } else if remainder.hasPrefix("{") {
             let values = try JSONDecoder().decode([String: JSONValue].self, from: Data(remainder.utf8))
             operation = .init(operation: command, arguments: values)
-        } else if ["evaluate", "parse", "simplify", "expand", "factor", "differentiate", "integrate", "solve", "analyze", "plot2d", "plot3d"].contains(command) {
+        } else if ["evaluate", "parse", "simplify", "expand", "factor", "differentiate", "explain.differentiate", "integrate", "solve", "analyze", "plot2d", "plot3d"].contains(command) {
             operation = .init(operation: command, arguments: ["expression": .string(remainder)])
         } else if command == "natural" { operation = .init(operation: command, arguments: ["text": .string(remainder)]) }
         else { operation = .init(operation: command) }

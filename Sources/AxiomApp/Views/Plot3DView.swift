@@ -18,11 +18,18 @@ private struct PlotSnapshot3D: Sendable {
     var meshes: [RenderedMesh] = []
     var curves: [RenderedSpaceCurve] = []
     var errors: [String] = []
+    var space: PlotCoordinateSpace3D?
 }
 
 private struct RenderedSpaceCurve: Sendable {
     var block: MathBlock
-    var curve: Curve3D
+    var segments: [[Point3D]]
+}
+
+private struct PlotCameraCommand {
+    enum Kind { case left, right, up, down, nearer, farther }
+    let id = UUID()
+    let kind: Kind
 }
 
 struct Plot3DView: View {
@@ -31,21 +38,36 @@ struct Plot3DView: View {
     @State private var isRendering = false
     @State private var wireframe = false
     @State private var resetCamera = UUID()
+    @State private var cameraCommand: PlotCameraCommand?
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Text("拖动旋转 · 双指缩放 · 按住 Shift 平移").font(.callout).foregroundStyle(.secondary)
+                Text("拖动旋转 · 双指缩放 · 按住 Shift 平移").font(.callout).foregroundStyle(.secondary).lineLimit(1)
                 Spacer()
                 if isRendering { ProgressView().controlSize(.small) }
                 Toggle("线框", systemImage: "cube.transparent", isOn: $wireframe).toggleStyle(.button).controlSize(.small)
+                Menu("相机", systemImage: "view.3d") {
+                    Button("左转") { cameraCommand = PlotCameraCommand(kind: .left) }
+                    Button("右转") { cameraCommand = PlotCameraCommand(kind: .right) }
+                    Button("向上旋转") { cameraCommand = PlotCameraCommand(kind: .up) }
+                    Button("向下旋转") { cameraCommand = PlotCameraCommand(kind: .down) }
+                    Divider()
+                    Button("拉近") { cameraCommand = PlotCameraCommand(kind: .nearer) }
+                    Button("拉远") { cameraCommand = PlotCameraCommand(kind: .farther) }
+                }.fixedSize()
                 Button("重置相机", systemImage: "scope") { resetCamera = UUID() }.labelStyle(.iconOnly)
             }.padding(10)
             Divider()
-            NativeSurfaceView(snapshot: snapshot, settings: workspace.settings, wireframe: wireframe, resetCamera: resetCamera)
+            NativeSurfaceView(snapshot: snapshot, wireframe: wireframe, resetCamera: resetCamera, cameraCommand: cameraCommand)
+                .focusable()
+                .onKeyPress(.leftArrow) { cameraCommand = PlotCameraCommand(kind: .left); return .handled }
+                .onKeyPress(.rightArrow) { cameraCommand = PlotCameraCommand(kind: .right); return .handled }
+                .onKeyPress(.upArrow) { cameraCommand = PlotCameraCommand(kind: .up); return .handled }
+                .onKeyPress(.downArrow) { cameraCommand = PlotCameraCommand(kind: .down); return .handled }
                 .accessibilityLabel("三维数学图像")
                 .accessibilityValue("\(snapshot.meshes.count) 个曲面，\(snapshot.curves.count) 条空间曲线，\(snapshot.meshes.reduce(0) { $0 + $1.mesh.triangles.count }) 个三角面")
-                .accessibilityHint("图形数据可通过导出和 Agent 接口读取；鼠标拖动旋转，滚动缩放。")
+                .accessibilityHint("方向键旋转，或使用相机菜单中的旋转与缩放命令。图形数据可通过 Agent 接口读取。")
                 .overlay(alignment: .bottomLeading) {
                     if !snapshot.errors.isEmpty {
                         VStack(alignment: .leading, spacing: 4) {
@@ -67,21 +89,26 @@ struct Plot3DView: View {
             let bounds = PlotBounds3D(xMin: settings.xMin, xMax: settings.xMax,
                                        yMin: settings.yMin, yMax: settings.yMax,
                                        zMin: settings.zMin, zMax: settings.zMax)
-            do { try bounds.validate() }
+            let space: PlotCoordinateSpace3D
+            do { space = try PlotCoordinateSpace3D(settings: settings); result.space = space }
             catch { result.errors.append(error.localizedDescription); return result }
             for block in document.blocks where block.enabled && block.kind == .plot3D && !block.source.isEmpty {
                 if Task.isCancelled { break }
                 do {
                     if block.plotKind == "curve" {
+                        let curve = try WorkspacePlotter.curve3D(source: block.source, document: document, range: settings.xMin...settings.xMax)
                         result.curves.append(RenderedSpaceCurve(block: block,
-                            curve: try WorkspacePlotter.curve3D(source: block.source, document: document, range: settings.xMin...settings.xMax)))
+                            segments: try curve.segments.map { try $0.map(space.point) }))
                     } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
                         let region = try WorkspacePlotter.region3D(source: block.source, document: document, bounds: bounds)
-                        result.meshes.append(RenderedMesh(block: block, mesh: region.boundary, interior: region.interiorSamples,
+                        result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(region.boundary), interior: try region.interiorSamples.map(space.point),
                                                           isRegion: true, strictBoundary: relation.op == "<" || relation.op == ">"))
                     } else {
                         result.meshes.append(RenderedMesh(block: block,
-                            mesh: try WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds)))
+                            mesh: try space.mesh(WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds))))
+                    }
+                    if let mesh = result.meshes.last, mesh.block.id == block.id {
+                        result.errors.append(contentsOf: mesh.mesh.warnings.map { "\(block.title.isEmpty ? block.source : block.title)：\($0)" })
                     }
                 } catch { result.errors.append("\(block.title.isEmpty ? block.source : block.title)：\(error.localizedDescription)") }
             }
@@ -94,9 +121,9 @@ struct Plot3DView: View {
 
 private struct NativeSurfaceView: NSViewRepresentable {
     var snapshot: PlotSnapshot3D
-    var settings: WorkspaceSettings
     var wireframe: Bool
     var resetCamera: UUID
+    var cameraCommand: PlotCameraCommand?
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -118,7 +145,7 @@ private struct NativeSurfaceView: NSViewRepresentable {
             scene.rootNode.childNodes.filter { $0.name == "surface" || $0.name == "axes" }.forEach { $0.removeFromParentNode() }
             for item in snapshot.curves {
                 var vertices: [SCNVector3] = [], indices: [UInt32] = []
-                for segment in item.curve.segments where segment.count > 1 {
+                for segment in item.segments where segment.count > 1 {
                     let start = vertices.count
                     vertices.append(contentsOf: segment.map { SCNVector3(Float($0.x), Float($0.z), Float(-$0.y)) })
                     for index in 0..<(segment.count - 1) { indices.append(contentsOf: [UInt32(start + index), UInt32(start + index + 1)]) }
@@ -189,22 +216,24 @@ private struct NativeSurfaceView: NSViewRepresentable {
             reset(view, scene: scene)
             context.coordinator.reset = resetCamera
         }
+        if let cameraCommand, context.coordinator.command != cameraCommand.id {
+            moveCamera(cameraCommand.kind, in: view)
+            context.coordinator.command = cameraCommand.id
+        }
         view.setNeedsDisplay(view.bounds)
     }
 
     private func reset(_ view: SCNView, scene: SCNScene) {
         scene.rootNode.childNodes.filter { $0.name == "camera" }.forEach { $0.removeFromParentNode() }
-        let center = SCNVector3(Float((settings.xMin + settings.xMax) / 2),
-                               Float((settings.zMin + settings.zMax) / 2), Float(-(settings.yMin + settings.yMax) / 2))
-        let span = max(settings.xMax - settings.xMin, max(settings.yMax - settings.yMin, settings.zMax - settings.zMin))
+        let center = SCNVector3Zero
         let camera = SCNCamera()
         camera.fieldOfView = 48
-        camera.zNear = max(0.001, span / 1000)
-        camera.zFar = max(1000, span * 50)
+        camera.zNear = 0.001
+        camera.zFar = 1000
         let node = SCNNode()
         node.name = "camera"
         node.camera = camera
-        node.position = SCNVector3(center.x + Float(span * 1.1), center.y + Float(span * 0.9), center.z + Float(span * 1.1))
+        node.position = SCNVector3(1.1, 0.9, 1.1)
         node.look(at: center)
         scene.rootNode.addChildNode(node)
         view.pointOfView = node
@@ -213,14 +242,17 @@ private struct NativeSurfaceView: NSViewRepresentable {
     }
 
     private func addAxes(to scene: SCNScene) {
-        let extent = Float(max(settings.xMax - settings.xMin, max(settings.yMax - settings.yMin, settings.zMax - settings.zMin)) * 0.65)
-        let points: [(SCNVector3, SCNVector3, NSColor)] = [
-            (SCNVector3(-extent, 0, 0), SCNVector3(extent, 0, 0), .systemRed),
-            (SCNVector3(0, 0, -extent), SCNVector3(0, 0, extent), .systemGreen),
-            (SCNVector3(0, -extent, 0), SCNVector3(0, extent, 0), .systemBlue)
+        guard let space = snapshot.space else { return }
+        let bounds = space.bounds
+        let points: [(Point3D, Point3D, NSColor)] = [
+            (Point3D(x: bounds.xMin, y: 0, z: 0), Point3D(x: bounds.xMax, y: 0, z: 0), .systemRed),
+            (Point3D(x: 0, y: bounds.yMin, z: 0), Point3D(x: 0, y: bounds.yMax, z: 0), .systemGreen),
+            (Point3D(x: 0, y: 0, z: bounds.zMin), Point3D(x: 0, y: 0, z: bounds.zMax), .systemBlue)
         ]
         for (start, end, color) in points {
-            let source = SCNGeometrySource(vertices: [start, end])
+            guard let first = try? space.point(start), let last = try? space.point(end) else { continue }
+            let source = SCNGeometrySource(vertices: [SCNVector3(Float(first.x), Float(first.z), Float(-first.y)),
+                                                    SCNVector3(Float(last.x), Float(last.z), Float(-last.y))])
             let indices: [UInt32] = [0, 1]
             let data = indices.withUnsafeBytes { Data($0) }
             let element = SCNGeometryElement(data: data, primitiveType: .line, primitiveCount: 1, bytesPerIndex: 4)
@@ -235,10 +267,31 @@ private struct NativeSurfaceView: NSViewRepresentable {
         }
     }
 
+    private func moveCamera(_ command: PlotCameraCommand.Kind, in view: SCNView) {
+        guard let camera = view.pointOfView else { return }
+        let target = view.defaultCameraController.target
+        let x = Double(camera.position.x - target.x), y = Double(camera.position.y - target.y), z = Double(camera.position.z - target.z)
+        var radius = max(0.001, hypot(hypot(x, y), z))
+        var azimuth = atan2(z, x), elevation = asin(max(-1, min(1, y / radius)))
+        switch command {
+        case .left: azimuth -= .pi / 12
+        case .right: azimuth += .pi / 12
+        case .up: elevation = min(.pi * 0.49, elevation + .pi / 12)
+        case .down: elevation = max(-.pi * 0.49, elevation - .pi / 12)
+        case .nearer: radius = max(0.01, radius / 1.25)
+        case .farther: radius = min(500, radius * 1.25)
+        }
+        camera.position = SCNVector3(target.x + Float(radius * cos(elevation) * cos(azimuth)),
+                                     target.y + Float(radius * sin(elevation)),
+                                     target.z + Float(radius * cos(elevation) * sin(azimuth)))
+        camera.look(at: target)
+    }
+
     final class Coordinator {
         var snapshot: UUID?
         var reset: UUID?
         var wireframe = false
+        var command: UUID?
     }
 }
 #endif

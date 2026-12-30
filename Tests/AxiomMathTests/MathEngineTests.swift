@@ -77,6 +77,12 @@ final class MathEngineTests: XCTestCase {
         XCTAssertThrowsError(try engine.evaluateReal("sqrt(-1)"))
         XCTAssertThrowsError(try engine.evaluate("1/0"))
         XCTAssertThrowsError(try engine.evaluate("0^0"))
+        let largeDivision = try ComplexNumber(real: 1e308, imaginary: -0.5e308).divided(by: ComplexNumber(real: 0.5, imaginary: 0.5))
+        XCTAssertEqual(largeDivision.real, 0.5e308, accuracy: 1e294)
+        XCTAssertEqual(largeDivision.imaginary, -1.5e308, accuracy: 1e294)
+        let large = ComplexNumber(real: 1.7e308, imaginary: 1.7e308)
+        XCTAssertEqual(try large.logarithm().real, log(1.7e308) + log(2) / 2, accuracy: 1e-12)
+        XCTAssertTrue(large.squareRoot().isFinite)
     }
 
     func testDegreesAndRadianConversions() throws {

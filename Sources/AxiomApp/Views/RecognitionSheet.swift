@@ -3,10 +3,12 @@ import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
 import Observation
-import AxiomMath
+import AxiomDocument
+import AxiomAutomation
 
 struct RecognitionSheet: View {
     @Environment(\.dismiss) private var dismiss
+    var workspace: WorkspaceDocument
     var insert: (String) -> Void
     @State private var image: NSImage?
     @State private var recognized = ""
@@ -15,6 +17,7 @@ struct RecognitionSheet: View {
     @State private var isDrawing = false
     @State private var drawing = HandwritingModel()
     @State private var recognitionToken = UUID()
+    @State private var validation = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -62,11 +65,22 @@ struct RecognitionSheet: View {
         }
         .padding(24)
         .frame(width: 720)
+        .task(id: recognized) { await validate() }
+        .task(id: workspace.revision) { await validate() }
+        .onDisappear { recognitionToken = UUID() }
     }
 
-    private var validation: String {
-        do { return "计算：\(try MathEngine().evaluate(recognized).description)" }
-        catch { return error.localizedDescription }
+    private func validate() async {
+        guard !recognized.isEmpty else { validation = ""; return }
+        do { try await Task.sleep(for: .milliseconds(200)) } catch { return }
+        var candidate = workspace
+        let expression = MathBlock(kind: .expression, source: recognized)
+        candidate.blocks.append(expression)
+        let snapshot = candidate
+        let worker = Task.detached(priority: .userInitiated) { WorkspaceEvaluator.evaluate(snapshot).results[expression.id] }
+        let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+        guard !Task.isCancelled, workspace.revision == snapshot.revision, recognized == expression.source, let result else { return }
+        validation = result.error ?? (["计算：" + result.text] + result.notes).joined(separator: "\n")
     }
 
     private func chooseImage() {

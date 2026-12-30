@@ -19,6 +19,7 @@ struct WorkspaceBlockCard: View {
     @State private var previewNote = false
     @State private var explanation: String?
     @State private var explaining = false
+    @State private var explanationTask: Task<Void, Never>?
     @AppStorage("localAIEnabled") private var localAIEnabled = false
     @AppStorage("localAIEndpoint") private var localAIEndpoint = "http://127.0.0.1:1234/v1"
     @AppStorage("localAIModel") private var localAIModel = ""
@@ -54,11 +55,17 @@ struct WorkspaceBlockCard: View {
                         }
                     }
                 }
+                ForEach(Array(result.notes.enumerated()), id: \.offset) { _, note in
+                    Text(note).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                }
             }
             if workspace.mode == .learning, block.kind == .expression, localAIEnabled, let result, result.error == nil {
                 HStack {
-                    Button("解释计算结果", systemImage: "text.bubble") { explain(result.text) }.disabled(explaining)
-                    if explaining { ProgressView().controlSize(.small) }
+                    Button("解释计算结果", systemImage: "text.bubble") { explain(([result.text] + result.notes).joined(separator: "\n")) }.disabled(explaining)
+                    if explaining {
+                        ProgressView().controlSize(.small)
+                        Button("取消解释") { cancelExplanation() }
+                    }
                 }.controlSize(.small)
                 if let explanation {
                     Text("本机 AI 解释").font(.caption).foregroundStyle(.secondary)
@@ -70,7 +77,11 @@ struct WorkspaceBlockCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(nsColor: .textBackgroundColor).opacity(0.65), in: RoundedRectangle(cornerRadius: 10))
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(nsColor: .separatorColor).opacity(0.45)))
-        .onChange(of: block.source) { _, _ in explanation = nil }
+        .onChange(of: block.source) { _, _ in cancelExplanation(); explanation = nil }
+        .onChange(of: result?.text) { _, _ in cancelExplanation(); explanation = nil }
+        .onChange(of: result?.notes) { _, _ in cancelExplanation(); explanation = nil }
+        .onChange(of: localAIEnabled) { _, enabled in if !enabled { cancelExplanation() } }
+        .onDisappear { cancelExplanation() }
     }
 
     @ViewBuilder private var content: some View {
@@ -143,16 +154,23 @@ struct WorkspaceBlockCard: View {
     }
 
     private func explain(_ result: String) {
+        cancelExplanation()
         explaining = true
         let requestedExpression = block.source
-        Task {
+        explanationTask = Task {
             do {
                 let text = try await LocalExplanationService(endpoint: localAIEndpoint, model: localAIModel)
                     .explain(expression: requestedExpression, verifiedResult: result, language: "简体中文，并在重要术语后附英文")
-                if block.source == requestedExpression { explanation = text }
-            } catch { if block.source == requestedExpression { explanation = error.localizedDescription } }
-            explaining = false
+                if !Task.isCancelled, block.source == requestedExpression { explanation = text }
+            } catch { if !Task.isCancelled, block.source == requestedExpression { explanation = error.localizedDescription } }
+            if !Task.isCancelled { explaining = false }
         }
+    }
+
+    private func cancelExplanation() {
+        explanationTask?.cancel()
+        explanationTask = nil
+        explaining = false
     }
 }
 

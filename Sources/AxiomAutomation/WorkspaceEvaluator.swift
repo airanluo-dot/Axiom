@@ -41,8 +41,8 @@ public enum WorkspaceEvaluator {
         return nil
     }
 
-    public static func makeEngine(_ document: WorkspaceDocument) throws -> (MathEngine, [String: Double]) {
-        let built = build(document)
+    public static func makeEngine(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> (MathEngine, [String: Double]) {
+        let built = build(document, mathModules: mathModules)
         if let diagnostic = built.diagnostics.first { throw AutomationError.invalidArgument(diagnostic) }
         return (built.engine, built.variables)
     }
@@ -51,11 +51,15 @@ public enum WorkspaceEvaluator {
         Dictionary(document.blocks.filter(\.enabled).compactMap(definition).filter { $0.parameters == nil }.map { ($0.name, $0.expression) }, uniquingKeysWith: { _, last in last })
     }
 
-    private static func build(_ document: WorkspaceDocument) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: MathValue], diagnostics: [String]) {
+    private static func build(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: MathValue], diagnostics: [String]) {
         var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians)
         NumericalFunctionBridge.install(into: &engine)
         var variables = document.variables
         var values: [UUID: MathValue] = [:]; var diagnostics: [String] = []
+        for module in mathModules {
+            do { try module.install(into: &engine) }
+            catch { diagnostics.append("\(module.identifier): \(error.localizedDescription)") }
+        }
         for block in document.blocks where block.enabled && block.kind == .slider {
             if let s = block.slider { variables[s.variable] = s.value }
         }
@@ -97,8 +101,8 @@ public enum WorkspaceEvaluator {
         return (engine, variables, values, diagnostics)
     }
 
-    public static func evaluate(_ document: WorkspaceDocument) -> WorkspaceEvaluation {
-        var state = build(document)
+    public static func evaluate(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) -> WorkspaceEvaluation {
+        var state = build(document, mathModules: mathModules)
         var results: [UUID: BlockEvaluation] = [:]
         let definitions = sourceDefinitions(document)
         var decimalBindings: [String: String] = [:]
@@ -125,8 +129,8 @@ public enum WorkspaceEvaluator {
     }
 
     /// Actions update all right-hand sides against the same prior state.
-    public static func performAction(_ source: String, in document: WorkspaceDocument) throws -> WorkspaceDocument {
-        let (engine, _) = try makeEngine(document)
+    public static func performAction(_ source: String, in document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> WorkspaceDocument {
+        let (engine, _) = try makeEngine(document, mathModules: mathModules)
         var updates: [String: Double] = [:]
         for action in source.replacingOccurrences(of: "→", with: "->").components(separatedBy: ";") {
             let pair = action.components(separatedBy: "->")

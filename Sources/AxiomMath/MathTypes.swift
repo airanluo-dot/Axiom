@@ -72,21 +72,22 @@ public struct ComplexNumber: Codable, Hashable, Sendable, CustomStringConvertibl
     }
     public func divided(by b: ComplexNumber) throws -> ComplexNumber {
         guard b.real != 0 || b.imaginary != 0 else { throw MathError.divisionByZero }
-        // Smith's scaled division avoids squaring large denominator components.
-        if abs(b.real) >= abs(b.imaginary) {
-            let ratio = b.imaginary / b.real, denominator = 1 + ratio * ratio
-            return ComplexNumber(real: (real / b.real + imaginary / b.real * ratio) / denominator, imaginary: (imaginary / b.real - real / b.real * ratio) / denominator)
-        }
-        let ratio = b.real / b.imaginary, denominator = 1 + ratio * ratio
-        return ComplexNumber(real: (real / b.imaginary * ratio + imaginary / b.imaginary) / denominator, imaginary: (imaginary / b.imaginary * ratio - real / b.imaginary) / denominator)
+        // Scale the divisor and divide before summing, so representable complex
+        // quotients are not lost to overflowing intermediate numerators.
+        let scale = max(abs(b.real), abs(b.imaginary))
+        let br = b.real / scale, bi = b.imaginary / scale, denominator = br * br + bi * bi
+        let ar = (real / denominator) / scale, ai = (imaginary / denominator) / scale
+        return ComplexNumber(real: ar * br + ai * bi, imaginary: ai * br - ar * bi)
     }
     public func exponential() -> ComplexNumber {
         let factor = exp(real)
         return ComplexNumber(real: factor * cos(imaginary), imaginary: factor * sin(imaginary))
     }
     public func logarithm() throws -> ComplexNumber {
-        guard magnitude != 0 else { throw MathError.domain("log(0) is undefined") }
-        return ComplexNumber(real: log(magnitude), imaginary: argument)
+        let scale = max(abs(real), abs(imaginary))
+        guard scale != 0 else { throw MathError.domain("log(0) is undefined") }
+        let ratio = min(abs(real), abs(imaginary)) / scale
+        return ComplexNumber(real: log(scale) + 0.5 * log1p(ratio * ratio), imaginary: argument)
     }
     public func power(_ exponent: ComplexNumber) throws -> ComplexNumber {
         if magnitude == 0 {
@@ -97,8 +98,9 @@ public struct ComplexNumber: Codable, Hashable, Sendable, CustomStringConvertibl
     }
     public func squareRoot() -> ComplexNumber {
         if imaginary == 0 { return real >= 0 ? ComplexNumber(real: sqrt(real)) : ComplexNumber(real: 0, imaginary: sqrt(-real)) }
-        let r = magnitude
-        let component = sqrt(r / 2 + abs(real) / 2)
+        let scale = max(abs(real), abs(imaginary))
+        let normalizedReal = real / scale, normalizedImaginary = imaginary / scale
+        let component = sqrt(scale) * sqrt((hypot(normalizedReal, normalizedImaginary) + abs(normalizedReal)) / 2)
         if real >= 0 { return ComplexNumber(real: component, imaginary: imaginary / (2 * component)) }
         return ComplexNumber(real: abs(imaginary) / (2 * component), imaginary: (imaginary < 0 ? -1 : 1) * component)
     }

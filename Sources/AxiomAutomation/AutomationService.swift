@@ -16,9 +16,15 @@ public struct AutomationRequest: Codable, Sendable {
 public struct AutomationService: Sendable {
     public let rootURL: URL?
     private let modules: [String: any AlgorithmModule]
-    public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = []) {
+    let mathModules: [any MathFunctionModule]
+    public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = [], mathModules: [any MathFunctionModule] = []) {
         self.rootURL = rootURL?.standardizedFileURL.resolvingSymlinksInPath()
         self.modules = Dictionary(modules.map { ($0.descriptor.name, $0) }, uniquingKeysWith: { _, last in last })
+        self.mathModules = mathModules
+    }
+    public var toolDescriptors: [ToolDescriptor] {
+        let names = Set(modules.keys)
+        return ToolRegistry.tools.filter { !names.contains($0.name) } + modules.values.map(\.descriptor).sorted { $0.name < $1.name }
     }
     public func execute(_ request: AutomationRequest) throws -> JSONValue {
         let a = request.arguments
@@ -26,7 +32,7 @@ public struct AutomationService: Sendable {
         switch request.operation {
         case "version": return try .from(ReleaseVersion.current)
         case "capabilities":
-            return .object(["version": .string(ReleaseVersion.current.semver), "documentSchema": .number(1), "offline": .bool(true), "tools": try .from(ToolRegistry.tools), "arithmetic": .string("arbitrary-size exact rationals; IEEE 754 binary64 numerical algorithms; optional 1...256-place decimal elementary functions")])
+            return .object(["version": .string(ReleaseVersion.current.semver), "documentSchema": .number(1), "offline": .bool(true), "tools": try .from(toolDescriptors), "arithmetic": .string("arbitrary-size exact rationals; IEEE 754 binary64 numerical algorithms; optional 1...256-place decimal elementary functions")])
         case "evaluate":
             let engine = try engine(a); let source = try a.string("expression")
             if a["digits"] != nil {
@@ -101,12 +107,13 @@ public struct AutomationService: Sendable {
     }
     func engine(_ args: [String: JSONValue]) throws -> MathEngine {
         var engine: MathEngine
-        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated()).0 }
+        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated(), mathModules: mathModules).0 }
         else {
             let angle = try args.string("angleMode", default: "radians")
             guard ["radians", "degrees"].contains(angle) else { throw AutomationError.invalidArgument("angleMode must be radians or degrees") }
             engine = MathEngine(angleMode: angle == "degrees" ? .degrees : .radians)
             NumericalFunctionBridge.install(into: &engine)
+            for module in mathModules { try module.install(into: &engine) }
         }
         for (key, value) in try args.variables() { engine.constants[key] = .real(value) }
         var definitions: [UserFunctionSource] = []

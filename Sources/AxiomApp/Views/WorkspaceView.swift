@@ -56,7 +56,7 @@ struct WorkspaceView: View {
         .sheet(isPresented: $toolsVisible) {
             MathToolsView(workspace: workspace, initialExpression: selectedBlock?.source ?? "", insertExpression: insertExpression)
         }
-        .sheet(isPresented: $recognitionVisible) { RecognitionSheet(insert: insertExpression) }
+        .sheet(isPresented: $recognitionVisible) { RecognitionSheet(workspace: workspace, insert: insertExpression) }
         .sheet(isPresented: $exportVisible) { ExportWorkspaceSheet(workspace: workspace, selectedBlock: selectedBlock) }
         .alert(item: $message) { item in Alert(title: Text(item.title), message: Text(item.detail), dismissButton: .default(Text("好"))) }
         .alert("文档已被外部修改", isPresented: Binding(get: { document.externalChange != nil }, set: { _ in })) {
@@ -336,7 +336,7 @@ struct WorkspaceView: View {
         let snapshot = document.workspace
         let worker = Task.detached(priority: .userInitiated) { WorkspaceEvaluator.evaluate(snapshot) }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        if !Task.isCancelled { evaluation = result }
+        if !Task.isCancelled, document.workspace.revision == snapshot.revision { evaluation = result }
     }
 
     private func chooseImportFiles() {

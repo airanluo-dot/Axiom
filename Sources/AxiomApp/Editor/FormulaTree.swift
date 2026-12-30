@@ -48,6 +48,30 @@ struct FormulaTree: Equatable, Identifiable {
     }
 
     var firstAtomID: UUID? { kind == .atom ? id : children.compactMap(\.firstAtomID).first }
+    var firstEmptyAtomID: UUID? {
+        if kind == .atom { return text.isEmpty ? id : nil }
+        return children.compactMap(\.firstEmptyAtomID).first
+    }
+
+    /// Inserting a structure retains the current operand instead of deleting its contents.
+    mutating func wrap(id target: UUID?, kind: Kind) -> UUID? {
+        if target == nil || target == id {
+            let previous = self
+            self = .template(kind)
+            if !previous.source.isEmpty {
+                switch kind {
+                case .atom: self = previous
+                case .matrix, .cases: children[0].children[0] = previous
+                default: children[0] = previous
+                }
+            }
+            return firstEmptyAtomID ?? firstAtomID
+        }
+        for index in children.indices {
+            if let focus = children[index].wrap(id: target, kind: kind) { return focus }
+        }
+        return nil
+    }
 
     /// Recognizes structural notation conservatively. Unknown syntax remains losslessly editable.
     static func fromSource(_ source: String) -> FormulaTree {
@@ -74,9 +98,12 @@ struct FormulaTree: Equatable, Identifiable {
         if value.hasPrefix("[["), value.hasSuffix("]]") {
             let rows = split(String(value.dropFirst().dropLast()), delimiter: ",")
             if rows.allSatisfy({ $0.hasPrefix("[") && $0.hasSuffix("]") }) {
-                return FormulaTree(kind: .matrix, children: rows.map {
+                let children = rows.map {
                     FormulaTree(kind: .row, children: split(String($0.dropFirst().dropLast()), delimiter: ",").map(FormulaTree.fromSource))
-                })
+                }
+                guard let width = children.first?.children.count, width > 0,
+                      children.allSatisfy({ $0.children.count == width }) else { return .atom(source) }
+                return FormulaTree(kind: .matrix, children: children)
             }
         }
         if value.hasPrefix("{"), value.hasSuffix("}") {

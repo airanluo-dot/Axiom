@@ -5,6 +5,7 @@ struct FormulaEditor: View {
     @Binding var source: String
     @State private var tree = FormulaTree.atom()
     @State private var isSourceVisible = false
+    @State private var lastRenderedSource = ""
     @FocusState private var focusedAtom: UUID?
 
     var body: some View {
@@ -41,21 +42,29 @@ struct FormulaEditor: View {
                     .accessibilityLabel("公式源表达式")
             }
         }
-        .onAppear { tree = .fromSource(source) }
+        .onAppear { installPresentation(source) }
         .onChange(of: source) { _, value in
-            if tree.source != value { tree = .fromSource(value) }
+            if tree.source != value { installPresentation(value) }
         }
         .onChange(of: tree) { _, value in
+            guard value.source != lastRenderedSource else { return }
+            lastRenderedSource = value.source
             if source != value.source { source = value.source }
         }
     }
 
     private func templateButton(_ title: String, symbol: String, kind: FormulaTree.Kind) -> some View {
         Button {
-            let replacement = FormulaTree.template(kind)
-            if !tree.replace(id: focusedAtom, with: replacement) { tree = replacement }
-            focusedAtom = replacement.firstAtomID
+            if let focus = tree.wrap(id: focusedAtom, kind: kind) { focusedAtom = focus }
+            else { focusedAtom = tree.wrap(id: nil, kind: kind) }
         } label: { Label(title, systemImage: symbol) }
+    }
+
+    private func installPresentation(_ source: String) {
+        let presentation = FormulaTree.fromSource(source)
+        // Loading a layout must not rewrite a saved document or create an undo entry.
+        lastRenderedSource = presentation.source
+        tree = presentation
     }
 }
 

@@ -153,6 +153,9 @@ struct Plot2DView: View {
                         result.curves.append(RenderedCurve(block: block,
                             curve: try WorkspacePlotter.curve2D(source: block.source, document: document, bounds: bounds)))
                     }
+                    if let curve = result.curves.last, curve.block.id == block.id {
+                        result.errors.append(contentsOf: curve.curve.warnings.map { "\(block.title.isEmpty ? block.source : block.title)：\($0)" })
+                    }
                 } catch { result.errors.append("\(block.title.isEmpty ? block.source : block.title)：\(error.localizedDescription)") }
             }
             return result

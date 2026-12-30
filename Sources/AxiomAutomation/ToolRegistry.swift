@@ -61,7 +61,7 @@ public enum ToolRegistry {
         tool("document.search", "Search notes, expression source and table contents.", properties: ["path": string, "document": object, "query": string], required: ["query"]),
         tool("document.list", "List Axiom files under the requested directory.", properties: ["path": string]),
         tool("import", "Import editable JSON/Markdown/LaTeX/MathML/CSV/TSV, or embed image/PDF assets as rendered material. Does not imply OCR of arbitrary files.", properties: ["path": string, "text": string, "format": string, "title": string, "destination": string]),
-        tool("export", "Export editable or presentation formats; PNG/PDF/SVG are rendered results. Existing destinations require overwrite=true.", properties: ["path": string, "document": object, "destination": string, "format": string, "overwrite": boolean, "expression": string, "bounds": object], required: ["destination", "format"], writes: true),
+        tool("export", "Export editable or presentation formats; PNG/PDF/SVG are rendered results. Existing destinations require overwrite=true.", properties: ["path": string, "document": object, "destination": string, "format": string, "overwrite": boolean, "blockID": string, "expression": string, "bounds": object], required: ["destination", "format"], writes: true),
         tool("natural", "Interpret documented Chinese/English offline command phrases, then execute with verified math.", properties: ["text": string], required: ["text"]),
         tool("batch", "Run up to 1000 requests in order and return independent successes/errors. Batch is not a filesystem transaction.", properties: ["requests": .object(["type": .string("array"), "maxItems": .number(1000), "items": object])], required: ["requests"], writes: true)
     ]

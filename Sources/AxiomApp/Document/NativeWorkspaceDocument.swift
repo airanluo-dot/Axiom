@@ -112,7 +112,7 @@ final class NativeWorkspaceDocument: Document {
     }
 
     private func registerUndo(previous: WorkspaceDocument, name: String, undoManager: UndoManager?) {
-        undoManager?.registerUndo(withTarget: self) { target in
+        undoManager?.registerUndo(withTarget: self) { [weak undoManager] target in
             target.replace(with: previous, name: name, undoManager: undoManager)
         }
         undoManager?.setActionName(name)
