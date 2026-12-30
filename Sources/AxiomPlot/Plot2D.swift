@@ -34,8 +34,31 @@ public struct Curve2D: Codable, Sendable {
     public var segments: [[Point2D]]
     public var evaluationCount: Int
     public var warnings: [String]
-    public init(segments: [[Point2D]], evaluationCount: Int = 0, warnings: [String] = []) {
-        self.segments = segments; self.evaluationCount = evaluationCount; self.warnings = warnings
+    /// Original sample parameters in exactly the same segment/vertex order.
+    /// Nil means no parameter provenance (for example an implicit curve).
+    public var parameters: [[PlotSampleParameters]]?
+    public init(segments: [[Point2D]], evaluationCount: Int = 0, warnings: [String] = [], parameters: [[PlotSampleParameters]]? = nil) {
+        self.segments = segments; self.evaluationCount = evaluationCount; self.warnings = warnings; self.parameters = parameters
+    }
+    public func validateParameters() throws {
+        try validateParameterSegments(parameters, lengths: segments.map(\.count), kinds: [.curve, .polar])
+    }
+    private enum CodingKeys: String, CodingKey { case segments, evaluationCount, warnings, parameters }
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        segments = try values.decode([[Point2D]].self, forKey: .segments)
+        evaluationCount = try values.decodeIfPresent(Int.self, forKey: .evaluationCount) ?? 0
+        warnings = try values.decodeIfPresent([String].self, forKey: .warnings) ?? []
+        parameters = try values.decodeIfPresent([[PlotSampleParameters]].self, forKey: .parameters)
+        try validateParameters()
+    }
+    public func encode(to encoder: Encoder) throws {
+        try validateParameters()
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(segments, forKey: .segments)
+        try values.encode(evaluationCount, forKey: .evaluationCount)
+        try values.encode(warnings, forKey: .warnings)
+        try values.encodeIfPresent(parameters, forKey: .parameters)
     }
 }
 public struct Region2D: Codable, Sendable {
@@ -126,17 +149,23 @@ public enum PlotSampler2D {
     public static func parametric(range: ClosedRange<Double>, samples: Int = 512, maximumEvaluations: Int = 1_000_000, function: (Double) throws -> Point2D) throws -> Curve2D {
         let result = try sampleParameterCurve(range: range, samples: samples, maximumEvaluations: maximumEvaluations) { parameter in
             let point = try function(parameter)
-            return Point3D(x: point.x, y: point.y, z: 0)
+            return ParameterCurveVertex(point: Point3D(x: point.x, y: point.y, z: 0), parameters: .curve(t: parameter))
         }
         let segments = result.segments.map { $0.map { Point2D(x: $0.x, y: $0.y) } }
-        return Curve2D(segments: segments, evaluationCount: result.evaluations, warnings: result.warnings)
+        return Curve2D(segments: segments, evaluationCount: result.evaluations, warnings: result.warnings, parameters: result.parameters)
     }
 
-    public static func polar(range: ClosedRange<Double>, samples: Int = 512, maximumEvaluations: Int = 1_000_000, radius: (Double) throws -> Double) throws -> Curve2D {
-        try parametric(range: range, samples: samples, maximumEvaluations: maximumEvaluations) { theta in
+    /// Range and callback theta both use angleUnit. The original signed radius
+    /// and unwrapped angle are captured in the same evaluation as the position.
+    public static func polar(range: ClosedRange<Double>, samples: Int = 512, maximumEvaluations: Int = 1_000_000, angleUnit: PlotAngleUnit = .radians, radius: (Double) throws -> Double) throws -> Curve2D {
+        let result = try sampleParameterCurve(range: range, samples: samples, maximumEvaluations: maximumEvaluations) { theta in
             let r = try radius(theta)
-            return Point2D(x: r * cos(theta), y: r * sin(theta))
+            let radians = angleUnit == .degrees ? (theta / 180) * .pi : theta
+            let point = Point3D(x: r * cos(radians), y: r * sin(radians), z: 0)
+            return ParameterCurveVertex(point: point, parameters: .polar(theta: theta, radius: r, angleUnit: angleUnit))
         }
+        let segments = result.segments.map { $0.map { Point2D(x: $0.x, y: $0.y) } }
+        return Curve2D(segments: segments, evaluationCount: result.evaluations, warnings: result.warnings, parameters: result.parameters)
     }
 
     /// A square grid refined at cell centers, triangulated for unambiguous

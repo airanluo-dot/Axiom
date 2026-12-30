@@ -20,6 +20,9 @@ struct MathToolsView: View {
     @State private var calculusAbsoluteTolerance = "1e-9"
     @State private var calculusRelativeTolerance = "1e-9"
     @State private var order = 5
+    @State private var seriesStart = "1"
+    @State private var seriesTermBudget = 512
+    @State private var seriesTolerance = "1e-10"
     @State private var method = "rref"
     @State private var extraParameters = "{}"
     @State private var result: JSONValue?
@@ -42,7 +45,7 @@ struct MathToolsView: View {
     private let tasks: [(String, String)] = [
         ("evaluate", "计算"), ("simplify", "化简"), ("expand", "展开"), ("factor", "因式分解"),
         ("differentiate", "求导 / Derivative"), ("integrate", "积分 / Integral"),
-        ("solve", "求解方程"), ("solve.system", "求解方程组"), ("limit", "极限 / Limit"), ("series", "Taylor 展开"),
+        ("solve", "求解方程"), ("solve.system", "求解方程组"), ("limit", "极限 / Limit"), ("series", "Taylor 展开"), ("series.analyze", "无穷级数 / Series"),
         ("ode", "常微分方程"), ("matrix", "矩阵与线性代数"), ("statistics", "统计与假设检验"),
         ("distribution", "概率分布"), ("regression.fit", "回归表达式"), ("regression", "数据回归拟合"), ("convert", "单位换算"),
         ("natural", "自然语言")
@@ -90,6 +93,16 @@ struct MathToolsView: View {
                         Text("趋近点支持有限表达式与 +∞ / −∞。代数结论与数值迹象会分别标明。")
                             .font(.caption).foregroundStyle(.secondary)
                     }
+                    if operation == "series.analyze" {
+                        HStack {
+                            TextField("下标变量", text: $variable)
+                            TextField("起始下标", text: $seriesStart)
+                            TextField("绝对误差目标", text: $seriesTolerance)
+                        }.textFieldStyle(.roundedBorder)
+                        Stepper("最多计算 \(seriesTermBudget) 项", value: $seriesTermBudget, in: 1...10_000)
+                        Text("表达式表示第 n 项，例如 1/2^n 或 (-1)^(n-1)/n。结果会分别显示收敛依据、有限部分和及可证的余项界。")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     if operation == "limit" || (operation == "integrate" && (!lower.isEmpty || !upper.isEmpty)) {
                         HStack {
                             TextField("绝对误差目标", text: $calculusAbsoluteTolerance)
@@ -120,7 +133,7 @@ struct MathToolsView: View {
                     }
                     if operation == "statistics" { statisticsInputs }
                     if operation == "distribution" { distributionInputs }
-                    if ["matrix", "regression", "regression.fit", "convert", "ode", "solve.system", "integrate", "limit"].contains(operation) {
+                    if ["matrix", "regression", "regression.fit", "convert", "ode", "solve.system", "integrate", "limit", "series.analyze"].contains(operation) {
                         DisclosureGroup("其他参数") {
                             Text(parameterHelp).font(.caption).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -161,6 +174,9 @@ struct MathToolsView: View {
                         else if let resultRequest, resultRequest.operation == "ode" {
                             NativeODEResultView(value: result, request: resultRequest, workspace: workspace, insertBlocks: insertBlocks)
                         }
+                        else if resultRequest?.operation == "series.analyze" {
+                            NativeSeriesResultView(value: result, precision: workspace.settings.precision)
+                        }
                         else { StructuredResultView(value: result) }
                     }
                 }
@@ -169,9 +185,11 @@ struct MathToolsView: View {
         .padding(24)
         .frame(width: 740, height: 700)
         .onAppear { expression = initialExpression }
-        .onChange(of: operation) { _, newValue in
+        .onChange(of: operation) { oldValue, newValue in
             method = "rref"
             result = nil; resultRequest = nil; error = nil
+            if newValue == "series.analyze" { variable = "n" }
+            else if oldValue == "series.analyze", variable == "n" { variable = "x" }
         }
         .onDisappear { cancelCalculation(showMessage: false) }
     }
@@ -225,6 +243,7 @@ struct MathToolsView: View {
         case "regression.fit": return "可选参数：parameters 为拟合参数名数组，initial 为参数名到初值的对象，maxIterations 和 tolerance 控制非线性局部求解。列表、表格列和已定义函数取自当前文档。"
         case "limit": return "可选参数：maxIterations、maximumEvaluations 与 initialScale 控制数值采样预算和初始尺度。有限采样不会被标记为一般极限的证明。"
         case "integrate": return "定积分可用 breakpoints 指定内部奇点。maximumRefinements、maximumEvaluations、initialScale 与 useExtrapolation 控制计算。每个单侧分段独立检查收敛，不使用主值抵消。"
+        case "series.analyze": return "可选 maximumExactDigits（16–10000）限制精确运算规模；observationWindow（2–256）控制近期项观察窗口。采样观察不替代收敛证明，浮点累计误差估计不替代余项界。"
         case "convert": return "JSON 对象：value 为数值，from 与 to 为单位名称。"
         default: return "JSON 对象：标量形式填写 y0；系统形式填写 expressions、stateNames、initialState，系统输入不会被上方的单个表达式覆盖。默认 method=dormandPrince54；absoluteTolerance、relativeTolerance 控制误差，events 可指定终止或记录事件。标量可显式选 method=rk4 与 steps 使用固定步长。"
         }
@@ -251,6 +270,12 @@ struct MathToolsView: View {
             if operation == "limit" { arguments["point"] = try NativeMathToolRequests.calculusEndpoint(point, workspace: workspace); arguments["side"] = .string(limitSide) }
             if operation == "series" { arguments["point"] = .number(try numeric(point)) }
             if operation == "series" { arguments["order"] = .number(Double(order)) }
+            if operation == "series.analyze" {
+                arguments["index"] = .string(variable)
+                arguments["from"] = .number(try NativeStatisticalValues(workspace: workspace).integer(seriesStart, label: "起始下标", range: -1_000_000_000...1_000_000_000))
+                arguments["maximumTerms"] = .number(Double(seriesTermBudget))
+                arguments["absoluteTolerance"] = .number(try numeric(seriesTolerance))
+            }
             if operation == "matrix" {
                 // The shared adapter chooses exact or numerical algorithms. Keep
                 // the original expression so rational entries never pass through Double here.
@@ -332,6 +357,9 @@ struct MathToolsView: View {
     }
     private func insertable(_ value: JSONValue) -> String? {
         if let fit = regressionResult { return fit.isPublishable ? fit.specification.source : nil }
+        if resultRequest?.operation == "series.analyze" {
+            return (try? value["exactSum"].decode(MathExpression.self))?.description
+        }
         if let operation = resultRequest?.operation, ["limit.analyze", "integrate.improper"].contains(operation) {
             guard value["converged"].boolValue == true else { return nil }
             if value["classification"].stringValue == "finite", let exact = value["exactValue"].stringValue { return exact }

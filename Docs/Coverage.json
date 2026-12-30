@@ -2409,6 +2409,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "Tests/AxiomMathTests/NumericalLimitsTests.swift",
+          "scope": "Exact rational classifications, original-domain exclusions and explicitly unproved numerical limits; portable tests only"
         }
       ]
     },
@@ -2466,6 +2472,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "Tests/AxiomMathTests/ImproperQuadratureTests.swift",
+          "scope": "Independent improper-integral components, analytic fixtures, budgets and cancellation; not a certified general quadrature algorithm"
         }
       ]
     },
@@ -2500,6 +2512,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "Tests/AxiomAutomationTests/ODEDocumentOperationsTests.swift",
+          "scope": "Actual solver to editable document, terminal-event retention and rejection of caller-forged results; physical UI remains pending"
         }
       ]
     },
@@ -2755,6 +2773,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomAutomationTests/AutomationTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "Tests/AxiomAutomationTests/WorkspaceRegressionTests.swift",
+          "scope": "Regression parameter dependency scheduling, duplicate producers and cycles; portable workspace tests"
         }
       ]
     },
@@ -2811,9 +2835,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "Tests/AxiomAutomationTests/ODEDocumentOperationsTests.swift",
+          "scope": "Actual ODE sample/state/status/event tables through shared builder; native table interaction remains pending"
+        }
+      ]
     },
     {
       "id": "WORK-007",
@@ -3744,9 +3775,16 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "Tests/AxiomAutomationTests/PlotDataSourceTests.swift",
+          "scope": "Real SVG export parses as XML and retains ordered stored trajectory points with independently checked coordinates/style"
+        }
+      ]
     },
     {
       "id": "FILES-026",
@@ -3904,6 +3942,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "script/test_interfaces.py",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "script/test_interfaces.py",
+          "scope": "Actual CLI subprocesses including regression, improper integration, exact arithmetic and disk revisions"
         }
       ]
     },
@@ -3944,6 +3988,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "script/test_interfaces.py",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "script/test_interfaces.py",
+          "scope": "Actual MCP stdio initialize/tool calls/typed limit result/cancellation and ping"
         }
       ]
     },
@@ -4158,6 +4208,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomAutomationTests/AutomationTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "Tests/AxiomAutomationTests/InlineRegressionTests.swift",
+          "scope": "Shared inline regression, original-design coefficient inference and machine-route typed result"
         }
       ]
     },
@@ -4175,6 +4231,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "script/test_interfaces.py",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "sourceCommit": "e4645c2c5384790c042bdf005c37722dd8aad53a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
+          "testSource": "Tests/AxiomAutomationTests/ODEDocumentOperationsTests.swift",
+          "scope": "Same ODE document builder as native route, original revision and generated block provenance"
         }
       ]
     },

@@ -93,35 +93,42 @@ func plotTriangleNormal(_ a: Point3D, _ b: Point3D, _ c: Point3D) -> Point3D {
 
 struct SampledParameterCurve {
     let segments: [[Point3D]]
+    let parameters: [[PlotSampleParameters]]
     let evaluations: Int
     let warnings: [String]
+}
+
+struct ParameterCurveVertex: Equatable {
+    let point: Point3D
+    let parameters: PlotSampleParameters
 }
 
 /// Shared by 2D, polar and 3D curves. Refinement tests continuity relative to
 /// local chord geometry, so an affine steep line is retained while a pole or
 /// a persistent finite jump is split at the resolution limit.
 func sampleParameterCurve(range: ClosedRange<Double>, samples: Int, maximumEvaluations: Int,
-                          function: (Double) throws -> Point3D) throws -> SampledParameterCurve {
+                          function: (Double) throws -> ParameterCurveVertex) throws -> SampledParameterCurve {
     try validateRange(range); try validateSamples(samples)
     let budget = try PlotEvaluationBudget(maximumEvaluations)
-    struct Sample { let point: Point3D? }
+    struct Sample { let vertex: ParameterCurveVertex? }
     var cache: [Double: Sample] = [:], unresolved = 0, undefined = 0
-    func evaluate(_ parameter: Double) throws -> Point3D? {
-        if let value = cache[parameter] { return value.point }
+    func evaluate(_ parameter: Double) throws -> ParameterCurveVertex? {
+        if let value = cache[parameter] { return value.vertex }
         let value = try budget.evaluate { try function(parameter) }
-        let point = value.flatMap { $0.isFinite ? $0 : nil }
-        if point == nil { undefined += 1 }
-        cache[parameter] = Sample(point: point)
-        return point
+        let vertex = value.flatMap { $0.point.isFinite ? $0 : nil }
+        if vertex == nil { undefined += 1 }
+        cache[parameter] = Sample(vertex: vertex)
+        return vertex
     }
-    func refine(_ lower: Double, _ upper: Double, _ a: Point3D?, _ b: Point3D?, _ depth: Int) throws -> [Point3D?] {
+    func refine(_ lower: Double, _ upper: Double, _ a: ParameterCurveVertex?, _ b: ParameterCurveVertex?, _ depth: Int) throws -> [ParameterCurveVertex?] {
         let midpoint = lower / 2 + upper / 2
         guard midpoint > lower, midpoint < upper else { unresolved += 1; return [a, nil, b] }
         let middle = try evaluate(midpoint)
         let quarter = try evaluate(lower / 2 + midpoint / 2), threeQuarter = try evaluate(midpoint / 2 + upper / 2)
         if a == nil, b == nil, middle == nil, quarter == nil, threeQuarter == nil { return [nil] }
         if let a, let b, let middle, let quarter, let threeQuarter,
-           plotChordResolved(a, middle, b), plotChordResolved(a, quarter, middle), plotChordResolved(middle, threeQuarter, b) { return [a, b] }
+           plotChordResolved(a.point, middle.point, b.point), plotChordResolved(a.point, quarter.point, middle.point),
+           plotChordResolved(middle.point, threeQuarter.point, b.point) { return [a, b] }
         if depth >= 18 {
             unresolved += 1
             return [a, nil, quarter, nil, middle, nil, threeQuarter, nil, b]
@@ -130,7 +137,7 @@ func sampleParameterCurve(range: ClosedRange<Double>, samples: Int, maximumEvalu
         let right = try refine(midpoint, upper, middle, b, depth + 1)
         return left + right.dropFirst()
     }
-    var ordered: [Point3D?] = []
+    var ordered: [ParameterCurveVertex?] = []
     for index in 0..<samples {
         try Task.checkCancellation()
         let lower = plotCoordinate(range.lowerBound, range.upperBound, Double(index) / Double(samples))
@@ -139,11 +146,13 @@ func sampleParameterCurve(range: ClosedRange<Double>, samples: Int, maximumEvalu
         let values = try refine(lower, upper, a, b, 0)
         ordered.append(contentsOf: index == 0 ? values : Array(values.dropFirst()))
     }
-    var segments: [[Point3D]] = [], current: [Point3D] = []
-    for (index, point) in ordered.enumerated() {
+    var segments: [[ParameterCurveVertex]] = [], current: [ParameterCurveVertex] = []
+    for (index, vertex) in ordered.enumerated() {
         if index % 1024 == 0 { try Task.checkCancellation() }
-        if let point {
-            if current.last != point { current.append(point) }
+        if let vertex {
+            // Equal xyz is not equal provenance: a retraced or stationary
+            // parameterized curve can assign a different color to each t.
+            if current.last != vertex { current.append(vertex) }
         } else if !current.isEmpty { segments.append(current); current = [] }
     }
     if !current.isEmpty { segments.append(current) }
@@ -151,5 +160,6 @@ func sampleParameterCurve(range: ClosedRange<Double>, samples: Int, maximumEvalu
     var warnings = ["Adaptive finite parameter samples cannot prove continuity or resolve every subinterval feature."]
     if unresolved > 0 { warnings.append("Split \(unresolved) parameter intervals whose continuity or curvature could not be resolved at the refinement limit.") }
     if undefined > 0 { warnings.append("Excluded \(undefined) non-finite or undefined parameter samples; their intervals are not treated as connected curves.") }
-    return SampledParameterCurve(segments: segments, evaluations: budget.count, warnings: warnings)
+    return SampledParameterCurve(segments: segments.map { $0.map(\.point) }, parameters: segments.map { $0.map(\.parameters) },
+                                 evaluations: budget.count, warnings: warnings)
 }

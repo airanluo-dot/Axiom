@@ -138,6 +138,7 @@ public struct AutomationService: Sendable {
             return try .from(engine(a).limit(a.string("expression"), variable: a.string("variable", default: "x"), approaching: a.number("point"), side: side, tolerance: a.number("tolerance", default: 1e-8)))
         case "series":
             return try symbolic(engine(a).series(a.string("expression"), variable: a.string("variable", default: "x"), about: a.number("point", default: 0), order: a.integer("order", default: 5, range: 0...20)))
+        case "series.analyze": return try seriesAnalysisOperation(a)
         case "ode": return try odeOperation(a)
         case "ode.document": return try odeDocumentOperation(a)
         case "analyze": return try analyze(a)

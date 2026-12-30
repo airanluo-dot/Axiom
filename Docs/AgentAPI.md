@@ -75,7 +75,7 @@ and https://modelcontextprotocol.io/specification/2025-11-25/server/tools.
 
 | Family | Operations / required details |
 |---|---|
-| Algebra | evaluate, parse, simplify, expand, factor, differentiate, integrate, solve, solve.system, limit, series, ode, analyze |
+| Algebra | evaluate, parse, simplify, expand, factor, differentiate, integrate, integrate.improper, solve, solve.system, limit, limit.analyze, series (Taylor), series.analyze (infinite), ode, ode.document, analyze |
 | Learning | explain.differentiate, explain.algebra, explain.solve; actual rule steps with Chinese/English explanations |
 | Matrix | matrix: identity, add/subtract/multiply/scale/power, trace, determinant, inverse, transpose, rref, rank, solve, leastSquares, nullspace, eigen/eigenSymmetric, svd, pseudoinverse |
 | Statistics | statistics: summary, quantile, covariance, correlation, spearman, histogram, dotplot, boxplot, z/t/proportion/chi-square inference |
@@ -305,7 +305,9 @@ Reference: [SciPy linregress documentation](https://docs.scipy.org/doc/scipy/ref
 ## Formula-driven plot colors
 
 `plot.colors` takes a document (or `path`), either `style` or a `blockID`, and
-`coordinates`, an array of named finite coordinate objects. It returns the same
+exactly one of `coordinates`, `curve2D`, `curve3D`, or `mesh3D`. `coordinates`
+is an array of named finite coordinate objects; the other three inputs are the
+actual typed results returned by the plot samplers. It returns the same
 `colors`, final `opacities`, diagnostics and actual color-evaluation count used
 by native views and exports. A style's optional `colorExpression` is an editable
 mathematical source string. An empty source uses its existing fixed hex color.
@@ -319,7 +321,24 @@ components or a three-dimensional point and broadcast lists. Colors retain
 original/effective components, extended sRGB, gamut/input diagnostics, and their
 rendered RGB values. `.r/.g/.b` expose rendered RGB channels on the 0–255 scale.
 Hue is always degrees. See `RenderingColors.md` for the documented input and
-output behavior, sample mapping, and current parameter limitations.
+output behavior and sample mapping.
+
+Parametric curve results retain optional per-segment/per-vertex `parameters`;
+mesh results retain optional per-vertex `parameters`. These carry the actual
+callback's `t`, polar `theta`/signed `radius` with `angleUnit`, or surface `u/v`.
+The shared coordinate resolver makes these available as `t`, `theta`, `r`,
+`u`, and `v` alongside original `x/y/z`. Polar theta uses the same angle unit
+as the document and sampling request. Equal positions with distinct parameter
+values remain separate samples. Explicit/implicit graphs and static point
+sources do not acquire invented parameters. Legacy result JSON without this
+optional field retains its coordinate-only behavior.
+
+Metadata is validated against the actual topology before colors are evaluated.
+Colors are calculated at original samples before display clipping and spatial
+normalization. A display intersection receives an interpolated color from its
+original edge; it is not reported as an additional mathematical function sample.
+Passing more than one coordinate/result input is an error, including when one
+of those inputs is empty.
 
 Coordinate-dependent formulas use real source positions before display
 normalization and clipping. Coordinate-free colors/lists evaluate once; a list
@@ -328,6 +347,44 @@ scalar is not silently converted into a color. Final opacities already include
 style opacity and any fixed `#RRGGBBAA` alpha; consumers must not multiply again.
 `licenses` returns the embedded third-party notices offline, including the MIT
 notice for the adapted Okhsv reference implementation.
+
+## Infinite series and finite observations
+
+`series` retains its Taylor-polynomial semantics. `series.analyze` takes a term
+`expression`, an `index` name (default `n`), an integer `from` (default 1), and
+the usual document/function context. It analyzes a real infinite series while
+retaining the finite prefix actually computed by the shared expression engine.
+
+```json
+{"operation":"series.analyze","arguments":{"expression":"3/(7*2^n)","from":0,"maximumTerms":128,"absoluteTolerance":1e-12}}
+{"operation":"series.analyze","arguments":{"expression":"(-1)^(n+1)/n","from":1,"maximumTerms":512}}
+```
+
+Results distinguish absolute convergence, conditional convergence, divergence
+and an undetermined conclusion. Evidence entries identify structural proofs
+separately from finite numerical observations and retain their assumptions.
+Recognized families use exact algebra and established series tests; finite
+sampling does not turn an unrecognized expression into a proof. Function
+overrides, original domains and undefined terms remain part of the calculation.
+
+`exactSum`, when available, is a typed mathematical expression rather than a
+rounded number. `partialSum`, `termsSummed`, `evaluations`, and `lastIndex`
+describe the actual unskipped finite prefix. A `remainderBound` constrains the
+omitted mathematical tail; its floating approximation is for display. The
+separate `numericalErrorEstimate` describes estimated binary64 accumulation
+error and excludes errors inside term evaluation. `recentBlockMagnitude` is
+only a finite-window observation, not a remainder or total error bound.
+`toleranceCertified` requires an exact partial sum and a comparable rigorous
+tail bound. Stopping because of a budget, undefined term or numerical range
+never certifies the requested accuracy.
+
+Options are `maximumTerms` (1–10000, default 512), positive finite
+`absoluteTolerance` (default 1e-10), `maximumExactDigits` (16–10000, default
+4096), and `observationWindow` (2–256, default 16). The first index is an
+integer between −1000000000 and 1000000000. Cancellation propagates; other
+evaluation stops retain the failed index and actual partial result. The native
+series panel uses this same operation and distinguishes convergence evidence,
+tail bounds and estimated rounding error in its result view.
 
 
 ## Inline regression and coefficient provenance

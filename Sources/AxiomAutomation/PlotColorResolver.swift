@@ -1,6 +1,7 @@
 import Foundation
 import AxiomMath
 import AxiomDocument
+import AxiomPlot
 
 public struct ResolvedPlotColors: Codable, Sendable {
     public let colors: [MathColor]
@@ -11,8 +12,53 @@ public struct ResolvedPlotColors: Codable, Sendable {
 }
 
 /// Native drawing, exports and machine tools all use this color evaluator.
-/// Coordinates are actual sampled positions, not synthetic t/u/v parameters.
+/// Coordinates and optional parameter bindings come from the same retained
+/// sample. Parameters are never inferred by inverting an x/y/z position.
 public enum PlotColorResolver {
+    public static func coordinates(for curve: Curve2D) throws -> [[String: Double]] {
+        try curve.validateParameters()
+        var result: [[String: Double]] = []
+        for (segmentIndex, segment) in curve.segments.enumerated() {
+            for (vertexIndex, point) in segment.enumerated() {
+                let parameter = curve.parameters?[segmentIndex][vertexIndex]
+                result.append(try coordinates(["x": point.x, "y": point.y], parameter: parameter))
+            }
+        }
+        return result
+    }
+
+    public static func coordinates(for curve: Curve3D) throws -> [[String: Double]] {
+        try curve.validateParameters()
+        var result: [[String: Double]] = []
+        for (segmentIndex, segment) in curve.segments.enumerated() {
+            for (vertexIndex, point) in segment.enumerated() {
+                let parameter = curve.parameters?[segmentIndex][vertexIndex]
+                result.append(try coordinates(["x": point.x, "y": point.y, "z": point.z], parameter: parameter))
+            }
+        }
+        return result
+    }
+
+    public static func coordinates(for mesh: Mesh3D) throws -> [[String: Double]] {
+        try mesh.validateParameters()
+        var result: [[String: Double]] = []
+        result.reserveCapacity(mesh.vertices.count)
+        for (index, point) in mesh.vertices.enumerated() {
+            result.append(try coordinates(["x": point.x, "y": point.y, "z": point.z], parameter: mesh.parameters?[index]))
+        }
+        return result
+    }
+
+    private static func coordinates(_ position: [String: Double], parameter: PlotSampleParameters?) throws -> [String: Double] {
+        try Task.checkCancellation()
+        guard position.values.allSatisfy(\.isFinite) else { throw AutomationError.invalidArgument("Color source positions must be finite") }
+        var result = position
+        if let parameter {
+            for (name, value) in try parameter.bindings() { result[name] = value }
+        }
+        return result
+    }
+
     public static func resolve(style: BlockStyle, document: WorkspaceDocument,
                                coordinates: [[String: Double]], mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotColors {
         guard style.lineWidth.isFinite, style.lineWidth > 0, style.opacity.isFinite, (0...1).contains(style.opacity), coordinates.count <= 1_000_000 else {
@@ -110,12 +156,23 @@ extension AutomationService {
             guard let block = document.blocks.first(where: { $0.id.uuidString.lowercased() == id.lowercased() }) else { throw AutomationError.invalidArgument("The color blockID was not found") }
             style = block.style
         } else { throw AutomationError.invalidArgument("plot.colors requires style or a document blockID") }
-        guard let points = arguments["coordinates"]?.arrayValue else { throw AutomationError.invalidArgument("coordinates must be an array of finite named coordinate objects") }
-        let coordinates = try points.map { point -> [String: Double] in
-            guard let values = point.objectValue else { throw AutomationError.invalidArgument("Each coordinate must be an object") }
-            return try values.mapValues { value in
-                guard let number = value.numberValue, number.isFinite else { throw AutomationError.invalidArgument("Coordinate values must be finite numbers") }
-                return number
+        let inputKeys = ["coordinates", "curve2D", "curve3D", "mesh3D"].filter { arguments[$0] != nil }
+        guard inputKeys.count == 1 else {
+            throw AutomationError.invalidArgument("plot.colors requires exactly one of coordinates, curve2D, curve3D or mesh3D")
+        }
+        let coordinates: [[String: Double]]
+        switch inputKeys[0] {
+        case "curve2D": coordinates = try PlotColorResolver.coordinates(for: arguments["curve2D"]!.decode(Curve2D.self))
+        case "curve3D": coordinates = try PlotColorResolver.coordinates(for: arguments["curve3D"]!.decode(Curve3D.self))
+        case "mesh3D": coordinates = try PlotColorResolver.coordinates(for: arguments["mesh3D"]!.decode(Mesh3D.self))
+        default:
+            guard let points = arguments["coordinates"]?.arrayValue else { throw AutomationError.invalidArgument("coordinates must be an array of finite named coordinate objects") }
+            coordinates = try points.map { point -> [String: Double] in
+                guard let values = point.objectValue else { throw AutomationError.invalidArgument("Each coordinate must be an object") }
+                return try values.mapValues { value in
+                    guard let number = value.numberValue, number.isFinite else { throw AutomationError.invalidArgument("Coordinate values must be finite numbers") }
+                    return number
+                }
             }
         }
         return try .from(PlotColorResolver.resolve(style: style, document: document, coordinates: coordinates, mathModules: mathModules))

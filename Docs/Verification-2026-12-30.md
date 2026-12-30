@@ -215,3 +215,37 @@ For the script fixture, actual character bounds place the base R at midY
 same line-selection rectangle for both. Its measurement needs correction while
 retaining the original script-position requirement. These observations do not
 make the failed run a pass, and subsequent repairs require another native run.
+
+## Builds 26–29: shared calculus, regressions and ODE documents
+
+Builds 26 and 27 stopped during compilation. The first exposed a Swift type
+checker timeout in a compound numerical-limit predicate. The second exposed
+the same compiler limit in an ODE status-table expression and an incorrect
+document-validation method name. The repairs split those expressions into
+typed statements and call the existing `validated()` document operation;
+mathematical reference values and assertion tolerances were unchanged.
+
+Build 28 compiled and ran 373 XCTest cases and 30 Swift Testing cases. One
+XCTest case failed because its fixed-color SVG fixture expected identifiers
+that belong only to the formula-gradient rendering path. The corrected test
+parses the actual SVG and independently verifies exactly three ordered points,
+their viewport coordinates, connected topology, and fixed stroke properties.
+It does not weaken the geometry or export requirement.
+
+Commit `e4645c2c5384790c042bdf005c37722dd8aad53a` (build 29) passed all
+**373 XCTest cases and 30 Swift Testing cases**, then ran the actual CLI and
+MCP executable harness successfully. These include inline regression scheduling
+and coefficient provenance, domain-aware limit classifications, separately
+converged improper-integral components, shared ODE document insertion and
+point/polyline export. The harness also exercises the new regression, limit
+and improper-integration operations through real subprocesses.
+
+[Build 26](https://github.com/airanluo-dot/Axiom/actions/runs/52797173347),
+[build 27](https://github.com/airanluo-dot/Axiom/actions/runs/52797694126),
+[build 28](https://github.com/airanluo-dot/Axiom/actions/runs/52798343069),
+[passing build 29 shared job](https://github.com/airanluo-dot/Axiom/actions/runs/52799486580/job/163432988170),
+[portable evidence](https://github.com/airanluo-dot/Axiom/actions/runs/52799486580/artifacts/18260967088).
+At 01:13 Beijing on 31 December, native job 163434210501 was queued. Portable
+success does not verify the pending PDF, IME or real-image recognition repairs.
+The next parameter-color and infinite-series work is not covered by this run.
+No release or installer is represented as complete.

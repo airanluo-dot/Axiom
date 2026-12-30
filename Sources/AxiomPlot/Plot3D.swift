@@ -45,23 +45,58 @@ public struct Mesh3D: Codable, Sendable {
     public var triangles: [Triangle3D]
     public var evaluationCount: Int
     public var warnings: [String]
-    public init(vertices: [Point3D], normals: [Point3D], triangles: [Triangle3D], evaluationCount: Int = 0, warnings: [String] = []) {
-        self.vertices = vertices; self.normals = normals; self.triangles = triangles; self.evaluationCount = evaluationCount; self.warnings = warnings
+    /// Actual u/v inputs, one for every retained vertex; nil for nonparametric meshes.
+    public var parameters: [PlotSampleParameters]?
+    public init(vertices: [Point3D], normals: [Point3D], triangles: [Triangle3D], evaluationCount: Int = 0, warnings: [String] = [], parameters: [PlotSampleParameters]? = nil) {
+        self.vertices = vertices; self.normals = normals; self.triangles = triangles; self.evaluationCount = evaluationCount; self.warnings = warnings; self.parameters = parameters
+    }
+    public func validateParameters() throws {
+        try validateParameterSegments(parameters.map { [$0] }, lengths: [vertices.count], kinds: [.surface])
+    }
+    private enum CodingKeys: String, CodingKey { case vertices, normals, triangles, evaluationCount, warnings, parameters }
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        vertices = try values.decode([Point3D].self, forKey: .vertices)
+        normals = try values.decode([Point3D].self, forKey: .normals)
+        triangles = try values.decode([Triangle3D].self, forKey: .triangles)
+        evaluationCount = try values.decodeIfPresent(Int.self, forKey: .evaluationCount) ?? 0
+        warnings = try values.decodeIfPresent([String].self, forKey: .warnings) ?? []
+        parameters = try values.decodeIfPresent([PlotSampleParameters].self, forKey: .parameters)
+        try validateParameters()
+    }
+    public func encode(to encoder: Encoder) throws {
+        try validateParameters()
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(vertices, forKey: .vertices); try values.encode(normals, forKey: .normals)
+        try values.encode(triangles, forKey: .triangles); try values.encode(evaluationCount, forKey: .evaluationCount)
+        try values.encode(warnings, forKey: .warnings); try values.encodeIfPresent(parameters, forKey: .parameters)
     }
 }
 public struct Curve3D: Codable, Sendable {
     public let segments: [[Point3D]]
     public let evaluationCount: Int
     public let warnings: [String]
-    public init(segments: [[Point3D]], evaluationCount: Int, warnings: [String] = []) {
-        self.segments = segments; self.evaluationCount = evaluationCount; self.warnings = warnings
+    public let parameters: [[PlotSampleParameters]]?
+    public init(segments: [[Point3D]], evaluationCount: Int, warnings: [String] = [], parameters: [[PlotSampleParameters]]? = nil) {
+        self.segments = segments; self.evaluationCount = evaluationCount; self.warnings = warnings; self.parameters = parameters
     }
-    private enum CodingKeys: String, CodingKey { case segments, evaluationCount, warnings }
+    public func validateParameters() throws {
+        try validateParameterSegments(parameters, lengths: segments.map(\.count), kinds: [.curve])
+    }
+    private enum CodingKeys: String, CodingKey { case segments, evaluationCount, warnings, parameters }
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         segments = try values.decode([[Point3D]].self, forKey: .segments)
         evaluationCount = try values.decode(Int.self, forKey: .evaluationCount)
         warnings = try values.decodeIfPresent([String].self, forKey: .warnings) ?? []
+        parameters = try values.decodeIfPresent([[PlotSampleParameters]].self, forKey: .parameters)
+        try validateParameters()
+    }
+    public func encode(to encoder: Encoder) throws {
+        try validateParameters()
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(segments, forKey: .segments); try values.encode(evaluationCount, forKey: .evaluationCount)
+        try values.encode(warnings, forKey: .warnings); try values.encodeIfPresent(parameters, forKey: .parameters)
     }
 }
 public struct SpatialRegion: Codable, Sendable {
@@ -98,9 +133,12 @@ public struct TangentPlane: Codable, Sendable {
 
 public enum MeshSampler3D {
     public static func explicit(xRange: ClosedRange<Double>, yRange: ClosedRange<Double>, resolution: Int = 48, maximumEvaluations: Int = 4_000_000, function: (Double, Double) throws -> Double) throws -> Mesh3D {
-        try parametric(uRange: xRange, vRange: yRange, resolution: resolution, maximumEvaluations: maximumEvaluations) { x, y in
+        var result = try parametric(uRange: xRange, vRange: yRange, resolution: resolution, maximumEvaluations: maximumEvaluations) { x, y in
             Point3D(x: x, y: y, z: try function(x, y))
         }
+        // u/v are implementation-local loop names here, not user parameters.
+        result.parameters = nil
+        return result
     }
     public static func parametric(uRange: ClosedRange<Double>, vRange: ClosedRange<Double>, resolution: Int = 48, maximumEvaluations: Int = 4_000_000, function: (Double, Double) throws -> Point3D) throws -> Mesh3D {
         try validateRange(uRange); try validateRange(vRange); try validateResolution(resolution, maximum: 512)
@@ -164,10 +202,12 @@ public enum MeshSampler3D {
             return true
         }
         var indices = Array(repeating: Array(repeating: -1, count: resolution + 1), count: resolution + 1)
-        var vertices: [Point3D] = [], triangles: [Triangle3D] = []
+        var vertices: [Point3D] = [], triangles: [Triangle3D] = [], provenance: [PlotSampleParameters] = []
         for j in 0...resolution { for i in 0...resolution {
-            if let point = try evaluate(parameter(i, j)) {
+            let input = parameter(i, j)
+            if let point = try evaluate(input) {
                 indices[j][i] = vertices.count; vertices.append(point)
+                provenance.append(.surface(u: input.u, v: input.v))
             }
         } }
         guard !vertices.isEmpty else { throw PlotError.noFiniteSamples }
@@ -192,12 +232,14 @@ public enum MeshSampler3D {
         if rejected > 0 { warnings.append("Omitted \(rejected) faces at detected domain gaps, unresolved jumps/curvature or degenerate vertices; the omitted cells are not asserted to be empty.") }
         if undefined > 0 { warnings.append("Excluded \(undefined) undefined/non-finite parameter samples.") }
         return Mesh3D(vertices: vertices, normals: try vertexNormals(vertices: vertices, triangles: triangles), triangles: triangles,
-                      evaluationCount: budget.count, warnings: warnings)
+                      evaluationCount: budget.count, warnings: warnings, parameters: provenance)
     }
 
     public static func curve(range: ClosedRange<Double>, samples: Int = 512, maximumEvaluations: Int = 1_000_000, function: (Double) throws -> Point3D) throws -> Curve3D {
-        let result = try sampleParameterCurve(range: range, samples: samples, maximumEvaluations: maximumEvaluations, function: function)
-        return Curve3D(segments: result.segments, evaluationCount: result.evaluations, warnings: result.warnings)
+        let result = try sampleParameterCurve(range: range, samples: samples, maximumEvaluations: maximumEvaluations) { t in
+            ParameterCurveVertex(point: try function(t), parameters: .curve(t: t))
+        }
+        return Curve3D(segments: result.segments, evaluationCount: result.evaluations, warnings: result.warnings, parameters: result.parameters)
     }
 
     /// Twelve center-to-face tetrahedra per cube share consistent face
@@ -370,10 +412,14 @@ public enum MeshSampler3D {
     }
 
     public static func revolution(xRange: ClosedRange<Double>, angleRange: ClosedRange<Double> = 0...(2 * Double.pi), resolution: Int = 64, maximumEvaluations: Int = 4_000_000, radius: (Double) throws -> Double) throws -> Mesh3D {
-        try parametric(uRange: xRange, vRange: angleRange, resolution: resolution, maximumEvaluations: maximumEvaluations) { x, angle in
+        var result = try parametric(uRange: xRange, vRange: angleRange, resolution: resolution, maximumEvaluations: maximumEvaluations) { x, angle in
             let r = try radius(x)
             return Point3D(x: x, y: r * cos(angle), z: r * sin(angle))
         }
+        // A radius(x) callback has no named u/v variables. Do not expose the
+        // reusable mesher's local parameters as a user parameterization.
+        result.parameters = nil
+        return result
     }
 
     public static func crossSection(axis: Axis3D, value: Double, bounds: PlotBounds2D, resolution: Int = 128, maximumEvaluations: Int = 4_000_000, function: (Double, Double, Double) throws -> Double) throws -> Curve2D {

@@ -105,7 +105,7 @@ struct WorkspaceBlockCard: View {
                 Button("查看图像", systemImage: block.kind.symbol) { showGraph(block.kind == .plot2D ? "2d" : "3d") }
                 Spacer()
             }
-            Text(block.kind == .plot2D ? "支持 y=、隐式关系、极坐标 r=、参数坐标 (x(t),y(t)) 和不等式。" : block.plotKind == "curve" ? "输入 (x(t),y(t),z(t))；t 使用文档 x 轴的参数范围。" : "支持 z=f(x,y)、空间隐式关系、(x(u,v),y(u,v),z(u,v)) 及不等式。")
+            Text(block.kind == .plot2D ? "支持 y=、隐式关系、极坐标 r=、参数坐标 (x(t),y(t))、不等式和点列表。polyline(点列表) 可连接已有采样点。" : block.plotKind == "curve" ? "输入 (x(t),y(t),z(t))、三维点或点列表；polyline(点列表) 可按顺序连接。参数 t 使用文档 x 轴的范围。" : "支持 z=f(x,y)、空间隐式关系、(x(u,v),y(u,v),z(u,v)) 及不等式。")
                 .font(.caption).foregroundStyle(.secondary)
         case .geometry:
             GeometryEditor(source: $block.source, settings: workspace.settings)

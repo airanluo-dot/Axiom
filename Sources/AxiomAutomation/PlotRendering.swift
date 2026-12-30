@@ -17,6 +17,23 @@ public struct ClippedPlotSegment: Sendable {
     public let endFraction: Double
 }
 
+/// Display-only clipping is distinct from a function sample. An edge origin
+/// identifies two actual samples and an attribute interpolation fraction; it
+/// does not claim that evaluating the function at an interpolated t would
+/// produce the straight chord's clipped position.
+enum ClippedPlotVertexOrigin: Equatable, Sendable {
+    case sample(segment: Int, vertex: Int)
+    case edge(segment: Int, from: Int, to: Int, fraction: Double)
+}
+
+struct ClippedCurve2D: Sendable {
+    let segments: [[Point2D]]
+    let origins: [[ClippedPlotVertexOrigin]]
+    let source: Curve2D
+    var evaluationCount: Int { source.evaluationCount }
+    var warnings: [String] { source.warnings }
+}
+
 public enum PlotRendering {
     /// Clip real source geometry before native pixel conversion. Fractions
     /// interpolate source vertex attributes, including colors and opacity.
@@ -283,31 +300,48 @@ public enum PlotRendering {
 
     /// Clips each line segment before mapping to pixels, retaining true path breaks.
     /// Far-offscreen samples such as x^100 must not overflow a rendering transform.
-    static func clipped(_ curve: Curve2D, bounds: PlotBounds2D) throws -> Curve2D {
+    static func clipped(_ curve: Curve2D, bounds: PlotBounds2D) throws -> ClippedCurve2D {
         try Task.checkCancellation()
         try bounds.validate()
+        try curve.validateParameters()
         func code(_ p: Point2D) -> Int {
             (p.x < bounds.xMin ? 1 : 0) | (p.x > bounds.xMax ? 2 : 0) | (p.y < bounds.yMin ? 4 : 0) | (p.y > bounds.yMax ? 8 : 0)
         }
-        var segments: [[Point2D]] = []
-        for segment in curve.segments {
+        var segments: [[Point2D]] = [], origins: [[ClippedPlotVertexOrigin]] = []
+        for (segmentIndex, segment) in curve.segments.enumerated() {
             try Task.checkCancellation()
             if segment.count == 1, let p = segment.first {
                 guard p.isFinite else { throw AutomationError.invalidArgument("A sampled graph contains nonfinite coordinates") }
-                if code(p) == 0 { segments.append([p]) }
+                if code(p) == 0 {
+                    segments.append([p]); origins.append([.sample(segment: segmentIndex, vertex: 0)])
+                }
                 continue
             }
             guard segment.count > 1 else { continue }
-            var current: [Point2D] = []
+            var current: [Point2D] = [], currentOrigins: [ClippedPlotVertexOrigin] = []
+            func flush() {
+                if !current.isEmpty { segments.append(current); origins.append(currentOrigins) }
+                current = []; currentOrigins = []
+            }
             for index in 1..<segment.count {
                 if let pair = try clipSegment(from: segment[index - 1], to: segment[index], bounds: bounds) {
-                    if current.last == pair.start { current.append(pair.end) }
-                    else { if !current.isEmpty { segments.append(current) }; current = [pair.start, pair.end] }
-                } else if !current.isEmpty { segments.append(current); current = [] }
+                    let start: ClippedPlotVertexOrigin = pair.start == segment[index - 1]
+                        ? .sample(segment: segmentIndex, vertex: index - 1)
+                        : .edge(segment: segmentIndex, from: index - 1, to: index, fraction: pair.startFraction)
+                    let end: ClippedPlotVertexOrigin = pair.end == segment[index]
+                        ? .sample(segment: segmentIndex, vertex: index)
+                        : .edge(segment: segmentIndex, from: index - 1, to: index, fraction: pair.endFraction)
+                    if current.last == pair.start, currentOrigins.last == start {
+                        current.append(pair.end); currentOrigins.append(end)
+                    } else {
+                        flush()
+                        current = [pair.start, pair.end]; currentOrigins = [start, end]
+                    }
+                } else { flush() }
             }
-            if !current.isEmpty { segments.append(current) }
+            flush()
         }
-        return Curve2D(segments: segments, evaluationCount: curve.evaluationCount, warnings: curve.warnings)
+        return ClippedCurve2D(segments: segments, origins: origins, source: curve)
     }
 
     struct RenderColor {
@@ -663,29 +697,37 @@ public enum PlotRendering {
         if block.plotKind == "curve" {
             let curve = try WorkspacePlotter.curve3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, mathModules: mathModules)
             if usesFormula {
-                let positions = Array(curve.segments.joined())
                 let result = try PlotColorResolver.resolve(style: block.style, document: document,
-                    coordinates: positions.map { ["x": $0.x, "y": $0.y, "z": $0.z] }, mathModules: mathModules)
+                    coordinates: PlotColorResolver.coordinates(for: curve), mathModules: mathModules)
                 let colors = zip(result.colors, result.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
                 var cursor = 0
                 for segment in curve.segments {
                     defer { cursor += segment.count }
-                    if segment.count > 1 {
+                    if let first = segment.first, segment.allSatisfy({ $0 == first }) {
+                        let p = try projected(normalized(first))
+                        for index in segment.indices {
+                            context.setFillColor(colors[cursor + index].cgColor())
+                            context.fillEllipse(in: CGRect(x: p.x - 2, y: p.y - 2, width: 4, height: 4))
+                        }
+                    } else if segment.count > 1 {
                         for i in 1..<segment.count {
                             try Task.checkCancellation()
                             try ColorPlotRendering.drawLine(from: projected(normalized(segment[i - 1])), to: projected(normalized(segment[i])),
                                 first: colors[cursor + i - 1], second: colors[cursor + i], width: block.style.lineWidth, context: context)
                         }
-                    } else if let point = segment.first {
-                        let p = try projected(normalized(point))
-                        context.setFillColor(colors[cursor].cgColor())
-                        context.fillEllipse(in: CGRect(x: p.x - 2, y: p.y - 2, width: 4, height: 4))
                     }
                 }
                 return
             }
-            context.setStrokeColor(color.cgColor()); context.setLineWidth(block.style.lineWidth)
-            for segment in curve.segments { context.addLines(between: try segment.map { projected(try normalized($0)) }); context.strokePath() }
+            context.setStrokeColor(color.cgColor()); context.setFillColor(color.cgColor()); context.setLineWidth(block.style.lineWidth)
+            for segment in curve.segments {
+                if let first = segment.first, segment.allSatisfy({ $0 == first }) {
+                    let p = try projected(normalized(first))
+                    context.fillEllipse(in: CGRect(x: p.x - 2, y: p.y - 2, width: 4, height: 4))
+                } else {
+                    context.addLines(between: try segment.map { projected(try normalized($0)) }); context.strokePath()
+                }
+            }
             return
         }
         let mesh: Mesh3D
@@ -696,8 +738,9 @@ public enum PlotRendering {
         } else { mesh = try WorkspacePlotter.mesh3D(source: block.source, document: document, bounds: bounds, resolution: 40, mathModules: mathModules) }
         let sampledColors: [PlotRGBA]?
         if usesFormula {
+            let coordinates = try PlotColorResolver.coordinates(for: mesh) + interiorSamples.map { ["x": $0.x, "y": $0.y, "z": $0.z] }
             let result = try PlotColorResolver.resolve(style: block.style, document: document,
-                coordinates: (mesh.vertices + interiorSamples).map { ["x": $0.x, "y": $0.y, "z": $0.z] }, mathModules: mathModules)
+                coordinates: coordinates, mathModules: mathModules)
             sampledColors = zip(result.colors, result.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
         } else { sampledColors = nil }
         for (index, p) in interiorSamples.enumerated() {

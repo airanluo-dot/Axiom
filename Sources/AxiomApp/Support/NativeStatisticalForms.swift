@@ -239,7 +239,8 @@ enum NativeStatisticalRequest: Sendable {
     }
 }
 
-private struct NativeStatisticalValues {
+/// Shared source-preserving numeric input checks for native calculation forms.
+struct NativeStatisticalValues {
     var engine: MathEngine
     init(workspace: WorkspaceDocument) throws { engine = try WorkspaceEvaluator.makeEngine(workspace).0 }
 

@@ -57,9 +57,10 @@ public enum WorkspacePlotter {
             if r.op != "=" && r.op != "==" { throw AutomationError.invalidArgument("Use region2D for an inequality; a boundary alone is not its filled solution set") }
             if r.lhs == "r" {
                 let e = try engine.parse(r.rhs)
-                return try PlotSampler2D.polar(range: 0...(2 * .pi), samples: samples) { theta in
-                    var v: [String: Double] = [:]; v["theta"] = document.settings.angleMode == "degrees" ? theta * 180 / .pi : theta
-                    return try engine.evaluateReal(e, variables: v)
+                let degrees = document.settings.angleMode == "degrees"
+                let end = degrees ? 360.0 : 2.0 * Double.pi
+                return try PlotSampler2D.polar(range: 0...end, samples: samples, angleUnit: degrees ? .degrees : .radians) { theta in
+                    return try engine.evaluateReal(e, variables: ["theta": theta])
                 }
             }
             if r.lhs == "y" {

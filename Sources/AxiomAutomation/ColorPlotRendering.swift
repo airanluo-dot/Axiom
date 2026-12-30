@@ -65,8 +65,9 @@ enum ColorPlotRendering {
             return min(largest, max(smallest, scale * min(1, max(-1, normalized))))
         }
         let centers = polygons.map { polygon in Point2D(x: mean(polygon.map(\.x)), y: mean(polygon.map(\.y))) }
+        let coordinates = try PlotColorResolver.coordinates(for: curve) + centers.map { ["x": $0.x, "y": $0.y] }
         let resolved = try PlotColorResolver.resolve(style: style, document: document,
-            coordinates: (points + centers).map { ["x": $0.x, "y": $0.y] }, mathModules: mathModules)
+            coordinates: coordinates, mathModules: mathModules)
         let colors = zip(resolved.colors, resolved.opacities).map { PlotRGBA($0.0, opacity: $0.1) }
         var lines: [ColoredPlotLine] = [], dots: [ColoredPlotDot] = [], cursor = 0
         for segment in curve.segments {
@@ -74,7 +75,10 @@ enum ColorPlotRendering {
             guard let first = segment.first else { continue }
             if segment.allSatisfy({ $0 == first }) {
                 if (bounds.xMin...bounds.xMax).contains(first.x), (bounds.yMin...bounds.yMax).contains(first.y) {
-                    dots.append(.init(point: first, color: colors[cursor]))
+                    // Stationary parameter samples can carry different colors.
+                    // Keep their actual order; the last coincident dot is drawn
+                    // last rather than silently forcing the first t's color.
+                    for index in segment.indices { dots.append(.init(point: first, color: colors[cursor + index])) }
                 }
                 continue
             }
@@ -133,7 +137,7 @@ enum ColorPlotRendering {
             let p = try mapped(dot.point)
             content += "<circle cx=\"\(p.x)\" cy=\"\(p.y)\" r=\"\(max(3, style.lineWidth * 1.8))\" fill=\"\(dot.color.css)\" fill-opacity=\"\(dot.color.alpha)\"/>"
         }
-        let description = "Axiom color formula: \(style.colorExpression ?? ""). Colors evaluated at original sampled coordinates and linearly interpolated; polygon fills sample their centers. " + scene.diagnostics.joined(separator: " ")
+        let description = "Axiom color formula: \(style.colorExpression ?? ""). Colors evaluated at original sampled coordinates and available original t, theta/r or u/v parameters, then linearly interpolated along clipped source edges; polygon fills sample their centers without invented parameters. " + scene.diagnostics.joined(separator: " ")
         return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(width)\" height=\"\(height)\" viewBox=\"0 0 \(width) \(height)\" role=\"img\"><title>\(MathMarkup.escapeXML(expression))</title><desc>\(MathMarkup.escapeXML(description))</desc><defs>\(definitions)</defs><g clip-path=\"url(#color-viewport)\">\(content)</g></svg>"
     }
 

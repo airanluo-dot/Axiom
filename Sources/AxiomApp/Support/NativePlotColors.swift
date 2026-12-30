@@ -95,7 +95,10 @@ enum NativePlotColors {
             guard let first = segment.first else { continue }
             if segment.allSatisfy({ $0 == first }) {
                 if first.isFinite, (bounds.xMin...bounds.xMax).contains(first.x), (bounds.yMin...bounds.yMax).contains(first.y) {
-                    dots.append(NativePlotDot2D(point: first, color: palette[0]))
+                    // A constant-position parametric path can still carry a
+                    // changing t/color. Preserve its original painting order.
+                    let samples = palette.contains(where: { $0 != palette[0] }) ? palette : [palette[0]]
+                    dots += samples.map { NativePlotDot2D(point: first, color: $0) }
                 }
                 continue
             }
@@ -121,7 +124,7 @@ enum NativePlotColors {
 
     static func curve2D(_ curve: Curve2D, polygons: [[Point2D]] = [],
                         style: BlockStyle, document: WorkspaceDocument) throws -> NativePlotColorMapping {
-        let groups = curve.segments.map { $0.map { ["x": $0.x, "y": $0.y] } }
+        let positions = try PlotColorResolver.coordinates(for: curve)
         let centers = try polygons.map { polygon -> [String: Double] in
             try Task.checkCancellation()
             guard polygon.count >= 3 else { throw PlotError.invalidArgument("A filled region requires polygons with at least three vertices") }
@@ -129,29 +132,32 @@ enum NativePlotColors {
             // mean is an actual interior position, not an invented parameter.
             return ["x": try mean(polygon.map(\.x)), "y": try mean(polygon.map(\.y))]
         }
-        return try resolve(groups: groups, additional: centers, style: style, document: document)
+        return try resolve(positions: positions, groupCounts: curve.segments.map(\.count), additional: centers, style: style, document: document)
     }
 
     static func curve3D(_ curve: Curve3D, style: BlockStyle,
                         document: WorkspaceDocument) throws -> NativePlotColorMapping {
-        try resolve(groups: curve.segments.map { $0.map(coordinates) }, additional: [], style: style, document: document)
+        try resolve(positions: PlotColorResolver.coordinates(for: curve), groupCounts: curve.segments.map(\.count), additional: [], style: style, document: document)
     }
 
     static func mesh3D(_ mesh: Mesh3D, interior: [Point3D] = [], style: BlockStyle,
                        document: WorkspaceDocument) throws -> NativePlotColorMapping {
-        try resolve(groups: [mesh.vertices.map(coordinates)], additional: interior.map(coordinates), style: style, document: document)
+        try resolve(positions: PlotColorResolver.coordinates(for: mesh), groupCounts: [mesh.vertices.count], additional: interior.map(coordinates), style: style, document: document)
     }
 
     private static func coordinates(_ point: Point3D) -> [String: Double] {
         ["x": point.x, "y": point.y, "z": point.z]
     }
 
-    private static func resolve(groups: [[[String: Double]]], additional: [[String: Double]],
+    private static func resolve(positions: [[String: Double]], groupCounts: [Int], additional: [[String: Double]],
                                 style: BlockStyle, document: WorkspaceDocument) throws -> NativePlotColorMapping {
         try Task.checkCancellation()
-        let positions = Array(groups.joined()) + additional
-        let result = try PlotColorResolver.resolve(style: style, document: document, coordinates: positions)
-        guard result.colors.count == positions.count, result.opacities.count == positions.count else {
+        guard groupCounts.allSatisfy({ $0 >= 0 }), groupCounts.reduce(0, +) == positions.count else {
+            throw PlotError.invalidArgument("Sampled color bindings no longer match their original topology")
+        }
+        let allPositions = positions + additional
+        let result = try PlotColorResolver.resolve(style: style, document: document, coordinates: allPositions)
+        guard result.colors.count == allPositions.count, result.opacities.count == allPositions.count else {
             throw PlotError.invalidArgument("The color evaluator returned a different number of colors than sampled coordinates")
         }
         var colors: [NativePlotColor] = []
@@ -161,8 +167,8 @@ enum NativePlotColors {
             colors.append(NativePlotColor(result.colors[index], opacity: result.opacities[index]))
         }
         var offset = 0
-        let grouped = groups.map { group -> [NativePlotColor] in
-            let end = offset + group.count
+        let grouped = groupCounts.map { count -> [NativePlotColor] in
+            let end = offset + count
             defer { offset = end }
             return Array(colors[offset..<end])
         }

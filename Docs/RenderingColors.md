@@ -37,10 +37,39 @@ interior samples for 3D. This explicit index mapping is also available through
 the machine operation. It is not a stable identity across changes of sampling
 resolution. Use coordinate formulas when resolution-independent color is wanted.
 
-The initial implementation does not fabricate t/u/v parameters from coordinates.
-Preserving parameter provenance in every curve and surface sampler remains a
-separate incomplete requirement. The five color constructors and coordinate
-color source paths therefore do not by themselves establish full public parity.
+Parameterized samplers capture the actual callback inputs at the same time as
+the position. A 2D or 3D curve supplies `t`; a polar curve supplies `theta` and
+the original signed `r`; a parameterized surface supplies `u` and `v`. Polar
+`theta` uses the document's degree or radian setting, remains unwrapped, and is
+stored with its explicit unit. Hue constructors still use degrees independently.
+For example, a polar radius of −2 retains `r = -2`, even though its Cartesian
+distance from the origin is 2. Parameters are never reconstructed from x/y/z.
+
+Curve2D and Curve3D carry optional `parameters` arrays with the same nested
+segment/vertex shape as `segments`. Mesh3D carries an optional `parameters`
+array in its `vertices` order. Each entry is a tagged object: `{"kind":"curve",
+"t":1.5}`, `{"kind":"polar","theta":90,"radius":-2,"angleUnit":"degrees"}`,
+or `{"kind":"surface","u":0.2,"v":0.8}`. Old data without this field remains
+valid. Missing provenance is not filled with zero, and incompatible kinds,
+nonfinite inputs or mismatched topology are errors. Explicit functions,
+implicit boundaries, point data, region interiors and helpers whose u/v names
+exist only inside the meshing implementation do not acquire invented parameters.
+
+Samples at coincident coordinates remain distinct when their parameters differ.
+Failed samples and path breaks remove or separate their parameter records along
+with their vertices. Color resolution happens on these original samples before
+display clipping or camera normalization. Clipping records the originating
+sample or source edge and its interpolation fraction; an interpolated display
+vertex is not represented as a new function evaluation. Its color interpolates
+the two resolved source colors. Coincident stationary dots are painted in source
+order, so later samples may cover earlier samples at the same pixel.
+
+`PlotColorResolver.coordinates(for:)` is the common mapping for the native UI,
+SVG/PDF/PNG exports and structured tools. `plot.colors` accepts exactly one of
+`coordinates`, `curve2D`, `curve3D` or `mesh3D`; the latter three accept the full
+curve/mesh returned by the plot operations and validate its provenance before
+resolving colors. A document variable remains an ordinary variable where no
+local parameter exists; an undefined name remains an error.
 
 2D line attributes interpolate encoded sRGB between sampled vertices. SceneKit
 vertex colors are converted to linear-light sRGB before native interpolation.

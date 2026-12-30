@@ -35,7 +35,7 @@ struct PlotCoordinateSpace3D: Sendable {
 
     func mesh(_ mesh: Mesh3D) throws -> Mesh3D {
         Mesh3D(vertices: try mesh.vertices.map(point), normals: mesh.normals, triangles: mesh.triangles,
-               evaluationCount: mesh.evaluationCount, warnings: mesh.warnings)
+               evaluationCount: mesh.evaluationCount, warnings: mesh.warnings, parameters: mesh.parameters)
     }
 }
 #endif

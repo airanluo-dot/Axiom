@@ -67,8 +67,12 @@ enum NativeCurveRibbons {
             let palette = colors[segmentIndex]
             if segment.allSatisfy({ $0 == firstPosition }) {
                 let depth = cameraDepth(firstPosition)
-                if depthRange.contains(depth), let value = projected(firstPosition, color: palette[0]),
-                   visible(value.screen, in: clipping) { paths.append([value]) }
+                if depthRange.contains(depth) {
+                    let samples = palette.contains(where: { $0 != palette[0] }) ? palette : [palette[0]]
+                    for color in samples {
+                        if let value = projected(firstPosition, color: color), visible(value.screen, in: clipping) { paths.append([value]) }
+                    }
+                }
                 continue
             }
             var current: [Sample] = []
@@ -87,11 +91,11 @@ enum NativeCurveRibbons {
                 guard let pa = projected(a, color: ca), let pb = projected(b, color: cb) else { rejected += 1; flush(); continue }
                 let screenA = Point2D(x: pa.screen.x, y: pa.screen.y), screenB = Point2D(x: pb.screen.x, y: pb.screen.y)
                 if hypot(screenA.x - screenB.x, screenA.y - screenB.y) <= 1e-9 {
-                    let nearest = pa.screen.z <= pb.screen.z ? pa : pb
+                    let nearest = pa.screen.z < pb.screen.z ? pa : pb
                     guard visible(nearest.screen, in: clipping) else { flush(); continue }
                     if let previous = current.last,
                        hypot(previous.screen.x - nearest.screen.x, previous.screen.y - nearest.screen.y) <= 1e-9 {
-                        if nearest.screen.z < previous.screen.z { current[current.count - 1] = nearest }
+                        if nearest.screen.z <= previous.screen.z { current[current.count - 1] = nearest }
                     } else { flush(); current.append(nearest) }
                     continue
                 }

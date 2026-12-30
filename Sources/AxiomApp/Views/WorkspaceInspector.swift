@@ -101,7 +101,7 @@ struct WorkspaceInspector: View {
                              ? "可使用 x、y、z 和文档变量。颜色在原始数学坐标上计算，随后插值到网格；曲面受光照影响。"
                              : "可使用 x、y 和文档变量。曲线在采样点上计算颜色并沿边插值；不等式区域在每个网格多边形中心取色。")
                             .font(.caption).foregroundStyle(.secondary)
-                        Text("支持单个颜色或与采样数量一致的颜色列表。色相使用度数；当前不提供 t、u、v 参数。计算错误及色域调整显示在图形旁。")
+                        Text("参数曲线还提供真实 t；参数曲面提供 u、v；极坐标曲线提供原 theta 和带符号的 r，theta 遵循文档角度单位。其他图形不补造参数。支持单色或与采样数量一致的颜色列表；色相始终使用度数。计算错误及色域调整显示在图形旁。")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Slider(value: $workspace.blocks[index].style.opacity, in: 0...1) { Text("不透明度") }

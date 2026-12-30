@@ -28,6 +28,10 @@ assert fit['specification']['observed'] == [1,2.2,2.9,4.2,5.1]
 assert all(value is not None for value in fit['standardErrors'])
 improper = call('integrate.improper', {'expression':'1/x', 'lower':-1, 'upper':1, 'breakpoints':[0], 'maximumRefinements':12})
 assert not improper['converged'] and improper.get('value') is None
+series = call('series.analyze', {'expression':'1/2^n', 'from':0, 'maximumTerms':64, 'absoluteTolerance':1e-9})
+assert series['convergence'] == 'absolute' and series['toleranceCertified']
+assert series['stopReason'] == 'tolerance' and series['evaluations'] == series['termsSummed']
+assert series['lastIndex'] == series['termsSummed'] - 1 and series.get('remainderBound') is not None
 assert call('convert', {'value':180,'from':'deg','to':'rad'})['value'] > 3.14
 high = call('evaluate', {'expression':'sqrt(2)','digits':50})
 assert high['decimal'].startswith('1.4142135623730950488016887242096980785696718753769')
@@ -56,7 +60,7 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
     assert len(by_id[2]['result']['tools']) >= 25
     tool_names = {tool['name'] for tool in by_id[2]['result']['tools']}
-    assert {'regression.fit', 'limit.analyze', 'integrate.improper'} <= tool_names
+    assert {'regression.fit', 'limit.analyze', 'integrate.improper', 'series.analyze'} <= tool_names
     assert by_id[3]['result']['structuredContent']['variables']['a'] == 3
     assert by_id[4]['result']['isError'] is False
     assert by_id[5]['result']['isError'] is True

@@ -26,6 +26,9 @@ private struct RenderedSpaceCurve: Sendable {
     var block: MathBlock
     var segments: [[Point3D]]
     var colors: NativePlotColorMapping
+    /// Original callback inputs remain attached after display normalization.
+    /// Colors are evaluated against the original coordinates before this step.
+    var parameters: [[PlotSampleParameters]]?
 }
 
 private struct PlotCameraCommand {
@@ -112,7 +115,8 @@ struct Plot3DView: View {
                         let curve = try WorkspacePlotter.curve3D(source: block.source, document: document, range: settings.xMin...settings.xMax)
                         let colors = try NativePlotColors.curve3D(curve, style: block.style, document: document)
                         result.curves.append(RenderedSpaceCurve(block: block,
-                            segments: try curve.segments.map { try $0.map(space.point) }, colors: colors))
+                            segments: try curve.segments.map { try $0.map(space.point) }, colors: colors,
+                            parameters: curve.parameters))
                         warnings = curve.warnings + colors.diagnostics
                     } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
                         let region = try WorkspacePlotter.region3D(source: block.source, document: document, bounds: bounds)
