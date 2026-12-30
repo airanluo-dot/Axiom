@@ -179,7 +179,7 @@ public indirect enum MathExpression: Codable, Equatable, Sendable, CustomStringC
                 for argument in arguments.dropFirst(2) { result.formUnion(argument.symbols) }
                 return result
             }
-            var result = arguments.reduce(into: Set<String>()) { $0.formUnion($1.symbols) }
+            let result = arguments.reduce(into: Set<String>()) { $0.formUnion($1.symbols) }
             return result
         case .list(let values): return values.reduce(into: Set<String>()) { $0.formUnion($1.symbols) }
         case .piecewise(let pieces, let otherwise):
@@ -273,4 +273,13 @@ public struct UserFunction: Codable, Sendable, Equatable {
     public var parameters: [String]
     public var expression: MathExpression
     public init(name: String, parameters: [String], expression: MathExpression) { self.name = name; self.parameters = parameters; self.expression = expression }
+}
+
+public struct UserFunctionSource: Codable, Sendable, Equatable {
+    public var name: String
+    public var parameters: [String]
+    public var expression: String
+    public init(name: String, parameters: [String], expression: String) {
+        self.name = name; self.parameters = parameters; self.expression = expression
+    }
 }

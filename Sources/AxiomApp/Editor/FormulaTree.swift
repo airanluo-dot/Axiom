@@ -55,7 +55,12 @@ struct FormulaTree: Equatable, Identifiable {
         if value.hasPrefix("sqrt("), value.hasSuffix(")"), isWrapped(String(value.dropFirst(4))) {
             return FormulaTree(kind: .root, children: [.fromSource(String(value.dropFirst(5).dropLast()))])
         }
-        if isWrapped(value) { return .fromSource(String(value.dropFirst().dropLast())) }
+        if isWrapped(value) {
+            let inner = String(value.dropFirst().dropLast())
+            // A parenthesized tuple is a plot primitive, not redundant grouping.
+            if split(inner, delimiter: ",").count > 1 { return .atom(source) }
+            return .fromSource(inner)
+        }
         if let position = topLevelOperator(value, character: "/") {
             return FormulaTree(kind: .fraction, children: [
                 .fromSource(String(value[..<position])), .fromSource(String(value[value.index(after: position)...]))

@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(FoundationXML)
 import FoundationXML
+#endif
 import AxiomMath
 
 public enum MathMarkup {
@@ -12,7 +14,13 @@ public enum MathMarkup {
             let pieces = value.description.split(separator: "/")
             return pieces.count == 2 ? "\\frac{\(pieces[0])}{\(pieces[1])}" : value.description
         case .real(let value): return String(value)
-        case .symbol(let name): return ["pi": "\\pi", "theta": "\\theta", "phi": "\\phi", "rho": "\\rho", "tau": "\\tau"][name] ?? name.replacingOccurrences(of: "_", with: "\\_")
+        case .symbol(let name):
+            if let greek = ["pi": "\\pi", "theta": "\\theta", "phi": "\\phi", "rho": "\\rho", "tau": "\\tau"][name] { return greek }
+            if let split = name.firstIndex(of: "_"), split != name.startIndex {
+                let base = String(name[..<split]), subscriptText = String(name[name.index(after: split)...])
+                return base + "_{" + subscriptText.replacingOccurrences(of: "_", with: "\\_") + "}"
+            }
+            return name.replacingOccurrences(of: "_", with: "\\_")
         case .unary(let op, let e): return op == "!" || op == "%" ? "\\left(\(latex(e))\\right)\(op == "%" ? "\\%" : op)" : "\(op)\\left(\(latex(e))\\right)"
         case .binary("/", let a, let b): return "\\frac{\(latex(a))}{\(latex(b))}"
         case .binary("^", let a, let b): return "{\(latex(a))}^{\(latex(b))}"
@@ -26,8 +34,11 @@ public enum MathMarkup {
             return "\\begin{cases}" + rows.joined(separator: "\\\\") + "\\end{cases}"
         }
     }
-    public static func mathML(_ expression: MathExpression) -> String {
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\">" + content(expression) + "</math>"
+    public static func mathML(_ expression: MathExpression, annotationJSON: String? = nil) -> String {
+        let body: String
+        if let annotationJSON { body = "<semantics>" + content(expression) + "<annotation encoding=\"application/vnd.axiom+json\">" + escapeXML(annotationJSON) + "</annotation></semantics>" }
+        else { body = content(expression) }
+        return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<math xmlns=\"http://www.w3.org/1998/Math/MathML\">" + body + "</math>"
     }
     private static func content(_ expression: MathExpression) -> String {
         func apply(_ op: String, _ values: [MathExpression]) -> String { "<apply><\(op)/>" + values.map(content).joined() + "</apply>" }
@@ -37,8 +48,19 @@ public enum MathMarkup {
             return pieces.count == 2 ? "<apply><divide/><cn>\(pieces[0])</cn><cn>\(pieces[1])</cn></apply>" : "<cn>\(r)</cn>"
         case .real(let n): return "<cn>\(n)</cn>"
         case .symbol(let name): return name == "pi" ? "<pi/>" : name == "e" ? "<exponentiale/>" : "<ci>\(escapeXML(name))</ci>"
-        case .unary(let op, let e): return apply(["-": "minus", "+": "plus", "!": "factorial", "not": "not"][op] ?? "ci", [e])
-        case .binary(let op, let a, let b): return apply(["+": "plus", "-": "minus", "*": "times", "/": "divide", "^": "power", "=": "eq", "==": "eq", "<": "lt", ">": "gt", "<=": "leq", ">=": "geq", "!=": "neq", "and": "and", "or": "or"][op] ?? "ci", [a, b])
+        case .unary("%", let e): return "<apply><divide/>" + content(e) + "<cn>100</cn></apply>"
+        case .unary(let op, let e):
+            if let name = ["-": "minus", "+": "plus", "!": "factorial", "not": "not"][op] { return apply(name, [e]) }
+            return "<apply><ci>" + escapeXML(op) + "</ci>" + content(e) + "</apply>"
+        case .binary(let op, let a, let b):
+            if let name = ["+": "plus", "-": "minus", "*": "times", "/": "divide", "^": "power", "=": "eq", "==": "eq", "<": "lt", ">": "gt", "<=": "leq", ">=": "geq", "!=": "neq", "and": "and", "or": "or"][op] { return apply(name, [a,b]) }
+            return "<apply><ci>" + escapeXML(op) + "</ci>" + content(a) + content(b) + "</apply>"
+        case .call("sqrt", let args) where args.count == 1: return apply("root", args)
+        case .call(let name, let args) where ["root", "nthroot"].contains(name) && args.count == 2:
+            return "<apply><root/><degree>" + content(args[1]) + "</degree>" + content(args[0]) + "</apply>"
+        case .call("log", let args) where args.count == 2:
+            return "<apply><log/><logbase>" + content(args[1]) + "</logbase>" + content(args[0]) + "</apply>"
+        case .call("ceil", let args): return apply("ceiling", args)
         case .call(let name, let args):
             let standard = Set(["sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "exp", "ln", "log", "abs", "floor", "ceiling", "factorial"])
             return "<apply>" + (standard.contains(name) ? "<\(name)/>" : "<ci>\(escapeXML(name))</ci>") + args.map(content).joined() + "</apply>"
@@ -47,43 +69,131 @@ public enum MathMarkup {
             return "<piecewise>" + branches.map { "<piece>\(content($0.value))\(content($0.condition))</piece>" }.joined() + (otherwise.map { "<otherwise>\(content($0))</otherwise>" } ?? "") + "</piecewise>"
         }
     }
-    public static func parseMathML(_ text: String) throws -> String {
+    private static func parsedRoot(_ text: String) throws -> MathMLNode {
+        guard text.utf8.count <= 32_000_000 else { throw AutomationError.invalidArgument("MathML input exceeds 32 MB") }
         let delegate = MathMLReader(); let parser = XMLParser(data: Data(text.utf8))
-        parser.shouldResolveExternalEntities = false; parser.delegate = delegate
-        guard parser.parse(), let root = delegate.root else { throw AutomationError.invalidArgument("Invalid MathML XML: \(parser.parserError?.localizedDescription ?? "missing root")") }
-        return try root.expression()
+        parser.shouldResolveExternalEntities = false; parser.shouldProcessNamespaces = true; parser.delegate = delegate
+        guard parser.parse(), delegate.failure == nil, let root = delegate.root, root.name == "math" else { throw AutomationError.invalidArgument("Invalid MathML XML: \(delegate.failure ?? parser.parserError?.localizedDescription ?? "expected a math root")") }
+        return root
+    }
+    public static func parseMathML(_ text: String) throws -> String { try parsedRoot(text).expression() }
+    public static func embeddedAxiomJSON(in text: String) throws -> String? {
+        let root = try parsedRoot(text)
+        let matches = root.descendants.filter { $0.name == "annotation" && $0.attributes["encoding"] == "application/vnd.axiom+json" }
+        guard matches.count <= 1 else { throw AutomationError.invalidArgument("MathML contains conflicting Axiom document annotations") }
+        return matches.first?.text
     }
 }
 
 private final class MathMLNode {
-    let name: String; var text = ""; var children: [MathMLNode] = []
-    init(_ name: String) { self.name = name }
+    let name: String
+    let attributes: [String: String]
+    var text = ""
+    var children: [MathMLNode] = []
+    var descendants: [MathMLNode] { children + children.flatMap(\.descendants) }
+    init(_ name: String, attributes: [String: String] = [:]) { self.name = name; self.attributes = attributes }
+    private func requireIdentifier(_ text: String) throws -> String {
+        guard let first = text.first, first.isLetter || first == "_", text.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" || $0 == "'" }) else { throw AutomationError.notSupported("MathML identifier cannot be represented without changing its meaning: \(text)") }
+        return text
+    }
+    private func requireNumber(_ text: String) throws -> String {
+        guard text.range(of: #"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"#, options: .regularExpression) != nil else { throw AutomationError.invalidArgument("Invalid MathML number: \(text)") }
+        return text
+    }
     func expression() throws -> String {
         let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
         switch name {
-        case "math", "semantics": guard let first = children.first else { throw AutomationError.invalidArgument("Empty MathML") }; return try first.expression()
-        case "cn", "ci", "mn", "mi": return text
+        case "math":
+            guard !children.isEmpty else { throw AutomationError.invalidArgument("Empty MathML") }
+            if children.count == 1 { return try children[0].expression() }
+            guard children.allSatisfy({ ["mi","mn","mo","mrow","mfrac","msup","msub","msqrt","mroot","mfenced","mtable"].contains($0.name) }) else { throw AutomationError.invalidArgument("Multiple Content MathML expressions require an explicit list; no expressions were discarded") }
+            return (try children.map { try $0.expression() }).joined(separator: " ")
+        case "semantics":
+            let representations = children.filter { !["annotation","annotation-xml"].contains($0.name) }
+            guard representations.count == 1 else { throw AutomationError.invalidArgument("MathML semantics must have one primary representation") }
+            return try representations[0].expression()
+        case "ci", "mi":
+            guard children.isEmpty else { throw AutomationError.notSupported("Structured MathML identifiers are not supported") }
+            return try requireIdentifier(text)
+        case "mn": return try requireNumber(text)
+        case "cn":
+            guard attributes["base"] == nil || attributes["base"] == "10" else { throw AutomationError.notSupported("Only decimal MathML numeric literals are currently supported") }
+            let type = attributes["type"] ?? "real"
+            if ["rational","e-notation","complex-cartesian"].contains(type) {
+                let parts = text.components(separatedBy: "\u{1F}").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                guard parts.count == 2, children.count == 1, children[0].name == "sep" else { throw AutomationError.invalidArgument("MathML \(type) numbers require exactly one sep element") }
+                let first = try requireNumber(parts[0]), second = try requireNumber(parts[1])
+                if type == "rational" { return "(\(first))/(\(second))" }
+                if type == "e-notation" { return "(\(first))*10^(\(second))" }
+                return "(\(first))+(\(second))*i"
+            }
+            guard ["real","integer","double"].contains(type), children.isEmpty else { throw AutomationError.notSupported("Unsupported MathML numeric type: \(type)") }
+            return try requireNumber(text)
         case "pi": return "pi"
         case "exponentiale": return "e"
         case "true", "false": return name
         case "apply":
             guard let operation = children.first else { throw AutomationError.invalidArgument("Empty MathML apply") }
-            let args = try children.dropFirst().map { try $0.expression() }
+            let operands = Array(children.dropFirst())
+            if operation.name == "root" || operation.name == "log" {
+                let qualifierName = operation.name == "root" ? "degree" : "logbase"
+                let qualifiers = operands.filter { $0.name == qualifierName }, values = operands.filter { $0.name != qualifierName }
+                guard qualifiers.count <= 1, values.count == 1 else { throw AutomationError.invalidArgument("MathML root/log needs one value and at most one qualifier") }
+                let value = try values[0].expression()
+                if let qualifier = qualifiers.first {
+                    guard qualifier.children.count == 1 else { throw AutomationError.invalidArgument("MathML degree/logbase needs one expression") }
+                    return try "\(operation.name == "root" ? "root" : "log")(\(value),\(qualifier.children[0].expression()))"
+                }
+                return "\(operation.name == "root" ? "sqrt" : "log")(\(value))"
+            }
+            let args = try operands.map { try $0.expression() }
             if let op = ["plus": "+", "minus": "-", "times": "*", "divide": "/", "power": "^", "eq": "=", "lt": "<", "gt": ">", "leq": "<=", "geq": ">=", "neq": "!=", "and": "and", "or": "or"][operation.name] {
+                if args.isEmpty, op == "+" || op == "*" { return op == "+" ? "0" : "1" }
                 guard !args.isEmpty else { throw AutomationError.invalidArgument("MathML operator has no arguments") }
+                if ["/","^","!="].contains(op), args.count != 2 { throw AutomationError.invalidArgument("MathML \(operation.name) needs exactly two arguments") }
+                if op == "-", args.count > 2 { throw AutomationError.invalidArgument("MathML minus needs one or two arguments") }
+                if ["=","<",">","<=",">="].contains(op) {
+                    guard args.count >= 2 else { throw AutomationError.invalidArgument("MathML relation needs at least two operands") }
+                    return (0..<(args.count - 1)).map { "(\(args[$0]) \(op) \(args[$0 + 1]))" }.joined(separator: " and ")
+                }
                 return args.count == 1 && op == "-" ? "-(\(args[0]))" : "(" + args.joined(separator: " \(op) ") + ")"
             }
-            let function = operation.name == "ci" ? operation.text : operation.name == "root" ? "sqrt" : operation.name
+            if operation.name == "not" { guard args.count == 1 else { throw AutomationError.invalidArgument("MathML not needs one operand") }; return "not (\(args[0]))" }
+            let function = operation.name == "ci" ? try requireIdentifier(operation.text.trimmingCharacters(in: .whitespacesAndNewlines)) : operation.name == "ceiling" ? "ceil" : operation.name
             return function + "(" + args.joined(separator: ",") + ")"
         case "list": return "[" + (try children.map { try $0.expression() }).joined(separator: ",") + "]"
+        case "matrix", "mtable":
+            guard children.allSatisfy({ $0.name == "matrixrow" || $0.name == "mtr" }) else { throw AutomationError.invalidArgument("Matrix contains a non-row child") }
+            return "[" + (try children.map { try $0.expression() }).joined(separator:",") + "]"
+        case "matrixrow", "mtr": return "[" + (try children.map { try $0.expression() }).joined(separator:",") + "]"
+        case "mtd":
+            guard !children.isEmpty else { throw AutomationError.invalidArgument("Empty MathML table cell") }
+            return (try children.map { try $0.expression() }).joined(separator:" ")
         case "mfrac": guard children.count == 2 else { throw AutomationError.invalidArgument("mfrac needs two children") }; return try "(\(children[0].expression()))/(\(children[1].expression()))"
         case "msup": guard children.count == 2 else { throw AutomationError.invalidArgument("msup needs two children") }; return try "(\(children[0].expression()))^(\(children[1].expression()))"
-        case "msqrt": return "sqrt(" + (try children.map { try $0.expression() }).joined() + ")"
+        case "msqrt":
+            guard !children.isEmpty else { throw AutomationError.invalidArgument("msqrt cannot be empty") }
+            return "sqrt(" + (try children.map { try $0.expression() }).joined(separator:" ") + ")"
+        case "mroot": guard children.count == 2 else { throw AutomationError.invalidArgument("mroot needs two children") }; return try "root(\(children[0].expression()),\(children[1].expression()))"
+        case "msub":
+            guard children.count == 2 else { throw AutomationError.invalidArgument("msub needs two children") }
+            return try requireIdentifier(children[0].expression() + "_" + children[1].expression())
+        case "mfenced":
+            let open = attributes["open"] ?? "(", close = attributes["close"] ?? ")", separator = attributes["separators"] ?? ","
+            guard separator == ",", (open == "(" && close == ")") || (open == "[" && close == "]") else { throw AutomationError.notSupported("Unsupported mfenced delimiters") }
+            let contents = try children.map { try $0.expression() }
+            if open == "[" { return "[" + contents.joined(separator:",") + "]" }
+            guard contents.count == 1 else { throw AutomationError.notSupported("Parenthesized MathML tuples are not scalar expressions; use a list") }
+            return "(" + contents[0] + ")"
         case "mrow": return (try children.map { try $0.expression() }).joined(separator: " ")
-        case "mo": return text
+        case "mo":
+            if text == "\u{2062}" { return "*" }; if text == "\u{2061}" { return "" }
+            guard ["+","-","−","*","×","·","/","÷","^","=","<",">","≤","≥","!=","≠","(",")","[","]",",","!","%"].contains(text) else { throw AutomationError.notSupported("Unsupported MathML operator: \(text)") }
+            return text
         case "piecewise":
+            guard children.filter({ $0.name == "otherwise" }).count <= 1, !children.dropLast().contains(where: { $0.name == "otherwise" }) else { throw AutomationError.invalidArgument("MathML piecewise may have one otherwise branch, at the end") }
             return "{" + (try children.map { node in
-                if node.name == "otherwise", let child = node.children.first { return try child.expression() }
+                if node.name == "otherwise", node.children.count == 1, let child = node.children.first { return try child.expression() }
                 guard node.name == "piece", node.children.count == 2 else { throw AutomationError.invalidArgument("Invalid MathML piece") }
                 return try "\(node.children[1].expression()):\(node.children[0].expression())"
             }).joined(separator: ",") + "}"
@@ -93,10 +203,21 @@ private final class MathMLNode {
 }
 private final class MathMLReader: NSObject, XMLParserDelegate {
     var stack: [MathMLNode] = []; var root: MathMLNode?
+    var failure: String?
+    private var nodeCount = 0
+    private var textBytes = 0
     func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
-        let node = MathMLNode(elementName.components(separatedBy: ":").last ?? elementName)
+        nodeCount += 1
+        guard stack.count < 256, nodeCount <= 100_000 else { failure = "MathML structure exceeds the supported size or nesting depth"; parser.abortParsing(); return }
+        guard namespaceURI == nil || namespaceURI == "" || namespaceURI == "http://www.w3.org/1998/Math/MathML" else { failure = "Unexpected namespace in MathML"; parser.abortParsing(); return }
+        let node = MathMLNode(elementName.components(separatedBy: ":").last ?? elementName, attributes: attributeDict)
+        if node.name == "sep" { stack.last?.text += "\u{1F}" }
         if let parent = stack.last { parent.children.append(node) } else { root = node }; stack.append(node)
     }
-    func parser(_ parser: XMLParser, foundCharacters string: String) { stack.last?.text += string }
+    func parser(_ parser: XMLParser, foundCharacters string: String) {
+        textBytes += string.utf8.count
+        guard textBytes <= 32_000_000 else { failure = "Expanded MathML text exceeds 32 MB"; parser.abortParsing(); return }
+        stack.last?.text += string
+    }
     func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) { _ = stack.popLast() }
 }

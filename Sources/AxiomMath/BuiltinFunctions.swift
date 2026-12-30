@@ -28,6 +28,10 @@ enum BuiltinFunctions {
     static func numericList(_ value: MathValue) throws -> [Double] { try value.requireList().map { try $0.requireReal() } }
     static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions) throws -> MathValue {
         let name = originalName.lowercased()
+        if name.hasPrefix("log_"), let base = Double(name.dropFirst(4)) {
+            try arity(name, values, 1...1)
+            return try apply("log", [values[0], .real(base)], options: options)
+        }
         let scalarNames: Set<String> = ["sin", "cos", "tan", "sec", "csc", "cot", "asin", "acos", "atan", "arcsin", "arccos", "arctan", "asec", "acsc", "acot", "arcsec", "arccsc", "arccot", "sinh", "cosh", "tanh", "sech", "csch", "coth", "asinh", "acosh", "atanh", "asech", "acsch", "acoth", "arcsinh", "arccosh", "arctanh", "sqrt", "cbrt", "exp", "ln", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "trunc", "factorial", "real", "imag", "imaginary", "conj", "arg", "degrees", "radians", "erf", "gamma", "lgamma"]
         if scalarNames.contains(name), values.count == 1, case .list(let list) = values[0] {
             return .list(try list.map { try checked(apply(originalName, [$0], options: options)) })
@@ -119,8 +123,11 @@ enum BuiltinFunctions {
             }
             return .exact(Rational(result))
         case "factorial":
-            try arity(name, values, 1...1); let n = try integer(values[0])
-            guard (0...10_000).contains(n) else { throw MathError.domain("Integer factorial requires n in 0...10000; use gamma for noninteger arguments") }
+            try arity(name, values, 1...1)
+            let numeric = try values[0].requireReal()
+            if numeric.rounded() != numeric { return try checked(.real(tgamma(numeric + 1))) }
+            let n = try integer(values[0])
+            guard (0...10_000).contains(n) else { throw MathError.domain("Integer factorial requires n in 0...10000") }
             var result = BigInteger.one
             if n >= 2 { for index in 2...n { result = result * BigInteger(Int64(index)) } }
             return .exact(Rational(result))

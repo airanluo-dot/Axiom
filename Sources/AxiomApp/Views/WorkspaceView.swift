@@ -20,6 +20,8 @@ struct WorkspaceView: View {
     @State private var exportVisible = false
     @State private var message: AxiomMessage?
     @State private var importing = false
+    @State private var timerBlockID: UUID?
+    @State private var timerToken: UUID?
     @AppStorage("appearance") private var appearance = "system"
 
     private var workspace: WorkspaceDocument { document.workspace }
@@ -74,6 +76,11 @@ struct WorkspaceView: View {
         .dropDestination(for: URL.self) { urls, _ in importURLs(urls); return !urls.isEmpty }
         .task(id: document.workspace.revision) { await evaluate() }
         .task(id: evaluationToken) { await evaluate() }
+        .task(id: timerToken) { await runActionTimer() }
+        .onChange(of: document.transientChangeID) { _, token in
+            if let timerToken, timerToken != token { stopActionTimer() }
+        }
+        .onDisappear { stopActionTimer() }
         .onChange(of: workspace.blocks.map(\.id)) { _, ids in
             if let selectedID, !ids.contains(selectedID) { self.selectedID = ids.first }
         }
@@ -219,6 +226,8 @@ struct WorkspaceView: View {
     private func card(_ block: MathBlock) -> some View {
         WorkspaceBlockCard(block: blockBinding(block.id), workspace: workspace, result: evaluation?.results[block.id],
                            showGraph: { presentation = $0; selectedID = block.id }, runAction: performAction,
+                           timerRunning: timerBlockID == block.id && timerToken == document.transientChangeID,
+                           toggleTimer: { toggleActionTimer(block.id) },
                            chooseImage: { chooseImage(for: block.id) }, showTools: { selectedID = block.id; toolsVisible = true },
                            duplicate: { duplicate(block.id) }, remove: { remove(block.id) })
     }
@@ -268,6 +277,7 @@ struct WorkspaceView: View {
     }
 
     private func setBounds(_ bounds: PlotBounds2D, _ name: String) {
+        guard (try? bounds.validate()) != nil else { return }
         document.change(name, undoManager: undoManager) { workspace in
             workspace.settings.xMin = bounds.xMin; workspace.settings.xMax = bounds.xMax
             workspace.settings.yMin = bounds.yMin; workspace.settings.yMax = bounds.yMax
@@ -279,6 +289,47 @@ struct WorkspaceView: View {
             let changed = try WorkspaceEvaluator.performAction(source, in: workspace)
             document.change("执行动作", undoManager: undoManager) { $0 = changed }
         } catch { message = AxiomMessage(title: "动作未执行", detail: error.localizedDescription) }
+    }
+
+    private func toggleActionTimer(_ id: UUID) {
+        if timerBlockID == id { stopActionTimer(); return }
+        stopActionTimer()
+        guard let block = workspace.blocks.first(where: { $0.id == id }), block.kind == .action,
+              block.enabled, !block.source.isEmpty, let interval = block.timerInterval,
+              interval.isFinite, (0.02...86_400).contains(interval) else { return }
+        timerBlockID = id
+        timerToken = document.beginTransientChange("运行动作定时器", undoManager: undoManager)
+    }
+
+    private func stopActionTimer() {
+        if let timerToken { document.endTransientChange(timerToken) }
+        timerToken = nil
+        timerBlockID = nil
+    }
+
+    private func runActionTimer() async {
+        guard let token = timerToken, let blockID = timerBlockID else { return }
+        while !Task.isCancelled && document.transientChangeID == token {
+            let original = document.workspace
+            guard let block = original.blocks.first(where: { $0.id == blockID }), block.enabled,
+                  let interval = block.timerInterval, interval.isFinite, (0.02...86_400).contains(interval) else { break }
+            let worker = Task.detached(priority: .userInitiated) {
+                Result { try WorkspaceEvaluator.performAction(block.source, in: original) }
+            }
+            let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled, document.transientChangeID == token,
+                  document.workspace.revision == original.revision else { break }
+            switch result {
+            case .success(let changed):
+                guard document.updateTransientChange(token, with: changed) else { return }
+            case .failure(let error):
+                stopActionTimer()
+                message = AxiomMessage(title: "定时器已停止", detail: error.localizedDescription)
+                return
+            }
+            do { try await Task.sleep(for: .seconds(interval)) } catch { break }
+        }
+        if timerToken == token { stopActionTimer() }
     }
 
     private func evaluate() async {

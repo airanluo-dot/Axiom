@@ -14,6 +14,7 @@ struct RecognitionSheet: View {
     @State private var isRecognizing = false
     @State private var isDrawing = false
     @State private var drawing = HandwritingModel()
+    @State private var recognitionToken = UUID()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -23,7 +24,7 @@ struct RecognitionSheet: View {
                 Button("完成") { dismiss() }.keyboardShortcut(.cancelAction)
             }
             HStack {
-                Button("打开图片…", systemImage: "photo") { chooseImage() }
+                Button("打开图片…", systemImage: "photo") { chooseImage() }.disabled(isRecognizing)
                 Toggle("手写", isOn: $isDrawing).toggleStyle(.button)
                 if isDrawing {
                     Button("清除笔迹", systemImage: "eraser") { drawing.strokes = []; drawing.current = [] }
@@ -74,6 +75,8 @@ struct RecognitionSheet: View {
         panel.allowsMultipleSelection = false
         panel.begin { response in
             guard response == .OK, let url = panel.url else { return }
+            let access = url.startAccessingSecurityScopedResource()
+            defer { if access { url.stopAccessingSecurityScopedResource() } }
             do {
                 let data = try Data(contentsOf: url)
                 image = NSImage(data: data)
@@ -85,12 +88,16 @@ struct RecognitionSheet: View {
 
     private func recognize(_ data: Data) {
         isRecognizing = true
+        let token = UUID()
+        recognitionToken = token
         Task {
             do {
                 let lines = try await FormulaRecognition.recognize(data: data)
+                guard recognitionToken == token else { return }
                 recognized = lines.map(\.text).joined(separator: "\n")
                 notice = lines.isEmpty ? "未识别到文字。请尝试清晰、对焦完整的图片。" : "已识别 \(lines.count) 行。请校对公式后插入。"
-            } catch { notice = error.localizedDescription }
+            } catch { if recognitionToken == token { notice = error.localizedDescription } }
+            guard recognitionToken == token else { return }
             isRecognizing = false
         }
     }

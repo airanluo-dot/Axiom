@@ -4,29 +4,32 @@ import AxiomDocument
 extension AutomationService {
     func documentOperation(_ request: AutomationRequest) throws -> JSONValue {
         let a = request.arguments, store = DocumentStore()
+        func optionalString(_ key: String) throws -> String? { a[key] == nil ? nil : try a.string(key) }
+        let suppliedRevision: UUID?
+        if let text = try optionalString("expectedRevision") {
+            guard let revision = UUID(uuidString: text) else { throw AutomationError.invalidArgument("expectedRevision must be a UUID") }
+            suppliedRevision = revision
+        } else { suppliedRevision = nil }
         switch request.operation {
         case "document.create":
             var document = WorkspaceDocument(title: try a.string("title", default: "Untitled"))
             if let blocks = a["blocks"] { document.blocks = try blocks.decode([MathBlock].self) }
-            if let path = a["path"]?.stringValue { document = try store.save(document, to: resolvedURL(path)) }
+            if let path = try optionalString("path") { document = try store.save(document, to: resolvedURL(path)) }
             return try .from(document.validated())
         case "document.open": return try .from(store.load(from: resolvedURL(a.string("path"))))
         case "document.save":
             guard let input = a["document"] else { throw AutomationError.invalidArgument("document is required") }
             let document = try input.decode(WorkspaceDocument.self)
-            let revision: UUID?
-            if let text = a["expectedRevision"]?.stringValue {
-                guard let parsed = UUID(uuidString: text) else { throw AutomationError.invalidArgument("expectedRevision must be a UUID") }; revision = parsed
-            } else { revision = nil }
-            return try .from(store.save(document, to: resolvedURL(a.string("path")), expectedRevision: revision))
+            return try .from(store.save(document, to: resolvedURL(a.string("path")), expectedRevision: suppliedRevision))
         case "document.list": return .array(try store.list(in: resolvedURL(a.string("path", default: "."))).map { .string($0.path) })
         default:
             var document: WorkspaceDocument
-            let path = a["path"]?.stringValue
+            let path = try optionalString("path")
             if let input = a["document"] { document = try input.decode(WorkspaceDocument.self).validated() }
             else if let path { document = try store.load(from: resolvedURL(path)) }
             else { throw AutomationError.invalidArgument("Provide document or path") }
             let revision = document.revision
+            if let expected = suppliedRevision, expected != revision { throw DocumentError.conflict(expected: expected, actual: revision) }
             if request.operation == "document.evaluate" {
                 let evaluated = WorkspaceEvaluator.evaluate(document)
                 return .object(["results": .object(try Dictionary(uniqueKeysWithValues: evaluated.results.map { ($0.key.uuidString, try JSONValue.from($0.value)) })), "variables": try .from(evaluated.variables), "diagnostics": try .from(evaluated.diagnostics)])
@@ -51,7 +54,10 @@ extension AutomationService {
                     let from = try a.integer("from", range: 0...max(0, document.blocks.count - 1)), to = try a.integer("to", range: 0...max(0, document.blocks.count - 1))
                     guard !document.blocks.isEmpty else { throw AutomationError.invalidArgument("Document has no blocks") }
                     let block = document.blocks.remove(at: from); document.blocks.insert(block, at: to)
-                case "setVariable": document.variables[try a.string("name")] = try a.number("value")
+                case "setVariable":
+                    let name = try a.string("name")
+                    guard let first = name.first, first.isLetter || first == "_", name.allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" || $0 == "'" }), !["and", "or", "not"].contains(name) else { throw AutomationError.invalidArgument("Variable names must be mathematical identifiers, such as a or x_1") }
+                    document.variables[name] = try a.number("value")
                 case "rename": document.title = try a.string("title")
                 case "settings":
                     guard let settings = a["settings"] else { throw AutomationError.invalidArgument("settings is required") }
@@ -61,7 +67,6 @@ extension AutomationService {
             }
             _ = try document.validated()
             if let path {
-                if let expected = a["expectedRevision"]?.stringValue, expected.lowercased() != revision.uuidString.lowercased() { throw AutomationError.invalidArgument("The requested revision no longer matches the document") }
                 document = try store.save(document, to: resolvedURL(path), expectedRevision: revision)
             } else { document.revision = UUID() }
             return try .from(document)

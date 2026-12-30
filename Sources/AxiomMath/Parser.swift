@@ -131,6 +131,7 @@ private struct PrattParser {
     var tokens: [Token] = []
     var cursor = 0
     var depth = 0
+    var absoluteDepth = 0
     var current: Token { tokens[cursor] }
 
     mutating func parse() throws -> MathExpression {
@@ -233,6 +234,7 @@ private struct PrattParser {
             } else {
                 switch current.kind {
                 case .number, .identifier, .leftParen: op = "*"; binding = 6; implicit = true
+                case .bar where absoluteDepth == 0: op = "*"; binding = 6; implicit = true
                 default: return left
                 }
             }
@@ -284,7 +286,9 @@ private struct PrattParser {
         case .leftParen:
             let value = try expression(0); try expect(.rightParen, "Expected )"); return value
         case .bar:
-            let value = try expression(0); try expect(.bar, "Expected closing absolute-value bar"); return .call("abs", [value])
+            absoluteDepth += 1
+            let value = try expression(0); try expect(.bar, "Expected closing absolute-value bar"); absoluteDepth -= 1
+            return .call("abs", [value])
         case .leftBracket:
             var values: [MathExpression] = []
             if current.kind != .rightBracket {

@@ -16,6 +16,21 @@ final class AutomationTests: XCTestCase {
         let cyclic = WorkspaceDocument(blocks: [MathBlock(source: "a=b+1"), MathBlock(source: "b=a+1")])
         XCTAssertFalse(WorkspaceEvaluator.evaluate(cyclic).diagnostics.isEmpty)
     }
+    func testForwardFunctionsUseSameParserInWorkspaceAndAPI() throws {
+        let document = WorkspaceDocument(blocks: [MathBlock(source: "f(x)=k(x)+1"), MathBlock(source: "k(x)=2*x"), MathBlock(source: "f(3)")])
+        let result = WorkspaceEvaluator.evaluate(document)
+        XCTAssertTrue(result.diagnostics.isEmpty)
+        XCTAssertEqual(result.results[document.blocks[2].id]?.value?.realValue, 7)
+        let functions: JSONValue = .array([
+            .object(["name": .string("f"), "parameters": .array([.string("x")]), "expression": .string("k(x)+1")]),
+            .object(["name": .string("k"), "parameters": .array([.string("x")]), "expression": .string("2*x")])
+        ])
+        XCTAssertEqual(try AutomationService().execute(.init(operation: "evaluate", arguments: ["expression": .string("f(3)"), "functions": functions]))["text"], .string("7"))
+    }
+    func testJSONIntegerConversionRejectsOutOfRangeWithoutTrapping() throws {
+        XCTAssertThrowsError(try ["n": JSONValue.number(Double(Int.max))].integer("n", range: 0...Int.max))
+        XCTAssertEqual(try ["n": JSONValue.number(42)].integer("n"), 42)
+    }
     func testActionsUsePreviousSnapshot() throws {
         let document = WorkspaceDocument(variables: ["a": 2, "b": 5])
         let next = try WorkspaceEvaluator.performAction("a -> a+1; b -> a*2", in: document)

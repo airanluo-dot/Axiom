@@ -6,7 +6,8 @@ public struct BlockEvaluation: Codable, Sendable {
     public var text: String
     public var value: MathValue?
     public var error: String?
-    public init(text: String, value: MathValue? = nil, error: String? = nil) { self.text = text; self.value = value; self.error = error }
+    public var notes: [String]
+    public init(text: String, value: MathValue? = nil, error: String? = nil, notes: [String] = []) { self.text = text; self.value = value; self.error = error; self.notes = notes }
 }
 public struct WorkspaceEvaluation: Sendable {
     public var results: [UUID: BlockEvaluation]
@@ -46,6 +47,10 @@ public enum WorkspaceEvaluator {
         return (built.engine, built.variables)
     }
 
+    public static func sourceDefinitions(_ document: WorkspaceDocument) -> [String: String] {
+        Dictionary(document.blocks.filter(\.enabled).compactMap(definition).filter { $0.parameters == nil }.map { ($0.name, $0.expression) }, uniquingKeysWith: { _, last in last })
+    }
+
     private static func build(_ document: WorkspaceDocument) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: MathValue], diagnostics: [String]) {
         var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians)
         NumericalFunctionBridge.install(into: &engine)
@@ -67,11 +72,13 @@ public enum WorkspaceEvaluator {
         var used = Set<String>()
         for d in definitions {
             if !used.insert(d.name).inserted { diagnostics.append("Duplicate definition: \(d.name)") }
-            if let parameters = d.parameters {
-                do { try engine.define(name: d.name, parameters: parameters, expression: d.expression) }
-                catch { diagnostics.append("\(d.name): \(error.localizedDescription)") }
-            }
         }
+        do {
+            try engine.defineAll(definitions.compactMap { d in
+                guard let parameters = d.parameters else { return nil }
+                return UserFunctionSource(name: d.name, parameters: parameters, expression: d.expression)
+            })
+        } catch { diagnostics.append(error.localizedDescription) }
         var pending = definitions.filter { $0.parameters == nil }
         while !pending.isEmpty {
             var remaining: [Definition] = []; var progressed = false
@@ -93,16 +100,22 @@ public enum WorkspaceEvaluator {
     public static func evaluate(_ document: WorkspaceDocument) -> WorkspaceEvaluation {
         var state = build(document)
         var results: [UUID: BlockEvaluation] = [:]
+        let definitions = sourceDefinitions(document)
+        var decimalBindings: [String: String] = [:]
         for block in document.blocks where block.enabled {
-            if let value = state.definitions[block.id] { results[block.id] = .init(text: value.description, value: value); continue }
             if let d = definition(block), d.parameters != nil { results[block.id] = .init(text: block.source); continue }
             guard block.kind == .expression, !block.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
             do {
                 if document.mode == .professional && document.settings.precision > 15 {
-                    let precise = try state.engine.highPrecision(block.source, digits: document.settings.precision)
-                    results[block.id] = .init(text: precise.decimal)
+                    let source = definition(block)?.expression ?? block.source
+                    let precise = try state.engine.highPrecision(source, digits: document.settings.precision, bindings: decimalBindings, definitions: definitions)
+                    var notes = precise.notes
+                    if (try? state.engine.parse(source).symbols.contains("ans")) == true { notes.append("ans uses the previous displayed decimal result.") }
+                    results[block.id] = .init(text: precise.decimal, notes: notes)
+                    decimalBindings["ans"] = precise.decimal
                     continue
                 }
+                if let value = state.definitions[block.id] { results[block.id] = .init(text: value.description, value: value); continue }
                 let value = try state.engine.evaluate(block.source)
                 state.engine.constants["ans"] = value
                 results[block.id] = .init(text: value.description, value: value)

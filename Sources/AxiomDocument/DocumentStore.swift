@@ -18,11 +18,38 @@ public enum DocumentCodec {
 
 public struct DocumentStore: Sendable {
     public init() {}
-    public func load(from url: URL) throws -> WorkspaceDocument { try DocumentCodec.decode(Data(contentsOf: url)) }
+    public func load(from url: URL) throws -> WorkspaceDocument {
+        #if os(macOS)
+        var result: Result<WorkspaceDocument, Error>?
+        var coordinationError: NSError?
+        NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { coordinatedURL in
+            result = Result { try DocumentCodec.decode(Data(contentsOf: coordinatedURL)) }
+        }
+        if let result { return try result.get() }
+        throw coordinationError ?? NSError(domain: "Axiom.DocumentStore", code: 1, userInfo: [NSLocalizedDescriptionKey: "Document read was not coordinated"])
+        #else
+        return try DocumentCodec.decode(Data(contentsOf: url))
+        #endif
+    }
     /// Serializes cooperating process writers; expected revision protects against lost edits.
     @discardableResult public func save(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID? = nil) throws -> WorkspaceDocument {
         let parent = url.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+        #if os(macOS)
+        var result: Result<WorkspaceDocument, Error>?
+        var coordinationError: NSError?
+        NSFileCoordinator().coordinate(writingItemAt: url, options: .forReplacing, error: &coordinationError) { coordinatedURL in
+            result = Result { try saveLocked(document, to: coordinatedURL, expectedRevision: expectedRevision) }
+        }
+        if let result { return try result.get() }
+        throw coordinationError ?? NSError(domain: "Axiom.DocumentStore", code: 2, userInfo: [NSLocalizedDescriptionKey: "Document write was not coordinated"])
+        #else
+        return try saveLocked(document, to: url, expectedRevision: expectedRevision)
+        #endif
+    }
+    /// The OS coordinator notifies native document presenters. The advisory lock also
+    /// serializes command-line writers on systems without a file coordinator.
+    private func saveLocked(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID?) throws -> WorkspaceDocument {
         let lockURL = url.appendingPathExtension("lock")
         let descriptor = open(lockURL.path, O_CREAT | O_RDWR, mode_t(0o600))
         guard descriptor >= 0 else { throw DocumentError.invalid("Cannot open document writer lock") }
@@ -30,7 +57,7 @@ public struct DocumentStore: Sendable {
         guard flock(descriptor, LOCK_EX) == 0 else { throw DocumentError.invalid("Cannot acquire document writer lock") }
         defer { _ = flock(descriptor, LOCK_UN) }
         if FileManager.default.fileExists(atPath: url.path) {
-            let existing = try load(from: url)
+            let existing = try DocumentCodec.decode(Data(contentsOf: url))
             guard let expectedRevision else { throw DocumentError.exists(url.path) }
             guard existing.revision == expectedRevision else { throw DocumentError.conflict(expected: expectedRevision, actual: existing.revision) }
         } else if expectedRevision != nil { throw DocumentError.missing(url.path) }

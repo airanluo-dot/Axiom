@@ -23,9 +23,11 @@ struct MathToolsView: View {
     @State private var error: String?
     @State private var computing = false
     @State private var showJSON = false
+    @State private var showDerivation = true
+    @AppStorage("showBilingualTerms") private var bilingual = true
 
     private let tasks: [(String, String)] = [
-        ("evaluate", "计算"), ("simplify", "化简"), ("expand", "展开"),
+        ("evaluate", "计算"), ("simplify", "化简"), ("expand", "展开"), ("factor", "因式分解"),
         ("differentiate", "求导 / Derivative"), ("integrate", "积分 / Integral"),
         ("solve", "求解方程"), ("limit", "极限 / Limit"), ("series", "Taylor 展开"),
         ("ode", "常微分方程"), ("matrix", "矩阵与线性代数"), ("statistics", "统计与假设检验"),
@@ -42,7 +44,7 @@ struct MathToolsView: View {
             }
             Picker("运算", selection: $operation) {
                 ForEach(tasks, id: \.0) { Text($0.1).tag($0.0) }
-            }
+            }.disabled(computing)
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     if usesExpression {
@@ -50,12 +52,15 @@ struct MathToolsView: View {
                         if operation == "natural" { Text("例如：求导 x^3，或 integrate x^2。解释器只接受可确定解析的指令。")
                             .font(.caption).foregroundStyle(.secondary) }
                     }
-                    if ["differentiate", "integrate", "solve", "limit", "series"].contains(operation) {
+                    if ["factor", "differentiate", "integrate", "solve", "limit", "series"].contains(operation) {
                         HStack {
                             TextField("变量", text: $variable).frame(width: 130)
                             if operation == "limit" || operation == "series" { TextField("展开点／趋近点", text: $point).frame(width: 180) }
-                            if operation == "series" { Stepper("阶数 \(order)", value: $order, in: 0...30) }
+                            if operation == "series" { Stepper("阶数 \(order)", value: $order, in: 0...20) }
                         }.textFieldStyle(.roundedBorder)
+                    }
+                    if operation == "differentiate", workspace.mode == .learning {
+                        Toggle("显示内核生成的逐步推导", isOn: $showDerivation)
                     }
                     if ["integrate", "solve", "ode"].contains(operation) {
                         HStack {
@@ -108,10 +113,11 @@ struct MathToolsView: View {
                         }
                         if showJSON {
                             Text((try? result.json(pretty: true)) ?? "").font(.system(.callout, design: .monospaced)).textSelection(.enabled)
-                        } else { StructuredResultView(value: result) }
+                        } else if let derivation { DerivationResultView(derivation: derivation, bilingual: bilingual) }
+                        else { StructuredResultView(value: result) }
                     }
                 }
-            }
+            }.disabled(computing)
         }
         .padding(24)
         .frame(width: 740, height: 700)
@@ -183,7 +189,8 @@ struct MathToolsView: View {
                     })
                 }
             }
-            let request = AutomationRequest(operation: operation, arguments: arguments)
+            let requestedOperation = operation == "differentiate" && workspace.mode == .learning && showDerivation ? "explain.differentiate" : operation
+            let request = AutomationRequest(operation: requestedOperation, arguments: arguments)
             computing = true; error = nil
             Task {
                 let response = await Task.detached(priority: .userInitiated) { Result { try AutomationService().execute(request) } }.value
@@ -197,7 +204,35 @@ struct MathToolsView: View {
         try WorkspaceEvaluator.makeEngine(workspace).0.evaluateReal(source)
     }
     private func insertable(_ value: JSONValue) -> String? {
-        value["expression"].stringValue ?? value["text"].stringValue ?? value.numberValue.map { String($0) }
+        derivation?.result.description ?? value["expression"].stringValue ?? value["text"].stringValue ?? value.numberValue.map { String($0) }
+    }
+    private var derivation: SymbolicDerivation? {
+        guard let result, result["steps"].arrayValue != nil else { return nil }
+        return try? result.decode(SymbolicDerivation.self)
+    }
+}
+
+private struct DerivationResultView: View {
+    var derivation: SymbolicDerivation
+    var bilingual: Bool
+    var body: some View {
+        LazyVStack(alignment: .leading, spacing: 16) {
+            Text(derivation.result.description).font(.system(.title3, design: .serif)).textSelection(.enabled)
+            ForEach(Array(derivation.steps.enumerated()), id: \.offset) { index, step in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("\(index + 1). \(step.rule)").font(.headline)
+                    Text(step.expression + "  →  " + step.result)
+                        .font(.system(.body, design: .serif)).textSelection(.enabled)
+                    Text(step.explanationChinese)
+                    if bilingual { Text(step.explanationEnglish).foregroundStyle(.secondary) }
+                }.font(.callout)
+            }
+            if !derivation.domainNotes.isEmpty {
+                Divider()
+                Text("适用条件").font(.headline)
+                ForEach(derivation.domainNotes, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
+            }
+        }
     }
 }
 

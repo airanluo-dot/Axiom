@@ -98,7 +98,12 @@ extension MathEngine {
         case .binary(let op, let a, let b):
             guard let left = try rationalPolynomial(a, variable: variable, depth: depth + 1) else { return nil }
             if op == "^", case .number(let value) = b, value.isInteger, let exponent = value.numerator.int64Value, exponent >= -64 && exponent <= 64 {
-                if exponent == 0 { return nil } // Preserve the excluded zero-base domain.
+                if exponent == 0 {
+                    // The solver separately retains all original zero-base and
+                    // denominator exclusions. An everywhere-zero/undefined base
+                    // makes this whole expression undefined, including 0^0.
+                    return left.numerator.isZero || left.denominator.isZero ? (.one, .zero) : (.one, .one)
+                }
                 let power = Int(abs(exponent))
                 return exponent > 0 ? (try left.numerator.power(power), try left.denominator.power(power)) : (try left.denominator.power(power), try left.numerator.power(power))
             }
@@ -129,7 +134,24 @@ extension MathEngine {
         }
         if polynomial.degree > 0 || polynomial.coefficients[0] != 1 { factors.append(polynomial.expression(variable: variable)) }
         guard let first = factors.first else { return expression }
-        return try simplify(factors.dropFirst().reduce(first) { .binary("*", $0, $1) })
+        let result = try simplify(factors.dropFirst().reduce(first) { .binary("*", $0, $1) })
+        let restrictions = algebraicDomainRestrictions(expression)
+        if let first = restrictions.first {
+            let condition = restrictions.dropFirst().reduce(first) { MathExpression.binary("and", $0, $1) }
+            return .piecewise([(condition, result)], otherwise: nil)
+        }
+        return result
+    }
+    private func algebraicDomainRestrictions(_ expression: MathExpression) -> [MathExpression] {
+        switch expression {
+        case .binary(let operation, let left, let right):
+            var conditions = algebraicDomainRestrictions(left) + algebraicDomainRestrictions(right)
+            if operation == "/" { conditions.append(.binary("!=", right, .number(0))) }
+            if operation == "^", case .number(let exponent) = right, exponent <= 0 { conditions.append(.binary("!=", left, .number(0))) }
+            return conditions
+        case .unary(_, let value): return algebraicDomainRestrictions(value)
+        default: return []
+        }
     }
     func rationalRoot(_ polynomial: Polynomial) throws -> Rational? {
         if polynomial.coefficients[0].isZero { return 0 }

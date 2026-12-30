@@ -32,7 +32,10 @@ public struct FunctionPluginManifest: Codable, Sendable {
         self.schemaVersion = schemaVersion; self.identifier = identifier; self.version = version; self.license = license; self.functions = functions
     }
     public func install(into engine: inout MathEngine) throws {
+        try engine.defineAll(validatedFunctions())
+    }
+    public func validatedFunctions() throws -> [UserFunctionSource] {
         guard schemaVersion == 1, !identifier.isEmpty, !license.isEmpty, Set(functions.map(\.name)).count == functions.count else { throw AutomationError.invalidArgument("Invalid function plug-in manifest") }
-        for function in functions { try engine.define(name: function.name, parameters: function.parameters, expression: function.expression) }
+        return functions.map { UserFunctionSource(name: $0.name, parameters: $0.parameters, expression: $0.expression) }
     }
 }

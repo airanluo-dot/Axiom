@@ -97,6 +97,12 @@
         },
         "plotKind": {
           "type": "string"
+        },
+        "timerInterval": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 86400,
+          "description": "Action interval in seconds. Opening a document never starts its timers."
         }
       },
       "required": [
@@ -107,7 +113,13 @@
         "enabled",
         "style"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "required": ["timerInterval"] },
+          "then": { "properties": { "kind": { "const": "action" } } }
+        }
+      ]
     },
     "style": {
       "type": "object",

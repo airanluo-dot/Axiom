@@ -34,6 +34,7 @@ struct Plot2DView: View {
         PlotBounds2D(xMin: workspace.settings.xMin, xMax: workspace.settings.xMax,
                      yMin: workspace.settings.yMin, yMax: workspace.settings.yMax)
     }
+    private var validViewport: Bool { (try? bounds.validate()) != nil }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -57,6 +58,7 @@ struct Plot2DView: View {
             Divider()
             GeometryReader { geometry in
                 Canvas { context, size in
+                    guard validViewport else { return }
                     context.clip(to: Path(CGRect(origin: .zero, size: size)))
                     drawGrid(&context, size: size)
                     for item in snapshot.curves {
@@ -90,6 +92,7 @@ struct Plot2DView: View {
                 .gesture(DragGesture(minimumDistance: 3)
                     .onChanged { dragOffset = $0.translation }
                     .onEnded { value in
+                        guard validViewport, geometry.size.width > 0, geometry.size.height > 0 else { return }
                         let dx = -Double(value.translation.width / geometry.size.width) * (bounds.xMax - bounds.xMin)
                         let dy = Double(value.translation.height / geometry.size.height) * (bounds.yMax - bounds.yMin)
                         dragOffset = .zero
@@ -137,6 +140,8 @@ struct Plot2DView: View {
         let document = workspace, bounds = bounds
         let worker = Task.detached(priority: .userInitiated) {
             var result = PlotSnapshot2D()
+            do { try bounds.validate() }
+            catch { result.errors.append(error.localizedDescription); return result }
             for block in document.blocks where block.enabled && block.kind == .plot2D && !block.source.isEmpty {
                 if Task.isCancelled { break }
                 do {
@@ -164,8 +169,9 @@ struct Plot2DView: View {
     }
 
     private func drawGrid(_ context: inout GraphicsContext, size: CGSize) {
-        guard bounds.xMax > bounds.xMin, bounds.yMax > bounds.yMin else { return }
+        guard validViewport else { return }
         let dx = tickStep(bounds.xMax - bounds.xMin), dy = tickStep(bounds.yMax - bounds.yMin)
+        guard dx > 0, dy > 0, dx.isFinite, dy.isFinite else { return }
         if workspace.settings.showGrid {
             var grid = Path()
             for index in 0...20 {
@@ -217,13 +223,15 @@ struct Plot2DView: View {
 
     private func zoom(_ factor: Double) {
         guard factor.isFinite, factor > 0 else { return }
-        let cx = (bounds.xMin + bounds.xMax) / 2, cy = (bounds.yMin + bounds.yMax) / 2
+        guard validViewport else { return }
+        let cx = bounds.xMin / 2 + bounds.xMax / 2, cy = bounds.yMin / 2 + bounds.yMax / 2
         let rx = (bounds.xMax - bounds.xMin) * factor / 2, ry = (bounds.yMax - bounds.yMin) * factor / 2
         guard rx > 1e-12, ry > 1e-12, rx < 1e150, ry < 1e150 else { return }
         setBounds(PlotBounds2D(xMin: cx - rx, xMax: cx + rx, yMin: cy - ry, yMax: cy + ry), "缩放图像")
     }
 
     private func updateTrace(_ location: CGPoint, size: CGSize) {
+        guard validViewport else { return }
         var nearest: (Point2D, String, Double)?
         for curve in snapshot.curves {
             for point in curve.curve.segments.joined() {
@@ -246,7 +254,7 @@ struct Plot2DView: View {
     }
 
     private func playTrace() {
-        guard audioEnabled, let trace else { return }
+        guard audioEnabled, validViewport, let trace else { return }
         do { try tone.play(normalizedY: (trace.y - bounds.yMin) / (bounds.yMax - bounds.yMin),
                            normalizedX: (trace.x - bounds.xMin) / (bounds.xMax - bounds.xMin)) }
         catch { snapshot.errors.append("声音追踪：\(error.localizedDescription)"); audioEnabled = false }

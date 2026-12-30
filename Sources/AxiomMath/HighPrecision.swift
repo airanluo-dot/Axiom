@@ -17,17 +17,19 @@ extension MathEngine {
     /// Decimal fixed-point arithmetic with 24 guard digits. Unlike formatting a
     /// Double, this computes elementary functions with arbitrary-size integers.
     /// It is a numerical estimate, not certified interval arithmetic.
-    public func highPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:]) throws -> HighPrecisionResult {
+    public func highPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:], definitions: [String: String] = [:]) throws -> HighPrecisionResult {
         guard (1...256).contains(digits) else { throw MathError.domain("High-precision decimal places must be in 1...256") }
         let evaluator = DecimalEvaluator(engine: self, digits: digits)
         var local: [String: BigInteger] = [:]
         for (name, value) in bindings { local[name] = try evaluator.arithmetic.from(Rational(decimal: value)) }
+        evaluator.globalBindings = local
+        evaluator.definitions = try definitions.mapValues { try parse($0) }
         let raw = try evaluator.evaluate(parse(source), variables: local, depth: 0)
         let decimal = try Rational(raw, evaluator.arithmetic.scale).decimalString(places: digits)
         return HighPrecisionResult(decimal: decimal, digits: digits, workingDigits: digits + 24, method: "arbitrary-integer fixed-point elementary functions", notes: ["Computed with 24 guard digits; displayed digits are not a certified error bound."] + evaluator.notes.sorted())
     }
-    public func evaluateHighPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:]) throws -> HighPrecisionResult {
-        try highPrecision(source, digits: digits, bindings: bindings)
+    public func evaluateHighPrecision(_ source: String, digits: Int = 50, bindings: [String: String] = [:], definitions: [String: String] = [:]) throws -> HighPrecisionResult {
+        try highPrecision(source, digits: digits, bindings: bindings, definitions: definitions)
     }
 }
 
@@ -146,6 +148,10 @@ private final class DecimalEvaluator {
     var notes = Set<String>()
     var steps = 0
     var cachedPi: BigInteger?
+    var globalBindings: [String: BigInteger] = [:]
+    var definitions: [String: MathExpression] = [:]
+    var resolvedDefinitions: [String: BigInteger] = [:]
+    var resolvingDefinitions = Set<String>()
     init(engine: MathEngine, digits: Int) { self.engine = engine; requestedDigits = digits; arithmetic = DecimalArithmetic(digits: digits + 24) }
     func pi() throws -> BigInteger {
         if let cachedPi { return cachedPi }
@@ -178,6 +184,14 @@ private final class DecimalEvaluator {
         case .real(let real): return try value(.real(real), name: "literal")
         case .symbol(let name):
             if let value = variables[name] { return value }
+            if let definition = definitions[name] {
+                if let cached = resolvedDefinitions[name] { return cached }
+                guard resolvingDefinitions.insert(name).inserted else { throw MathError.domain("Circular high-precision variable dependency at \(name)") }
+                defer { resolvingDefinitions.remove(name) }
+                let result = try evaluate(definition, variables: globalBindings, depth: depth + 1)
+                resolvedDefinitions[name] = result
+                return result
+            }
             if let binding = engine.constants[name] { return try value(binding, name: name) }
             if name == "pi" { return try pi() }; if name == "tau" { return try pi() * BigInteger(2) }; if name == "e" { return try arithmetic.exponential(arithmetic.one) }
             throw MathError.undefinedSymbol(name)
@@ -227,6 +241,11 @@ private final class DecimalEvaluator {
             }
             let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
             let name = originalName.lowercased()
+            if name.hasPrefix("log_"), values.count == 1 {
+                let base = try arithmetic.from(Rational(decimal: String(name.dropFirst(4))))
+                guard base > .zero, base != arithmetic.one else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
+                return try arithmetic.divide(arithmetic.logarithm(values[0]), arithmetic.logarithm(base))
+            }
             if name == "log", values.count == 2 {
                 guard values[1] > .zero, values[1] != arithmetic.one else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
                 return try arithmetic.divide(arithmetic.logarithm(values[0]), arithmetic.logarithm(values[1]))

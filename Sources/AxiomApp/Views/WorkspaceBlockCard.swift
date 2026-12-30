@@ -10,6 +10,8 @@ struct WorkspaceBlockCard: View {
     var result: BlockEvaluation?
     var showGraph: (String) -> Void
     var runAction: (String) -> Void
+    var timerRunning: Bool
+    var toggleTimer: () -> Void
     var chooseImage: () -> Void
     var showTools: () -> Void
     var duplicate: () -> Void
@@ -116,10 +118,28 @@ struct WorkspaceBlockCard: View {
         case .action:
             TextField("a -> a+1; b -> 2*a", text: $block.source, axis: .vertical)
                 .font(.system(.body, design: .monospaced)).textFieldStyle(.roundedBorder)
-            Button("执行动作", systemImage: "play.fill") { runAction(block.source) }.disabled(!block.enabled || block.source.isEmpty)
-            Text("所有右侧表达式基于执行前的同一状态计算。动作整体可以撤销。")
+            HStack {
+                Button("执行一次", systemImage: "play.fill") { runAction(block.source) }.disabled(!block.enabled || block.source.isEmpty)
+                Toggle("定时执行", isOn: Binding(get: { block.timerInterval != nil }, set: { block.timerInterval = $0 ? 1 : nil }))
+                    .toggleStyle(.checkbox)
+                if block.timerInterval != nil {
+                    TextField("间隔（秒）", value: Binding(get: { block.timerInterval ?? 1 }, set: { block.timerInterval = $0 }), format: .number)
+                        .frame(width: 100).textFieldStyle(.roundedBorder).accessibilityLabel("动作间隔，秒")
+                    Button(timerRunning ? "暂停定时器" : "启动定时器", systemImage: timerRunning ? "pause.fill" : "timer") { toggleTimer() }
+                        .disabled(!timerRunning && (!block.enabled || block.source.isEmpty || !validTimerInterval))
+                }
+            }
+            if block.timerInterval != nil && !validTimerInterval {
+                Text("间隔须为 0.02 至 86400 秒。 ").font(.caption).foregroundStyle(.red)
+            }
+            Text("动作按执行前的同一状态更新。定时器每次运行形成一次撤销；编辑文档、关闭窗口或发生错误时停止，重新打开文档不会自动执行。")
                 .font(.caption).foregroundStyle(.secondary)
         }
+    }
+
+    private var validTimerInterval: Bool {
+        guard let interval = block.timerInterval else { return false }
+        return interval.isFinite && (0.02...86_400).contains(interval)
     }
 
     private func explain(_ result: String) {

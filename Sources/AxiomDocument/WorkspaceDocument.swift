@@ -49,8 +49,10 @@ public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
     public var asset: DocumentAsset?
     public var slider: SliderConfiguration?
     public var plotKind: String?
-    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil) {
-        self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind
+    /// An action's interval in seconds. Documents store configuration, never an automatically running timer.
+    public var timerInterval: Double?
+    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil) {
+        self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind; self.timerInterval = timerInterval
     }
 }
 public struct WorkspaceSettings: Codable, Equatable, Sendable {
@@ -90,6 +92,9 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
             if let table = block.table, !table.rows.allSatisfy({ $0.count == table.columns.count }) { throw DocumentError.invalid("Table rows have inconsistent column counts") }
             if let s = block.slider {
                 guard !s.variable.isEmpty, [s.minimum, s.maximum, s.value, s.step, s.period].allSatisfy(\.isFinite), s.minimum < s.maximum, s.step > 0, s.period > 0, (s.minimum...s.maximum).contains(s.value) else { throw DocumentError.invalid("Invalid slider range, value or timing") }
+            }
+            if let interval = block.timerInterval {
+                guard block.kind == .action, interval.isFinite, (0.02...86_400).contains(interval) else { throw DocumentError.invalid("Timer intervals require an action block and must be 0.02...86400 seconds") }
             }
         }
         return self

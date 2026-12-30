@@ -35,8 +35,18 @@ public struct AutomationService: Sendable {
                 let decimals = try bindings.mapValues { item -> String in
                     guard let value = item.stringValue else { throw AutomationError.invalidArgument("decimalBindings values must be decimal strings") }; return value
                 }
-                return try .from(engine.highPrecision(source, digits: digits, bindings: decimals))
+                var definitions: [String: String] = [:]
+                if let document = a["document"] { definitions = WorkspaceEvaluator.sourceDefinitions(try document.decode(WorkspaceDocument.self).validated()) }
+                if let supplied = a["definitions"] {
+                    guard let object = supplied.objectValue else { throw AutomationError.invalidArgument("definitions must map names to expression strings") }
+                    for (name, value) in object {
+                        guard let expression = value.stringValue else { throw AutomationError.invalidArgument("definitions values must be expression strings") }
+                        definitions[name] = expression
+                    }
+                }
+                return try .from(engine.highPrecision(source, digits: digits, bindings: decimals, definitions: definitions))
             }
+            guard a["definitions"] == nil && a["decimalBindings"] == nil else { throw AutomationError.invalidArgument("Decimal bindings and definitions require digits=1...256") }
             let value = try engine.evaluate(source, variables: a.variables())
             return .object(["value": try .from(value), "text": .string(value.description), "exact": .bool({ if case .exact = value { return true }; return false }())])
         case "parse": return try .from(engine(a).parse(a.string("expression")))
@@ -45,6 +55,8 @@ public struct AutomationService: Sendable {
         case "factor": return try symbolic(engine(a).factor(a.string("expression"), variable: a.string("variable", default: "x")))
         case "differentiate":
             return try symbolic(engine(a).derivative(a.string("expression"), variable: a.string("variable", default: "x")))
+        case "explain.differentiate":
+            return try .from(engine(a).explainDerivative(a.string("expression"), variable: a.string("variable", default: "x")))
         case "integrate":
             let e = try engine(a), expression = try a.string("expression"), variable = try a.string("variable", default: "x")
             if a["lower"] != nil || a["upper"] != nil {
@@ -55,7 +67,8 @@ public struct AutomationService: Sendable {
         case "solve":
             return try .from(engine(a).solve(a.string("expression"), variable: a.string("variable", default: "x"), interval: interval(a)))
         case "limit":
-            return try .from(engine(a).limit(a.string("expression"), variable: a.string("variable", default: "x"), approaching: a.number("point")))
+            guard let side = MathEngine.LimitSide(rawValue: try a.string("side", default: "both")) else { throw AutomationError.invalidArgument("side must be left, right or both") }
+            return try .from(engine(a).limit(a.string("expression"), variable: a.string("variable", default: "x"), approaching: a.number("point"), side: side, tolerance: a.number("tolerance", default: 1e-8)))
         case "series":
             return try symbolic(engine(a).series(a.string("expression"), variable: a.string("variable", default: "x"), about: a.number("point", default: 0), order: a.integer("order", default: 5, range: 0...20)))
         case "ode":
@@ -96,15 +109,17 @@ public struct AutomationService: Sendable {
             NumericalFunctionBridge.install(into: &engine)
         }
         for (key, value) in try args.variables() { engine.constants[key] = .real(value) }
+        var definitions: [UserFunctionSource] = []
         if let functions = args["functions"]?.arrayValue {
             for item in functions {
                 let function = try item.decode(FunctionPluginManifest.Function.self)
-                try engine.define(name: function.name, parameters: function.parameters, expression: function.expression)
+                definitions.append(.init(name: function.name, parameters: function.parameters, expression: function.expression))
             }
         }
         if let plugins = args["plugins"]?.arrayValue {
-            for item in plugins { try item.decode(FunctionPluginManifest.self).install(into: &engine) }
+            for item in plugins { definitions.append(contentsOf: try item.decode(FunctionPluginManifest.self).validatedFunctions()) }
         }
+        try engine.defineAll(definitions)
         return engine
     }
     func interval(_ a: [String: JSONValue], defaultLower: Double = -100, defaultUpper: Double = 100) throws -> ClosedRange<Double> {
@@ -127,7 +142,7 @@ public struct AutomationService: Sendable {
             if let span = e.sourceSpan { value["sourceRange"] = .object(["start": .number(Double(span.start)), "end": .number(Double(span.end)), "unit": .string("utf8")]) }
             return .object(value)
         }
-        return .object(["code": .string("operation_error"), "message": .string(String(describing: error))])
+        return .object(["code": .string("operation_error"), "message": .string(error.localizedDescription)])
     }
 }
 

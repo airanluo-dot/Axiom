@@ -41,6 +41,7 @@ def generate():
         "LSMinimumSystemVersion": "27.0", "NSPrincipalClass": "NSApplication",
         "NSHighResolutionCapable": True, "NSSupportsAutomaticTermination": True,
         "NSSupportsSuddenTermination": True,
+        "NSAppTransportSecurity": {"NSAllowsLocalNetworking": True},
         "NSHumanReadableCopyright": "Copyright © 2026 Axiom contributors",
         "CFBundleDocumentTypes": [{"CFBundleTypeName": "Axiom Math Workspace", "CFBundleTypeRole": "Editor", "LSHandlerRank": "Owner", "LSItemContentTypes": ["io.github.airanluo-dot.axiom.workspace"]}],
         "UTExportedTypeDeclarations": [{"UTTypeIdentifier": "io.github.airanluo-dot.axiom.workspace", "UTTypeDescription": "Axiom Math Workspace", "UTTypeConformsTo": ["public.json"], "UTTypeTagSpecification": {"public.filename-extension": ["axiom"], "public.mime-type": "application/vnd.axiom.workspace+json"}}]

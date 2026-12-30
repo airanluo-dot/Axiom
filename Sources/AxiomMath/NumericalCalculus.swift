@@ -181,22 +181,36 @@ extension MathEngine {
             if form.numerator.isZero {
                 return EquationSolution(status: .identity, roots: [], excludedPoints: excluded, method: "exact rational polynomial identity", notes: ["Every value in the requested interval where the original equation is defined is a solution.", "Excluded points are retained from the original denominators."], isComplete: true)
             }
-            let roots = try polynomialRoots(form.numerator, interval: interval, tolerance: tolerance).filter(valid)
+            var allowedNumerator = form.numerator
+            let domainPolynomials = try denominatorPolynomials(lhs, variable: variable) + denominatorPolynomials(rhs, variable: variable) + [form.denominator]
+            for condition in domainPolynomials where condition.degree > 0 {
+                while allowedNumerator.degree > 0 {
+                    let common = try Polynomial.gcd(allowedNumerator, condition)
+                    if common.degree == 0 { break }
+                    allowedNumerator = try allowedNumerator.divided(by: common).quotient
+                }
+            }
+            let roots = try polynomialRoots(allowedNumerator, interval: interval, tolerance: tolerance).filter(valid)
             var exact: [String] = []
-            if form.numerator.degree == 1 {
-                let root = try (-form.numerator.coefficients[0]).divided(by: form.numerator.coefficients[1])
+            if allowedNumerator.degree == 1 {
+                let root = try (-allowedNumerator.coefficients[0]).divided(by: allowedNumerator.coefficients[1])
                 if valid(root.doubleValue) { exact.append(root.description) }
-            } else if form.numerator.degree == 2 {
-                let a = form.numerator.coefficients[2], b = form.numerator.coefficients[1], c = form.numerator.coefficients[0], discriminant = b * b - Rational(4) * a * c
-                if discriminant >= 0 {
+            } else if allowedNumerator.degree == 2 {
+                let a = allowedNumerator.coefficients[2], b = allowedNumerator.coefficients[1], c = allowedNumerator.coefficients[0], discriminant = b * b - Rational(4) * a * c
+                if discriminant.isZero {
+                    let root = try (-b).divided(by: Rational(2) * a)
+                    if valid(root.doubleValue) { exact.append(root.description) }
+                } else if discriminant > 0 {
+                    let radical = sqrt(discriminant.doubleValue), q = -0.5 * (b.doubleValue + (b.numerator.isNegative ? -radical : radical))
                     for sign in [-1.0, 1.0] {
-                        let root = (-b.doubleValue + sign * sqrt(discriminant.doubleValue)) / (2 * a.doubleValue)
+                        let useQ = (sign < 0) != b.numerator.isNegative
+                        let root = useQ ? q / a.doubleValue : c.doubleValue / q
                         if valid(root) { exact.append("(-\(b.description) \(sign < 0 ? "-" : "+") sqrt(\(discriminant.description)))/(2*(\(a.description)))") }
                     }
                     exact = Array(Set(exact)).sorted()
                 }
             }
-            return EquationSolution(status: roots.isEmpty ? (form.numerator.degree <= 2 ? .none : .undetermined) : .finite, roots: roots, exactRoots: exact, excludedPoints: excluded, method: "rational polynomial isolation with original-domain validation", notes: ["Real solutions within [\(interval.lowerBound), \(interval.upperBound)].", "Higher-degree roots are numerical approximations."], isComplete: form.numerator.degree <= 2)
+            return EquationSolution(status: roots.isEmpty ? (allowedNumerator.degree <= 2 ? .none : .undetermined) : .finite, roots: roots, exactRoots: exact, excludedPoints: excluded, method: "rational polynomial isolation with original-domain validation", notes: ["Real solutions within [\(interval.lowerBound), \(interval.upperBound)].", "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.", "Higher-degree roots are numerical approximations."], isComplete: allowedNumerator.degree <= 2)
         }
         func f(_ x: Double) -> Double? { try? evaluateReal(residual, variables: [variable: x]) }
         let count = 2048, width = interval.upperBound - interval.lowerBound
@@ -227,6 +241,21 @@ extension MathEngine {
             return roots
         case .unary(_, let value): return try excludedRoots(value, variable: variable, interval: interval, tolerance: tolerance)
         case .call(_, let arguments), .list(let arguments): return try arguments.flatMap { try excludedRoots($0, variable: variable, interval: interval, tolerance: tolerance) }
+        default: return []
+        }
+    }
+    private func denominatorPolynomials(_ expression: MathExpression, variable: String) throws -> [Polynomial] {
+        switch expression {
+        case .binary(let operation, let a, let b):
+            var conditions = try denominatorPolynomials(a, variable: variable) + denominatorPolynomials(b, variable: variable)
+            let excluded: MathExpression?
+            if operation == "/" { excluded = b }
+            else if operation == "^", case .number(let power) = b, power <= 0 { excluded = a }
+            else { excluded = nil }
+            if let excluded, let form = try rationalPolynomial(excluded, variable: variable) { conditions.append(form.numerator) }
+            return conditions
+        case .unary(_, let child): return try denominatorPolynomials(child, variable: variable)
+        case .call(_, let arguments), .list(let arguments): return try arguments.flatMap { try denominatorPolynomials($0, variable: variable) }
         default: return []
         }
     }

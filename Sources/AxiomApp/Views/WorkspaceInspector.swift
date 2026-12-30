@@ -20,7 +20,12 @@ struct WorkspaceInspector: View {
         Form {
             Section("文档") {
                 TextField("标题", text: $workspace.title)
-                Picker("模式", selection: $workspace.mode) {
+                Picker("模式", selection: Binding(get: { workspace.mode }, set: { mode in
+                    var changed = workspace
+                    changed.mode = mode
+                    if mode == .learning { changed.settings.precision = min(15, changed.settings.precision) }
+                    workspace = changed
+                })) {
                     Text("学习模式").tag(WorkspaceMode.learning)
                     Text("专业模式").tag(WorkspaceMode.professional)
                 }
@@ -29,6 +34,13 @@ struct WorkspaceInspector: View {
                     Text("角度 / Degrees").tag("degrees")
                 }
                 Stepper("有效数字：\(workspace.settings.precision)", value: $workspace.settings.precision, in: workspace.mode == .professional ? 1...256 : 1...15)
+                if workspace.mode == .professional {
+                    Menu("常用精度") {
+                        ForEach([15, 30, 50, 100, 256], id: \.self) { digits in
+                            Button("\(digits) 位") { workspace.settings.precision = digits }
+                        }
+                    }
+                }
                 Text(workspace.mode == .professional && workspace.settings.precision > 15
                      ? "标量高精度计算使用指定精度；不支持的运算会明确报告。绘图和数值算法使用二进制 64 位精度。"
                      : "整数与分数使用精确运算；数值算法与超越函数使用二进制 64 位精度。")

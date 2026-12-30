@@ -10,7 +10,10 @@ from version import ROOT, version
 
 def source_fingerprint():
     digest = hashlib.sha256()
-    files = sorted([ROOT/'Package.swift'] + list((ROOT/'Sources').rglob('*')))
+    files = [ROOT/'Package.swift']
+    for directory in ['Sources', 'Axiom.xcodeproj', 'script', 'Schema']:
+        files.extend(file for file in (ROOT/directory).rglob('*') if file.is_file() and '__pycache__' not in file.parts)
+    files = sorted(files)
     for file in files:
         if file.is_file(): digest.update(str(file.relative_to(ROOT)).encode()+b'\0'+file.read_bytes()+b'\0')
     return digest.hexdigest()

@@ -60,8 +60,8 @@ extension Dictionary where Key == String, Value == JSONValue {
     }
     func integer(_ key: String, default fallback: Int? = nil, range: ClosedRange<Int> = -1_000_000...1_000_000) throws -> Int {
         let n = try number(key, default: fallback.map(Double.init))
-        guard n.rounded() == n, n >= Double(range.lowerBound), n <= Double(range.upperBound) else { throw AutomationError.invalidArgument("\(key) must be an integer in \(range)") }
-        return Int(n)
+        guard let integer = Int(exactly: n), range.contains(integer) else { throw AutomationError.invalidArgument("\(key) must be an integer in \(range)") }
+        return integer
     }
     func numbers(_ key: String) throws -> [Double] {
         guard let values = self[key]?.arrayValue else { throw AutomationError.invalidArgument("\(key) must be an array of finite numbers") }

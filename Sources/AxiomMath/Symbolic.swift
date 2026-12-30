@@ -128,6 +128,11 @@ extension MathEngine {
                 return try d(substitute(function.expression, bindings: bindings), &remaining)
             }
             let name = originalName.lowercased()
+            if name.hasPrefix("log_"), arguments.count == 1 {
+                let base = try Rational(decimal: String(name.dropFirst(4)))
+                guard base > 0, base != 1 else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
+                return try d(.binary("/", .call("ln", [arguments[0]]), .call("ln", [.number(base)])), &remaining)
+            }
             if name == "log", arguments.count == 2 {
                 return try d(.binary("/", .call("ln", [arguments[0]]), .call("ln", [arguments[1]])), &remaining)
             }

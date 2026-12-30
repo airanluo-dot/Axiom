@@ -33,9 +33,25 @@ public struct MathEngine: Sendable {
     public mutating func setVariable(name: String, value: MathValue) { constants[name] = value }
     public mutating func removeVariable(name: String) { constants.removeValue(forKey: name) }
     public mutating func define(name: String, parameters: [String], expression: String) throws {
-        guard !name.isEmpty, Set(parameters).count == parameters.count, !parameters.contains(where: \.isEmpty) else { throw MathError.domain("Function names and unique parameters must be nonempty") }
-        let parser = MathParser(knownFunctions: functionNames.union([name]))
-        userFunctions[name] = UserFunction(name: name, parameters: parameters, expression: try parser.parse(expression))
+        try defineAll([UserFunctionSource(name: name, parameters: parameters, expression: expression)])
+    }
+    /// Reserve the real signatures before parsing any body. Forward references
+    /// and mutual recursion therefore never depend on document order, and no
+    /// executable placeholder is installed if one of the bodies is invalid.
+    public mutating func defineAll(_ definitions: [UserFunctionSource]) throws {
+        let names = definitions.map(\.name)
+        guard Set(names).count == names.count else { throw MathError.domain("A function definition batch contains duplicate names") }
+        for definition in definitions {
+            guard !definition.name.isEmpty, Set(definition.parameters).count == definition.parameters.count, !definition.parameters.contains(where: \.isEmpty) else { throw MathError.domain("Function names and unique parameters must be nonempty") }
+        }
+        let parser = MathParser(knownFunctions: functionNames.union(names))
+        let parsed = try definitions.map { definition in
+            UserFunction(name: definition.name, parameters: definition.parameters, expression: try parser.parse(definition.expression))
+        }
+        for function in parsed { userFunctions[function.name] = function }
+    }
+    public mutating func defineFunctions(_ definitions: [UserFunctionSource]) throws {
+        try defineAll(definitions)
     }
     public mutating func registerFunction(name: String, implementation: @escaping NativeMathFunction) {
         nativeFunctions[name] = implementation

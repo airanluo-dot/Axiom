@@ -67,6 +67,8 @@ struct Plot3DView: View {
             let bounds = PlotBounds3D(xMin: settings.xMin, xMax: settings.xMax,
                                        yMin: settings.yMin, yMax: settings.yMax,
                                        zMin: settings.zMin, zMax: settings.zMax)
+            do { try bounds.validate() }
+            catch { result.errors.append(error.localizedDescription); return result }
             for block in document.blocks where block.enabled && block.kind == .plot3D && !block.source.isEmpty {
                 if Task.isCancelled { break }
                 do {
