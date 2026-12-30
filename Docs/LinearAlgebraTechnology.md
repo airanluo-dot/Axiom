@@ -133,8 +133,15 @@ All 16 independent matrix cases passed through both the actual CLI and MCP,
 including Decimal100 residual checks and the explicit iteration argument. The
 existing interface suite and all 40 high-precision fixtures also passed on both
 protocols. The integrating thread records the source fingerprints and commit
-association. The new macOS DSYEV/QR execution still requires its native CI run.
-No native speedup or physical performance result is asserted.
+association. The subsequent Build 44 native job `163548220710` executed all 16 cases
+through each actual ARM64 CLI/MCP with no failed reference. The unchanged
+receipt is `Evidence/LinearAlgebra-Build44-NativeResults.json`; it matches the
+same source fingerprint. Three non-diagonal symmetric outputs explicitly name
+DSYEV. Four non-diagonal least-squares outputs pass the independent checks;
+these array responses have no backend field or symbol-call trace, so QR routing
+also relies on the compiled macOS source path. Native CLAPACK deprecation
+warnings are still present. No native speedup, physical performance or complete
+matrix-feature acceptance is asserted.
 
 This checkpoint does not replace the other numerical modules, establish exact
 rank for floating-point input, provide arbitrary-precision matrix decomposition,

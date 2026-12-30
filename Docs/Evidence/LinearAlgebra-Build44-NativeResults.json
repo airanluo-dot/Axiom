@@ -1,0 +1,925 @@
+{
+  "sourceCommit": "b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9",
+  "sourceFingerprint": "16467bad108b6ac2ba1e6df4e37d7522118624f760e11fb14a1b1e50a2b0fa8a",
+  "worktreeChanges": [],
+  "version": {
+    "build": "44",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "system": "Darwin",
+  "architecture": "arm64",
+  "binarySHA256": {
+    "axiom": "81d16f56c5e77080aaaff8d9a52e1c15d88a84eb7086a009a0a867caac3e6950",
+    "axiom-mcp": "d6a6d47b94705704ffe3d5eea2d0e07427db4ebfac3917d9c7e2bb46a5aca903"
+  },
+  "fixture": "Docs/ValidationCases/LinearAlgebraScaling.json",
+  "fixtureSHA256": "f98c7522aa596d9f76921caa6c6c48b5e910fee00a518165a978fde1709ecd48",
+  "reference": "Independent closed forms and Decimal100 residual/orthogonality identities",
+  "caseCount": 16,
+  "cliPassed": 16,
+  "mcpPassed": 16,
+  "failedCases": [],
+  "results": [
+    {
+      "id": "symmetric-huge-condition-one",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              1e+308,
+              1e+307
+            ],
+            [
+              1e+307,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "orthogonalityError": "2.406345237545898311420789983964983574976274960897587389639651345163429141393862664700E-16",
+        "normalizedResidual": "1.75909821595316045475372173171463493019974850633199290174149056723520670361162269686E-16",
+        "relativeResidual": "8.367198150317725340381088724357181479885526666741917830709298468124084999594918654533039670372311017E-17"
+      },
+      "mcpDiagnostics": {
+        "orthogonalityError": "2.406345237545898311420789983964983574976274960897587389639651345163429141393862664700E-16",
+        "normalizedResidual": "1.75909821595316045475372173171463493019974850633199290174149056723520670361162269686E-16",
+        "relativeResidual": "8.367198150317725340381088724357181479885526666741917830709298468124084999594918654533039670372311017E-17"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "eigenvalues": [
+            -1.0049875621120889e+308,
+            1.0049875621120889e+308
+          ],
+          "eigenvectors": {
+            "values": [
+              [
+                0.04981370188015975,
+                -0.9987585269247989
+              ],
+              [
+                -0.9987585269247989,
+                -0.04981370188015975
+              ]
+            ]
+          },
+          "maximumRelativeResidual": 3.3005036166536273e-18,
+          "maximumResidual": 6.938893903907228e+290,
+          "method": "Apple Accelerate LAPACK DSYEV; scaled input"
+        }
+      },
+      "mcpStructured": {
+        "eigenvalues": [
+          -1.0049875621120889e+308,
+          1.0049875621120889e+308
+        ],
+        "eigenvectors": {
+          "values": [
+            [
+              0.04981370188015975,
+              -0.9987585269247989
+            ],
+            [
+              -0.9987585269247989,
+              -0.04981370188015975
+            ]
+          ]
+        },
+        "maximumRelativeResidual": 3.3005036166536273e-18,
+        "maximumResidual": 6.938893903907228e+290,
+        "method": "Apple Accelerate LAPACK DSYEV; scaled input"
+      }
+    },
+    {
+      "id": "symmetric-huge-equal-diagonal",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              1e+308,
+              1e+307
+            ],
+            [
+              1e+307,
+              1e+308
+            ]
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "orthogonalityError": "1.773023185835165446580518484967968911157783478554916811731345660518854856491088867188E-16",
+        "normalizedResidual": "1.146658676342934837870949939336170407695311111638620151880597989832154505401349637139E-16",
+        "relativeResidual": "7.371001143167998696886904229425858734023637290928146724852035428614419153507352766879809708085082373E-17"
+      },
+      "mcpDiagnostics": {
+        "orthogonalityError": "1.773023185835165446580518484967968911157783478554916811731345660518854856491088867188E-16",
+        "normalizedResidual": "1.146658676342934837870949939336170407695311111638620151880597989832154505401349637139E-16",
+        "relativeResidual": "7.371001143167998696886904229425858734023637290928146724852035428614419153507352766879809708085082373E-17"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "eigenvalues": [
+            9e+307,
+            1.1000000000000002e+308
+          ],
+          "eigenvectors": {
+            "values": [
+              [
+                -0.7071067811865475,
+                0.7071067811865475
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475
+              ]
+            ]
+          },
+          "maximumRelativeResidual": 7.136783903108068e-17,
+          "maximumResidual": 1.1102230246251566e+292,
+          "method": "Apple Accelerate LAPACK DSYEV; scaled input"
+        }
+      },
+      "mcpStructured": {
+        "eigenvalues": [
+          9e+307,
+          1.1000000000000002e+308
+        ],
+        "eigenvectors": {
+          "values": [
+            [
+              -0.7071067811865475,
+              0.7071067811865475
+            ],
+            [
+              0.7071067811865475,
+              0.7071067811865475
+            ]
+          ]
+        },
+        "maximumRelativeResidual": 7.136783903108068e-17,
+        "maximumResidual": 1.1102230246251566e+292,
+        "method": "Apple Accelerate LAPACK DSYEV; scaled input"
+      }
+    },
+    {
+      "id": "symmetric-subnormal-condition-one",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              0,
+              1e-322
+            ],
+            [
+              1e-322,
+              0
+            ]
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "orthogonalityError": "1.773023185835165446580518484967968911157783478554916811731345660518854856491088867188E-16",
+        "normalizedResidual": "0",
+        "relativeResidual": "0"
+      },
+      "mcpDiagnostics": {
+        "orthogonalityError": "1.773023185835165446580518484967968911157783478554916811731345660518854856491088867188E-16",
+        "normalizedResidual": "0",
+        "relativeResidual": "0"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "eigenvalues": [
+            -1e-322,
+            1e-322
+          ],
+          "eigenvectors": {
+            "values": [
+              [
+                -0.7071067811865475,
+                0.7071067811865475
+              ],
+              [
+                0.7071067811865475,
+                0.7071067811865475
+              ]
+            ]
+          },
+          "maximumRelativeResidual": 0,
+          "maximumResidual": 0,
+          "method": "Apple Accelerate LAPACK DSYEV; scaled input"
+        }
+      },
+      "mcpStructured": {
+        "eigenvalues": [
+          -1e-322,
+          1e-322
+        ],
+        "eigenvectors": {
+          "values": [
+            [
+              -0.7071067811865475,
+              0.7071067811865475
+            ],
+            [
+              0.7071067811865475,
+              0.7071067811865475
+            ]
+          ]
+        },
+        "maximumRelativeResidual": 0,
+        "maximumResidual": 0,
+        "method": "Apple Accelerate LAPACK DSYEV; scaled input"
+      }
+    },
+    {
+      "id": "symmetric-zero-control",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "orthogonalityError": "0",
+        "normalizedResidual": "0",
+        "relativeResidual": "0"
+      },
+      "mcpDiagnostics": {
+        "orthogonalityError": "0",
+        "normalizedResidual": "0",
+        "relativeResidual": "0"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "eigenvalues": [
+            0,
+            0
+          ],
+          "eigenvectors": {
+            "values": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "iterations": 0,
+          "maximumRelativeResidual": 0,
+          "maximumResidual": 0,
+          "method": "Analytic diagonal symmetric eigendecomposition"
+        }
+      },
+      "mcpStructured": {
+        "eigenvalues": [
+          0,
+          0
+        ],
+        "eigenvectors": {
+          "values": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "iterations": 0,
+        "maximumRelativeResidual": 0,
+        "maximumResidual": 0,
+        "method": "Analytic diagonal symmetric eigendecomposition"
+      }
+    },
+    {
+      "id": "least-squares-scalar-huge",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308
+            ]
+          ],
+          "rhs": [
+            1e+308
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "stationarityResidual": "4.693751651394137370409050539836850468260905458658434499318119730067316925094012795304608414911074302E-102"
+      },
+      "mcpDiagnostics": {
+        "stationarityResidual": "4.693751651394137370409050539836850468260905458658434499318119730067316925094012795304608414911074302E-102"
+      },
+      "cli": {
+        "ok": true,
+        "result": [
+          1
+        ]
+      },
+      "mcpStructured": {
+        "result": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "least-squares-column-huge",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308
+            ],
+            [
+              1e+308
+            ]
+          ],
+          "rhs": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "stationarityResidual": "2.220446049250313573885329099314128483772878678099368115556861558028271099032648467524132403779283567E-16"
+      },
+      "mcpDiagnostics": {
+        "stationarityResidual": "2.220446049250313573885329099314128483772878678099368115556861558028271099032648467524132403779283567E-16"
+      },
+      "cli": {
+        "ok": true,
+        "result": [
+          0.9999999999999996
+        ]
+      },
+      "mcpStructured": {
+        "result": [
+          0.9999999999999996
+        ]
+      }
+    },
+    {
+      "id": "least-squares-response-huge",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "rhs": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "stationarityResidual": "1.995840309534720188081769076817705641823005736853019305886387693287336885739853062307788311720449998E-16"
+      },
+      "mcpDiagnostics": {
+        "stationarityResidual": "1.995840309534720188081769076817705641823005736853019305886387693287336885739853062307788311720449998E-16"
+      },
+      "cli": {
+        "ok": true,
+        "result": [
+          9.999999999999996e+307
+        ]
+      },
+      "mcpStructured": {
+        "result": [
+          9.999999999999996e+307
+        ]
+      }
+    },
+    {
+      "id": "least-squares-scalar-subnormal",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e-322
+            ]
+          ],
+          "rhs": [
+            1e-322
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "stationarityResidual": "2.044610415095129044172804267656918586730986544962959879862775051311622514972694779793591957875151701E-101"
+      },
+      "mcpDiagnostics": {
+        "stationarityResidual": "2.044610415095129044172804267656918586730986544962959879862775051311622514972694779793591957875151701E-101"
+      },
+      "cli": {
+        "ok": true,
+        "result": [
+          1
+        ]
+      },
+      "mcpStructured": {
+        "result": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "least-squares-true-rank-deficiency",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "rhs": [
+            1,
+            1
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {},
+      "mcpDiagnostics": {},
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "Matrix is singular to the requested tolerance."
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "operation_error",
+          "message": "Matrix is singular to the requested tolerance."
+        }
+      }
+    },
+    {
+      "id": "least-squares-huge-rank-deficiency",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308,
+              1e+308
+            ],
+            [
+              1e+308,
+              1e+308
+            ]
+          ],
+          "rhs": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {},
+      "mcpDiagnostics": {},
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "Matrix is singular to the requested tolerance."
+        },
+        "ok": false
+      },
+      "mcpStructured": {
+        "error": {
+          "code": "operation_error",
+          "message": "Matrix is singular to the requested tolerance."
+        }
+      }
+    },
+    {
+      "id": "least-squares-nonzero-residual-control",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "rhs": [
+            1,
+            2,
+            4
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "stationarityResidual": "3.843079700625541345567885730587656216653031322632715892481862072528465607345364164606410783743643641E-17"
+      },
+      "mcpDiagnostics": {
+        "stationarityResidual": "3.843079700625541345567885730587656216653031322632715892481862072528465607345364164606410783743643641E-17"
+      },
+      "cli": {
+        "ok": true,
+        "result": [
+          1.3333333333333328,
+          2.333333333333334
+        ]
+      },
+      "mcpStructured": {
+        "result": [
+          1.3333333333333328,
+          2.333333333333334
+        ]
+      }
+    },
+    {
+      "id": "least-squares-rescale-multiply-overflow",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1e+308
+            ],
+            [
+              5e+307
+            ]
+          ],
+          "rhs": [
+            1.7e+308,
+            1.7e+308
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "stationarityResidual": "6.968844434144186671364331232326959831053999535882269407629737339678745502322123530839151964482621927E-17"
+      },
+      "mcpDiagnostics": {
+        "stationarityResidual": "6.968844434144186671364331232326959831053999535882269407629737339678745502322123530839151964482621927E-17"
+      },
+      "cli": {
+        "ok": true,
+        "result": [
+          2.0399999999999996
+        ]
+      },
+      "mcpStructured": {
+        "result": [
+          2.0399999999999996
+        ]
+      }
+    },
+    {
+      "id": "least-squares-rescale-ratio-overflow",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              0.5
+            ],
+            [
+              0
+            ]
+          ],
+          "rhs": [
+            1,
+            1e+308
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "stationarityResidual": "0"
+      },
+      "mcpDiagnostics": {
+        "stationarityResidual": "0"
+      },
+      "cli": {
+        "ok": true,
+        "result": [
+          2
+        ]
+      },
+      "mcpStructured": {
+        "result": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "least-squares-identity-preserves-separated-magnitudes",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leastSquares",
+          "values": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "rhs": [
+            1e+100,
+            1e-300
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "stationarityResidual": "1.999999999999999968194217780480164412131729584973011243847102489358989205114837131572752782242218227E-100"
+      },
+      "mcpDiagnostics": {
+        "stationarityResidual": "1.999999999999999968194217780480164412131729584973011243847102489358989205114837131572752782242218227E-100"
+      },
+      "cli": {
+        "ok": true,
+        "result": [
+          1e+100,
+          1e-300
+        ]
+      },
+      "mcpStructured": {
+        "result": [
+          1e+100,
+          1e-300
+        ]
+      }
+    },
+    {
+      "id": "symmetric-diagonal-preserves-separated-magnitudes",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              1e+308,
+              0
+            ],
+            [
+              0,
+              1e-308
+            ]
+          ]
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "orthogonalityError": "0",
+        "normalizedResidual": "0",
+        "relativeResidual": "0"
+      },
+      "mcpDiagnostics": {
+        "orthogonalityError": "0",
+        "normalizedResidual": "0",
+        "relativeResidual": "0"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "eigenvalues": [
+            1e-308,
+            1e+308
+          ],
+          "eigenvectors": {
+            "values": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "iterations": 0,
+          "maximumRelativeResidual": 0,
+          "maximumResidual": 0,
+          "method": "Analytic diagonal symmetric eigendecomposition"
+        }
+      },
+      "mcpStructured": {
+        "eigenvalues": [
+          1e-308,
+          1e+308
+        ],
+        "eigenvectors": {
+          "values": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "iterations": 0,
+        "maximumRelativeResidual": 0,
+        "maximumResidual": 0,
+        "method": "Analytic diagonal symmetric eigendecomposition"
+      }
+    },
+    {
+      "id": "symmetric-explicit-one-iteration-budget",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigenSymmetric",
+          "values": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "maxIterations": 1
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": [],
+      "cliDiagnostics": {
+        "orthogonalityError": "1.773023185835165446580518484967968911157783478554916811731345660518854856491088867188E-16",
+        "normalizedResidual": "0",
+        "relativeResidual": "0"
+      },
+      "mcpDiagnostics": {
+        "orthogonalityError": "1.773023185835165446580518484967968911157783478554916811731345660518854856491088867188E-16",
+        "normalizedResidual": "0",
+        "relativeResidual": "0"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "eigenvalues": [
+            1,
+            3
+          ],
+          "eigenvectors": {
+            "values": [
+              [
+                0.7071067811865475,
+                0.7071067811865475
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475
+              ]
+            ]
+          },
+          "iterations": 1,
+          "maximumRelativeResidual": 0,
+          "maximumResidual": 0,
+          "method": "Scaled portable symmetric Jacobi rotations"
+        }
+      },
+      "mcpStructured": {
+        "eigenvalues": [
+          1,
+          3
+        ],
+        "eigenvectors": {
+          "values": [
+            [
+              0.7071067811865475,
+              0.7071067811865475
+            ],
+            [
+              -0.7071067811865475,
+              0.7071067811865475
+            ]
+          ]
+        },
+        "iterations": 1,
+        "maximumRelativeResidual": 0,
+        "maximumResidual": 0,
+        "method": "Scaled portable symmetric Jacobi rotations"
+      }
+    }
+  ]
+}

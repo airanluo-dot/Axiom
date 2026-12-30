@@ -6,25 +6,27 @@
 - Existing branch: `main`; numeric build: **45**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 45**, the source checkpoint containing this
-  record. Resolve its exact commit with `git log -1 --format=%H -- Sources`.
-  Parent implementation: Build 44
+- Current implementation: **Build 45**,
+  `67fbec61a188e167b0658f22d75001e2324423a6`.
+  [Build 45 CI 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674):
+  portable job `163563047029` passed the complete shared suite and actual
+  CLI/MCP/reference checks. Native job `163564471107` has started.
+- Previous implementation: Build 44
   `b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9`.
   [Build 44 CI 52832790995](https://github.com/airanluo-dot/Axiom/actions/runs/52832790995):
-  portable job `163546473313` passed 638 XCTest, 49 Swift Testing, original
-  executable checks, 40 precision and 16 matrix cases through each CLI/MCP.
-  Native job `163548220710` passed dependency/ABI and actual CLI/MCP checks,
-  including the 16 matrix references; its test step failed and app compilation
-  is still running. It predates the two compilation fixes below. Earlier implementation: Build 43
+  portable job `163546473313` passed. Native job `163548220710` passed
+  dependency/ABI and actual CLI/MCP checks, including 40 precision and 16 matrix
+  references. The raw ARM64 matrix receipt is
+  `Evidence/LinearAlgebra-Build44-NativeResults.json`. Its native test/App
+  compilation failed on the same two errors as Build 43; relocation and launch
+  did not execute. The Build 45 corrections need their own native result.
+- Earlier implementation: Build 43
   `f6758c8734336124905c85d224525f78c988925f`.
   [Build 43 CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484):
-  portable job `163534744243` passed 631 XCTest, 49 Swift Testing, original
-  executable checks and all 40 precision cases through CLI/MCP. Native job
-  `163537119635` passed locked dependency compilation/ABI verification; the native
-  test compilation failed on a Swift Testing key-path macro expansion; app
-  compilation failed because `SCNNode` has no `userData` property. Actual native
-  CLI/MCP checks and all 40 precision cases passed. No native test executable or
-  complete app ran. Build 45 contains the two corrections, pending native CI.
+  portable job `163534744243` passed. Native job `163537119635` passed locked
+  library/ABI and actual CLI/MCP precision checks, but test compilation failed
+  on a Swift Testing key-path macro expansion and App compilation failed because
+  `SCNNode` has no `userData`. No native test executable or complete App ran.
 - Prior Build 42 is `fb7c5be73549d0eba8bec3501849e21e3fd0a34e`; its CI math
   passed but the precision receipt initially hit container ownership checks.
   Build 41 `51a4b30bfd8ae28340aba49ecb0d801c6aaef297` passed portable CI, but
@@ -153,7 +155,10 @@ passed. Independent Decimal100 checks recompute eigenvector orthogonality,
 scaled residuals and least-squares stationarity; tiny eigenvalues cannot pass
 as false zeros. Full reference responses, binary hashes and the source
 fingerprint are in `Evidence/LinearAlgebra-Build44-ReferenceResults.json`.
-The new Apple paths remain pending actual native execution.
+The subsequent Build 44 ARM64 receipt passed all 16 cases through CLI/MCP.
+Three non-diagonal symmetric results explicitly identify DSYEV. Non-diagonal
+QR results passed their reference checks; their public array response does not
+contain a backend trace. See `Evidence/LinearAlgebra-Build44-NativeResults.json`.
 
 `test_native_bundle.py` now copies a real packaged app outside the checkout and
 checks actual native helper calculations, signatures, architecture and library
@@ -200,7 +205,7 @@ verification even when a later unrelated native step fails.
 
 ## Native/remaining blockers
 
-- Inspect Build 44 and run Build 45 ARM64/macOS 27 CI. Syntax-only parsing is
+- Inspect the running Build 45 ARM64/macOS 27 CI. Syntax-only parsing is
   not SDK type-checking, linking, resource loading or actual app testing.
 - Validate local-package C/C++ link settings, actual shipped dylibs, ARM64-only
   architectures, SwiftMath bundles, moved-app execution and real signing state.

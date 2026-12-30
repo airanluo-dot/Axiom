@@ -2,10 +2,12 @@
 
 ## Build 45 solver and native compilation checkpoint
 
-This source checkpoint follows
+Implementation `67fbec61a188e167b0658f22d75001e2324423a6` follows
 `b4f20eaca5204d2a6a2d3a3521371b26e13ef4c9` on `main`. The canonical version is
-still the unreleased `0.1.0-beta.1`, with numeric build 45. Resolve the resulting
-implementation commit with `git log -1 --format=%H -- Sources`.
+still the unreleased `0.1.0-beta.1`, with numeric build 45.
+[CI 52837681674](https://github.com/airanluo-dot/Axiom/actions/runs/52837681674)
+portable job `163563047029` passed the shared suite and actual executable checks.
+Native job `163564471107` is running; its result remains pending.
 
 | Check | Actual result |
 | --- | --- |
@@ -63,9 +65,10 @@ Source checkpoint: Build 44,
 portable job `163546473313` also passed the full shared suite and actual
 CLI/MCP reference checks. Native job `163548220710` passed its dependency/ABI and
 actual CLI/MCP steps, including the 16 matrix references on Apple Silicon. Its
-test step failed and distribution compilation is still running; it predates
-the Build 45 native compilation fixes. The completed log is still needed to
-classify any additional native diagnostic.
+test and App compilation failed on the same Testing macro and `SCNNode.userData`
+errors recorded for Build 43. The completed log contains no additional blocking
+SwiftMath/editor/matrix compile error. Relocation and App launch were skipped.
+It predates the Build 45 native compilation fixes.
 
 | Check | Actual result |
 | --- | --- |
@@ -75,7 +78,7 @@ classify any additional native diagnostic.
 | Independent linear algebra references | 16/16 CLI and 16/16 MCP passed, including independent Decimal100 residual/orthogonality/stationarity checks |
 | Independent high-precision references | 40/40 CLI and 40/40 MCP passed again |
 | Native bundle verifier | Python syntax and real portable request assertions passed; macOS relocation not executed yet |
-| New DSYEV/QR native branch | Implemented; pending actual macOS compilation and calls |
+| New DSYEV/QR native branch | Build 44 ARM64 executable references passed; see the original native receipt below |
 
 The original scale failures remain in
 `Evidence/LinearAlgebraScalingBefore.json`; full fixed outputs, input fixtures,
@@ -83,6 +86,18 @@ binary hashes and tested source fingerprint are retained in
 `Evidence/LinearAlgebra-Build44-ReferenceResults.json`. Valid previously working
 mixed-magnitude diagonal cases remain valid. The fixed mathematical expectations
 were not changed to accept a new unsupported result.
+
+The unchanged original ARM64 matrix receipt is
+`Evidence/LinearAlgebra-Build44-NativeResults.json` (SHA256
+`082dce3ea2d5159f509ad38b18d13fc6f1ffd688f22a2d5bea2ac8ccdbfbf831`).
+It records a clean Build 44 source tree, Darwin/arm64, both executable hashes and
+16/16 passes on each interface. Three default non-diagonal spectrum cases
+explicitly report `Apple Accelerate LAPACK DSYEV; scaled input`, with no invented
+iteration count. Four non-diagonal least-squares results pass independent
+stationarity/value checks. Their public output is an array; the native QR
+backend is supported by the actual result plus the platform-specific source
+path, not by a separately recorded symbol-call trace. Legacy Accelerate CLAPACK
+deprecation warnings remain nonblocking and are not performance measurements.
 
 The native bundle check is now part of CI and the release workflow. It must
 execute a real copied app on ARM64 before relocation is described as passed.
