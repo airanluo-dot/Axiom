@@ -3,9 +3,33 @@ import SwiftUI
 import AppKit
 import AxiomMath
 
-/// Read-only native typesetting from the same parser AST used for computation.
-/// The editable source is retained separately by the text attachment.
+/// Native Core Text typesetting uses the same AST as computation and export.
+/// NSImage retains the drawing commands and works in SwiftUI ImageRenderer,
+/// which would omit an embedded NSView from a mathematical note attachment.
 struct MathFormulaDisplay: View {
+    @Environment(\.colorScheme) private var colorScheme
+    var expression: MathExpression
+    var size: CGFloat = 18
+    var inline = false
+
+    var body: some View {
+        Group {
+            if let image = try? NativeFormulaTypesetter.image(expression, fontSize: size,
+                                                              textColor: colorScheme == .dark ? .white : .black,
+                                                              inline: inline) {
+                Image(nsImage: image).renderingMode(.original).fixedSize()
+            } else {
+                // Preserve the established native representation for notation
+                // the external renderer does not support. Never alter source.
+                FallbackMathFormulaDisplay(expression: expression, size: size)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("公式 \(expression.description)")
+    }
+}
+
+private struct FallbackMathFormulaDisplay: View {
     var expression: MathExpression
     var size: CGFloat = 18
     var depth = 0
@@ -124,7 +148,7 @@ struct MathFormulaDisplay: View {
     private func childView(_ value: MathExpression, scale: CGFloat = 1, grouped: Bool = false) -> some View {
         HStack(spacing: 1) {
             if grouped { text("(") }
-            MathFormulaDisplay(expression: value, size: size * scale, depth: depth + 1)
+            FallbackMathFormulaDisplay(expression: value, size: size * scale, depth: depth + 1)
             if grouped { text(")") }
         }
     }

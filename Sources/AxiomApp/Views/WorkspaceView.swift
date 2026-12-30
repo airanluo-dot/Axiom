@@ -195,7 +195,21 @@ struct WorkspaceView: View {
                         compactEditor(block)
                         Divider()
                     }
-                    Plot3DView(workspace: workspace)
+                    Plot3DView(workspace: workspace,
+                        beginInteraction: { name in
+                            stopActionTimer(); stopSliderAnimation()
+                            return document.beginTransientChange(name, undoManager: undoManager)
+                        }, updateInteraction: { token, replacement, revision in
+                            guard workspace.revision == revision,
+                                  document.updateTransientChange(token, with: replacement) else { return nil }
+                            return document.workspace
+                        }, endInteraction: { document.endTransientChange($0) },
+                        commitInteraction: { replacement, name, revision in
+                            guard workspace.revision == revision else { return false }
+                            stopActionTimer(); stopSliderAnimation()
+                            document.change(name, undoManager: undoManager) { $0 = replacement }
+                            return true
+                        })
                 }
             default:
                 notebook

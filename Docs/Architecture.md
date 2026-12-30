@@ -30,9 +30,20 @@ parameters do not become global variables for other functions.
 
 Ordinary numerical algorithms use binary64 and return convergence/residual
 information appropriate to the operation. Exact rationals preserve integer
-arithmetic. High precision resolves original source definitions under a decimal
+arithmetic through immutable GMP values behind a C ABI. MPFR supplies the real
+elementary functions used by the existing decimal evaluator; SymEngine supplies
+exact rational polynomial powers. These libraries are actually linked and their
+running versions are available in `capabilities.nativeMath`. They do not replace
+the parser, lexical function scopes, domain restrictions or extraneous-root checks.
+High precision resolves original source definitions under a decimal
 context and increases working precision until independent recomputation stabilizes
 the requested output. Stability is not a certified interval bound.
+
+Native sources, versions, hashes and license choices are locked in
+`ThirdParty/native-math.lock.json`; build and installed-library receipts record
+actual toolchains, ABI checks and relocations. GMP/MPFR shared libraries and
+their corresponding sources accompany the app. Python is a development/reference
+tool only. App/CLI/MCP calculations do not launch it or any other process.
 
 ## Native documents and Agent sessions
 
@@ -52,6 +63,11 @@ Sessions remain unsaved until an explicit session.save.
 uses native SceneKit with its Metal renderer. The source contains no embedded
 browser or cross-platform UI framework. Camera coordinates are normalized for
 rendering without rewriting the mathematical document.
+
+Formula display and note attachments call the fixed native SwiftMath/Core Text
+typesetter. Its font sources and licenses are vendored, verified, and included
+with the native resources. Axiom retains its structural editor and shared AST;
+the typesetter performs no mathematical evaluation.
 
 Recognition is asynchronous, cancellable and offline through Apple frameworks.
 Its results enter the same editable formula and evaluation path after correction.

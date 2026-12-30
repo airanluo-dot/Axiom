@@ -3,6 +3,7 @@ import AppKit
 import QuartzCore
 import SceneKit
 import AxiomPlot
+import AxiomDocument
 
 struct NativeSpaceCurveSource {
     let id: NativePlotMemberID
@@ -103,6 +104,20 @@ struct NativeSpaceCurveSource {
     private var diagnosticsGeneration = UUID()
     var onRibbonDiagnostics: (([String]) -> Void)?
     private(set) var ribbonGeometryUpdates = 0
+    var onCameraInteractionBegan: (() -> Void)?
+    var onCameraSample: ((CameraConfiguration) -> Bool)?
+    var onCameraInteractionEnded: (() -> Void)?
+    var onCameraError: ((String) -> Void)?
+    var onObjectClick: ((NativePlotMemberID) -> Void)?
+    private var eventMonitor: Any?
+    private var cameraInteractionActive = false
+    private var pointerActive = false
+    private var gestureActive = false
+    private var pointerOrigin: CGPoint?
+    private var pointerMoved = false
+    private var pendingClick: CGPoint?
+    private var lastInputTime = 0.0
+    private var lastCameraSample: CameraConfiguration?
 
     func setCurves(_ sources: [NativeSpaceCurveSource]) {
         for node in curveNodes.values { node.removeFromParentNode() }
@@ -111,6 +126,7 @@ struct NativeSpaceCurveSource {
         for source in sources {
             let node = SCNNode()
             node.name = "curve-ribbon"
+            NativeSceneHitIdentity.attach(source.id, to: node)
             curveNodes[source.id] = node
             scene?.rootNode.addChildNode(node)
         }
@@ -158,9 +174,29 @@ struct NativeSpaceCurveSource {
         displayUpdates = nil
     }
 
+    func stopCameraObservation() {
+        cancelCameraMotion()
+        if let eventMonitor { NSEvent.removeMonitor(eventMonitor) }
+        eventMonitor = nil
+    }
+
+    func cancelCameraMotion() {
+        defaultCameraController.stopInertia()
+        pointerActive = false; gestureActive = false; pointerOrigin = nil
+        pointerMoved = false; pendingClick = nil
+        if cameraInteractionActive {
+            cameraInteractionActive = false
+            onCameraInteractionEnded?()
+        }
+        lastCameraSample = nil
+        updateDisplayLink()
+    }
+
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
         lastProjectionState = nil
+        if window == nil { stopCameraObservation() }
+        else { installCameraObservation() }
         updateDisplayLink()
         refreshCurveGeometry()
     }
@@ -177,11 +213,83 @@ struct NativeSpaceCurveSource {
     }
 
     private func updateDisplayLink() {
-        guard window != nil, !curveSources.isEmpty else { stopCurveUpdates(); return }
+        guard window != nil, !curveSources.isEmpty || cameraInteractionActive else { stopCurveUpdates(); return }
         guard displayUpdates == nil else { return }
         let link = displayLink(target: displayTarget, selector: #selector(DisplayTarget.tick(_:)))
         link.add(to: .main, forMode: .common)
         displayUpdates = link
+    }
+
+    private func installCameraObservation() {
+        guard eventMonitor == nil else { return }
+        // A local monitor observes events before SceneKit's own recognizers;
+        // it returns each event untouched, preserving all system camera controls.
+        // Samples are taken on the next display frame after those controls run.
+        let mask: NSEvent.EventTypeMask = [.leftMouseDown, .leftMouseDragged, .leftMouseUp,
+            .rightMouseDown, .rightMouseDragged, .rightMouseUp,
+            .otherMouseDown, .otherMouseDragged, .otherMouseUp, .scrollWheel, .magnify, .rotate, .smartMagnify]
+        eventMonitor = NSEvent.addLocalMonitorForEvents(matching: mask) { [weak self] event in
+            MainActor.assumeIsolated { self?.observeCameraEvent(event) }
+            return event
+        }
+    }
+
+    private func observeCameraEvent(_ event: NSEvent) {
+        guard event.window === window, window != nil, allowsCameraControl else { return }
+        let location = convert(event.locationInWindow, from: nil)
+        let inside = bounds.contains(location)
+        switch event.type {
+        case .leftMouseDown, .rightMouseDown, .otherMouseDown:
+            guard inside else { return }
+            pointerActive = true; pointerOrigin = location; pointerMoved = false; pendingClick = nil
+        case .leftMouseDragged, .rightMouseDragged, .otherMouseDragged:
+            guard pointerActive else { return }
+            if let start = pointerOrigin, hypot(location.x - start.x, location.y - start.y) >= 3 { pointerMoved = true }
+        case .leftMouseUp, .rightMouseUp, .otherMouseUp:
+            guard pointerActive else { return }
+            if event.type == .leftMouseUp, !pointerMoved, inside { pendingClick = location }
+            pointerActive = false
+        case .scrollWheel, .magnify, .rotate, .smartMagnify:
+            guard inside || gestureActive else { return }
+            gestureActive = !event.phase.intersection([.began, .changed, .mayBegin]).isEmpty
+                || !event.momentumPhase.intersection([.began, .changed]).isEmpty
+            pendingClick = nil
+        default: return
+        }
+        lastInputTime = ProcessInfo.processInfo.systemUptime
+        if !cameraInteractionActive {
+            lastCameraSample = try? NativeSceneCamera.capture(from: self)
+            cameraInteractionActive = true
+            onCameraInteractionBegan?()
+            updateDisplayLink()
+        }
+    }
+
+    private func sampleCameraMotion() {
+        guard cameraInteractionActive else { return }
+        do {
+            let current = try NativeSceneCamera.capture(from: self)
+            if current != lastCameraSample {
+                guard onCameraSample?(current) != false else { cancelCameraMotion(); return }
+                lastCameraSample = current
+            }
+        } catch {
+            onCameraError?(error.localizedDescription)
+            cancelCameraMotion()
+            return
+        }
+        guard !pointerActive, !gestureActive, !defaultCameraController.isInertiaRunning,
+              ProcessInfo.processInfo.systemUptime - lastInputTime >= 0.16 else { return }
+        let click = pendingClick
+        cancelCameraMotion()
+        if let click {
+            // Resolve the frontmost mathematical member. Axes and camera nodes
+            // have no identity; list paths are never inferred from draw order.
+            let hits = hitTest(click, options: [.searchMode: SCNHitTestSearchMode.all.rawValue])
+            if let member = hits.compactMap({ NativeSceneHitIdentity.member(of: $0.node) }).first {
+                onObjectClick?(member)
+            }
+        }
     }
 
     private func projectionState(_ node: SCNNode, optics: SCNCamera) -> [Double] {
@@ -217,6 +325,7 @@ struct NativeSpaceCurveSource {
         init(owner: NativePlotSceneView) { self.owner = owner }
         @objc func tick(_ link: CADisplayLink) {
             guard let owner else { link.invalidate(); return }
+            owner.sampleCameraMotion()
             owner.refreshCurveGeometry()
         }
     }

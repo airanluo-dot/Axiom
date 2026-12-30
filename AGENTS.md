@@ -17,7 +17,11 @@ the first Beta into an MVP or turn internal module work into separate releases.
 - `AxiomApp`: macOS 27 SwiftUI/AppKit; use system controls and Liquid Glass.
 - `axiom` and `axiom-mcp`: adapters over the same dispatcher, never separate solvers.
 
-Use `swift test` for core correctness. Use `./script/build_and_run.sh` on an Apple
+Run `python3 script/build_native_math.py --check` before the first Swift build;
+it verifies locked sources and builds GMP, MPFR and SymEngine. Run
+`python3 script/verify_swiftmath.py` for vendored formula sources/resources.
+Use `swift test` for core correctness and `python3 script/test_native_math.py`
+for independent native ABI reference checks. Use `./script/build_and_run.sh` on an Apple
 Silicon Mac with Xcode 27 to build an actual app bundle and launch it. The Codex
 Run action points at that script. `./script/make_distribution.sh` builds real
 DMG/ZIP artifacts and their checksums. A Linux/source check is not a Mac build or
@@ -76,4 +80,10 @@ verification checks equality so installed CLI/MCP and source docs cannot drift.
 Routine technical decisions and parallel agent work are authorized. Coordinate
 file ownership; keep a single coherent build. Preserve all user work. Do not
 send messages or post comments on behalf of the user without authorization.
+
+Read `Docs/DevelopmentProgress.md` when resuming. Update it and the affected
+coverage evidence after each verified module; preserve failures and missing
+acceptance. Record source and CI identifiers, and commit checkpoints to this
+same project. A checkpoint is not a release. Coordinate a single Swift build
+when agents share limited memory or temporary disk space.
 

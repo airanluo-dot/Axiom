@@ -22,7 +22,20 @@ For example, a circle node can contain:
 ```
 
 The node `origin` must exist in the same geometry block. With a document
-definition `r=6`, `C.radius` evaluates to exact `3`. Internal construction
+definition `r=6` explicitly marked as a value definition, `C.radius` evaluates
+to exact `3`. `x`, `y`, `z`, `r` and `rho` are plotting coordinate names, so an
+ordinary unmarked `r=6` remains a polar-coordinate equation and does not create a
+shared scalar. Use the native inspector's “定义变量 r” switch, a slider named
+`r`, or this ordinary editable expression-block metadata:
+
+```json
+{ "kind": "expression", "source": "r=6", "isValueDefinition": true }
+```
+
+(The snippet shows the relevant fields; complete documents also contain the
+normal block ID, enabled state and style.) Non-coordinate names such as
+`radius=6` are recognized as definitions without the explicit switch.
+Internal construction
 references use node IDs, not labels. Public symbols share the document namespace;
 they cannot silently replace another definition, variable, slider or table column.
 

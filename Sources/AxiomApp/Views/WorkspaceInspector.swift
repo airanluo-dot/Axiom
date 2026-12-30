@@ -17,6 +17,10 @@ struct WorkspaceInspector: View {
     @AppStorage("showBilingualTerms") private var bilingual = true
 
     private var selectedIndex: Int? { workspace.blocks.firstIndex { $0.id == selectedID } }
+    private var coordinateAssignmentName: String? {
+        guard let index = selectedIndex else { return nil }
+        return NativeExpressionRole.coordinateAssignmentName(in: workspace.blocks[index])
+    }
     private var analysisSource: String { selectedIndex.map { workspace.blocks[$0].source } ?? "" }
     private var comparisonSources: [String] {
         workspace.blocks.filter { $0.id != selectedID && $0.enabled && $0.kind == .plot2D && !$0.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.map(\.source)
@@ -72,6 +76,16 @@ struct WorkspaceInspector: View {
                 Toggle("显示网格", isOn: $workspace.settings.showGrid)
             }
             if let index = selectedIndex {
+                if let name = coordinateAssignmentName {
+                    Section("表达式用途") {
+                        Toggle("定义变量 " + name, isOn: Binding(
+                            get: { workspace.blocks[index].isValueDefinition == true },
+                            set: { workspace.blocks[index].isValueDefinition = $0 ? true : nil }))
+                            .accessibilityHint("开启后可在其他表达式、几何和动作中引用这个变量。关闭时保留为坐标等式。")
+                        Text("开启后，其他表达式、几何和动作可引用 \(name)。关闭时保留为坐标等式。")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
                 Section("页面布局") {
                     Picker("所在栏", selection: Binding(get: { workspace.blocks[index].column ?? 0 }, set: { workspace.blocks[index].column = $0 })) {
                         ForEach(0..<(workspace.settings.notebookColumns ?? 1), id: \.self) { column in

@@ -4,6 +4,7 @@ import json
 import pathlib
 import subprocess
 import tempfile
+import uuid
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 subprocess.run(['swift', 'build', '--product', 'axiom'], cwd=ROOT, check=True)
 subprocess.run(['swift', 'build', '--product', 'axiom-mcp'], cwd=ROOT, check=True)
@@ -14,6 +15,12 @@ def call(operation, arguments=None):
     output = subprocess.check_output([str(cli), 'request', payload], text=True, timeout=30)
     return json.loads(output)
 
+native_math = call('capabilities')['nativeMath']
+locked_versions = {item['name']: item['version'] for item in json.loads((ROOT/'ThirdParty/native-math.lock.json').read_text())['libraries']}
+assert native_math['integerLibrary'] == 'GMP' and native_math['integerVersion'] == locked_versions['gmp']
+assert native_math['elementaryLibrary'] == 'MPFR' and native_math['elementaryVersion'] == locked_versions['mpfr']
+assert native_math['elementaryThreadLocalState'] is True
+assert native_math['polynomialLibrary'] == 'SymEngine' and native_math['polynomialVersion'] == locked_versions['symengine']
 assert call('evaluate', {'expression':'1/3+1/6'})['text'] == '1/2'
 assert call('solve.system', {'equations':['x+y=3','x-y=1'],'unknowns':['x','y']})['status'] == 'unique'
 assert 'statisticalChart' in call('schema', {'name':'workspace'})['$defs']
@@ -67,6 +74,19 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     reopened = call('document.open', {'path':path})
     assert typed == reopened and len(typed['blocks']) == 2
     assert call('evaluate', {'expression':'sum(L)', 'document':reopened})['text'] == '1'
+    slider_id = str(uuid.uuid4())
+    slider_path = str(pathlib.Path(folder) / 'slider.axiom')
+    slider = {'id':slider_id, 'kind':'slider', 'title':'Dynamic bound', 'source':'', 'enabled':True,
+              'style':{'color':'#0A84FF', 'lineWidth':2, 'opacity':1},
+              'slider':{'variable':'a', 'minimum':0, 'maximum':10, 'step':0.25, 'value':0,
+                        'period':10, 'maximumExpression':'b'}}
+    slider_document = call('document.create', {'title':'Slider transport', 'blocks':[slider]})
+    slider_document['variables'] = {'a':0, 'b':20}
+    slider_document = call('document.save', {'path':slider_path, 'document':slider_document})
+    advanced = call('slider.advance', {'path':slider_path, 'blockID':slider_id, 'elapsedSeconds':1,
+                                      'expectedRevision':slider_document['revision']})
+    assert advanced['slider']['maximum'] == 20 and advanced['slider']['value'] == 2
+    assert call('document.open', {'path':slider_path}) == advanced['document']
     messages = [
         {'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-11-25','capabilities':{},'clientInfo':{'name':'axiom-integration','version':'1'}}},
         {'jsonrpc':'2.0','method':'notifications/initialized'},
@@ -78,10 +98,11 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
         {'jsonrpc':'2.0','id':7,'method':'tools/call','params':{'name':'plot.primitives','arguments':{'expression':'vector((1,2),(4,2))','dimension':2}}},
         {'jsonrpc':'2.0','id':8,'method':'tools/call','params':{'name':'plot2d','arguments':{'expression':'[x,x^2]','samples':16}}},
         {'jsonrpc':'2.0','id':9,'method':'tools/call','params':{'name':'analyze','arguments':{'expression':'(3*x-1)/(3*x-1+0.00000000000000000001)','lower':0,'upper':1,'compareExpressions':['0']}}},
+        {'jsonrpc':'2.0','id':10,'method':'tools/call','params':{'name':'slider.resolve','arguments':{'path':'slider.axiom','blockID':slider_id}}},
     ]
     process = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in messages)+'\n', text=True,capture_output=True,timeout=60,check=True)
     replies = [json.loads(line) for line in process.stdout.splitlines()]
-    assert len(replies) == 9 and not process.stderr.strip()
+    assert len(replies) == 10 and not process.stderr.strip()
     by_id = {reply['id']:reply for reply in replies}
     assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
     assert len(by_id[2]['result']['tools']) >= 25
@@ -102,6 +123,10 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     assert near_pole['zeros']['exactRoots'] == ['1/3']
     intersection = near_pole['comparisons'][0]['points'][0]
     assert intersection['exactX'] == '1/3' and intersection['exactY'] == '0'
+    resolved_slider = by_id[10]['result']
+    assert resolved_slider['isError'] is False
+    assert resolved_slider['structuredContent'] == advanced['slider']
+    assert json.loads(resolved_slider['content'][0]['text']) == advanced['slider']
     cancellation = messages[:2] + [
         {'jsonrpc':'2.0','id':'mesh','method':'tools/call','params':{'name':'plot3d','arguments':{'kind':'implicit','expression':'x^2+y^2+z^2=1','resolution':128}}},
         {'jsonrpc':'2.0','method':'notifications/cancelled','params':{'requestId':'mesh','reason':'Integration cancellation check'}},
@@ -110,5 +135,5 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     cancelled = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in cancellation)+'\n', text=True,capture_output=True,timeout=10,check=True)
     responses = [json.loads(line) for line in cancelled.stdout.splitlines()]
     assert {item['id'] for item in responses} == {1,'ping'} and not cancelled.stderr.strip()
-print('CLI, actual decimal precision, typed disk actions, plot families/primitives, original-domain analysis and MCP stdio interoperability passed.')
+print('CLI, linked native libraries, actual decimal precision, typed disk actions, dynamic slider transport, plot families/primitives, original-domain analysis and MCP stdio interoperability passed.')
 

@@ -12,7 +12,10 @@ Use an Apple Silicon Mac, macOS 27 and Xcode 27:
 
 ```bash
 python3 script/version.py
+python3 script/build_native_math.py --check
+python3 script/verify_swiftmath.py
 swift test --parallel
+python3 script/test_native_math.py
 python3 script/test_interfaces.py
 ./script/build_and_run.sh
 ```
@@ -46,6 +49,9 @@ release metadata. No Desmos API, account requirement or embedded browser is used
 - [Acceptance and physical Mac procedures](Docs/Acceptance.md)
 - [Agent API and MCP](Docs/AgentAPI.md)
 - [Shared architecture](Docs/Architecture.md)
+- [Latest development continuation](Docs/DevelopmentProgress.md)
+- [Native math dependencies and actual verification](Docs/NativeMathLibraries.md)
+- [Native formula typesetting and fixed sources](Docs/FormulaTechnology.md)
 - [File formats and preservation](Docs/FileFormats.md)
 - [Open document schema](Schema/workspace.schema.json)
 - [Contributor/Agent instructions](AGENTS.md)

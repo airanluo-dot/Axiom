@@ -18,6 +18,8 @@ if [[ "${SDK_VERSION%%.*}" -lt 27 ]]; then
   exit 1
 fi
 python3 script/version.py
+python3 script/verify_swiftmath.py
+python3 script/build_native_math.py
 # A native application target performs ExtractAppIntentsMetadata and preserves
 # its real bundle output. The CLI/MCP remain products of the same local package.
 XCODE_DATA="$ROOT_DIR/.build/Xcode"
@@ -46,6 +48,16 @@ for RESOURCE in "$BUILD_PATH"/*.bundle; do
 done
 cp -R Schema "$CONTENTS/Resources/Schema"
 cp -R Docs "$CONTENTS/Resources/Docs"
+python3 script/bundle_native_math.py "$STAGE_DIR/Axiom.app"
+python3 - "$CONTENTS/Resources" <<'PY'
+from pathlib import Path
+import sys
+resources = Path(sys.argv[1])
+fonts = list(resources.rglob('mathFonts.bundle'))
+if not any((folder/'latinmodern-math.otf').is_file() and
+           (folder/'latinmodern-math.plist').is_file() for folder in fonts):
+    raise SystemExit('The actual app is missing its native SwiftMath font resources.')
+PY
 IDENTITY="${AXIOM_SIGNING_IDENTITY:--}"
 for EXECUTABLE in "$CONTENTS/Helpers/axiom" "$CONTENTS/Helpers/axiom-mcp"; do
   if [[ "$IDENTITY" == - ]]; then codesign --force --sign - "$EXECUTABLE";

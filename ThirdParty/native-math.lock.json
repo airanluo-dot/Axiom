@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "libraries": [
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "archive": "gmp-6.3.0.tar.xz",
+      "source": "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz",
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "selectedLicense": "LGPL-3.0-or-later",
+      "linkage": "shared"
+    },
+    {
+      "name": "mpfr",
+      "version": "4.2.2",
+      "archive": "mpfr-4.2.2.tar.xz",
+      "source": "https://www.mpfr.org/mpfr-4.2.2/mpfr-4.2.2.tar.xz",
+      "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+      "license": "LGPL-3.0-or-later",
+      "selectedLicense": "LGPL-3.0-or-later",
+      "linkage": "shared"
+    },
+    {
+      "name": "symengine",
+      "version": "0.16.1",
+      "archive": "symengine-0.16.1.tar.gz",
+      "source": "https://codeload.github.com/symengine/symengine/tar.gz/refs/tags/v0.16.1",
+      "sha256": "3e7e04c0f919cb25562409618d6f8da1c7e3e5f0758e4c84a29ff0551b0da893",
+      "license": "MIT AND BSD-3-Clause",
+      "selectedLicense": "MIT AND BSD-3-Clause",
+      "linkage": "static"
+    }
+  ]
+}

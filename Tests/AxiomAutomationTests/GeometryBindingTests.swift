@@ -20,7 +20,7 @@ final class GeometryBindingTests: XCTestCase {
     }
     func testForwardGeometryMeasurementsUseTheDocumentResolver() throws {
         let geometry = try block(fixture())
-        let document = WorkspaceDocument(blocks: [MathBlock(source: "answer=C.radius+S.length"), geometry, MathBlock(source: "r=2")])
+        let document = WorkspaceDocument(blocks: [MathBlock(source: "answer=C.radius+S.length"), geometry, MathBlock(source: "r=2", isValueDefinition: true)])
         let engine = try WorkspaceEvaluator.makeEngine(document).0
         XCTAssertEqual(try engine.evaluate("answer"), .integer(3))
         XCTAssertEqual(try engine.evaluate("A.x"), try engine.evaluate("1/3"))
@@ -31,6 +31,29 @@ final class GeometryBindingTests: XCTestCase {
         let reopened = try JSONDecoder().decode(WorkspaceDocument.self, from: JSONEncoder().encode(document))
         XCTAssertEqual(try WorkspaceEvaluator.makeEngine(reopened).0.evaluate("answer"), .integer(3))
     }
+    func testCoordinateEquationsRequireExplicitAssignmentBeforeGeometryUsesThem() throws {
+        let geometry = try block(fixture())
+        let relation = MathBlock(source: "r=2")
+        XCTAssertNil(WorkspaceEvaluator.definition(relation))
+        XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(WorkspaceDocument(blocks: [geometry, relation]))) { error in
+            XCTAssertTrue(error.localizedDescription.contains("r"))
+        }
+        var assignment = relation
+        assignment.isValueDefinition = true
+        XCTAssertEqual(WorkspaceEvaluator.definition(assignment)?.name, "r")
+        let document = WorkspaceDocument(blocks: [geometry, assignment])
+        XCTAssertEqual(try WorkspaceEvaluator.makeEngine(document).0.evaluate("C.radius"), .integer(2))
+        let reopened = try DocumentCodec.decode(DocumentCodec.encode(document))
+        XCTAssertEqual(reopened.blocks[1].isValueDefinition, true)
+        XCTAssertEqual(try WorkspaceEvaluator.makeEngine(reopened).0.evaluate("C.radius"), .integer(2))
+        for name in ["x", "y", "z", "r", "rho"] {
+            let equation = MathBlock(source: name + "=2")
+            XCTAssertNil(WorkspaceEvaluator.definition(equation))
+            var explicit = equation
+            explicit.isValueDefinition = true
+            XCTAssertEqual(WorkspaceEvaluator.definition(explicit)?.name, name)
+        }
+    }
     func testQualifiedConstructorsAndFunctionParametersKeepTheirMeanings() throws {
         let geometry = try block(fixture(radius: "f(k)"))
         let document = WorkspaceDocument(blocks: [geometry, MathBlock(source: "circle(x,y)=x+y"), MathBlock(source: "f(t)=t/2"), MathBlock(source: "k=6")])
@@ -39,17 +62,17 @@ final class GeometryBindingTests: XCTestCase {
     }
     func testCyclesMissingNamesAndNamespaceCollisionsFailExplicitly() throws {
         let geometry = try block(fixture())
-        XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(WorkspaceDocument(blocks: [geometry, MathBlock(source: "r=C.radius+1")]))) { error in
+        XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(WorkspaceDocument(blocks: [geometry, MathBlock(source: "r=C.radius+1", isValueDefinition: true)]))) { error in
             XCTAssertTrue(error.localizedDescription.lowercased().contains("cyclic"))
         }
         XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(WorkspaceDocument(blocks: [try block(fixture(radius: "missingRadius"))]))) { error in
             XCTAssertTrue(error.localizedDescription.contains("missingRadius"))
         }
-        XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(WorkspaceDocument(blocks: [geometry, MathBlock(source: "r=2")], variables: ["A": 2])))
+        XCTAssertThrowsError(try WorkspaceEvaluator.makeEngine(WorkspaceDocument(blocks: [geometry, MathBlock(source: "r=2", isValueDefinition: true)], variables: ["A": 2])))
     }
     func testAgentPropertiesAndParameterMutationUseExactValues() throws {
         let geometry = fixture(), service = AutomationService()
-        let document = WorkspaceDocument(blocks: [MathBlock(source: "r=2")])
+        let document = WorkspaceDocument(blocks: [MathBlock(source: "r=2", isValueDefinition: true)])
         let value = try service.execute(.init(operation: "geometry", arguments: ["op": .string("property"), "geometry": .from(geometry), "document": .from(document), "id": .string("c"), "property": .string("radius")]))
         XCTAssertEqual(try value["value"].decode(MathValue.self), .integer(2))
         XCTAssertEqual(value["exact"].boolValue, true)
@@ -60,7 +83,7 @@ final class GeometryBindingTests: XCTestCase {
         XCTAssertThrowsError(try WorkspaceGeometryEvaluator.movingPoint("a", to: .init(x: 4, y: 2), in: geometry, workspace: document))
     }
     func testActionsModifyTheSharedGeometryNodeAndKeepExactCoordinates() throws {
-        let geometry = try block(fixture()), document = WorkspaceDocument(blocks: [geometry, MathBlock(source: "r=2")])
+        let geometry = try block(fixture()), document = WorkspaceDocument(blocks: [geometry, MathBlock(source: "r=2", isValueDefinition: true)])
         let changed = try WorkspaceEvaluator.performAction("A -> (2/7,3/7)", in: document)
         let updated = try WorkspaceGeometryBindings.decode(changed.blocks[0])
         XCTAssertEqual(updated.nodes[0].id, "a")

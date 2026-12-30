@@ -61,8 +61,16 @@ final class SliderOperationTests: XCTestCase {
             "params": .object(["name": .string("slider.resolve"), "arguments": .object([
                 "path": .string("slider.axiom"), "blockID": .string(saved.blocks[0].id.uuidString)
             ])])]))
-        XCTAssertEqual(called?["result"]["structuredContent"]["result"]["maximum"], .number(20))
-        XCTAssertEqual(called?["result"]["structuredContent"]["result"]["value"], .number(2))
+        let response = try XCTUnwrap(called)
+        XCTAssertEqual(response["result"]["isError"], .bool(false))
+        // MCP exposes object results directly in structuredContent. Only
+        // scalar/array operation results require the additional result key.
+        let resolved = try response["result"]["structuredContent"].decode(ResolvedSlider.self)
+        XCTAssertEqual(resolved.maximum, 20)
+        XCTAssertEqual(resolved.value, 2)
+        XCTAssertEqual(resolved.blockID, saved.blocks[0].id)
+        let rendered = try XCTUnwrap(response["result"]["content"].arrayValue?.first?["text"].stringValue)
+        XCTAssertEqual(try JSONDecoder().decode(ResolvedSlider.self, from: Data(rendered.utf8)), resolved)
     }
 
     func testLiveAnimationUsesMeasuredDurationAndOneUndoForTheRun() throws {

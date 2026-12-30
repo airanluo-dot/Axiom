@@ -23,9 +23,20 @@ public enum MathMarkup {
             return name.replacingOccurrences(of: "_", with: "\\_")
         case .unary(let op, let e): return op == "!" || op == "%" ? "\\left(\(latex(e))\\right)\(op == "%" ? "\\%" : op)" : "\(op)\\left(\(latex(e))\\right)"
         case .binary("/", let a, let b): return "\\frac{\(latex(a))}{\(latex(b))}"
-        case .binary("^", let a, let b): return "{\(latex(a))}^{\(latex(b))}"
+        case .binary("^", let a, let b):
+            // TeX braces only group tokens; they do not draw parentheses. A
+            // negative base or an already powered base needs visible grouping
+            // so (-2)^2 and (x^y)^z cannot be displayed as -2^2 or x^y^z.
+            let base = latex(a)
+            let grouped = needsVisiblePowerGrouping(a) ? "\\left(\(base)\\right)" : base
+            // Every compound base already has a complete TeX boundary (a
+            // fraction, root, delimited expression, matrix/cases or call).
+            // Extra {base} braces would reimport as Axiom's piecewise syntax.
+            return "\(grouped)^{\(latex(b))}"
         case .binary(let op, let a, let b): return "\\left(\(latex(a))\(["*": "\\cdot ", "<=": "\\le ", ">=": "\\ge ", "!=": "\\ne ", "and": "\\land ", "or": "\\lor "][op] ?? op)\(latex(b))\\right)"
         case .call("sqrt", let args) where args.count == 1: return "\\sqrt{\(latex(args[0]))}"
+        case .call(let name, let args) where ["root", "nthroot"].contains(name) && args.count == 2:
+            return "\\sqrt[\(latex(args[1]))]{\(latex(args[0]))}"
         case .call("matrix", let args) where args.count == 1 && matrixRows(args[0]) != nil:
             let rows = matrixRows(args[0]) ?? []
             return "\\begin{bmatrix}" + rows.map { $0.map(latex).joined(separator: " & ") }.joined(separator: "\\\\") + "\\end{bmatrix}"
@@ -35,6 +46,15 @@ public enum MathMarkup {
             var rows = branches.map { "\(latex($0.value)) & \(latex($0.condition))" }
             if let otherwise { rows.append("\(latex(otherwise)) & \\text{otherwise}") }
             return "\\begin{cases}" + rows.joined(separator: "\\\\") + "\\end{cases}"
+        }
+    }
+    private static func needsVisiblePowerGrouping(_ expression: MathExpression) -> Bool {
+        switch expression {
+        case .number(let value): return value.numerator.isNegative
+        case .real(let value): return value.sign == .minus
+        case .unary: return true
+        case .binary("^", _, _): return true
+        default: return false
         }
     }
     public static func mathML(_ expression: MathExpression, annotationJSON: String? = nil) -> String {

@@ -33,9 +33,10 @@ struct Polynomial: Sendable {
     func power(_ n: Int) throws -> Polynomial {
         try Task.checkCancellation()
         guard n >= 0, degree * n <= 64 else { throw MathError.resourceLimit("Polynomial degree exceeds 64") }
-        var result = Polynomial.one
-        for _ in 0..<n { try Task.checkCancellation(); result = result * self }
-        return result
+        // Only already-typed scalar rational coefficients enter SymEngine.
+        // Original-expression restrictions stay in rationalPolynomial/solver;
+        // no user functions or domain guards are reinterpreted by its parser.
+        return Polynomial(try NativePolynomial.power(coefficients, exponent: n))
     }
     func value(at x: Double) -> Double { coefficients.reversed().reduce(0) { $0 * x + $1.doubleValue } }
     func value(at x: Rational) -> Rational { coefficients.reversed().reduce(0) { $0 * x + $1 } }

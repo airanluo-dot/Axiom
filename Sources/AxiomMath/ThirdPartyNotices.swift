@@ -5,6 +5,24 @@ public enum AxiomThirdPartyNotices {
     public static let text = """
     Axiom third-party notices
 
+    Native mathematics
+    GMP 6.3.0 — Free Software Foundation and GMP contributors.
+    Selected license: GNU LGPL version 3 or later (upstream also offers GPL v2+).
+    MPFR 4.2.2 — The MPFR team. GNU LGPL version 3 or later.
+    SymEngine 0.16.1 — SymEngine Development Team. MIT and included BSD notices.
+    The installed app includes complete license texts, exact corresponding source
+    archives, source SHA256 values and library replacement instructions under
+    Contents/Resources/ThirdParty/. GMP/MPFR are replaceable dynamic libraries.
+    See ThirdParty/NativeMathDistribution.md and ThirdParty/native-math.lock.json
+    in the source repository for the same terms and reproducible build recipe.
+
+    Native formula layout
+    The native app uses SwiftMath 1.8.1 (MIT), upstream commit
+    404bdc709e43d0940e27969db0d98adc6ff39c4b, with Latin Modern Math 1.959.
+    The font is distributed under the GUST Font License/LPPL 1.3c or later, not MIT.
+    Full code and font licenses accompany the installed mathFonts.bundle resources
+    and the vendored sources under Vendor/SwiftMath/.
+
     Oklab and Okhsv color models
     Author: Björn Ottosson (2020, 2021)
     Sources: https://bottosson.github.io/posts/oklab/

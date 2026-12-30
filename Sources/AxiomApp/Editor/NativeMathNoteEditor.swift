@@ -154,7 +154,8 @@ struct NativeMathNoteEditor: NSViewRepresentable {
                     .padding(.horizontal, 5).padding(.vertical, 3)
                     .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 4)))
             } else if let expression = parent.parsedFormulas[run.expression] {
-                content = AnyView(MathFormulaDisplay(expression: expression, size: run.kind == .displayedFormula ? 22 : 18)
+                content = AnyView(MathFormulaDisplay(expression: expression, size: run.kind == .displayedFormula ? 22 : 18,
+                                                    inline: run.kind == .inlineFormula)
                     .padding(.horizontal, 3).padding(.vertical, 2))
             } else {
                 content = AnyView(Text(run.expression.isEmpty ? "□" : run.expression)

@@ -12,6 +12,7 @@
         A10000000000000000000006 = { isa = PBXBuildFile; productRef = A20000000000000000000006; };
         A10000000000000000000007 = { isa = PBXBuildFile; productRef = A20000000000000000000007; };
         A10000000000000000000008 = { isa = PBXBuildFile; productRef = A20000000000000000000008; };
+        A10000000000000000000009 = { isa = PBXBuildFile; productRef = A20000000000000000000009; };
 
         A20000000000000000000001 = { isa = XCSwiftPackageProductDependency; package = A30000000000000000000001; productName = AxiomMath; };
         A20000000000000000000002 = { isa = XCSwiftPackageProductDependency; package = A30000000000000000000001; productName = AxiomNumerics; };
@@ -21,7 +22,9 @@
         A20000000000000000000006 = { isa = XCSwiftPackageProductDependency; package = A30000000000000000000001; productName = AxiomAutomation; };
         A20000000000000000000007 = { isa = XCSwiftPackageProductDependency; package = A30000000000000000000001; productName = AxiomVersion; };
         A20000000000000000000008 = { isa = XCSwiftPackageProductDependency; package = A30000000000000000000001; productName = AxiomRecognition; };
+        A20000000000000000000009 = { isa = XCSwiftPackageProductDependency; package = A30000000000000000000002; productName = SwiftMath; };
         A30000000000000000000001 = { isa = XCLocalSwiftPackageReference; relativePath = .; };
+        A30000000000000000000002 = { isa = XCLocalSwiftPackageReference; relativePath = Vendor/SwiftMath; };
 
         A40000000000000000000001 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = Axiom.app; sourceTree = BUILT_PRODUCTS_DIR; };
         A40000000000000000000002 = { isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Generated.xcconfig; sourceTree = "<group>"; };
@@ -57,7 +60,7 @@
         A60000000000000000000002 = {
             isa = PBXFrameworksBuildPhase;
             buildActionMask = 2147483647;
-            files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000005, A10000000000000000000006, A10000000000000000000007, A10000000000000000000008);
+            files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000005, A10000000000000000000006, A10000000000000000000007, A10000000000000000000008, A10000000000000000000009);
             runOnlyForDeploymentPostprocessing = 0;
         };
         A60000000000000000000003 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
@@ -70,7 +73,7 @@
             dependencies = ();
             fileSystemSynchronizedGroups = (A50000000000000000000001);
             name = AxiomMac;
-            packageProductDependencies = (A20000000000000000000001, A20000000000000000000002, A20000000000000000000003, A20000000000000000000004, A20000000000000000000005, A20000000000000000000006, A20000000000000000000007, A20000000000000000000008);
+            packageProductDependencies = (A20000000000000000000001, A20000000000000000000002, A20000000000000000000003, A20000000000000000000004, A20000000000000000000005, A20000000000000000000006, A20000000000000000000007, A20000000000000000000008, A20000000000000000000009);
             productName = Axiom;
             productReference = A40000000000000000000001;
             productType = "com.apple.product-type.application";
@@ -90,7 +93,7 @@
             knownRegions = ("zh-Hans", en, Base);
             mainGroup = A50000000000000000000002;
             minimizedProjectReferenceProxies = 1;
-            packageReferences = (A30000000000000000000001);
+            packageReferences = (A30000000000000000000001, A30000000000000000000002);
             preferredProjectObjectVersion = 77;
             productRefGroup = A50000000000000000000004;
             projectDirPath = "";

@@ -17,6 +17,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -34,6 +39,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -90,7 +100,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -98,6 +108,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Existing precision regression cases passed, but actual CLI cancellation/predicate counterexample failed; fix required before acceptance."
         }
       ]
     },
@@ -858,9 +873,15 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        }
+      ]
     },
     {
       "id": "LIST-022",
@@ -1042,9 +1063,15 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        }
+      ]
     },
     {
       "id": "INFER-001",
@@ -1825,6 +1852,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
           "testSource": "Tests/AxiomAppTests/NativeCurveRibbonTests.swift",
           "scope": "Native SceneKit projection, camera movement, viewport resize and pixel fixture passed on official xcode-27 arm64 runner. Physical display/frame pacing remains unverified."
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -2332,6 +2364,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
           "testSource": "Tests/AxiomMathTests/LearningAlgebraTests.swift",
           "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -2349,6 +2386,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
           "testSource": "Tests/AxiomMathTests/LearningAlgebraTests.swift",
           "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -3101,6 +3143,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -3633,9 +3680,15 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        }
+      ]
     },
     {
       "id": "FILES-016",
@@ -3948,6 +4001,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
           "testSource": "script/test_interfaces.py",
           "scope": "Actual CLI subprocesses including regression, improper integration, exact arithmetic and disk revisions"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -3965,6 +4023,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomAutomationTests/AutomationTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -3994,6 +4057,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
           "testSource": "script/test_interfaces.py",
           "scope": "Actual MCP stdio initialize/tool calls/typed limit result/cancellation and ping"
+        },
+        {
+          "record": "Docs/Verification-2026-12-31.md",
+          "build": 41,
+          "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
         }
       ]
     },
@@ -4481,10 +4549,12 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 40,
+    "build": 41,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build 39 portable compilation failed before native tests; geometry seed dispatch corrected, new regression pending CI."
+    "validation": "624 XCTest and 49 Swift Testing cases passed locally; actual CLI/MCP and independent native ABI checks passed. Independent cancellation counterexample remains a release blocker; native CI pending.",
+    "latestVerifiedCommit": "b19d07e694f0f09d7d312a28446509ea024a1623",
+    "verificationRecord": "Docs/Verification-2026-12-31.md"
   }
 }

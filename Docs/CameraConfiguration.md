@@ -1,10 +1,11 @@
 # Persisted 3D camera contract
 
-**Internal integration status:** the document model, validation, shared transforms
-and structured operation adapter are implemented. Native gesture capture, applying
-stored state to the live 3D view, 3D object clicks and operation-registry wiring
-are still required before this capability is accepted. Existing native camera
-gestures are not yet claimed to write this model.
+**Internal integration status:** the document model, shared transforms,
+CLI/MCP registry and native scene consumer are implemented. Native capture reads
+`SCNView.pointOfView` and the actual controller target/up, preserving roll, FOV
+and projection. Focused portable and SceneKit tests accompany this integration;
+the recorded result below distinguishes executed checks from pending native and
+physical acceptance.
 
 `WorkspaceSettings.camera3D` is optional. Missing/null selects the existing
 default perspective camera; opening a file does not write a fabricated camera
@@ -59,7 +60,7 @@ a live window.
 
 `WorkspaceCameras.set(_:in:)` and `reset(in:)` produce validated documents with a
 new revision only when changed. `move(in:horizontalDegrees:verticalDegrees:rollDegrees:zoomFactor:translation:)`
-provides one shared transform for future native controls and Agent operations.
+provides one shared transform for native menu/keyboard controls and Agent operations.
 Angles are camera-control degrees independent of the document's mathematical
 angle mode. Translation is in normalized mathematical axes. Perspective zoom
 changes distance to the orbit focus; orthographic zoom changes scale. A movement
@@ -70,23 +71,37 @@ The `AutomationService.cameraOperation` adapter implements `camera.get`,
 optional `expectedRevision`. Set requires a complete `camera` object; move
 accepts the named motion fields above. Get returns a snapshot, mutations return
 the actual document. File writes use the ordinary document store and compare-and-swap
-revision checks. Registry/CLI/MCP exposure remains an integration task at this
-internal checkpoint.
+revision checks. The registry exposes these same operations to CLI and MCP.
 
-## Native integration requirements
+## Native integration
 
-Capture the actual `SCNView.pointOfView`, its orientation/position and camera
+`NativeSceneCamera` captures the actual `SCNView.pointOfView`, its orientation/position and camera
 optics, together with the actual controller target/reference up. SceneKit may
 create its own camera when default camera controls are enabled; reading only the
 original named camera node would not capture those gestures. Preserve roll and
 projection changes, including pinch FOV changes, rather than reconstructing a
 look-at pose from position alone.
 
-Gesture persistence must keep one undo transaction through motion and inertia,
-stop on external edits, and avoid replaying a stale camera callback over a newer
-document revision. Programmatic camera changes must not be mistaken for fresh
-human gestures. Object hits must retain the original `(blockID, componentPath)`
-identity and call the shared `WorkspacePlotInteractions.click` backend.
+`NativePlotSceneView` observes local pointer/trackpad events without consuming
+or replacing SceneKit's default controls. It samples the resulting active camera
+on display frames until input and controller inertia stop. `NativeCameraSession`
+records those samples through one native transient undo transaction and uses the
+actual revision returned by the autosave adapter. An outside document revision
+or rejected token stops the old interaction. Applying a stored/Agent/undo camera
+stops inertia and does not create a new gesture transaction.
+
+Camera-only revisions do not rerun mathematical mesh sampling. Changing bounds,
+variables, blocks or random state still invalidates the geometry. Scene nodes
+retain the original `(blockID, componentPath)` for hit testing; a click calls
+`WorkspacePlotInteractions.click` against the current document with a revision
+precondition. The native “图形动作” menu makes the same visible actions available
+to keyboard and VoiceOver users.
+
+Focused tests in `NativeCameraTests.swift` cover actual autosave revisions,
+one transaction over multiple samples, rejection after outside edits, the
+mathematical sampling key, active camera replacement, quaternion/projection
+roundtrip and nested object identity. The SceneKit tests require macOS and do
+not constitute physical trackpad, VoiceOver or frame-pacing acceptance.
 
 Primary API references:
 

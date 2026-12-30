@@ -21,6 +21,7 @@ private struct PlotSnapshot3D: Sendable {
     var curves: [RenderedSpaceCurve] = []
     var errors: [String] = []
     var space: PlotCoordinateSpace3D?
+    var geometryInput: WorkspaceDocument?
 }
 
 private struct RenderedSpaceCurve: Sendable {
@@ -33,24 +34,41 @@ private struct RenderedSpaceCurve: Sendable {
     var path: [Int] = []
 }
 
-private struct PlotCameraCommand {
-    enum Kind { case left, right, up, down, nearer, farther }
-    let id = UUID()
-    let kind: Kind
+private enum PlotCameraCommand { case left, right, up, down, nearer, farther }
+private struct Clickable3DMember: Identifiable {
+    let id: NativePlotMemberID
+    let title: String
 }
 
 struct Plot3DView: View {
     var workspace: WorkspaceDocument
+    var beginInteraction: (String) -> UUID
+    var updateInteraction: (UUID, WorkspaceDocument, UUID) -> WorkspaceDocument?
+    var endInteraction: (UUID) -> Void
+    var commitInteraction: (WorkspaceDocument, String, UUID) -> Bool
     @State private var snapshot = PlotSnapshot3D()
     @State private var isRendering = false
     @State private var wireframe = false
-    @State private var resetCamera = UUID()
-    @State private var cameraCommand: PlotCameraCommand?
     @State private var renderingDiagnostics: [String] = []
+    @State private var interactionError: String?
+    @State private var interactionWorker: Task<Void, Never>?
+
+    private var geometryInput: WorkspaceDocument { NativeCameraSession.geometryInput(workspace) }
+    private var clickableMembers: [Clickable3DMember] {
+        guard snapshot.geometryInput == geometryInput else { return [] }
+        var seen = Set<NativePlotMemberID>()
+        let entries = snapshot.meshes.map { ($0.block, $0.path) } + snapshot.curves.map { ($0.block, $0.path) }
+        return entries.compactMap { block, path in
+            let id = NativePlotMemberID(blockID: block.id, path: path)
+            guard block.interaction?.clickAction?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false,
+                  seen.insert(id).inserted else { return nil }
+            return Clickable3DMember(id: id, title: id.label(title: block.title.isEmpty ? block.source : block.title))
+        }
+    }
 
     private var displayedDiagnostics: [String] {
         var seen = Set<String>()
-        return (snapshot.errors + renderingDiagnostics).filter { seen.insert($0).inserted }
+        return (snapshot.errors + renderingDiagnostics + [interactionError].compactMap { $0 }).filter { seen.insert($0).inserted }
     }
 
     var body: some View {
@@ -60,25 +78,33 @@ struct Plot3DView: View {
                 Spacer()
                 if isRendering { ProgressView().controlSize(.small) }
                 Toggle("线框", systemImage: "cube.transparent", isOn: $wireframe).toggleStyle(.button).controlSize(.small)
+                if !clickableMembers.isEmpty {
+                    Menu("图形动作", systemImage: "cursorarrow.click") {
+                        ForEach(clickableMembers) { item in
+                            Button(item.title) { click(item.id, in: workspace) }
+                        }
+                    }.fixedSize()
+                }
                 Menu("相机", systemImage: "view.3d") {
-                    Button("左转") { cameraCommand = PlotCameraCommand(kind: .left) }
-                    Button("右转") { cameraCommand = PlotCameraCommand(kind: .right) }
-                    Button("向上旋转") { cameraCommand = PlotCameraCommand(kind: .up) }
-                    Button("向下旋转") { cameraCommand = PlotCameraCommand(kind: .down) }
+                    Button("左转") { moveCamera(.left) }
+                    Button("右转") { moveCamera(.right) }
+                    Button("向上旋转") { moveCamera(.up) }
+                    Button("向下旋转") { moveCamera(.down) }
                     Divider()
-                    Button("拉近") { cameraCommand = PlotCameraCommand(kind: .nearer) }
-                    Button("拉远") { cameraCommand = PlotCameraCommand(kind: .farther) }
+                    Button("拉近") { moveCamera(.nearer) }
+                    Button("拉远") { moveCamera(.farther) }
                 }.fixedSize()
-                Button("重置相机", systemImage: "scope") { resetCamera = UUID() }.labelStyle(.iconOnly)
+                Button("重置相机", systemImage: "scope", action: resetCamera).labelStyle(.iconOnly)
             }.padding(10)
             Divider()
-            NativeSurfaceView(snapshot: snapshot, wireframe: wireframe, resetCamera: resetCamera, cameraCommand: cameraCommand,
-                              onRibbonDiagnostics: { renderingDiagnostics = $0 })
+            NativeSurfaceView(snapshot: snapshot, wireframe: wireframe, workspace: workspace,
+                beginInteraction: beginInteraction, updateInteraction: updateInteraction, endInteraction: endInteraction,
+                onRibbonDiagnostics: { renderingDiagnostics = $0 }, onCameraError: { interactionError = $0 }, onClick: click)
                 .focusable()
-                .onKeyPress(.leftArrow) { cameraCommand = PlotCameraCommand(kind: .left); return .handled }
-                .onKeyPress(.rightArrow) { cameraCommand = PlotCameraCommand(kind: .right); return .handled }
-                .onKeyPress(.upArrow) { cameraCommand = PlotCameraCommand(kind: .up); return .handled }
-                .onKeyPress(.downArrow) { cameraCommand = PlotCameraCommand(kind: .down); return .handled }
+                .onKeyPress(.leftArrow) { moveCamera(.left); return .handled }
+                .onKeyPress(.rightArrow) { moveCamera(.right); return .handled }
+                .onKeyPress(.upArrow) { moveCamera(.up); return .handled }
+                .onKeyPress(.downArrow) { moveCamera(.down); return .handled }
                 .accessibilityLabel("三维数学图像")
                 .accessibilityValue("\(snapshot.meshes.count) 个曲面，\(snapshot.curves.count) 条空间曲线，\(snapshot.meshes.reduce(0) { $0 + $1.mesh.triangles.count }) 个三角面")
                 .accessibilityHint("方向键旋转，或使用相机菜单中的旋转与缩放命令。图形数据可通过 Agent 接口读取。")
@@ -94,7 +120,49 @@ struct Plot3DView: View {
                     }
                 }
         }
-        .task(id: workspace.revision) { await render() }
+        .task(id: geometryInput) { await render() }
+        .onDisappear { interactionWorker?.cancel() }
+    }
+
+    private func moveCamera(_ command: PlotCameraCommand) {
+        do {
+            let changed: WorkspaceDocument
+            switch command {
+            case .left: changed = try WorkspaceCameras.move(in: workspace, horizontalDegrees: -15)
+            case .right: changed = try WorkspaceCameras.move(in: workspace, horizontalDegrees: 15)
+            case .up: changed = try WorkspaceCameras.move(in: workspace, verticalDegrees: 15)
+            case .down: changed = try WorkspaceCameras.move(in: workspace, verticalDegrees: -15)
+            case .nearer: changed = try WorkspaceCameras.move(in: workspace, zoomFactor: 1 / 1.25)
+            case .farther: changed = try WorkspaceCameras.move(in: workspace, zoomFactor: 1.25)
+            }
+            interactionError = commitInteraction(changed, "移动三维相机", workspace.revision) ? nil : "文档已改变，请重新操作。"
+        } catch { interactionError = error.localizedDescription }
+    }
+
+    private func resetCamera() {
+        do {
+            let changed = try WorkspaceCameras.reset(in: workspace)
+            interactionError = commitInteraction(changed, "重置三维相机", workspace.revision) ? nil : "文档已改变，请重新操作。"
+        } catch { interactionError = error.localizedDescription }
+    }
+
+    private func click(_ member: NativePlotMemberID, in original: WorkspaceDocument) {
+        guard snapshot.geometryInput == NativeCameraSession.geometryInput(original),
+              let block = original.blocks.first(where: { $0.id == member.blockID }),
+              block.interaction?.clickAction?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false else { return }
+        interactionWorker?.cancel()
+        interactionWorker = Task {
+            let worker = Task.detached(priority: .userInitiated) {
+                Result { try WorkspacePlotInteractions.click(blockID: member.blockID, path: member.path, in: original) }
+            }
+            let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+            guard !Task.isCancelled else { return }
+            switch result {
+            case .success(let changed):
+                interactionError = commitInteraction(changed, "点击三维图形动作", original.revision) ? nil : "文档已改变，请重新点击。"
+            case .failure(let error): interactionError = error.localizedDescription
+            }
+        }
     }
 
     private func render() async {
@@ -102,6 +170,7 @@ struct Plot3DView: View {
         let document = workspace
         let worker = Task.detached(priority: .userInitiated) {
             var result = PlotSnapshot3D()
+            result.geometryInput = NativeCameraSession.geometryInput(document)
             let settings = document.settings
             let bounds = PlotBounds3D(xMin: settings.xMin, xMax: settings.xMax,
                                        yMin: settings.yMin, yMax: settings.yMax,
@@ -195,11 +264,18 @@ struct Plot3DView: View {
 private struct NativeSurfaceView: NSViewRepresentable {
     var snapshot: PlotSnapshot3D
     var wireframe: Bool
-    var resetCamera: UUID
-    var cameraCommand: PlotCameraCommand?
+    var workspace: WorkspaceDocument
+    var beginInteraction: (String) -> UUID
+    var updateInteraction: (UUID, WorkspaceDocument, UUID) -> WorkspaceDocument?
+    var endInteraction: (UUID) -> Void
     var onRibbonDiagnostics: ([String]) -> Void
+    var onCameraError: (String) -> Void
+    var onClick: (NativePlotMemberID, WorkspaceDocument) -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator() }
+    func makeCoordinator() -> Coordinator {
+        Coordinator(session: NativeCameraSession(document: workspace, begin: beginInteraction,
+            update: updateInteraction, end: endInteraction))
+    }
 
     func makeNSView(context: Context) -> NativePlotSceneView {
         let view = NativePlotSceneView(frame: .zero, options: [SCNView.Option.preferredRenderingAPI.rawValue: SCNRenderingAPI.metal.rawValue])
@@ -210,11 +286,25 @@ private struct NativeSurfaceView: NSViewRepresentable {
         view.backgroundColor = .textBackgroundColor
         view.preferredFramesPerSecond = 120
         view.rendersContinuously = false
+        view.defaultCameraController.inertiaEnabled = true
         return view
     }
 
     func updateNSView(_ view: NativePlotSceneView, context: Context) {
         view.onRibbonDiagnostics = onRibbonDiagnostics
+        let coordinator = context.coordinator
+        coordinator.session.begin = beginInteraction
+        coordinator.session.update = updateInteraction
+        coordinator.session.end = endInteraction
+        let externalChange = coordinator.session.receive(workspace)
+        view.onCameraInteractionBegan = { coordinator.session.start() }
+        view.onCameraSample = { camera in
+            do { return try coordinator.session.record(camera) }
+            catch { onCameraError(error.localizedDescription); return false }
+        }
+        view.onCameraInteractionEnded = { coordinator.session.finish() }
+        view.onCameraError = onCameraError
+        view.onObjectClick = { member in onClick(member, coordinator.session.document) }
         guard let scene = view.scene else { return }
         if context.coordinator.snapshot != snapshot.id || context.coordinator.wireframe != wireframe {
             scene.rootNode.childNodes.filter { $0.name == "surface" || $0.name == "axes" }.forEach { $0.removeFromParentNode() }
@@ -242,6 +332,7 @@ private struct NativeSurfaceView: NSViewRepresentable {
                     geometry.materials = [material]
                     let node = SCNNode(geometry: geometry)
                     node.name = "surface"
+                    NativeSceneHitIdentity.attach(.init(blockID: item.block.id, path: item.path), to: node)
                     scene.rootNode.addChildNode(node)
                 }
                 guard !item.mesh.vertices.isEmpty, !item.mesh.triangles.isEmpty else { continue }
@@ -250,45 +341,36 @@ private struct NativeSurfaceView: NSViewRepresentable {
                 let geometry = NativeMeshGeometry.make(item.mesh, colors: colors, opacityScale: opacityScale, wireframe: wireframe)
                 let node = SCNNode(geometry: geometry)
                 node.name = "surface"
+                NativeSceneHitIdentity.attach(.init(blockID: item.block.id, path: item.path), to: node)
                 scene.rootNode.addChildNode(node)
             }
             addAxes(to: scene)
             context.coordinator.snapshot = snapshot.id
             context.coordinator.wireframe = wireframe
         }
-        if view.pointOfView == nil || context.coordinator.reset != resetCamera {
-            reset(view, scene: scene)
-            context.coordinator.reset = resetCamera
-        }
-        if let cameraCommand, context.coordinator.command != cameraCommand.id {
-            moveCamera(cameraCommand.kind, in: view)
-            context.coordinator.command = cameraCommand.id
+        if !coordinator.cameraApplied || externalChange {
+            view.cancelCameraMotion()
+            do {
+                try NativeSceneCamera.apply(WorkspaceCameras.get(in: workspace).camera, to: view)
+                coordinator.cameraApplied = true
+            } catch {
+                Task { @MainActor in onCameraError(error.localizedDescription) }
+            }
         }
         view.refreshCurveGeometry()
         view.setNeedsDisplay(view.bounds)
     }
 
     static func dismantleNSView(_ view: NativePlotSceneView, coordinator: Coordinator) {
+        view.stopCameraObservation()
         view.stopCurveUpdates()
+        coordinator.session.finish()
         view.onRibbonDiagnostics = nil
-    }
-
-    private func reset(_ view: SCNView, scene: SCNScene) {
-        scene.rootNode.childNodes.filter { $0.name == "camera" }.forEach { $0.removeFromParentNode() }
-        let center = SCNVector3Zero
-        let camera = SCNCamera()
-        camera.fieldOfView = 48
-        camera.zNear = 0.001
-        camera.zFar = 1000
-        let node = SCNNode()
-        node.name = "camera"
-        node.camera = camera
-        node.position = SCNVector3(1.1, 0.9, 1.1)
-        node.look(at: center)
-        scene.rootNode.addChildNode(node)
-        view.pointOfView = node
-        view.defaultCameraController.target = center
-        view.defaultCameraController.inertiaEnabled = true
+        view.onCameraInteractionBegan = nil
+        view.onCameraSample = nil
+        view.onCameraInteractionEnded = nil
+        view.onCameraError = nil
+        view.onObjectClick = nil
     }
 
     private func addAxes(to scene: SCNScene) {
@@ -317,31 +399,12 @@ private struct NativeSurfaceView: NSViewRepresentable {
         }
     }
 
-    private func moveCamera(_ command: PlotCameraCommand.Kind, in view: SCNView) {
-        guard let camera = view.pointOfView else { return }
-        let target = view.defaultCameraController.target
-        let x = Double(camera.position.x - target.x), y = Double(camera.position.y - target.y), z = Double(camera.position.z - target.z)
-        var radius = max(0.001, hypot(hypot(x, y), z))
-        var azimuth = atan2(z, x), elevation = asin(max(-1, min(1, y / radius)))
-        switch command {
-        case .left: azimuth -= .pi / 12
-        case .right: azimuth += .pi / 12
-        case .up: elevation = min(.pi * 0.49, elevation + .pi / 12)
-        case .down: elevation = max(-.pi * 0.49, elevation - .pi / 12)
-        case .nearer: radius = max(0.01, radius / 1.25)
-        case .farther: radius = min(500, radius * 1.25)
-        }
-        camera.position = SCNVector3(Double(target.x) + radius * cos(elevation) * cos(azimuth),
-                                     Double(target.y) + radius * sin(elevation),
-                                     Double(target.z) + radius * cos(elevation) * sin(azimuth))
-        camera.look(at: target)
-    }
-
     final class Coordinator {
+        let session: NativeCameraSession
         var snapshot: UUID?
-        var reset: UUID?
         var wireframe = false
-        var command: UUID?
+        var cameraApplied = false
+        init(session: NativeCameraSession) { self.session = session }
     }
 }
 #endif

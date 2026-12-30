@@ -11,10 +11,12 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
         with:
           fetch-depth: 0
       - run: python3 script/check_repository.py
+      - run: python3 script/build_native_math.py --check
+      - run: python3 script/test_native_math.py
       - run: swift test --parallel
       - run: python3 script/test_interfaces.py
       - run: ./script/make_distribution.sh

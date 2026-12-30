@@ -12,6 +12,13 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
 - Added focused mathematical and interoperability test sources. Actual test and
   physical acceptance outcomes belong to the evidence records, not this draft.
 
+- Integrated fixed native GMP/MPFR/SymEngine arithmetic and native SwiftMath
+  formula display; retained Axiom domains, editor semantics and shared adapters.
+- Connected persisted 3D camera gestures, typed graph actions and an explicit
+  coordinate-variable definition control. Added durable continuation/evidence.
+- Native/physical acceptance and a discovered high-precision cancellation defect
+  still block this unreleased target; see the current development record.
+
 This is a development record. Full requirement coverage and Mac acceptance remain
 mandatory for this same first Beta. Later Beta notes compare with the previous
 Beta, and Stable notes with the previous Stable.

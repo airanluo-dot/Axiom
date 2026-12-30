@@ -14,7 +14,8 @@ public struct HighPrecisionResult: Codable, Sendable, Equatable {
 }
 
 extension MathEngine {
-    /// Adaptive decimal fixed-point arithmetic. Intermediate magnitudes and
+    /// Adaptive GMP decimal fixed-point arithmetic with MPFR elementary functions.
+    /// Intermediate magnitudes and
     /// small exact inputs increase the working precision; a second computation
     /// must agree at every requested decimal place. This is a numerical
     /// stability check, not a certified interval error bound.
@@ -55,7 +56,7 @@ extension MathEngine {
             }
             let decimal = try Rational(raw, evaluator.arithmetic.scale).decimalString(places: digits)
             if previousDecimal == decimal {
-                return HighPrecisionResult(decimal: decimal, digits: digits, workingDigits: workingDigits, method: "adaptive arbitrary-integer fixed-point elementary functions", notes: ["All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."] + evaluator.notes.sorted())
+                return HighPrecisionResult(decimal: decimal, digits: digits, workingDigits: workingDigits, method: "adaptive GMP fixed-point arithmetic with MPFR elementary functions", notes: ["All requested decimal places agreed after recomputation at a higher working precision. This numerical stability check is not a certified error bound."] + evaluator.notes.sorted())
             }
             previousDecimal = decimal
             workingDigits += max(32, workingDigits / 4)
@@ -111,8 +112,7 @@ private final class DecimalArithmetic {
     func divideInteger(_ a: BigInteger, _ b: Int64) throws -> BigInteger { try quotient(a, BigInteger(b)) }
     func squareRoot(_ a: BigInteger) throws -> BigInteger {
         guard !a.isNegative else { throw MathError.domain("High-precision real square root requires a nonnegative argument") }
-        let result = try (a * scale).squareRoot()
-        return try observe(result.root + (result.remainder * BigInteger(4) >= result.root * BigInteger(4) + .one ? .one : .zero))
+        return try observe(NativeDecimalElementary.evaluate("sqrt", input: a, places: digits))
     }
     func power(_ base: BigInteger, _ exponent: Int) throws -> BigInteger {
         guard (-100_000...100_000).contains(exponent) else { throw MathError.resourceLimit("High-precision integer exponent is too large") }
@@ -128,76 +128,27 @@ private final class DecimalArithmetic {
     }
     func exponential(_ a: BigInteger) throws -> BigInteger {
         guard a.magnitude <= integer(10_000) else { throw MathError.resourceLimit("High-precision exponential requires |x| <= 10000") }
+        // Computing the positive magnitude first preserves adaptive precision
+        // detection for exp(-1000), whose tiny result initially rounds to zero.
         if a.isNegative { return try divide(one, exponential(-a)) }
-        var reduced = a, squarings = 0
-        let threshold = try divideInteger(one, 8)
-        while reduced > threshold { reduced = try divideInteger(reduced, 2); squarings += 1 }
-        var term = one, sum = one
-        for n in 1...(digits * 4 + 128) {
-            term = try divideInteger(multiply(term, reduced), Int64(n)); sum = sum + term
-            if term.magnitude <= .one {
-                for _ in 0..<squarings { sum = try multiply(sum, sum) }
-                return sum
-            }
-        }
-        throw MathError.nonConvergence("High-precision exponential series did not converge")
+        return try observe(NativeDecimalElementary.evaluate("exp", input: a, places: digits))
     }
     func logarithm(_ a: BigInteger) throws -> BigInteger {
         guard a > .zero else { throw MathError.domain("High-precision real logarithm requires x > 0") }
-        var reduced = a, roots = 0
-        let lower = try divideInteger(one * BigInteger(4), 5), upper = try divideInteger(one * BigInteger(5), 4)
-        while reduced < lower || reduced > upper {
-            reduced = try squareRoot(reduced); roots += 1
-            guard roots <= 32 else { throw MathError.nonConvergence("Logarithm argument reduction did not converge") }
-        }
-        let z = try divide(reduced - one, reduced + one), square = try multiply(z, z)
-        var power = z, sum = z
-        for n in 1...(digits * 3 + 128) {
-            power = try multiply(power, square)
-            let term = try divideInteger(power, Int64(2 * n + 1)); sum = sum + term
-            if term.magnitude <= .one { return sum * (try BigInteger(2).power(roots + 1)) }
-        }
-        throw MathError.nonConvergence("High-precision logarithm series did not converge")
-    }
-    func arctangentSeries(_ a: BigInteger) throws -> BigInteger {
-        let square = try multiply(a, a)
-        var power = a, sum = a
-        for n in 1...(digits * 4 + 128) {
-            power = try multiply(power, square)
-            let term = try divideInteger(power, Int64(2 * n + 1))
-            sum = n % 2 == 1 ? sum - term : sum + term
-            if term.magnitude <= .one { return sum }
-        }
-        throw MathError.nonConvergence("High-precision arctangent series did not converge")
+        return try observe(NativeDecimalElementary.evaluate("log", input: a, places: digits))
     }
     func pi() throws -> BigInteger {
-        let a = try arctangentSeries(divideInteger(one, 5)), b = try arctangentSeries(divideInteger(one, 239))
-        return a * BigInteger(16) - b * BigInteger(4)
+        try NativeDecimalElementary.evaluate("pi", input: .zero, places: digits)
     }
     func arctangent(_ a: BigInteger, pi: BigInteger) throws -> BigInteger {
-        if a.isNegative { return try -arctangent(-a, pi: pi) }
-        if a > one { return try divideInteger(pi, 2) - arctangent(divide(one, a), pi: pi) }
-        var reduced = a, doublings = 0
-        while reduced > (try divideInteger(one, 4)) {
-            reduced = try divide(reduced, one + squareRoot(one + multiply(reduced, reduced))); doublings += 1
-        }
-        return try arctangentSeries(reduced) * BigInteger(2).power(doublings)
+        try observe(NativeDecimalElementary.evaluate("atan", input: a, places: digits))
     }
     func sineCosine(_ a: BigInteger, pi: BigInteger) throws -> (sin: BigInteger, cos: BigInteger) {
         guard a.magnitude <= integer(1_000_000) else { throw MathError.resourceLimit("High-precision trigonometry requires |radians| <= 1000000") }
-        let fullTurn = pi * BigInteger(2)
-        var x = try a.quotientAndRemainder(dividingBy: fullTurn).remainder
-        if x > pi { x = x - fullTurn }; if x < -pi { x = x + fullTurn }
-        let square = try multiply(x, x)
-        var sinTerm = x, sinSum = x, cosTerm = one, cosSum = one
-        for n in 1...(digits * 4 + 128) {
-            sinTerm = try -divideInteger(multiply(sinTerm, square), Int64((2 * n) * (2 * n + 1)))
-            cosTerm = try -divideInteger(multiply(cosTerm, square), Int64((2 * n - 1) * (2 * n)))
-            sinSum = sinSum + sinTerm; cosSum = cosSum + cosTerm
-            if sinTerm.magnitude <= .one && cosTerm.magnitude <= .one { return (sinSum, cosSum) }
-        }
-        throw MathError.nonConvergence("High-precision trigonometric series did not converge")
+        return try (NativeDecimalElementary.evaluate("sin", input: a, places: digits),
+                    NativeDecimalElementary.evaluate("cos", input: a, places: digits))
     }
+
 }
 
 private final class DecimalEvaluator {

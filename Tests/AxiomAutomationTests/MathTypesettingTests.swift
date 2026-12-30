@@ -19,6 +19,34 @@ private struct TypesettingFunction: MathFunctionModule {
 }
 
 final class MathTypesettingTests: XCTestCase {
+    func testLatexPowerBasesKeepVisibleMathematicalGrouping() throws {
+        let parser = MathParser()
+        let engine = MathEngine()
+        for source in ["(-2)^2", "(-2/3)^2", "(2^3)^2", "2^(3^2)", "(-x)^2", "(x^y)^z"] {
+            let expression = try parser.parse(source)
+            let latex = MathMarkup.latex(expression)
+            XCTAssertEqual(try parser.parse(latex), expression, "LaTeX changes \(source): \(latex)")
+            XCTAssertEqual(try engine.evaluateReal(latex, variables: ["x": 2, "y": 3, "z": 2]),
+                           try engine.evaluateReal(source, variables: ["x": 2, "y": 3, "z": 2]))
+        }
+        let exactNegativeBase = MathExpression.binary("^", .number(Rational(-2)), .number(Rational(2)))
+        XCTAssertEqual(MathMarkup.latex(exactNegativeBase), #"\left(-2\right)^{2}"#)
+        XCTAssertEqual(try engine.evaluateReal(MathMarkup.latex(exactNegativeBase)), 4)
+        let nested = MathMarkup.latex(try parser.parse("(x^y)^z"))
+        XCTAssertTrue(nested.hasPrefix(#"\left("#), "Nested powers need visible parentheses, not only TeX braces")
+    }
+
+    func testLatexIndexedRootsRetainRadicandAndIndex() throws {
+        let parser = MathParser()
+        for source in ["root(8,3)", "root(-8,3)", "root(1/16,4)", "root(x+1,n)"] {
+            let expression = try parser.parse(source)
+            let latex = MathMarkup.latex(expression)
+            XCTAssertTrue(latex.hasPrefix(#"\sqrt["#))
+            XCTAssertEqual(try parser.parse(latex), expression)
+        }
+        XCTAssertEqual(try MathEngine().evaluateReal(MathMarkup.latex(try parser.parse("nthroot(32,5)"))), 2)
+    }
+
     func testFormulaPreparationUsesDocumentAndModuleFunctionSignatures() throws {
         let document = WorkspaceDocument(blocks: [MathBlock(source: "f(t)=t^2")])
         let context = MathTypesettingContext(document: document, mathModules: [TypesettingFunction()])

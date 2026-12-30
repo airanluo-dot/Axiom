@@ -74,7 +74,14 @@ public struct AutomationService: Sendable {
             return try JSONDecoder().decode(JSONValue.self, from: DocumentSchemas.data(for: name))
         case "capabilities":
             let importerDetails: [JSONValue] = importers.values.sorted { $0.identifier < $1.identifier }.map { .object(["identifier": .string($0.identifier), "extensions": .array($0.supportedExtensions.sorted().map(JSONValue.string))]) }
-            return .object(["version": .string(ReleaseVersion.current.semver), "documentSchema": .number(1), "offline": .bool(true), "tools": try .from(toolDescriptors), "importers": .array(importerDetails), "mathFunctions": try .from(engine([:]).functionNames.sorted()), "arithmetic": .string("arbitrary-size exact rationals and typed rational matrices; IEEE 754 binary64 numerical algorithms; optional 1...256-place decimal elementary functions")])
+            return .object([
+                "version": .string(ReleaseVersion.current.semver),
+                "documentSchema": .number(1), "offline": .bool(true),
+                "tools": try .from(toolDescriptors), "importers": .array(importerDetails),
+                "mathFunctions": try .from(engine([:]).functionNames.sorted()),
+                "nativeMath": try .from(NativeMathBackendInfo.current),
+                "arithmetic": .string("GMP arbitrary-size exact rationals and typed rational matrices; MPFR elementary functions under the existing adaptive 1...256-place decimal context; SymEngine exact rational polynomial powers; IEEE 754 binary64 numerical algorithms")
+            ])
         case "evaluate":
             let engine = try engine(a); let source = try a.string("expression")
             if a["digits"] != nil {

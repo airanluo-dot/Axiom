@@ -1,0 +1,253 @@
+{
+  "name": "SwiftMath",
+  "version": "1.8.1",
+  "repository": "https://github.com/mgriebling/SwiftMath",
+  "revision": "404bdc709e43d0940e27969db0d98adc6ff39c4b",
+  "source_license": "MIT",
+  "font": {
+    "name": "Latin Modern Math",
+    "version": "1.959",
+    "license": "GUST Font License / LPPL 1.3c or later"
+  },
+  "changes": [
+    "macOS-only package adapter; original Package.swift retained",
+    "only unmodified Latin Modern Math font and metric resources retained",
+    "license copies, font manifest, source checksum manifest and Axiom provenance documentation added"
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "75c39d3db0d038a4966dfb86e4703748ee56434e188959e4423cfc91a54a93af",
+      "upstream_path": "LICENSE",
+      "upstream_git_blob": "dddb1a7a2828a05448ec1deebdf88889d97dc81f"
+    },
+    {
+      "path": "Package.swift",
+      "sha256": "d64b23de90ac26d187f41c32cf9cfa3570b4ded919f1a6c7be465ef1c5ca7db2",
+      "upstream_path": null,
+      "upstream_git_blob": null
+    },
+    {
+      "path": "README.axiom.md",
+      "sha256": "5a7139f01a5e08db24b29e140cf28c760d3202b13f2ce5b2aca20ae9038a6435",
+      "upstream_path": null,
+      "upstream_git_blob": null
+    },
+    {
+      "path": "Sources/SwiftMath/MathBundle/MTFontMathTableV2.swift",
+      "sha256": "5dc8e35f523f7f3db8eb10b3e4f7b423ed5437c0124781bd636da06be86ad961",
+      "upstream_path": "Sources/SwiftMath/MathBundle/MTFontMathTableV2.swift",
+      "upstream_git_blob": "23f418a2a54b0709ab6924c177ed7c5832d8f190"
+    },
+    {
+      "path": "Sources/SwiftMath/MathBundle/MTFontV2.swift",
+      "sha256": "33e5c48c7fb8778b5f35638e475e7fc2d53d3baa94d18bf1ca7ce5fac1c7526f",
+      "upstream_path": "Sources/SwiftMath/MathBundle/MTFontV2.swift",
+      "upstream_git_blob": "c5c16a7a02eb45f2d85930ab106eca86b6be085d"
+    },
+    {
+      "path": "Sources/SwiftMath/MathBundle/MathFont.swift",
+      "sha256": "7d900233043780f2632bda2affb6c9ab4d7e4d054dad3ea98cdf29f7e5591139",
+      "upstream_path": "Sources/SwiftMath/MathBundle/MathFont.swift",
+      "upstream_git_blob": "89e264bb4b73bfcb2ddcc35b86cfe2a728637f05"
+    },
+    {
+      "path": "Sources/SwiftMath/MathBundle/MathImage.swift",
+      "sha256": "38a0123c82609cebcda975f492481b79d702a681e728f90c47887c07dfff87bb",
+      "upstream_path": "Sources/SwiftMath/MathBundle/MathImage.swift",
+      "upstream_git_blob": "aaef1b6722d5b1caf41efbd87c90c410e2fc4ec3"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTBezierPath.swift",
+      "sha256": "8ccbf0b1910188839646fe5488af050c44b096a56a72f1d2e5b4f1b121a8cede",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTBezierPath.swift",
+      "upstream_git_blob": "fb5e082a89a29fff733bdfaf180638116b979455"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTColor.swift",
+      "sha256": "9cbf9fb738b8c78f446e0cbc4da96bf16bd8ab8a6f43ef39e3704a1fdd6d881a",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTColor.swift",
+      "upstream_git_blob": "88f8a0d24a24cb3cd227a9e7435fa81ede056d27"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTConfig.swift",
+      "sha256": "d0b7404be4e3915140938e48029ca6cee69a5beed8127b6373d77b68bc288551",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTConfig.swift",
+      "upstream_git_blob": "cd81a391ab84f8b2e50c1e71d9377dffbe0f3e13"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTFont.swift",
+      "sha256": "1cf11cbc734bbf8c8203bc0c275f54d86600b41548efe733373847122f3f4062",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTFont.swift",
+      "upstream_git_blob": "24a2d2a40830d06c7f848029d1b0fa7835ce80bd"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTFontManager.swift",
+      "sha256": "9f9ebeb62440c05bdbadebfa4c85aa441471f7b032767ce0451ab1abe9c4a59d",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTFontManager.swift",
+      "upstream_git_blob": "32b7f3627b36822e5fc6f27fe02f9223a5b65bb4"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTFontMathTable.swift",
+      "sha256": "28665bed8216484458faef2ae286fe8d498ca84d9846df0cea14760220e2ace5",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTFontMathTable.swift",
+      "upstream_git_blob": "35e252b1ad92f00df968389c678e56c1ec5bf7dd"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTLabel.swift",
+      "sha256": "d511df915e7e63c2ad5caaab8e635c3c822889b7e51aad264f00895a4f228944",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTLabel.swift",
+      "upstream_git_blob": "8964a9027be65503ce38867c8f25fecfacc97565"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTMathAtomFactory.swift",
+      "sha256": "d89e553bc19877322b3aa8696fa7da3c08fcc98d38dcea1e3de70528572d63af",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTMathAtomFactory.swift",
+      "upstream_git_blob": "e44b46090f42a9ef455c0950e859f7a2ad24f5c3"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTMathImage.swift",
+      "sha256": "4a2bd8a71fd8a5551dc4b18630177572e0c907666342da6e9f3a1c1449463c43",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTMathImage.swift",
+      "upstream_git_blob": "b5e7d381018ac4738fcd9d5110ddec8e22f9e07a"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTMathList.swift",
+      "sha256": "57981a7773fce8a02550b8f4f30e4c1662547595f4f7deb6eec656961d69892c",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTMathList.swift",
+      "upstream_git_blob": "d4f0e4cd4589244a3a990bd23c6073f7bb63f3a2"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTMathListBuilder.swift",
+      "sha256": "ebedbeb86f87de73a7a4dbe5742db1479b9f783dec74f87354387d28f4388674",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTMathListBuilder.swift",
+      "upstream_git_blob": "ef4b8ee99abf10cfaa6f67117b47b20023d565fb"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTMathListDisplay.swift",
+      "sha256": "e7d7ecb2a58ae862af77ef2d18a9e4f461165791abaaf87ac97de1d3d64e926f",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTMathListDisplay.swift",
+      "upstream_git_blob": "0792863e65c2a43206c134e1904449f1aa9cc6ce"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTMathListIndex.swift",
+      "sha256": "55d86672a90188f093f9bdf861ed537c9af0968f113f144270dc2ac128b6a090",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTMathListIndex.swift",
+      "upstream_git_blob": "34bd6bfbb069f7fe1f3eb6887c92e87679d2db9c"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTMathUILabel.swift",
+      "sha256": "6c88b426f12542a48a439a7e199041b32cec53f3f3eeaf339a1e53c5de0fd8bc",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTMathUILabel.swift",
+      "upstream_git_blob": "b19aabba3382330872deaa4d7697c9f730e915e3"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTTypesetter+Tokenization.swift",
+      "sha256": "d6049c9f4a1ffe9f7b3787194af0de3a99db7fe902324fb55185f78011a8e517",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTTypesetter+Tokenization.swift",
+      "upstream_git_blob": "d0567197ea5fa057d2795a90d6288333ef9b86de"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTTypesetter.swift",
+      "sha256": "73620407a8383abef68271b19af2facb6a5c1abcdd39df8216f4d5a486f13b21",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTTypesetter.swift",
+      "upstream_git_blob": "a0bc261a6e474dd4cde472abda161769bfd67617"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/MTUnicode.swift",
+      "sha256": "4597da78858a1a1ae11a7fe9cfed458783cce2edc352e52d1a61e6e41079b982",
+      "upstream_path": "Sources/SwiftMath/MathRender/MTUnicode.swift",
+      "upstream_git_blob": "a1fc48d41ceb7fbc89181ca526b379cc95f2ea45"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/RWLock.swift",
+      "sha256": "532472ba388947794d9da40849ed7d6c958b44238b57aea70d0d4dc399c9087f",
+      "upstream_path": "Sources/SwiftMath/MathRender/RWLock.swift",
+      "upstream_git_blob": "ccca3976e0ca5be4e17705efe0a4530ce3587911"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/Tokenization/MTAtomTokenizer.swift",
+      "sha256": "41870c24699b06902aacabdff46ac5337b7c83fa4fd40f974c41ad4a6e11a5ac",
+      "upstream_path": "Sources/SwiftMath/MathRender/Tokenization/MTAtomTokenizer.swift",
+      "upstream_git_blob": "454f67230cf30ae8589048049e0b0845999fe3ee"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/Tokenization/MTBreakableElement.swift",
+      "sha256": "41bc6d1feb3cb328c7677c951be6689a29bdbfb4c15ab15043ccfe71512d3995",
+      "upstream_path": "Sources/SwiftMath/MathRender/Tokenization/MTBreakableElement.swift",
+      "upstream_git_blob": "34e9a6e241a25606a9b49fb64267b41fd45e82ee"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/Tokenization/MTDisplayGenerator.swift",
+      "sha256": "d80613092f63af35737687f8c309389afe8787c70530d6e337a62ae32cd0aeaf",
+      "upstream_path": "Sources/SwiftMath/MathRender/Tokenization/MTDisplayGenerator.swift",
+      "upstream_git_blob": "5a48a993d8e87413b4153f5a263ecf1e981c168b"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/Tokenization/MTDisplayPreRenderer.swift",
+      "sha256": "12cb94b9f01308969b4d58b6cd087da3315c605e1be37505252384cec5c3fffc",
+      "upstream_path": "Sources/SwiftMath/MathRender/Tokenization/MTDisplayPreRenderer.swift",
+      "upstream_git_blob": "26eb3f928940db26d149f1f53ca78425556e7e8e"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/Tokenization/MTElementWidthCalculator.swift",
+      "sha256": "d273067ec520c07733e0f8a4a87c8280eac638ae2d38bd2da529c31e030cd7bb",
+      "upstream_path": "Sources/SwiftMath/MathRender/Tokenization/MTElementWidthCalculator.swift",
+      "upstream_git_blob": "e2ade211b1f6e05c9be0221887e770a9ef8b3e90"
+    },
+    {
+      "path": "Sources/SwiftMath/MathRender/Tokenization/MTLineFitter.swift",
+      "sha256": "e7f342f3c585cceaf86e2b4651d10e4eafb7ae861edd53e55993cb624a285bd3",
+      "upstream_path": "Sources/SwiftMath/MathRender/Tokenization/MTLineFitter.swift",
+      "upstream_git_blob": "d440a9f5333e90dfa939d4b0d08a1aadb0e3a94b"
+    },
+    {
+      "path": "Sources/SwiftMath/mathFonts.bundle/GUST-FONT-LICENSE.txt",
+      "sha256": "2bd69affc3da00715116f713f57eab9707e96daf3562ad0215987b15b9c16f73",
+      "upstream_path": "Sources/SwiftMath/mathFonts.bundle/GUST-FONT-LICENSE.txt",
+      "upstream_git_blob": "60b55002ee60701a43c2523112770b400a2f0c55"
+    },
+    {
+      "path": "Sources/SwiftMath/mathFonts.bundle/LICENSE",
+      "sha256": "431b2cb82b8a55977323598231f1baa44f32accac1231b4781a9a393d0bc29ed",
+      "upstream_path": "Sources/SwiftMath/mathFonts.bundle/LICENSE",
+      "upstream_git_blob": "80752fdabe1b0d99f592b1950d9c856ca5e17415"
+    },
+    {
+      "path": "Sources/SwiftMath/mathFonts.bundle/LPPL-1.3c.txt",
+      "sha256": "a4447cd61aeeae5dcde62e44fcd5c8c74682056b3f2f423352047597392f5818",
+      "upstream_path": null,
+      "upstream_git_blob": null
+    },
+    {
+      "path": "Sources/SwiftMath/mathFonts.bundle/MANIFEST-LatinModernMath.txt",
+      "sha256": "8426054b0a66f21a7c6faa7f71a2c7b60835290d25856d928987452169429cca",
+      "upstream_path": null,
+      "upstream_git_blob": null
+    },
+    {
+      "path": "Sources/SwiftMath/mathFonts.bundle/SwiftMath-LICENSE.txt",
+      "sha256": "75c39d3db0d038a4966dfb86e4703748ee56434e188959e4423cfc91a54a93af",
+      "upstream_path": "LICENSE",
+      "upstream_git_blob": "dddb1a7a2828a05448ec1deebdf88889d97dc81f"
+    },
+    {
+      "path": "Sources/SwiftMath/mathFonts.bundle/latinmodern-math.otf",
+      "sha256": "6075562b771f8b82f0c179e363389684f2dd09de30038269e2628e504bd7be0f",
+      "upstream_path": "Sources/SwiftMath/mathFonts.bundle/latinmodern-math.otf",
+      "upstream_git_blob": "0e4642e916c3e8206c8bf9c490c90eb3b20d9365"
+    },
+    {
+      "path": "Sources/SwiftMath/mathFonts.bundle/latinmodern-math.plist",
+      "sha256": "201e6a483783415f335328f2d02b356fe55cd478eb0cd052898236589c8cb946",
+      "upstream_path": "Sources/SwiftMath/mathFonts.bundle/latinmodern-math.plist",
+      "upstream_git_blob": "c9240d8b761679f602980af01c0e97594f5003c6"
+    },
+    {
+      "path": "Upstream/Package.swift",
+      "sha256": "33f760bc73fece5cd8a249f1a56bff9c7cc5d78e90077105ab5ad81a0d9f21c8",
+      "upstream_path": "Package.swift",
+      "upstream_git_blob": "f878d747f394c9ee5f742581e4373fdbf76cd85c"
+    }
+  ]
+}

@@ -36,9 +36,12 @@ coordinates. Every successful edit or click returns a new revision.
 ordinal. Undefined or visually hidden earlier members do not renumber later
 members. `componentPath` carries the original nested one-based indices.
 An explicit `polyline(...)` is one connected object, with path `[]` and index 1.
-The shared click operation also supports 3D objects. The 3D native hit-testing
-consumer remains to be connected; its backend does not establish that UI
-acceptance is complete.
+The shared click operation also supports 3D objects. The native SceneKit
+consumer now tags each curve/surface node with its original block and component
+path, resolves a click through actual scene hit testing, and calls the shared
+operation. The “图形动作” menu offers the same visible actions through keyboard
+and VoiceOver. Native tests and physical usage remain separate acceptance
+requirements.
 
 ## Native editing
 

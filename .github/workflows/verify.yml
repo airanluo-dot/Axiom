@@ -18,11 +18,19 @@ jobs:
     container: swift:6.2-noble
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
       - name: Install protocol test runtime
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends python3
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Build and independently verify locked native arithmetic
+        run: |
+          python3 script/build_native_math.py --check
+          python3 script/test_native_math.py
       - name: Compile and exercise shared offline modules
         run: |
           python3 script/check_repository.py
@@ -31,11 +39,15 @@ jobs:
           swift test --parallel --xunit-output artifacts/portable-tests.xml
       - name: Exercise actual CLI and MCP binaries
         run: python3 script/test_interfaces.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
           name: Axiom-core-evidence-${{ github.sha }}
-          path: artifacts/portable-tests.xml
+          path: |
+            artifacts/portable-tests.xml
+            artifacts/native-math/IndependentReferenceResults.json
+            .native-math/BuildReceipt.json
+            .native-math/logs/
           if-no-files-found: warn
           retention-days: 14
   native:
@@ -43,7 +55,11 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
       - name: Confirm native SDK and version metadata
         id: native-environment
         run: |
@@ -53,6 +69,8 @@ jobs:
           swift --version
           python3 script/version.py
           python3 script/check_repository.py
+          python3 script/build_native_math.py --check
+          python3 script/test_native_math.py
       - name: Mathematical and document correctness
         id: native-tests
         env:
@@ -77,7 +95,7 @@ jobs:
           sleep 3
           pgrep -x Axiom
           pkill -x Axiom
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
           name: Axiom-native-evidence-${{ github.sha }}
@@ -85,9 +103,12 @@ jobs:
             artifacts/native-tests.xml
             artifacts/recognition/
             artifacts/rendering/
+            artifacts/native-math/IndependentReferenceResults.json
+            .native-math/BuildReceipt.json
+            .native-math/logs/
           if-no-files-found: warn
           retention-days: 14
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         with:
           name: Axiom-unreleased-${{ github.sha }}
