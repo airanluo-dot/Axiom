@@ -82,6 +82,7 @@ extension AutomationService {
             let first = try statisticalMeanInput(a, dataKey: "x", summaryKey: "summaryX"), second = try statisticalMeanInput(a, dataKey: "y", summaryKey: "summaryY")
             return try .from(Statistics.twoSampleTTest(firstCount: first.count, firstMean: first.mean, firstSampleSD: first.deviation, secondCount: second.count, secondMean: second.mean, secondSampleSD: second.deviation, nullDifference: a.number("null", default: 0), equalVariances: a["equalVariances"]?.boolValue ?? false, alternative: alternative, confidence: confidence))
         case "pairedT": return try .from(Statistics.pairedTTest(a.numbers("x"), a.numbers("y"), nullDifference: a.number("null", default: 0), alternative: alternative, confidence: confidence))
+        case "regressionT": return try .from(Statistics.regressionSlopeTest(x: a.numbers("x"), y: a.numbers("y"), nullSlope: a.number("null", default: 0), alternative: alternative, confidence: confidence))
         case "twoSampleZ":
             let first = try statisticalMeanInput(a, dataKey: "x", summaryKey: "summaryX", knownDeviationKey: "sigmaX"), second = try statisticalMeanInput(a, dataKey: "y", summaryKey: "summaryY", knownDeviationKey: "sigmaY")
             return try .from(Statistics.twoSampleZTest(firstCount: first.count, firstMean: first.mean, firstPopulationSD: first.deviation, secondCount: second.count, secondMean: second.mean, secondPopulationSD: second.deviation, nullDifference: a.number("null", default: 0), alternative: alternative, confidence: confidence))
@@ -134,6 +135,7 @@ extension AutomationService {
         let x = try a.numbers("x"), y = try a.numbers("y")
         switch try a.string("op", default: "linear") {
         case "linear": return try .from(Statistics.linearRegression(x: x, y: y))
+        case "linearInference": return try .from(Statistics.linearRegressionAnalysis(x: x, y: y))
         case "polynomial": return try .from(Statistics.polynomialRegression(x: x, y: y, degree: a.integer("degree", default: 2, range: 0...30)))
         case "custom":
             let engine = try engine(a), expression = try engine.parse(a.string("expression"))

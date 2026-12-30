@@ -337,6 +337,26 @@
           }
         ]
       }
+    },
+    "claims": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/claim"
+      },
+      "description": "Optional persistent claims. Runtime requires unique claim IDs. Reports and conditional construction certificates are recomputed from the current geometry."
+    },
+    "claimTolerance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "default": 1e-09,
+      "description": "Finite positive tolerance for the documented dimensionless residual metrics. Explicit API tolerance overrides this setting. Numerical consistency is not a universal geometric proof."
     }
   },
   "required": [
@@ -1201,6 +1221,269 @@
         "id",
         "label",
         "construction"
+      ],
+      "additionalProperties": false
+    },
+    "claimRelation": {
+      "description": "A relation between construction object IDs. parallelDirections includes coincident supporting lines and opposite orientations. Direction predicates accept lines, segments, and rays; pointOnLine requires an infinite line.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "collinear": {
+              "type": "object",
+              "properties": {
+                "first": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "second": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "third": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "first",
+                "second",
+                "third"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "collinear"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "parallelDirections": {
+              "type": "object",
+              "properties": {
+                "first": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "second": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "first",
+                "second"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "parallelDirections"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "perpendicular": {
+              "type": "object",
+              "properties": {
+                "first": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "second": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "first",
+                "second"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "perpendicular"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "equalLength": {
+              "type": "object",
+              "properties": {
+                "firstStart": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "firstEnd": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "secondStart": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "secondEnd": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "firstStart",
+                "firstEnd",
+                "secondStart",
+                "secondEnd"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "equalLength"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "pointOnLine": {
+              "type": "object",
+              "properties": {
+                "point": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "line": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "point",
+                "line"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "pointOnLine"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "pointOnCircle": {
+              "type": "object",
+              "properties": {
+                "point": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "circle": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "point",
+                "circle"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "pointOnCircle"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "midpoint": {
+              "type": "object",
+              "properties": {
+                "point": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "first": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "second": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "point",
+                "first",
+                "second"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "midpoint"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "concyclic": {
+              "type": "object",
+              "properties": {
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 3,
+                  "maxItems": 64,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "points"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "concyclic"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "relation": {
+          "$ref": "#/$defs/claimRelation"
+        }
+      },
+      "required": [
+        "id",
+        "relation"
       ],
       "additionalProperties": false
     }

@@ -54,10 +54,36 @@ public enum GeometryConstraint: Codable, Equatable, Sendable {
 public struct GeometryDocument: Codable, Equatable, Sendable {
     public var nodes: [GeometryNode]
     public var constraints: [GeometryConstraint]
-    public init(nodes: [GeometryNode] = [], constraints: [GeometryConstraint] = []) { self.nodes = nodes; self.constraints = constraints }
+    /// Optional so documents written before claim support continue to decode.
+    public var claims: [GeometryClaim]?
+    public var claimTolerance: Double?
+    public init(nodes: [GeometryNode] = [], constraints: [GeometryConstraint] = [], claims: [GeometryClaim]? = nil, claimTolerance: Double? = nil) {
+        self.nodes = nodes; self.constraints = constraints; self.claims = claims; self.claimTolerance = claimTolerance
+    }
+    private enum CodingKeys: CodingKey { case nodes, constraints, claims, claimTolerance }
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        nodes = try values.decode([GeometryNode].self, forKey: .nodes)
+        constraints = try values.decode([GeometryConstraint].self, forKey: .constraints)
+        claims = try values.decodeIfPresent([GeometryClaim].self, forKey: .claims)
+        claimTolerance = try values.decodeIfPresent(Double.self, forKey: .claimTolerance)
+        try validateClaimSettings()
+    }
+
+    func validateClaimSettings() throws {
+        if let claimTolerance {
+            guard claimTolerance.isFinite, claimTolerance > 0 else { throw GeometryError.invalid("Saved claim tolerance must be finite and positive.") }
+        }
+        if let claims {
+            guard claims.count <= 1000, claims.allSatisfy({ !$0.id.isEmpty }), Set(claims.map(\.id)).count == claims.count else {
+                throw GeometryError.invalid("Saved claim identifiers must be nonempty and unique, with at most 1000 claims.")
+            }
+        }
+    }
 
     /// Resolves the construction DAG without relying on node ordering.
     public func evaluate() throws -> [String: GeometryValue] {
+        try validateClaimSettings()
         guard Set(nodes.map(\.id)).count == nodes.count, nodes.allSatisfy({ !$0.id.isEmpty }) else { throw GeometryError.invalid("Geometry node identifiers must be nonempty and unique.") }
         let byID = Dictionary(uniqueKeysWithValues: nodes.map { ($0.id, $0) })
         var result: [String: GeometryValue] = [:], visiting: Set<String> = []

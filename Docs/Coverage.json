@@ -475,10 +475,15 @@
       "requirement": "prime-derivative",
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
-      "automatedVerification": "not_run",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        "Sources/AxiomMath/FunctionDerivatives.swift",
+        "Tests/AxiomMathTests/PrimeDerivativeTests.swift",
+        "https://github.com/airanluo-dot/Axiom/actions/runs/52784536852"
+      ],
+      "verificationScope": "Portable prime derivative domain, override and higher-order regression cases passed in build 21; native editing and full acceptance remain pending."
     },
     {
       "id": "FN-025",
@@ -1126,10 +1131,14 @@
       "requirement": "null-diagram",
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
+      "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        "Sources/AxiomAutomation/InferenceDiagrams.swift",
+        "Tests/AxiomAutomationTests/InferenceDiagramTests.swift"
+      ],
+      "verificationScope": "Shared actual-null density and tail regions plus SVG/native Canvas; new code awaits its own CI and native rendering acceptance."
     },
     {
       "id": "INFER-010",
@@ -2103,10 +2112,14 @@
       "requirement": "proof-assistance",
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
-      "implementation": "not_complete",
+      "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        "Sources/AxiomGeometry/GeometryProofAssistant.swift",
+        "Tests/AxiomGeometryTests/GeometryClaimTests.swift"
+      ],
+      "verificationScope": "Construction-DAG certificates and numerical witnesses are distinguished; new core code awaits CI and native integration acceptance."
     },
     {
       "id": "CAS-001",

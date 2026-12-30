@@ -251,7 +251,7 @@ public enum WorkspaceEvaluator {
             case .unary(_, let child): return try usesCollections(child)
             case .binary(_, let left, let right): return try usesCollections(left) || usesCollections(right)
             case .call(let name, let arguments):
-                if ["matrix", "identity", "zeros", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
+                if ["matrix", "identity", "zeros", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
                 for argument in arguments { if try usesCollections(argument) { return true } }
                 if visited.insert("function:" + name).inserted, let function = engine.userFunctions[name] { return try usesCollections(function.expression) }
                 return false

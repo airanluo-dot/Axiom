@@ -35,10 +35,10 @@ struct NativeStatisticsForm: View {
             if !draft.equalExpected { NativeStatisticalListField("各类别的期望频数", source: $draft.expected, workspace: workspace) }
             NativeParameterField("由数据估计的参数数量", source: $draft.estimatedParameters, hint: "默认 0；用于自由度修正")
         } else {
-            NativeSampleForm(title: draft.isTwoSample ? "第一组" : "样本", sample: $draft.first,
+            NativeSampleForm(title: draft.method == "regressionT" ? "自变量 x" : draft.isTwoSample ? "第一组" : "样本", sample: $draft.first,
                              supportsSummary: draft.supportsSummary, knownDeviation: draft.usesKnownDeviation, workspace: workspace)
             if draft.isTwoSample {
-                NativeSampleForm(title: "第二组", sample: $draft.second, supportsSummary: draft.supportsSummary,
+                NativeSampleForm(title: draft.method == "regressionT" ? "因变量 y" : "第二组", sample: $draft.second, supportsSummary: draft.supportsSummary,
                                  knownDeviation: draft.usesKnownDeviation, workspace: workspace)
             }
         }
@@ -117,6 +117,7 @@ struct NativeStatisticsForm: View {
     }
 
     private var methodNote: String? {
+        if draft.method == "regressionT" { return "拟合含截距的直线 y = β₀ + β₁x。输入至少三对观测，检验斜率 β₁；精确的 t 推断要求独立、正态且方差相同的误差。" }
         if draft.method == "pairedT" { return "按列表位置一一配对，检验第一组减第二组的差。配对关系不能从两组独立汇总数据恢复。" }
         if draft.usesKnownDeviation { return "z 检验需要已知的总体标准差 σ，不能用样本标准差 s 代替。" }
         if draft.method == "proportionInterval" { return "使用 Wilson 比例区间。成功次数必须介于 0 与试验次数之间。" }
@@ -125,6 +126,7 @@ struct NativeStatisticsForm: View {
         return nil
     }
     private var nullTitle: String {
+        if draft.method == "regressionT" { return "零假设斜率 β₁" }
         if draft.method == "proportionZ" { return "零假设比例 p₀" }
         if draft.method == "twoProportionZ" { return "零假设比例差 p₁ − p₂" }
         return draft.isTwoSample ? "零假设均值差 μ₁ − μ₂" : "零假设均值 μ₀"

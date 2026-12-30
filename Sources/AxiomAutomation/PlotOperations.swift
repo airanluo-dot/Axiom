@@ -94,6 +94,9 @@ extension AutomationService {
         var geometry = try value.decode(GeometryDocument.self)
         switch op {
         case "evaluate": return try .from(geometry.evaluate())
+        case "claims":
+            let claims = try a["claims"].map { try $0.decode([GeometryClaim].self) } ?? geometry.claims ?? []
+            return try .from(GeometryProofAssistant.evaluate(claims, in: geometry, tolerance: a.number("tolerance", default: geometry.claimTolerance ?? 1e-9)))
         case "measure":
             let scene = try geometry.evaluate(), id = try a.string("id")
             guard let value = scene[id] else { throw GeometryError.missingObject(id) }

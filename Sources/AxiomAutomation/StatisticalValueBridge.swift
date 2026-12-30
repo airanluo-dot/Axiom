@@ -140,6 +140,9 @@ public enum StatisticalValueBridge {
         case .pairedTTest:
             guard arguments.count == 2 else { throw MathError.functionArity("pairedttest", expected: "2 paired lists", actual: arguments.count) }
             result = try Statistics.pairedTTest(realList(arguments[0]), realList(arguments[1]), nullDifference: specification.nullValue ?? 0, alternative: alternative, confidence: specification.confidence)
+        case .regressionSlopeTTest:
+            guard arguments.count == 2 else { throw MathError.functionArity("slopetest", expected: "2 paired x/y lists", actual: arguments.count) }
+            result = try Statistics.regressionSlopeTest(x: realList(arguments[0]), y: realList(arguments[1]), nullSlope: specification.nullValue ?? 0, alternative: alternative, confidence: specification.confidence)
         case .proportionZTest:
             guard arguments.count == 2 || arguments.count == 4 else { throw MathError.functionArity("zproptest", expected: "successes, trials for one or two samples", actual: arguments.count) }
             let counts = try arguments.map { try integer($0, name: "proportion count", maximum: 9_007_199_254_740_991) }

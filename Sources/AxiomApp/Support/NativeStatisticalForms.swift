@@ -56,18 +56,18 @@ struct NativeStatisticsDraft: Sendable {
         .init("twoSampleT", "独立双样本 t 检验"), .init("pairedT", "配对 t 检验"), .init("twoSampleZ", "独立双样本 z 检验"),
         .init("proportionZ", "单比例 z 检验"), .init("twoProportionZ", "双比例 z 检验"),
         .init("proportionInterval", "比例置信区间"), .init("chiSquareIndependence", "卡方独立性检验"),
-        .init("chiSquareGoodnessOfFit", "卡方拟合优度检验")
+        .init("chiSquareGoodnessOfFit", "卡方拟合优度检验"), .init("regressionT", "线性回归斜率 t 检验")
     ]
 
     var supportsSummary: Bool { ["ttest", "ztest", "twoSampleT", "twoSampleZ"].contains(method) }
-    var isTwoSample: Bool { ["correlation", "covariance", "spearman", "twoSampleT", "pairedT", "twoSampleZ"].contains(method) }
+    var isTwoSample: Bool { ["correlation", "covariance", "spearman", "twoSampleT", "pairedT", "twoSampleZ", "regressionT"].contains(method) }
     var usesKnownDeviation: Bool { ["ztest", "twoSampleZ"].contains(method) }
     var isMeanTest: Bool { ["ttest", "ztest", "twoSampleT", "pairedT", "twoSampleZ"].contains(method) }
     var isProportion: Bool { ["proportionZ", "twoProportionZ", "proportionInterval"].contains(method) }
     var isChiSquare: Bool { method.hasPrefix("chiSquare") }
-    var isTest: Bool { isMeanTest || ["proportionZ", "twoProportionZ"].contains(method) || isChiSquare }
-    var showsConfidence: Bool { isMeanTest || isProportion }
-    var showsNull: Bool { isMeanTest || ["proportionZ", "twoProportionZ"].contains(method) }
+    var isTest: Bool { isMeanTest || ["proportionZ", "twoProportionZ", "regressionT"].contains(method) || isChiSquare }
+    var showsConfidence: Bool { isMeanTest || isProportion || method == "regressionT" }
+    var showsNull: Bool { isMeanTest || ["proportionZ", "twoProportionZ", "regressionT"].contains(method) }
 
     func arguments(in workspace: WorkspaceDocument) throws -> [String: JSONValue] {
         let input = try NativeStatisticalValues(workspace: workspace)
@@ -83,7 +83,7 @@ struct NativeStatisticsDraft: Sendable {
             try addSample(first, label: "第一组", dataKey: "x", summaryKey: "summaryX", sigmaKey: "sigmaX", input: input, into: &result)
             try addSample(second, label: "第二组", dataKey: "y", summaryKey: "summaryY", sigmaKey: "sigmaY", input: input, into: &result)
             if method == "twoSampleT" { result["equalVariances"] = .bool(equalVariances) }
-        case "pairedT", "correlation", "covariance", "spearman":
+        case "pairedT", "correlation", "covariance", "spearman", "regressionT":
             // Paired observations cannot be recovered from separate summaries.
             result["x"] = try input.list(first.source, label: "第一组数据")
             result["y"] = try input.list(second.source, label: "第二组数据")

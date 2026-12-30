@@ -91,3 +91,24 @@ and adds independent tail/interval fixtures. Its results must be recorded after
 actual execution. Build 16's first native attempt was cancelled while unassigned
 (no native build log); it was retried. Subsequent native jobs run independently
 of branch concurrency, after portable correctness succeeds.
+
+## Build 21: verified tail repair and shared form inputs
+
+Commit `56dd6e61602482b5a898ced562a3a27ff07d3eb5` passed **251 XCTest
+cases and 16 Swift Testing cases**, followed by the actual CLI/MCP subprocess
+harness. This includes the unchanged NIST small-tail reference, nine additional
+tail/interval regressions, summary and mixed raw/summary inference, nonzero-null
+two-proportion inference, prime derivative domain/override cases, and portable
+native-form request construction.
+
+[Run 52784536852](https://github.com/airanluo-dot/Axiom/actions/runs/52784536852),
+[portable xUnit artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52784536852/artifacts/18254976361).
+At 23:52 Beijing, its native job 163382573437 remained queued. This portable pass
+does not establish native view rendering, recognition, installation or physical
+acceptance. Builds 18–20 stopped on test compilation issues (an ambiguous `exp`,
+a missing test-only `try`, and an oversized Swift Testing macro expression);
+their expectations were preserved and the complete suite ran successfully in 21.
+
+Build 22 adds construction claim certificates and numerical witnesses, actual
+null-distribution diagrams, and data-derived linear-regression slope inference.
+Those additions require their own run and are not covered by the build 21 pass.

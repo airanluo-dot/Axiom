@@ -273,3 +273,29 @@ or an invalid boundary is an error. Method assumptions remain asymptotic.
 Numerical method references:
 - https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.score_test_proportions_2indep.html
 - https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html
+# Null-distribution diagrams and regression slope inference
+
+`statistics.diagram` takes the same original data or sufficient summaries as a
+supported hypothesis test, plus a required `op`. It recalculates the test and
+returns `test` and `diagram`. `format: "svg"` additionally returns an SVG string;
+`samples` changes only display sampling, never the test probability. A diagram
+reports full, visible and clipped tail probabilities separately, includes exact
+test thresholds in its sample grid, and reports singular or offscreen portions.
+The p-value comes from the shared CDF/survival algorithms, not screen area.
+
+`statistics` with `op: "regressionT"` takes paired `x`/`y` lists, optional `null`
+(slope, default zero), `alternative`, and `confidence`. It fits a line with an
+intercept and uses residual degrees of freedom `n - 2`. Separate x/y means and
+SDs cannot recover their paired covariance and are rejected. `slopetest(x,y)`
+provides the same typed test in expressions, including `.null(...)`, `.p`,
+`.stderr`, `.dof`, and `.conf(...).lower/.upper`. A bare `ttest(2)` is not a slope
+test: a scalar has no regression data or uncertainty provenance.
+
+`regression` with `op: "linearInference"` returns the same centered/scaled line
+fit plus slope/intercept standard errors and explicit model assumptions. The
+ordinary `linear` operation uses that same fit. Two points can determine a line
+but leave no residual degrees of freedom; a perfectly fitted line can have zero
+residual variation. Those fits remain available while a non-finite or undefined
+t statistic is rejected explicitly. Exact finite-sample t inference assumes
+independent normal errors of constant variance around a linear conditional mean.
+Reference: [SciPy linregress documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html).

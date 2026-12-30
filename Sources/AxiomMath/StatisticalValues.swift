@@ -64,7 +64,7 @@ public enum DistributionOperation: String, Codable, Sendable {
 public typealias DistributionBackend = @Sendable (DistributionOperation, MathDistribution, [MathValue]) throws -> MathValue
 
 public enum InferenceKind: String, Codable, Sendable {
-    case zTest, tTest, pairedTTest, proportionZTest, chiSquareIndependence, chiSquareGoodnessOfFit
+    case zTest, tTest, pairedTTest, regressionSlopeTTest, proportionZTest, chiSquareIndependence, chiSquareGoodnessOfFit
 }
 public enum InferenceAlternative: String, Codable, Sendable { case twoSided, less, greater }
 

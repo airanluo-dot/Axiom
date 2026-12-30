@@ -106,7 +106,7 @@ public enum Statistics {
     }
 
     public static func linearRegression(x: [Double], y: [Double]) throws -> RegressionResult {
-        try polynomialRegression(x: x, y: y, degree: 1)
+        try linearRegressionAnalysis(x: x, y: y).fit
     }
     public static func polynomialRegression(x: [Double], y: [Double], degree: Int) throws -> RegressionResult {
         try validatePair(x, y)

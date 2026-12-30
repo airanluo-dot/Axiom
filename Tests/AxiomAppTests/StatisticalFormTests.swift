@@ -3,6 +3,20 @@ import Testing
 @testable import AxiomApp
 import AxiomDocument
 import AxiomAutomation
+import AxiomNumerics
+
+@Test func slopeInferenceFormRetainsPairedCoordinatesAndNullSlope() throws {
+    var draft = NativeStatisticsDraft()
+    draft.method = "regressionT"
+    draft.first.source = "[1,2,3,4]"
+    draft.second.source = "[2,4,7,8]"
+    draft.nullValue = "2"
+    let request = try NativeStatisticalRequest.statistics(draft).request(in: WorkspaceDocument())
+    let result = try AutomationService().execute(request).decode(HypothesisTestResult.self)
+    #expect(result.nullValue == 2)
+    #expect(result.degreesOfFreedom == 2)
+    #expect(!draft.supportsSummary)
+}
 
 @Test func statisticalFormPreservesMixedSamplesAndKnownPopulationDeviations() throws {
     var draft = NativeStatisticsDraft()
