@@ -6,8 +6,13 @@
 - Existing branch: `main`; numeric build: **43**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 43**, the source checkpoint containing this
-  record. Resolve its exact commit with `git log -1 --format=%H -- Sources`.
+- Current implementation: **Build 43**,
+  `f6758c8734336124905c85d224525f78c988925f` on `main`.
+  [CI 52829338484](https://github.com/airanluo-dot/Axiom/actions/runs/52829338484):
+  portable job `163534744243` passed, including all 631 XCTest, 49 Swift Testing,
+  original executable checks and 40/40 independent precision cases on both CLI
+  and MCP. Native job `163537119635` is queued; no native result is claimed.
+  Resolve current source with `git log -1 --format=%H -- Sources`.
   Parent / preceding mathematical implementation: Build 42
   `fb7c5be73549d0eba8bec3501849e21e3fd0a34e`.
   [Build 42 CI 52828171458](https://github.com/airanluo-dot/Axiom/actions/runs/52828171458)
@@ -17,7 +22,6 @@
   [Build 41 CI 52825307412](https://github.com/airanluo-dot/Axiom/actions/runs/52825307412)
   passed portable checks; its native dependency download timed out before Swift
   compilation. See the exact platform/log record in `Verification-2026-12-31.md`.
-  Build 43 CI must be recorded after this source is pushed.
 - The implementation checkpoint containing this file adds the native dependency
   integration and repairs below. Resolve current source with
   `git log -1 --format='%H %s'` and the latest implementation revision with
@@ -116,6 +120,23 @@ The precision evidence script now supplies only this selected repository as a
 trusted path for its read-only Git metadata commands. It does not edit global
 Git configuration or weaken trust for other directories. The source fingerprint,
 fixture hash and exact result checks remain mandatory.
+
+## Next numerical correctness work
+
+Independent actual CLI review found two remaining scale defects in the existing
+linear algebra implementation: symmetric eigenvalues for
+`[[1e308,1e307],[1e307,-1e308]]` were returned as ±1e308 instead of approximately
+±1.004987562112089e308, and the subnormal off-diagonal matrix
+`[[0,1e-322],[1e-322,0]]` incorrectly returned zero eigenvalues. Well-conditioned
+least squares `[[1e308]]` with RHS `[1e308]` also failed through an overflowing
+intermediate even though its solution is one. These are open at this checkpoint.
+
+The next source work is bounded to scaled symmetric eigendecomposition and
+Householder QR/least squares, applicable Apple LAPACK calls, rank/residual
+contracts and independent reference cases. Do not mark this work complete until
+its actual tests and shared executable results have been obtained. Also add an
+actual moved-bundle native helper check, preserving its distinction from physical
+UI acceptance.
 
 ## Native/remaining blockers
 

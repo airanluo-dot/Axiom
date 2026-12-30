@@ -119,6 +119,12 @@
           "build": 42,
           "referenceResults": "Docs/Evidence/HighPrecision-Build42-ReferenceResults.json",
           "scope": "631 shared XCTest and 49 Swift Testing cases passed; all 40 independent precision references passed through actual CLI and MCP. Full mathematical/native acceptance remains pending."
+        },
+        {
+          "sourceCommit": "f6758c8734336124905c85d224525f78c988925f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52829338484",
+          "build": 43,
+          "scope": "Portable CI passed all 40 independent precision fixtures through actual CLI and MCP. Native and full mathematical acceptance remain pending."
         }
       ]
     },
@@ -2783,9 +2789,15 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/DevelopmentProgress.md",
+          "build": 43,
+          "scope": "Actual CLI symmetric-eigen scale counterexamples reproduced: huge inputs return incorrect eigenvalues/vectors with large residual; subnormal input collapses to false zero. A bounded implementation fix is in progress."
+        }
+      ]
     },
     {
       "id": "MAT-016",
@@ -2793,9 +2805,15 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "record": "Docs/DevelopmentProgress.md",
+          "build": 43,
+          "scope": "Actual CLI symmetric-eigen scale counterexamples reproduced: huge inputs return incorrect eigenvalues/vectors with large residual; subnormal input collapses to false zero. A bounded implementation fix is in progress."
+        }
+      ]
     },
     {
       "id": "MAT-017",
@@ -4559,10 +4577,10 @@
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build 42 CI passed the full 631 XCTest + 49 Swift Testing and original CLI/MCP checks, then failed when its new precision evidence script read Git metadata in a differently owned container checkout. Build 43 fixes that metadata access and locked-source download availability; native acceptance remains pending.",
+    "validation": "Build 43 portable CI passed: 631 XCTest + 49 Swift Testing, original CLI/MCP transport, and all 40 independent precision references through each interface. Native job 163537119635 queued. Newly reproduced symmetric eigen/least-squares scale defects remain open for the next source checkpoint.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "latestImplementationCommit": "fb7c5be73549d0eba8bec3501849e21e3fd0a34e",
-    "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/52828171458",
-    "previousImplementationCommit": "51a4b30bfd8ae28340aba49ecb0d801c6aaef297"
+    "latestImplementationCommit": "f6758c8734336124905c85d224525f78c988925f",
+    "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/52829338484",
+    "previousImplementationCommit": "fb7c5be73549d0eba8bec3501849e21e3fd0a34e"
   }
 }
