@@ -163,15 +163,36 @@ public struct AutomationService: Sendable {
     }
     func symbolic(_ expression: MathExpression) throws -> JSONValue { .object(["expression": .string(expression.description), "ast": try .from(expression)]) }
     func resolvedURL(_ path: String) throws -> URL {
-        let baseURL = rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
-        // A root URL without a trailing slash still denotes a folder.
+        let baseURL = try Self.resolveSymbolicComponents(rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true))
         let candidate = (path as NSString).isAbsolutePath ? URL(fileURLWithPath: path) : baseURL.appendingPathComponent(path)
-        let url = candidate.standardizedFileURL.resolvingSymlinksInPath()
-        if let rootURL {
-            let base = rootURL.path
+        let url = try Self.resolveSymbolicComponents(candidate)
+        if rootURL != nil {
+            let base = baseURL.path
             guard url.path == base || url.path.hasPrefix(base == "/" ? "/" : base + "/") else { throw AutomationError.pathOutsideRoot(path) }
         }
         return url
+    }
+
+    /// Resolve existing symlink components even when the final file does not
+    /// exist yet. Foundation's whole-path resolver can leave that prefix intact.
+    private static func resolveSymbolicComponents(_ input: URL) throws -> URL {
+        var remaining = input.pathComponents.filter { $0 != "/" }
+        var result = URL(fileURLWithPath: "/", isDirectory: true)
+        var links = 0
+        while !remaining.isEmpty {
+            let component = remaining.removeFirst()
+            if component == "." || component.isEmpty { continue }
+            if component == ".." { result.deleteLastPathComponent(); continue }
+            let next = result.appendingPathComponent(component)
+            if let destination = try? FileManager.default.destinationOfSymbolicLink(atPath: next.path) {
+                links += 1
+                guard links <= 64 else { throw AutomationError.invalidArgument("Too many symbolic links in file path") }
+                let target = (destination as NSString).pathComponents
+                if (destination as NSString).isAbsolutePath { result = URL(fileURLWithPath: "/", isDirectory: true) }
+                remaining = target.filter { $0 != "/" } + remaining
+            } else { result = next }
+        }
+        return result
     }
     public static func errorValue(_ error: Error) -> JSONValue {
         if let e = error as? MathError {
