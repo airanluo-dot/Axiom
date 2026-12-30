@@ -277,7 +277,7 @@ public enum PlotRendering {
                 layout.y -= 18
             }
         }
-        if format == "pdf" { context.endPDFPage(); context.closePDF(); return output as Data }
+        if format == "pdf" { context.endPDFPage(); context.closePDF(); return try PDFLogicalText.preserveGeneratedPDF(output as Data) }
         guard let image = context.makeImage(), let destination = CGImageDestinationCreateWithData(output as CFMutableData, UTType.png.identifier as CFString, 1, nil) else { throw AutomationError.invalidArgument("Cannot encode PNG") }
         CGImageDestinationAddImage(destination, image, nil)
         guard CGImageDestinationFinalize(destination) else { throw AutomationError.invalidArgument("PNG encoding failed") }

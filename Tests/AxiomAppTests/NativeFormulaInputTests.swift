@@ -97,6 +97,34 @@ import AxiomMath
     #expect(view.validCaretBoundary(1) == 0)
 }
 
+@Test @MainActor func nativeStructuralCommandsRunBeforeStorageTransactions() {
+    let view = NativeFormulaTextView(frame: NSRect(x: 0, y: 0, width: 500, height: 90))
+    view.configure(fontSize: 22)
+    view.applyModelText("x")
+    view.setSelectedRange(NSRange(location: 1, length: 0))
+    let manager = UndoManager()
+    view.sharedUndoManager = manager
+    let delegate = FormulaFieldDelegate()
+    view.delegate = delegate
+    var directions: [FormulaNavigationDirection] = []
+    var commits: [String] = []
+    view.onCommittedText = { commits.append($0) }
+    view.onNavigate = { direction, _ in
+        #expect(manager.isUndoRegistrationEnabled)
+        directions.append(direction)
+        return true
+    }
+    withExtendedLifetime(delegate) {
+        view.doCommand(by: NSSelectorFromString("insertTab:"))
+        view.doCommand(by: NSSelectorFromString("insertBacktab:"))
+        view.doCommand(by: NSSelectorFromString("insertNewline:"))
+        view.doCommand(by: NSSelectorFromString("moveRight:"))
+        #expect(directions == [.next, .previous, .down, .right])
+        #expect(commits.isEmpty && view.string == "x" && !manager.canUndo)
+        #expect(manager.isUndoRegistrationEnabled)
+    }
+}
+
 @Test @MainActor func nativeIMECommitProducesOneRealUndoAndRedoTransaction() {
     _ = NSApplication.shared
     let history = FormulaDraftHistory()

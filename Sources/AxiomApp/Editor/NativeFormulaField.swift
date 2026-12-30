@@ -205,6 +205,12 @@ final class FormulaKeyboardController {
     }
 
     override func doCommand(by selector: Selector) {
+        // Resolve structural navigation while the completed text state is
+        // available. AppKit asks its delegate from inside super.doCommand;
+        // by then a storage transaction deliberately suppresses re-entrant
+        // input callbacks, so deferring navigation to that delegate would
+        // accidentally disable boundary arrows and Tab.
+        if handleCommand(selector) { return }
         // Deletion and other key-binding commands can mutate storage without
         // passing through insertText. Publish only after AppKit has finished
         // their entire transaction, just as for text-input/IME commits.

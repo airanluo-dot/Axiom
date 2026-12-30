@@ -249,3 +249,83 @@ At 01:13 Beijing on 31 December, native job 163434210501 was queued. Portable
 success does not verify the pending PDF, IME or real-image recognition repairs.
 The next parameter-color and infinite-series work is not covered by this run.
 No release or installer is represented as complete.
+
+
+### Build 29 native execution: rendering, editing and recognition evidence
+
+Native job **163434210501** subsequently compiled and ran on macOS 27.0.1,
+Xcode 27.1 and Apple Swift 6.4. Its 389 XCTest cases included **385 passes
+and four failing PDF cases**. The fractional-layout and script-position test
+passed using actual glyph bounds. Literal underscores, complete long-note
+markers and oversized-formula source still failed PDFKit text extraction.
+The retained PDF visibly includes those glyphs: its structure-tree `ActualText`
+did not make PDFKit extract the intended logical sequence. This remains an
+export/accessibility defect, not a waived assertion.
+
+The original IME commit/undo/redo case passed. A separate real deletion and
+undo case failed to restore the expected model/view string. Two real PNG
+recognition cases failed at `accurate.perform`, Vision request revision 3,
+with `Foundation._GenericObjCError.nilError`. The reported CPU/GPU inventory
+is supported hardware evidence, not proof of which device the failed request
+actually used. No lower-quality recognition result is substituted for an
+accurate request. Native CLI/package/launch steps were skipped after failure.
+
+[Native job](https://github.com/airanluo-dot/Axiom/actions/runs/52799486580/job/163434210501),
+[retained native archive](https://github.com/airanluo-dot/Axiom/actions/runs/52799486580/artifacts/18261801478).
+The downloaded archive's SHA256 matches the reported artifact digest:
+`0b3832323c402e06b0b17ef5aacbdd00aae4920312ea66824ab4dd52b9deaf1c`.
+
+## Builds 30–31: series and parameter provenance; native repair verification
+
+Build 30 (`1c559a191024232a8983758db1238de8977745b0`) compiled and executed
+407 XCTest cases: 406 passed and one API fixture failed with
+`unknownOperation("plot.2d")`. It used an incorrect operation name; the public
+operation is `plot2d`. All 30 Swift Testing cases passed. The series proofs,
+finite-observation classifications, original-domain checks, exact remainder
+certificates, original t/theta/r/u/v provenance and portable color consumers
+ran without other failures. This is still a failed overall run; CLI/MCP and
+native jobs did not proceed past the failed gate.
+
+[Build 30](https://github.com/airanluo-dot/Axiom/actions/runs/52800653898),
+[portable job](https://github.com/airanluo-dot/Axiom/actions/runs/52800653898/job/163436980972),
+[portable artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52800653898/artifacts/18261112409).
+
+Build 31 (`a400867573766673b27501c8d44d147c667c9374`) fixes that fixture's
+operation name, applies the actual AppKit transaction boundary to deletion,
+cut, paste and standard editing commands, and retries a failed Vision request
+once on CPU only if every reported compute stage explicitly supports CPU.
+The retry retains the same original image, recognition level and revision;
+success or failure retains evidence of the initial native failure and actual
+requested compute-device configuration. These changes require a fresh native
+run; neither repair is counted as accepted merely because it is implemented.
+
+[Build 31](https://github.com/airanluo-dot/Axiom/actions/runs/52803688954).
+No installer, signature, notarization, physical test or Release is claimed.
+
+
+### Build 31 portable result and build 32 PDF repair candidate
+
+The build 31 shared job passed **407 XCTest cases and 31 Swift Testing cases**,
+then passed the actual CLI/MCP subprocess harness. Its native job was still
+queued when this entry was written. The native retry and editing repairs are
+therefore not yet accepted.
+
+[Passing shared job](https://github.com/airanluo-dot/Axiom/actions/runs/52803688954/job/163447398578),
+[portable evidence](https://github.com/airanluo-dot/Axiom/actions/runs/52803688954/artifacts/18262427930).
+
+Build 32 copies generated PDF source text into the existing marked-content
+`ActualText` properties using public Core Graphics PDF object APIs. It retains
+the original drawing operators, fonts and resources, and removes only nested
+replacement-text properties already covered by a complete outer replacement.
+It does not add hidden duplicate text or alter visible source characters.
+The repair adds native two-page pixel equality, full logical-text extraction,
+unique search results and repeat-processing checks alongside the original
+failed PDF cases. Portable tests cover token boundaries, nested replacements,
+Unicode bytes and valid PDF number serialization. A separate parser experiment
+on build 29's retained files supported this approach but is not PDFKit or
+Swift execution evidence. Native acceptance still requires a passing run.
+
+The same snapshot checks structured formula navigation before an AppKit edit
+transaction begins, preserving existing slot navigation while retaining the
+new undo transaction boundary. Actual command-dispatch tests cover navigation
+without creating text changes or spurious undo registrations.
