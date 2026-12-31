@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:19:24.291838+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "11cb0669ff53c4c599ff170eab520a5701184211",
+  "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'SpatialPlotDefinitionTests|SpatialColorContextTests|PlotSeriesIntegrationTests|NativePlotSeriesTests|NativePrimitivePlotTests|NativeStatisticalSettingsTests|PlotColorTests|PlotParameterColorTests|SpatialPrimitiveGeometryTests|StatisticalPlotPersistenceContractTests|TangentPlaneTests|PointInspectionTests|PlotInteractionTests' --xunit-output artifacts/spatialContext67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_spatial_entities_reference.py",
+    "python3 script/test_statistical_plot_persistence_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_collection_control_shapes.py",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "Before the fix, the shared plot3d operation read a custom document definition twice for a curve, surface and segment. Three of four methods failed. Primitive detection, 3D series and native color mapping now reuse the evaluated workspace. Each visible 2D or 3D render captures definitions once across its blocks and discards them when a new render begins. All 81 selected XCTest and five Swift Testing methods passed. Both adapters passed 99 spatial cases, 17 statistical interchange cases and 32 list controls. The 19 collection-shape cases and existing real interface checks passed.",
+  "details": {
+    "sharedScope": "Native geometry and color data adapters ran on Linux. View files parsed for arm64 macOS only. The threshold control passed before and after. A fresh render reads new data rather than using a permanent cache."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT3-001": "Space curve samples retain the original observed height, including list families and both color scopes.",
+    "PLOT3-002": "Surface z coordinates and vertex palette agree on the single evaluated height.",
+    "PLOT3-004": "Implicit surface control retained, with one evaluation of the captured document source.",
+    "PLOT3-005": "Strict inequality and verified thresholds, including boundary and interior coloring.",
+    "PLOT3-013": "3D segment endpoints retain the definition that identified the primitive.",
+    "COLOR-001": "3D and 2D views use the same evaluated definitions for geometry and dynamic colors per render."
+  },
+  "files": [
+    {
+      "path": "logs/spatialContext67-before.log",
+      "bytes": 19378,
+      "sha256": "fb6cdff61d1b4f619129bc443fb4c041de65ba4ce3ba1b0001c0f7c6b0863b6b"
+    },
+    {
+      "path": "logs/spatialContext67-before.xml.orig",
+      "bytes": 924,
+      "sha256": "1d482ae21bc814e9cd8f7885feae610048d261dae7b20655125afca38643f312"
+    },
+    {
+      "path": "logs/spatialContext67-first.log",
+      "bytes": 14151,
+      "sha256": "6d7240605e0164ea384c22e24f43b3f4c1a288e287d115e8e84c24d18530973a"
+    },
+    {
+      "path": "artifacts/spatialContext67.xml",
+      "bytes": 13682,
+      "sha256": "654191f589179e31d82d02b23a8737ba2e74038751cf64955e9533ca43a51678"
+    },
+    {
+      "path": "artifacts/spatialContext67-swift-testing.xml",
+      "bytes": 864,
+      "sha256": "f5f62e360c0d8fa90f65bf8012ae2fe5b053aa71cc93f57df90fb8fecf6dc356"
+    },
+    {
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "bytes": 2494975,
+      "sha256": "acc89b0c985309197cc36e0b6229d79c7fcf205e0fb59a49bc6cc9df35ba82f5"
+    },
+    {
+      "path": "artifacts/statistical-persistence/ReferenceResults.json",
+      "bytes": 491266,
+      "sha256": "1928afd735d2467becdf26b098db8937a68be47a53c860e018e73b8af54ab055"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 467506,
+      "sha256": "a678720516228e1e487f4ce83d6157113d91d022b076fa6bbb4a88717817b3b6"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 141996,
+      "sha256": "893e85b8d9d528255b42296867f4ae8e114accc43f2a674b14b32134a7fce8dd"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "e9a4b8855ebc59505119451290ae702af1fe68d6e0d80b48b9348a039213cb83"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SpatialContext67.zip",
+    "sha256": "326270b8e54164a0e144e9152b71567bd56ea64c304c71c90806c2bbb3c842e9",
+    "bytes": 248357
+  }
+}

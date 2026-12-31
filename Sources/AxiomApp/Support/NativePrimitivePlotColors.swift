@@ -71,8 +71,8 @@ enum NativePrimitivePlotColors {
     }
 
     static func threeDimensional(_ series: PlotSeries<SpatialPrimitiveRenderResult>, style: BlockStyle,
-                                 document: WorkspaceDocument) throws -> NativePrimitiveSeries3D {
-        let palette = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document)
+                                 document: WorkspaceDocument, preparedEngine: MathEngine? = nil) throws -> NativePrimitiveSeries3D {
+        let palette = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document, preparedEngine: preparedEngine)
         let colored = try NativePlotSeriesColors.assemble(series, colors: palette, layout: { geometry in
             guard geometry.dimension == 3 else { throw PlotError.invalidArgument("A 3D viewport requires a spatial primitive; embed 2D coordinates explicitly") }
             let layout = try PrimitivePlotLayout(geometry)

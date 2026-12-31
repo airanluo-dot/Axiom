@@ -3306,6 +3306,12 @@
           "sourceFingerprint": "1b882e139ed02ad9801a7624161674c1ac5a034f327021fa1f836dc4ee4e914b",
           "record": "Docs/Evidence/Cloud-PlotContext67.json",
           "scope": "RGB from actual observed values instead of a second evaluation, checked across sample and object palettes."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
+          "record": "Docs/Evidence/Cloud-SpatialContext67.json",
+          "scope": "3D and 2D views use the same evaluated definitions for geometry and dynamic colors per render."
         }
       ],
       "implementationNotes": "Typed shared color constructors and explicit component/gamut policy, color source paths and portable cases passed in build24. Native pixel/render acceptance and parameter t/u/v provenance remain open."
@@ -3426,6 +3432,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52792790155/job/163411040253",
           "testSource": "Tests/AxiomAppTests/NativeCurveRibbonTests.swift",
           "scope": "Native SceneKit projection, camera movement, viewport resize and pixel fixture passed on official xcode-27 arm64 runner. Physical display/frame pacing remains unverified."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
+          "record": "Docs/Evidence/Cloud-SpatialContext67.json",
+          "scope": "Space curve samples retain the original observed height, including list families and both color scopes."
         }
       ]
     },
@@ -3443,6 +3455,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomPlotTests/PlotDomainCorrectnessTests.swift; Tests/AxiomAutomationTests/PlotClippingTests.swift",
           "scope": "Selected pole, finite jump, zero-field, small component, large-coordinate and exact clipping regressions passed; finite sampling remains non-exhaustive and physical rendering is pending."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
+          "record": "Docs/Evidence/Cloud-SpatialContext67.json",
+          "scope": "Surface z coordinates and vertex palette agree on the single evaluated height."
         }
       ]
     },
@@ -3489,6 +3507,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomPlotTests/PlotDomainCorrectnessTests.swift; Tests/AxiomAutomationTests/PlotClippingTests.swift",
           "scope": "Selected pole, finite jump, zero-field, small component, large-coordinate and exact clipping regressions passed; finite sampling remains non-exhaustive and physical rendering is pending."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
+          "record": "Docs/Evidence/Cloud-SpatialContext67.json",
+          "scope": "Implicit surface control retained, with one evaluation of the captured document source."
         }
       ]
     },
@@ -3512,6 +3536,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomPlotTests/PlotDomainCorrectnessTests.swift; Tests/AxiomAutomationTests/PlotClippingTests.swift",
           "scope": "Selected pole, finite jump, zero-field, small component, large-coordinate and exact clipping regressions passed; finite sampling remains non-exhaustive and physical rendering is pending."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
+          "record": "Docs/Evidence/Cloud-SpatialContext67.json",
+          "scope": "Strict inequality and verified thresholds, including boundary and interior coloring."
         }
       ]
     },
@@ -3700,6 +3730,12 @@
           "sourceFingerprint": "38a65fed4ed851a54a39ebb3f96c206cda4547510500fe52d2e88e1ad590ce6d",
           "record": "Docs/Evidence/Cloud-SpatialEntities.json",
           "scope": "7 selected PLOT3-013 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
+          "record": "Docs/Evidence/Cloud-SpatialContext67.json",
+          "scope": "3D segment endpoints retain the definition that identified the primitive."
         }
       ]
     },
@@ -9719,10 +9755,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "d93db4096e67b236fa6103d42d5eba2f12979d79",
+    "implementationParent": "11cb0669ff53c4c599ff170eab520a5701184211",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Two additional compatibility methods exposed seven mismatches on the first integration. A malformed version now remains a Swift DecodingError with a precise missing-key, null, type or corruption category. Its underlying header diagnostic still supplies the stable CLI and MCP code. Unsupported older inputs name the supported schema without calling them newer. All 67 selected XCTest methods, one Swift Testing method, original 18 compatibility rows per helper, 36 file cases, 60 format checks and 11 guide checks passed.",
+    "validation": "Before the fix, the shared plot3d operation read a custom document definition twice for a curve, surface and segment. Three of four methods failed. Primitive detection, 3D series and native color mapping now reuse the evaluated workspace. Each visible 2D or 3D render captures definitions once across its blocks and discards them when a new render begins. All 81 selected XCTest and five Swift Testing methods passed. Both adapters passed 99 spatial cases, 17 statistical interchange cases and 32 list controls. The 19 collection-shape cases and existing real interface checks passed.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9847,8 +9883,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "0b0882784e783b70eb69931bd854c591838cc1f5791e013aca5b429b16882bc1",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-TypedVersionErrors67.json",
+    "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SpatialContext67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

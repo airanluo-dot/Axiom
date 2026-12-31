@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## SpatialContext67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `11cb0669ff53c4c599ff170eab520a5701184211`. The source fingerprint is
+`e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28`. [Results and commands](Evidence/Cloud-SpatialContext67.json)
+and [raw outputs](Evidence/Cloud-SpatialContext67.zip) are from Linux before the push.
+
+Before the fix, the shared plot3d operation read a custom document definition twice for a curve, surface and segment. Three of four methods failed. Primitive detection, 3D series and native color mapping now reuse the evaluated workspace. Each visible 2D or 3D render captures definitions once across its blocks and discards them when a new render begins. All 81 selected XCTest and five Swift Testing methods passed. Both adapters passed 99 spatial cases, 17 statistical interchange cases and 32 list controls. The 19 collection-shape cases and existing real interface checks passed.
+
+On a subsequent Apple build verify actual SceneKit node and Metal rendering tests alongside the new shared tests. A passing Build 67 PR check on 7eb6bee predates the 3D context fix.
+
 ## TypedVersionErrors67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `d93db4096e67b236fa6103d42d5eba2f12979d79`. The source fingerprint is

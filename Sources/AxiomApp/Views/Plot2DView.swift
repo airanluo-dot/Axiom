@@ -280,11 +280,16 @@ struct Plot2DView: View {
             do { try bounds.validate() }
             catch { result.errors.append(error.localizedDescription); return result }
             result.bounds = bounds
-            for block in document.blocks where block.enabled && block.kind == .plot2D && !block.source.isEmpty {
+            let graphs = document.blocks.filter { $0.enabled && $0.kind == .plot2D && !$0.source.isEmpty }
+            guard !graphs.isEmpty else { return result }
+            // One captured set of definitions per render, shared by every
+            // block. Never cache it across revisions or other documents.
+            let definitions = Result { try WorkspaceEvaluator.makeEngine(document).0 }
+            for block in graphs {
                 if Task.isCancelled { break }
                 do {
                     let title = block.title.isEmpty ? block.source : block.title
-                    let prepared = try WorkspaceStatisticalPlotter.prepare(source: block.source, document: document)
+                    let prepared = try WorkspaceStatisticalPlotter.prepare(source: block.source, document: document, preparedEngine: definitions.get())
                     let interaction: PlotInteractionDescription?
                     do { interaction = try WorkspacePlotInteractions.describe(blockID: block.id, in: document, preparedEngine: prepared.engine) }
                     catch {

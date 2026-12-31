@@ -99,11 +99,11 @@ extension WorkspacePlotter {
 
     public static func curveSeries3D(source: String, document: WorkspaceDocument, range: ClosedRange<Double> = 0...(2 * Double.pi),
         samples: Int = 512, mathModules: [any MathFunctionModule] = [], maximumEvaluations: Int = 1_000_000,
-        maximumComponents: Int = 1024) throws -> PlotSeries<Curve3D> {
+        maximumComponents: Int = 1024, preparedEngine: MathEngine? = nil) throws -> PlotSeries<Curve3D> {
         try seriesLimits(maximumEvaluations, maximumComponents)
         guard (2...100_000).contains(samples) else { throw PlotError.invalidArgument("Curve sample count must be 2...100000") }
         guard range.lowerBound.isFinite, range.upperBound.isFinite, range.lowerBound < range.upperBound else { throw PlotError.invalidArgument("Curve parameter bounds must be finite and increasing") }
-        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         if let connected = try connectedPointData(source, engine: engine) {
             return .init(isList: false, members: [.init(path: [], geometry: try connected.curve3D())], evaluationCount: 1)
         }
@@ -128,10 +128,10 @@ extension WorkspacePlotter {
 
     public static func meshSeries3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D,
         resolution: Int = 40, mathModules: [any MathFunctionModule] = [], maximumEvaluations: Int = 4_000_000,
-        maximumComponents: Int = 1024) throws -> PlotSeries<Mesh3D> {
+        maximumComponents: Int = 1024, preparedEngine: MathEngine? = nil) throws -> PlotSeries<Mesh3D> {
         try bounds.validate(); try seriesLimits(maximumEvaluations, maximumComponents)
         guard (2...256).contains(resolution) else { throw PlotError.invalidArgument("Surface resolution must be 2...256") }
-        var engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        var engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         let r = relation(source)
         if let r, !["=", "=="].contains(r.op) { throw AutomationError.invalidArgument("Use regionSeries3D for a spatial inequality") }
         let names = Set(coordinateNames3D + ["u", "v"])
@@ -173,11 +173,11 @@ extension WorkspacePlotter {
 
     public static func regionSeries3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D,
         resolution: Int = 24, mathModules: [any MathFunctionModule] = [], maximumEvaluations: Int = 4_000_000,
-        maximumComponents: Int = 1024) throws -> PlotSeries<SpatialRegion> {
+        maximumComponents: Int = 1024, preparedEngine: MathEngine? = nil) throws -> PlotSeries<SpatialRegion> {
         try bounds.validate(); try seriesLimits(maximumEvaluations, maximumComponents)
         guard (2...64).contains(resolution) else { throw PlotError.invalidArgument("Spatial region resolution must be 2...64") }
         guard let r = relation(source), ["<", "<=", ">", ">="].contains(r.op) else { throw AutomationError.invalidArgument("Expected a three-dimensional inequality") }
-        var engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        var engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         forceCoordinates(coordinateNames3D, in: &engine)
         let plan = try engine.componentPlan(residual(r), independentVariables: Set(coordinateNames3D), maximumComponents: maximumComponents)
         let session = try plan.makeSession(maximumEvaluations: maximumEvaluations)

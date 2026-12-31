@@ -16,9 +16,9 @@ public struct WorkspacePlotPreparation: Sendable {
 
 public enum WorkspaceStatisticalPlotter {
     public static func prepare(source: String, document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [],
-                               maximumComponents: Int = 1024) throws -> WorkspacePlotPreparation {
+                               maximumComponents: Int = 1024, preparedEngine: MathEngine? = nil) throws -> WorkspacePlotPreparation {
         guard (1...1024).contains(maximumComponents) else { throw PlotError.invalidArgument("A plot family supports 1...1024 components") }
-        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         guard WorkspacePlotter.relation(source) == nil else { return .init(engine: engine, componentPlan: nil) }
         // The dedicated connected-data form has its own parser/evaluator.
         if case .call("polyline", _) = try engine.parse(source), !engine.functionNames.contains("polyline") {

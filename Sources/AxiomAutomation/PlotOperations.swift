@@ -111,32 +111,38 @@ extension AutomationService {
         let document = try workspace(a), expression = try a.string("expression"), bounds = try bounds3D(a)
         try bounds.validate()
         let kind = try a.string("kind", default: "surface")
+        guard ["surface", "implicit", "parametric", "curve", "region", "primitive",
+               "tangent", "section", "revolution"].contains(kind) else {
+            throw AutomationError.invalidArgument("Unknown 3D plot kind")
+        }
+        // Structural dispatch, sampling and primitive extraction must see
+        // the same values, even if a document definition reads a changing source.
+        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         let primitive: Bool
         if kind == "primitive" { primitive = true }
-        else if ["surface", "implicit", "parametric", "curve"].contains(kind) { primitive = try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules) }
+        else if ["surface", "implicit", "parametric", "curve"].contains(kind) { primitive = try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules, preparedEngine: engine) }
         else { primitive = false }
         if primitive {
             var arguments = a; arguments["dimension"] = .number(3)
-            return .object(["kind": .string("primitiveSeries"), "dimension": .number(3), "primitive": try primitivePlotOperation(arguments)])
+            return .object(["kind": .string("primitiveSeries"), "dimension": .number(3), "primitive": try primitivePlotOperation(arguments, preparedEngine: engine)])
         }
         if kind == "curve" {
             let series = try WorkspacePlotter.curveSeries3D(source: expression, document: document,
                 range: interval(a, defaultLower: 0, defaultUpper: 2 * .pi), samples: a.integer("samples", default: 512, range: 2...8192), mathModules: mathModules,
                 maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
-                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: engine)
             return try plotSeriesResult(series, kind: "curve", field: "curve", dimension: 3)
         }
         if kind == "region" {
             let series = try WorkspacePlotter.regionSeries3D(source: expression, document: document, bounds: bounds,
                 resolution: a.integer("resolution", default: 24, range: 4...64), mathModules: mathModules,
                 maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
-                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: engine)
             let relation = WorkspacePlotter.relation(expression)
             return try plotSeriesResult(series, kind: "region", field: "region", dimension: 3,
                 extra: ["strict": .bool(relation?.op == "<" || relation?.op == ">")])
         }
         if ["tangent", "section", "revolution"].contains(kind) {
-            let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
             let residual = WorkspacePlotter.relation(expression).map(WorkspacePlotter.residual) ?? expression
             let parsed = try engine.parse(kind == "revolution" ? expression : residual)
             let evaluate: (Double, Double, Double) throws -> Double = { x, y, z in
@@ -167,11 +173,10 @@ extension AutomationService {
                     maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000)) { x in try evaluate(x, 0, 0) })
             }
         }
-        guard ["surface", "implicit", "parametric"].contains(kind) else { throw AutomationError.invalidArgument("Unknown 3D plot kind") }
         let series = try WorkspacePlotter.meshSeries3D(source: expression, document: document, bounds: bounds,
             resolution: a.integer("resolution", default: 40, range: 4...128), mathModules: mathModules,
             maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
-            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: engine)
         return try plotSeriesResult(series, kind: "mesh", field: "mesh", dimension: 3)
     }
 
