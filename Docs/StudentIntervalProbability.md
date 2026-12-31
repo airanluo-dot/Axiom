@@ -65,3 +65,14 @@ Focused Linux 工作流使用现有固定 Swift 6.2.0 镜像、依赖锁和检�
 成熟库的一手来源是固定 [FLINT 3.6.0 beta API 文档](https://github.com/flintlib/flint/blob/v3.6.0/doc/source/arb_hypgeom.rst)、[实数包装](https://github.com/flintlib/flint/blob/v3.6.0/src/arb_hypgeom/wrappers.c) 与[底层不完全 beta](https://github.com/flintlib/flint/blob/v3.6.0/src/acb_hypgeom/beta_lower.c)。本任务只调用已有固定依赖，没有新增库或替换共享缓存；原已运行的 FLINT 多项式模块测试不算作 Arb 模块测试。
 
 候选 focused 流程额外运行 `python3 script/test_student_interval_native.py`：在 artifacts 中编译真实产品 C++ 源，检查动态加载的 FLINT/MPFR 实际路径和 SHA256，使用相同 36 个有限正常输入、17 个 C ABI 边界控制及 36 次并发调用，并核对 MPFR 环境不变。没有向 `.native-math` 写测试产物。此处是验证计划，实际结果须以候选 run 和原件为准。
+
+## 实际修复后共享结果：c6b647da；独立 ABI 检查器阻塞
+
+[run52999959451](https://github.com/airanluo-dot/Axiom/actions/runs/52999959451)，job `164103396618`，真实源码 `c6b647da7c874e363a241bd8b4f80d0afe310198`，FP `f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd`。实际 helpers 仍为 Build 72。
+
+- 两个 debug helpers 构建成功；真实 21/21 XCTest 通过，0 fail/error/skip。
+- 39 固定输入的 78 请求，每接口均 78/78，完整响应、stderr 空、verificationIssues 为空。原 104 inference 与 35 normal interval 请求也各接口全部通过。
+- 总 job 仍为 **failure**。新独立 C ABI 检查器把收据名误写为 `receipt.json`；真实 builder 在第 104 行使用 `BuildReceipt.json`。它在编译前抛 FileNotFoundError，故独立 ABI 编译/调用为 0，不能写成通过。这不否定已经经真实 Swift helpers 调用的新原生函数结果，但独立加载与环境检查仍需完成。
+- 原件在 `Docs/Evidence/StudentInterval-After-C6/`，完整原 ZIP、XML、全部 helper 回执、编译/测试日志和原失败 `native.log` 均保留，17 个 member 的 bytes/SHA 已核验。
+
+后续仅修正检查器的确切收据路径，并对四个产品文件保持字节不变，独立运行尚未执行的 C ABI 检查，不因收集器错误重跑已通过的共享产品测试。下一份回执须明确它未执行 Swift/XCTest/CLI/MCP；不能把 c6 成绩改署新的工具源码 SHA。原生 Mac 及完整候选仍待主线程统一。
