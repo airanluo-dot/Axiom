@@ -37,10 +37,38 @@ reference is independently calculated using Python Decimal from the exact
 rational 2/3. Its ordinary integral and equation references follow the stated
 elementary identities. Python is only a development verifier.
 
-At this baseline commit, no actual run of these nine new cases has completed.
-The suspected failure is not a verified result until the source-specific
-focused CI produces its raw transcript. The original requests and expected
-mathematical results will be retained when the cause is repaired.
+## Actual failed baseline
+
+The focused Ubuntu run [52933648185](https://github.com/airanluo-dot/Axiom/actions/runs/52933648185)
+built actual Build 65 CLI/MCP helpers from source
+`78cabcc314c221a90afd0bb8d80406158918e462`. Its product source is unchanged from
+`c66511c0c6957e033a28cb459f63a80633290e7e`; the baseline commit adds only this
+dedicated fixture, checker, documentation and focused workflow.
+
+Both prerequisite dependency checks and both helper builds succeeded. The
+existing three NaturalContext and six NaturalGrammar XCTest methods all
+passed. The new fixed reference checks passed **7/9 through CLI and 7/9
+through MCP**, with no provenance verification issues. Exactly the original
+two precision-enabled cases failed:
+
+- The integral returned `status=undefinedIntegrand`, `converged=false` and
+  reported `Undefined variable: a` in both independent components.
+- The equation returned `status=undetermined`, `isComplete=false` and no roots.
+
+The same two operations without the precision override, their direct-operation
+controls, the true 50-place scalar calculation and both previews passed.
+The result is a real product failure, not a native UI test result.
+
+The complete [original responses](Evidence/NaturalPrecision-Before/ReferenceResults.json),
+[decoded job log](Evidence/NaturalPrecision-Before/Job.log) and
+[source/artifact identity](Evidence/NaturalPrecision-Before/SourceIdentity.json)
+are retained before a product repair. Source fingerprint:
+`f06ad31d14dbba3d356ea56f0106a7ab4a6a62dea03ae9d7e962a22626d627ef`.
+Artifact `18316931402` is 40,280 bytes with GitHub-reported SHA-256
+`26217ad5857ba6b471b9f8e6b9151f947c8ea7b318b58773b5ad9a889c877483`.
+The artifact ZIP is identified here, not represented as independently downloaded.
+The original nine requests and expected mathematical results remain fixed
+for the repair. All 358 original requirements and native acceptance remain pending.
 
 ## Commands
 
