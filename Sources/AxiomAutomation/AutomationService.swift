@@ -279,7 +279,7 @@ public struct AutomationService: Sendable {
         return result
     }
     public static func errorValue(_ error: Error) -> JSONValue {
-        if let failure = error as? DocumentError {
+        if let failure = (error as? DocumentError) ?? DocumentCodec.versionDiagnostic(for: error) {
             switch failure {
             case .unsupportedVersion(let actual):
                 return .object(["code": .string("unsupported_document_version"),

@@ -36,10 +36,18 @@ final class DocumentCompatibilityTests: XCTestCase {
         for header in ["{}", "{\"schemaVersion\":null}", "{\"schemaVersion\":true}",
                        "{\"schemaVersion\":1.5}", "{\"schemaVersion\":\"1\"}"] {
             XCTAssertThrowsError(try DocumentCodec.decode(Data(header.utf8))) { error in
-                guard case DocumentError.invalidVersionHeader = error else { return XCTFail("Invalid version: \(error)") }
+                XCTAssertTrue(error is DecodingError)
+                guard case .invalidVersionHeader? = DocumentCodec.versionDiagnostic(for: error) else {
+                    return XCTFail("Missing version diagnostic: \(error)")
+                }
+                if header == "{}" {
+                    guard case DecodingError.keyNotFound(let key, _) = error else { return XCTFail("Missing key type lost") }
+                    XCTAssertEqual(key.stringValue, "schemaVersion")
+                }
             }
         }
         XCTAssertThrowsError(try DocumentCodec.decode(Data("{\"schemaVersion\":1}".utf8))) { error in
+            XCTAssertNil(DocumentCodec.versionDiagnostic(for: error))
             guard case DecodingError.keyNotFound = error else { return XCTFail("Current body error lost: \(error)") }
         }
     }

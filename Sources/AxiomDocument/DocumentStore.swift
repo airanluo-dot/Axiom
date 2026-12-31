@@ -22,12 +22,41 @@ public enum DocumentCodec {
             // Foundation can report a nonintegral JSON number with its
             // internal conversion error before creating a DecodingError.
             // Confine this mapping to the Int header read, never the body.
-            catch { throw DocumentError.invalidVersionHeader }
+            catch {
+                let reason = DocumentError.invalidVersionHeader
+                let mismatch = DecodingError.Context(codingPath: decoder.codingPath + [Header.schemaVersion],
+                                                     debugDescription: reason.localizedDescription,
+                                                     underlyingError: reason)
+                // Keep Codable's missing-key, null, and type distinctions.
+                switch error {
+                case DecodingError.keyNotFound(let key, _):
+                    throw DecodingError.keyNotFound(key, .init(codingPath: decoder.codingPath,
+                        debugDescription: reason.localizedDescription, underlyingError: reason))
+                case DecodingError.valueNotFound(let type, _): throw DecodingError.valueNotFound(type, mismatch)
+                case DecodingError.typeMismatch(let type, _): throw DecodingError.typeMismatch(type, mismatch)
+                default: throw DecodingError.dataCorrupted(mismatch)
+                }
+            }
             guard version == WorkspaceDocument.currentSchemaVersion else {
                 throw DocumentError.unsupportedVersion(version)
             }
             document = try WorkspaceDocument(from: decoder)
         }
+    }
+
+    /// Preserve the typed Swift error while exposing one stable diagnostic
+    /// to the adapters. A nested field also named schemaVersion is unrelated.
+    public static func versionDiagnostic(for error: Error) -> DocumentError? {
+        let context: DecodingError.Context
+        switch error {
+        case DecodingError.keyNotFound(_, let c), DecodingError.valueNotFound(_, let c),
+             DecodingError.typeMismatch(_, let c), DecodingError.dataCorrupted(let c):
+            context = c
+        default: return nil
+        }
+        guard let reason = context.underlyingError as? DocumentError,
+              case .invalidVersionHeader = reason else { return nil }
+        return reason
     }
 
     public static func encode(_ document: WorkspaceDocument) throws -> Data {

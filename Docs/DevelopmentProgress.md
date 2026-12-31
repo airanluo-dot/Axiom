@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## TypedVersionErrors67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `d93db4096e67b236fa6103d42d5eba2f12979d79`. The source fingerprint is
+`0b0882784e783b70eb69931bd854c591838cc1f5791e013aca5b429b16882bc1`. [Results and commands](Evidence/Cloud-TypedVersionErrors67.json)
+and [raw outputs](Evidence/Cloud-TypedVersionErrors67.zip) are from Linux before the push.
+
+Two additional compatibility methods exposed seven mismatches on the first integration. A malformed version now remains a Swift DecodingError with a precise missing-key, null, type or corruption category. Its underlying header diagnostic still supplies the stable CLI and MCP code. Unsupported older inputs name the supported schema without calling them newer. All 67 selected XCTest methods, one Swift Testing method, original 18 compatibility rows per helper, 36 file cases, 60 format checks and 11 guide checks passed.
+
+Rerun python3 script/test_document_compatibility_reference.py with both helpers and check native open/unsupported file diagnostics. The prior 7eb6bee build does not include these changes.
+
+## Document version diagnosis after the original failing baseline
+
+Branch `codex/document-compatibility-20261231` integrates latest cloud `6f5ea70c63a34dd51fd46c1065042375c881d0fa` with original failure evidence `066975ccd0c2277a4ce6f33d0c42d6cc41ae48de`. Product changes are a small preflight of the declared integer schema and an accurate unsupported-version message. Current body validation and original file bytes are preserved. Four typed XCTest methods and the unchanged 18-per-helper reference follow the actual baseline (35 existing tests passed; each helper 10/18). Existing file-organization checks remain separate controls. The focused post-fix run is pending; the failed row is not prematurely marked passed. See [full provenance and scope](DocumentCompatibility.md). All 358 original acceptances remain pending, no release/tag.
+
 ## PlotContext67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `22f48ba84ba10f4dc51bd02aedd435954f4b8ae7`. The source fingerprint is

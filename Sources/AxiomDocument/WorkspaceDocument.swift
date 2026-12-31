@@ -152,7 +152,7 @@ public enum DocumentError: Error, LocalizedError, Sendable {
             if version > WorkspaceDocument.currentSchemaVersion {
                 return "Document schema \(version) is newer than this reader supports"
             }
-            return "Document schema \(version) is unsupported. The first Axiom workspace schema is 1."
+            return "Document schema \(version) is unsupported. This reader supports schema \(WorkspaceDocument.currentSchemaVersion)."
         case .conflict(let expected, let actual): return "External changes detected; expected revision \(expected), found \(actual). Reload before saving."
         case .exists(let path): return "A file already exists at \(path)"
         case .missing(let path): return "No document exists at \(path)"

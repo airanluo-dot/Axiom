@@ -7834,6 +7834,12 @@
           "sourceFingerprint": "24c572da35be51391130df8757735b6e0f9855e746336ab43870bc571a84f05f",
           "record": "Docs/Evidence/Cloud-DocumentHeaders67.json",
           "scope": "Reject unsupported schema numbers before decoding changed bodies. Keep type, unknown field and mathematical validation under the known version."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "0b0882784e783b70eb69931bd854c591838cc1f5791e013aca5b429b16882bc1",
+          "record": "Docs/Evidence/Cloud-TypedVersionErrors67.json",
+          "scope": "DecodingError compatibility and underlying version diagnostics coexist. Original unknown-body checks preserved."
         }
       ]
     },
@@ -8018,6 +8024,12 @@
           "sourceFingerprint": "24c572da35be51391130df8757735b6e0f9855e746336ab43870bc571a84f05f",
           "record": "Docs/Evidence/Cloud-DocumentHeaders67.json",
           "scope": "Original earliest workspace, explicit copy and cross-protocol JSON and Markdown reopens. No invented schema 0 migration."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "0b0882784e783b70eb69931bd854c591838cc1f5791e013aca5b429b16882bc1",
+          "record": "Docs/Evidence/Cloud-TypedVersionErrors67.json",
+          "scope": "Original earliest version 1 input remains byte-identical and alternate header tests pass. No historical version 0 conversion inferred."
         }
       ]
     },
@@ -9707,10 +9719,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "22f48ba84ba10f4dc51bd02aedd435954f4b8ae7",
+    "implementationParent": "d93db4096e67b236fa6103d42d5eba2f12979d79",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "A real callback ran twice per statistical drawing and produced a different color than the geometry data. Four assertions failed in one method. The shared SVG path and native 2D data adapters now use the same prepared engine for sample and object colors, preserving the original component order. All 65 XCTest and five Swift Testing methods passed. Verified 17 chart interchange, 27 expression, 11 guide and 32 list checks per adapter plus the 60-case format round trip.",
+    "validation": "Two additional compatibility methods exposed seven mismatches on the first integration. A malformed version now remains a Swift DecodingError with a precise missing-key, null, type or corruption category. Its underlying header diagnostic still supplies the stable CLI and MCP code. Unsupported older inputs name the supported schema without calling them newer. All 67 selected XCTest methods, one Swift Testing method, original 18 compatibility rows per helper, 36 file cases, 60 format checks and 11 guide checks passed.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9835,8 +9847,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "1b882e139ed02ad9801a7624161674c1ac5a034f327021fa1f836dc4ee4e914b",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-PlotContext67.json",
+    "sourceFingerprint": "0b0882784e783b70eb69931bd854c591838cc1f5791e013aca5b429b16882bc1",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-TypedVersionErrors67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
