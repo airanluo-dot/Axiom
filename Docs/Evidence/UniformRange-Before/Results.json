@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "phase": "before",
+  "nativeExecuted": false,
+  "issues": [
+    "Original XCTest assertions failed, errored or were skipped",
+    "CLI original interval assertions failed",
+    "MCP original interval assertions failed",
+    "Uniform range reference did not pass",
+    "TESTS step did not succeed: failure",
+    "REFERENCE step did not succeed: failure"
+  ],
+  "references": {
+    "UniformRange": {
+      "sha256": "652fbb12857b0f9111cc1384026a4b9516b1c499477ee0e62720383f65b93900",
+      "cases": 111,
+      "protocols": {
+        "CLI": {
+          "status": "complete",
+          "executedCases": 111,
+          "checkedCases": 111,
+          "passedCases": 53,
+          "issues": []
+        },
+        "MCP": {
+          "status": "complete",
+          "executedCases": 111,
+          "checkedCases": 111,
+          "passedCases": 53,
+          "issues": []
+        }
+      },
+      "passed": false,
+      "verificationIssues": []
+    },
+    "StudentInterval": {
+      "sha256": "b7ea9b30ea5fb265386ab79103d1cadb89309d4b4c421d2c68762c335562bd8d",
+      "cases": 78,
+      "protocols": {
+        "CLI": {
+          "status": "complete",
+          "executedCases": 78,
+          "checkedCases": 78,
+          "passedCases": 78,
+          "issues": []
+        },
+        "MCP": {
+          "status": "complete",
+          "executedCases": 78,
+          "checkedCases": 78,
+          "passedCases": 78,
+          "issues": []
+        }
+      },
+      "passed": true,
+      "verificationIssues": []
+    }
+  },
+  "scope": "Fixed Uniform distribution range and retained tail/inference checks on Linux. No native, physical or complete-release acceptance.",
+  "sourceCommit": "498b636deb0ba3f903e3bda4aa25e59756c70302",
+  "sourceFingerprint": "589ea200d95c4559690beb7e72808ac8072b2dbaeabd2732424834406d58ceb3",
+  "worktreeChanges": [],
+  "sourceIdentity": {
+    "sourceCommit": "498b636deb0ba3f903e3bda4aa25e59756c70302",
+    "baseSource": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+    "sourceFingerprint": "589ea200d95c4559690beb7e72808ac8072b2dbaeabd2732424834406d58ceb3",
+    "phase": "before",
+    "productDifferencesFromBase": [],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "nativeExecuted": false
+  },
+  "stepOutcomes": {
+    "IDENTITY": "success",
+    "DEPENDENCIES": "success",
+    "HELPERS": "success",
+    "TESTS": "failure",
+    "REFERENCE": "failure",
+    "STUDENT": "success"
+  },
+  "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "binarySHA256": {
+    "axiom": "6b1257397f7670f04573835fd2896fc92718e9d64301ac0df6140d3eff1e2a13",
+    "axiom-mcp": "48255894e7ff87b29f25d731c0f68fa8b8a63be49713672be0e9157f4b15c7b7"
+  },
+  "xctest": {
+    "path": "Tests.xml",
+    "sha256": "0bd41eadcde22937f4f970710cae9166a01efeb37ce5b35439cd98f71c986bec",
+    "executed": 32,
+    "unique": 32,
+    "passed": 25,
+    "failures": [
+      {
+        "class": "UniformDistributionRangeTests",
+        "method": "testMomentFieldsKeepFiniteDeviationWhenVarianceCannotBeStored",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.UniformDistributionRangeTests\" name=\"testMomentFieldsKeepFiniteDeviationWhenVarianceCannotBeStored\" time=\"0.021104648\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "UniformDistributionRangeTests",
+        "method": "testDensityRejectsOnlyAnUnrepresentableFinalDensity",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.UniformDistributionRangeTests\" name=\"testDensityRejectsOnlyAnUnrepresentableFinalDensity\" time=\"0.026835293\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "UniformDistributionRangeTests",
+        "method": "testFiniteWideEndpointsDoNotRequireARepresentableIntermediateWidth",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.UniformDistributionRangeTests\" name=\"testFiniteWideEndpointsDoNotRequireARepresentableIntermediateWidth\" time=\"0.028674107\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "UniformDistributionRangeTests",
+        "method": "testRoundedWidthIsNotTheFinalProbabilityOrDensity",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.UniformDistributionRangeTests\" name=\"testRoundedWidthIsNotTheFinalProbabilityOrDensity\" time=\"0.021218736\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "UniformDistributionRangeTests",
+        "method": "testSamplingKeepsTheOriginalOpenGridAndFiniteSupport",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.UniformDistributionRangeTests\" name=\"testSamplingKeepsTheOriginalOpenGridAndFiniteSupport\" time=\"0.028523424\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "UniformDistributionRangeTests",
+        "method": "testSubnormalAffineQuantilesRoundOnlyTheCompleteCoordinate",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.UniformDistributionRangeTests\" name=\"testSubnormalAffineQuantilesRoundOnlyTheCompleteCoordinate\" time=\"0.023304172\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "UniformDistributionRangeTests",
+        "method": "testTypedUniformValidationAndRoundTripPreserveFiniteEndpoints",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.UniformDistributionRangeTests\" name=\"testTypedUniformValidationAndRoundTripPreserveFiniteEndpoints\" time=\"0.023011962\">\n<failure message=\"failure\" />\n</testcase>\n"
+      }
+    ],
+    "identities": [
+      [
+        "DistributionMomentScalingTests",
+        "testFVarianceAndLocationScaleStudentDeviationUseOriginalExactInputs"
+      ],
+      [
+        "DistributionDensityScalingTests",
+        "testExistingSupportAndFiniteParameterContractsRemainExplicit"
+      ],
+      [
+        "DistributionMomentScalingTests",
+        "testBetaRetainsRepresentableDeviationWhenMeanAndVarianceAreTooSmall"
+      ],
+      [
+        "DistributionDensityScalingTests",
+        "testIndependentScaledDensityValuesRetainRepresentableTails"
+      ],
+      [
+        "DistributionSummaryCancellationTests",
+        "testCancelledSummaryPropagatesCancellation"
+      ],
+      [
+        "DistributionMomentScalingTests",
+        "testNormalAndExponentialDeviationDoesNotDependOnRepresentableVariance"
+      ],
+      [
+        "DistributionMomentScalingTests",
+        "testUndefinedMomentsAndGenuineDegenerateDistributionsRemainDistinct"
+      ],
+      [
+        "DistributionMomentScalingTests",
+        "testSymmetricBetaMomentsSurviveIntermediateOverflow"
+      ],
+      [
+        "DistributionTailTests",
+        "testBetaComplementsUseUpperTailRatherThanRoundedCDF"
+      ],
+      [
+        "DistributionTailTests",
+        "testCDFAndStrictSurvivalPartitionProbabilityAtFiniteAndInfiniteBounds"
+      ],
+      [
+        "DistributionTailTests",
+        "testGammaAndChiSquareDirectUpperTailsAndTinyShape"
+      ],
+      [
+        "DistributionTailTests",
+        "testGeometricExponentialDiscreteAndFTailsRetainSmallMass"
+      ],
+      [
+        "DistributionTailTests",
+        "testLargeDegreeBetaRatioAndStudentNormalLimit"
+      ],
+      [
+        "DistributionTailTests",
+        "testNormalRightTailAndEightToNineIntervalRemainNonzero"
+      ],
+      [
+        "DistributionTailTests",
+        "testNarrowNormalIntervalUsesDensityInsteadOfCancellingCentralCDFs"
+      ],
+      [
+        "DistributionTailTests",
+        "testPoissonAndBinomialIntervalsKeepBothIntegerEndpoints"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testAdjacentNoncentralEndpointsUseTheirWholeInterval"
+      ],
+      [
+        "DistributionTailTests",
+        "testStudentDirectComplementFixesThePublishedPooledTRegression"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testEqualReversedAndInvalidParameterSemanticsRemainExplicit"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testCentralIntervalsPreservePositiveMassAcrossIntegerDegrees"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testMirroredAndCrossCenterIntervalsKeepTheSameMass"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testLocationScaleIsAppliedBeforeTheFinalProbabilityProjection"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testOriginalInfiniteEndpointAndFullRangeSemanticsRemain"
+      ],
+      [
+        "UniformDistributionRangeTests",
+        "testMomentFieldsKeepFiniteDeviationWhenVarianceCannotBeStored"
+      ],
+      [
+        "UniformDistributionRangeTests",
+        "testDensityRejectsOnlyAnUnrepresentableFinalDensity"
+      ],
+      [
+        "UniformDistributionRangeTests",
+        "testFiniteWideEndpointsDoNotRequireARepresentableIntermediateWidth"
+      ],
+      [
+        "UniformDistributionRangeTests",
+        "testRoundedWidthIsNotTheFinalProbabilityOrDensity"
+      ],
+      [
+        "UniformDistributionRangeTests",
+        "testOriginalEndpointNonfiniteAndInvalidParameterContractsRemain"
+      ],
+      [
+        "UniformDistributionRangeTests",
+        "testSamplingKeepsTheOriginalOpenGridAndFiniteSupport"
+      ],
+      [
+        "UniformDistributionRangeTests",
+        "testSubnormalAffineQuantilesRoundOnlyTheCompleteCoordinate"
+      ],
+      [
+        "UniformDistributionRangeTests",
+        "testTypedUniformValidationAndRoundTripPreserveFiniteEndpoints"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testTwoTinyHalvesAreCombinedBeforeUnderflowRounding"
+      ]
+    ]
+  },
+  "passed": false
+}

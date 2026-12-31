@@ -42,3 +42,18 @@ Focused Linux 使用仓库已有 Swift 6.2.0 固定镜像、原依赖锁与两�
 只有真实 before 定位后才修改产品。候选优先复用既有 GMP Rational 与 MPFR 有界投影，对完整线性式/比值最后一次舍入；不新写大数、不改全局精度、不引入 Python 运行时。若移除中间宽度限制，必须同时验证全部可达 uniform 操作：PDF、CDF、survival、区间、quantile、random 和 summary。真正无法表示的最终密度/矩仍按原错误或 omission 合同报告，不静默输出 NaN、无穷或错误零。
 
 Student t 原 c6 整体失败及 e73 仅 ABI 续查证据不受本任务改动。Mac / Apple Silicon、完整组合和最终产品验收仍由主线程后续统一。
+
+## 首轮实际基线：498b636d
+
+[run53003807082](https://github.com/airanluo-dot/Axiom/actions/runs/53003807082)，job `164116346292`，真实源码 `498b636deb0ba3f903e3bda4aa25e59756c70302`，FP `589ea200d95c4559690beb7e72808ac8072b2dbaeabd2732424834406d58ceb3`。helpers 实际 Build 72，产品与 fc8 完全相同。
+
+- 依赖检查、独立参考自检和两个 helpers 构建成功。原 XML 有 32 个唯一方法，25 通过、7 失败、0 error/skip；原 24 个控制均通过。
+- CLI/MCP 各完整执行 111 请求，原检查器各 53/111 通过，verificationIssues 为空；原 Student t 区间控制每接口 78/78 通过。
+- wide 端点首先被参数 guard 拒绝，真实没有得到概率 0。普通 a=-2^-53,b=1 的 PDF / 右侧区间返回 1，而独立最终结果为 nextDown(1)；CDF 返回 2^-53 而应为其 nextDown。
+- ±leastNonzeroMagnitude 的 1/4、3/4 分位数分别返回 −least、+least，而完整仿射式应最终舍入为 −0、+0。相同中间舍入影响固定种子样本，近最大值分位数也有真实误差。
+- 不能把全部 58 条原检查失败都称为产品缺陷：其中 3 条来自本次新参考对 summary 范围合同的误解。既有 `StatisticalRounding.optional` 先按原始精确幅值比较最小/最大有限范围；真实标准差小于 least 时应 omission 加诊断，即便最近 IEEE 值恰好是 least，也不放开该既有合同。新单测后半段的相同 tiny-SD 期望也须更正；不改变产品 summary 算法。
+- `wide-summary/variance` 的原检查仅匹配 domain_error，因此错误地接受了分布构造阶段的同码拒绝。后续将加强为字段本身的真实诊断，不把它当作方差操作已经执行。
+
+原件在 `Docs/Evidence/UniformRange-Before/`。原 collector ZIP 为 72,286 字节，SHA256 `7bb6cd9d4e452fa28e9331b3fcb60abf3f6a5817045bf89e14d820f365a1488b`，14 成员全核验。原 decoded job log 的 UTF-8 bytes/SHA 为 457,775 / `893f6b78b86950b1c89e1daa0615ba7f856487825b2b45227ad0851ae370893b`。官方外层 ZIP 仅保存 metadata，没有冒称已重新下载核验。
+
+48 个原输入保持不变；原数值失败、原范围参考错误与后续纠正分别留档，不覆盖首轮 53/111 和 7 个失败方法。
