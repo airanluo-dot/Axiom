@@ -1,0 +1,212 @@
+name: Spatial export context checks
+on:
+  push:
+    branches: [codex/spatial-export-context-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - '.github/workflows/spatial-export-context.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-spatial-export-context-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  spatial-export-context:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install locked build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check actual native arithmetic, formula sources and version
+        id: dependencies
+        run: |
+          mkdir -p artifacts/spatial-export-context
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/spatial-export-context/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/spatial-export-context/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/test_spatial_entities_reference.py script/test_statistical_plot_persistence_reference.py script/test_list_control_reference.py
+          python3 script/sync_schemas.py
+      - name: Preserve verified dependencies even if a mathematical assertion fails
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Identify the actual checkout
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 -u - <<'PY'
+          import json, os, pathlib, platform, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual source differs from the triggering commit')
+          record = dict(sourceCommit=source, sourceFingerprint=source_fingerprint(),
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(),
+                        nativeUIExecuted=False, nativePixelsInspected=False)
+          pathlib.Path('artifacts/spatial-export-context/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - name: Parse the native consumer without claiming SDK compilation
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomAutomation/PlotRendering.swift Sources/AxiomApp/Views/Plot3DView.swift 2>&1 | tee artifacts/spatial-export-context/macos-syntax.log
+      - name: Build the actual CLI and MCP helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/spatial-export-context/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/spatial-export-context/mcp-build.log
+      - name: Exercise the actual native-export preparation and record all observations
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --jobs 2 --filter SpatialExportContextTests --xunit-output artifacts/spatial-export-context/context-tests.xml 2>&1 | tee artifacts/spatial-export-context/context-tests.log
+      - name: Retain existing spatial, native palette, list and 2D context controls
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'SpatialPlotDefinitionTests|SpatialColorContextTests|PlotSeriesIntegrationTests|NativePlotSeriesTests|NativePrimitivePlotTests|NativeStatisticalSettingsTests|PlotColorTests|PlotParameterColorTests|SpatialPrimitiveGeometryTests|StatisticalPlotPersistenceContractTests|TangentPlaneTests|PointInspectionTests|PlotInteractionTests' --xunit-output artifacts/spatial-export-context/control-tests.xml 2>&1 | tee artifacts/spatial-export-context/control-tests.log
+      - name: Preserve the original spatial entity reference
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_spatial_entities_reference.py 2>&1 | tee artifacts/spatial-export-context/spatial-reference.log
+      - name: Preserve the fixed statistical persistence reference
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_plot_persistence_reference.py 2>&1 | tee artifacts/spatial-export-context/statistical-reference.log
+      - name: Preserve all original lazy list controls
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_list_control_reference.py 2>&1 | tee artifacts/spatial-export-context/list-reference.log
+      - name: Preserve collection-shape controls
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_collection_control_shapes.py 2>&1 | tee artifacts/spatial-export-context/collection-reference.log
+      - name: Preserve actual failed or successful preparation records
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          python3 -u - <<'PY'
+          import base64, hashlib, json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          output = root/'artifacts/spatial-export-context'
+          result = json.loads((output/'SourceIdentity.json').read_text())
+          result.update(schemaVersion=1, scope='actual shared preparation consumed by native 3D exports; no native drawing or pixel claim',
+                        nativeDrawingExecuted=False, nativeUIExecuted=False, verificationIssues=[])
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def xml_result(path):
+              if not path.is_file():
+                  result['verificationIssues'].append('Missing actual XCTest XML: '+path.name)
+                  return dict(count=0, groups={}, failuresOrSkips=[])
+              cases = list(ET.parse(path).getroot().iter('testcase'))
+              groups, failures = {}, []
+              for case in cases:
+                  name = case.get('classname', '')
+                  groups[name] = groups.get(name, 0) + 1
+                  if any(case.find(tag) is not None for tag in ('failure','error','skipped')):
+                      failures.append(dict(classname=name, name=case.get('name'), detail='; '.join(
+                          (child.text or child.get('message','')) for child in case if child.tag in ('failure','error','skipped'))))
+              return dict(count=len(cases), groups=groups, failuresOrSkips=failures)
+          result['contextXCTest'] = xml_result(output/'context-tests.xml')
+          result['retainedControlXCTest'] = xml_result(output/'control-tests.xml')
+          expected = {
+              'AxiomAutomationTests.SpatialPlotDefinitionTests': 4,
+              'AxiomAppTests.SpatialColorContextTests': 2,
+              'AxiomAppTests.NativeStatisticalSettingsTests': 8,
+              'AxiomAppTests.NativePlotSeriesTests': 7,
+              'AxiomAppTests.NativePrimitivePlotTests': 4,
+              'AxiomAutomationTests.StatisticalPlotPersistenceContractTests': 8
+          }
+          if result['contextXCTest']['count'] != 7 or result['contextXCTest']['groups'].get('AxiomAutomationTests.SpatialExportContextTests') != 7:
+              result['verificationIssues'].append('The seven exact spatial export regression methods did not all execute')
+          if any(result['retainedControlXCTest']['groups'].get(key,0) < count for key,count in expected.items()):
+              result['verificationIssues'].append('Existing independent spatial/context controls were omitted')
+          observations = []
+          path = output/'context-tests.log'
+          if path.is_file():
+              for line in path.read_text(errors='strict').splitlines():
+                  if line.startswith('AXIOM_SPATIAL_EXPORT_CASE '):
+                      observations.append(json.loads(line.split(' ',1)[1]))
+          expected_cases = {'curve','parametric-surface','explicit-surface','implicit-surface',
+                            'strict-region','recognized-primitive','explicit-primitive'}
+          identities = [(item.get('case'),item.get('scope')) for item in observations]
+          if len(identities) != 14 or set(identities) != {(name,scope) for name in expected_cases for scope in ('samples','objects')}:
+              result['verificationIssues'].append('Missing, duplicated or unexpected actual spatial preparation observations')
+          result['observations'] = observations
+          result['testSHA256'] = digest(root/'Tests/AxiomAutomationTests/SpatialExportContextTests.swift')
+          result['binarySHA256'] = {name: digest(root/'.build/debug'/name) for name in ('axiom','axiom-mcp') if (root/'.build/debug'/name).is_file()}
+          result['referenceChecks'] = []
+          for path in [
+              root/'artifacts/spatial-entities/ReferenceResults.json',
+              root/'artifacts/statistical-persistence/ReferenceResults.json',
+              root/'artifacts/list-control-reference/ReferenceResults.json',
+              root/'artifacts/collection-control-shape/ReferenceResults.json'
+          ]:
+              if not path.is_file():
+                  result['verificationIssues'].append('Missing independent reference receipt: '+str(path))
+                  continue
+              value = json.loads(path.read_text())
+              metadata = {key:value.get(key) for key in ('sourceCommit','sourceFingerprint','caseCount','cliPassed','mcpPassed','passedCases','passed','verificationIssues')}
+              if 'protocols' in value:
+                  metadata['protocolPassedCases'] = {key:item.get('passedCases') for key,item in value['protocols'].items()}
+              metadata.update(path=str(path), sha256=digest(path))
+              result['referenceChecks'].append(metadata)
+              if value.get('passed') is not True or value.get('verificationIssues'):
+                  result['verificationIssues'].append('Independent reference did not pass: '+str(path))
+          result['passed'] = (not result['verificationIssues'] and not result['contextXCTest']['failuresOrSkips']
+                              and not result['retainedControlXCTest']['failuresOrSkips'])
+          data = (json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode()
+          (output/'PreparationResults.json').write_bytes(data)
+          print('AXIOM_SPATIAL_EXPORT_METADATA '+json.dumps({key:result[key] for key in
+              ('sourceCommit','sourceFingerprint','testSHA256','binarySHA256','contextXCTest','retainedControlXCTest','referenceChecks','verificationIssues','passed')}))
+          print('AXIOM_SPATIAL_EXPORT_RECEIPT_BEGIN')
+          encoded = base64.b64encode(data).decode()
+          for index in range(0,len(encoded),12000):
+              print(encoded[index:index+12000])
+          print('AXIOM_SPATIAL_EXPORT_RECEIPT_END')
+          if not result['passed']:
+              print('AXIOM_SPATIAL_EXPORT_GATE_FAILED')
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: SpatialExportContext-${{ github.sha }}
+          path: |
+            artifacts/spatial-export-context
+            artifacts/spatial-entities
+            artifacts/statistical-persistence
+            artifacts/list-control-reference
+            artifacts/collection-control-shape
+            .native-math/receipt.json
+          retention-days: 14
+          if-no-files-found: error

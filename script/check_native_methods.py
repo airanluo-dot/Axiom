@@ -10,6 +10,9 @@ import xml.etree.ElementTree as ET
 from version import ROOT
 
 XCTESTS = {
+    'AxiomAutomationTests.SpatialExportContextTests': [
+        'testActualMixedPDFAndSpatialPNGKeepOneMeasurementPerExport',
+    ],
     'AxiomAppTests.NativePointReadoutTests': [
         'testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates',
         'testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision',
