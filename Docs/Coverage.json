@@ -2120,6 +2120,12 @@
           "scope": "Linux trial helpers completed 78 requests per interface with 58 mismatches each on the unchanged narrow-interval references. Both optimized and debug failures retained."
         },
         {
+          "sourceCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+          "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
+          "record": "Docs/Evidence/Cloud-Verification77/ExtraChecks.json",
+          "scope": "Student t 20/78 to 78/78 per interface on identical requests. Additional constructed complex spaces 255/255. Independent ellipse arc-length checks found 28 differences per interface for rotations."
+        },
+        {
           "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
           "evidenceCommit": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
           "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
@@ -2336,6 +2342,12 @@
           "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
           "record": "Docs/Evidence/StudentInterval76/Readback.json",
           "scope": "Linux trial helpers completed 78 requests per interface with 58 mismatches each on the unchanged narrow-interval references. Both optimized and debug failures retained."
+        },
+        {
+          "sourceCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+          "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
+          "record": "Docs/Evidence/Cloud-Verification77/ExtraChecks.json",
+          "scope": "Student t 20/78 to 78/78 per interface on identical requests. Additional constructed complex spaces 255/255. Independent ellipse arc-length checks found 28 differences per interface for rotations."
         },
         {
           "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
@@ -4388,6 +4400,12 @@
           "scope": "The original Linux job found a verifier regression in MCP scalar decoding. A local replay on the same executables with unchanged replies passed all 38 fixed cases on both interfaces after correcting the checker."
         },
         {
+          "sourceCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+          "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
+          "record": "Docs/Evidence/Cloud-Verification77/ExtraChecks.json",
+          "scope": "Student t 20/78 to 78/78 per interface on identical requests. Additional constructed complex spaces 255/255. Independent ellipse arc-length checks found 28 differences per interface for rotations."
+        },
+        {
           "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
           "evidenceCommit": "66220f18f1644ca297049ac234727253954919c7",
           "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
@@ -4937,6 +4955,12 @@
           "record": "Docs/Evidence/ConicPerimeter/After/Summary.json",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52995632703",
           "scope": "Source-specific Linux bounded ellipse perimeter: 41 selected XCTest, 34 cases per helper and 23 native ABI controls. Current 38-case area combination and native UI remain unverified."
+        },
+        {
+          "sourceCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+          "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
+          "record": "Docs/Evidence/Cloud-Verification77/ExtraChecks.json",
+          "scope": "Student t 20/78 to 78/78 per interface on identical requests. Additional constructed complex spaces 255/255. Independent ellipse arc-length checks found 28 differences per interface for rotations."
         }
       ]
     },
@@ -6580,6 +6604,12 @@
           "record": "Docs/Evidence/ComplexMatrixSpaces-After-2db91f.json",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52996333964",
           "scope": "Source-specific Linux exact QQ(i) rank and four vector-space operations: 78 selected XCTest and 48 fixed cases per helper. No current combined/native or full vector-space acceptance."
+        },
+        {
+          "sourceCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+          "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
+          "record": "Docs/Evidence/Cloud-Verification77/ExtraChecks.json",
+          "scope": "Student t 20/78 to 78/78 per interface on identical requests. Additional constructed complex spaces 255/255. Independent ellipse arc-length checks found 28 differences per interface for rotations."
         }
       ]
     },
@@ -11160,8 +11190,8 @@
     "verificationRecord": "Docs/DevelopmentProgress.md",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
-    "validation": "The fd9e946 Student interval ABI had 36 numeric, 17 boundary and 36 concurrent checks. Exact merged-source runs are recorded separately.",
-    "ciStatus": "Combined Build 77 has not yet run.",
+    "validation": "59 local checks, 1611 XCTest, 75 Swift Testing, 78 reference suites and 24 optimized groups passed. Extra angular probes found 28 of 80 perimeter differences per protocol. See Cloud-Verification77/ExtraChecks.json.",
+    "ciStatus": "GitHub Linux passed 78 suites and 10 optimized groups. Mac run is independent. No earlier CI is a release inspection.",
     "sourceIdentity": "The fingerprint covers release sources. Check actual commit and tree from the matching workflow before use.",
     "releaseStatus": "Build 77 trial candidate under review. No release at this checkpoint.",
     "precedingMain": {
@@ -11306,6 +11336,11 @@
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
     "evidenceParent": "fd434ca0919d97d047538827b05be3835f0adabb",
     "featureAndPhysicalAcceptanceRequired": false,
+    "implementationCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+    "sourceTree": "50067206bef40416f695debd598aa6cb347932b8",
+    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53003124134",
+    "verifiedPortable": "Docs/Evidence/Cloud-Verification77/Cloud-Portable-90aa412.json",
+    "localReceipt": "Docs/Evidence/Cloud-Verification77/Cloud-clean77-Results.json",
     "priorMathEvidenceCommit": "8851dc9631795d21bbebf8e8b843bd64ac0d8911"
   }
 }

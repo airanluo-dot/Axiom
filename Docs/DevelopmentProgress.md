@@ -1,16 +1,25 @@
 # Axiom development continuation
-## Build 77 的数学验证与已知旋转问题
 
-[源码 6a2ecef](https://github.com/airanluo-dot/Axiom/commit/6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec)
-本地通过 1,611 项 XCTest、75 项 Swift Testing、78 套参考和 24 组独立优化检查。
-Student t 区间的同一批 78 个请求在两种配置的两端均通过。
+## Build 77 · 两种配置的交叉验证
+
+[6a2ecef](https://github.com/airanluo-dot/Axiom/commit/6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec)
+与 PR 4 临时合并 `90aa412` 的 Git 树相同。
+[本地 59 条命令](Evidence/Cloud-Verification77/Cloud-clean77-Results.json)、
+[独立优化版 24 组](Evidence/Cloud-Verification77/Cloud-Optimized77.json)和
+[GitHub Linux](Evidence/Cloud-Verification77/Cloud-Portable-90aa412.json)已分别核验。
+两个 Linux 环境各通过 1,611 项 XCTest、75 项 Swift Testing 和 78 套接口检查。
+[云端优化版](Evidence/Cloud-Verification77/OptimizedGitHub.json)复核了 10 组实际调用。
+
+- [区间对照与新增探针](Evidence/Cloud-Verification77/ExtraChecks.json)保留旧失败。
+  39 组参数、每组两条路径，原请求字节与数学参考保持一致，每端 20/78 提升到 78/78。
+  独立直接积分密度的 208 个案例也逐位吻合。
+- [试用流程](Evidence/Cloud-Verification77/Cloud-Trial77.json)和
+  [旧文档兼容](Evidence/Cloud-Verification77/Cloud-Compatibility77.json)通过。
+- 补充复矩阵构造每端 255 项通过。旋转椭圆的独立弧长探针每端 52/80 通过，
+  16 项转换报错、12 项相差一个浮点间隔。两种配置都复现，原始记录未覆盖。
+
 [8851dc9 原始分支](https://github.com/airanluo-dot/Axiom/blob/8851dc9631795d21bbebf8e8b843bd64ac0d8911/Docs/DevelopmentProgress.md)
-的补充 ABI 原件和面积回放记录已合并。两份产品源码只有内部构建号不同。
-本次 [CI](https://github.com/airanluo-dot/Axiom/actions/runs/53003124134) 另行记录。
-
-独立附加验证发现，绕原点旋转带有极大或极小半轴的显式椭圆会在通用曲线转换中失败。
-另外 12 个常规周长结果与原始参数弧长相差一个 binary64 间隔。
-复数空间的 51 个矩阵、每个矩阵 5 个操作在两种配置和每个接口均通过。
+的补充 ABI 原件和面积回放记录已合并。与 `6a2ecef` 相比，Sources 只有内部构建号不同。
 
 ## Build 77 · 同仓库合并验证
 
