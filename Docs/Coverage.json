@@ -3162,6 +3162,12 @@
           "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
           "record": "Docs/Evidence/Cloud-StatisticalExpressions66.json",
           "scope": "Histogram expressions, exact observations, empty-bin topology and clipping. Direct binary64 edge issue open."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "64cce841578714929d10e1f533326fc7ca338dc026a2f7aa04ff66c3c34e70cc",
+          "record": "Docs/Evidence/Cloud-BinEdges66.json",
+          "scope": "True half-open binary64 boundary, exact and real width distinctions, density and projected center checks."
         }
       ]
     },
@@ -3179,6 +3185,12 @@
           "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
           "record": "Docs/Evidence/Cloud-StatisticalExpressions66.json",
           "scope": "Dot plot expressions, original indices, real and binned positions. Direct binary64 edge issue open."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "64cce841578714929d10e1f533326fc7ca338dc026a2f7aa04ff66c3c34e70cc",
+          "record": "Docs/Evidence/Cloud-BinEdges66.json",
+          "scope": "Original indices, equal-value ordering, dot stacks and projected positions across adjacent binary64 samples."
         }
       ]
     },
@@ -9530,10 +9542,10 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "e3f631e85631ee8e6315e514dba73f9da6d79a26",
+    "implementationParent": "b825cce4474fd9bc76b4e5e6d26b5653f04aaf3e",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Integrated histogram, dotplot and boxplot descriptors into the shared evaluator, retained statistical geometry, native Canvas routing, preview and inspector. Original 5/27 results include a missing document title in one baseline request. After restoring that required field and the product implementation, each adapter passed 27/27. All 86 selected XCTest methods, 39 fence checks, 32 list-control checks, 7 point pairs, 11 guide cases and document listing and student controls passed. The older direct binary64 bin-edge discrepancy remains separate.",
+    "validation": "The direct and table routes first passed 28/36 across the original grid cases. Independent projection and density checks passed 22/48 per adapter. Three numerical methods failed. Combined exact grid and fused residual checks now pass 36/36 and 48/48. Each executable also passed 27 statistical expression, 39 fence and 32 lazy list cases. All 59 selected XCTest methods passed.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9658,8 +9670,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-StatisticalExpressions66.json",
+    "sourceFingerprint": "64cce841578714929d10e1f533326fc7ca338dc026a2f7aa04ff66c3c34e70cc",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-BinEdges66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

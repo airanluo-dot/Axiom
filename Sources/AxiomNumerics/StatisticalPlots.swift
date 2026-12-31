@@ -76,7 +76,7 @@ public struct BoxPlot: Codable, Sendable, Equatable {
 /// guide does not define edge ties or ordering of dots within a bin.
 public enum StatisticalPlots {
     private static let maximumBins = 100_000
-    private static let boundaryRule = "[lower, upper); a value on a shared edge belongs to the bin on the right"
+    private static let boundaryRule = "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections"
 
     public static func histogram(_ data: [Double], binWidth: Double = 1, alignment: StatisticalBinAlignment = .center, scale: HistogramScale = .count) throws -> HistogramPlot {
         try validateData(data)

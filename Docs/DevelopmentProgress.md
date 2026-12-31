@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## BinEdges66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `b825cce4474fd9bc76b4e5e6d26b5653f04aaf3e`. The source fingerprint is
+`64cce841578714929d10e1f533326fc7ca338dc026a2f7aa04ff66c3c34e70cc`. [Results and commands](Evidence/Cloud-BinEdges66.json)
+and [raw outputs](Evidence/Cloud-BinEdges66.zip) are from Linux before the push.
+
+The direct and table routes first passed 28/36 across the original grid cases. Independent projection and density checks passed 22/48 per adapter. Three numerical methods failed. Combined exact grid and fused residual checks now pass 36/36 and 48/48. Each executable also passed 27 statistical expression, 39 fence and 32 lazy list cases. All 59 selected XCTest methods passed.
+
+The [original baseline](https://github.com/airanluo-dot/Axiom/actions/runs/52949222376) remains intact. Repeat python3 script/test_statistical_bin_projection_reference.py on Apple Silicon. Histogram and dot plot interaction and fixed-count compatibility bins still require separate checks.
+
 ## StatisticalExpressions66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `e3f631e85631ee8e6315e514dba73f9da6d79a26`. The source fingerprint is
