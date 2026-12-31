@@ -34,7 +34,7 @@ jobs:
           if result.returncode or result.stderr.strip():
               raise SystemExit('Verifier self-test failed')
           control = json.loads(result.stdout)
-          if control.get('passed') is not True or control.get('selfTestCases') != 13 or control.get('nativeRenderingExecuted') is not False:
+          if control.get('passed') is not True or control.get('selfTestCases') != 15 or control.get('nativeRenderingExecuted') is not False:
               raise SystemExit('Unexpected verifier control count or native claim')
           if platform.system() != 'Linux':
               raise SystemExit('The portable rejection control must run on actual Linux')

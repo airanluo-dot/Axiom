@@ -86,7 +86,22 @@ def validate_pdf(report, markers, minimum_pages):
         validate_canvas(page.get('image', {}))
 
 
-def validate_graph(report):
+def source_y_direction(report):
+    require(report.get('kind') == 'png', 'The orientation reference must be the actual original PNG')
+    image = image_of(report)
+    require(image.get('width') == 8 and image.get('height') == 6, 'Original orientation reference dimensions differ')
+    colors = image.get('colors', {})
+    for name in COLORS:
+        require(isinstance(colors.get(name), dict) and number(colors[name].get('count')) > 0,
+                'The original orientation reference lost a color quadrant')
+    left = number(colors['blue'].get('centroidY')) - number(colors['red'].get('centroidY'))
+    right = number(colors['yellow'].get('centroidY')) - number(colors['green'].get('centroidY'))
+    require(left * right > 0, 'The original PNG cannot establish a consistent vertical pixel direction')
+    return 1 if left > 0 else -1
+
+
+def validate_graph(report, pixel_y_direction):
+    require(number(pixel_y_direction) in (-1, 1), 'An actual original PNG must establish pixel orientation')
     image = image_of(report)
     validate_canvas(image)
     group = image.get('colors', {}).get('graph', {})
@@ -109,11 +124,13 @@ def validate_graph(report):
     intercept = average_y - coefficient * average_u
     extent = high_y - low_y
     residual = max(abs(y - (coefficient * u + intercept)) for u, y in samples)
+    require(coefficient * pixel_y_direction < 0, 'The decoded parabola opens in the wrong vertical direction')
     require(0.7 * extent < abs(coefficient) < 1.35 * extent
             and residual < 0.035 * extent + 3, 'Decoded colored pixels do not retain the fixed parabolic shape')
     return {'occupiedColumns': len(occupied), 'quadraticPixelCoefficient': coefficient,
             'maximumColumnResidualPixels': residual,
-            'scope': 'Decoded shape and extent; exact sampled coordinates are checked separately by the SVG reference.'}
+            'sourcePixelYDirection': pixel_y_direction,
+            'scope': 'Decoded shape, source-calibrated orientation and extent; absolute plot-to-pixel coordinate mapping is not certified.'}
 
 
 class NativeInterchange(Interchange):
@@ -121,6 +138,7 @@ class NativeInterchange(Interchange):
         super().__init__(binary, actual_version, directory)
         self.inspector = inspector
         self.render_attempts = 0
+        self.png_orientation_references = {}
 
     def native_case(self, name, category, writer, reader, phases, inspections, operation):
         super().case(name, category, writer, reader, phases, operation)
@@ -224,6 +242,14 @@ class NativeInterchange(Interchange):
         source = self.path('input.' + source_kind)
         source.write_bytes(original)
         source_report = self.inspect(source, 'source')
+        if source_kind == 'png':
+            direction = source_y_direction(source_report)
+            reference = {'input': str(source), 'inputSHA256': digest(source),
+                         'pixelYDirection': direction, 'inspection': source_report}
+            prior = self.png_orientation_references.get(writer)
+            require(prior is None or prior['pixelYDirection'] == direction,
+                    'Actual original PNG inspections disagree about vertical orientation')
+            self.png_orientation_references[writer] = reference
         imported = self.request(reader, 'source-import', 'import',
                                 {'format': source_kind, 'path': str(source), 'title': 'Native source asset'})
         require(isinstance(imported, dict) and len(imported.get('blocks', [])) == 1, 'Source asset import failed')
@@ -258,7 +284,10 @@ class NativeInterchange(Interchange):
         report = self.inspect(path, 'graph')
         if format_name == 'pdf':
             self.check(report.get('pageCount') == 1, 'One graph unexpectedly needs multiple PDF pages')
-        self.current['pixelShapeReference'] = validate_graph(report)
+        reference = self.png_orientation_references.get(writer)
+        require(reference is not None, 'The original PNG orientation inspection did not complete for this protocol direction')
+        self.current['pixelOrientationReference'] = reference
+        self.current['pixelShapeReference'] = validate_graph(report, reference['pixelYDirection'])
         self.rendered_readback(path, data, writer, reader)
 
     def pagination(self, writer, reader):
@@ -285,14 +314,23 @@ def verifier_self_test():
     graph = image()
     graph['colors']['graph'] = {'count': 4000, 'minX': 100, 'maxX': 1100, 'minY': 100, 'maxY': 500}
     graph['graphColumns'] = [{'count': 100, 'centroidX': 100 + 1000*(index + 0.5)/32,
-                              'centroidY': 100 + 400*(2*(index + 0.5)/32 - 1)**2} for index in range(32)]
+                              'centroidY': 500 - 400*(2*(index + 0.5)/32 - 1)**2} for index in range(32)]
     pdf = {'schemaVersion': 1, 'kind': 'pdf', 'pageCount': 2, 'text': 'FIRST LAST',
            'pages': [{'index': 0, 'text': 'FIRST', 'image': image()},
                      {'index': 1, 'text': 'LAST', 'image': image()}]}
     count = 0
     validate_quadrants(png(source), png(target)); count += 1
-    validate_graph(png(graph)); count += 1
+    orientation = source_y_direction(png(source))
+    validate_graph(png(graph), orientation); count += 1
     validate_pdf(pdf, ['FIRST', 'LAST'], 2); count += 1
+    # A different native bitmap origin is valid when both the source and graph
+    # use it. Calibrate from actual input pixels instead of assuming an origin.
+    opposite_source, opposite_graph = copy.deepcopy(source), copy.deepcopy(graph)
+    for cell in opposite_source['colors'].values():
+        cell['centroidY'] = 5 - cell['centroidY']
+    for cell in opposite_graph['graphColumns']:
+        cell['centroidY'] = 600 - cell['centroidY']
+    validate_graph(png(opposite_graph), source_y_direction(png(opposite_source))); count += 1
     def rejected(operation):
         nonlocal count
         try:
@@ -310,17 +348,20 @@ def verifier_self_test():
     wrong_size = copy.deepcopy(target); wrong_size['width'] = 1
     rejected(lambda: validate_quadrants(png(source), png(wrong_size)))
     blank = copy.deepcopy(graph); blank['colors']['graph']['count'] = 0
-    rejected(lambda: validate_graph(png(blank)))
+    rejected(lambda: validate_graph(png(blank), orientation))
     flat = copy.deepcopy(graph)
     for cell in flat['graphColumns']:
         cell['centroidY'] = 200
-    rejected(lambda: validate_graph(png(flat)))
+    rejected(lambda: validate_graph(png(flat), orientation))
     line = copy.deepcopy(graph)
     for index, cell in enumerate(line['graphColumns']):
         cell['centroidY'] = 100 + index*12
-    rejected(lambda: validate_graph(png(line)))
+    rejected(lambda: validate_graph(png(line), orientation))
     nan = copy.deepcopy(graph); nan['graphColumns'][4]['centroidY'] = float('nan')
-    rejected(lambda: validate_graph(png(nan)))
+    rejected(lambda: validate_graph(png(nan), orientation))
+    # This was a real verifier false positive before the orientation check:
+    # abs(coefficient) alone accepted the upside-down parabola.
+    rejected(lambda: validate_graph(png(opposite_graph), orientation))
     fewer = copy.deepcopy(pdf); fewer['pages'] = fewer['pages'][:1]; fewer['pageCount'] = 1
     rejected(lambda: validate_pdf(fewer, ['FIRST', 'LAST'], 2))
     textless = copy.deepcopy(pdf); textless['text'] = ''
