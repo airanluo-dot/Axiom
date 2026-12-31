@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fixed list axes in lazy controls. Compute slopes from each literal range, index order, repetition count or lexical sequence. Only requests enter Axiom. The verifier checks each sample by independent Fraction multiplication.",
+  "cases": [
+    {
+      "id": "repeat-whole-value",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],repeat([x,2*x],1),missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from repeat-whole-value. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "join-atoms",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[join(x,2*x)],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from join-atoms. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "select-nested-list",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[[x,2*x]][[1]],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from select-nested-list. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "select-index-vector",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[[x,2*x][[2,1,2]]],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from select-index-vector. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "slice-list",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[slice([x,2*x,3*x],1,2)],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from slice-list. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "repeat-scalar",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[repeat(x,3)],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from repeat-scalar. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "frequency-repeat",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[repeat([x,2*x],[1,2])],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from frequency-repeat. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "range-forward",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[range(1,3)*x],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from range-forward. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "range-backwards",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[range(7,1,-2)*x],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 7,
+            "nonnegativeSlope": 7
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 5,
+            "nonnegativeSlope": 5
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              4
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from range-backwards. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "range-pattern",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[[1,3...7]*x],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 5,
+            "nonnegativeSlope": 5
+          },
+          {
+            "path": [
+              1,
+              4
+            ],
+            "negativeSlope": 7,
+            "nonnegativeSlope": 7
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from range-pattern. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "sequence",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[sequence(k*x,k,1,3)],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from sequence. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "sequence-descending",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[sequence(k*x,k,5,1,-2)],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 5,
+            "nonnegativeSlope": 5
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from sequence-descending. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "comprehension",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[[x,2*x] for k=[1]],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          }
+        ]
+      },
+      "analyticReference": "The selected literal list contains one comprehension. Its one iteration yields the two-element list [x,2*x]. Thus the outer result is [[[x,2*x]]], with three one-based indices. Test every sampled value independently."
+    },
+    {
+      "id": "cartesian-comprehension",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[(u+v)*x for u=[1,2],v=[3,4]],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 4,
+            "nonnegativeSlope": 4
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 5,
+            "nonnegativeSlope": 5
+          },
+          {
+            "path": [
+              1,
+              3
+            ],
+            "negativeSlope": 5,
+            "nonnegativeSlope": 5
+          },
+          {
+            "path": [
+              1,
+              4
+            ],
+            "negativeSlope": 6,
+            "nonnegativeSlope": 6
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from cartesian-comprehension. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "dynamic-compatible",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([x<0],[repeat(2*x,2)],[slice([3*x,4*x,5*x],2)])",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 5
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from dynamic-compatible. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "nested-explicit-builtin",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[builtin(repeat,x,2)],1/0)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from nested-explicit-builtin. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "negative-count-not-evaluated",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[join([x],2*x)],repeat(1/0,-3))",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from negative-count-not-evaluated. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "inactive-index",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([false],[[1,2][[0,3]]],[reverse(range(1,2))*x])",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -16,
+            "yMax": 16
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 2
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          }
+        ]
+      },
+      "analyticReference": "Literal collection order and signed slopes from inactive-index. Each member is y = k*x on the applicable half-axis. The supplied slopes are checked by independent rational multiplication at all returned coordinates."
+    },
+    {
+      "id": "boolean-mask",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[[x,2*x,3*x][[true,false,true]]],missing)",
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": -20,
+            "yMax": 20
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 1
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 3,
+            "nonnegativeSlope": 3
+          }
+        ]
+      },
+      "analyticReference": "Literal Boolean mask keeps only the first and third entries, x and 3*x, in source order."
+    }
+  ]
+}

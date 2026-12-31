@@ -398,6 +398,12 @@
           "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
           "referenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
           "scope": "Six additional nested dynamic-control plot cases pass per CLI/MCP versus Build57 0/6. Pure structural shape planning retains stable axes without executing branches; original32 lazy controls and7 plot references unchanged and passing. Opaque/differing/dynamic lengths and native UI remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+          "record": "Docs/Evidence/Cloud-CollectionShapes.json",
+          "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
         }
       ]
     },
@@ -415,6 +421,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+          "record": "Docs/Evidence/Cloud-CollectionShapes.json",
+          "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
         }
       ]
     },
@@ -1426,6 +1438,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
           "testSource": "Tests/AxiomMathTests/ListSemanticsTests.swift",
           "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+          "record": "Docs/Evidence/Cloud-CollectionShapes.json",
+          "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
         }
       ]
     },
@@ -1435,9 +1453,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+          "record": "Docs/Evidence/Cloud-CollectionShapes.json",
+          "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        }
+      ]
     },
     {
       "id": "LIST-020",
@@ -1479,9 +1504,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+          "record": "Docs/Evidence/Cloud-CollectionShapes.json",
+          "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        }
+      ]
     },
     {
       "id": "LIST-023",
@@ -1497,6 +1529,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
           "testSource": "Tests/AxiomMathTests/ListSemanticsTests.swift",
           "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+          "record": "Docs/Evidence/Cloud-CollectionShapes.json",
+          "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
         }
       ]
     },
@@ -2033,6 +2071,12 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+          "record": "Docs/Evidence/Cloud-CollectionShapes.json",
+          "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
         }
       ]
     },
@@ -2119,6 +2163,12 @@
           "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
           "referenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
           "scope": "Six additional nested dynamic-control plot cases pass per CLI/MCP versus Build57 0/6. Pure structural shape planning retains stable axes without executing branches; original32 lazy controls and7 plot references unchanged and passing. Opaque/differing/dynamic lengths and native UI remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+          "record": "Docs/Evidence/Cloud-CollectionShapes.json",
+          "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
         }
       ]
     },
@@ -6579,19 +6629,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair.",
+    "validation": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "1511432ea5e732196f4e4547ea7b60d39300dd13",
+    "implementationParent": "f1264497d93a2d7c8da75d09c40c575db068a9d3",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52908944907",
     "previousCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
+    "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
-    "lastCompleteSharedSourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
-    "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-handwriting61-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-NativeSetup.json",
+    "lastCompleteSharedSourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
+    "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-f126-Results.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-CollectionShapes.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "521791a560ea8a755100ef4d803242a7c73d5253",

@@ -1,5 +1,22 @@
 # Axiom development continuation
 
+## CollectionShapes on `codex/cloud-computation-20261231`, build 62
+
+Parent `f1264497d93a2d7c8da75d09c40c575db068a9d3`. The source fingerprint is
+`4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc`. [Results and commands](Evidence/Cloud-CollectionShapes.json)
+and [raw outputs](Evidence/Cloud-CollectionShapes.zip) are from Linux before the push.
+
+Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent.
+
+[Earlier full Linux validation](Evidence/Cloud-f126-Results.json) for
+`f126449` matched the tree tested in [PR 1, run 52908944907](https://github.com/airanluo-dot/Axiom/actions/runs/52908944907).
+Both Linux runs passed 1028 XCTest, 69 Swift Testing and 30 executable suites.
+Mac validation was queued. This list change has separate local evidence.
+The [pre-change archive](Evidence/Cloud-ListShape-Before.zip) includes the
+initial missing verifier description and the corrected comprehension reference.
+Next run the native job on the later integrated tree and continue conic and
+matrix input work. Physical and full-scope acceptance remain open.
+
 ## NativeSetup on `codex/cloud-computation-20261231`, build 62
 
 Parent `1511432ea5e732196f4e4547ea7b60d39300dd13`. The source fingerprint is

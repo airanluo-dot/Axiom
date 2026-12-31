@@ -18,10 +18,14 @@ private struct ComponentTree {
     let shape: ComponentShape
     let symbols: Set<String>
     let exactShape: Bool
+    // A bounded changing list may be consumed as one real value by reducers.
+    // Rebuilding it from every possible leaf would request absent elements.
+    var wholeCollection: Int?
     var list: [ComponentTree]? { if case .list(let values) = content { return values }; return nil }
     var leaf: Int? { if case .leaf(let index) = content { return index }; return nil }
     var isList: Bool { list != nil }
     var controlBinding: ListControlBinding {
+        if let wholeCollection { return .node(wholeCollection) }
         switch content {
         case .leaf(let id): return .node(id)
         case .list(let children): return .list(children.map(\.controlBinding))
@@ -114,7 +118,7 @@ private final class ComponentPlanner {
         return try leaf(node(.literal(value), kind: ComponentShape.kind(value), boolean: boolean))
     }
     func materialize(_ tree: ComponentTree) throws -> Int {
-        if let id = tree.leaf { return id }
+        if let id = tree.leaf ?? tree.wholeCollection { return id }
         guard tree.exactShape else { throw MathError.unsupported("This operation consumes a list whose length changes with the input; bind a fixed list or use direct component operations") }
         return try node(.list(tree.list!.map(materialize)), symbols: tree.symbols)
     }
@@ -420,6 +424,128 @@ private final class ComponentPlanner {
         if case .unary("not", let child) = expression { return syntacticTruth(child, environment: environment).map { !$0 } }
         return nil
     }
+    // A control branch may never be evaluated. Read only numeric literals
+    // (and a unary sign) for sizes. Calls, symbols and comparisons never
+    // execute to infer a structural result.
+    private func countLiteral(_ expression: MathExpression) -> Int? {
+        func positiveOrSigned(_ value: MathExpression) -> Int? {
+            guard case .number(let number) = value, number.isInteger,
+                  let raw = number.numerator.int64Value else { return nil }
+            return Int(exactly: raw)
+        }
+        if case .unary(let operation, let value) = expression,
+           let n = positiveOrSigned(value) {
+            if operation == "-" && n != Int.min { return -n }
+            if operation == "+" { return n }
+            return nil
+        }
+        return positiveOrSigned(expression)
+    }
+
+    /// Return nil for a computed empty collection. A missing runtime guard
+    /// for this branch could otherwise hide an arity, domain or binder error.
+    private func rangeCount(_ inputs: [MathExpression], pattern: Bool = false) -> Int? {
+        guard inputs.count == 2 || inputs.count == 3, let last = countLiteral(inputs[1]) else { return nil }
+        let first: Int, step: Int
+        if pattern {
+            guard inputs.count == 2, case .list(let prefix) = inputs[0], prefix.count >= 2,
+                  let a = countLiteral(prefix[0]), let b = countLiteral(prefix[1]) else { return nil }
+            let difference = b.subtractingReportingOverflow(a)
+            guard !difference.overflow else { return nil }
+            first = a; step = difference.partialValue
+            var previous = b
+            for value in prefix.dropFirst(2) {
+                let next = previous.addingReportingOverflow(step)
+                guard !next.overflow, countLiteral(value) == next.partialValue else { return nil }
+                previous = next.partialValue
+            }
+        } else {
+            guard let start = countLiteral(inputs[0]),
+                  let increment = inputs.count == 3 ? countLiteral(inputs[2]) : 1 else { return nil }
+            first = start; step = increment
+        }
+        let distance = last.subtractingReportingOverflow(first)
+        guard !distance.overflow, step != 0,
+              first == last || ((first < last) == (step > 0)) else { return nil }
+        let quotient = distance.partialValue.magnitude / step.magnitude
+        return quotient < 100_000 ? Int(quotient) + 1 : nil
+    }
+
+    /// Limit all inferred nodes, including the inner dimensions of repeated
+    /// values. A cheap count of the outer axis alone would allow exponential
+    /// expansion of nested repeats before the component limit is checked.
+    private func repeatedShape(_ shape: ControlShape, count: Int) throws -> ControlShape {
+        guard (1...100_000).contains(count) else { return .unknown }
+        var remaining = min(engine.options.maximumSteps, 1_000_000) - staticSteps
+        func charge(_ item: ControlShape) throws {
+            try Task.checkCancellation()
+            guard remaining >= count else { throw MathError.resourceLimit("Structural list expansion exceeds the planning step budget") }
+            remaining -= count
+            if case .list(let values) = item {
+                for child in values { try charge(child) }
+            }
+        }
+        try charge(shape)
+        staticSteps = min(engine.options.maximumSteps, 1_000_000) - remaining
+        return .list(Array(repeating: retainingEmptyGuards(shape), count: count))
+    }
+
+    private func collectionShape(_ name: String, inputs: [MathExpression],
+                                 shapes: [ControlShape], environment: ShapeEnvironment) throws -> ControlShape? {
+        switch name {
+        case "repeat":
+            guard inputs.count == 2 else { return .unknown }
+            if let count = countLiteral(inputs[1]) { return try repeatedShape(shapes[0], count: count) }
+            guard case .list(let frequencies) = inputs[1], let values = shapes[0].children,
+                  frequencies.count == values.count else { return .unknown }
+            var output: [ControlShape] = []
+            for (frequency, value) in zip(frequencies, values) {
+                guard let n = countLiteral(frequency), n >= 0, n <= 100_000 - output.count else { return .unknown }
+                if n > 0, let repeated = try repeatedShape(value, count: n).children { output += repeated }
+            }
+            return output.isEmpty ? .unknown : .list(output)
+        case "range", "rangepattern":
+            guard let count = rangeCount(inputs, pattern: name == "rangepattern") else { return .unknown }
+            return try repeatedShape(.atom(.scalar), count: count)
+        case "slice":
+            guard (2...3).contains(inputs.count), let values = shapes[0].children,
+                  let first = countLiteral(inputs[1]),
+                  let last = inputs.count == 3 ? countLiteral(inputs[2]) : values.count,
+                  first >= 1, last >= first, last <= values.count else { return .unknown }
+            return retainingEmptyGuards(.list(Array(values[(first - 1)..<last])))
+        case "at":
+            guard inputs.count == 2, let values = shapes[0].children else { return .unknown }
+            if let i = countLiteral(inputs[1]), i > 0 && i <= values.count {
+                return retainingEmptyGuards(values[i - 1])
+            }
+            guard case .list(let indices) = inputs[1], !indices.isEmpty else { return .unknown }
+            var selected: [ControlShape] = []
+            if indices.count == values.count {
+                let mask = indices.compactMap { syntacticTruth($0, environment: environment) }
+                if mask.count == values.count {
+                    return retainingEmptyGuards(.list(zip(values, mask).compactMap { $0.1 ? $0.0 : nil }))
+                }
+            }
+            for index in indices {
+                guard let i = countLiteral(index), i > 0 && i <= values.count else { return .unknown }
+                selected.append(values[i - 1])
+            }
+            return retainingEmptyGuards(.list(selected))
+        case "join":
+            var joined: [ControlShape] = []
+            for shape in shapes {
+                switch shape {
+                case .atom: joined.append(shape)
+                case .list(let items): joined += items
+                case .unknown: return .unknown
+                }
+                guard joined.count <= 100_000 else { return .unknown }
+            }
+            return retainingEmptyGuards(.list(joined))
+        default: return nil
+        }
+    }
+
     func expressionShape(_ expression: MathExpression, environment: ShapeEnvironment,
                          depth: Int = 0, functions: Set<String> = []) throws -> ControlShape {
         try Task.checkCancellation()
@@ -514,6 +640,26 @@ private final class ComponentPlanner {
                 }
                 return try retainingEmptyGuards(infer(inputs[0], scope))
             }
+            if name == "sequence", (4...5).contains(inputs.count) {
+                guard case .symbol(let variable) = inputs[1], let count = rangeCount(Array(inputs.dropFirst(2))) else { return .unknown }
+                var scope = environment
+                scope.local[MathEngine.canonicalIdentifier(variable)] = .atom(.scalar)
+                return try repeatedShape(infer(inputs[0], scope), count: count)
+            }
+            if name == "for" {
+                guard (3...129).contains(inputs.count), inputs.count % 2 == 1 else { return .unknown }
+                var scope = environment, count = 1, names: Set<String> = []
+                for index in stride(from: 1, to: inputs.count, by: 2) {
+                    guard case .symbol(let raw) = inputs[index],
+                          let values = try infer(inputs[index + 1]).children, !values.isEmpty,
+                          values.count <= 100_000 / count else { return .unknown }
+                    let key = MathEngine.canonicalIdentifier(raw)
+                    guard names.insert(key).inserted else { return .unknown }
+                    count *= values.count
+                    scope.local[key] = mergedShape(values)
+                }
+                return try repeatedShape(infer(inputs[0], scope), count: count)
+            }
             if name == "builtin" {
                 guard let first = inputs.first, case .symbol(let standard) = first else { return .unknown }
                 name = MathEngine.canonicalIdentifier(standard); inputs = Array(inputs.dropFirst()); builtinOnly = true
@@ -540,9 +686,8 @@ private final class ComponentPlanner {
                 let common = mergedShape(children)
                 return retainingEmptyGuards(.list(children.map { _ in common }))
             }
-            if standard == "join" {
-                guard shapes.allSatisfy({ $0.children != nil }) else { return .unknown }
-                return retainingEmptyGuards(.list(shapes.flatMap { $0.children! }))
+            if let collection = try collectionShape(standard, inputs: inputs, shapes: shapes, environment: environment) {
+                return collection
             }
             let atom: ControlShape
             if standard == "point", inputs.count == 2 || inputs.count == 3 { atom = .atom(inputs.count == 2 ? .point2D : .point3D) }
@@ -824,7 +969,7 @@ private final class ComponentPlanner {
         if let children = value.list {
             return try list(children.enumerated().map { try require(source, before: $0.element, path: path + [$0.offset + 1]) }, extraSymbols: source.symbols.union(value.symbols), exact: value.exactShape)
         }
-        let guardTree = source.at(path) ?? source
+        let guardTree = source.wholeCollection == nil ? (source.at(path) ?? source) : source
         let guardID = try materialize(guardTree), valueID = value.leaf!
         return try leaf(node(.required([guardID], value: valueID), symbols: nodes[guardID].symbols.union(nodes[valueID].symbols),
                              kind: nodes[valueID].kind, boolean: nodes[valueID].isBoolean))
@@ -897,6 +1042,56 @@ private final class ComponentPlanner {
         }
     }
 
+    /// A scalar piecewise count with only literal leaves has a finite upper
+    /// bound without probing a coordinate. A missing branch remains a domain
+    /// error at evaluation time. Do not try to bound arbitrary functions.
+    private func maximumFrequency(_ index: Int, depth: Int = 0) throws -> Int? {
+        try Task.checkCancellation()
+        guard depth <= engine.options.maximumRecursionDepth else { return nil }
+        staticSteps += 1
+        guard staticSteps <= min(engine.options.maximumSteps, 1_000_000) else {
+            throw MathError.resourceLimit("Structural frequency analysis exhausted its step budget")
+        }
+        switch nodes[index].operation {
+        case .literal(.exact(let count)):
+            guard count.isInteger, let n = count.numerator.int64Value, (0...100_000).contains(n) else { return nil }
+            return Int(n)
+        case .required(_, let value): return try maximumFrequency(value, depth: depth + 1)
+        case .choice(let branches, let otherwise):
+            var maximum = 0
+            var choices = branches.compactMap(\.value)
+            if let otherwise { choices.append(otherwise) }
+            guard !choices.isEmpty else { return nil }
+            for child in choices {
+                guard let count = try maximumFrequency(child, depth: depth + 1) else { return nil }
+                maximum = max(maximum, count)
+            }
+            return maximum
+        default: return nil
+        }
+    }
+
+    /// The list index is structural. The ordinary operation supplies the actual
+    /// list at a coordinate and projection reports a local domain hole whenever
+    /// that index is absent there. A reducer may never use the upper bound as
+    /// the actual list length.
+    private func boundedCollection(_ id: Int, count: Int, element: ComponentShape) throws -> ComponentTree {
+        guard count > 0, count <= 100_000 else { throw MathError.unsupported("The changing collection needs a positive finite shape bound") }
+        let dependencies = nodes[id].symbols
+        func project(_ shape: ComponentShape, path: [Int]) throws -> ComponentTree {
+            switch shape {
+            case .atom(let kind):
+                return try leaf(node(.projection(id, path: path, shape: nil), symbols: dependencies, kind: kind))
+            case .list(let children):
+                return try list(children.enumerated().map { try project($0.element, path: path + [$0.offset + 1]) })
+            }
+        }
+        diagnostics.append("Collection length may vary. Each one-based position is drawn only where the result contains it.")
+        var result = try list((1...count).map { try project(element, path: [$0]) }, extraSymbols: dependencies, exact: false)
+        result.wholeCollection = id
+        return result
+    }
+
     func listCall(_ originalName: String, _ values: [ComponentTree], environment: Environment) throws -> ComponentTree? {
         let name = originalName.lowercased()
         if name == "join" {
@@ -911,7 +1106,14 @@ private final class ComponentPlanner {
         if name == "repeat" {
             guard values.count == 2 else { throw MathError.functionArity(name, expected: "2", actual: values.count) }
             let countID = try materialize(values[1])
-            guard let counts = try constantValue(countID) else { throw MathError.unsupported("Repeat counts depending on a plot coordinate have no fixed structural bound") }
+            guard let counts = try constantValue(countID) else {
+                guard let bound = try maximumFrequency(countID), bound > 0, values[0].exactShape else {
+                    throw MathError.unsupported("Repeat counts depending on a plot coordinate have no fixed structural bound")
+                }
+                let arguments = try [materialize(values[0]), countID]
+                let id = try node(.call("repeat", arguments, builtinOnly: true, globals: [:]), symbols: symbols(arguments))
+                return try boundedCollection(id, count: bound, element: values[0].shape)
+            }
             let indexSource: MathValue
             if counts.listValue != nil {
                 guard let children = values[0].list else { throw MathError.domain("Frequency repeat requires a list of values") }
@@ -926,8 +1128,19 @@ private final class ComponentPlanner {
         if name == "range" || name == "rangepattern" || name == "unique" {
             let ids = try values.map(materialize)
             let id = try node(.call(originalName, ids, builtinOnly: true, globals: [:]), symbols: symbols(ids))
-            guard let result = try constantValue(id) else { throw MathError.unsupported("\(originalName) has an input-dependent list shape; materialize it in a document list before plotting components") }
-            return try projected(id, value: result)
+            if let result = try constantValue(id) { return try projected(id, value: result) }
+            if name == "unique", values.count == 1, let source = values[0].list, let first = source.first,
+               source.allSatisfy({ $0.shape == first.shape }) {
+                // Reuses of a single binding node have exactly the same value
+                // in one evaluation frame, even if it changes between samples.
+                var encountered = Set<Int>()
+                let bound = source.reduce(0) { n, item in
+                    if let leaf = item.leaf, !encountered.insert(leaf).inserted { return n }
+                    return n + 1
+                }
+                return try boundedCollection(id, count: bound, element: first.shape)
+            }
+            throw MathError.unsupported("\(originalName) has an input-dependent list shape; materialize it in a document list before plotting components")
         }
         if name == "at" {
             guard values.count == 2, let source = values[0].list else { throw MathError.domain("at requires a list and one-based indices") }
@@ -984,7 +1197,16 @@ private final class ComponentPlanner {
         }
         if ["sum", "total", "product", "mean"].contains(name) {
             let elements = values.flatMap { $0.list ?? [$0] }
-            guard values.allSatisfy(\.exactShape) else { throw MathError.unsupported("Reducing a variable-length graph list requires a fixed list") }
+            if values.contains(where: { !$0.exactShape }) {
+                // Only scalar collections have a statically scalar reduction.
+                // Evaluate the original operation, never its maximum capacity.
+                guard elements.allSatisfy({ item in item.leaf.map { nodes[$0].kind == .scalar } == true }) else {
+                    throw MathError.unsupported("Reducing this changing collection has no fixed structural shape")
+                }
+                let ids = try values.map(materialize)
+                return try leaf(node(.call(originalName, ids, builtinOnly: true, globals: [:]),
+                                     symbols: symbols(ids), kind: .scalar))
+            }
             guard !elements.isEmpty else {
                 if name == "mean" { throw MathError.domain("mean requires at least one value") }
                 return try literal(.integer(name == "product" ? 1 : 0))

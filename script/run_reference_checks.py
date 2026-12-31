@@ -44,6 +44,7 @@ SUITES = (
     'test_list_control_reference.py',
     'test_conditional_component_shapes.py',
     'test_nested_control_shapes.py',
+    'test_collection_control_shapes.py',
     'test_arc_intersections_reference.py',
     'test_conic_precision_reference.py',
     'test_factored_conic_reference.py',
