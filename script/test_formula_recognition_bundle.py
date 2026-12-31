@@ -99,7 +99,7 @@ def validate_drawing_metadata(output, drawing, source):
             'The explicit native renderer or appearance configuration differs')
     require(type(raster.get('requestedScale')) in (int, float) and
             math.isfinite(raster['requestedScale']) and 0 < raster['requestedScale'] <= 4 and
-            raster.get('contextTransform') == [1, 0, 0, -1, 0, raster['pixelHeight']],
+            raster.get('contextTransform') == [1, 0, 0, 1, 0, 0],
             'The original top-left pen coordinate system was not explicitly retained')
     for key in ('drawingBounds', 'renderBounds'):
         bounds = raster.get(key)
@@ -242,10 +242,12 @@ def main():
                         'formulas are never sent to parse/evaluate. The drawing mathematical reference is used only after '
                         'real inference. No installation artifact is published.'}
     clean = {key: os.environ[key] for key in ('HOME', 'USER', 'LOGNAME') if key in os.environ}
-    clean.update(PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='en_US.UTF-8', LC_ALL='en_US.UTF-8')
+    clean.update(PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='en_US.UTF-8', LC_ALL='en_US.UTF-8',
+                 AXIOM_RECOGNITION_DIAGNOSTICS='1')
     receipt['environment'] = {'inheritedKeys': sorted(clean), 'homePreserved': clean.get('HOME') == os.environ.get('HOME'),
                               'loaderOverridesRemoved': sorted(key for key in os.environ if key.startswith(('DYLD_', 'LD_'))),
-                              'runtimeModelEnvironmentSet': False, 'modelDirectoryArgumentSupplied': False}
+                              'runtimeModelEnvironmentSet': False, 'modelDirectoryArgumentSupplied': False,
+                              'synchronousStageDiagnostics': True}
 
     def run(command, cwd, *, stdin=None, timeout=60):
         record = {'argv': [str(value) for value in command], 'cwd': str(cwd), 'stdin': stdin,

@@ -39,12 +39,18 @@ public extension AxiomRecognitionEngine {
     static func recognizeFormulaDrawing(_ drawing: StrokeDrawing,
         options: FormulaRecognitionOptions = .init(), modelDirectory: URL? = nil) async throws -> RecognitionResult {
         try Task.checkCancellation()
+        RecognitionTrace.emit("drawing.validate", "begin")
         let source = try drawing.validated()
+        RecognitionTrace.emit("drawing.validate", "end", details: ["strokes": String(source.strokes.count)])
         let options = try options.validated()
         #if os(macOS) && arch(arm64)
         guard #available(macOS 27.0, *) else { throw RecognitionError.unsupportedPlatform }
         let raster: FormulaDrawingRaster
-        do { raster = try await rasterizeFormulaDrawing(source) }
+        do {
+            RecognitionTrace.emit("drawing.rasterization", "begin")
+            raster = try await rasterizeFormulaDrawing(source)
+            RecognitionTrace.emit("drawing.rasterization", "end")
+        }
         catch {
             try Task.checkCancellation()
             if let recognized = error as? RecognitionError { throw recognized }
@@ -52,7 +58,9 @@ public extension AxiomRecognitionEngine {
                 engineVersion: "PencilKit native drawing renderer", error: error))
         }
         try Task.checkCancellation()
+        RecognitionTrace.emit("drawing.inference", "begin", details: ["imageBytes": String(raster.png.count)])
         var result = try await recognizeFormulaImage(raster.png, options: options, modelDirectory: modelDirectory)
+        RecognitionTrace.emit("drawing.inference", "end")
         try Task.checkCancellation()
         result.source = "coreml-formula-drawing"
         result.sourceDrawing = source
@@ -87,9 +95,15 @@ func rasterizeFormulaDrawing(_ drawing: StrokeDrawing) async throws -> FormulaDr
     let source = try drawing.validated()
     try Task.checkCancellation()
     let began = ProcessInfo.processInfo.systemUptime
+    RecognitionTrace.emit("drawing.native", "begin")
     let native = makeNativeStrokeDrawing(source)
+    RecognitionTrace.emit("drawing.native", "end")
+    RecognitionTrace.emit("drawing.archive", "begin")
     let archived = native.dataRepresentation()
+    RecognitionTrace.emit("drawing.archive", "end", details: ["bytes": String(archived.count)])
+    RecognitionTrace.emit("drawing.bounds", "begin")
     let bounds = native.bounds
+    RecognitionTrace.emit("drawing.bounds", "end")
     guard !bounds.isNull, !bounds.isInfinite, bounds.width > 0, bounds.height > 0,
           [bounds.minX, bounds.minY, bounds.width, bounds.height].allSatisfy(\.isFinite) else {
         throw RecognitionError.invalidDrawing("PencilKit did not produce finite, visible drawing bounds.")
@@ -100,26 +114,31 @@ func rasterizeFormulaDrawing(_ drawing: StrokeDrawing) async throws -> FormulaDr
     let scale = min(4, CGFloat(maximumSide) / max(rectangle.width, rectangle.height))
     let width = min(maximumSide, max(1, Int((rectangle.width * scale).rounded(.up))))
     let height = min(maximumSide, max(1, Int((rectangle.height * scale).rounded(.up))))
+    RecognitionTrace.emit("drawing.bitmap", "begin", details: ["width": String(width), "height": String(height)])
     guard let space = CGColorSpace(name: CGColorSpace.sRGB),
           let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
             bytesPerRow: width * 4, space: space,
             bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue) else {
         throw FormulaRecognitionEngineError("Cannot allocate the bounded sRGB handwriting bitmap.")
     }
+    RecognitionTrace.emit("drawing.bitmap", "end")
     let frame = CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height))
     context.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
     context.fill(frame)
-    // Portable pen samples use a topLeft origin. Explicitly establish that
-    // coordinate system instead of inheriting AppKit appearance or view state.
-    context.translateBy(x: 0, y: CGFloat(height))
-    context.scaleBy(x: 1, y: -1)
+    // PKDrawing.draw maps its drawing coordinates into the destination frame.
+    // Keep the bitmap CTM unchanged: an additional caller-side vertical flip
+    // inverted the archived Build55 handwriting PNG. Native tests compare pen
+    // sample positions with actual PNG ink, independently of recognition text.
     let transform = context.ctm
     try Task.checkCancellation()
+    RecognitionTrace.emit("drawing.render", "begin")
     await native.draw(in: context, frame: frame, from: rectangle, darkUserInterfaceStyle: false)
+    RecognitionTrace.emit("drawing.render", "end")
     try Task.checkCancellation()
     guard let bitmap = context.makeImage(), let pixels = context.data else {
         throw FormulaRecognitionEngineError("PencilKit did not produce a readable native bitmap.")
     }
+    RecognitionTrace.emit("drawing.png", "begin")
     let encoded = NSMutableData()
     guard let writer = CGImageDestinationCreateWithData(encoded, UTType.png.identifier as CFString, 1, nil) else {
         throw FormulaRecognitionEngineError("Cannot create the handwriting PNG encoder.")
@@ -130,8 +149,11 @@ func rasterizeFormulaDrawing(_ drawing: StrokeDrawing) async throws -> FormulaDr
     }
     try Task.checkCancellation()
     let png = encoded as Data
+    RecognitionTrace.emit("drawing.png", "end", details: ["bytes": String(png.count)])
+    RecognitionTrace.emit("drawing.canonical-source", "begin")
     let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
     let canonical = try encoder.encode(source)
+    RecognitionTrace.emit("drawing.canonical-source", "end")
     func recorded(_ rect: CGRect) -> RecognitionBounds {
         .init(x: Double(rect.minX), y: Double(rect.minY), width: Double(rect.width), height: Double(rect.height),
               unit: "points", origin: "topLeft")

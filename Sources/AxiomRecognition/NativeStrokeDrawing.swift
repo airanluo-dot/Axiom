@@ -8,7 +8,9 @@ import PencilKit
 /// and explicit stroke-to-formula rasterization. No transcript enters this path.
 @available(macOS 27.0, *)
 func makeNativeStrokeDrawing(_ drawing: StrokeDrawing) -> PKDrawing {
+    RecognitionTrace.emit("pencilkit.ink", "begin")
     let ink = PKInk(.pen, color: .black)
+    RecognitionTrace.emit("pencilkit.ink", "end")
     return PKDrawing(strokes: drawing.strokes.map { source in
         let points = source.points
         func nativePoint(_ location: CGPoint, time: Double, sample: RecognitionPoint) -> PKStrokePoint {
@@ -16,6 +18,7 @@ func makeNativeStrokeDrawing(_ drawing: StrokeDrawing) -> PKDrawing {
                           opacity: 1, force: CGFloat(sample.force ?? 1), azimuth: CGFloat(sample.azimuth ?? 0),
                           altitude: CGFloat(sample.altitude ?? .pi / 2))
         }
+        RecognitionTrace.emit("pencilkit.path", "begin", details: ["points": String(points.count)])
         let createdAt = source.createdAt ?? Date(timeIntervalSince1970: 0)
         let path: PKStrokePath
         if points.count == 1, let point = points.first {
@@ -31,8 +34,12 @@ func makeNativeStrokeDrawing(_ drawing: StrokeDrawing) -> PKDrawing {
                 return nativePoint(converted.location, time: time, sample: sample)
             }
         }
-        return PKStroke(ink: ink, path: path, transform: .identity, mask: nil, randomSeed: 0,
+        RecognitionTrace.emit("pencilkit.path", "end")
+        RecognitionTrace.emit("pencilkit.stroke", "begin")
+        let stroke = PKStroke(ink: ink, path: path, transform: .identity, mask: nil, randomSeed: 0,
                         id: source.id, renderGroupID: nil, renderState: nil)
+        RecognitionTrace.emit("pencilkit.stroke", "end")
+        return stroke
     })
 }
 

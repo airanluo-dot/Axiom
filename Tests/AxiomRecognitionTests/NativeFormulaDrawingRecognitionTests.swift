@@ -17,7 +17,8 @@ private func saveDrawingFormulaEvidence<T: Encodable>(_ value: T, at url: URL) t
     try encoder.encode(value).write(to: url, options: .atomic)
 }
 
-private func checkOpaqueHandwritingPixels(_ data: Data, width: Int, height: Int) throws {
+private func checkOpaqueHandwritingPixels(_ data: Data, width: Int, height: Int,
+    drawing: StrokeDrawing, raster: FormulaDrawingRasterization, output: URL) throws {
     let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
     let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
     #expect(image.width == width && image.height == height)
@@ -41,6 +42,65 @@ private func checkOpaqueHandwritingPixels(_ data: Data, width: Int, height: Int)
     }
     #expect(ink > 20 && ink < width * height)
     #expect(nonopaque == 0 && nonwhiteBorder == 0)
+
+    // Register original pen locations against decoded PNG pixels. This uses
+    // source geometry only, not the expected fraction or recognized text.
+    // The Build55 image matched 27/27 reflected samples but only 20/27 original
+    // samples (radius six pixels); merely counting non-white pixels did not detect the inversion.
+    struct Sample: Encodable {
+        var strokeID: UUID
+        var pointIndex: Int
+        var x: Double
+        var y: Double
+        var pixelX: Int
+        var pixelY: Int
+        var originalLocationHasInk: Bool
+        var reflectedLocationHasInk: Bool
+    }
+    let scaleX = Double(width) / raster.renderBounds.width
+    let scaleY = Double(height) / raster.renderBounds.height
+    let radius = Int(ceil(1.25 * max(scaleX, scaleY))) + 1
+    func hasInk(x: Int, y: Int) -> Bool {
+        for row in max(0, y - radius)..<min(height, y + radius + 1) {
+            for column in max(0, x - radius)..<min(width, x + radius + 1) {
+                let offset = row * context.bytesPerRow + column * 4
+                if Int(bytes[offset]) + Int(bytes[offset + 1]) + Int(bytes[offset + 2]) < 600 { return true }
+            }
+        }
+        return false
+    }
+    var samples: [Sample] = []
+    for stroke in drawing.strokes {
+        for (index, point) in stroke.points.enumerated() {
+            let x = Int(((point.x - raster.renderBounds.x) * scaleX).rounded())
+            let y = Int(((point.y - raster.renderBounds.y) * scaleY).rounded())
+            samples.append(Sample(strokeID: stroke.id, pointIndex: index, x: point.x, y: point.y,
+                pixelX: x, pixelY: y, originalLocationHasInk: hasInk(x: x, y: y),
+                reflectedLocationHasInk: hasInk(x: x, y: height - y)))
+        }
+    }
+    try saveDrawingFormulaEvidence(samples, at: output)
+    #expect(samples.allSatisfy { $0.originalLocationHasInk })
+    #expect(raster.contextTransform == [1, 0, 0, 1, 0, 0])
+}
+
+
+/// This independent test ends after actual pen conversion and rasterization.
+/// Its PNG and geometric checks survive a separate model-inference process trap.
+@Test func nativeHandwritingRasterizationRetainsSourceCoordinateOrientation() async throws {
+    let fixtures = try drawingFormulaDirectory("AXIOM_FORMULA_FIXTURE_DIRECTORY")
+    let output = try drawingFormulaDirectory("AXIOM_FORMULA_RESULT_OUTPUT")
+    try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+    let raw = try Data(contentsOf: fixtures.appendingPathComponent("handwriting-fraction.strokes.json"))
+    #expect(formulaDigest(raw) == "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf")
+    let drawing = try JSONDecoder().decode(StrokeDrawing.self, from: raw).validated()
+    let raster = try await rasterizeFormulaDrawing(drawing)
+    try raster.png.write(to: output.appendingPathComponent("handwriting-raster-isolated.png"), options: .atomic)
+    try raster.nativeDrawingData.write(to: output.appendingPathComponent("handwriting-raster-isolated.pkdrawing"), options: .atomic)
+    try saveDrawingFormulaEvidence(raster.evidence, at: output.appendingPathComponent("handwriting-raster-isolated.json"))
+    try checkOpaqueHandwritingPixels(raster.png, width: raster.evidence.pixelWidth, height: raster.evidence.pixelHeight,
+        drawing: drawing, raster: raster.evidence,
+        output: output.appendingPathComponent("handwriting-raster-isolated.pixel-registration.json"))
 }
 
 /// Seventh input in addition to, not a replacement for, the original six-image
@@ -85,7 +145,9 @@ private func checkOpaqueHandwritingPixels(_ data: Data, width: Int, height: Int)
     #expect(raster.evidence.strokeCount == 3 && raster.evidence.pointCount == 27)
     #expect(raster.evidence.pixelWidth <= 2048 && raster.evidence.pixelHeight <= 2048)
     #expect(raster.evidence.colorSpace == "sRGB" && raster.evidence.darkUserInterfaceStyle == false)
-    try checkOpaqueHandwritingPixels(raster.png, width: raster.evidence.pixelWidth, height: raster.evidence.pixelHeight)
+    try checkOpaqueHandwritingPixels(raster.png, width: raster.evidence.pixelWidth, height: raster.evidence.pixelHeight,
+        drawing: drawing, raster: raster.evidence,
+        output: output.appendingPathComponent("handwriting-fraction.pixel-registration.json"))
 
     let result: RecognitionResult
     do {

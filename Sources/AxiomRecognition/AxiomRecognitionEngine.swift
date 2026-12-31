@@ -68,13 +68,19 @@ public enum AxiomRecognitionEngine {
         guard #available(macOS 27.0, *) else { throw RecognitionError.unsupportedPlatform }
         let source = try drawing.validated()
         try Task.checkCancellation()
+        RecognitionTrace.emit("strokes.languages", "begin")
         let available = PKStrokeRecognizer.supportedLanguages
+        RecognitionTrace.emit("strokes.languages", "end", details: ["count": String(available.count)])
         let selected = try RecognitionRecoveryPolicy.selectedLanguages(languages, supported: available.map(\.minimalIdentifier).sorted())
         let hints = selected.map { Locale.Language(identifier: $0) }
+        RecognitionTrace.emit("strokes.recognizer", "begin")
         let recognizer = PKStrokeRecognizer(preferredLanguages: hints.isEmpty ? nil : hints)
+        RecognitionTrace.emit("strokes.recognizer", "end")
         let worker = Task.detached(priority: .userInitiated) {
             try Task.checkCancellation()
+            RecognitionTrace.emit("strokes.native", "begin")
             let native = makeNativeStrokeDrawing(source)
+            RecognitionTrace.emit("strokes.native", "end")
             return try await NativeStrokeRecognition.recognize(source: source, native: native, recognizer: recognizer, languages: languages)
         }
         return try await withTaskCancellationHandler {

@@ -157,3 +157,51 @@ resampling is not established pixel-identical to upstream Torchvision. Broader
 printed/handwritten examples, photographic lighting, rotation, accuracy and
 physical-device performance remain acceptance work. Build 48's six successful
 probe predictions do not establish these outcomes for the Build 49 product.
+
+
+## Native handwriting diagnostics after Build 55
+
+The archived Build55 PNG is vertically inverted relative to its original pen
+coordinates. `Evidence/HandwritingRasterOrientation-Build55-Before.json` records
+an independent decoded-pixel check: with a six-pixel neighborhood, only 20/27
+original point positions contain ink, while all 27/27 reflected positions do.
+The source JSON and PNG are unchanged native artifacts, identified by SHA256.
+The caller's additional vertical CTM flip has been removed. A native regression
+now verifies ink at every original pen position before model interpretation;
+this correction still requires the next actual Mac execution.
+
+This does **not** establish the reason for PencilKit's nil text, the native test
+process signal 5, or the packaged helpers' signal 5. These remain separate
+failures until their corresponding calls succeed with preserved evidence.
+
+Set `AXIOM_RECOGNITION_DIAGNOSTICS=1` in development tests to synchronously emit
+`AXIOM_RECOGNITION_TRACE` JSON events to stderr at native boundaries. Events
+record process, thread, stage, begin/end, and sizes/counts, not source content or
+model paths. They do not alter model discovery, input, candidates, or stdout
+protocol messages. The ordinary product path leaves these diagnostics off.
+
+Run the isolated raster test before the packaged diagnostic harness:
+
+```sh
+swift test --skip-build \
+  --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation \
+  --xunit-output artifacts/recognition-check/raster-tests.xml
+python3 script/diagnose_native_handwriting.py dist/Axiom.app
+python3 script/collect_native_crash_reports.py \
+  --since artifacts/native-crashes/job-start
+```
+
+Use the model/fixture/output environment from the native test instructions above
+and enable stage diagnostics. The raster test does not load Core ML. It saves a
+real PNG, native archive, raster metadata, and point-by-point pixel registration.
+The diagnostic harness separately calls each packaged CLI and MCP with original
+pen samples in text/formula modes and then the actual derived PNG in formula
+mode. A process signal triggers one original-input LLDB rerun with all thread
+stacks. The debugger result is never counted as passing recognition. Missing
+images, debugger restrictions, process output and stage traces remain visible.
+The crash collector matches both `Axiom*` native tests and lowercase
+`axiom`/`axiom-mcp`; collecting zero reports still does not establish a cause.
+
+The six original printed-image fixtures, original PencilKit fraction assertion,
+and original handwriting structure/value assertions remain unchanged. No
+recognized formula is supplied in the input and no failed result is accepted.

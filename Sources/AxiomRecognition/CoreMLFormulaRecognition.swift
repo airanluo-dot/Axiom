@@ -44,13 +44,19 @@ private actor CoreMLFormulaRecognition {
 
     private func models(in directory: URL) throws -> Models {
         if let cached, cached.resources.directory == directory { return cached }
+        RecognitionTrace.emit("formula.resources", "begin")
         let resources = try FormulaModelResources(directory: directory)
+        RecognitionTrace.emit("formula.resources", "end")
         try Task.checkCancellation()
         let configuration = MLModelConfiguration()
         configuration.computeUnits = .cpuOnly
+        RecognitionTrace.emit("formula.load-encoder", "begin")
         let encoder = try MLModel(contentsOf: directory.appendingPathComponent("encoder.mlmodelc"), configuration: configuration)
+        RecognitionTrace.emit("formula.load-encoder", "end")
         try Task.checkCancellation()
+        RecognitionTrace.emit("formula.load-decoder", "begin")
         let decoder = try MLModel(contentsOf: directory.appendingPathComponent("decoder.mlmodelc"), configuration: configuration)
+        RecognitionTrace.emit("formula.load-decoder", "end")
         try Task.checkCancellation()
         try checkFormulaModelInterface(encoder, expected: resources.interfaces["encoder"]!, name: "encoder")
         try checkFormulaModelInterface(decoder, expected: resources.interfaces["decoder"]!, name: "decoder")
@@ -67,7 +73,9 @@ private actor CoreMLFormulaRecognition {
         let loadBegan = ProcessInfo.processInfo.systemUptime
         let loaded: Models
         do {
+            RecognitionTrace.emit("formula.locate", "begin")
             let directory = try FormulaModelResources.locate(explicit: modelDirectory)
+            RecognitionTrace.emit("formula.locate", "end")
             loaded = try models(in: directory)
         } catch {
             try Task.checkCancellation()
@@ -86,7 +94,9 @@ private actor CoreMLFormulaRecognition {
         var phase = "formula.preprocess"
         do {
             let preparationStart = ProcessInfo.processInfo.systemUptime
+            RecognitionTrace.emit("formula.preprocess", "begin")
             let input = try prepareFormulaImage(data, configuration: configuration.picture)
+            RecognitionTrace.emit("formula.preprocess", "end")
             preparation = input.evidence
             preprocessingTime = milliseconds(since: preparationStart)
             try Task.checkCancellation()
@@ -97,7 +107,9 @@ private actor CoreMLFormulaRecognition {
                 let encoderInput = try MLDictionaryFeatureProvider(dictionary: [configuration.encoder.input: input.array])
                 encoderAttempted = true
                 let encoderStart = ProcessInfo.processInfo.systemUptime
+                RecognitionTrace.emit("formula.encoder", "begin")
                 let encoded = try autoreleasepool { try loaded.encoder.prediction(from: encoderInput) }
+                RecognitionTrace.emit("formula.encoder", "end")
                 encoderTime = milliseconds(since: encoderStart)
                 encoderCompleted = true
                 try Task.checkCancellation()
@@ -108,7 +120,9 @@ private actor CoreMLFormulaRecognition {
                 let token = try MLMultiArray(shape: [1, 1], dataType: .int32)
                 let position = try MLMultiArray(shape: [1], dataType: .int32)
                 let mask = try MLMultiArray(shape: [1, 1, 1, NSNumber(value: configuration.decoder.cache)], dataType: .float16)
+                RecognitionTrace.emit("formula.decoder-state", "begin")
                 let state = loaded.decoder.makeState()
+                RecognitionTrace.emit("formula.decoder-state", "end")
                 let features = try MLDictionaryFeatureProvider(dictionary: [configuration.decoder.token: token,
                     configuration.decoder.position: position, configuration.decoder.mask: mask,
                     configuration.decoder.keys: keys, configuration.decoder.values: values])
@@ -127,6 +141,7 @@ private actor CoreMLFormulaRecognition {
                     }
                     decoderAttempted += 1
                     let stepStart = ProcessInfo.processInfo.systemUptime
+                    RecognitionTrace.emit("formula.decoder-step", "begin", details: ["index": String(step)])
                     let next: Int = try autoreleasepool {
                         let output = try loaded.decoder.prediction(from: features, using: state)
                         guard let prediction = output.featureValue(for: configuration.decoder.next)?.multiArrayValue,
@@ -135,6 +150,7 @@ private actor CoreMLFormulaRecognition {
                         }
                         return prediction[0].intValue
                     }
+                    RecognitionTrace.emit("formula.decoder-step", "end", details: ["index": String(step)])
                     stepTimes.append(milliseconds(since: stepStart))
                     ids.append(next)
                     try Task.checkCancellation()
@@ -158,9 +174,13 @@ private actor CoreMLFormulaRecognition {
         try Task.checkCancellation()
         // Keep all raw IDs, including an invalid emitted ID, but decode the
         // valid prefix so a failed request does not erase earlier actual text.
+        RecognitionTrace.emit("formula.decode", "begin", details: ["tokens": String(ids.count)])
         let decoded = try tokenizer.decoded(Array(ids.prefix { tokenizer.tokens.indices.contains($0) }))
+        RecognitionTrace.emit("formula.decode", "end")
         let unexpectedSpecial = ids.filter { $0 >= 0 && $0 < tokenizer.special && $0 != configuration.decoder.end }
+        RecognitionTrace.emit("formula.review", "begin")
         let reasons = FormulaImageReviewPolicy.regionSelectionReasons(in: decoded.text)
+        RecognitionTrace.emit("formula.review", "end")
         let elapsed = milliseconds(since: began)
         let withinBudget = elapsed < options.timeoutSeconds * 1000
         let complete = termination == .endToken && decoded.validUTF8 && !decoded.text.isEmpty && withinBudget && unexpectedSpecial.isEmpty && failure == nil

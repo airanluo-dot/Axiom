@@ -8,9 +8,13 @@ enum NativeStrokeRecognition {
     static func recognize(source: StrokeDrawing, native: PKDrawing, recognizer: PKStrokeRecognizer,
                           languages: [String]) async throws -> RecognitionResult {
         try Task.checkCancellation()
+        RecognitionTrace.emit("strokes.update", "begin")
         await recognizer.updateDrawing(native)
+        RecognitionTrace.emit("strokes.update", "end")
         try Task.checkCancellation()
+        RecognitionTrace.emit("strokes.whole", "begin")
         let whole = await recognizer.recognizedText(strokeIDs: nil)
+        RecognitionTrace.emit("strokes.whole", "end", details: ["returnedText": String(whole != nil)])
         try Task.checkCancellation()
         let version = "PencilKit.PKStrokeRecognizer \(PKStrokeRecognizer.recognitionVersion)"
         let text = whole ?? ""
@@ -35,7 +39,9 @@ enum NativeStrokeRecognition {
             let queried = min(128, plan.groups.count)
             for index in 0..<queried {
                 try Task.checkCancellation()
+                RecognitionTrace.emit("strokes.subset", "begin", details: ["index": String(index)])
                 let value = await recognizer.recognizedText(strokeIDs: Set(plan.groups[index].strokeIDs))
+                RecognitionTrace.emit("strokes.subset", "end", details: ["index": String(index), "returnedText": String(value != nil)])
                 try Task.checkCancellation()
                 plan.groups[index].recognitionAttempted = true
                 plan.groups[index].text = value

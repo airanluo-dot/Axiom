@@ -32,7 +32,7 @@ def main():
             errors.append({'directory': str(root), 'error': str(error)})
             continue
         for source in candidates:
-            if not source.name.startswith(('Axiom', 'swiftpm-testing-helper')):
+            if not source.name.lower().startswith(('axiom', 'swiftpm-testing-helper')):
                 continue
             if source.suffix not in ('.ips', '.crash', '.diag'):
                 continue
