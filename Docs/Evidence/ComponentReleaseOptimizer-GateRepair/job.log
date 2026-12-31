@@ -1,0 +1,624 @@
+﻿2026-12-31T14:44:25.1168957Z Current runner version: '2.338.2'
+2026-12-31T14:44:25.1192517Z ##[group]Runner Image Provisioner
+2026-12-31T14:44:25.1193236Z Hosted Compute Agent
+2026-12-31T14:44:25.1193786Z Version: 20261111.635
+2026-12-31T14:44:25.1194420Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-31T14:44:25.1195183Z Build Date: 2026-11-11T01:49:01Z
+2026-12-31T14:44:25.1195817Z Worker ID: {8c0e2d25-1c5e-45f7-8247-f100c68c22b0}
+2026-12-31T14:44:25.1196419Z Region: westus2
+2026-12-31T14:44:25.1196945Z Cloud: Azure
+2026-12-31T14:44:25.1197431Z ##[endgroup]
+2026-12-31T14:44:25.1198847Z ##[group]Operating System
+2026-12-31T14:44:25.1199443Z Ubuntu
+2026-12-31T14:44:25.1199907Z 24.04.5
+2026-12-31T14:44:25.1200337Z LTS
+2026-12-31T14:44:25.1200915Z ##[endgroup]
+2026-12-31T14:44:25.1201407Z ##[group]Runner Image
+2026-12-31T14:44:25.1201969Z Image: ubuntu-24.04
+2026-12-31T14:44:25.1202459Z Version: 20261129.29.1
+2026-12-31T14:44:25.1203661Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-31T14:44:25.1205253Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-31T14:44:25.1206426Z ##[endgroup]
+2026-12-31T14:44:25.1207363Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T14:44:25.1209251Z Contents: read
+2026-12-31T14:44:25.1209766Z Metadata: read
+2026-12-31T14:44:25.1210226Z ##[endgroup]
+2026-12-31T14:44:25.1212073Z Secret source: Actions
+2026-12-31T14:44:25.1212861Z Cache mode: write
+2026-12-31T14:44:25.1213805Z Prepare workflow directory
+2026-12-31T14:44:25.1650021Z Prepare all required actions
+2026-12-31T14:44:25.1708428Z Getting action download info
+2026-12-31T14:44:25.5993297Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T14:44:25.7597009Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T14:44:26.0626045Z Complete job name: evidence-controls
+2026-12-31T14:44:26.1304846Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-31T14:44:26.1305876Z with:
+2026-12-31T14:44:26.1306258Z   fetch-depth: 0
+2026-12-31T14:44:26.1306668Z   repository: airanluo-dot/Axiom
+2026-12-31T14:44:26.1310169Z   token: ***
+2026-12-31T14:44:26.1310558Z   ssh-strict: true
+2026-12-31T14:44:26.1310949Z   ssh-user: git
+2026-12-31T14:44:26.1311337Z   persist-credentials: true
+2026-12-31T14:44:26.1311767Z   clean: true
+2026-12-31T14:44:26.1312161Z   sparse-checkout-cone-mode: true
+2026-12-31T14:44:26.1312621Z   fetch-tags: false
+2026-12-31T14:44:26.1313018Z   show-progress: true
+2026-12-31T14:44:26.1313424Z   lfs: false
+2026-12-31T14:44:26.1313800Z   submodules: false
+2026-12-31T14:44:26.1314193Z   set-safe-directory: true
+2026-12-31T14:44:26.1314631Z   allow-unsafe-pr-checkout: false
+2026-12-31T14:44:26.1315634Z ##[endgroup]
+2026-12-31T14:44:26.3358770Z Syncing repository: airanluo-dot/Axiom
+2026-12-31T14:44:26.3360864Z ##[group]Getting Git version info
+2026-12-31T14:44:26.3361873Z Working directory is '/home/runner/work/Axiom/Axiom'
+2026-12-31T14:44:26.3363404Z [command]/usr/bin/git version
+2026-12-31T14:44:26.3433807Z git version 2.56.1
+2026-12-31T14:44:26.3451955Z ##[endgroup]
+2026-12-31T14:44:26.3466008Z Temporarily overriding HOME='/home/runner/work/_temp/07bd782a-575d-4ba6-9636-9fa11fd1b07c' before making global git config changes
+2026-12-31T14:44:26.3468277Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T14:44:26.3470558Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Axiom/Axiom
+2026-12-31T14:44:26.3566787Z Deleting the contents of '/home/runner/work/Axiom/Axiom'
+2026-12-31T14:44:26.3583776Z ##[group]Initializing the repository
+2026-12-31T14:44:26.3589447Z [command]/usr/bin/git init /home/runner/work/Axiom/Axiom
+2026-12-31T14:44:26.3731651Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T14:44:26.3733920Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T14:44:26.3735767Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T14:44:26.3737070Z hint: call:
+2026-12-31T14:44:26.3737812Z hint:
+2026-12-31T14:44:26.3738718Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T14:44:26.3739882Z hint:
+2026-12-31T14:44:26.3740911Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T14:44:26.3742508Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T14:44:26.3743952Z hint:
+2026-12-31T14:44:26.3745830Z hint: 	git branch -m <name>
+2026-12-31T14:44:26.3746712Z hint:
+2026-12-31T14:44:26.3747831Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T14:44:26.3749755Z Initialized empty Git repository in /home/runner/work/Axiom/Axiom/.git/
+2026-12-31T14:44:26.3752092Z [command]/usr/bin/git remote add origin https://github.com/airanluo-dot/Axiom
+2026-12-31T14:44:26.3791724Z ##[endgroup]
+2026-12-31T14:44:26.3792813Z ##[group]Disabling automatic garbage collection
+2026-12-31T14:44:26.3804796Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T14:44:26.3844063Z ##[endgroup]
+2026-12-31T14:44:26.3845366Z ##[group]Setting up auth
+2026-12-31T14:44:26.3848818Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T14:44:26.3886073Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T14:44:26.4204146Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T14:44:26.4241401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T14:44:26.4456210Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T14:44:26.4496121Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T14:44:26.4706082Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T14:44:26.4750344Z ##[endgroup]
+2026-12-31T14:44:26.4751429Z ##[group]Fetching the repository
+2026-12-31T14:44:26.4761042Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-31T14:44:31.7354149Z From https://github.com/airanluo-dot/Axiom
+2026-12-31T14:44:31.7355194Z  * [new branch]      codex/bilingual-terms-20261231 -> origin/codex/bilingual-terms-20261231
+2026-12-31T14:44:31.7355839Z  * [new branch]      codex/build57-20261231  -> origin/codex/build57-20261231
+2026-12-31T14:44:31.7356350Z  * [new branch]      codex/build58-20261231  -> origin/codex/build58-20261231
+2026-12-31T14:44:31.7356760Z  * [new branch]      codex/build59-20261231  -> origin/codex/build59-20261231
+2026-12-31T14:44:31.7357170Z  * [new branch]      codex/build60-20261231  -> origin/codex/build60-20261231
+2026-12-31T14:44:31.7357582Z  * [new branch]      codex/build61-20261231  -> origin/codex/build61-20261231
+2026-12-31T14:44:31.7357978Z  * [new branch]      codex/build63-20261231  -> origin/codex/build63-20261231
+2026-12-31T14:44:31.7358487Z  * [new branch]      codex/build67-evidence-reader-20261231 -> origin/codex/build67-evidence-reader-20261231
+2026-12-31T14:44:31.7359130Z  * [new branch]      codex/build67-run-evidence-20261231 -> origin/codex/build67-run-evidence-20261231
+2026-12-31T14:44:31.7359709Z  * [new branch]      codex/centered-affine-range-20261231 -> origin/codex/centered-affine-range-20261231
+2026-12-31T14:44:31.7360300Z  * [new branch]      codex/cloud-affine-sign-20261231 -> origin/codex/cloud-affine-sign-20261231
+2026-12-31T14:44:31.7361115Z  * [new branch]      codex/cloud-components-20261231 -> origin/codex/cloud-components-20261231
+2026-12-31T14:44:31.7361781Z  * [new branch]      codex/cloud-computation-20261231 -> origin/codex/cloud-computation-20261231
+2026-12-31T14:44:31.7362493Z  * [new branch]      codex/cloud-integration-20261231 -> origin/codex/cloud-integration-20261231
+2026-12-31T14:44:31.7363063Z  * [new branch]      codex/cloud-matrix-20261231 -> origin/codex/cloud-matrix-20261231
+2026-12-31T14:44:31.7363661Z  * [new branch]      codex/cloud-native-evidence-20261231 -> origin/codex/cloud-native-evidence-20261231
+2026-12-31T14:44:31.7364199Z  * [new branch]      codex/cloud-student-20261231 -> origin/codex/cloud-student-20261231
+2026-12-31T14:44:31.7364948Z  * [new branch]      codex/complex-matrix-inverse-20261231 -> origin/codex/complex-matrix-inverse-20261231
+2026-12-31T14:44:31.7365624Z  * [new branch]      codex/complex-matrix-unified-20261231 -> origin/codex/complex-matrix-unified-20261231
+2026-12-31T14:44:31.7366216Z  * [new branch]      codex/component-release-20261231 -> origin/codex/component-release-20261231
+2026-12-31T14:44:31.7366991Z  * [new branch]      codex/component-release-evidence-20261231 -> origin/codex/component-release-evidence-20261231
+2026-12-31T14:44:31.7367705Z  * [new branch]      codex/conic-transform-range-20261231 -> origin/codex/conic-transform-range-20261231
+2026-12-31T14:44:31.7368322Z  * [new branch]      codex/continuation-20261231 -> origin/codex/continuation-20261231
+2026-12-31T14:44:31.7368886Z  * [new branch]      codex/darwin-file-cleanup-20261231 -> origin/codex/darwin-file-cleanup-20261231
+2026-12-31T14:44:31.7369584Z  * [new branch]      codex/darwin-file-operations-20261231 -> origin/codex/darwin-file-operations-20261231
+2026-12-31T14:44:31.7370229Z  * [new branch]      codex/darwin-file-ui-artifact-reader-20261231 -> origin/codex/darwin-file-ui-artifact-reader-20261231
+2026-12-31T14:44:31.7370854Z  * [new branch]      codex/discrete-distribution-20261231 -> origin/codex/discrete-distribution-20261231
+2026-12-31T14:44:31.7371610Z  * [new branch]      codex/discrete-evidence-20261231 -> origin/codex/discrete-evidence-20261231
+2026-12-31T14:44:31.7372273Z  * [new branch]      codex/document-compatibility-20261231 -> origin/codex/document-compatibility-20261231
+2026-12-31T14:44:31.7373230Z  * [new branch]      codex/document-list-types-20261231 -> origin/codex/document-list-types-20261231
+2026-12-31T14:44:31.7373760Z  * [new branch]      codex/file-management-20261231 -> origin/codex/file-management-20261231
+2026-12-31T14:44:31.7374298Z  * [new branch]      codex/finder-ui-independent-20261231 -> origin/codex/finder-ui-independent-20261231
+2026-12-31T14:44:31.7375290Z  * [new branch]      codex/format-roundtrip-20261231 -> origin/codex/format-roundtrip-20261231
+2026-12-31T14:44:31.7376158Z  * [new branch]      codex/formula-insertion-boundary-20261231 -> origin/codex/formula-insertion-boundary-20261231
+2026-12-31T14:44:31.7376826Z  * [new branch]      codex/full-scope-continuation-20261231 -> origin/codex/full-scope-continuation-20261231
+2026-12-31T14:44:31.7377451Z  * [new branch]      codex/geometry-measurement-20261231 -> origin/codex/geometry-measurement-20261231
+2026-12-31T14:44:31.7378074Z  * [new branch]      codex/native-autosave-20261231 -> origin/codex/native-autosave-20261231
+2026-12-31T14:44:31.7378759Z  * [new branch]      codex/native-component-artifact-reader-20261231 -> origin/codex/native-component-artifact-reader-20261231
+2026-12-31T14:44:31.7379405Z  * [new branch]      codex/native-component-host-20261231 -> origin/codex/native-component-host-20261231
+2026-12-31T14:44:31.7379985Z  * [new branch]      codex/native-component-safe-ax-20261231 -> origin/codex/native-component-safe-ax-20261231
+2026-12-31T14:44:31.7380548Z  * [new branch]      codex/native-diagnostics-20261231 -> origin/codex/native-diagnostics-20261231
+2026-12-31T14:44:31.7381090Z  * [new branch]      codex/native-file-actions-20261231 -> origin/codex/native-file-actions-20261231
+2026-12-31T14:44:31.7381900Z  * [new branch]      codex/native-format-reference-20261231 -> origin/codex/native-format-reference-20261231
+2026-12-31T14:44:31.7382461Z  * [new branch]      codex/native-motion-20261231 -> origin/codex/native-motion-20261231
+2026-12-31T14:44:31.7382976Z  * [new branch]      codex/native-multiwindow-20261231 -> origin/codex/native-multiwindow-20261231
+2026-12-31T14:44:31.7383493Z  * [new branch]      codex/native-offline-20261231 -> origin/codex/native-offline-20261231
+2026-12-31T14:44:31.7384294Z  * [new branch]      codex/native-point-host-20261231 -> origin/codex/native-point-host-20261231
+2026-12-31T14:44:31.7385192Z  * [new branch]      codex/native-point-hosted-tests-20261231 -> origin/codex/native-point-hosted-tests-20261231
+2026-12-31T14:44:31.7385983Z  * [new branch]      codex/native-point-interaction-20261231 -> origin/codex/native-point-interaction-20261231
+2026-12-31T14:44:31.7386734Z  * [new branch]      codex/native-point-readout-20261231 -> origin/codex/native-point-readout-20261231
+2026-12-31T14:44:31.7387398Z  * [new branch]      codex/native-source-toggle-reader-20261231 -> origin/codex/native-source-toggle-reader-20261231
+2026-12-31T14:44:31.7388148Z  * [new branch]      codex/native-statistical-final-evidence-20261231 -> origin/codex/native-statistical-final-evidence-20261231
+2026-12-31T14:44:31.7388916Z  * [new branch]      codex/native-statistical-presentation-20261231 -> origin/codex/native-statistical-presentation-20261231
+2026-12-31T14:44:31.7389593Z  * [new branch]      codex/native-statistical-ui-20261231 -> origin/codex/native-statistical-ui-20261231
+2026-12-31T14:44:31.7390164Z  * [new branch]      codex/native-svg-20261231 -> origin/codex/native-svg-20261231
+2026-12-31T14:44:31.7390719Z  * [new branch]      codex/native-test-diagnostics-20261231 -> origin/codex/native-test-diagnostics-20261231
+2026-12-31T14:44:31.7391382Z  * [new branch]      codex/native-test-log-evidence-20261231 -> origin/codex/native-test-log-evidence-20261231
+2026-12-31T14:44:31.7392141Z  * [new branch]      codex/native-ui-attachment-20261231 -> origin/codex/native-ui-attachment-20261231
+2026-12-31T14:44:31.7392727Z  * [new branch]      codex/natural-precision-20261231 -> origin/codex/natural-precision-20261231
+2026-12-31T14:44:31.7393343Z  * [new branch]      codex/numerical-reproduction-20261231 -> origin/codex/numerical-reproduction-20261231
+2026-12-31T14:44:31.7393870Z  * [new branch]      codex/pi-value-20261231 -> origin/codex/pi-value-20261231
+2026-12-31T14:44:31.7394433Z  * [new branch]      codex/rational-partial-fractions-20261231 -> origin/codex/rational-partial-fractions-20261231
+2026-12-31T14:44:31.7395469Z  * [new branch]      codex/release-history-20261231 -> origin/codex/release-history-20261231
+2026-12-31T14:44:31.7396050Z  * [new branch]      codex/spatial-export-context-20261231 -> origin/codex/spatial-export-context-20261231
+2026-12-31T14:44:31.7396748Z  * [new branch]      codex/statistical-options-candidate-20261231 -> origin/codex/statistical-options-candidate-20261231
+2026-12-31T14:44:31.7397501Z  * [new branch]      codex/statistical-persistence-20261231 -> origin/codex/statistical-persistence-20261231
+2026-12-31T14:44:31.7398176Z  * [new branch]      codex/statistical-plot-expressions-20261231 -> origin/codex/statistical-plot-expressions-20261231
+2026-12-31T14:44:31.7398800Z  * [new branch]      codex/statistical-plots-20261231 -> origin/codex/statistical-plots-20261231
+2026-12-31T14:44:31.7399376Z  * [new branch]      codex/sturm-zero-root-solve-20261231 -> origin/codex/sturm-zero-root-solve-20261231
+2026-12-31T14:44:31.7399876Z  * [new branch]      codex/tone-20261231     -> origin/codex/tone-20261231
+2026-12-31T14:44:31.7400399Z  * [new branch]      codex/ui-evidence-transport-20261231 -> origin/codex/ui-evidence-transport-20261231
+2026-12-31T14:44:31.7400877Z  * [new branch]      main                    -> origin/main
+2026-12-31T14:44:31.7402262Z [command]/usr/bin/git branch --list --remote origin/codex/component-release-evidence-20261231
+2026-12-31T14:44:31.7411797Z   origin/codex/component-release-evidence-20261231
+2026-12-31T14:44:31.7420004Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/component-release-evidence-20261231
+2026-12-31T14:44:31.7450954Z 3e664d997a7ec6736294488abfe281a60719c66e
+2026-12-31T14:44:31.7454835Z ##[endgroup]
+2026-12-31T14:44:31.7455487Z ##[group]Determining the checkout info
+2026-12-31T14:44:31.7456172Z ##[endgroup]
+2026-12-31T14:44:31.7460203Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T14:44:31.7528952Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T14:44:31.7563485Z ##[group]Checking out the ref
+2026-12-31T14:44:31.7567865Z [command]/usr/bin/git checkout --progress --force -B codex/component-release-evidence-20261231 refs/remotes/origin/codex/component-release-evidence-20261231
+2026-12-31T14:44:32.5717689Z Switched to a new branch 'codex/component-release-evidence-20261231'
+2026-12-31T14:44:32.5720774Z branch 'codex/component-release-evidence-20261231' set up to track 'origin/codex/component-release-evidence-20261231'.
+2026-12-31T14:44:32.5807979Z ##[endgroup]
+2026-12-31T14:44:32.5857033Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T14:44:32.5887687Z 3e664d997a7ec6736294488abfe281a60719c66e
+2026-12-31T14:44:32.6080611Z ##[group]Run set -o pipefail
+2026-12-31T14:44:32.6080921Z [36;1mset -o pipefail[0m
+2026-12-31T14:44:32.6081352Z [36;1mpython3 -m py_compile script/collect_component_release_evidence.py script/test_component_release_evidence.py[0m
+2026-12-31T14:44:32.6082039Z [36;1mpython3 script/collect_component_release_evidence.py --check-xunit Docs/Evidence/ComponentReleaseOptimizer-After/Tests.xml[0m
+2026-12-31T14:44:32.6082580Z [36;1mpython3 -u script/test_component_release_evidence.py[0m
+2026-12-31T14:44:32.6125799Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T14:44:32.6126089Z ##[endgroup]
+2026-12-31T14:44:32.7047367Z {"mode": "saved-xunit-verification", "xctest": {"file": "Tests.xml", "sha256": "52793d08a0491fc636ea21983fc7a317d65eda1a297e45fc048792a07db4b988", "executed": 61, "identities": [["CollectionShapeTests", "testLexicalComprehensionShapeAndShadowedCollectionNames"], ["CollectionShapeTests", "testNestedCollectionsKeepTheSameShapeAsSharedEvaluation"], ["CollectionShapeTests", "testPlanningNeverRunsInactiveCountsCallbacksOrElementValues"], ["CollectionShapeTests", "testInvalidAndEmptyComputedCollectionsCannotLoseValidation"], ["CollectionShapeTests", "testUnselectedPositionsNeverStandInForAnActualListArgument"], ["ComponentEvaluationTests", "testAllComponentsShareEvaluationAndStepBudgets"], ["ComponentCancellationTests", "testActualCancellationBetweenComponentSamplesIsNotADomainHole"], ["CollectionShapeTests", "testVariableFrequenciesAndUniqueRespectActualLengthWithoutSampling"], ["ComponentEvaluationTests", "testBoundListsCanChangeValuesButCannotSilentlyChangeTheirShape"], ["ComponentEvaluationTests", "testDerivativeAndIntegralUseActualFunctionGlobalsAndSharedNumericalKernel"], ["ComponentEvaluationTests", "testFunctionArgumentIsEvaluatedOnceAndUnusedScalarArgumentsStayEager"], ["ComponentEvaluationTests", "testComprehensionsAndFiniteSequencesUseLexicalBindersAndKeepExactValues"], ["ComponentEvaluationTests", "testBroadcastingKeepsOneBasedNestedAndEmptyListIdentity"], ["ComponentEvaluationTests", "testLiteralConditionsDoNotInspectUnreachableShapesOrUndefinedSymbols"], ["ComponentEvaluationTests", "testOneBasedSelectionFiltersSlicesAndSortingKeepRealSourceMembership"], ["ComponentEvaluationTests", "testOneUndefinedMemberDoesNotEraseAnIndependentValidMember"], ["ComponentEvaluationTests", "testPiecewiseStructuralUnionKeepsMissingPathsInsteadOfRenumbering"], ["ComponentEvaluationTests", "testStaticSpatialKindsRequireActualTypesAndKnownCoordinateDimensions"], ["ComponentEvaluationTests", "testPointBroadcastAndNativeDataArgumentMetadataUseTheSharedDispatcher"], ["ConditionalComponentShapeTests", "testCapturedListsAndUserFunctionBodiesAreInspectedWithoutExecutingCalls"], ["ConditionalComponentShapeTests", "testBooleanBuiltinShapeProofsRejectChangedFallbackBindings"], ["ComponentEvaluationTests", "testUserFunctionGlobalsDoNotCaptureCallerParametersAndWithIsSimultaneous"], ["ConditionalComponentShapeTests", "testCoordinateDependentControlSelectsBetweenTheSameNestedShape"], ["ConditionalComponentShapeTests", "testLiteralControlRetainsExtraDimensionsAndScalarSibling"], ["ConditionalComponentShapeTests", "testEmptyDimensionsDoNotEraseArityDomainsOrEagerFunctionArguments"], ["ConditionalComponentShapeTests", "testKnownPointLeavesAndReversedRaggedStructureRetainKindsAndPaths"], ["ConditionalComponentShapeTests", "testLogicalListsAndPiecewiseResultsKeepAdditionalPaths"], ["ConditionalComponentShapeTests", "testRequestedExtraLeafDoesNotEvaluateItsSiblingOrAnUnselectedBranch"], ["LazyListComponentTests", "testFormerExtraLiteralRankIsPlannedWithoutChangingSessionBudgets"], ["ConditionalComponentShapeTests", "testUnknownNativeRanksAndChangingKnownRanksRemainExplicit"], ["LazyListComponentTests", "testCallsDoNotReadAnIndependentGlobalFromAnUnselectedBranch"], ["LazyListComponentTests", "testGraphPlanningDoesNotInvokeNativeBranchesAndOneFrameCachesSharedCalls"], ["LazyListComponentTests", "testMaskedGraphComponentsChangeBranchesWithoutAStaleCache"], ["LazyListComponentTests", "testRequestedComponentsDoNotEvaluateAnUnreachableSiblingOrMissingBranch"], ["LazyListComponentTests", "testNestedEmptyAndMismatchedGraphControlsKeepTheirContracts"], ["LazyListComponentTests", "testScopedFunctionGlobalsStaySeparateFromCallerParameters"], ["LazyListComponentTests", "testSelectedRandomCallsRetainTheExistingComponentOrderRestriction"], ["LazyListControlTests", "testCancellationDuringADemandedCallbackDoesNotReturnPartialResults"], ["LazyListComponentTests", "testUserListParametersAndIndependentDataListsKeepTheirShapes"], ["LazyListControlTests", "testDemandedDimensionsAreStrictButUnusedShapesAreNotProbed"], ["LazyListControlTests", "testDemandedEmptyScalarCallsStillCheckArityWithoutProbingSkippedCalls"], ["LazyListControlTests", "testMaskedReciprocalsHavePerElementShortCircuitDomains"], ["LazyListControlTests", "testNativeBroadcastMetadataAndBuiltinOverridesKeepTheirActualContracts"], ["LazyListControlTests", "testNestedAndEmptyControlsRetainTheirShapesWithoutEvaluatingValues"], ["LazyListControlTests", "testOnlyBooleanConditionsAreAcceptedAndMissingBranchesStayErrors"], ["LazyListControlTests", "testOrdinaryFunctionArgumentsRemainEagerIncludingUnusedLists"], ["LazyListControlTests", "testPiecewiseFirstMatchAlsoMasksLaterConditions"], ["LazyListControlTests", "testOriginalListLogicalAndUserPiecewiseFailures"], ["LazyListControlTests", "testRandomCallsRetainOneSharedFrameAndOrdinal"], ["LazyListControlTests", "testScopedGlobalsAndCallerParametersDoNotLeakBetweenBranchesOrCalls"], ["LazyListControlTests", "testRecursiveListConditionsShareTheOriginalStepAndDepthLimits"], ["LazyListControlTests", "testScalarShortCircuitKeepsItsOriginalRankAndUnreachableSymbols"], ["LazyListControlTests", "testNativeScalarResultsAreCachedOnlyWhenDemanded"], ["NestedConditionalComponentShapeTests", "testNativeOverridesAndConflictingRanksDoNotBorrowAUserShape"], ["LazyListControlTests", "testWholeListReducersAreNotConvertedToFunctionWideBroadcasting"], ["NestedConditionalComponentShapeTests", "testDynamicNestedIfAndPiecewiseRetainTheSameResultAxes"], ["NestedConditionalComponentShapeTests", "testNestedComputedEmptyResultsRetainRequiredValidation"], ["NestedConditionalComponentShapeTests", "testNestedControlLeavesCallbacksAndSiblingsUnevaluatedUntilSelected"], ["NestedConditionalComponentShapeTests", "testNestedPointResultsRetainPointKinds"], ["NestedConditionalComponentShapeTests", "testNestedPiecewiseKeepsFirstMatchAndLaterConditionDomains"], ["NestedConditionalComponentShapeTests", "testNestedUserFunctionsAndShadowedBooleanBindingsKeepTheirScope"]]}, "issues": [], "passed": true, "productTestsRerun": false}
+2026-12-31T14:44:32.9066553Z {
+2026-12-31T14:44:32.9067012Z   "schemaVersion": 1,
+2026-12-31T14:44:32.9067501Z   "mode": "saved-original-evidence-verification",
+2026-12-31T14:44:32.9068126Z   "productTestsRerun": false,
+2026-12-31T14:44:32.9068867Z   "helperExecutions": 0,
+2026-12-31T14:44:32.9069354Z   "swiftWasRun": false,
+2026-12-31T14:44:32.9070248Z   "nativeExecuted": false,
+2026-12-31T14:44:32.9070585Z   "controls": [
+2026-12-31T14:44:32.9070859Z     {
+2026-12-31T14:44:32.9071154Z       "id": "missing-case",
+2026-12-31T14:44:32.9071458Z       "rejected": true,
+2026-12-31T14:44:32.9071681Z       "issues": [
+2026-12-31T14:44:32.9071924Z         "Actual XCTest identities differ from all 61 original methods"
+2026-12-31T14:44:32.9072205Z       ]
+2026-12-31T14:44:32.9072356Z     },
+2026-12-31T14:44:32.9072538Z     {
+2026-12-31T14:44:32.9072728Z       "id": "duplicate-case",
+2026-12-31T14:44:32.9072937Z       "rejected": true,
+2026-12-31T14:44:32.9073119Z       "issues": [
+2026-12-31T14:44:32.9073352Z         "Actual XCTest identities differ from all 61 original methods"
+2026-12-31T14:44:32.9073622Z       ]
+2026-12-31T14:44:32.9073778Z     },
+2026-12-31T14:44:32.9073931Z     {
+2026-12-31T14:44:32.9074103Z       "id": "unknown-name",
+2026-12-31T14:44:32.9074315Z       "rejected": true,
+2026-12-31T14:44:32.9074491Z       "issues": [
+2026-12-31T14:44:32.9074950Z         "Actual XCTest identities differ from all 61 original methods"
+2026-12-31T14:44:32.9075578Z       ]
+2026-12-31T14:44:32.9075788Z     },
+2026-12-31T14:44:32.9075986Z     {
+2026-12-31T14:44:32.9076195Z       "id": "foreign-class",
+2026-12-31T14:44:32.9076456Z       "rejected": true,
+2026-12-31T14:44:32.9076707Z       "issues": [
+2026-12-31T14:44:32.9150013Z         "Actual XCTest identities differ from all 61 original methods"
+2026-12-31T14:44:32.9150341Z       ]
+2026-12-31T14:44:32.9150502Z     },
+2026-12-31T14:44:32.9150655Z     {
+2026-12-31T14:44:32.9150812Z       "id": "skipped",
+2026-12-31T14:44:32.9150997Z       "rejected": true,
+2026-12-31T14:44:32.9151179Z       "issues": [
+2026-12-31T14:44:32.9151589Z         "XCTest failed, errored or skipped: CollectionShapeTests/testLexicalComprehensionShapeAndShadowedCollectionNames"
+2026-12-31T14:44:32.9152102Z       ]
+2026-12-31T14:44:32.9152554Z     },
+2026-12-31T14:44:32.9152778Z     {
+2026-12-31T14:44:32.9153007Z       "id": "failure",
+2026-12-31T14:44:32.9153279Z       "rejected": true,
+2026-12-31T14:44:32.9153529Z       "issues": [
+2026-12-31T14:44:32.9154148Z         "XCTest failed, errored or skipped: CollectionShapeTests/testLexicalComprehensionShapeAndShadowedCollectionNames"
+2026-12-31T14:44:32.9155010Z       ]
+2026-12-31T14:44:32.9155227Z     },
+2026-12-31T14:44:32.9155422Z     {
+2026-12-31T14:44:32.9155613Z       "id": "error",
+2026-12-31T14:44:32.9155839Z       "rejected": true,
+2026-12-31T14:44:32.9156089Z       "issues": [
+2026-12-31T14:44:32.9156745Z         "XCTest failed, errored or skipped: CollectionShapeTests/testLexicalComprehensionShapeAndShadowedCollectionNames"
+2026-12-31T14:44:32.9157468Z       ]
+2026-12-31T14:44:32.9157694Z     },
+2026-12-31T14:44:32.9157914Z     {
+2026-12-31T14:44:32.9158144Z       "id": "missing-time",
+2026-12-31T14:44:32.9158463Z       "rejected": true,
+2026-12-31T14:44:32.9158642Z       "issues": [
+2026-12-31T14:44:32.9158833Z         "XCTest is missing a numeric time"
+2026-12-31T14:44:32.9159047Z       ]
+2026-12-31T14:44:32.9159196Z     },
+2026-12-31T14:44:32.9159350Z     {
+2026-12-31T14:44:32.9159505Z       "id": "nan-time",
+2026-12-31T14:44:32.9159679Z       "rejected": true,
+2026-12-31T14:44:32.9159849Z       "issues": [
+2026-12-31T14:44:32.9160026Z         "XCTest has invalid time"
+2026-12-31T14:44:32.9160219Z       ]
+2026-12-31T14:44:32.9160359Z     },
+2026-12-31T14:44:32.9160504Z     {
+2026-12-31T14:44:32.9160686Z       "id": "infinite-time",
+2026-12-31T14:44:32.9160888Z       "rejected": true,
+2026-12-31T14:44:32.9161071Z       "issues": [
+2026-12-31T14:44:32.9161247Z         "XCTest has invalid time"
+2026-12-31T14:44:32.9161454Z       ]
+2026-12-31T14:44:32.9161604Z     },
+2026-12-31T14:44:32.9161755Z     {
+2026-12-31T14:44:32.9161911Z       "id": "negative-time",
+2026-12-31T14:44:32.9162101Z       "rejected": true,
+2026-12-31T14:44:32.9162272Z       "issues": [
+2026-12-31T14:44:32.9162706Z         "XCTest has invalid time"
+2026-12-31T14:44:32.9162897Z       ]
+2026-12-31T14:44:32.9163231Z     },
+2026-12-31T14:44:32.9163423Z     {
+2026-12-31T14:44:32.9163626Z       "id": "zero-cases",
+2026-12-31T14:44:32.9163882Z       "rejected": true,
+2026-12-31T14:44:32.9164082Z       "issues": [
+2026-12-31T14:44:32.9164318Z         "Actual XCTest identities differ from all 61 original methods"
+2026-12-31T14:44:32.9164590Z       ]
+2026-12-31T14:44:32.9164956Z     },
+2026-12-31T14:44:32.9165107Z     {
+2026-12-31T14:44:32.9165267Z       "id": "malformed-xml",
+2026-12-31T14:44:32.9165463Z       "rejected": true,
+2026-12-31T14:44:32.9165640Z       "issues": [
+2026-12-31T14:44:32.9165840Z         "ParseError: unclosed token: line 1, column 11"
+2026-12-31T14:44:32.9166083Z       ]
+2026-12-31T14:44:32.9166237Z     },
+2026-12-31T14:44:32.9166389Z     {
+2026-12-31T14:44:32.9166557Z       "id": "missing-file",
+2026-12-31T14:44:32.9166749Z       "rejected": true,
+2026-12-31T14:44:32.9166926Z       "issues": [
+2026-12-31T14:44:32.9167320Z         "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/axiom-component-xml-yv655lpb/missing-file.xml'"
+2026-12-31T14:44:32.9167744Z       ]
+2026-12-31T14:44:32.9168027Z     }
+2026-12-31T14:44:32.9168175Z   ],
+2026-12-31T14:44:32.9168328Z   "references": {
+2026-12-31T14:44:32.9168501Z     "ListControl": {
+2026-12-31T14:44:32.9168695Z       "casesPerInterfaceRechecked": 32,
+2026-12-31T14:44:32.9168932Z       "helpersRerun": false,
+2026-12-31T14:44:32.9169303Z       "originalReceiptSHA256": "2cc57b6bab960462fbe59163d3efdafcfe35e3e587c094c9cb2d2b3952cd7847"
+2026-12-31T14:44:32.9169665Z     },
+2026-12-31T14:44:32.9169832Z     "ConditionalShapes": {
+2026-12-31T14:44:32.9170179Z       "casesPerInterfaceRechecked": 7,
+2026-12-31T14:44:32.9170405Z       "helpersRerun": false,
+2026-12-31T14:44:32.9170733Z       "originalReceiptSHA256": "37555e6bf892f343bb40d5e9d91f5c6a168f86bf16d05956a1c23e999dcf0c6b"
+2026-12-31T14:44:32.9171087Z     },
+2026-12-31T14:44:32.9171247Z     "NestedShapes": {
+2026-12-31T14:44:32.9171455Z       "casesPerInterfaceRechecked": 6,
+2026-12-31T14:44:32.9171680Z       "helpersRerun": false,
+2026-12-31T14:44:32.9172035Z       "originalReceiptSHA256": "125efd8b2b0cc2fcf51e94f78ad6444fc6965b1b7cba279ea1018842ac96d9ff"
+2026-12-31T14:44:32.9172386Z     },
+2026-12-31T14:44:32.9172547Z     "CollectionShapes": {
+2026-12-31T14:44:32.9172764Z       "casesPerInterfaceRechecked": 19,
+2026-12-31T14:44:32.9172995Z       "helpersRerun": false,
+2026-12-31T14:44:32.9173343Z       "originalReceiptSHA256": "87de875a7dd6b5d48aae236423c566406e68b1cd3cf883a8f95eca7fa5c63733"
+2026-12-31T14:44:32.9173697Z     }
+2026-12-31T14:44:32.9173890Z   },
+2026-12-31T14:44:32.9174051Z   "issues": [],
+2026-12-31T14:44:32.9174308Z   "verificationSourceCommit": "3e664d997a7ec6736294488abfe281a60719c66e",
+2026-12-31T14:44:32.9174881Z   "verificationSourceFingerprint": "8d42f0c1160dae26b0bf2603b469940c36d5c9ac40d34f4bdd5af1ef7345fc50",
+2026-12-31T14:44:32.9175369Z   "originalProductSourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+2026-12-31T14:44:32.9175841Z   "originalProductFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+2026-12-31T14:44:32.9176235Z   "originalJobConclusion": "failure",
+2026-12-31T14:44:32.9176474Z   "originalAggregateIssues": [
+2026-12-31T14:44:32.9176711Z     "Original selected XCTest identities changed",
+2026-12-31T14:44:32.9177019Z     "Actual XCTest identities differ from all 61 original methods"
+2026-12-31T14:44:32.9177363Z   ],
+2026-12-31T14:44:32.9177516Z   "originalXCTest": {
+2026-12-31T14:44:32.9177701Z     "file": "Tests.xml",
+2026-12-31T14:44:32.9177997Z     "sha256": "52793d08a0491fc636ea21983fc7a317d65eda1a297e45fc048792a07db4b988",
+2026-12-31T14:44:32.9178298Z     "executed": 61,
+2026-12-31T14:44:32.9178467Z     "identities": [
+2026-12-31T14:44:32.9178630Z       [
+2026-12-31T14:44:32.9178800Z         "CollectionShapeTests",
+2026-12-31T14:44:32.9179087Z         "testLexicalComprehensionShapeAndShadowedCollectionNames"
+2026-12-31T14:44:32.9179496Z       ],
+2026-12-31T14:44:32.9179650Z       [
+2026-12-31T14:44:32.9179808Z         "CollectionShapeTests",
+2026-12-31T14:44:32.9180094Z         "testNestedCollectionsKeepTheSameShapeAsSharedEvaluation"
+2026-12-31T14:44:32.9180373Z       ],
+2026-12-31T14:44:32.9180517Z       [
+2026-12-31T14:44:32.9180682Z         "CollectionShapeTests",
+2026-12-31T14:44:32.9180967Z         "testPlanningNeverRunsInactiveCountsCallbacksOrElementValues"
+2026-12-31T14:44:32.9181267Z       ],
+2026-12-31T14:44:32.9181417Z       [
+2026-12-31T14:44:32.9181574Z         "CollectionShapeTests",
+2026-12-31T14:44:32.9181856Z         "testInvalidAndEmptyComputedCollectionsCannotLoseValidation"
+2026-12-31T14:44:32.9182145Z       ],
+2026-12-31T14:44:32.9182291Z       [
+2026-12-31T14:44:32.9182446Z         "CollectionShapeTests",
+2026-12-31T14:44:32.9182722Z         "testUnselectedPositionsNeverStandInForAnActualListArgument"
+2026-12-31T14:44:32.9183007Z       ],
+2026-12-31T14:44:32.9183159Z       [
+2026-12-31T14:44:32.9183330Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9183591Z         "testAllComponentsShareEvaluationAndStepBudgets"
+2026-12-31T14:44:32.9183841Z       ],
+2026-12-31T14:44:32.9183989Z       [
+2026-12-31T14:44:32.9184271Z         "ComponentCancellationTests",
+2026-12-31T14:44:32.9184586Z         "testActualCancellationBetweenComponentSamplesIsNotADomainHole"
+2026-12-31T14:44:32.9185063Z       ],
+2026-12-31T14:44:32.9185211Z       [
+2026-12-31T14:44:32.9185377Z         "CollectionShapeTests",
+2026-12-31T14:44:32.9185695Z         "testVariableFrequenciesAndUniqueRespectActualLengthWithoutSampling"
+2026-12-31T14:44:32.9186029Z       ],
+2026-12-31T14:44:32.9186173Z       [
+2026-12-31T14:44:32.9186340Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9186654Z         "testBoundListsCanChangeValuesButCannotSilentlyChangeTheirShape"
+2026-12-31T14:44:32.9186963Z       ],
+2026-12-31T14:44:32.9187116Z       [
+2026-12-31T14:44:32.9187279Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9187635Z         "testDerivativeAndIntegralUseActualFunctionGlobalsAndSharedNumericalKernel"
+2026-12-31T14:44:32.9187986Z       ],
+2026-12-31T14:44:32.9188133Z       [
+2026-12-31T14:44:32.9188306Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9188644Z         "testFunctionArgumentIsEvaluatedOnceAndUnusedScalarArgumentsStayEager"
+2026-12-31T14:44:32.9188971Z       ],
+2026-12-31T14:44:32.9189118Z       [
+2026-12-31T14:44:32.9189281Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9189624Z         "testComprehensionsAndFiniteSequencesUseLexicalBindersAndKeepExactValues"
+2026-12-31T14:44:32.9189967Z       ],
+2026-12-31T14:44:32.9190115Z       [
+2026-12-31T14:44:32.9190275Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9190561Z         "testBroadcastingKeepsOneBasedNestedAndEmptyListIdentity"
+2026-12-31T14:44:32.9190841Z       ],
+2026-12-31T14:44:32.9190988Z       [
+2026-12-31T14:44:32.9191151Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9191476Z         "testLiteralConditionsDoNotInspectUnreachableShapesOrUndefinedSymbols"
+2026-12-31T14:44:32.9191807Z       ],
+2026-12-31T14:44:32.9191953Z       [
+2026-12-31T14:44:32.9192113Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9192437Z         "testOneBasedSelectionFiltersSlicesAndSortingKeepRealSourceMembership"
+2026-12-31T14:44:32.9192763Z       ],
+2026-12-31T14:44:32.9192905Z       [
+2026-12-31T14:44:32.9193065Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9193358Z         "testOneUndefinedMemberDoesNotEraseAnIndependentValidMember"
+2026-12-31T14:44:32.9193659Z       ],
+2026-12-31T14:44:32.9193804Z       [
+2026-12-31T14:44:32.9193965Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9194286Z         "testPiecewiseStructuralUnionKeepsMissingPathsInsteadOfRenumbering"
+2026-12-31T14:44:32.9194606Z       ],
+2026-12-31T14:44:32.9194934Z       [
+2026-12-31T14:44:32.9195093Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9195416Z         "testStaticSpatialKindsRequireActualTypesAndKnownCoordinateDimensions"
+2026-12-31T14:44:32.9195865Z       ],
+2026-12-31T14:44:32.9196014Z       [
+2026-12-31T14:44:32.9196183Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9196530Z         "testPointBroadcastAndNativeDataArgumentMetadataUseTheSharedDispatcher"
+2026-12-31T14:44:32.9196858Z       ],
+2026-12-31T14:44:32.9197005Z       [
+2026-12-31T14:44:32.9197179Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9197540Z         "testCapturedListsAndUserFunctionBodiesAreInspectedWithoutExecutingCalls"
+2026-12-31T14:44:32.9197884Z       ],
+2026-12-31T14:44:32.9198033Z       [
+2026-12-31T14:44:32.9198222Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9198545Z         "testBooleanBuiltinShapeProofsRejectChangedFallbackBindings"
+2026-12-31T14:44:32.9198872Z       ],
+2026-12-31T14:44:32.9199051Z       [
+2026-12-31T14:44:32.9199238Z         "ComponentEvaluationTests",
+2026-12-31T14:44:32.9199598Z         "testUserFunctionGlobalsDoNotCaptureCallerParametersAndWithIsSimultaneous"
+2026-12-31T14:44:32.9199958Z       ],
+2026-12-31T14:44:32.9200117Z       [
+2026-12-31T14:44:32.9200299Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9200735Z         "testCoordinateDependentControlSelectsBetweenTheSameNestedShape"
+2026-12-31T14:44:32.9201052Z       ],
+2026-12-31T14:44:32.9201195Z       [
+2026-12-31T14:44:32.9201365Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9201668Z         "testLiteralControlRetainsExtraDimensionsAndScalarSibling"
+2026-12-31T14:44:32.9201953Z       ],
+2026-12-31T14:44:32.9202111Z       [
+2026-12-31T14:44:32.9202277Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9202604Z         "testEmptyDimensionsDoNotEraseArityDomainsOrEagerFunctionArguments"
+2026-12-31T14:44:32.9202921Z       ],
+2026-12-31T14:44:32.9203069Z       [
+2026-12-31T14:44:32.9203238Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9203564Z         "testKnownPointLeavesAndReversedRaggedStructureRetainKindsAndPaths"
+2026-12-31T14:44:32.9203874Z       ],
+2026-12-31T14:44:32.9204030Z       [
+2026-12-31T14:44:32.9204197Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9204498Z         "testLogicalListsAndPiecewiseResultsKeepAdditionalPaths"
+2026-12-31T14:44:32.9204965Z       ],
+2026-12-31T14:44:32.9205131Z       [
+2026-12-31T14:44:32.9205305Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9205644Z         "testRequestedExtraLeafDoesNotEvaluateItsSiblingOrAnUnselectedBranch"
+2026-12-31T14:44:32.9205970Z       ],
+2026-12-31T14:44:32.9206115Z       [
+2026-12-31T14:44:32.9206278Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9206586Z         "testFormerExtraLiteralRankIsPlannedWithoutChangingSessionBudgets"
+2026-12-31T14:44:32.9206899Z       ],
+2026-12-31T14:44:32.9207040Z       [
+2026-12-31T14:44:32.9207207Z         "ConditionalComponentShapeTests",
+2026-12-31T14:44:32.9207515Z         "testUnknownNativeRanksAndChangingKnownRanksRemainExplicit"
+2026-12-31T14:44:32.9207805Z       ],
+2026-12-31T14:44:32.9207953Z       [
+2026-12-31T14:44:32.9208123Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9208418Z         "testCallsDoNotReadAnIndependentGlobalFromAnUnselectedBranch"
+2026-12-31T14:44:32.9208712Z       ],
+2026-12-31T14:44:32.9208865Z       [
+2026-12-31T14:44:32.9209023Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9209362Z         "testGraphPlanningDoesNotInvokeNativeBranchesAndOneFrameCachesSharedCalls"
+2026-12-31T14:44:32.9209710Z       ],
+2026-12-31T14:44:32.9209855Z       [
+2026-12-31T14:44:32.9210018Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9210296Z         "testMaskedGraphComponentsChangeBranchesWithoutAStaleCache"
+2026-12-31T14:44:32.9210577Z       ],
+2026-12-31T14:44:32.9210718Z       [
+2026-12-31T14:44:32.9210875Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9211205Z         "testRequestedComponentsDoNotEvaluateAnUnreachableSiblingOrMissingBranch"
+2026-12-31T14:44:32.9211538Z       ],
+2026-12-31T14:44:32.9211680Z       [
+2026-12-31T14:44:32.9211835Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9212282Z         "testNestedEmptyAndMismatchedGraphControlsKeepTheirContracts"
+2026-12-31T14:44:32.9212583Z       ],
+2026-12-31T14:44:32.9212732Z       [
+2026-12-31T14:44:32.9212904Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9213179Z         "testScopedFunctionGlobalsStaySeparateFromCallerParameters"
+2026-12-31T14:44:32.9213458Z       ],
+2026-12-31T14:44:32.9213606Z       [
+2026-12-31T14:44:32.9213766Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9214072Z         "testSelectedRandomCallsRetainTheExistingComponentOrderRestriction"
+2026-12-31T14:44:32.9214406Z       ],
+2026-12-31T14:44:32.9214557Z       [
+2026-12-31T14:44:32.9214878Z         "LazyListControlTests",
+2026-12-31T14:44:32.9215203Z         "testCancellationDuringADemandedCallbackDoesNotReturnPartialResults"
+2026-12-31T14:44:32.9215538Z       ],
+2026-12-31T14:44:32.9215680Z       [
+2026-12-31T14:44:32.9215838Z         "LazyListComponentTests",
+2026-12-31T14:44:32.9216133Z         "testUserListParametersAndIndependentDataListsKeepTheirShapes"
+2026-12-31T14:44:32.9216441Z       ],
+2026-12-31T14:44:32.9216586Z       [
+2026-12-31T14:44:32.9216745Z         "LazyListControlTests",
+2026-12-31T14:44:32.9217136Z         "testDemandedDimensionsAreStrictButUnusedShapesAreNotProbed"
+2026-12-31T14:44:32.9217438Z       ],
+2026-12-31T14:44:32.9217589Z       [
+2026-12-31T14:44:32.9217750Z         "LazyListControlTests",
+2026-12-31T14:44:32.9218095Z         "testDemandedEmptyScalarCallsStillCheckArityWithoutProbingSkippedCalls"
+2026-12-31T14:44:32.9218429Z       ],
+2026-12-31T14:44:32.9218578Z       [
+2026-12-31T14:44:32.9218737Z         "LazyListControlTests",
+2026-12-31T14:44:32.9219010Z         "testMaskedReciprocalsHavePerElementShortCircuitDomains"
+2026-12-31T14:44:32.9219287Z       ],
+2026-12-31T14:44:32.9219433Z       [
+2026-12-31T14:44:32.9219588Z         "LazyListControlTests",
+2026-12-31T14:44:32.9219915Z         "testNativeBroadcastMetadataAndBuiltinOverridesKeepTheirActualContracts"
+2026-12-31T14:44:32.9220252Z       ],
+2026-12-31T14:44:32.9220409Z       [
+2026-12-31T14:44:32.9220605Z         "LazyListControlTests",
+2026-12-31T14:44:32.9220913Z         "testNestedAndEmptyControlsRetainTheirShapesWithoutEvaluatingValues"
+2026-12-31T14:44:32.9221240Z       ],
+2026-12-31T14:44:32.9221382Z       [
+2026-12-31T14:44:32.9221536Z         "LazyListControlTests",
+2026-12-31T14:44:32.9221836Z         "testOnlyBooleanConditionsAreAcceptedAndMissingBranchesStayErrors"
+2026-12-31T14:44:32.9222150Z       ],
+2026-12-31T14:44:32.9222294Z       [
+2026-12-31T14:44:32.9222452Z         "LazyListControlTests",
+2026-12-31T14:44:32.9222739Z         "testOrdinaryFunctionArgumentsRemainEagerIncludingUnusedLists"
+2026-12-31T14:44:32.9223042Z       ],
+2026-12-31T14:44:32.9223186Z       [
+2026-12-31T14:44:32.9223341Z         "LazyListControlTests",
+2026-12-31T14:44:32.9223588Z         "testPiecewiseFirstMatchAlsoMasksLaterConditions"
+2026-12-31T14:44:32.9223843Z       ],
+2026-12-31T14:44:32.9223988Z       [
+2026-12-31T14:44:32.9224143Z         "LazyListControlTests",
+2026-12-31T14:44:32.9224392Z         "testOriginalListLogicalAndUserPiecewiseFailures"
+2026-12-31T14:44:32.9224638Z       ],
+2026-12-31T14:44:32.9224871Z       [
+2026-12-31T14:44:32.9225038Z         "LazyListControlTests",
+2026-12-31T14:44:32.9225291Z         "testRandomCallsRetainOneSharedFrameAndOrdinal"
+2026-12-31T14:44:32.9225542Z       ],
+2026-12-31T14:44:32.9225688Z       [
+2026-12-31T14:44:32.9225846Z         "LazyListControlTests",
+2026-12-31T14:44:32.9226160Z         "testScopedGlobalsAndCallerParametersDoNotLeakBetweenBranchesOrCalls"
+2026-12-31T14:44:32.9226492Z       ],
+2026-12-31T14:44:32.9226633Z       [
+2026-12-31T14:44:32.9226787Z         "LazyListControlTests",
+2026-12-31T14:44:32.9227080Z         "testRecursiveListConditionsShareTheOriginalStepAndDepthLimits"
+2026-12-31T14:44:32.9227384Z       ],
+2026-12-31T14:44:32.9227531Z       [
+2026-12-31T14:44:32.9227694Z         "LazyListControlTests",
+2026-12-31T14:44:32.9227992Z         "testScalarShortCircuitKeepsItsOriginalRankAndUnreachableSymbols"
+2026-12-31T14:44:32.9228425Z       ],
+2026-12-31T14:44:32.9228570Z       [
+2026-12-31T14:44:32.9228728Z         "LazyListControlTests",
+2026-12-31T14:44:32.9228983Z         "testNativeScalarResultsAreCachedOnlyWhenDemanded"
+2026-12-31T14:44:32.9229237Z       ],
+2026-12-31T14:44:32.9229381Z       [
+2026-12-31T14:44:32.9229563Z         "NestedConditionalComponentShapeTests",
+2026-12-31T14:44:32.9229892Z         "testNativeOverridesAndConflictingRanksDoNotBorrowAUserShape"
+2026-12-31T14:44:32.9230190Z       ],
+2026-12-31T14:44:32.9230354Z       [
+2026-12-31T14:44:32.9230514Z         "LazyListControlTests",
+2026-12-31T14:44:32.9230806Z         "testWholeListReducersAreNotConvertedToFunctionWideBroadcasting"
+2026-12-31T14:44:32.9231112Z       ],
+2026-12-31T14:44:32.9231257Z       [
+2026-12-31T14:44:32.9231443Z         "NestedConditionalComponentShapeTests",
+2026-12-31T14:44:32.9231746Z         "testDynamicNestedIfAndPiecewiseRetainTheSameResultAxes"
+2026-12-31T14:44:32.9232022Z       ],
+2026-12-31T14:44:32.9232169Z       [
+2026-12-31T14:44:32.9232349Z         "NestedConditionalComponentShapeTests",
+2026-12-31T14:44:32.9232658Z         "testNestedComputedEmptyResultsRetainRequiredValidation"
+2026-12-31T14:44:32.9233039Z       ],
+2026-12-31T14:44:32.9233192Z       [
+2026-12-31T14:44:32.9233372Z         "NestedConditionalComponentShapeTests",
+2026-12-31T14:44:32.9233724Z         "testNestedControlLeavesCallbacksAndSiblingsUnevaluatedUntilSelected"
+2026-12-31T14:44:32.9234056Z       ],
+2026-12-31T14:44:32.9234201Z       [
+2026-12-31T14:44:32.9234378Z         "NestedConditionalComponentShapeTests",
+2026-12-31T14:44:32.9234641Z         "testNestedPointResultsRetainPointKinds"
+2026-12-31T14:44:32.9235047Z       ],
+2026-12-31T14:44:32.9235197Z       [
+2026-12-31T14:44:32.9235377Z         "NestedConditionalComponentShapeTests",
+2026-12-31T14:44:32.9235697Z         "testNestedPiecewiseKeepsFirstMatchAndLaterConditionDomains"
+2026-12-31T14:44:32.9235991Z       ],
+2026-12-31T14:44:32.9236159Z       [
+2026-12-31T14:44:32.9236364Z         "NestedConditionalComponentShapeTests",
+2026-12-31T14:44:32.9236719Z         "testNestedUserFunctionsAndShadowedBooleanBindingsKeepTheirScope"
+2026-12-31T14:44:32.9237033Z       ]
+2026-12-31T14:44:32.9237187Z     ]
+2026-12-31T14:44:32.9237340Z   },
+2026-12-31T14:44:32.9237528Z   "annotationDeclarationsVerified": true,
+2026-12-31T14:44:32.9237920Z   "originalInnerArchiveSHA256": "35bf7e21cd2e6831711eb01fa17bf9a5a83aed73670d1f8df580692f6f556dcd",
+2026-12-31T14:44:32.9238310Z   "originalMembersVerified": 18,
+2026-12-31T14:44:32.9238521Z   "passed": true
+2026-12-31T14:44:32.9238694Z }
+2026-12-31T14:44:32.9319216Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-31T14:44:32.9319555Z with:
+2026-12-31T14:44:32.9319828Z   name: ComponentReleaseEvidence-3e664d997a7ec6736294488abfe281a60719c66e
+2026-12-31T14:44:32.9320179Z   path: artifacts/component-release-evidence
+2026-12-31T14:44:32.9320415Z   retention-days: 14
+2026-12-31T14:44:32.9320602Z   if-no-files-found: error
+2026-12-31T14:44:32.9320818Z   compression-level: 6
+2026-12-31T14:44:32.9321050Z   overwrite: false
+2026-12-31T14:44:32.9321232Z   include-hidden-files: false
+2026-12-31T14:44:32.9321435Z ##[endgroup]
+2026-12-31T14:44:33.1003067Z (node:2562) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T14:44:33.1003672Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T14:44:33.1059328Z With the provided path, there will be 1 file uploaded
+2026-12-31T14:44:33.1060339Z Artifact name is valid!
+2026-12-31T14:44:33.1061367Z Root directory input is valid!
+2026-12-31T14:44:33.4810436Z Beginning upload of artifact content to blob storage
+2026-12-31T14:44:33.4959667Z (node:2562) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T14:44:33.7946369Z Uploaded bytes 3147
+2026-12-31T14:44:33.8782521Z Finished uploading artifact content to blob storage!
+2026-12-31T14:44:33.8783290Z SHA256 digest of uploaded artifact zip is 8c645dbc9a7d5ad8b244b25aa405071bcc1f80ee6c183aec074d335b69189ef9
+2026-12-31T14:44:33.8783901Z Finalizing artifact upload
+2026-12-31T14:44:34.2798950Z Artifact ComponentReleaseEvidence-3e664d997a7ec6736294488abfe281a60719c66e.zip successfully finalized. Artifact ID 18338280224
+2026-12-31T14:44:34.2800165Z Artifact ComponentReleaseEvidence-3e664d997a7ec6736294488abfe281a60719c66e has been successfully uploaded! Final size is 3147 bytes. Artifact ID is 18338280224
+2026-12-31T14:44:34.2804099Z Artifact download URL: https://github.com/airanluo-dot/Axiom/actions/runs/52984164885/artifacts/18338280224
+2026-12-31T14:44:34.2995132Z Post job cleanup.
+2026-12-31T14:44:34.3712123Z [command]/usr/bin/git version
+2026-12-31T14:44:34.3798564Z git version 2.56.1
+2026-12-31T14:44:34.3829237Z Temporarily overriding HOME='/home/runner/work/_temp/6044735e-3517-4b83-bc6e-fedc25593691' before making global git config changes
+2026-12-31T14:44:34.3830330Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T14:44:34.3833254Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Axiom/Axiom
+2026-12-31T14:44:34.3876954Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T14:44:34.3910146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T14:44:34.4147409Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T14:44:34.4179005Z http.https://github.com/.extraheader
+2026-12-31T14:44:34.4188963Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T14:44:34.4227401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T14:44:34.4463513Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T14:44:34.4507421Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T14:44:34.4916718Z Cleaning up orphan processes
+2026-12-31T14:44:34.5252358Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

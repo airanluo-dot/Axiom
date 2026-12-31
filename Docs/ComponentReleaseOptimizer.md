@@ -1,6 +1,6 @@
 # Swift 6.2 Release component planner checkpoint
 
-## Actual optimized result and remaining verifier correction
+## Actual optimized result and verified evidence correction
 
 Source `a77a6cb92fda44ef5cf4b080af5f65e0db201ff3` completed both actual
 Swift 6.2.0 Release helper builds, all **61 original XCTest methods**, and
@@ -150,8 +150,7 @@ The collection failure was caused by anchored Python patterns that missed
 The corrected collector searches declaration boundaries while retaining the
 exact original method set, required count, timing and zero-skip/failure gates.
 Its `--check-xunit PATH` mode validates saved XML without building or executing
-the product. The original false aggregate result is unchanged. A small
-Python-only verification of that correction will be recorded separately.
+the product. The original false aggregate result is unchanged. The separate Python-only verification below has now passed.
 
 The later parallel commit
 `d57ab1b2df1c984395716cb6538076c7f92b0072` adds equivalent leaf-pattern spelling,
@@ -160,3 +159,30 @@ Those additions were not executed in this source checkpoint. Main-thread
 integration retains their effective tests/options while choosing one guard.
 This result does not establish Mac or physical acceptance, complete the 358
 requirements, or permit a Beta release.
+
+## Corrected collector: actual saved-evidence verification
+
+The corrected collector and replay checker were actually executed from
+`3e664d997a7ec6736294488abfe281a60719c66e` in
+[run 52984164885](https://github.com/airanluo-dot/Axiom/actions/runs/52984164885),
+[job 164050406278](https://github.com/airanluo-dot/Axiom/actions/runs/52984164885/job/164050406278).
+That job succeeded. Its original log, printed JSON and exact source boundary
+are retained in
+[ComponentReleaseOptimizer-GateRepair](Evidence/ComponentReleaseOptimizer-GateRepair/Readback.json).
+
+The real saved XML matched all 61 original methods, including the attributed
+class and method. Fourteen separate corrupted copies were rejected: missing,
+duplicate, foreign or renamed identities; skipped/failure/error elements;
+missing, NaN, infinite or negative times; no test cases; malformed XML; and
+a missing file. The original inner ZIP and all 18 members matched their
+original hashes. Each of the 32/7/6/19 saved CLI and MCP results was checked
+again with the unchanged original fixture and reference checker.
+
+This job ran **no Swift and no helper executable**. It validates evidence
+handling, not another set of product test executions. The original product
+job remains a recorded failure from its collector bug, while its original
+product builds, XCTest and interface checks retain their actual successful
+results. The saved-evidence checker intentionally binds the original a77
+test/checker blobs; it is not a general full-suite gate after new d57 tests
+are added. The isolated product workflow and the evidence replay can be
+inspected without changing the full native/release gates.

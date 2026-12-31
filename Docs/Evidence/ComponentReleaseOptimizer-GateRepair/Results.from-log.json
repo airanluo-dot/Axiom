@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "mode": "saved-original-evidence-verification",
+  "productTestsRerun": false,
+  "helperExecutions": 0,
+  "swiftWasRun": false,
+  "nativeExecuted": false,
+  "controls": [
+    {
+      "id": "missing-case",
+      "rejected": true,
+      "issues": [
+        "Actual XCTest identities differ from all 61 original methods"
+      ]
+    },
+    {
+      "id": "duplicate-case",
+      "rejected": true,
+      "issues": [
+        "Actual XCTest identities differ from all 61 original methods"
+      ]
+    },
+    {
+      "id": "unknown-name",
+      "rejected": true,
+      "issues": [
+        "Actual XCTest identities differ from all 61 original methods"
+      ]
+    },
+    {
+      "id": "foreign-class",
+      "rejected": true,
+      "issues": [
+        "Actual XCTest identities differ from all 61 original methods"
+      ]
+    },
+    {
+      "id": "skipped",
+      "rejected": true,
+      "issues": [
+        "XCTest failed, errored or skipped: CollectionShapeTests/testLexicalComprehensionShapeAndShadowedCollectionNames"
+      ]
+    },
+    {
+      "id": "failure",
+      "rejected": true,
+      "issues": [
+        "XCTest failed, errored or skipped: CollectionShapeTests/testLexicalComprehensionShapeAndShadowedCollectionNames"
+      ]
+    },
+    {
+      "id": "error",
+      "rejected": true,
+      "issues": [
+        "XCTest failed, errored or skipped: CollectionShapeTests/testLexicalComprehensionShapeAndShadowedCollectionNames"
+      ]
+    },
+    {
+      "id": "missing-time",
+      "rejected": true,
+      "issues": [
+        "XCTest is missing a numeric time"
+      ]
+    },
+    {
+      "id": "nan-time",
+      "rejected": true,
+      "issues": [
+        "XCTest has invalid time"
+      ]
+    },
+    {
+      "id": "infinite-time",
+      "rejected": true,
+      "issues": [
+        "XCTest has invalid time"
+      ]
+    },
+    {
+      "id": "negative-time",
+      "rejected": true,
+      "issues": [
+        "XCTest has invalid time"
+      ]
+    },
+    {
+      "id": "zero-cases",
+      "rejected": true,
+      "issues": [
+        "Actual XCTest identities differ from all 61 original methods"
+      ]
+    },
+    {
+      "id": "malformed-xml",
+      "rejected": true,
+      "issues": [
+        "ParseError: unclosed token: line 1, column 11"
+      ]
+    },
+    {
+      "id": "missing-file",
+      "rejected": true,
+      "issues": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/axiom-component-xml-yv655lpb/missing-file.xml'"
+      ]
+    }
+  ],
+  "references": {
+    "ListControl": {
+      "casesPerInterfaceRechecked": 32,
+      "helpersRerun": false,
+      "originalReceiptSHA256": "2cc57b6bab960462fbe59163d3efdafcfe35e3e587c094c9cb2d2b3952cd7847"
+    },
+    "ConditionalShapes": {
+      "casesPerInterfaceRechecked": 7,
+      "helpersRerun": false,
+      "originalReceiptSHA256": "37555e6bf892f343bb40d5e9d91f5c6a168f86bf16d05956a1c23e999dcf0c6b"
+    },
+    "NestedShapes": {
+      "casesPerInterfaceRechecked": 6,
+      "helpersRerun": false,
+      "originalReceiptSHA256": "125efd8b2b0cc2fcf51e94f78ad6444fc6965b1b7cba279ea1018842ac96d9ff"
+    },
+    "CollectionShapes": {
+      "casesPerInterfaceRechecked": 19,
+      "helpersRerun": false,
+      "originalReceiptSHA256": "87de875a7dd6b5d48aae236423c566406e68b1cd3cf883a8f95eca7fa5c63733"
+    }
+  },
+  "issues": [],
+  "verificationSourceCommit": "3e664d997a7ec6736294488abfe281a60719c66e",
+  "verificationSourceFingerprint": "8d42f0c1160dae26b0bf2603b469940c36d5c9ac40d34f4bdd5af1ef7345fc50",
+  "originalProductSourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+  "originalProductFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+  "originalJobConclusion": "failure",
+  "originalAggregateIssues": [
+    "Original selected XCTest identities changed",
+    "Actual XCTest identities differ from all 61 original methods"
+  ],
+  "originalXCTest": {
+    "file": "Tests.xml",
+    "sha256": "52793d08a0491fc636ea21983fc7a317d65eda1a297e45fc048792a07db4b988",
+    "executed": 61,
+    "identities": [
+      [
+        "CollectionShapeTests",
+        "testLexicalComprehensionShapeAndShadowedCollectionNames"
+      ],
+      [
+        "CollectionShapeTests",
+        "testNestedCollectionsKeepTheSameShapeAsSharedEvaluation"
+      ],
+      [
+        "CollectionShapeTests",
+        "testPlanningNeverRunsInactiveCountsCallbacksOrElementValues"
+      ],
+      [
+        "CollectionShapeTests",
+        "testInvalidAndEmptyComputedCollectionsCannotLoseValidation"
+      ],
+      [
+        "CollectionShapeTests",
+        "testUnselectedPositionsNeverStandInForAnActualListArgument"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testAllComponentsShareEvaluationAndStepBudgets"
+      ],
+      [
+        "ComponentCancellationTests",
+        "testActualCancellationBetweenComponentSamplesIsNotADomainHole"
+      ],
+      [
+        "CollectionShapeTests",
+        "testVariableFrequenciesAndUniqueRespectActualLengthWithoutSampling"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testBoundListsCanChangeValuesButCannotSilentlyChangeTheirShape"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testDerivativeAndIntegralUseActualFunctionGlobalsAndSharedNumericalKernel"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testFunctionArgumentIsEvaluatedOnceAndUnusedScalarArgumentsStayEager"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testComprehensionsAndFiniteSequencesUseLexicalBindersAndKeepExactValues"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testBroadcastingKeepsOneBasedNestedAndEmptyListIdentity"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testLiteralConditionsDoNotInspectUnreachableShapesOrUndefinedSymbols"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testOneBasedSelectionFiltersSlicesAndSortingKeepRealSourceMembership"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testOneUndefinedMemberDoesNotEraseAnIndependentValidMember"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testPiecewiseStructuralUnionKeepsMissingPathsInsteadOfRenumbering"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testStaticSpatialKindsRequireActualTypesAndKnownCoordinateDimensions"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testPointBroadcastAndNativeDataArgumentMetadataUseTheSharedDispatcher"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testCapturedListsAndUserFunctionBodiesAreInspectedWithoutExecutingCalls"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testBooleanBuiltinShapeProofsRejectChangedFallbackBindings"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testUserFunctionGlobalsDoNotCaptureCallerParametersAndWithIsSimultaneous"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testCoordinateDependentControlSelectsBetweenTheSameNestedShape"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testLiteralControlRetainsExtraDimensionsAndScalarSibling"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testEmptyDimensionsDoNotEraseArityDomainsOrEagerFunctionArguments"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testKnownPointLeavesAndReversedRaggedStructureRetainKindsAndPaths"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testLogicalListsAndPiecewiseResultsKeepAdditionalPaths"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testRequestedExtraLeafDoesNotEvaluateItsSiblingOrAnUnselectedBranch"
+      ],
+      [
+        "LazyListComponentTests",
+        "testFormerExtraLiteralRankIsPlannedWithoutChangingSessionBudgets"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testUnknownNativeRanksAndChangingKnownRanksRemainExplicit"
+      ],
+      [
+        "LazyListComponentTests",
+        "testCallsDoNotReadAnIndependentGlobalFromAnUnselectedBranch"
+      ],
+      [
+        "LazyListComponentTests",
+        "testGraphPlanningDoesNotInvokeNativeBranchesAndOneFrameCachesSharedCalls"
+      ],
+      [
+        "LazyListComponentTests",
+        "testMaskedGraphComponentsChangeBranchesWithoutAStaleCache"
+      ],
+      [
+        "LazyListComponentTests",
+        "testRequestedComponentsDoNotEvaluateAnUnreachableSiblingOrMissingBranch"
+      ],
+      [
+        "LazyListComponentTests",
+        "testNestedEmptyAndMismatchedGraphControlsKeepTheirContracts"
+      ],
+      [
+        "LazyListComponentTests",
+        "testScopedFunctionGlobalsStaySeparateFromCallerParameters"
+      ],
+      [
+        "LazyListComponentTests",
+        "testSelectedRandomCallsRetainTheExistingComponentOrderRestriction"
+      ],
+      [
+        "LazyListControlTests",
+        "testCancellationDuringADemandedCallbackDoesNotReturnPartialResults"
+      ],
+      [
+        "LazyListComponentTests",
+        "testUserListParametersAndIndependentDataListsKeepTheirShapes"
+      ],
+      [
+        "LazyListControlTests",
+        "testDemandedDimensionsAreStrictButUnusedShapesAreNotProbed"
+      ],
+      [
+        "LazyListControlTests",
+        "testDemandedEmptyScalarCallsStillCheckArityWithoutProbingSkippedCalls"
+      ],
+      [
+        "LazyListControlTests",
+        "testMaskedReciprocalsHavePerElementShortCircuitDomains"
+      ],
+      [
+        "LazyListControlTests",
+        "testNativeBroadcastMetadataAndBuiltinOverridesKeepTheirActualContracts"
+      ],
+      [
+        "LazyListControlTests",
+        "testNestedAndEmptyControlsRetainTheirShapesWithoutEvaluatingValues"
+      ],
+      [
+        "LazyListControlTests",
+        "testOnlyBooleanConditionsAreAcceptedAndMissingBranchesStayErrors"
+      ],
+      [
+        "LazyListControlTests",
+        "testOrdinaryFunctionArgumentsRemainEagerIncludingUnusedLists"
+      ],
+      [
+        "LazyListControlTests",
+        "testPiecewiseFirstMatchAlsoMasksLaterConditions"
+      ],
+      [
+        "LazyListControlTests",
+        "testOriginalListLogicalAndUserPiecewiseFailures"
+      ],
+      [
+        "LazyListControlTests",
+        "testRandomCallsRetainOneSharedFrameAndOrdinal"
+      ],
+      [
+        "LazyListControlTests",
+        "testScopedGlobalsAndCallerParametersDoNotLeakBetweenBranchesOrCalls"
+      ],
+      [
+        "LazyListControlTests",
+        "testRecursiveListConditionsShareTheOriginalStepAndDepthLimits"
+      ],
+      [
+        "LazyListControlTests",
+        "testScalarShortCircuitKeepsItsOriginalRankAndUnreachableSymbols"
+      ],
+      [
+        "LazyListControlTests",
+        "testNativeScalarResultsAreCachedOnlyWhenDemanded"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNativeOverridesAndConflictingRanksDoNotBorrowAUserShape"
+      ],
+      [
+        "LazyListControlTests",
+        "testWholeListReducersAreNotConvertedToFunctionWideBroadcasting"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testDynamicNestedIfAndPiecewiseRetainTheSameResultAxes"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedComputedEmptyResultsRetainRequiredValidation"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedControlLeavesCallbacksAndSiblingsUnevaluatedUntilSelected"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedPointResultsRetainPointKinds"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedPiecewiseKeepsFirstMatchAndLaterConditionDomains"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedUserFunctionsAndShadowedBooleanBindingsKeepTheirScope"
+      ]
+    ]
+  },
+  "annotationDeclarationsVerified": true,
+  "originalInnerArchiveSHA256": "35bf7e21cd2e6831711eb01fa17bf9a5a83aed73670d1f8df580692f6f556dcd",
+  "originalMembersVerified": 18,
+  "passed": true
+}

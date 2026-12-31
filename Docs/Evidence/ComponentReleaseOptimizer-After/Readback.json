@@ -670,7 +670,19 @@
     "diagnosis": "Line-anchored matching missed same-line @MainActor on the cancellation class and one cancellation method. Real XML has all 61 original identities. No product assertion failed; the original failed report remains unchanged."
   },
   "correctedCollector": {
-    "status": "Prepared; pure V8 matching finds all 61 intended identities and an independent SAX parse confirms the original XML. Python-only replay validation will be recorded separately; product tests are not rerun."
+    "status": "Verified in a separate Python-only job against the unchanged original XML and protocol replies.",
+    "sourceCommit": "3e664d997a7ec6736294488abfe281a60719c66e",
+    "runID": 52984164885,
+    "jobID": 164050406278,
+    "conclusion": "success",
+    "originalXCTest": 61,
+    "corruptedXMLControlsRejected": 14,
+    "originalArchiveMembersVerified": 18,
+    "originalReferenceCasesRecheckedPerInterface": 64,
+    "productTestsRerun": false,
+    "swiftWasRun": false,
+    "helperExecutions": 0,
+    "evidencePath": "../ComponentReleaseOptimizer-GateRepair/Readback.json"
   },
   "scope": "Focused Linux optimizer/semantic verification only. No macOS run, native UI/physical acceptance or release-gate pass. The original 358 acceptance requirements remain.",
   "parallelWork": "The later cloud d57ab1b2df1c984395716cb6538076c7f92b0072 has an equivalent direct leaf-pattern guard and additional CollectionShapeTests plus precision/linear reference options. Those additions were not run here and must be retained during main-thread integration."
