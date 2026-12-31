@@ -1,0 +1,42 @@
+{
+  "head": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+  "pullRequestMerge": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+  "main": "a500c36399d3317f949e3eb70e35623646c2ba52",
+  "tree": "d132eff3d39582ed6e5e77db3d0e031f7ab50b0e",
+  "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+  "records": {
+    "core": {
+      "file": "Cloud-Portable-75e7475.zip",
+      "id": 18341228675,
+      "run": 52993119327,
+      "bytes": 4084203,
+      "sha256": "f887a0ed2af2f12590cf615e65a150ae2a451bbf47ce976534d226a14e7572c1",
+      "summary": "Cloud-Portable-75e7475.json"
+    },
+    "mathematics": {
+      "file": "Mathematics.zip",
+      "id": 18341244832,
+      "run": 52993119327,
+      "bytes": 133546,
+      "sha256": "1a0bd99e494aec0bcac8f1436437cc758cc86397e702dd5bf74b45437be3758f",
+      "summary": "MathematicalSummary.json"
+    },
+    "package": {
+      "file": "CandidatePackageChecks.zip",
+      "id": 18342452716,
+      "run": 52993119327,
+      "bytes": 7852345,
+      "sha256": "5dea0147a6ef5b9818c8b56a366970d21bcf5cecacc482e1580cbac55fe2e49e",
+      "summary": "PackageReport.json"
+    },
+    "recognition": {
+      "file": "MainRecognition.zip",
+      "id": 18341298899,
+      "run": 52995038296,
+      "bytes": 484041,
+      "sha256": "793fecbd625fff6de5ad0ab2c1aca65d6eeb51dbd513f95e2b144ac145ba1b50",
+      "summary": "RecognitionSummary.json"
+    }
+  },
+  "scope": "The PR merge and the merge into main are distinct commits of exactly the same tree. These internal ZIPs contain evidence, not installers or publication claims. Only the tagged release has the final published installer hashes."
+}

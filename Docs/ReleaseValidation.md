@@ -1,10 +1,20 @@
-# 发布历史与说明基线检查
+# 发布检查与版本历史
 
-本模块只使用既有唯一版本源 `Sources/AxiomVersion/Resources/Version.json`。不更改版本，不创建标签、Release 或安装包，不将规则测试当作真实发布验收。
+## 0.1.0 Beta 1 试用标准
+
+2026-12-31 更新了首次预发行的发布条件。功能目标保持不变，358 项清单用于跟踪开发进度。
+`v0.1.0-beta.1` 允许依据实际使用结果和风险判断何时发布，逐条验收和实体 Mac 测试均为可选。
+发布不会将任何一项标为已验收。版本仍只从 `Sources/AxiomVersion/Resources/Version.json` 生成。
+`python3 script/release_gate.py --policy` 会显示当前策略。只有这个预发行版本使用 `beta-trial`。
+
+PR 与 main 上的完整测试继续保留原始结果。首次试用版的发布作业在 main 上构建 ARM64 安装包，
+核对原生数学库、模型、实际签名及两种安装包中的应用文件。用打包的 CLI 和 MCP 各自创建学生文档，
+交叉读回并核对交点与图形。禁止联网的独立测试继续检查移动后的助手、印刷公式和手写输入。
+工作流会重新检查当前 main、版本历史和资产。失败的打包检查不能生成发行版。
 
 ## 发布前实际读取
 
-发布工作流在完整验收门禁之前获取 Git 标签和 GitHub Release 的完整分页快照。校验器通过 `git show <tag>:Sources/AxiomVersion/Resources/Version.json` 读取每个已发布版本的实际构建号，不从名称猜测构建号。
+发布工作流在发布之前获取 Git 标签和 GitHub Release 的完整分页快照。校验器通过 `git show <tag>:Sources/AxiomVersion/Resources/Version.json` 读取每个已发布版本的实际构建号，不从名称猜测构建号。
 
 - 目标标签或同名 Release 已存在时拒绝重用；同名草稿也不能由该自动流程覆盖。
 - Beta/Stable 标签必须与 GitHub prerelease 标志、标签内唯一版本源一致。
@@ -19,7 +29,7 @@
 <!-- axiom-previous-release: initial -->
 ```
 
-后续 Beta 使用真实前一 Beta 标签，后续 Stable 使用真实前一 Stable 标签。此标记只核验比较对象，说明正文仍必须准确描述已完成的功能和变化。`UNRELEASED` 草稿、全部 358 项要求、源指纹、原生/实机证据及安装包字节校验继续由原来的完整门禁约束。
+后续 Beta 使用真实前一 Beta 标签，后续 Stable 使用真实前一 Stable 标签。此标记只核验比较对象，说明正文仍必须准确描述已完成的功能和变化。发布检查拒绝 `UNRELEASED` 草稿，并核对源指纹、安装包字节和签名披露。
 
 ## 独立验证
 
@@ -36,13 +46,15 @@ python3 script/test_coverage_gate.py
 python3 script/release_history.py --capture-from airanluo-dot/Axiom --releases artifacts/release-history.json
 ```
 
-该命令会明确输出 `fullReleaseGatePassed: false`。只有完整验收材料齐全后才执行：
+历史检查单独执行时不代表已可发布。准备好安装包和相应的核验记录后，运行以下命令。
 
 ```sh
 python3 script/release_gate.py --release-history artifacts/release-history.json
 ```
 
-发布工作流保留最后的标签和 Release 冲突检查，并在门禁之后才调用既有的实际资产发布步骤。首次目标仍为 `v0.1.0-beta.1`，本次没有新增发布对象。
+首次试用版检查通过时，`ReleaseHistoryValidation.json` 会记录 `releaseGatePassed=true`、
+`policy=beta-trial` 和 `fullReleaseGatePassed=false`。后者表示未作完整验收声明。发布前再次
+防止标签或 Release 冲突。
 
 ## 本次合并后的检查
 

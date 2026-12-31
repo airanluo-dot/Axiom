@@ -126,9 +126,13 @@ final class MatrixBridgeTests: XCTestCase {
         XCTAssertEqual(first.imaginary, -1)
         XCTAssertEqual(try inverse[1, 1].requireReal(), 1)
         XCTAssertFalse(inverse.isExact)
-        XCTAssertThrowsError(try engine.evaluate("eigenvalues(matrix([[i,0],[0,1]]))")) { error in
-            guard case MathError.unsupported = error else {
-                return XCTFail("Expected the retained complex-eigen backend limitation, received \(error)")
+        XCTAssertEqual(inverse[0, 1].complexValue, ComplexNumber(real: 0))
+        XCTAssertEqual(inverse[1, 0].complexValue, ComplexNumber(real: 0))
+        for operation in ["eigenvalues", "eigenvectors"] {
+            XCTAssertThrowsError(try engine.evaluate("\(operation)(matrix([[i,0],[0,1]]))")) { error in
+                guard case MathError.unsupported = error else {
+                    return XCTFail("Expected the retained complex-eigen backend limitation, received \(error)")
+                }
             }
         }
         let real = try MathMatrix([[.real(1)]])

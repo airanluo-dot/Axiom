@@ -1,0 +1,170 @@
+{
+  "head": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+  "merge": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+  "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+  "tree": "d132eff3d39582ed6e5e77db3d0e031f7ab50b0e",
+  "runID": 52993119327,
+  "jobID": 164080472289,
+  "artifact": {
+    "id": 18342452716,
+    "sha256": "5dea0147a6ef5b9818c8b56a366970d21bcf5cecacc482e1580cbac55fe2e49e",
+    "bytes": 7852345
+  },
+  "checks": {
+    "inspection": {
+      "release": "0.1.0-beta.1",
+      "build": 74,
+      "architecture": "arm64",
+      "applicationTree": {
+        "entries": 134,
+        "fileBytes": 272819682,
+        "sha256": "01a72374ea2cc8727e447fd6c689475bf2fc169cb227ec1194c5686aea24ded8"
+      },
+      "sdk": "27.0",
+      "signature": "ad-hoc",
+      "notarized": false,
+      "notarizationCheck": "no-verified-staple",
+      "files": [
+        {
+          "name": "Axiom-0.1.0-beta.1-macos-arm64.dmg",
+          "bytes": 202127040,
+          "sha256": "2cb6b98d912750a2f3cdff3f055ce8c6a1b52dc619b5ad1f17e7c7c768184a5f"
+        },
+        {
+          "name": "Axiom-0.1.0-beta.1-macos-arm64.zip",
+          "bytes": 196036196,
+          "sha256": "5b2a814c05c334b09c36bc3279a7dc63eca8ba6b3f86a0984c696d160ab9cfe1"
+        }
+      ]
+    },
+    "protocols": 75,
+    "formats": 12,
+    "relocated": {
+      "relocatedSuites": 8,
+      "mathChecks": 4,
+      "temporaryCopyRemoved": true
+    },
+    "relocatedOffline": {
+      "relocatedSuites": 8,
+      "mathChecks": 4,
+      "temporaryCopyRemoved": true
+    },
+    "relocationNetworkDenial": {
+      "environment": {
+        "system": "Darwin",
+        "architecture": "arm64",
+        "macOS": "27.0.1",
+        "python": "3.15.3 (main, Dec  8 2026, 12:07:03) [Clang 21.0.0 (clang-2100.4.1.1)]"
+      },
+      "policySHA256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08",
+      "calibrated": true
+    },
+    "recognitionNetworkDenial": {
+      "environment": {
+        "system": "Darwin",
+        "architecture": "arm64",
+        "macOS": "27.0.1",
+        "python": "3.15.3 (main, Dec  8 2026, 12:07:03) [Clang 21.0.0 (clang-2100.4.1.1)]"
+      },
+      "policySHA256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08",
+      "calibrated": true
+    },
+    "recognition": {
+      "samples": [
+        "printed-text",
+        "printed-two-dimensional",
+        "swiftmath-cases",
+        "swiftmath-fraction",
+        "swiftmath-indexed-root",
+        "swiftmath-matrix"
+      ],
+      "actualChecks": {
+        "recognitionChecks": 12,
+        "mathematicalChecks": 20,
+        "drawingRecognitionChecks": 2,
+        "drawingMathematicalChecks": 4,
+        "sharedStrokeRecognitionChecks": 2,
+        "sharedStrokeMathematicalChecks": 4,
+        "sharedStrokeCorrectionChecks": 2,
+        "incompleteChecks": 2
+      },
+      "source": "coreml-formula-drawing",
+      "accuracy": "not-established"
+    },
+    "recognitionOffline": {
+      "samples": [
+        "printed-text",
+        "printed-two-dimensional",
+        "swiftmath-cases",
+        "swiftmath-fraction",
+        "swiftmath-indexed-root",
+        "swiftmath-matrix"
+      ],
+      "actualChecks": {
+        "recognitionChecks": 12,
+        "mathematicalChecks": 20,
+        "drawingRecognitionChecks": 2,
+        "drawingMathematicalChecks": 4,
+        "sharedStrokeRecognitionChecks": 2,
+        "sharedStrokeMathematicalChecks": 4,
+        "sharedStrokeCorrectionChecks": 2,
+        "incompleteChecks": 2
+      },
+      "source": "coreml-formula-drawing",
+      "accuracy": "not-established"
+    },
+    "handwriting": 11
+  },
+  "issues": [],
+  "protocolFailureDetails": [],
+  "members": 118,
+  "checked": true,
+  "scope": "Source-bound GitHub Actions reports from an Apple Silicon runner. The workflow inspected the installers. This separate readback checks the receipts and their consistency and does not claim download of installers or a physical test.",
+  "nativeAppHost": {
+    "environment": {
+      "system": "Darwin",
+      "machine": "arm64",
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "macos": "27.0.1",
+      "xcode": "Xcode 27.1\nBuild version 27A9275",
+      "sdk": "27.0"
+    },
+    "actualSummary": {
+      "totalTestCount": 3,
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0
+    },
+    "nativeExecution": "passed",
+    "actualBuildSettingsVerified": true,
+    "physicalMacAcceptance": "pending",
+    "traversals": 32
+  },
+  "relocatedCasesPerHelper": {
+    "normal-tail": 50,
+    "normal-interval": 35,
+    "factored-conic": 25,
+    "rational-projection": 45,
+    "scientific-functions": 156,
+    "rational-integration": 20,
+    "conic-area": 38,
+    "complex-rref": 31
+  },
+  "packagedRationalRequests": {
+    "CLI": 303,
+    "MCP": 303
+  },
+  "packagedBinarySHA256": {
+    "axiom": "b34bdae57c927a7435d4f53b9ea23ea12fb18b82506dcc458aa79b94daa76abb",
+    "axiom-mcp": "7948f4f5138de46f5271eaaf91e093211bf8b04bd1b1bc1965f77c8542beeccd"
+  },
+  "additionalChecks": {
+    "area": 38,
+    "areaABI": 15,
+    "rref": 31,
+    "rrefABI": 26,
+    "inverse": 32,
+    "centered": 14
+  }
+}

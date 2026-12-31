@@ -126,13 +126,22 @@ def check(case, output, error):
     return issues, observed
 
 
+def scalar_result(item):
+    # The fixed conic suite declares the bare measurement type in
+    # expected.outputKind. Never infer a return type from the reply.
+    declared = item.get('expected')
+    return item.get('numericScalar') is True or (
+        isinstance(declared, dict) and declared.get('outputKind') == 'number')
+
+
 def invoke(binary, protocol, requests, *, on_record=None):
     if protocol == 'CLI':
         record = run([binary / 'axiom', 'serve'], ''.join(json.dumps(item['request']) + '\n' for item in requests))
         if on_record is not None:
             on_record(record)
         replies, issues = decoded_lines(record, protocol)
-        if len(replies) != len(requests): raise ValueError('Incomplete CLI factor verification replies')
+        if len(replies) != len(requests):
+            raise ValueError(f'Incomplete CLI factor verification replies ({len(replies)}/{len(requests)}): {issues}')
         return {item['id']: (reply, *unpack_cli(reply)) for item, reply in zip(requests, replies)}, record, issues
     messages = [{'jsonrpc': '2.0', 'id': 'initialize', 'method': 'initialize', 'params':
                  {'protocolVersion': PROTOCOL, 'capabilities': {}, 'clientInfo': {'name': 'axiom-factor-reference', 'version': '1'}}},
@@ -145,7 +154,7 @@ def invoke(binary, protocol, requests, *, on_record=None):
     replies, issues = decoded_lines(record, protocol); by_id = {reply.get('id'): reply for reply in replies}
     if len(by_id) != len(requests) + 1 or len(replies) != len(by_id): raise ValueError('Incomplete or duplicate MCP replies')
     if by_id['initialize'].get('result', {}).get('protocolVersion') != PROTOCOL: raise ValueError('MCP protocol mismatch')
-    return {item['id']: (by_id[item['id']], *unpack_mcp(by_id[item['id']], numeric_scalar=item.get('numericScalar') is True))
+    return {item['id']: (by_id[item['id']], *unpack_mcp(by_id[item['id']], numeric_scalar=scalar_result(item)))
             for item in requests}, record, issues
 
 

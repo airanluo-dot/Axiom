@@ -1,4 +1,4 @@
-name: Publish accepted Axiom release
+name: Publish Axiom from verified ARM64 installers
 on:
   workflow_dispatch:
 permissions:
@@ -15,10 +15,34 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
         with:
           fetch-depth: 0
-      - run: python3 script/check_repository.py
-      - run: python3 script/test_coverage_gate.py
+      - name: Identify the version and publication policy on current main
+        id: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code --heads origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          python3 script/version.py
+          policy="$(python3 script/release_gate.py --policy)"
+          case "$policy" in beta-trial|full-acceptance) ;; *) exit 1 ;; esac
+          echo "policy=$policy" >> "$GITHUB_OUTPUT"
+          python3 script/sync_schemas.py --check
+          python3 script/verify_swiftmath.py
+          python3 script/test_installed_docs.py
+      - name: Check the reference ledger for versions requiring full sign-off
+        if: steps.candidate.outputs.policy == 'full-acceptance'
+        run: |
+          python3 script/check_repository.py
+          python3 script/test_coverage_gate.py
       - run: python3 -O script/test_distribution.py
       - run: python3 script/test_release_history.py
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: artifacts/formula-model-probe/model
+          key: formula-model-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
       - run: python3 script/build_native_math.py --check
       - run: python3 script/test_native_math.py
       - run: python3 script/test_polynomial_factor_candidate.py --installed
@@ -27,7 +51,10 @@ jobs:
       - run: python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
       - run: ./script/make_distribution.sh
       - run: python3 script/verify_distribution.py
+      - name: Reopen, evaluate and replot two documents with the packaged CLI and MCP
+        run: python3 script/test_student_workflow.py --binary-dir dist/Axiom.app/Contents/Helpers --output artifacts/release-student
       - run: python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml
+        if: steps.candidate.outputs.policy == 'full-acceptance'
         env:
           AXIOM_NATIVE_APP_BUNDLE: dist/Axiom.app
           AXIOM_FORMULA_MODEL_DIRECTORY: artifacts/formula-model/compiled
@@ -36,10 +63,15 @@ jobs:
           AXIOM_RENDER_FIXTURE_OUTPUT: artifacts/rendering
           AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
       - run: python3 script/check_native_methods.py
+        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/run_reference_checks.py
+        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
+        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
+        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
+        if: steps.candidate.outputs.policy == 'full-acceptance'
       - name: Verify both real helper interfaces under calibrated network denial
         run: >-
           python3 script/run_native_offline.py --output artifacts/native-offline/relocation/NetworkPolicy.json --
@@ -49,7 +81,9 @@ jobs:
           python3 script/run_native_offline.py --output artifacts/native-offline/recognition/NetworkPolicy.json --
           python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/native-offline/recognition/Results.json
       - run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
+        if: steps.candidate.outputs.policy == 'full-acceptance'
       - run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
+        if: steps.candidate.outputs.policy == 'full-acceptance'
       - name: Read published version history without changing tags or releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,7 +91,7 @@ jobs:
           mkdir -p artifacts
           git fetch --tags --no-recurse-submodules origin
           python3 script/release_history.py --capture-from "$GITHUB_REPOSITORY" --releases artifacts/release-history.json
-      - name: Full scope and evidence gate
+      - name: Match the source, the inspected installers and the release notes to the selected policy
         run: python3 script/release_gate.py --release-history artifacts/release-history.json
       - name: Publish new version and real assets
         env:
@@ -89,7 +123,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 script/verify_published_release.py --repository "$GITHUB_REPOSITORY"
-      - name: Keep the completed release checks
+      - name: Keep the release checks, including a failed attempt
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: Axiom-release-evidence-${{ github.sha }}
@@ -97,4 +132,9 @@ jobs:
             artifacts/ReleaseHistoryValidation.json
             artifacts/PublishedDownloads.json
             artifacts/distribution/
-          if-no-files-found: error
+            artifacts/native-offline/relocation/NetworkPolicy.json
+            artifacts/native-offline/relocation/RelocationResults.json
+            artifacts/native-offline/recognition/NetworkPolicy.json
+            artifacts/native-offline/recognition/Results.json
+            artifacts/release-student/Results.json
+          if-no-files-found: warn

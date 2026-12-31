@@ -46,7 +46,9 @@ def main() -> int:
     }
     try:
         source = git_metadata("rev-parse", "HEAD")
-        require(bool(source) and source == os.environ["GITHUB_SHA"], "Verification checkout differs from its trigger")
+        require(bool(source), "Missing verification checkout identity")
+        if os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("GITHUB_SHA"):
+            require(source == os.environ.get("GITHUB_SHA"), "Verification checkout differs from its trigger")
         report.update(verificationSourceCommit=source, verificationSourceFingerprint=source_fingerprint())
         record = json.loads((SAVED / "Readback.json").read_text())
         identity = json.loads((SAVED / "SourceIdentity.json").read_text())
@@ -55,9 +57,15 @@ def main() -> int:
         report["originalJobConclusion"] = record["originalRun"]["conclusion"]
         require(identity["sourceCommit"] == record["sourceCommit"] == "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
                 "Unexpected original product source")
+        # New test methods in the current checkout must not be mistaken
+        # for methods in the original 61-case XML. Check both recorded
+        # digests of the original declarations before deriving identities.
+        original_tests = SAVED / "OriginalTests"
         for path, metadata in identity["retainedInputs"].items():
-            require(git_metadata("rev-parse", "HEAD:" + path) == metadata["gitBlob"]
-                    and sha256((ROOT / path).read_bytes()) == metadata["sha256"],
+            selected = original_tests / (Path(path).name + ".txt") if path.startswith("Tests/") else ROOT / path
+            require(selected.resolve().is_relative_to(ROOT.resolve()) and not selected.is_symlink()
+                    and git_metadata("hash-object", "--", str(selected)) == metadata["gitBlob"]
+                    and sha256(selected.read_bytes()) == metadata["sha256"],
                     "The original test, fixture or checker changed: " + path)
 
         archive_bytes = (SAVED / "Evidence.zip").read_bytes()
@@ -92,7 +100,7 @@ def main() -> int:
         xml_bytes = xml_path.read_bytes()
         require(xml_bytes == members["Tests.xml"] and sha256(xml_bytes) == record["xctest"]["sha256"],
                 "The original XCTest bytes changed")
-        summary, issues = check_xctest(xml_path)
+        summary, issues = check_xctest(xml_path, original_tests=original_tests)
         require(not issues, "Original XML failed the corrected gate: " + repr(issues))
         identities = {tuple(item) for item in summary["identities"]}
         require(("ComponentCancellationTests", "testActualCancellationBetweenComponentSamplesIsNotADomainHole") in identities,
@@ -134,7 +142,7 @@ def main() -> int:
                 elif variant != "missing-file":
                     path.write_bytes(ET.tostring(tree, encoding="utf-8"))
                 try:
-                    _, failures = check_xctest(path)
+                    _, failures = check_xctest(path, original_tests=original_tests)
                     rejected = bool(failures)
                 except (OSError, ET.ParseError, KeyError, ValueError) as error:
                     rejected = True

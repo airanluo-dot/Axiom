@@ -1,0 +1,94 @@
+{
+  "commit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+  "tree": "d132eff3d39582ed6e5e77db3d0e031f7ab50b0e",
+  "head": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+  "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+  "run": "52993119327",
+  "job": "164080472289",
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52993119327/job/164080472289",
+  "host": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "hostCompiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "sdk": {
+      "name": "macosx",
+      "path": "/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "version": "27.0"
+    },
+    "observedProcesses": 9
+  },
+  "artifact": {
+    "id": 18341244832,
+    "bytes": 133546,
+    "sha256": "1a0bd99e494aec0bcac8f1436437cc758cc86397e702dd5bf74b45437be3758f"
+  },
+  "svg": {
+    "measurements": {
+      "decoder": "AppKit NSImage(data:), also used by WorkspaceBlockCard",
+      "nativeUIImportExecuted": false,
+      "physicalMacAcceptance": false,
+      "results": [
+        {
+          "height": 240,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 1,
+          "width": 320
+        },
+        {
+          "height": 480,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 2,
+          "width": 640
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "Actual AppKit SVG decoding and raster comparison against an independently encoded original input PNG",
+      "source": "Docs/ValidationCases/FormatRoundtrip.json assets.svg",
+      "sourceSHA256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    "pngSHA256": {
+      "native-svg-decoded-1x.png": "3336b88b919c18704a154d70d3d6b6fb4cc16e23526d33e0f11101fd428776b9",
+      "native-svg-reference-input-1x.png": "5f3bea8fada18e39189ce80e2aad3a29c65d81ba328b9649e0c1c3b2dcea14fd",
+      "native-svg-decoded-2x.png": "deaefedf654bbce69612a08be5968998612efb03f204db4dc4c7421afcd2065d",
+      "native-svg-reference-input-2x.png": "baafa6ae6a22840fab1e2c1dccd08b91483cc4b042af7e6717123d25f3989f98"
+    }
+  },
+  "physicalAcceptance": "pending",
+  "XCTest": {
+    "count": 1619,
+    "sha256": "68fff0b0f74b0862469d89a0ee91776b4439ec7503879548bf58dab5e73f5e69",
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "selected": {
+      "NativePointReadoutTests": 3,
+      "DocumentListingTests": 7,
+      "DocumentListScopeTests": 2,
+      "AffineFinalProjectionTests": 4,
+      "CenteredConicRangeTests": 3,
+      "AffineZeroOrientationTests": 3,
+      "UnifiedComplexMatrixInverseTests": 4,
+      "AxiomRecognitionTests": 0
+    }
+  },
+  "SwiftTesting": {
+    "count": 137,
+    "sha256": "12b4fa6ea47651a71d0e38badd7cf55d14b12037d56fc5f226c112459d53c63a",
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "selected": {
+      "NativePointReadoutTests": 0,
+      "DocumentListingTests": 0,
+      "DocumentListScopeTests": 0,
+      "AffineFinalProjectionTests": 0,
+      "CenteredConicRangeTests": 0,
+      "AffineZeroOrientationTests": 0,
+      "UnifiedComplexMatrixInverseTests": 0,
+      "AxiomRecognitionTests": 54
+    }
+  },
+  "summary": "Actual Mac math and document tests, host and required-method receipt. UI workflows, installer evidence and real-device experience are separate."
+}

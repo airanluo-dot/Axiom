@@ -12,6 +12,7 @@ import sys
 from test_conic_transform_reference import rational
 from test_exact_geometry_reference import check as check_error, check_value, unpack_mcp
 from test_native_polynomial_solve_reference import main
+from test_polynomial_factor_reference import scalar_result
 from version import ROOT
 
 FIXTURE = ROOT / 'Docs/ValidationCases/ConicArea.json'
@@ -199,7 +200,13 @@ def self_test():
     scalar_reply = {'jsonrpc': '2.0', 'id': 'stored-document-measure', 'result': {'isError': False,
         'structuredContent': {'result': projected_square(Fraction(4))},
         'content': [{'type': 'text', 'text': repr(projected_square(Fraction(4)))}]}}
-    decoded, error, issues = unpack_mcp(scalar_reply, numeric_scalar=True)
+    declared = scalar_result(cases['stored-document-measure'])
+    verify('stored measurement requests numeric decoding', declared)
+    verify('legacy numeric declarations survive', scalar_result({'numericScalar': True}))
+    verify('typed, unspecified and malformed declarations stay strict', all(
+        not scalar_result(item) for item in
+        ({}, {'expected': {'outputKind': 'typed'}}, {'expected': None}, {'numericScalar': 1})))
+    decoded, error, issues = unpack_mcp(scalar_reply, numeric_scalar=declared)
     verify('declared numeric scalar MCP wrapper',
            not issues and error is None and not check(cases['stored-document-measure'], decoded, error))
     for label, replacement in [('extra field', {'result': 2.0, 'extra': 1}),

@@ -1,0 +1,262 @@
+{
+  "scope": "Build 75 GitHub Linux originals and a separate local reproduction in a merge worktree. The local checker alone changed between the two calls. No Build 76 result is implied.",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52997986447/job/164096764001",
+  "artifact": 18344216394,
+  "digest": "sha256:039e86c3defe959a8fc8f2d71134b01cbfd452e9f7ff7043e5da8e8faa5531c8",
+  "originalDebugAndRelease": [
+    {
+      "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+      "sourceFingerprint": "634e0a2202a2fe318f267da4aa9f03e1806b17efc7c315fb2ae481cd81509893",
+      "fixtureSHA256": "052f1ce598462027edd579de94a2b7c4049ed7f238d53426b57c8a1ad95f2176",
+      "binarySHA256": {
+        "axiom": "724272965185aef6961473a765a4c84424a30e7cbd15d30d19078f79db7a710c",
+        "axiom-mcp": "3ee17e0fa6a68187ad6063636d027c026a142429beb562420258f16d72748e94"
+      },
+      "cliPassed": 38,
+      "mcpPassed": 37,
+      "caseCount": 38,
+      "passed": false,
+      "measurement": {
+        "expected": {
+          "kind": "ellipse-area",
+          "coefficients": [
+            "1/4",
+            "0",
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "outputKind": "number",
+          "coverageIDs": [
+            "GEO-006",
+            "GEO-020",
+            "GEO-033"
+          ]
+        },
+        "CLI": {
+          "passed": true,
+          "issues": [],
+          "reply": {
+            "ok": true,
+            "result": 6.283185307179586
+          }
+        },
+        "MCP": {
+          "passed": false,
+          "issues": [
+            "MCP text and structured response disagree",
+            "The measured area differs from the independent final binary64 projection",
+            "CLI/MCP results differ"
+          ],
+          "reply": {
+            "id": "stored-document-measure",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "6.283185307179586",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "result": 6.283185307179586
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+      "sourceFingerprint": "634e0a2202a2fe318f267da4aa9f03e1806b17efc7c315fb2ae481cd81509893",
+      "fixtureSHA256": "052f1ce598462027edd579de94a2b7c4049ed7f238d53426b57c8a1ad95f2176",
+      "binarySHA256": {
+        "axiom": "9267129a0f0d15697965cc30f830731fd4b9fa2336576002b496b52e0479877b",
+        "axiom-mcp": "97f0c0729bbeb615bcca6ad55800117cb5c3079a8ef65fe400d168b01f8c7daf"
+      },
+      "cliPassed": 38,
+      "mcpPassed": 37,
+      "caseCount": 38,
+      "passed": false,
+      "measurement": {
+        "expected": {
+          "kind": "ellipse-area",
+          "coefficients": [
+            "1/4",
+            "0",
+            "1",
+            "0",
+            "0",
+            "-1"
+          ],
+          "outputKind": "number",
+          "coverageIDs": [
+            "GEO-006",
+            "GEO-020",
+            "GEO-033"
+          ]
+        },
+        "CLI": {
+          "passed": true,
+          "issues": [],
+          "reply": {
+            "ok": true,
+            "result": 6.283185307179586
+          }
+        },
+        "MCP": {
+          "passed": false,
+          "issues": [
+            "MCP text and structured response disagree",
+            "The measured area differs from the independent final binary64 projection",
+            "CLI/MCP results differ"
+          ],
+          "reply": {
+            "id": "stored-document-measure",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "6.283185307179586",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "result": 6.283185307179586
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "localLinuxBefore": {
+    "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+    "sourceFingerprint": "634e0a2202a2fe318f267da4aa9f03e1806b17efc7c315fb2ae481cd81509893",
+    "fixtureSHA256": "052f1ce598462027edd579de94a2b7c4049ed7f238d53426b57c8a1ad95f2176",
+    "binarySHA256": {
+      "axiom": "2e796510ed41ba9282a0b13e170ef9f8efc762e4f13d39e161a359aab0f608c4",
+      "axiom-mcp": "0dfd80ef34e04cc2f0d5b98a7b42d132d7909d6a94e55dc5fc298f38b5589741"
+    },
+    "cliPassed": 38,
+    "mcpPassed": 37,
+    "caseCount": 38,
+    "passed": false,
+    "measurement": {
+      "expected": {
+        "kind": "ellipse-area",
+        "coefficients": [
+          "1/4",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "outputKind": "number",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-020",
+          "GEO-033"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": 6.283185307179586
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "MCP text and structured response disagree",
+          "The measured area differs from the independent final binary64 projection",
+          "CLI/MCP results differ"
+        ],
+        "reply": {
+          "id": "stored-document-measure",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "6.283185307179586",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 6.283185307179586
+            }
+          }
+        }
+      }
+    }
+  },
+  "localLinuxAfter": {
+    "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+    "sourceFingerprint": "846fbcef1ca4dc6c94b1ba5d208124e2c0b589f63ec074c745816d178009c3b4",
+    "fixtureSHA256": "052f1ce598462027edd579de94a2b7c4049ed7f238d53426b57c8a1ad95f2176",
+    "binarySHA256": {
+      "axiom": "2e796510ed41ba9282a0b13e170ef9f8efc762e4f13d39e161a359aab0f608c4",
+      "axiom-mcp": "0dfd80ef34e04cc2f0d5b98a7b42d132d7909d6a94e55dc5fc298f38b5589741"
+    },
+    "cliPassed": 38,
+    "mcpPassed": 38,
+    "caseCount": 38,
+    "passed": true,
+    "measurement": {
+      "expected": {
+        "kind": "ellipse-area",
+        "coefficients": [
+          "1/4",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "outputKind": "number",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-020",
+          "GEO-033"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": 6.283185307179586
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "stored-document-measure",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "6.283185307179586",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 6.283185307179586
+            }
+          }
+        }
+      }
+    }
+  },
+  "allDecodedRepliesIdentical": true,
+  "archiveSHA256": "e6e08dffe0c942601a7f4adffb6cbaa1ddb4a2724089f0f07fc91513f58f4852"
+}

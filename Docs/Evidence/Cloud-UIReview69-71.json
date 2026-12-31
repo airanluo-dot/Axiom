@@ -1,0 +1,1302 @@
+{
+  "scope": "Verification of the original archived Mac test envelopes and readbacks. The selected raw files are identified by their earlier commit IDs. No initial trial installer is attached or claimed here.",
+  "records": {
+    "69": {
+      "commit": "6804f15a51350796324e3038c6eebcad0b6dd9a5",
+      "head": "91436f020721b4501ebf97203dd367407fec47cb",
+      "runID": 52976879480,
+      "original": {
+        "id": 18339897347,
+        "name": "Axiom-native-evidence-6804f15a51350796324e3038c6eebcad0b6dd9a5",
+        "size_in_bytes": 24991488,
+        "digest": "sha256:276ee90f44ce397125da4548f7b55fa02f8ae9ac3725b0ea057fc1c44f694d27"
+      },
+      "sourceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+        "macos": "27.0.1",
+        "xcode": "Xcode 27.1\nBuild version 27A9275",
+        "sdk": "27.0",
+        "hw.model": "VirtualMac2,1",
+        "hw.memsize": "7516192768"
+      },
+      "originalCaseCounts": {
+        "passedTests": 1,
+        "failedTests": 1,
+        "expectedFailures": 0,
+        "totalTestCount": 2,
+        "skippedTests": 0
+      },
+      "overallNativeUISuccess": false,
+      "reportedIssues": [
+        "Actual XCUITest execution failed",
+        "Native UI result gate: The native UI result did not pass",
+        "The actual statistical input/Canvas/inspector/save/reopen workflow did not complete",
+        "The real statistical controls, Save As, Undo/Redo and reopen workflow did not complete",
+        "CLI/MCP readback of the UI-saved statistical document failed"
+      ],
+      "binarySHA256": {
+        "Axiom": "3064bf326d2c1795d46b852299f8a9548dbd635bfbd32b738a2fac82d672f21f",
+        "axiom": "fe27e81c44706b482cf2586c8db441df0b2ca09367fca3f2f657651444c1c59e",
+        "axiom-mcp": "fd07d72850edfbc2b91cead2293570414059379d02d61f10f24f887f723c77b1"
+      },
+      "files": {
+        "IndependentWorkspace.axiom": "cbb03434eb495d418b283433cc3f98528874a1b9dfd313161cda37cb03f75a83",
+        "StatisticalWorkflow.axiom": "023012c54dabc46e70bd9b1315337c98f2476f094b8d6ba36e761c088fcbe864",
+        "StudentWorkflow.axiom": "dd66703a328508a45eca8ef1fb145da9dad39c65ca495a598e5801d7b38659bd",
+        "DraggedPoint.axiom": "9cafe36cd8556e29c5342fe7c8f2fd3f09f16689bf82d2a1cc47e5ac39e39466"
+      },
+      "verifiedStudentAttachmentFiles": 55,
+      "verifiedStatisticsAttachmentFiles": 23,
+      "studentSourceSHA256": "c1ef405c7005d2216bd9c4057194753739191593d319fd74a86512815b730321",
+      "statisticsSourceSHA256": "02cb46a2d85c77d8227b3e69759d8473f57353b55676fd884ab9e1f5e1f532a8",
+      "studentWorkflow": "passed",
+      "statisticsWorkflow": "failed",
+      "statisticsStep": "reopened-summary-1",
+      "studentInput": [
+        "y=(x²−4)/2",
+        "y=x+2"
+      ],
+      "intersections": [
+        "交点，横坐标 -2，纵坐标 0，已证明",
+        "交点，横坐标 4，纵坐标 6，已证明"
+      ],
+      "studentCanvasChecks": 57,
+      "copy": "(1, 2)",
+      "savedPoint": [
+        3.199999541,
+        4.000000311
+      ],
+      "verifiedStudentProtocols": [
+        "CLI",
+        "MCP"
+      ],
+      "statisticsFailure": "Statistical value cannot be brought into view: workspace.analysis.statistical.binCount",
+      "frames": {
+        "00-empty-workspace-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "01-entered-curves-and-intersections-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "05-reopened-curves-and-intersections-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "07-independent-window-after-redo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "07-new-window-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "09-point-before-drag-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "09-point-coordinate-selection-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "10-point-after-drag-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "11-point-after-keyboard-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "12-point-after-redo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-disabled-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-initial-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-restored-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "15-point-after-reopen-accessibility.txt": [
+          1143.0,
+          677.0
+        ],
+        "stat-failure-accessibility.txt": [
+          1178.0,
+          677.0
+        ],
+        "stat00-empty-workspace-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-1-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-2-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-3-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat99-final-ui-state-accessibility.txt": [
+          1178.0,
+          677.0
+        ]
+      },
+      "screenPixels": {
+        "00-empty-workspace.png": [
+          1024,
+          768
+        ],
+        "01-entered-curves-and-intersections.png": [
+          1024,
+          768
+        ],
+        "03-location.png": [
+          1024,
+          768
+        ],
+        "03-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "04-location.png": [
+          1024,
+          768
+        ],
+        "04-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "05-reopened-curves-and-intersections.png": [
+          1024,
+          768
+        ],
+        "07-independent-window-after-redo.png": [
+          1024,
+          768
+        ],
+        "07-location.png": [
+          1024,
+          768
+        ],
+        "07-new-window.png": [
+          1024,
+          768
+        ],
+        "07-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "08-original-after-independent-window.png": [
+          532,
+          367
+        ],
+        "09-point-before-drag.png": [
+          1024,
+          768
+        ],
+        "09-point-coordinate-selection.png": [
+          1024,
+          768
+        ],
+        "10-point-after-drag.png": [
+          1024,
+          768
+        ],
+        "11-point-after-keyboard.png": [
+          1024,
+          768
+        ],
+        "12-point-after-redo.png": [
+          1024,
+          768
+        ],
+        "13-autosave-disabled.png": [
+          1024,
+          768
+        ],
+        "13-autosave-initial.png": [
+          1024,
+          768
+        ],
+        "13-autosave-restored.png": [
+          1024,
+          768
+        ],
+        "13-location.png": [
+          1024,
+          768
+        ],
+        "13-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "14-location.png": [
+          1024,
+          768
+        ],
+        "14-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "15-point-after-reopen.png": [
+          1024,
+          768
+        ],
+        "stat-failure.png": [
+          1024,
+          768
+        ],
+        "stat00-empty-workspace.png": [
+          1024,
+          768
+        ],
+        "stat01-input-1.png": [
+          1024,
+          768
+        ],
+        "stat01-input-2.png": [
+          1024,
+          768
+        ],
+        "stat01-input-3.png": [
+          1024,
+          768
+        ],
+        "stat03-location.png": [
+          1024,
+          768
+        ],
+        "stat03-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "stat04-location.png": [
+          1024,
+          768
+        ],
+        "stat04-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "stat99-final-ui-state.png": [
+          1024,
+          768
+        ]
+      },
+      "finder": {
+        "id": 18340720634,
+        "digest": "sha256:529f24ce09e041b6b44e86029b5de2ed8913d3310346882f413d347ad2fe046c",
+        "nativePassed": false,
+        "issues": [
+          "Actual Finder XCUITest execution failed",
+          "Finder native result gate: The independent native Finder case did not pass without skips",
+          "Finder original attachment/binding: The independent Finder UI method did not finish",
+          "The exact independent Finder case was not bound to its original attachment"
+        ],
+        "status": "failed",
+        "currentStep": "finder-double-click",
+        "error": "Failure(message: \"Finder double-click did not activate the configured Axiom application\")",
+        "applicationStateAtFailure": "XCUIApplicationState(rawValue: 3)",
+        "handlersBeforeClick": null,
+        "handlersAfterClick": null,
+        "doubleClick": {
+          "finderForeground": true,
+          "issuedUptime": 3486.258573166667,
+          "method": "doubleClick",
+          "target": {
+            "frame": [
+              599,
+              158,
+              64,
+              64
+            ],
+            "hittable": true,
+            "identifier": "StudentWorkflow.axiom",
+            "label": "StudentWorkflow.axiom",
+            "selected": true,
+            "title": "StudentWorkflow.axiom"
+          }
+        },
+        "actions": [
+          {
+            "issuedUptime": 3463.9819810000004,
+            "method": "native-file-menu",
+            "stage": "reveal-to-finder"
+          },
+          {
+            "issuedUptime": 3476.691426916667,
+            "method": "command-w",
+            "stage": "close-axiom-window"
+          },
+          {
+            "issuedUptime": 3486.25857875,
+            "method": "doubleClick",
+            "stage": "finder-double-click"
+          }
+        ],
+        "savedWindowClosed": true
+      },
+      "scope": "Readback of actual hosted Mac UI evidence, original attachment digests and subsequent file readbacks. The native run may have independent failures. Finder and statistical results are recorded separately. Physical hardware and assistive technology review are not claimed."
+    },
+    "70": {
+      "commit": "cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8",
+      "head": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+      "runID": 52980778444,
+      "original": {
+        "id": 18340112629,
+        "name": "Axiom-native-evidence-cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8",
+        "size_in_bytes": 31245987,
+        "digest": "sha256:6798b17c1ff5e1f7782dfa04ba1bc4aecd8bd04e15778933aea672eff7c13958"
+      },
+      "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+        "macos": "27.0.1",
+        "xcode": "Xcode 27.1\nBuild version 27A9275",
+        "sdk": "27.0",
+        "hw.model": "VirtualMac2,1",
+        "hw.memsize": "7516192768"
+      },
+      "originalCaseCounts": {
+        "passedTests": 2,
+        "failedTests": 0,
+        "expectedFailures": 0,
+        "totalTestCount": 2,
+        "skippedTests": 0
+      },
+      "overallNativeUISuccess": true,
+      "reportedIssues": [],
+      "binarySHA256": {
+        "Axiom": "5a1d768060a1b786402115f72b5876e6fbf203d934093f174329b534b1f750cb",
+        "axiom": "5dec3f80335e9cbf1a3be5c711ee19344299b3bb925cdbe7095248412f1ab016",
+        "axiom-mcp": "32f71534c67ae637a5a6065197437629829f720c3372fc0c4d2f6acbdbf63b60"
+      },
+      "files": {
+        "IndependentWorkspace.axiom": "acd217aa345d3716e498ff3f19c07b688200503177198e647c0403286cc059f7",
+        "StatisticalWorkflow.axiom": "c3440f124672d102623d6394c7c8a5c8728f8bbd04cc087850321d30ffc5b8f4",
+        "StudentWorkflow.axiom": "9029ac43628971b5b0bfd5c69a161139229c87d8984980be1e5fb9dc89304653",
+        "DraggedPoint.axiom": "cc6de2a9a35d5bf19aeb6a4b69ac32434419279b1d87f1440b1ec17065347863",
+        "ConfiguredStatisticalWorkflow.axiom": "f943e3413d48e1c3c540306ab1f8c57822fb4368188278cacaa2877b51437ad7"
+      },
+      "verifiedStudentAttachmentFiles": 55,
+      "verifiedStatisticsAttachmentFiles": 59,
+      "studentSourceSHA256": "e25a77b1ed9319e63255c10347bbc251c95e13dd7f7afbfa54a906d633d31147",
+      "statisticsSourceSHA256": "e60d2dbd31f7965637f74d099df5880c6d6d656ed4804ffacf50d0abb40c0a82",
+      "studentWorkflow": "passed",
+      "statisticsWorkflow": "passed",
+      "statisticsStep": "complete",
+      "studentInput": [
+        "y=(x²−4)/2",
+        "y=x+2"
+      ],
+      "intersections": [
+        "交点，横坐标 -2，纵坐标 0，已证明",
+        "交点，横坐标 4，纵坐标 6，已证明"
+      ],
+      "studentCanvasChecks": 57,
+      "copy": "(1, 2)",
+      "savedPoint": [
+        3.199999541,
+        4.000000311
+      ],
+      "verifiedStudentProtocols": [
+        "CLI",
+        "MCP"
+      ],
+      "statisticalInputs": [
+        {
+          "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+          "title": "统计直方图"
+        },
+        {
+          "source": "dotplot([0,0,1,1,1,2],1/2)",
+          "title": "统计点图"
+        },
+        {
+          "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+          "title": "统计箱线图"
+        }
+      ],
+      "verifiedStatisticalProtocols": [
+        "CLI",
+        "MCP"
+      ],
+      "statisticsCanvasChecks": 246,
+      "settingsControlMatch": true,
+      "frames": {
+        "00-empty-workspace-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "01-entered-curves-and-intersections-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "05-reopened-curves-and-intersections-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "07-independent-window-after-redo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "07-new-window-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "09-point-before-drag-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "09-point-coordinate-selection-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "10-point-after-drag-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "11-point-after-keyboard-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "12-point-after-redo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-disabled-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-initial-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-restored-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "15-point-after-reopen-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings07-save-as-menu-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings08-histogram-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings09-dotplot-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings10-box-drafts-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings11-applied-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings12-undo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings13-redo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings15-reopened-1-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings15-reopened-2-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings15-reopened-3-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat00-empty-workspace-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-1-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-2-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-3-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat05-reopened-1-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat05-reopened-2-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat05-reopened-3-accessibility.txt": [
+          1024.0,
+          677.0
+        ]
+      },
+      "screenPixels": {
+        "00-empty-workspace.png": [
+          1024,
+          768
+        ],
+        "01-entered-curves-and-intersections.png": [
+          1024,
+          768
+        ],
+        "03-location.png": [
+          1024,
+          768
+        ],
+        "03-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "04-location.png": [
+          1024,
+          768
+        ],
+        "04-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "05-reopened-curves-and-intersections.png": [
+          1024,
+          768
+        ],
+        "07-independent-window-after-redo.png": [
+          1024,
+          768
+        ],
+        "07-location.png": [
+          1024,
+          768
+        ],
+        "07-new-window.png": [
+          1024,
+          768
+        ],
+        "07-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "08-original-after-independent-window.png": [
+          532,
+          367
+        ],
+        "09-point-before-drag.png": [
+          1024,
+          768
+        ],
+        "09-point-coordinate-selection.png": [
+          1024,
+          768
+        ],
+        "10-point-after-drag.png": [
+          1024,
+          768
+        ],
+        "11-point-after-keyboard.png": [
+          1024,
+          768
+        ],
+        "12-point-after-redo.png": [
+          1024,
+          768
+        ],
+        "13-autosave-disabled.png": [
+          1024,
+          768
+        ],
+        "13-autosave-initial.png": [
+          1024,
+          768
+        ],
+        "13-autosave-restored.png": [
+          1024,
+          768
+        ],
+        "13-location.png": [
+          1024,
+          768
+        ],
+        "13-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "14-location.png": [
+          1024,
+          768
+        ],
+        "14-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "15-point-after-reopen.png": [
+          1024,
+          768
+        ],
+        "settings07-location.png": [
+          1024,
+          768
+        ],
+        "settings07-save-as-menu.png": [
+          1024,
+          768
+        ],
+        "settings07-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "settings08-histogram.png": [
+          1024,
+          768
+        ],
+        "settings09-dotplot.png": [
+          1024,
+          768
+        ],
+        "settings10-box-drafts.png": [
+          1024,
+          768
+        ],
+        "settings11-applied.png": [
+          1024,
+          768
+        ],
+        "settings12-undo.png": [
+          1024,
+          768
+        ],
+        "settings13-redo.png": [
+          1024,
+          768
+        ],
+        "settings14-location.png": [
+          1024,
+          768
+        ],
+        "settings14-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "settings15-reopened-1.png": [
+          1024,
+          768
+        ],
+        "settings15-reopened-2.png": [
+          1024,
+          768
+        ],
+        "settings15-reopened-3.png": [
+          1024,
+          768
+        ],
+        "stat00-empty-workspace.png": [
+          1024,
+          768
+        ],
+        "stat01-input-1.png": [
+          1024,
+          768
+        ],
+        "stat01-input-2.png": [
+          1024,
+          768
+        ],
+        "stat01-input-3.png": [
+          1024,
+          768
+        ],
+        "stat03-location.png": [
+          1024,
+          768
+        ],
+        "stat03-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "stat04-location.png": [
+          1024,
+          768
+        ],
+        "stat04-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "stat05-reopened-1.png": [
+          1024,
+          768
+        ],
+        "stat05-reopened-2.png": [
+          1024,
+          768
+        ],
+        "stat05-reopened-3.png": [
+          1024,
+          768
+        ]
+      },
+      "finder": {
+        "id": 18340915714,
+        "digest": "sha256:5dd55124e2727bfffd1f4cfe6640d6940ac5386e9a1c90ebf5a7a4c944447d7d",
+        "nativePassed": false,
+        "issues": [
+          "Actual Finder XCUITest execution failed",
+          "Finder native result gate: The independent native Finder case did not pass without skips",
+          "Finder original attachment/binding: The independent Finder UI method did not finish",
+          "The exact independent Finder case was not bound to its original attachment"
+        ],
+        "status": "failed",
+        "currentStep": "finder-double-click",
+        "error": "Failure(message: \"Finder double-click did not activate the configured Axiom application\")",
+        "applicationStateAtFailure": "XCUIApplicationState(rawValue: 3)",
+        "handlersBeforeClick": null,
+        "handlersAfterClick": null,
+        "doubleClick": {
+          "finderForeground": true,
+          "issuedUptime": 4175.227667375,
+          "method": "doubleClick",
+          "target": {
+            "frame": [
+              711,
+              158,
+              64,
+              64
+            ],
+            "hittable": true,
+            "identifier": "StudentWorkflow.axiom",
+            "label": "StudentWorkflow.axiom",
+            "selected": true,
+            "title": "StudentWorkflow.axiom"
+          }
+        },
+        "actions": [
+          {
+            "issuedUptime": 4155.345404250001,
+            "method": "native-file-menu",
+            "stage": "reveal-to-finder"
+          },
+          {
+            "issuedUptime": 4166.344336625,
+            "method": "command-w",
+            "stage": "close-axiom-window"
+          },
+          {
+            "issuedUptime": 4175.227673083334,
+            "method": "doubleClick",
+            "stage": "finder-double-click"
+          }
+        ],
+        "savedWindowClosed": true
+      },
+      "scope": "Readback of actual hosted Mac UI evidence, original attachment digests and subsequent file readbacks. The native run may have independent failures. Finder and statistical results are recorded separately. Physical hardware and assistive technology review are not claimed."
+    },
+    "71": {
+      "commit": "3bb243b29ed136afb6765a593c193b0092afe809",
+      "head": "e287452320df694fd15e0ed5bc8f60d59e1027d0",
+      "runID": 52983806686,
+      "original": {
+        "id": 18341173405,
+        "name": "Axiom-native-evidence-3bb243b29ed136afb6765a593c193b0092afe809",
+        "size_in_bytes": 31184740,
+        "digest": "sha256:36a725f7bda080cf997aaa35de3c07b1c5fcc465b1b7c7b07e84717222898658"
+      },
+      "sourceFingerprint": "132f9b877ee90dbbfd6e4c724f07bd92d8d9b2f4022be3f25d19db764e783799",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+        "macos": "27.0.1",
+        "xcode": "Xcode 27.1\nBuild version 27A9275",
+        "sdk": "27.0",
+        "hw.model": "VirtualMac2,1",
+        "hw.memsize": "7516192768"
+      },
+      "originalCaseCounts": {
+        "passedTests": 2,
+        "failedTests": 0,
+        "expectedFailures": 0,
+        "totalTestCount": 2,
+        "skippedTests": 0
+      },
+      "overallNativeUISuccess": true,
+      "reportedIssues": [],
+      "binarySHA256": {
+        "Axiom": "37f8c3807117bc64217a5f8a07ae2c064a66db3a2b3b0f111245ff3dfeffb382",
+        "axiom": "c556decc12eae7ac43b37cdc3194c1b9c6c508531bd0ea6ac4c05c6e3e841e17",
+        "axiom-mcp": "5c254c0718b50dfefd233781b25ab5ecc19cdb36593d83d7ccd4983292b95a49"
+      },
+      "files": {
+        "IndependentWorkspace.axiom": "79a70de623f70212050293f9e0fca37c021df19799ee28a0f41a2fcee90e860f",
+        "StatisticalWorkflow.axiom": "bdf371f49185fb28d0f5e33138604f6821a2bc4eb1151fb3bdab7bf45a58ed1c",
+        "StudentWorkflow.axiom": "a54b3fbfa1f5cb140b4b9df59ac9898088e92530faf935568e36ab6f1d3b5729",
+        "DraggedPoint.axiom": "73df511c5764b9f597ce1496f89c9e4d88b634e7e1400ee2139e7cba315eef1f",
+        "ConfiguredStatisticalWorkflow.axiom": "dc1df0f22f3bff14ee10e36620257310dc1e90f0e6879b3ba4d612f7ad8a9002"
+      },
+      "verifiedStudentAttachmentFiles": 55,
+      "verifiedStatisticsAttachmentFiles": 58,
+      "studentSourceSHA256": "6aefc86203f7a717e1b75aa02b6e4ebbd9975a3904b7d789095d6ade3dea562b",
+      "statisticsSourceSHA256": "60987950b471e441dc83e1baa48fb055fe6c22926723eb36b3547fd626872df8",
+      "studentWorkflow": "passed",
+      "statisticsWorkflow": "passed",
+      "statisticsStep": "complete",
+      "studentInput": [
+        "y=(x²−4)/2",
+        "y=x+2"
+      ],
+      "intersections": [
+        "交点，横坐标 -2，纵坐标 0，已证明",
+        "交点，横坐标 4，纵坐标 6，已证明"
+      ],
+      "studentCanvasChecks": 57,
+      "copy": "(1, 2)",
+      "savedPoint": [
+        3.199999541,
+        4.000000311
+      ],
+      "verifiedStudentProtocols": [
+        "CLI",
+        "MCP"
+      ],
+      "statisticalInputs": [
+        {
+          "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+          "title": "统计直方图"
+        },
+        {
+          "source": "dotplot([0,0,1,1,1,2],1/2)",
+          "title": "统计点图"
+        },
+        {
+          "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+          "title": "统计箱线图"
+        }
+      ],
+      "verifiedStatisticalProtocols": [
+        "CLI",
+        "MCP"
+      ],
+      "statisticsCanvasChecks": 246,
+      "settingsControlMatch": true,
+      "frames": {
+        "00-empty-workspace-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "01-entered-curves-and-intersections-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "05-reopened-curves-and-intersections-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "07-independent-window-after-redo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "07-new-window-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "09-point-before-drag-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "09-point-coordinate-selection-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "10-point-after-drag-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "11-point-after-keyboard-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "12-point-after-redo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-disabled-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-initial-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "13-autosave-restored-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "15-point-after-reopen-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings07-save-as-menu-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings08-histogram-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings09-dotplot-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings10-box-drafts-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings11-applied-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings12-undo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings13-redo-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings15-reopened-1-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings15-reopened-2-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "settings15-reopened-3-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat00-empty-workspace-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-1-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-2-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-3-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat05-reopened-1-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat05-reopened-2-accessibility.txt": [
+          1024.0,
+          677.0
+        ],
+        "stat05-reopened-3-accessibility.txt": [
+          1024.0,
+          677.0
+        ]
+      },
+      "screenPixels": {
+        "00-empty-workspace.png": [
+          1024,
+          768
+        ],
+        "01-entered-curves-and-intersections.png": [
+          1024,
+          768
+        ],
+        "03-location.png": [
+          1024,
+          768
+        ],
+        "03-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "04-location.png": [
+          1024,
+          768
+        ],
+        "04-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "05-reopened-curves-and-intersections.png": [
+          1024,
+          768
+        ],
+        "07-independent-window-after-redo.png": [
+          1024,
+          768
+        ],
+        "07-location.png": [
+          1024,
+          768
+        ],
+        "07-new-window.png": [
+          1024,
+          768
+        ],
+        "07-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "08-original-after-independent-window.png": [
+          532,
+          367
+        ],
+        "09-point-before-drag.png": [
+          1024,
+          768
+        ],
+        "09-point-coordinate-selection.png": [
+          1024,
+          768
+        ],
+        "10-point-after-drag.png": [
+          1024,
+          768
+        ],
+        "11-point-after-keyboard.png": [
+          1024,
+          768
+        ],
+        "12-point-after-redo.png": [
+          1024,
+          768
+        ],
+        "13-autosave-disabled.png": [
+          1024,
+          768
+        ],
+        "13-autosave-initial.png": [
+          1024,
+          768
+        ],
+        "13-autosave-restored.png": [
+          1024,
+          768
+        ],
+        "13-location.png": [
+          1024,
+          768
+        ],
+        "13-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "14-location.png": [
+          1024,
+          768
+        ],
+        "14-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "15-point-after-reopen.png": [
+          1024,
+          768
+        ],
+        "settings07-location.png": [
+          1024,
+          768
+        ],
+        "settings07-save-as-menu.png": [
+          1024,
+          768
+        ],
+        "settings07-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "settings08-histogram.png": [
+          1024,
+          768
+        ],
+        "settings09-dotplot.png": [
+          1024,
+          768
+        ],
+        "settings10-box-drafts.png": [
+          1024,
+          768
+        ],
+        "settings11-applied.png": [
+          1024,
+          768
+        ],
+        "settings12-undo.png": [
+          1024,
+          768
+        ],
+        "settings13-redo.png": [
+          1024,
+          768
+        ],
+        "settings14-location.png": [
+          1024,
+          768
+        ],
+        "settings14-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "settings15-reopened-1.png": [
+          1024,
+          768
+        ],
+        "settings15-reopened-2.png": [
+          1024,
+          768
+        ],
+        "settings15-reopened-3.png": [
+          1024,
+          768
+        ],
+        "stat00-empty-workspace.png": [
+          1024,
+          768
+        ],
+        "stat01-input-1.png": [
+          1024,
+          768
+        ],
+        "stat01-input-2.png": [
+          1024,
+          768
+        ],
+        "stat01-input-3.png": [
+          1024,
+          768
+        ],
+        "stat03-location.png": [
+          1024,
+          768
+        ],
+        "stat03-system-save-panel.png": [
+          1024,
+          768
+        ],
+        "stat04-location.png": [
+          1024,
+          768
+        ],
+        "stat04-system-open-panel.png": [
+          1024,
+          768
+        ],
+        "stat05-reopened-1.png": [
+          1024,
+          768
+        ],
+        "stat05-reopened-2.png": [
+          1024,
+          768
+        ],
+        "stat05-reopened-3.png": [
+          1024,
+          768
+        ]
+      },
+      "finder": {
+        "id": 18341722147,
+        "digest": "sha256:bf4b534f3ff7801fb55ddf6654bda6c87892af2e1beae426e484b52ff290d7d9",
+        "nativePassed": false,
+        "issues": [
+          "Actual Finder XCUITest execution failed",
+          "Finder native result gate: The independent native Finder case did not pass without skips",
+          "Finder original attachment/binding: The independent Finder UI method did not finish",
+          "The exact independent Finder case was not bound to its original attachment"
+        ],
+        "status": "failed",
+        "currentStep": "finder-double-click",
+        "error": "Failure(message: \"Finder double-click did not activate the configured Axiom application\")",
+        "applicationStateAtFailure": "XCUIApplicationState(rawValue: 3)",
+        "handlersBeforeClick": null,
+        "handlersAfterClick": null,
+        "doubleClick": {
+          "finderForeground": true,
+          "issuedUptime": 3815.601878041667,
+          "method": "doubleClick",
+          "target": {
+            "frame": [
+              711,
+              158,
+              64,
+              64
+            ],
+            "hittable": true,
+            "identifier": "StudentWorkflow.axiom",
+            "label": "StudentWorkflow.axiom",
+            "selected": true,
+            "title": "StudentWorkflow.axiom"
+          }
+        },
+        "actions": [
+          {
+            "issuedUptime": 3795.527975375,
+            "method": "native-file-menu",
+            "stage": "reveal-to-finder"
+          },
+          {
+            "issuedUptime": 3806.8413464583336,
+            "method": "command-w",
+            "stage": "close-axiom-window"
+          },
+          {
+            "issuedUptime": 3815.601882791667,
+            "method": "doubleClick",
+            "stage": "finder-double-click"
+          }
+        ],
+        "savedWindowClosed": true
+      },
+      "scope": "Readback of actual hosted Mac UI evidence, original attachment digests and subsequent file readbacks. The native run may have independent failures. Finder and statistical results are recorded separately. Physical hardware and assistive technology review are not claimed."
+    }
+  },
+  "archive": {
+    "name": "Cloud-UIReview69-71.zip",
+    "sha256": "eb4fab5e4c54fe588f8cc3a041cdc0a433f7653194e91da94a95982fdb2d0a4f",
+    "bytes": 669047
+  }
+}

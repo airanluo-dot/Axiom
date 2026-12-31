@@ -1,183 +1,861 @@
 # Axiom development continuation
 
-## 最新 main 接续与完整发布门槛恢复
+## Build 76 · 0.1.0 Beta 1 试用版
+
+本次执行[项目所有者更新后的试用要求](ContinuationAuthority-2026-12-31.md)。
+358 项功能目标和验收记录保留。逐项验收、实体 Mac 试用均不作为本次预发行的前置条件。
+发布与验收相互独立。发布仅使用经核对的当前 main、实际 ARM64 安装文件、摘要及签名说明。
+请先看[试用说明](ReleaseNotes/v0.1.0-beta.1.md)和[校验规则](ReleaseValidation.md)。
+
+- 分支 `codex/cloud-trial-main-20261231` 合并
+  [Build 75 main](https://github.com/airanluo-dot/Axiom/commit/8b6f40954c2ed392ef7839be9ec05658e3d81823)
+  与 [Build 74 原件](https://github.com/airanluo-dot/Axiom/commit/e44439aa8ec74858713d8a0604ec8431f46d3503)。
+  [完整 Build 75 历史](https://github.com/airanluo-dot/Axiom/blob/8b6f40954c2ed392ef7839be9ec05658e3d81823/Docs/DevelopmentProgress.md)
+  及新增的 Finder 文件引用、窗口检查、仿射变换和部分分式诊断均保留。
+- [旧作业](https://github.com/airanluo-dot/Axiom/actions/runs/52995052748)两次均由外部工作流取消，
+  见[首次](https://github.com/airanluo-dot/Axiom/actions/runs/52997148961)和
+  [重试](https://github.com/airanluo-dot/Axiom/actions/runs/52998550239)。两次均未发布。
+- [Build 75 共享作业](https://github.com/airanluo-dot/Axiom/actions/runs/52997986447/job/164096764001)
+  在 Debug 与 Release 都报告圆锥曲线面积 CLI 38/38、MCP 37/38。
+  本地复现后确认检查器未按原始声明解包单个数值。保留回调、类型及文本一致性校验，
+  对相同程序与输入重放后两端各 38/38。见[对照](Evidence/ConicTransport75/Comparison.json)。
+- 发布前先运行 `python3 script/release_gate.py --policy`、`python3 script/test_coverage_gate.py`、
+  `python3 -O script/test_distribution.py` 及 `python3 script/test_release_history.py`。
+  重新构建后运行 `swift test --parallel` 与 `python3 script/run_reference_checks.py`。
+  发布工作流重新检查打包、离线识别、学生文档互读、版本与下载。下方旧数据仅对应原提交。
+
+### 历史验证与接续记录
+
+## Build 74 合入 main 后的验证记录
+
+[PR 3](https://github.com/airanluo-dot/Axiom/pull/3) 已于 2026-12-31 合入
+[main](https://github.com/airanluo-dot/Axiom/commit/a500c36399d3317f949e3eb70e35623646c2ba52)。
+开发、PR 临时合并、main 的 [SHA 对照](Evidence/Cloud-Verification74/VerifiedSources.json)
+确认三者文件树相同，均为 `d132eff3d39582ed6e5e77db3d0e031f7ab50b0e`。下列归档是测试证据，
+下载安装时请使用 GitHub Release 提供的文件及摘要。
+
+- [GitHub Linux](Evidence/Cloud-Verification74/Cloud-Portable-75e7475.json)
+  独立通过 1,572 项 XCTest、75 项 Swift Testing、75 套参考和生产优化助手检查。
+- [Apple Silicon Mac](Evidence/Cloud-Verification74/MathematicalSummary.json)
+  在 macOS 27 / Xcode 27.1 上执行 1,619 项 XCTest、137 项 Swift Testing。
+  两份 XML 都没有失败、错误或跳过。
+- [候选包](Evidence/Cloud-Verification74/PackageReport.json)
+  通过完整应用树对照，DMG、ZIP、ARM64 及签名检查、75 套协议检查、
+  断网移动后的 8 套数学参考和公式识别。打包助手各处理了 303 个积分相关请求。
+  这些结果不代替正式发行字节核验。
+- [main 上的独立识别](Evidence/Cloud-Verification74/RecognitionSummary.json)
+  17 个测试通过，其中笔画方向单独重跑。3 笔 27 点的归档输入完整保留。
+  [解析重放](Evidence/Cloud-Verification74/Cloud-StackReplay74.json)
+  使用 512 KiB 和 1 MiB 的 Linux 栈预算，Debug 与 Release 助手 24 个批次均完整返回。
+
+## Build 74 本地结果及早期原生证据
+
+[开发提交 689b6c5](https://github.com/airanluo-dot/Axiom/commit/689b6c5afc13f5f33b0f8ce58c082cc0ab438e44)，
+源码指纹 `c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9`。
+[PR 3](https://github.com/airanluo-dot/Axiom/pull/3) 的临时合并提交
+`75e747596853446dc3ea56eb5522d1faabd7f7e1` 与开发提交的树均为 `d132eff3d39582ed6e5e77db3d0e031f7ab50b0e`。
+[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52993119327/job/164080472289)及[托管 Linux 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52993119327/job/164080472734)单独报告。
+
+- [干净构建](Evidence/Cloud-clean74-Results.json)的 52 条命令全过，包括 1,572 个 XCTest、
+  75 个 Swift Testing 与 75 套真实接口检查，无错误、失败或跳过。
+  [原始归档](Evidence/Cloud-clean74-Validation.zip)保留完整日志、回执和测试 XML。
+- [生产优化](Evidence/Cloud-Optimized74.json)在不同目录构建两个助手并完成 21 组检查，
+  包括 38 个椭圆面积、31 个复矩阵行最简形和原有 20 个有理函数积分请求组。
+  [12 个案例](Evidence/Cloud-Examples74.zip)在两个构建的 CLI、MCP 结果完全一致。
+- [跨版本只读核对](Evidence/Cloud-Compatibility74.json)使用早期 macOS 界面实际保存的五份文档。
+  两种配置的两套助手各重算 10 组输出，原文件全部保持不变。
+
+### 独立原生运行和失败记录
+
+[Build 69 至 71](Evidence/Cloud-UIReview69-71.json)及[所选原始文件](Evidence/Cloud-UIReview69-71.zip)
+来自对应 Mac 作业。三次曲线、交点、保存与重新打开均通过。统计在 69 的窗口越界，
+70、71 的两个独立 UI 方法完整通过，含另存、撤销重做和统计设置。
+三次 Finder 均成功选中文件，双击未观察到正确应用位于最前。该项单独保留失败。
+早期有理函数积分检查失败由[独立 Mac 诊断](Evidence/Cloud-MacParser71.json)重现和复验。
+早期本地检查的 FLINT 构建目录缺失及重新编译结果见[恢复记录](Evidence/Cloud-FLINTRecovery71.json)。
+此处均未将自动检查登记为实体设备或完整功能验收。
+
+## Build 74 试用版候选
+
+目标 **Axiom 0.1.0 Beta 1**，来源分支 `codex/cloud-computation-20261231`，
+源码父提交 `feaca9d7f7974adc7a34dd9bb7379c6d89f31378`，指纹 `c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9`。
+使用[独立 PR 3](https://github.com/airanluo-dot/Axiom/pull/3)。
+项目所有者已取消首次试用的逐项与实体 Mac 前置条件。全部 358 项保留参考。
+[发行说明](ReleaseNotes/v0.1.0-beta.1.md)列出安装、签名、文件打开和数学能力限制。
+
+本次整合加入[一般二次曲线中的椭圆面积](Evidence/Cloud-ExactAndRoundedEllipses73.json)、
+[复矩阵行最简形](Evidence/Cloud-ComplexRREF73.json)与
+[恢复文档窗口宽度及 Finder 诊断](Evidence/Cloud-RestoredWidth73.json)。
+打包后的移动和受控断网检查也会对真实助手运行有理函数积分、椭圆面积与复矩阵行最简形。
+早期 Finder 测试确实选中了目标文件，但没有观察到双击激活指定应用。
+不能把显示文件、从应用打开或自动检查成功视作 Finder 双击成功。
+没有改变默认文件关联。
+
+### 已归档的上一个构建
+
+- [Build 73 本地](Evidence/Cloud-clean73-Results.json)在空构建目录中通过 48 条命令、
+  1,535 项 XCTest、75 项 Swift Testing、73 套参考检查。
+  [独立优化构建](Evidence/Cloud-Optimized73.json)另有 19 份检查记录。
+- [GitHub Linux](Evidence/Cloud-Portable-804f8c9.json)的实际合并 SHA
+  `804f8c9bcd345047a6a79882a1abde88da5ffed5` 与开发提交 `6991494bae9436f19ec3521953e1084077b88843` 同树，已逐个核对
+  [原始归档](Evidence/Cloud-Portable-804f8c9.zip)中的参考日志与两组 XML。
+- [跨版本验证](Evidence/Cloud-Compatibility73.json)从 Build 68 原生 UI 原件读取 5 份文档，
+  Debug 和 Release 的 CLI、MCP 各复算 10 项，图形、交点、拖动位置与统计设置一致。
+- [Mac 解析专项](Evidence/Cloud-MacParser71.json)保留原始失败栈，修复后 Debug 和 Release
+  每种构建的每个接口均为 20/20、303 个请求，15 个专项 XCTest 通过。
+  后续整合前做过单独的[FLINT 构建目录恢复](Evidence/Cloud-FLINTRecovery71.json)，
+  本地首次验证的失败未删除，重建库与原安装库字节相同。
 
-检测到原 PR #1 已合并、main 前进至 `a500c363`（Build 74）。该源码带有与本次用户命令冲突的 Beta trial 发布例外，并启动了未完成验收的发布 run。精确取消请求已被 GitHub 以 202 接受，终态待核；没有把请求当作取消完成。详见 [PublicationPolicyRestoration.md](PublicationPolicyRestoration.md)。
+### 复验和发布
 
-此保存点把最新 main 历史与严格 `b0679261` 合并，保留有效产品代码并恢复完整 358 项和实体机发布要求，Build 75 的实际完整 CI 将从 main 的新正常快进启动。此前关闭 PR 的分支更新没有触发新 CI；下面的源提交记录均按当时状态保留，不将它们冒充当前运行结果。
+先运行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`，
+核对 `python3 script/test_conic_area_native.py` 与 `python3 script/test_complex_matrix_rref_native.py`。
+执行 `swift test --parallel`，生成两个助手后运行 `python3 script/run_reference_checks.py`。
+在授权的 Mac 上构建和检查实际应用与安装包，另行记录学生、统计和 Finder 操作。
+[发布流程](ReleaseValidation.md)从主分支重建真实 ARM64 资产并校验公开下载。
+准备此候选时未创建标签或 GitHub Release。
 
-## 当前严格组合：Build 75，源码已整合，完整执行待启动
+## ExactAndRoundedEllipses73 on `codex/cloud-computation-20261231`, build 73
 
-最新 main 已再次核对为 `1d0745ae`；并行 `689b6c5a` 为 Build 74。此保存点从 `2806df84` 整合已验证的 Parser、复数 RREF、圆锥曲线面积与比例保真增量，原生窗口与 Finder 诊断候选。保留原 358 项要求、已验证带符号零来源、ComponentPlanner 及严格发布政策。仅 canonical Version.json 的构建号递增为 75；实际生成和验证由工作流完成。
+Parent `16ba7eab0a96819260659a245bdc779b66be3de0`. The source fingerprint is
+`166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb`. [Results and commands](Evidence/Cloud-ExactAndRoundedEllipses73.json)
+and [raw outputs](Evidence/Cloud-ExactAndRoundedEllipses73.zip) are from Linux before the push.
 
-完整来源、每项真实成绩和当前尚未执行的边界见 [Strict-Build75-Integration.md](Strict-Build75-Integration.md)。组合源码不得使用各分支的旧成绩标记为通过。PR #1 在此提交前仍是 `fe7709d2`；核对新树后普通快进一次，随后记录实际 CI 链接与 checkout。根执行器不可用，没有声称本地测试；未打 tag 或发布。
+Verified the difference between a directly transformed ellipse and explicitly rounded input coefficients. The original 35 inputs and expectations remain unchanged. Three additional protocol cases inspect both forms and the area of the explicitly rounded equation. The expanded 38-case suite passes on each interface, as do 192 selected XCTest, 15 direct ABI checks and all 31 retained complex RREF cases per helper.
 
-旧 Build 71 已结束 failure：原件对应 `3bb243b2`，1578 XCTest、137 Swift Testing、两个学生 UI 流程通过，部分分式接口和 Finder 激活失败。原件已完整保存至 [NativeBuild71-3bb243](Evidence/NativeBuild71-3bb243/Readback.json)。Finder 的 Coverage 自动状态已从未运行改为真实失败；51 项 Linux 证据控制通过不能替代 Finder UI。
+Original exact dilation by −3 gives 56.548667764616276. The quadratic formed from the rounded binary64 values of 1/36 and 1/9 gives 56.54866776461628. [Independent projections and preserved records](ConicArea.md).
 
-下一步运行同一组合的 75 套独立参考及原生全链路；并行继续复数向量空间、椭圆周长和 Student t 窄区间概率缺口。每项都以原始失败、固定参考和实际被测源码单独保存。
+## RestoredWidth73 on `codex/cloud-student-20261231`, build 73
 
+Parent `6991494bae9436f19ec3521953e1084077b88843`. The source fingerprint is
+`6cb94224a98a545a868fd64f251d5f5e0f86dcd0d8070439818e441dee2453e4`. [Results and commands](Evidence/Cloud-RestoredWidth73.json)
+and [raw outputs](Evidence/Cloud-RestoredWidth73.zip) are from Linux before the push.
 
-## 原生 UI 新终态：统计重开横向裁切及 Finder 激活失败
+Earlier Mac recordings show an inspector-expanded document at width 1178 on a 1024-point display. A point document had grown to 1143. The later 70 run passed both original methods at width 1024. A document-local observer now constrains automatic oversized width, excluding live or user resizing, sheets, full screen and multi-display frames. Added four Linux frame tests. A first test found that CGRect.infinite uses finite sentinel components. Explicit infinite-rectangle rejection now passes the original controls.
 
-Build 69 原生学生 UI 为 1/2，原 AX 与截图确认重开后窗口宽 1178 超过当次 1024 宽显示区域，右侧 binCount 数值不在屏幕内；Build 70 原生学生/统计 UI 为 2/2，但两次 Finder 均在真实双击后未激活指定的 Axiom。失败点、所有原件身份和后续根因调查见 [NativeUIFailures-69-70](Evidence/NativeUIFailures-69-70/README.md)。这项提交仅保存原证据；不修改产品、不重跑原生测试、不改变最终验收。Build 72 的 Mac 作业仍实际进行中，其 Linux 成绩单独保留如下。
+The [AppKit frame constraint](https://developer.apple.com/documentation/appkit/nswindow/constrainframerect(_:to:)) does not adjust width. Both original Finder cases selected the saved file, then failed to observe the packaged app in front. The independent test now records the default handler, expected registration, foreground category and Axiom process counts before and after the same double-click. It does not change associations. The 37 evidence controls passed. Actual Mac behavior is pending the combined native run.
 
-## 历史严格 Build 72 保存点：当时 Linux 完整检查通过、Mac 待结果
+## ComplexRREF73 on `codex/cloud-computation-20261231`, build 73
 
-从严格分支 `3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7` 接续，保留并行 `e287452320df694fd15e0ed5bc8f60d59e1027d0` 前的有效源码、测试及原始证据。只把唯一 Version.json 的 build 从 68 改为 72；当时并行最新可执行构建为 71。生成 Xcode/Bundle 字段由实际 CI 的 `python3 script/version.py` 完成。既有 PR #1 已普通快进到 `fe7709d2`，完整 [run 52986161482](https://github.com/airanluo-dot/Axiom/actions/runs/52986161482)已启动。PR 合并提交 `a9ec8d0` 与候选的完整树均为 `147bbd47ccae710444bd6538d516884aa2913f73`；实际 checkout/指纹和最终结果仍以该次原件为准。main、发布标签与 Release 未更改。
+Parent `e295924ce906c6a009cf00039463c8396dc9bf62`. The source fingerprint is
+`72bd42e85f0cdaebe77feea247d52f6e7848ce9d252ad015b636631a8101a3d6`. [Results and commands](Evidence/Cloud-ComplexRREF73.json)
+and [raw outputs](Evidence/Cloud-ComplexRREF73.zip) are from Linux before the push.
 
-### 当前实际 Linux 结果（对应原始源码，不替代 Mac）
+The combined calculation engine now reduces nonreal rectangular matrices through FLINT Gaussian elimination, checks exact pivots and reconstruction and verifies projection tolerance. The 31 fixed requests improved from 6/31 to 31/31 through each helper. All 62 selected XCTest including the 15 new RREF methods, 26 direct RREF ABI checks, 42 rational inverse ABI checks and all previous determinant and inverse requests passed.
 
-[run 52986161482 / portable job 164057117575](https://github.com/airanluo-dot/Axiom/actions/runs/52986161482/job/164057117575) 已实际成功。原 checkout 为 `a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb`，指纹 `7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d`，工作区改动为空。逐分片回读原始日志并核对长度、连续序号和 SHA256 后，原 XML 有 1,531 个唯一 XCTest、75 个唯一 Swift Testing 身份，均无失败、错误或跳过；原完整注册的 73 套接口参考均返回 0。
+General nonreal eigenpairs remain unsupported. The 35 original conic-area controls and 20 rational integration inputs at 303 requests per helper still pass. Rebuild the integrated product and test its package independently on macOS.
 
-两个实际 Release helper 构建及四个独立参考步骤也成功，原 stdout 分别报告每接口 95 个精度、16 个线性代数、32 个惰性列表和 19 个集合形状用例。此保存点尚未回读这四份原始 JSON，不把 stdout 当成二进制哈希核验。官方 Linux 原件为 artifact `18339965642`，3,874,499 字节，完整 ZIP SHA256 `f0a1eb304cbef2b0a9239994e13123f7b15a68fbe3b4b70dd391fec6bbe222af`；后续只读回收该原件，不重跑产品。
+## EllipseArea73 on `codex/cloud-computation-20261231`, build 73
 
-随后 [只读回收 52989956917](https://github.com/airanluo-dot/Axiom/actions/runs/52989956917) 已实际成功：完整官方 ZIP 的字节数与 SHA256 一致，四份优化原 JSON 均与当前原 checkout/指纹对应，各自唯一用例及全部结果为每接口 95/16/32/19 通过，并记录同一组 Release helper SHA256。当前已保存明确标注为子集的 115,730 字节 `SelectedOriginals.zip` 与完整回收日志；未重新执行任何产品。详见 [StrictBuild72PortableReadback.md](StrictBuild72PortableReadback.md)。
+Parent `6991494bae9436f19ec3521953e1084077b88843`. The source fingerprint is
+`ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245`. [Results and commands](Evidence/Cloud-EllipseArea73.json)
+and [raw outputs](Evidence/Cloud-EllipseArea73.zip) are from Linux before the push.
 
-原始 XML、73 套收据、完整 job 日志、分片元数据和独立回读结论保存于 `Docs/Evidence/PortableCore-a9ec8d0/`。严格 coverage gate 的实际 stdout 为 16 项检查通过，真实发布仍受完整验收阻止。Mac 同轮仍在执行，其结果单独核对。并行旧 Mac 70 的原件已经把缺口限定为部分分式参考检查的回复不完整，正在独立保留逐阶段诊断；不能把传输异常写成全部数学样例失败。
+Integrated exact ellipse area on a general quadratic. The original source had 10/35 successes per interface. The first imported candidate gave 34/35 CLI and 33/35 MCP. After exact common-scale recovery and scalar envelope checking, both pass all 35 original cases. All 190 selected XCTest, 15 native pi-times-square-root checks, 156 scientific cases per helper and the retained geometry suites passed on Linux.
 
-### 本次实际整合
+The original suite inputs and tolerances remain unchanged. The [details](ConicArea.md) describe the one-ULP regression, the exact common-scale fallback and the independent native ABI test. Mac results are separate.
 
-- 复数矩阵统一入口采用 `ffdd5d1` / 证据 `fe34a12`：裸 MathEngine、安装后引擎、文档、CLI/MCP 和负次幂共用有界 FLINT Gaussian/有理矩阵路径。最终舍入结果分别验证两侧残差，保留精确秩、带符号零和资源/范围/收敛错误。实际 [52978934475](https://github.com/airanluo-dot/Axiom/actions/runs/52978934475) 为 47 项 XCTest、每接口原 32 例及新增 7 例、42 项有理求逆 ABI 和 10 项 Gaussian 求逆 ABI 全通过；原 27 行列式例与 20 Gaussian determinant ABI 也保留。这些是 Swift 6.2.4 Linux 的原源码结果。
-- 中心仿射变换采用 `a8ab945` / 证据 `98351b6`，复用并行 `5a2afab` 的有效实现：中心、偏移和圆锥系数保持精确值到最终投影；只有原 Double 输入的各求和项分别确实为零时才保留原零符号。实际 [52982254076](https://github.com/airanluo-dot/Axiom/actions/runs/52982254076) 为 163 项 XCTest、CLI/MCP 各 14 新例与全部关联旧例通过。新增的零半径 `-0` 已在未改 a8 的 `ff4f4b1` 基线真实复现：3 方法、1 失败。当前选择 `1b4c8bb` 的最小半径分支及三个原样控制；[组合运行 52984693791](https://github.com/airanluo-dot/Axiom/actions/runs/52984693791)现已真实完成：166 项 XCTest、两接口各 14 固定请求与全部关联旧例通过。原失败和最终原件均已保存于 `75738fcf`；该结果仍仅归属组合 `1b4c8bb`，不替代新严格集成的完整验证。
-- Swift 6.2.0 Release 优化器修复选用 `a77a6cb` 实际验证的显式循环和 guard-let，保留并行 d57 的动态空列表/嵌套形状回归及优化 helper 参考参数。实际 [52980438537](https://github.com/airanluo-dot/Axiom/actions/runs/52980438537) 两 Release helper 构建、原 61 项 XCTest、两接口各 64 固定请求全部通过；作业整体仍失败，原因是证据收集器漏识别同一行的 @MainActor 声明。原失败 Results、XML、18 成员 ZIP 和完整日志未改写；收集器修正已由 [52984164885](https://github.com/airanluo-dot/Axiom/actions/runs/52984164885) 实际 Python-only 回读：原 61 身份、18 ZIP 成员和每接口 64 回复核对通过，14 损坏控制全部拒绝；Swift 和 helper 均未重跑。最终证据 `d9e083c` 已保存。
-- 完整注册保留原 71 套参考，新增统一逆矩阵与中心仿射，合计 73 套。原始 XCTest、学生 UI、统计、Finder 和失败用例均保留。独立 native ABI、Release CLI/MCP 及四套优化参考加入完整工作流；每套单独记录，不让其中一套失败阻止无依赖的检查。
-- 保留显式 App-host 启动目标与实际 build settings 核对；设置核对失败仍使整体失败，但可继续采集已确认身份的独立原生诊断。原严格控制和并行新增控制都保留。打包/离线/数学原件在长 UI 步骤前提前上传，最终完整 xcresult 仍上传。
+## Build 73 并行分支整合与解析器修复
 
-### 证据与下一步
+本分支 `codex/cloud-computation-20261231`。输入为解析修复 `c215854b9d8c836cfa8c5af4889bb52398f31cb8`
+及[同仓库 Build 72](https://github.com/airanluo-dot/Axiom/commit/20806baff570f386935f396df2e39245df87bc6e)。
+源码指纹 `ec17f794597e3acbe5696cbf5019fef78244e374ecb3f27fa116b6a796b4973e`。原 PR 1 已由另一个写入者推进。保留其全部提交、独立证据、
+设置检查和分开执行的优化测试。列表守卫和零坐标使用已通过本地 Debug 和 Release
+检查的实现，复矩阵保留四个单元格和特征值、特征向量的原有断言。
+版本配置从 71、72 两个分支递增至 73，目标仍为 **Axiom 0.1.0 Beta 1**。
+按项目所有者的[首次试用规则](ReleaseValidation.md)发布。358 项保留参考，
+不恢复历史分支的逐项验收及实体 Mac 前置要求。
 
-矩阵、几何、组件优化器完整说明分别见 [ComplexMatrixInverseUnification.md](ComplexMatrixInverseUnification.md)、[CenteredAffineRange.md](CenteredAffineRange.md)、[ComponentReleaseOptimizer.md](ComponentReleaseOptimizer.md)。新集成细节、环境和命令见 [Strict-Build72-Integration.md](Strict-Build72-Integration.md)。
+[修复前 Mac 调用栈](https://github.com/airanluo-dot/Axiom/actions/runs/52986739076/job/164059005776)
+显示两个 Debug 助手在 PrattParser.prefix 遇到 ___chkstk_darwin。
+分别完成了求原函数和求导，随后重新解析导数时中止。
+[原始数据与 Linux 修复对照](Evidence/Cloud-ParsingStack71.json)包括首个未回复请求、
+有界线程栈重放、6,736 个语法树及诊断的逐项对照。
+[修复后的 Mac 专项](https://github.com/airanluo-dot/Axiom/actions/runs/52988233315)
+按 c215854 另行核对。新版本仍须使用本次源码进行独立编译验证。
 
-此前实际 a69 原生学生与统计闭环、文件管理原件继续保留；原默认统计 82 个 Canvas 探针、设置流程 164 个探针、8 个设置动作及 CLI/MCP 对实际文件的读回只属于 a69。Build 69 的实际 portable merge `6804f15` 原 1502 项 XCTest、75 项 Swift Testing、71 套参考全部通过，原件另存 `Docs/Evidence/PortableCore-6804f15/`；这也不是本候选的成绩。并行 Build 69/70 Mac 作业仍在按各自源码执行，状态应以实际 run/job 为准。
+## ParsingStack71 on `codex/cloud-rational-native-20261231`, build 71
 
-下一步读取上述当前源码的全部共享及 Apple Silicon 验证，保存实际失败与原件；并行隔离分支继续处理已由源码确认的非实复数 RREF 与变换后椭圆面积缺口，原输入/返回/最终结果须分别真实复现。Finder、实体触控板、VoiceOver、Liquid Glass 体验和全部 358 项最终验收仍未完成。原始 ID/要求及全部最终 pending 保留，不采用 trial/physical 豁免，不发标签、空发行版或安装包。
+Parent `8c0f3145bb37a741d34f03bbc6dff908b4db3605`. The source fingerprint is
+`fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206`. [Results and commands](Evidence/Cloud-ParsingStack71.json)
+and [raw outputs](Evidence/Cloud-ParsingStack71.zip) are from Linux before the push.
 
-## 历史检查点记录
+Both actual Darwin debug helpers stopped at ___chkstk_darwin in PrattParser.prefix during re-evaluation of a returned derivative. The isolated original release helpers passed 20/20 each. On Linux the same first unanswered CLI input failed at 512 KiB in parse alone. Evaluating an already parsed expression succeeded. The parser now stores pending grammar rules on an explicit stack. All 18 replays (three batches, two protocols, three stack sizes) completed, all 15 focused XCTest passed and 6,736 old/new CLI comparisons returned identical syntax trees or errors.
 
-以下段落保留原来的提交、来源和当时结论；其中旧“正在运行”“待验证”等描述只属于各自检查点，当前状态以上节及最新原件为准。
+The diagnostic source 8c0f314 differs from e287452 only in checkers/workflow, with the same product, tests and fixed mathematical cases. A failed adapter no longer hides the other adapter’s evidence. Both before measurements, including the failed debug and passing release configurations, are retained. The post-fix Mac execution must be read separately.
 
-## 当前严格检查点：原生学生与统计闭环已取得实际证据
+## Build 71 首次公开试用候选
 
-从严格分支 `0db7e9fb33459536316d4bfac8832db8e9a983ea` 接续；本次仍是开发保存点，版本配置保持 0.1.0 Beta 1 / Build 68。并行 PR 已到 Build 69，下一次统一可执行验证必须使用新的单调构建号并重新生成版本配置。main、发布标签和 Release 未更改。
+分支 `codex/cloud-computation-20261231`，父提交 `a8553d312a3edd1e4776d3670a4670234d3ea097`，源码指纹
+`132f9b877ee90dbbfd6e4c724f07bd92d8d9b2f4022be3f25d19db764e783799`。本次发行目标 **Axiom 0.1.0 Beta 1**，标签 `v0.1.0-beta.1`。
+保留全部 358 个功能标识，按[试用标准](ReleaseValidation.md)判断。
+[试用与安装说明](ReleaseNotes/v0.1.0-beta.1.md)区分本地签名与 Apple 公证。
 
-### 实际完成及来源
+相对 Build 70 的原始 PR 代码，产品变更只有几何变换对零坐标和零半径的符号处理、
+单一版本来源中的构建号。另加入 6 项直接 Swift 回归测试与 2 个圆锥曲线请求。
+[审核补正的优化版结果](Evidence/Cloud-OptimizedSign70.json)覆盖 38 项 XCTest、
+CLI 和 MCP 各 14/14。主目录的[GMP 源码复核](Evidence/Cloud-GMPRecheck70.json)
+使用原始安装前缀，仅构建及检验，未重新安装。动态库 SHA256 相同。
+177 个上游用例通过，当前 CPU 没有对应专用实现的 t-addaddmul 由上游脚本跳过。
+[上次 Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52980778444/job/164039131648)
+和新的 Build 71 验证分别记录。
 
-- [a69 原生运行 52971447946](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946)已完成。原两条学生 XCTest 都通过，无失败或跳过；工作区指纹 `68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c`、工作区改动为空。原学生曲线、交点、坐标复制、自动保存、多窗口和重开流程继续保留。
-- 默认统计与设置统计都执行完毕。直方图、点图、箱线图的原输入和数学期望未变；默认保存/重开共 82 个原生 Canvas 探针，设置应用/Undo/Redo/重开共 164 个，8 个可见控件动作，CLI/MCP 各自对两套真实保存文件读取全部三图。完整来源、字节、哈希、原日志和五个磁盘快照见 [NativeStatisticalA69Readback.md](NativeStatisticalA69Readback.md)。独立回收核对不冒充重新执行原图像测试。
-- 同一 a69 的原文件管理产物为 31 个独立 XCTest、CLI/MCP 各 36 个文件操作和 14 个列表用例全部通过；两次真实系统 Trash 操作的临时文件均已恢复。见 [NativeFileManagementA69Readback.md](NativeFileManagementA69Readback.md)。旧 798/15dd 失败原件保留。
-- 因上述实际修复证据，NATIVE-011 的辅助功能结构和 AGENT-012 的文件管理自动状态从旧失败更正为 `partial_pass`。这两个条目的原要求及全部 358 项最终 `pending` 不变；没有声称实体 VoiceOver 或 Finder 已验收。
+复验先执行 `python3 script/build_native_math.py --check` 和 `python3 script/verify_swiftmath.py`，
+再执行 `swift test --parallel`、`swift build --product axiom`、`swift build --product axiom-mcp` 和
+`python3 script/run_reference_checks.py`。两套生产优化助手通过 `swift build -c release` 单独构建。
+[PR 1](https://github.com/airanluo-dot/Axiom/pull/1)集成后再次核对 main、标签及历史，
+由 release.yml 构建、检查和发布实际 ARM64 安装包，并通过公开链接重下校验。
+此处准备候选时还未发布。
 
-### 本次选择的验证运行修复
+## Build 70 两套 Linux 验证记录
 
-采用 `53380bb` 的有归属子进程等待器：超时仅中断本 runner 启动的 xcodebuild，允许它完成 xcresult 写出，再按需终止该子进程。即使中断后退出 0，超时标记仍使验证失败。两个串行学生方法各保留 30 分钟上限；完整原生作业上限调为 110 分钟以容纳独立 Finder 场景，没有删除任何断言。启动检查只在无既有 Axiom 进程时创建测试 App，并核对实际 PID 与可执行路径后结束该进程；不再按名称结束所有 Axiom 进程。
+[bd79740](https://github.com/airanluo-dot/Axiom/commit/bd797400dd33ce756c5b2dca201dcac3add3d883) 与
+[PR 1 临时合并提交](https://github.com/airanluo-dot/Axiom/commit/cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8)
+文件树相同，均为 `9f1c30e8b1bee2708ee37fdc9527b1984e77ca4e`，指纹为 `d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656`。
 
-原 Linux 4 项实际子进程控制及相关原件在 `Docs/Evidence/Cloud-UIProcess68.json/.zip`，实际身份是 `993739f` 工作区、指纹 `d826e28be9bce4e0cb0278d1202a42f6a451bf7f72fc50f0bae5f4eb66676d93`。本检查点尚未执行统一 CI，不能把这些局部成绩写成当前严格集成的结果。
+- [本地干净验证](Evidence/Cloud-clean70-Results.json)共 46 条命令，1,525 项 XCTest、
+  75 项 Swift Testing、73 套参考验证通过，无跳过。已核对[原始记录](Evidence/Cloud-clean70-Validation.zip)
+  中所有脚本的结果及日志摘要。本机为 Linux x86_64，Swift 6.2。
+- [本地优化版](Evidence/Cloud-Optimized70.json)在单独的新构建目录生成两个 Release 助手，
+  18 份[原始结果](Evidence/Cloud-Optimized70.zip)含两种学生文档交叉读回和额外复矩阵抽测。
+- [GitHub Linux](https://github.com/airanluo-dot/Axiom/actions/runs/52980778444/job/164039132217)
+  同样通过 1,525 + 75 项测试和 73 套脚本。通过[原始归档](Evidence/Cloud-Portable-cde98ec.zip)
+  复核每份 XML 身份和 73 个日志摘要，确认另外构建的 Release 助手二进制与 Debug 不同。
+  两接口的 95 个精度、16 个线性代数、32 个条件列表和 19 个变长集合样例均通过。
+- [首次版本历史检查](Evidence/Cloud-Preflight70.json)当时没有既有公开发布或同名标签。
+  这次检查未核验安装包。[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52980778444/job/164039131648)
+  及之后的正式预发行分别记录。
 
-### 仍待完成
+原始 Build 70 的取样范围为合入 0f91bca 前的代码。随后[直接几何 API 的负零补正](Evidence/Cloud-SignedGeometry70.json)
+在同仓库独立工作区验证并合入当前开发分支。原生依赖在独立目录首次检查时，
+由于安装前缀不同触发了 GMP 配置。已在安装前停止，主目录 333 个已安装文件与校验回执一致，
+独立目录使用了单独的已验证头文件和链接库副本。此前的界面、签名和原生测试仍绑定原源码。
 
-严格集成分支保留独立 Finder 目标和原学生文件身份验证，但尚无 Finder 原生执行结果。a69 环境是 Apple Silicon VirtualMac2,1 / macOS 27.0.1 / Xcode 27.1；实体 Mac、触控板、VoiceOver 和全部目标最终验收仍待完成。
+## SignedGeometry70 on `codex/cloud-affine-sign-20261231`, build 70
 
-并行 `91436f0` 的矩阵统一入口及原 32 例、42 ABI、Gaussian 行列式等证据单独保存；最新来源核验见 [InverseResidual68Readback.md](InverseResidual68Readback.md)。当前正在独立验证裸 MathEngine、85 阶、1024 置换及精确长比例的组合边界，尚未把该数学候选叠加到本检查点。另有待实际复现的圆心变换中间范围问题；`07d169a` 已保留 Swift 6.2 Release 优化器在 ComponentPlanner 嵌套 Optional.map 上的真实崩溃，等价源码修复和优化构建在独立分支接续。下一统一候选合入真实通过的修复，更新唯一 Version.json 并运行完整 Linux/Mac 验证。
+Parent `bd797400dd33ce756c5b2dca201dcac3add3d883`. The source fingerprint is
+`39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1`. [Results and commands](Evidence/Cloud-SignedGeometry70.json)
+and [raw outputs](Evidence/Cloud-SignedGeometry70.zip) are from Linux before the push.
 
-未修改原始覆盖基线，未采用并行 trial 发布豁免；`release_gate.py` 仍要求全部原始目标与实际验收。未发布安装包、标签或 Release。
+Both added conic range cases pass on bd79740. The supplementary direct API XCTest lost a negative center zero in the exact-rational conversion. Reproduced the failure against the compiled original geometry objects. Preserved signed-zero addition only for true zero products and a zero translation. The exact projection still governs nonzero terms, underflow and cancellation. A zero radius also retains its sign. All 166 original and additional selected XCTest methods passed, including the three added regressions from 102125e and three extra zero and cancellation controls. Both CLI and MCP pass all 14 centered cases.
 
-## 历史检查点记录
+The independent focused run is Linux only. The earlier Build 70 Mac validation uses the source prior to the zero-sign change. The supplementary direct test uses the unchanged XCTest methods and product object files. The CLI and MCP fixtures independently confirmed both conics, without running a native UI.
 
-以下各节保留当时的源码、运行和观察；其中“正在运行”“尚待验证”等描述只对应各节当时的检查点，当前状态以上节与最新原件为准。
+## Build 70 试用候选
 
-## 独立 Finder 验证与原件复核已保存（尚未原生执行）
+分支 `codex/cloud-computation-20261231`，父提交 `4885f31586951635b90b37b3c8de38204666c9c4`，源码指纹
+`d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656`。目标 **Axiom 0.1.0 Beta 1**，标签 `v0.1.0-beta.1`。
+[发布规则](ReleaseValidation.md)以首次公开试用为准，358 项与实体 Mac 体验保留参考。
+安装包、来源、实际签名状态、公开下载和摘要需要分别核对。
 
-此检查点从严格 `3c00c605519bc8ced99619e7f9b34dcfe47fc4b3` 接续，保留其统计字段修复、完整目标及发布门禁。合入 `d75e759a4be6e0b18ede72d363a6a3ebfd0e38e7` 的独立 Finder 目标和 `a522eb20ae3c8c9dbdbe37ed04a0de48a25c0357` 的原件核验。版本仍为 0.1.0 Beta 1 / Build 68；没有改动生成版本配置或发布任何安装包。
+Build 69 之后修复 Linux Swift 6.2 编译变长列表归约时的优化器中止，
+把精确的仿射偏移保留至坐标与半径的最终投影。新增复矩阵一致性和几何范围的接口回归，
+在 Linux 常规验证中实际编译 Release 版助手并复算。
+[优化构建](Evidence/Cloud-OptimizedComponents69.json)、
+[复矩阵](Evidence/Cloud-UnifiedInverseControls69.json)、
+[圆与文档坐标](Evidence/Cloud-AffineFinal69.json)和
+[原生界面](Evidence/Cloud-Native-a69bcfd.json)均保留各自的版本与运行记录。
 
-Finder 只使用原学生 UI 真正保存、同源码同二进制并已由 CLI/MCP 读回的文件。独立真实 New 窗口、原文件块 ID、文件字节及 inode 共同限定场景；保存/重开的窗口不会与其他恢复文档混用。每次候选文件单击后由 Finder 真实 Cmd-C 提供 URI，再核对路径和文件身份，核对通过才截图或双击。没有向文档或剪贴板写入预期答案，也没有重置默认关联。原学生两方法、全部数学期望与旧失败保留。
+新源码执行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`、
+`python3 script/test_native_math.py`、`python3 script/test_complex_matrix_inverse_native.py`、
+`python3 script/test_polynomial_factor_candidate.py --installed`、`swift test --parallel`，
+再编译两个助手并执行 `python3 script/run_reference_checks.py`。
+优化构建另用 `swift build -c release --product axiom` 和
+`swift build -c release --product axiom-mcp`，通过 `--binary-dir .build/release` 指定实际助手。
+在[原 PR](https://github.com/airanluo-dot/Axiom/pull/1)核对最新合并树和作业。
+Mac 工作流在学生与 Finder 场景开始前另存应用、DMG、ZIP、离线校验及识别的原始报告。
 
-[3a32d82 的 Linux 运行](https://github.com/airanluo-dot/Axiom/actions/runs/52975186707)实际通过配置、37 项证据控制（保留原 35 项，新增两项点击/路径绑定控制）和 16 项原 scope/status gate；真正 release gate 继续被完整验收要求阻止。先前 `017cbf` 配置失败、`37b49bc` 的 35 项通过均保留。此运行没有执行 Xcode 或 Finder；不能将 FILES-005 改为原生通过。原件在 `Docs/Evidence/FinderControls-3a32d82/`，操作与接续命令见 [FinderWorkflow.md](FinderWorkflow.md)。
+## AffineFinal69 on `codex/cloud-computation-20261231`, build 69
 
-完整 verify 已接入 Finder 配置/控制与独立 Mac 场景：在原学生步骤后执行，不以整个统计场景 success 作为前置条件，而由原学生方法、真实附件和输入来源核验决定是否运行。保留 Finder 原 JSON、日志、截图、AX、附件、xctestrun 及完整 xcresult。当前没有为此检查点启动重复的整套 Mac。
+Parent `7b954eb5bd23566e0e222d838238f29d1815e595`. The source fingerprint is
+`da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd`. [Results and commands](Evidence/Cloud-AffineFinal69.json)
+and [raw outputs](Evidence/Cloud-AffineFinal69.zip) are from Linux before the push.
 
-三个独立原件说明已入库：[15dd 统计失败及 dfcf 官方 Linux 原件](NativeStatistical15ddReadback.md)、[统计名称候选](StatisticalNames68Readback.md)、[Gaussian 行列式前后原件](GaussianDeterminant68Readback.md)。记录只归属各自真实提交/工作区指纹；后两份局部结果不是严格分支的新执行。行列式原 27 例前后未变，两处新增测试的错误手算/位数界限修正及原失败都明确保留。
+A centered similarity can have an unrepresentable translation and still yield finite coordinates. Stored documents and shared construction operations now preserve the offset until the final projection. Circle radii use one projection of the complete scaled length. The 12 fixed CLI and MCP cases improved from 7/12 to 12/12 per helper. Nine failures in 156 selected methods were reproduced before the change. All original methods and four additional endpoint, rotation, norm and true-underflow checks now pass.
 
-矩阵求逆的 `9306d64` 已有实际 focused success；并行 `3de04eb` 另含 Gaussian 求逆入口、单项/置换矩阵和不同范围。两者仍在各自分支保存，正在统一公开入口、精确源、容差残差和资源范围，尚未在本检查点叠加。下一完整候选必须保留两方已验证能力及原失败，执行新源码的全部共享与 Mac 验证。a69 学生 Mac 运行 [52971447946](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946)的最终结果另行核对，不能沿用旧截图宣布通过。
+Retained 152 planar, 14 conic transform, 29 conic precision, 21 exact geometry, 24 arc, 20 measurement, 17 constraint and 22 linear projection cases per helper. See [the exact projection scope](CenteredAffineRange.md). This changes neither the stored document schema nor the distinctions between the shared and direct zero-scale operations.
 
-原始 358 项 ID、要求、automatedVerification 和最终 pending 状态保持。本检查点没有并入 main、没有创建标签/Release，完整集成和实体 Mac 验收仍未完成。
+## 已合并的专项验证结果
 
-## 统计字段修复接续（Build 68，完整验收仍未通过）
+[复核统计工作流](NativeStatisticalA69Readback.md)、[原生文件读回](NativeFileManagementA69Readback.md)
+与[复矩阵残差验证](InverseResidual68Readback.md)的原始证据已与当前记录合并。
+[Build 69 的 Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52976879480/job/164026211020)
+未分配到托管运行器，GitHub 自动取消。该作业没有执行任何测试，不继承其他构建的原生结果。
+[Linux 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52976879480/job/164026211498)
+验证的是合并树 6804f15。后续优化编译修复见 d57ab1b。
 
-从 `0b2982df582207385ac7de4a5a5e7892cd1fbda2` 继续，选择并行 `a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3` 的原生统计字段修复与对应验证器，不采用并行分支的 trial 发布豁免。原始 358 项身份、要求、最终 pending 状态、严格发布门禁和全部旧失败保留。
+## UnifiedInverseControls69 on `codex/cloud-computation-20261231`, build 69
 
-[15dd39b 原始 Mac 运行](https://github.com/airanluo-dot/Axiom/actions/runs/52966194388)实际执行两个学生 UI 方法：原学生流程通过，统计流程在 `input-1` 失败。原公式已完整输入；原 AX 中 `binCount` 的 value 是 `5`、没有 label、节点为 Disabled，而测试曾把结果当作 label 查询。没有将其解释为数学分组错误。原统计设置和保存重开未到达。原件与源码身份保存在 `Docs/Evidence/Cloud-Native-15dd39b.json/.zip`；该 5,584,837 字节 ZIP 是经逐成员核对的归档子集，不冒充官方 16,567,341 字节整包。
+Parent `718e398e5e481bf38c82c9fb43d50fdd4fc671d8`. The source fingerprint is
+`446c349507db215185f6439f5a851e41fbf2de33b8e6c0fd544d417e77fcff07`. [Results and commands](Evidence/Cloud-UnifiedInverseControls69.json)
+and [raw outputs](Evidence/Cloud-UnifiedInverseControls69.zip) are from Linux before the push.
+
+The added regressions required no changes in product code. The original dced807 run recorded seven XCTest failures out of 39 and 6/7 passes per helper. On the combined source 47/47 selected tests passed, including orders 85 and 1024, both public engine entry points and the 5001-digit ratio. Both debug and optimized binaries pass all seven new CLI and MCP cases. The original 32 inverse and 27 determinant comparisons also pass.
 
-修复使用可选取、不可编辑的原生 `NSTextField`，把数量名称作为 label、实际格式化数值作为 value，正确发布更新。UI 与离线证据检查同时要求 identifier、名称、数值、enabled 和 hittable，拒绝名称/值交换、缺失、错误数值及禁用字段。原 histogram/dotplot/boxplot 源式、预期数学值、画布探针、保存重开和 CLI/MCP 读回均未改变。
+The seven protocol cases are registered in both shared verification lanes. Optimized helper results use the binary hashes built for the identical product source at d57ab1b. See [source-specific details](ComplexMatrixInverseUnification.md).
 
-该修复的局部 Linux 原报告与原件为 `Docs/Evidence/Cloud-StatisticNames68.json/.zip`，指纹 `68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c`。其原始记录与当前严格集成结果分开；[a69bcfdc 学生 Mac 运行 52971447946](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946)正在执行，尚无通过结论。没有另起同一学生 Mac。
+## UnifiedInverse69 on `codex/cloud-computation-20261231`, build 69
 
-[旧完整运行 52969460666](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666)现已结束，整体失败：实际 Linux checkout `dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c` 的原 XML 为 1478 个唯一 XCTest、75 个唯一 Swift Testing，均无 failure/error/skipped，69 个唯一参考脚本 exit 0；native 作业在执行步骤前 cancelled。官方 Linux ZIP 3,759,473 字节及 SHA256 `1cdc6dd5cb39e0a0b1325033b65c500bb9c999fc6ef46cd2840ff7f59003a1ae` 与仓库存档相符。旧政策下的元数据检查通过不等于当前严格发布门禁通过。
+Parent `9b4a3b722a0cc322fbddb61fa5983e853b365bd3`. The source fingerprint is
+`f021c840416d33c0c94822924f68c04a3a9ad19f9d0e85387eb0dac598df3c52`. [Results and commands](Evidence/Cloud-UnifiedInverse69.json)
+and [raw outputs](Evidence/Cloud-UnifiedInverse69.zip) are from Linux before the push.
 
-下一步：保留该次实际统计结果；合入独立 Finder 菜单/真实选中 URL/双击重开验收和成熟 FLINT 复数矩阵逆修复的实际前后证据，再核对 main、PR #1 和所有并行头，统一执行新源码完整验证。当前严格集成、实体 Mac、VoiceOver 及全部功能最终验收仍待完成；未创建发布标签或 Release。
+The added regressions required no changes in product code. The original dced807 run recorded seven XCTest failures out of 39 and 6/7 passes per helper. On the combined source 44/44 selected tests passed, including orders 85 and 1024, both public engine entry points and the 5001-digit ratio. Both debug and optimized binaries pass all seven new CLI and MCP cases. The original 32 inverse and 27 determinant comparisons also pass.
 
-## Build 68 严格合并检查点（尚无本检查点完整成绩）
+The seven protocol cases are registered in both shared verification lanes. Optimized helper results use the binary hashes built for the identical product source at d57ab1b. See [source-specific details](ComplexMatrixInverseUnification.md).
 
-已选择并保存 `a59a85d` 部分分式源码及前后原件、`cac0978` 测试 Trash 恢复修复及 17 项实际控制、`c9a4c96` 真 App-host 三方法/32 次 AX 遍历的原生通过原件。原失败全部保留，358 项仍待最终验收。详细来源、源码边界、完整命令与待办见 [Strict-Build68-Integration.md](Strict-Build68-Integration.md)。
+## Finder 验证整合
 
-并行 PR #1 已从旧头变为 `861d4dd51c7971f2a048a3c1a595f844d291171a`，Build 68，触发 [52969460666](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666)。此次通过合并父提交保留其历史，并选择全部有效产品变化；不采用其跳过逐项及 physical 验收的发布政策、相关放宽测试或公开试用说明。main 仍为 `1d0745a`。
+合入同仓库 0db7e9f 的证据和测试配置。保留一份实际运行命令，独立归档 Finder 的
+测试配置、日志、AX 文字与附件。原生学生工作流失败时仍检查是否存在符合来源要求的文档，
+没有合格文档就记录未执行。FILES-005 要求保持原样。应用源码与 d57ab1b 相同。
 
-本严格分支只修改唯一 Version.json 为 Build 68，生成配置由后续实际 `python3 script/version.py` 产生。完整 workflow 已接入69套参考、独立真实 App-host、17项清理控制及三个原件日志 profile。完整 SwiftPM/Mac 和原有学生/统计断言没有删减。
+## OptimizedComponents69 on `codex/cloud-computation-20261231`, build 69
 
-旧 861 的 native 作业没有并发取消设置，更新 PR 并不能保证取消它。当前先保存严格分支，继续读取该实际运行；没有另外重跑整套 Mac，也没有把其结果归给本检查点。后续合入真实 Finder 验证及具体新修复后，再统一更新 PR 并执行新源码完整验证。未合并 main，未发标签或 Release。
+Parent `07d169a8f49057e110d89b4586ef40f71326b92d`. The source fingerprint is
+`fb1ebf20047eadae362564d977ba35a89fc79abd2f02d8205c4062809fdfb69e`. [Results and commands](Evidence/Cloud-OptimizedComponents69.json)
+and [raw outputs](Evidence/Cloud-OptimizedComponents69.zip) are from Linux before the push.
 
-## 严格接续检查点：保留实际失败，整合可复核修复
+Linux Swift 6.2 aborted during CopyPropagation on the nested allSatisfy and optional map in the variable collection reducer. A direct pattern match rejects the same non-scalar and nested inputs. Unchanged production compiler flags now build both helpers. Passed 61 focused XCTest. Independently checked both debug and release helpers on the original 32 lazy-control cases, 7 conditional, 6 nested and 19 collection shape cases, 95 precision, 16 linear algebra, 97 matrix, 94 complex hyperbolic, 36 arithmetic, 27 determinant and 32 inverse cases per interface. Both student file exchange directions and all 108 extra matrix requests passed in each configuration.
 
-本检查点以同仓库独立分支 `codex/full-scope-continuation-20261231` 的 `a50ff4eb43bde1a8863a969299beaee299ea9113` 为基础。它是尚待统一验证的集成保存点，仍为 0.1.0 Beta 1、Build 67；没有修改版本号、发布标签或安装包发布状态。原始 358 项 ID、要求与最终验收状态不变，全部仍待最终验收。严格的 AGENTS、产品要求、Acceptance、release gate、coverage gate 和发布工作流没有采用并行分支的 Beta 豁免。
+Both precision and linear-algebra references can now verify a specified binary directory and retain separate receipts. CI also builds optimized Linux helpers. The [preceding GitHub Linux result](Evidence/Cloud-Portable-6804f15.json) and [original artifact](Evidence/Cloud-Portable-6804f15.zip) belong to 6804f15, before this change. The Mac workflow and installer publication are separate.
 
-### 当前代码与已发生的验证
+## Build 69 干净构建与优化编译差异
 
-- 精确四次因子的零实根证明已有独立 before/after：`24ad5d4` 的 51 项 XCTest 中 4 项失败，固定 22 例在 CLI/MCP 各通过 5 例；`08124f3` 的同组 51 项及每接口 22 例全部通过，旧 17/39/27 例与 28 个 C ABI 检查保留并通过。[实际 after](https://github.com/airanluo-dot/Axiom/actions/runs/52964121499)。本集成选择 `4667083` 的显式因子证明与补充回归，保留 `1947e0d` 原件；该组合本身须重新执行统一验证，不能直接继承 08124 的通过结论。
-- 合入实际协同文件操作路径修复：I/O 仍用 NSFileCoordinator 提供的 URL，仅在同父目录等价且文件名完全一致时保留调用者的回执拼写；缺失父目录保持稳定错误；仅真实沙盒应用发送对应扩展请求，移动后的真实 presenter 通知保留。原固定 36 例不改。Linux 局部结果与原 Mac 29/36 失败分开保存，Darwin 新实现尚待验证。
-- 选择 `15dd39b` 的候选输入修复：每次按键仍立即提交文档；可取消的计算与绘图等待 110 ms 输入暂停。新增原生逐字符编辑检查；长公式界面用实际键盘事件逐段输入，并对每个可见前缀逐字断言。原公式、最终比较、保存重开与 CLI/MCP 读回要求不变。这不是已证实的 Mac 修复。
-- 合入离线可编辑图像示例入口、原始采样诊断折叠显示和非音乐双声道坐标提示。示例从真实内置文档读取，保存路径、文档身份、撤销与中途编辑保护保持明确。其局部 Linux 报告按各自指纹保存，原生显示和听觉体验仍待验证。
-- 原生测试原件日志导出新增 mathematical 与 student-ui 两种明确输入集合。导出完整原字节、长度、SHA256 和源身份；缺失或格式错误明确保留，不重写输入文件，不转换失败结论。新 Python 导出器尚未实际执行；下次完整运行会提供该执行证据。
+[91436f0](https://github.com/airanluo-dot/Axiom/commit/91436f020721b4501ebf97203dd367407fec47cb) 和
+[PR 1](https://github.com/airanluo-dot/Axiom/pull/1) 临时合并提交
+`6804f15a51350796324e3038c6eebcad0b6dd9a5` 的树一致，均为 `5e18fbc4cf0e39e4b509055237f410f30b331112`。
+Linux x86_64、Swift 6.2 从空的 .build 和 artifacts 目录执行
+[44 条命令](Evidence/Cloud-clean69-Results.json)，全部成功。1,502 项 XCTest 和
+75 项 Swift Testing 零失败、零跳过，71 套参考验证和各日志摘要通过。
+[验证归档](Evidence/Cloud-clean69-Validation.zip)中的首尾源码指纹、提交、工作区状态一致。
+另在两个真实助手各执行 [108 个复矩阵请求](Evidence/Cloud-MatrixSampling69/Results.json)，
+用排列展开、克拉默法则和秩一矩阵恒等式复核 27,868 个分量和 12 个奇异用例。
+用 `python3 Docs/Evidence/Cloud-MatrixSampling69/MatrixSampling69.py .build/debug <新目录>` 复验。
 
-### 已确认的 Mac 阻塞
+另做 `swift build -c release --product axiom` 时，Linux Swift 6.2 在
+`ComponentPlanner.swift:1219` 执行 CopyPropagation 时中止并报告借用值生命周期错误。
+[原始 signal 6 日志](Evidence/Cloud-MatrixSampling69/Swift62-Release-before.log)
+与[GitHub 双平台作业](https://github.com/airanluo-dot/Axiom/actions/runs/52976879480)
+分开记录。需保留变化长度标量列表的原始求值及嵌套集合的显式拒绝。
 
-[798d558 原生运行 52961519887](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887) 真实完成但失败。28 项文件协调/listing 原生方法通过；固定文件操作在两个接口均为 29/36。首个学生流程通过，并通过真实 Cmd-C 复制坐标 `(1, 2)`，测试没有写入预期剪贴板内容。第二个统计流程在第一个 histogram 的键盘事件合成超时，原截图显示输入停在 `histogram([-7,-7,-7,-6,-6,-5]`，尚未输入 `,1/2)`。不能把这个结果写成统计保存或设置流程通过。
+## a69bcfd 原生学生和统计工作流
 
-这次原生 point 探针的两处 signal 5 有确定原日志：AppKit 返回的 NSArray 包含 forwarding proxy，Swift 强制元素转换触发失败。已保留原始 XML、AX 观察、事件日志、stat99 截图与 accessibility 文本：
-[DarwinFileOperations-798d558.md](DarwinFileOperations-798d558.md)。保存的 11,020,949 字节 ZIP 是原 artifact 的归档子集，不冒充原 16,630,428 字节 artifact；逐成员身份及来源另记。
+[实际 Mac 运行](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)
+在 macOS 27.0.1、Apple Silicon、Xcode 27.1 虚拟机上两项均通过，0 跳过。
+[复核记录](Evidence/Cloud-Native-a69bcfd.json)与[原始附件子集](Evidence/Cloud-Native-a69bcfd.zip)
+保留 55 个学生流程、59 个统计流程文件的来源及校验。曲线交点为 (−2, 0)、(4, 6)，
+57 个曲线画面检查通过。拖动、键盘、复制、撤销、重做、自动保存与独立窗口均已执行。
+统计读数「分组数」与数值 5 分开发布且可操作。三个统计图及设置复核了 6 × 41 个画面检查。
+另存后原始文档保持不变。两套打包助手只读核对，结果一致。
+原始画面可查看[空白工作区](Evidence/Cloud-UI-a69bcfd-00-empty-workspace.png)、
+[重开曲线](Evidence/Cloud-UI-a69bcfd-05-reopened-curves-and-intersections.png)和
+[统计设置](Evidence/Cloud-UI-a69bcfd-settings15-reopened-1.png)。
+上述画面来自 Build 68，不代表另一版本或实体 Mac 的测试。
 
-随后真正的 App-host `be268ee` [运行 52966177405](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405) 已排除两个构建元数据阻塞：build-for-testing、真实 build settings、实际 ARM64 app/test 及签名检查通过；三个原方法实际执行，复制方法通过，两项 AX 方法失败，共 96 个断言。42 份原 probe 绑定真实 Axiom.app、同一实际 PID，App running/active、window key/visible，但 AX readouts 仍空。原日志与 Results 保存于 `Docs/Evidence/NativeComponentHost-*-be268ee.*`。不能将问题归因为“只缺 App 宿主”；没有删除 SwiftPM 方法、放宽断言或跳过 Mac。
+## Build 69 集成与试用判断
 
-### 完整结果、后续合并和复现
+当前分支 `codex/cloud-computation-20261231`，源码父提交 `1e869a671028bfeed2bd28a51a09498de6a112dc`，
+待测源码指纹 `dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79`。唯一发行目标为 **Axiom 0.1.0 Beta 1**。
+首次试用按[当前发布标准](ReleaseValidation.md)评估，原始 358 项保留作参考。
+无需等逐条签署或实体 Mac 验收。发布不会自动修改任何一项验收状态。
 
-原 Build 67 完整运行 `167527a` 的 Linux 与 Mac 原件已完整补记，见 [Verification-Build67-167527a.md](Verification-Build67-167527a.md) 和 [Mac 原件核对](Verification-Build67-167527a-Mac.md)。Linux 1371 项 XCTest、75 项 Swift Testing 与当时的 64 套接口参考通过；Mac 1410 项 XCTest 含 8 个 failure 元素、135 项 Swift Testing 通过。原 Mac 110 个断言失败与 8 个失败方法不能混用。这些成绩只对应原提交。
+从 [Build 68](https://github.com/airanluo-dot/Axiom/commit/861d4dd51c7971f2a048a3c1a595f844d291171a)
+继续，整合复矩阵行列式、求逆与舍入残差、具名统计读数，保留全部原始失败样例。
+新加入的 Finder 场景只使用界面真实保存并重开过的文档。两项串行 UI 测试共用的
+Xcode 测试命令按方法数分配时间，超时仍会记录失败。此前
+[Linux 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574937)
+通过，对应的 [Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574598)
+因未分配到运行器而取消，没有测试结果。
+较早的[原生组件结果](Evidence/Cloud-Early-a69bcfd.json)单独归档。
+在此版本上重新核对原生构建、输入与绘图、编辑保存、移动和重开文档、两套助手、识别、
+网络隔离、图标、DMG 与 ZIP。没有现场记录的体验仍待验证。
 
-已纳入严格独立候选 `d34a1a8` 的公开 AX getter/hit-test/实际 AX parent 入口：原三个方法与所有断言保持，字段仅提供屏幕几何，观察节点必须由公开 AX API 返回。现有 `ab1f004` 的同探针 Mac 任务排队中，没有另跑重复 Mac。该候选和本集成尚无新原生通过结果。
+干净工作区执行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`、
+`python3 script/test_native_math.py`、`python3 script/test_complex_matrix_inverse_native.py` 和 `python3 script/test_polynomial_factor_candidate.py --installed`。
+核对 `python3 script/check_repository.py`、`python3 script/test_coverage_gate.py`、
+`python3 script/test_release_history.py` 与 `python3 -O script/test_distribution.py`。
+执行 `swift test --parallel`，再编译 `swift build --product axiom` 和
+`swift build --product axiom-mcp` 后运行 `python3 script/run_reference_checks.py`。
+按主仓库原有 [PR 1](https://github.com/airanluo-dot/Axiom/pull/1) 验证准确的合并树。
+安装包校验、同渠道历史与公开下载流程详见 [ReleaseValidation.md](ReleaseValidation.md)。
 
-待整合工作：有理部分分式固定 before/after；公开 AX getter/hit-test 的真实宿主后续结果；失败 Trash 回执的已知测试文件恢复登记。并行源 `46c54e9` 的有效产品代码已逐文件选择，后续源码尚未自动视为已合入。
+## a69bcfd 原生组件专项
 
-下一次统一验证先更新唯一 Version.json 并实际运行 `python3 script/version.py`，再执行 `build_native_math.py --check`、`verify_swiftmath.py`、完整 Swift 测试及全部真实 CLI/MCP 参考。Mac 构建、手写/图像离线识别、移动后 bundle、真实 App-host、两条学生流程、统计设置与导出分别运行并保留失败。物理 Apple Silicon Mac 体验、完整 358 项逐项验收和 `release_gate.py` 仍是发布前置条件。
+[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)
+的[独立组件记录](Evidence/Cloud-Early-a69bcfd.json)与[原始归档](Evidence/Cloud-Early-a69bcfd.zip)
+已按 GitHub 摘要和各文件字节校验。31 项文件与目录、6 项声音追踪、
+3 项原生坐标读数 XCTest 和 8 项输入、统计字段与外观 Swift Testing 通过。
+32 次辅助功能树查询各找到一个或两个读数，修复前为 0 次。
+CLI、MCP 各通过 36 项文件操作和 14 项列表检查。临时移入废纸篓的两个样本均已恢复。
+这些结果限定在 Build 68 的 a69bcfd 与其独立测试进程，应用内的端到端工作流另行记录。
 
-本检查点推送前仅完成源码/原件整合核对；没有本地执行器，没有将静态检查冒充运行成绩。完整 Linux/Mac CI 结果将在其实际源提交上另记。没有新 Release、没有发布标签、没有后台未运行任务的声明。
+## UIProcess68 on `codex/cloud-computation-20261231`, build 68
 
-## 严格完整接续：合并并行有效代码，保留原始失败
+Parent `993739f1e8f21866604f021d60e7e06e34254f3f`. The source fingerprint is
+`d826e28be9bce4e0cb0278d1202a42f6a451bf7f72fc50f0bae5f4eb66676d93`. [Results and commands](Evidence/Cloud-UIProcess68.json)
+and [raw outputs](Evidence/Cloud-UIProcess68.zip) are from Linux before the push.
 
-本集成以 `b651889655d0ca8c34f992bbf9abd34218410c48` 为父提交，位于同仓库独立分支 `codex/full-scope-continuation-20261231`。选择性纳入并行源码 `8342ae7196e85473b8ede6614d98e3c2328395ce` 中有实际用途的修改：真实 App 宿主测试目标、统计界面证据路径控制、原创原生图标及安装后图标核对、Build 67 原始运行记录。没有纳入 `2ef05a8c94181fc124da6bea6a1576fa123762a3` 的发布放宽。
+The original curves and statistics XCTest methods share one serial xcodebuild process. The combined timeout now provides 30 minutes per method. Only the owned xcodebuild child may receive an interrupt on timeout, with up to 45 seconds to finalize its xcresult before forcible cleanup. The original exit status and timeout flag are retained and a timed-out step always fails, including a zero exit during cleanup. Both UI drivers share the wait logic.
 
-- 原始 358 项 ID、要求与最终验收状态保留。全部仍待最终验收；`script/release_gate.py`、`script/test_coverage_gate.py`、发布工作流、AGENTS 和产品要求沿用严格分支原件。
-- 三项点坐标组件方法直接由真实 `AxiomMac` 宿主运行，与 SwiftPM 同一测试文件。当前独立候选为 `1da3cf909747611912a78050d5c009908da65801`，[实际运行 52961802044](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044)；此处不提前填写 Mac 通过。
-- [统计界面运行 52961519887](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887) 使用 `798d558a7d150c069d8f28fb519886bc4e921160`。保留此前 `5be65bb` 的新空白窗口失败；首条学生流程成功不代替第二条统计流程。
-- 图标采用现有并行分支的原生 Icon Composer 资源；SwiftPM 只排除 App 专用图标资源。安装核验增加对实际编译图标和系统读取预览的检查，未降低签名、公证、原生或人工验收要求。实际 Mac 编译、Dock 外观和安装后图标检查仍须运行。
-- Linux Build 67 原始 XML 与 64 项接口参考已在 `Docs/Verification-Build67-167527a.md` 保留；仅对应 `167527a95b0ff98939e7d5c4b440c1e97d31e1d1`，不能作为本集成的测试结果。Mac 新增归档和 JSON 同样保留来源、失败与未验证边界。
+Four actual subprocess tests covered normal nonzero exit, a zero exit with flushed data after interruption, ignored interruption and ordinary command cleanup. The two configuration checks, 37 Finder controls, 12 student checks, 19 statistics checks, 16 attachment controls and prior artifact replay passed. The current a69bcfd Mac run still uses its original timeout. No result is inferred for Xcode finalization on macOS.
 
-本次没有本地执行器，未把静态阅读写成实际测试。下一次统一验证必须先生成当前版本字段、检查原生依赖，再执行完整 Linux/Mac 验证及新增 App 宿主和统计设置流程。所有旧失败继续保留；没有新标签、Release 或公开安装包。
+## FinderIntegration68 on `codex/cloud-computation-20261231`, build 68
 
-## 当前接续约束核对（北京时间 2026-12-31）
+Parent `f35cf32d00bcf1e2cf4cd289961893e1dac8a50b`. The source fingerprint is
+`7857a2284ebad16846204f69365935b72651723f79d360b5b86a055281ea6cfd`. [Results and commands](Evidence/Cloud-FinderIntegration68.json)
+and [raw outputs](Evidence/Cloud-FinderIntegration68.zip) are from Linux before the push.
 
-后续并行提交 `2ef05a8` 已实际加入 Beta 1 发布豁免并修改 AGENTS/release gate；本会话未收到该放宽授权，当前接续保留 `db1851c` 产品源码及完整门禁，不合入该政策提交。外部分支保持不动。
+The independent Finder target now runs after the original native student UI checks. It binds Finder selections to the actual saved file and uses a real double-click. The product, original student target and original assertions are unchanged. Release-app launch verification only stops the newly identified bundle process. Both shared verification configurations passed actionlint. On Linux the three target configurations, Swift syntax, 37 Finder envelope controls, seven test-host controls and twelve original student transport checks passed.
 
-本次用户仍要求完整交付 0.1.0 Beta 1：原 358 项要求、真实原生验证、实机验收及 release_gate 必须全部通过。并行提交 `829ca2c` 中关于免除逐项及实机验收的文字不构成本会话的用户授权；此处按当前明确指令补正该说明，保留其有效的目录列表修复及全部原始证据。详见 [ContinuationAuthority-2026-12-31.md](ContinuationAuthority-2026-12-31.md)。
+FILES-005 remains untested on Mac at this point. Source checks do not identify a visible Finder selection. Only an original UI-saved, reopened and read-back document can be used. See [Finder workflow](FinderWorkflow.md) and the independent Finder artifacts in the integrated PR.
 
-当前 main 仍为 `1d0745ae`；PR 1 的 Build 67 源码头为 `7eb6bee`，实际 CI checkout 为 `167527a`，两者 tree 相同。完整 CI `52951897364` 的 Linux 成功，Mac 仅数学/文档测试步骤失败；8 个失败方法的 110 条原始断言来自点组件（2 方法 / 99 条）和文档列表（6 方法 / 11 条）。实际学生 UI runner 通过属于同一旧源码的独立结果，不能覆盖该失败，也不能覆盖随后新增的统计设置、复制或三维导出检查。
+[3c00c60](https://github.com/airanluo-dot/Axiom/commit/3c00c605519bc8ced99619e7f9b34dcfe47fc4b3)
+回收了当前分支的统计字段修复。与其第一父提交比较，除接续和覆盖记录外，
+全部 16 个变动文件在本分支均已逐字节一致。合并保留按源码区分的历史证据、
+现行 Beta 1 试用规则、已验证的原生测试宿主和全部原始需求。后续以提交对应的
+Mac 运行结果为准。
 
-点组件诊断 `99153d6` 在独立 Mac 运行 `52958617733` 中，两种启动方式各 2 方法失败；原件保存于 `1d6c4b55`。后续真实应用宿主候选保留原断言；尚未验证，不记为修复。当前仍没有发布标签或发行版。
+## InverseResidual68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `3de04eb9b17ba9759d8042be435d6e48b6cb3c4c`. The source fingerprint is
+`562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7`. [Results and commands](Evidence/Cloud-InverseResidual68.json)
+and [raw outputs](Evidence/Cloud-InverseResidual68.zip) are from Linux before the push.
+
+Both new boundary tests from 9306d64 failed on 3de04eb. A row containing a 5001-digit ratio exceeded the cleared coefficient budget and the solver ignored an unattainable 1e-20 residual. Both now pass. Normal projection is certified from the rounding bound. A bounded second FLINT route handles long ratios and inconclusive dense rounding bounds. Independent scalar blocks retain signed zeros and exact-bit residual checks. Passed 32 original and boundary methods, 11 Gaussian and tolerance methods, 42 rational ABI controls, 30 Gaussian ABI controls, and all 32 zero-ULP CLI and MCP cases.
+
+Matrix inversion remains in the shared AxiomMath engine with or without the Automation bridge installed. There is no additional runtime library. The fallback has its own expanded-memory and work limits. The two direct ABI checks are now included in both verification lanes. Rebuild and test the integrated source on Apple Silicon.
+
+## GaussianInverse68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `38412fcf023bfb35cf943b929434e71703730f37`. The source fingerprint is
+`9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63`. [Results and commands](Evidence/Cloud-GaussianInverse68.json)
+and [raw outputs](Evidence/Cloud-GaussianInverse68.zip) are from Linux before the push.
+
+The complex inverse uses FLINT fraction-free solves on the original matrix order with exact row scales and two exact products. Both CLI and MCP improved from 7/32 to 32/32 at zero ULP. Passed 30/30 retained and inverse XCTest plus eight additional Gaussian tests, ten inverse and twenty determinant direct ABI checks. Verified per helper 27 determinant, 97 matrix operation, 124 range, 20 small eigen, 32 list control and 36 complex arithmetic cases.
+
+The previous diag(i,1) rejection now requires the four actual inverse entries. Complex eigenpair rejection is retained. Next compare the independent rational block route in 9306d64, including its new 5001-digit ratio and strict rounded residual controls. No Mac result or physical acceptance is inferred.
+
+## GaussianDeterminant68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `5cbb7d3a7f6a510e6425cba36ab3851478cffd45`. The source fingerprint is
+`c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424`. [Results and commands](Evidence/Cloud-GaussianDeterminant68.json)
+and [raw outputs](Evidence/Cloud-GaussianDeterminant68.zip) are from Linux before the push.
+
+The determinant of a dense complex matrix now uses FLINT fraction-free elimination over Gaussian integers after clearing denominators row by row. Real fractions and stored component bits are retained until the final projection. Triangular input takes an exact diagonal product. The 27 cases improved from 3/27 to 27/27 per interface. Passed 31 focused XCTest, 20 direct native checks including failure/size controls and 97 matrix operations, 124 matrix range, 20 small eigen and 36 scalar complex cases per helper. Inverse is a separate failing baseline at this commit.
+
+Original inputs and tolerances are unchanged. Keep the real matrix paths and the existing rejection of unsupported complex eigensystems. Next verify the fixed 32 inverse cases and the existing 19 matrix regressions, then run the combined source on the Mac.
+
+## PortableArchive68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3`. The source fingerprint is
+`c91297a066d14c57ede689cd59162a76c13457ad9dd3607815701ca5d7e84905`. [Results and commands](Evidence/Cloud-PortableArchive68.json)
+and [raw outputs](Evidence/Cloud-PortableArchive68.zip) are from Linux before the push.
+
+Integrated the independent portable evidence profile and actual Xcode component test step. Native builds retain the original app-hosted tests in addition to SwiftPM and user interaction. Long-running native jobs are not superseded automatically. Verified restoration of all three portable records from the real dfcf04b archive, with matching bytes and hashes. Seven source/host verifier controls, 17 temporary cleanup cases, 19 distribution checks and the reference metadata checks passed. The release workflow, trial profile, public notes and all earlier evidence remain unchanged.
+
+The original [Build 68 PR job](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574598) was cancelled after the hosted Mac was not acquired. No native result was produced there. Its [Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574937) passed and the [original bytes](Evidence/Cloud-Portable-dfcf04b.zip) were rechecked. The [statistical UI run](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946) tests a69bcfd separately. Collect native evidence on the updated candidate without reusing prior scores.
+
+## StatisticNames68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `435b3e1678ec68ed646d153bb47b3f59fe19478d`. The source fingerprint is
+`68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c`. [Results and commands](Evidence/Cloud-StatisticNames68.json)
+and [raw outputs](Evidence/Cloud-StatisticNames68.zip) are from Linux before the push.
+
+The Mac typed the original histogram and displayed five bins, including two empty ones. Its numeric field had value 5 and no name, but the test read the label for the count. Replaced those cells with selectable native static text. Every default and configured inspection now requires a named, enabled, hittable field with its own exact formatted value. Added controls for swapped or missing names, disabled elements and wrong numbers. Kept the fixed math and screen probes. Linux passed 94 XCTest, 6 Swift Testing, 8 and 11 UI verifier controls, 17 and 27 statistical cases, 36 edge and 48 projection cases per helper and both student document directions.
+
+The [PR 1 Linux archive](Evidence/Cloud-Portable-dfcf04b.zip) matched the actual published digest, clean local Build 68 fingerprint and 69 individual log hashes. It predates this change. The [earlier native UI job](https://github.com/airanluo-dot/Axiom/actions/runs/52966194388/job/163990760288) passed the original student workflow, then stopped at the first statistical field. The [separate full report](Evidence/Cloud-Native-15dd39b.json) preserves the failure and the known earlier AX traversal. Run the scoped Mac checks before claiming success on the revised fields.
+
+## Build 68 共享环境完整复验
+
+[861d4dd](https://github.com/airanluo-dot/Axiom/commit/861d4dd51c7971f2a048a3c1a595f844d291171a) 与
+[PR 1](https://github.com/airanluo-dot/Axiom/pull/1) 临时合并提交
+`dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c` 的树一致，均为 `3e7e79e73e6610e244be258ca09c7dce7ec78d50`。
+在 Linux x86_64、Swift 6.2 上从空的 .build 和 artifacts 目录执行
+[40 条命令](Evidence/Cloud-clean68-Results.json)，全部成功。1,478 项 XCTest 和
+75 项 Swift Testing 零失败、零跳过。两个助手均已构建，69 套参考验证和所有单独的
+日志摘要均通过。首尾提交、源码指纹和工作区状态相同。
+[验证归档](Evidence/Cloud-clean68-Validation.zip)与
+[独立负载测量](Evidence/Cloud-Workloads68/README.md)均绑定该提交。
+
+[GitHub 双平台结果](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666)
+按对应作业及真实合并 SHA 单独记录。当前开发分支 `codex/cloud-computation-20261231`。
+早期专项结果不代表本次应用、签名、安装包或公开下载状态。
+
+## Build 68 集成与试用判断
+
+当前分支 `codex/cloud-computation-20261231`，源码父提交 `93be4af2629b35889539ad570e441de8b273fbb8`，
+待测源码指纹 `88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7`。唯一发行目标为 **Axiom 0.1.0 Beta 1**。
+首次试用按[当前发布标准](ReleaseValidation.md)评估，原始 358 项保留作参考。
+无需等逐条签署或实体 Mac 验收。发布不会自动修改任何一项验收状态。
+
+该构建合并了目录路径与文件协调、离线曲线示例、原生应用图标、采样说明和声音追踪、
+坐标辅助功能、长公式输入、统计工作流、精确四次因式空实根判定和有理函数积分。
+此前 [PR 1 的 Mac 结果](Evidence/Cloud-Native-167527a.json) 和
+[后续专项失败](Evidence/Cloud-Early-15dd39b.json) 属于各自源码。
+在此版本上重新核对原生构建、输入与绘图、编辑保存、移动和重开文档、两套助手、识别、
+网络隔离、图标、DMG 与 ZIP。没有现场记录的体验仍待验证。
+
+干净工作区执行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`、
+`python3 script/test_native_math.py` 和 `python3 script/test_polynomial_factor_candidate.py --installed`。
+核对 `python3 script/check_repository.py`、`python3 script/test_coverage_gate.py`、
+`python3 script/test_release_history.py` 与 `python3 -O script/test_distribution.py`。
+执行 `swift test --parallel`，再编译 `swift build --product axiom` 和
+`swift build --product axiom-mcp` 后运行 `python3 script/run_reference_checks.py`。
+按主仓库原有 [PR 1](https://github.com/airanluo-dot/Axiom/pull/1) 验证准确的合并树。
+安装包校验、同渠道历史与公开下载流程详见 [ReleaseValidation.md](ReleaseValidation.md)。
+
+## TrashRecord67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `060bce45c82bbb895c2b0dd64c36d2f49f9ad389`. The source fingerprint is
+`b145e866fffb6a2a95556df4ff82de9604d489bff13cc5f4f5477c79839a9df5`. [Results and commands](Evidence/Cloud-TrashRecord67.json)
+and [raw outputs](Evidence/Cloud-TrashRecord67.zip) are from Linux before the push.
+
+Register a returned temporary Trash item only after checking its full original bytes and regular-file identity. If a later result comparison fails, cleanup still runs. A replacement, a symbolic link or a newly occupied input path is refused. All 17 portable cleanup controls passed. Both Linux helpers passed the 36 file and 14 listing cases. No native Trash operation was performed by the controls.
+
+The [earlier Mac](Evidence/Cloud-Early-15dd39b.json) verified native Trash and restored both temporary files. Exercise the revised verifier with the full Mac run. The 36 case definitions and expected statuses are unchanged.
+
+## HostAndLogs67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `635ea24851ec784ee11c694b38f991632dfbc3df`. The source fingerprint is
+`ea6358a5bf82d5a53ba379cbfe2c07e2dade07463e769313d4427de0b4aa959c`. [Results and commands](Evidence/Cloud-HostAndLogs67.json)
+and [raw outputs](Evidence/Cloud-HostAndLogs67.zip) are from Linux before the push.
+
+Verified the original Xcode application-hosted result from ab1f004. All 3 methods ran without failures or skips, with 32 AX observations, real selection and 42 matched probe files. The earlier SwiftPM case on 15dd39b predates the screen and parent change. Integrated both native result-log profiles. Replayed 14 file slots from earlier archives through the log writer and checked each byte sequence, hash and explicit missing record. No old test count is credited to the upcoming build.
+
+The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52967414218/job/163994917289) passed. See its [rechecked result](Evidence/Cloud-AppHost-ab1f004.json) and [original archive](Evidence/Cloud-AppHost-ab1f004.zip). The log contains autoShortcut connection errors in the test process, so no Shortcuts discovery claim follows. The next full Apple run still needs the corresponding SwiftPM and independent packaged UI checks.
+
+## 15dd39b 独立组件复测
+
+当前集成分支 `codex/cloud-computation-20261231`，父提交 `1c094c4911db7058372bc4cb56487be62d681683`。
+[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52966194388/job/163990760288) 的
+[首批原件](Evidence/Cloud-Early-15dd39b.zip) 已校验包摘要和全部成员。
+[核对结果](Evidence/Cloud-Early-15dd39b.json) 只对应 `15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a`。
+31 项文件测试通过，包括 NSFilePresenter 的移动回调。CLI 和 MCP 的文件操作分别由
+29/36 恢复到 36/36，原始目录检查各 14/14，两份临时文件经过系统废纸篓并恢复。
+6 项离线音频、7 项输入与外观检查通过。NSWorkspace 读出
+[256 像素图标](Evidence/Cloud-AppIcon-15dd39b-256.png) 和
+[32 像素图标](Evidence/Cloud-AppIcon-15dd39b-32.png)。
+
+仍有两项辅助功能遍历失败。实际代理对象出现时没有再次触发原来的数组崩溃，但 32 次
+窗口与宿主查询没有取得坐标节点。该提交早于按实际屏幕位置和辅助功能父节点查询的
+[后续专项](https://github.com/airanluo-dot/Axiom/actions/runs/52967414218)。
+本归档早于长界面流程结束，不推断后续项目的状态。
+
+## RationalIntegrals67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `08cb81e7a2e731ac01e0ab3c81910221d7ffa2db`. The source fingerprint is
+`bdbad4b3e01019b9f65016f2a52e48480b7bbc71acbf31b5fc7c6f10d13eb8e5`. [Results and commands](Evidence/Cloud-RationalIntegrals67.json)
+and [raw outputs](Evidence/Cloud-RationalIntegrals67.zip) are from Linux before the push.
+
+The unchanged integration baseline failed seven methods with 4/20 cases passing per helper. The combined code now verifies a coefficient identity after native factorization and exact elimination, then integrates repeated linear and quadratic terms. Original singular inputs, including cancelled holes, remain excluded. Both actual helpers passed 20/20 at 303 requests apiece, including derivative and increment checks against a 110-digit independent reference. All 67 focused methods passed. The strict 41-method evidence collector rejected the larger XML by design and passed on a dedicated run of precisely those 41 methods. No thresholds, fixtures or original methods changed.
+
+The [parallel failure](https://github.com/airanluo-dot/Axiom/actions/runs/52965745302/job/163989270825) was reproduced before the product merge. Run the new 69-suite registry in the clean Linux and Apple jobs. Each retains the actual new receipt alongside the existing 68 suites.
+
+## InitialNotes67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061`. The source fingerprint is
+`3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e`. [Results and commands](Evidence/Cloud-InitialNotes67.json)
+and [raw outputs](Evidence/Cloud-InitialNotes67.zip) are from Linux before the push.
+
+Prepared the initial public trial notes and user-facing quick start. The actual repository history has no previous published release. Validated the title, first release marker, both canonical ARM64 archive names and disclosure wording. All 16 release history and 19 optimized distribution controls passed. The signature and ticket disclosure must still match the fresh inspected binaries before publication. No installer or release was generated by this metadata check.
+
+Do not infer signature or publication success from the notes. Run the complete PR at the new build, then verify the public release workflow against current main. The user authorized a trial before individual or physical sign-off. The actual native package, version and download checks remain in force.
+
+## CoordinateQueries67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `46c54e9e5cdd55d93d3ca2196dcc6258060a375f`. The source fingerprint is
+`3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e`. [Results and commands](Evidence/Cloud-CoordinateQueries67.json)
+and [raw outputs](Evidence/Cloud-CoordinateQueries67.zip) are from Linux before the push.
+
+The separate be268ee Xcode host activated a real application and its clipboard check succeeded. All 32 AX walks reached six objects and returned no matching readouts. The revised probe retains the original traversals and adds public screen-coordinate accessibility hit tests and actual AX parent queries. It never inserts fields into the result based on the view hierarchy. Source guards confirmed all three test bodies were byte-identical. Seven verifier controls passed with both regular and symlinked temporary roots.
+
+Run the new host check on codex/cloud-components-20261231. An earlier [unassigned Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52964452563/job/163985119054) never ran and cannot be counted as a component result. The [student workflow](https://github.com/airanluo-dot/Axiom/actions/runs/52966194388) tests the preceding probe, without the new position-based query.
+
+## StartWithGraphs67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `fa3c6aea1a44c5aab3de34456046767cf8e8d857`. The source fingerprint is
+`b37a0c02a6d0727ad4f90deb1de8e85293181afd3ab48c85a8771421ad658a7e`. [Results and commands](Evidence/Cloud-StartWithGraphs67.json)
+and [raw outputs](Evidence/Cloud-StartWithGraphs67.zip) are from Linux before the push.
+
+The blank workspace now offers direct entry to a two-dimensional plot, the installed guide and an editable parabola and line example. The example uses the actual offline resource. It retains the new document identity and the original block relationships. Saved files, changed settings, a changed revision or edits made while loading cannot be replaced by a late result. The local adapter tested two exact intersections, Undo and Redo, editing, saving to an independent file and original resource byte preservation. Linux passed 25 focused XCTest, two Swift Testing cases, installed guide and helper tests.
+
+During the next full Mac run the nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces method must also open the example from the staged application bundle and compute both intersections. The typed UI workflow remains independent and receives no preloaded example.
+
+## SourceInput67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `fb5791f995577e034ca9b532e136e4cf5e90255e`. The source fingerprint is
+`a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01`. [Results and commands](Evidence/Cloud-SourceInput67.json)
+and [raw outputs](Evidence/Cloud-SourceInput67.zip) are from Linux before the push.
+
+The coordinate probe traverses actual AppKit object arrays without requiring each proxy to declare a Swift protocol. Existing count, value, role, signed zero, precision and selection assertions remain unchanged. Each native editor keystroke still commits immediately. Cancellable recalculation and plot drawing wait 110 ms during formula input. The long-source UI driver uses bounded keyboard events and verifies every prefix. Added an independent single-character AppKit editor test for all three long statistical inputs. Linux passed 102 XCTest, 22 Swift Testing, 17 statistical persistence, 27 expression and 18 formula insertion cases per helper plus the two student workflows. Native results for this change are pending.
+
+The [previous Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887/job/163975243256) failed. Its [verified report](Evidence/Cloud-Native-798d558.json) and [original records](Evidence/Cloud-Native-798d558.zip) include the raw readout logs, real UI attachments, selected text, point gestures and file operations. All 55 first-case files matched. In the second case, New succeeded and the first long histogram keyboard event timed out at the closing list bracket. No statistical workspace was created by a helper. Recheck both methods and the earlier file and point failures on codex/cloud-student-20261231. Its early component archive is saved before the long UI step.
+
+## CoordinatedPaths67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `46670831cfbf30dc16d9cce1daf0ae5f39db023a`. The source fingerprint is
+`20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06`. [Results and commands](Evidence/Cloud-CoordinatedPaths67.json)
+and [raw outputs](Evidence/Cloud-CoordinatedPaths67.zip) are from Linux before the push.
+
+The Darwin 798d558 scoped tests passed the 28 directory and coordinated writer methods but each packaged helper failed 7/36 file cases. Six receipts shortened the requested /private/var parent, two moves also emitted a sandbox extension diagnostic, and the missing parent error depended on localized Cocoa text. A real parent link and missing directory reproduced two failing methods on Linux. Receipts now report the requested equivalent parent while disk access still uses actual coordinated URLs. The app-sandbox extension request is conditional on the entitlement. Post-move presenter notification and the original system Trash URL remain intact. All 43 selected Linux XCTest passed, with 36 file and 14 listing cases per helper. Darwin checks remain open.
+
+See [earlier Mac diagnostics](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887/job/163975243256). Repeat with the packaged binaries. Preserve stderr and require both 36/36 file suites, actual system Trash, restored fixture bytes, original directory checks and the registered presenter callback. No status promoted on the strength of the portable results.
+
+## SturmCombined67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `2740aa00718dd8d2304589932701aed78244a3cc`. The source fingerprint is
+`1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7`. [Results and commands](Evidence/Cloud-SturmCombined67.json)
+and [raw outputs](Evidence/Cloud-SturmCombined67.zip) are from Linux before the push.
+
+The two equation solver branches now use a single exact count per eligible quartic. Each proof stays attached to its own verified factor. The result includes the number of discarded real branches. Added regressions for two empty factors on either side of retained real roots and for a cancelled quartic that must not generate a spurious numerator proof. All 72 selected XCTest, 28 native ABI checks, 22 fixed helper cases, 17 solver, 39 exclusion and 27 quadratic cases per interface passed after integration.
+
+The targeted collector compared the exact tests, helper receipts and native ABI checks against one checkout. Repeat this combined tree on the Mac during PR 1 validation. Publication follows the current Beta 1 trial policy.
+
+## HostDestination67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `50ac19197cc99cf5ab628b0ed73f27b8c03950e8`. The source fingerprint is
+`06cc16c3daa3ef3a5ef60a496b65cfb00011e421fd84097eb156c29fe769c1c3`. [Results and commands](Evidence/Cloud-HostDestination67.json)
+and [raw outputs](Evidence/Cloud-HostDestination67.zip) are from Linux before the push.
+
+The first Xcode build-for-testing completed, then the settings query exited 64 with no supported run destination. The scheme now exposes the actual AxiomMac host and its test target and queries settings for the test action. The generated xctestrun is retained first. A settings failure still fails the job while independently checked products can produce component diagnostics. The same workflow inspects Mac icon output separately. Six Linux verifier controls passed on both ordinary and symlinked temporary roots. The four product and test files guarded by the workflow are unchanged from 50ac191.
+
+See the [original failed job](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044/job/163976328908). Run the independent Mac check on codex/cloud-components-20261231 and keep its actual app-hosted result separate from ordinary SwiftPM and the packaged user-gesture tests.
+
+## Sturm67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `df9475f478869c481cb89f1c9eb2ca742095c975`. The source fingerprint is
+`0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504`. [Results and commands](Evidence/Cloud-Sturm67.json)
+and [raw outputs](Evidence/Cloud-Sturm67.zip) are from Linux before the push.
+
+Reproduced four failing methods and 5/22 cases per helper on the original inputs. The shared solver now calls the existing FLINT Sturm adapter on verified irreducible quartic factors. A zero count discharges only that factor. A positive count supplies no root coordinates, and an unsupported higher degree still has no completeness claim. A new bilingual derivation step reports only the proof obtained in the same solve. All 70 focused XCTest and all 22 fixed cases per helper passed. The original 17 solver, 39 exclusion, 27 quadratic projection and 21 factor checks passed in both interfaces. The native root count ABI passed 28 checks on Linux.
+
+The independent [baseline](https://github.com/airanluo-dot/Axiom/actions/runs/52961776745/job/163976097863) ran a narrower set and found the same four failures. The combined reference runner now includes test_sturm_zero_root_solve_reference.py for both platforms. Confirm the actual packaged Mac and Linux results after integration.
+
+## TraceCue67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `c28f3b115843fee2e7b3c4fad1a34729ddd13ec3`. The source fingerprint is
+`8481773da0af2438ef88ef2b1cb74d5889e8395d551fe2af021080e35f94ffc7`. [Results and commands](Evidence/Cloud-TraceCue67.json)
+and [raw outputs](Evidence/Cloud-TraceCue67.zip) are from Linux before the push.
+
+Position cues now encode height as frequency and horizontal location with equal-power stereo gains inside each 55 ms buffer. The app creates the engine only when needed, detaches a failed start, uses a monotonic clock, stops on dismissal and releases an idle engine. Turning on audio with an active point plays that actual point. Tests measured rising zero crossings, both channel extremes, center equality, power and silence at the boundaries. 16 XCTest, 3 Swift Testing and 39 tone cases per helper passed. No audio device or Mac renderer was used in this Linux run.
+
+On macOS run python3 script/native_swift_test.py --test-product AxiomAppTests --parallel --filter NativeToneTests. The new sixth method uses an actual AVAudioPlayerNode in manual offline rendering mode and verifies energy in the intended stereo channels, frequency content and the silent tail.
+
+## CurveMessages67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `8342ae7196e85473b8ede6614d98e3c2328395ce`. The source fingerprint is
+`5ca4181879081646a2f01442f455e299ab10e1324a3f4ff8df621da8c660e298`. [Results and commands](Evidence/Cloud-CurveMessages67.json)
+and [raw outputs](Evidence/Cloud-CurveMessages67.zip) are from Linux before the push.
+
+A shared sampling limitation is now visible once in Chinese below the plot. The disclosure shows the original notices and titles for each curve. A real 1/x plot keeps its detected splits and omitted samples visible even when the general text is collapsed. Scope, sample budgets and the machine-readable warning text are unchanged. Both helper directions passed the editable student graph workflow. Each passed all 77 elementary and 63 contact cases. 37 XCTest and 5 Swift Testing cases passed.
+
+The next full Mac validation must check the actual disclosure before and after save and after opening a second document. Both original diagnostic strings, 19 probes per capture and the non-overlap and minimum-size conditions remain required. The existing 798d558 Mac run predates this view change.
+
+## Icon67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `db4044c159e662c54856c1144496ce0505728b48`. The source fingerprint is
+`acc8ecd4aa10abd8f22fcce198dd55263b64d6221c7e273c09111838c6f82a71`. [Results and commands](Evidence/Cloud-Icon67.json)
+and [raw outputs](Evidence/Cloud-Icon67.zip) are from Linux before the push.
+
+Added an original layered app icon for macOS. The parabola and secant form an A. Their right intersection marks the third layer. The About panel uses the system application icon. Both native configurations select the same Icon Composer source. Distribution inspection now compares compiled resources across the original app, DMG and ZIP and asks NSWorkspace for 32 and 256 pixel previews. Checked source layers, both project schemes, 19 installer controls in two Python modes, 22 XCTest and two Swift Testing cases on Linux. The flat design preview omits system-applied glass and is not evidence of a Mac build.
+
+Inspect artifacts/distribution/AppIcon-32.png and AppIcon-256.png and the actual Dock on the next full Apple build. The ongoing scoped run predates this artwork.
+
+## ComponentHost67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `030ddb285d09e333e943404fe2d9d9016b5f9a43`. The source fingerprint is
+`c8b068eedbeb0e22fa6f0135b274664c4717e6f3b8a4d3d577fa7e890e27aa9e`. [Results and commands](Evidence/Cloud-ComponentHost67.json)
+and [raw outputs](Evidence/Cloud-ComponentHost67.zip) are from Linux before the push.
+
+Integrated the independent Xcode app-hosted target. It uses the same three coordinate methods as SwiftPM, binds observations to the actual executable and does not enable the previous lifecycle override. Linux checked both target configurations and five verifier controls with both regular and linked temporary roots.
+
+Inspect the [separate Mac host comparison](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044) and the [packaged UI and isolated SwiftPM case](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887) at their actual commits. The UI case covers user gestures. The component methods check the full text including signed zero, precision, AX and pasteboard readback.
+
+## Build 67 Apple readback on codex/cloud-computation-20261231
+
+The [original PR 1 Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) tested
+`167527a95b0ff98939e7d5c4b440c1e97d31e1d1`, with the same tree as `7eb6bee628b1bf4382f511b72743296cc3e4f353`.
+[Checked records](Evidence/Cloud-Native-167527a.json) and
+[retained bytes](Evidence/Cloud-Native-167527a.zip) preserve the failed run.
+8 of 1,410 XCTest methods failed, with 99 messages in the two hosted readout
+methods and 11 in the six directory methods. 135 Swift Testing checks passed.
+All 64 executable reference log hashes matched. Actual native installers
+matched the 132-entry app tree, signed ad-hoc without a verified staple.
+No installer was published. The axiom-mcp disk-write diagnostic reports
+8,589.93 MB over 1,431 seconds with no action taken. The samples include the
+Core ML loader. This does not attribute those writes to one user action.
+
+The student workflow passed, including the exact intersections, 57 image
+probes, trace, drag and keyboard movement, independent window, Undo, autosave
+and cross-protocol readback. The later [focused run](https://github.com/airanluo-dot/Axiom/actions/runs/52955728301/job/163956111173)
+on `5be65bb5b2920efcd4afedfd32dc26da020752b9` repeated that pass but failed on the second
+window launch and the same two hosted methods. [Results](Evidence/Cloud-Native-5be65bb.json)
+and [retained bytes](Evidence/Cloud-Native-5be65bb.zip) preserve those failures.
+Each student attachment had 52 matching files. Neither record describes a physical Mac.
+
+Parent `798d558a7d150c069d8f28fb519886bc4e921160`. Follow [the new run](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887)
+on `798d558` before changing the directory or hosted readout status.
+The first trial uses the revised [publication policy](ReleaseValidation.md).
+
+## StatisticalEvidencePath67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `2ef05a8c94181fc124da6bea6a1576fa123762a3`. The source fingerprint is
+`5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485`. [Results and commands](Evidence/Cloud-StatisticalEvidencePath67.json)
+and [raw outputs](Evidence/Cloud-StatisticalEvidencePath67.zip) are from Linux before the push.
+
+A source-bound preparatory control on the Mac failed before the app build. A real symlink ancestor of TMPDIR on Linux reproduced the same mismatch. The temporary settings control now uses the same resolved output directory as the native UI runner. The original verifier remains unchanged. A wrong child digest and a wrong document now have separate required errors. The settings controls passed 11/11 with both a regular and a symlinked temporary root, and the default UI controls passed 7/7. These are verifier checks only.
+
+The [failed Mac input check](https://github.com/airanluo-dot/Axiom/actions/runs/52960488643/job/163971888329) is retained as a failed run. Run the focused Mac workflow again. The control step and product packaging now run independently, so a failed transport control remains a failure and cannot suppress unrelated native observations.
+
+## TrialPolicy67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `db1851c0ef4a4b7776a695a1b85d880fada6e07c`. The source fingerprint is
+`e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25`. [Results and commands](Evidence/Cloud-TrialPolicy67.json)
+and [raw outputs](Evidence/Cloud-TrialPolicy67.zip) are from Linux before the push.
+
+The owner revised the publication criteria on 2026-12-31. Keep the original product goals and all 358 feature records for reference. For v0.1.0-beta.1 only, readiness for trial is assessed from the product and relevant test results. Neither per-item sign-off nor a physical Mac run blocks publication. Prior instructions and parallel handoffs requiring both for Beta 1 are superseded. No acceptance state has been promoted.
+
+The prior Linux run stopped at incomplete acceptance. With the new policy the same tree without native output reaches the missing BuildManifest.json error. All 18 distribution controls passed in both Python modes, 16 history cases, 16 metadata cases and 9 installed guide cases passed. These are packaging controls only. The [focused native run](https://github.com/airanluo-dot/Axiom/actions/runs/52960488643) tests db1851c before this policy change. Keep the full PR and main regression workflows. The main-only release workflow checks actual DMG and ZIP contents, packaged helpers, calculation, save and reopen, network-denied relocation and formula recognition, immutable history and accurate notes. Check the anonymous downloads after publication. No tag or release has been created at this checkpoint.
+
+## Rational partial fractions: actual portable repair verified
+
+Source `e37e012f20ab30522e6207707535005c9cfc5e38` on
+`codex/rational-partial-fractions-20261231` passed
+[run 52967515673](https://github.com/airanluo-dot/Axiom/actions/runs/52967515673),
+job 163995150970. Fingerprint:
+`fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312`.
+
+The actual XML has 41 passing XCTest methods, zero failures and zero skips:
+all original 39 selected methods plus two additional quadratic sign/translation
+controls. Each real helper passes all 20 original mathematical cases, using
+303 operation requests per interface. The raw observations contain 104 allowed
+primitive values, 104 differentiated values, 39 connected-component increments
+and 56 original singular-input rejections per helper. These are checks inside
+20 fixed cases, not 303 separate features. The original 21 factor, 22 Sturm
+and 32 lazy-control cases also pass in both interfaces. All nine frozen file
+hashes match the original failure; the additional test file is recorded separately.
+
+The actual source difference from the verified base is exactly the three
+integration files. They reuse existing FLINT factors and exact GMP matrix RREF,
+verify reconstructed coefficients, and keep the old integration rules ahead of
+the new bounded fallback. Generated builtin qualification and the original
+`onDomain`/exclusion wrappers remain in place. The old coefficient control is
+exactly `2^5000` (5001 binary digits); no new factor limit is applied to that
+already supported direct substitution.
+
+All original before files remain unchanged. Complete after log, original
+ReferenceResults JSON, consolidated source-bound receipt, actual XML and
+artifact identity are permanent in `Evidence/RationalPartialFractions-After-*`
+and `Evidence/RationalPartialFractions-After.log`.
+CAS-010 now records only this `partial_pass`; all 358 identities/requirements
+and pending final acceptance remain unchanged. No new source has been run
+on macOS by this branch and no release policy/version is changed.
+
+The full reference list was compared with root source
+`f126b0a0944ac5890d1b0664be2aa16ff6b10b69`: all existing 68 script names remain,
+and the partial-fraction checker is the only addition, for 69.
+Full Linux/Mac integration must execute that combined source and preserve
+`artifacts/rational-partial-fractions` in its evidence upload. Its source
+fingerprint will differ; this portable result belongs only to the source above.
+
+## Rational partial fractions: actual failing unchanged-product baseline
+
+Source `bb17c35dc7367c69aa93f9bcf34b36310f23a95c` on
+`codex/rational-partial-fractions-20261231` retains integration product source
+from `1947e0dc5538adb2fbfee28e7e272b1dc23a6edc`, with no product differences
+or worktree changes. [Run 52965745302](https://github.com/airanluo-dot/Axiom/actions/runs/52965745302),
+job 163989270825, actually failed on Linux x86_64 / Swift 6.2.
+Fingerprint: `38613830aaccc03a8cd473ed59e4249f14c3706360282826a5cf24fddac54675`.
+
+The actual XML has 39 methods: 32 passed, seven failed, zero skipped.
+All 30 retained methods pass. Of the nine fixed new methods, the six new
+functional groups and native-budget control fail; the existing coefficient-2^5000
+substitution and cancellation controls pass.
+The actual CLI and MCP each pass 4/20 fixed mathematical cases, performing
+55 operation requests each. The independent reference receipt has no
+transport/setup issue. The first original request `1/(x^3-x)` returns
+`unsupported_operation` from the real integration API.
+The original 21 factor, 22 Sturm and 32 lazy-control cases pass in both helpers.
+
+Complete raw responses, job log, actual XML, source/binary/resource hashes and
+artifact identity are permanent in `Evidence/RationalPartialFractions-Before-*`
+and `Evidence/RationalPartialFractions-Before.log`. CAS-010 records this actual
+failed verification; all 358 requirement identities and pending final acceptance
+states remain unchanged. Native dependency, SwiftMath, version and independent
+110-digit test-reference checks actually succeeded before the product tests.
+
+Next: add a late bounded fallback using the existing verified FLINT factors and
+GMP exact matrix RREF, verify the reconstructed numerator coefficient by
+coefficient, and preserve existing integration rules and original domains.
+The 20 cases, nine methods and checker remain fixed. No Mac task is started.
+
+## Exact zero-root solver: actual portable repair verified
+
+Product source `08124f397c705a93a4d2507beec6f4d5f101cd93` on
+`codex/sturm-zero-root-solve-20261231` passed
+[run 52964121499](https://github.com/airanluo-dot/Axiom/actions/runs/52964121499),
+job 163983902034. Fingerprint:
+`c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f`.
+
+The actual XML contains 51 passing XCTest methods, zero failures and zero
+skips: the original 44 selected methods plus all seven fixed new methods.
+Both real helpers pass all 22 fixed cases and the unchanged 17 factor-solver,
+39 exclusion and 27 quadratic-projection cases. The existing C Sturm adapter
+passes all 28 checks, including actual loaded FLINT/GMP/MPFR identities.
+Native dependency, SwiftMath, version and coverage-gate checks pass.
+The original new fixture, checker, XCTest source and all three retained fixtures
+have exactly the same hashes as the permanent failed baseline.
+
+`Evidence/SturmZeroRootSolve-After-*` and the complete after job log preserve
+actual requests/responses, binaries/resources, XML and linked-library evidence.
+CAS-001/CAS-015 now record this limited `partial_pass`; all 358 requirement
+identities and all final acceptance states are retained. The before failures
+remain permanently recorded below. No Mac, general root isolation, complex
+nonexistence or complete feature acceptance is inferred.
+
+Parallel commit `66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef` independently
+implements the same zero-count decision with an explicit per-factor proof
+payload and adds the bilingual rule catalog. Both implementations were combined with the existing proof provenance.
+The current Beta 1 publication policy is recorded in Docs/ReleaseValidation.md.
+This run validates only the exact source above, not a future merged source.
+
+Next: the independent CAS-010 partial-fraction integration checkpoint will first
+retain actual helper failures. Reuse the existing FLINT rational factors and
+exact matrix elimination; preserve existing primitive rules and original domains.
+The full reference runner preserves all original 67 registered scripts and adds
+the same fixed 22-case Sturm checker, making 68.
+
+## Exact zero-root solver: actual failing portable baseline
+
+Source `24ad5d493bf14480c0a7e850ffb7939fd6371743` on
+`codex/sturm-zero-root-solve-20261231` retains product source exactly from
+`db1851c0ef4a4b7776a695a1b85d880fada6e07c`.
+[Run 52961776745](https://github.com/airanluo-dot/Axiom/actions/runs/52961776745)
+actually failed on Linux x86_64. Its source fingerprint is
+`ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799`.
+
+Actual XCTest XML contains 51 methods: 47 pass, four fail, zero skipped.
+All 44 pre-existing selected methods pass; the seven new methods have three
+passes and four failures. Actual CLI and MCP each pass 5/22 new fixed cases.
+The original 17 factor-solver, 39 original-domain and 27 quadratic-projection
+cases all pass through each helper. Native dependencies, SwiftMath and version
+checks passed before the actual helper builds. These are source-bound Linux
+observations, not Mac or complete feature acceptance.
+
+The original requests/responses, executable/resource hashes, XML, complete job
+log and artifact identity are retained in `Evidence/SturmZeroRootSolve-Before-*`
+and `Evidence/SturmZeroRootSolve-Before.log`. CAS-001/CAS-015 retain the
+known new failed verification until the targeted repair is actually tested.
+All 358 original identities and requirements remain unchanged.
+
+Next: call the already installed exact degree<=4 FLINT Sturm adapter after
+verified factorization; only zero real-root counts resolve an empty factor.
+Keep positive counts, unsupported degrees, original exclusions, prior candidates,
+budgets, cancellation and real-domain explanations. The fixed 22 cases, seven
+methods and all original reference cases will be rerun without changed assertions.
+See `SturmZeroRootSolve.md`.
+
 
 ## ReadoutRelaunch67 on `codex/cloud-computation-20261231`, build 67
 
@@ -197,7 +875,7 @@ and [raw outputs](Evidence/Cloud-ListedPath67.zip) are from Linux before the pus
 
 Build 67 on the Mac returned /private/var entries for a /var request in six test methods. Two assertions in one new Linux test reproduced the selected-root rewrite with a real directory link. Enumeration now keeps the selected path and every file alias using the actual depth. Authorization and metadata checks continue to use the resolved location. Both listings reject a retargeted root. All 81 focused XCTest and one Swift Testing case passed. Each helper passed 14 listing and 36 file cases, the original scope controls, two selected-root probes and 11 offline examples.
 
-Repeat the six original [Mac failures](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) with the new directory, file and helper tests. For the currently authorized full-scope continuation, all original requirements, native tests, physical Mac acceptance and script/release_gate.py remain required before publication. No release-policy relaxation has been supplied in this continuation.
+Repeat the six original [Mac failures](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) with the new directory, file and helper tests. The revised Beta 1 release policy keeps the full feature list for reference. It does not require sign-off on every item or completion of physical Mac testing.
 
 ## SpatialExport67 on `codex/cloud-computation-20261231`, build 67
 
