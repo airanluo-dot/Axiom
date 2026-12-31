@@ -6,6 +6,11 @@ Branch `codex/native-diagnostics-20261231` merges the current cloud radian work
 `ceb1e0d21d454c42c8258e245cca245c59621ca6` with boundary-check commit
 `fcd7c0898d46b99d2286c3922c1d7644c1a03c62`. No product source is replaced.
 
+A dedicated native focus workflow runs the changed command on the existing
+`xcode-27` runner, copies the byte-verified original pen samples, and retains
+PNG, native drawing, pixel registration, xUnit and host receipts. It does not
+prepare or run a formula model. Its result is pending at this commit.
+
 The independent native raster command now selects and builds only
 `AxiomRecognitionTests`. Its new XML gate requires the one actual completed
 case, not merely a host launch. The full native Swift test step remains in place.

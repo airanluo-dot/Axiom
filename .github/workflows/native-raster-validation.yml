@@ -1,0 +1,101 @@
+name: Verify isolated native pen rasterization
+on:
+  push:
+    branches: [codex/native-diagnostics-20261231]
+    paths: ['.github/workflows/native-raster-validation.yml']
+permissions:
+  contents: read
+jobs:
+  raster:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    env:
+      AXIOM_RECOGNITION_DIAGNOSTICS: '1'
+      AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/native-raster-focus/fixtures
+      AXIOM_FORMULA_RESULT_OUTPUT: artifacts/native-raster-focus/output
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify the authorized native environment and original strokes
+        id: environment
+        run: |
+          mkdir -p artifacts/native-raster-focus/fixtures artifacts/native-raster-focus/output artifacts/native-crashes
+          touch artifacts/native-crashes/job-start
+          uname -m
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          swift --version
+          python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
+          python3 script/version.py
+          python3 script/check_repository.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          data = Path("Docs/ValidationCases/HandwritingFraction.strokes.json").read_bytes()
+          if hashlib.sha256(data).hexdigest() != "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf":
+              raise RuntimeError("Original pen sample bytes changed")
+          Path("artifacts/native-raster-focus/fixtures/handwriting-fraction.strokes.json").write_bytes(data)
+          PY
+      - name: Save verified dependencies
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        continue-on-error: true
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Build and run only the native recognition test product
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/native_swift_test.py --test-product AxiomRecognitionTests --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/native-raster-focus/raster-tests.xml 2>&1 | tee artifacts/native-raster-focus/raster-tests.log
+      - name: Verify actual execution and retained pen raster evidence
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/check_native_raster_xunit.py artifacts/native-raster-focus/raster-tests-swift-testing.xml | tee artifacts/native-raster-focus/RasterXUnitGate.json
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, platform, subprocess, sys
+          sys.path.insert(0, "script")
+          from release_gate import source_fingerprint
+          from version import version
+          output = Path("artifacts/native-raster-focus/output")
+          evidence = json.loads((output/"handwriting-raster-isolated.json").read_text())
+          points = json.loads((output/"handwriting-raster-isolated.pixel-registration.json").read_text())
+          files = ["handwriting-raster-isolated.png", "handwriting-raster-isolated.pkdrawing", "handwriting-raster-isolated.json", "handwriting-raster-isolated.pixel-registration.json"]
+          hashes = {name: hashlib.sha256((output/name).read_bytes()).hexdigest() for name in files}
+          if hashes["handwriting-raster-isolated.png"] != evidence["pngSHA256"]:
+              raise RuntimeError("PNG bytes do not match the real rasterization record")
+          if hashes["handwriting-raster-isolated.pkdrawing"] != evidence["nativeDrawingSHA256"]:
+              raise RuntimeError("Native drawing bytes do not match the real rasterization record")
+          if len(points) != 27 or not all(point["originalLocationHasInk"] for point in points):
+              raise RuntimeError("The 27 original pen samples are not all registered in the raster")
+          receipt = {"schemaVersion": 1, "sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "sourceFingerprint": source_fingerprint(), "version": version(), "system": platform.system(),
+              "osVersion": platform.mac_ver()[0], "architecture": platform.machine(),
+              "actualRasterTestCases": 1, "registeredOriginalPoints": len(points), "filesSHA256": hashes,
+              "passed": True, "scope": "Isolated native PencilKit stroke conversion and rasterization only. No model inference, full handwriting recognition, student UI, or physical Mac acceptance."}
+          Path("artifacts/native-raster-focus/Results.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps(receipt,indent=2))
+          PY
+      - name: Retain any native process failures
+        if: always()
+        run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-isolated-native-raster-${{ github.sha }}
+          path: |
+            artifacts/native-raster-focus/
+            artifacts/native-test-host/
+            artifacts/native-crashes/
+            .native-math/BuildReceipt.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
