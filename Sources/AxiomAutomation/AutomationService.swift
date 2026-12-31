@@ -67,6 +67,7 @@ public struct AutomationService: Sendable {
         if request.operation.hasPrefix("session.") { return try sessionOperation(request) }
         switch request.operation {
         case "recognize": throw AutomationError.notSupported("Native recognition is asynchronous. Use executeAsync, the CLI, or MCP.")
+        case "learning.terms": return try learningTerms(a)
         case "version": return try .from(ReleaseVersion.current)
         case "licenses": return .object(["text": .string(AxiomThirdPartyNotices.text)])
         case "schema":

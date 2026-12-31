@@ -6805,9 +6805,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
+          "record": "Docs/Evidence/Cloud-LearningTerms65.json",
+          "scope": "Shared Chinese and English names and explanations, search, dynamic rule titles and fallback. Layout and VoiceOver review remain open."
+        }
+      ]
     },
     {
       "id": "LEARN-009",
@@ -6833,9 +6840,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
+          "record": "Docs/Evidence/Cloud-LearningTerms65.json",
+          "scope": "32 concepts with examples, including stationary points, removable discontinuities and extraneous roots."
+        }
+      ]
     },
     {
       "id": "LEARN-011",
@@ -8495,9 +8509,16 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
+          "record": "Docs/Evidence/Cloud-LearningTerms65.json",
+          "scope": "The learning.terms tool has a read-only description, schema and working example in the Agent guide."
+        }
+      ]
     },
     {
       "id": "AGENT-019",
@@ -8991,19 +9012,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated 72c5636 and required named native test execution alongside actual AppKit SVG raster evidence. Linux parsed the Apple source and passed the 60 shared exchanges. The XML checker recognized the original three appearance/source cases and the historical recognition case. It rejected an older report without the required SVG test. No Linux raster result is asserted.",
+    "validation": "Integrated e22ac56 and added the shared learning.terms operation. The learning inspector now searches 32 offline concepts with bilingual definitions and examples. The same source names 39 derivation rules and dynamic standard-function and chain-rule cases. Linux passed 74 XCTest. CLI and MCP matched on 19 term queries including 16 distinct rule IDs from real solver derivations. Search never evaluates the input.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "7914bf959dab7f47057fd94c874189aa47ca3859",
+    "implementationParent": "e12bccbf03c85486b61a47dc8e28a06f0a303868",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517",
+    "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-SVGDiscovery65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-LearningTerms65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",

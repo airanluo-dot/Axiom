@@ -931,3 +931,25 @@ and `解方程 x=a 关于 x` gives the exact root 2. A precision preference of 5
 remains in the preview and leaves both definitions accessible to the operation.
 `计算 a/3` with that setting requests 50 decimal places. Explicit variable
 overrides also apply to integral endpoints. See [regression inputs and commands](NaturalPrecisionContext.md).
+
+### Bilingual explanations without evaluation
+
+`learning.terms` is a read-only local tool. Omit `query` to enumerate the
+32 concepts. Provide a Chinese name, English name, identifier or fragment
+of a definition to filter them. Each result has a stable `id`, `chinese`,
+`english`, `explanationChinese`, `explanationEnglish` and `example`.
+Examples illustrate the definition. They are independent of the current
+document. Search strings are never executed.
+
+Pass a `rule` from a derivation step to get a Chinese heading and a bilingual
+heading. The rule ID, original mathematical expressions and proof explanations
+are retained. Unknown identifiers are returned unchanged with `known=false`.
+
+```json
+{"operation":"learning.terms","arguments":{"query":"驻点","rule":"product"}}
+```
+
+For this request the concept explains that a zero derivative need not give
+an extremum. The rule heading is `乘积法则 / Product rule`. The native
+learning inspector uses the same index. The language preference switches
+the headings and English explanation without changing a document.

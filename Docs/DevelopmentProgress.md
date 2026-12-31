@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## LearningTerms65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `e12bccbf03c85486b61a47dc8e28a06f0a303868`. The source fingerprint is
+`60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70`. [Results and commands](Evidence/Cloud-LearningTerms65.json)
+and [raw outputs](Evidence/Cloud-LearningTerms65.zip) are from Linux before the push.
+
+Integrated e22ac56 and added the shared learning.terms operation. The learning inspector now searches 32 offline concepts with bilingual definitions and examples. The same source names 39 derivation rules and dynamic standard-function and chain-rule cases. Linux passed 74 XCTest. CLI and MCP matched on 19 term queries including 16 distinct rule IDs from real solver derivations. Search never evaluates the input.
+
+The [Agent guide](AgentAPI.md) includes the offline search and rule lookup.
+Run `python3 script/test_interfaces.py` after compiling both helpers. Inspect
+the native disclosure groups and language switch on the next combined Mac run.
+Next reconcile signed glider zeros and verify packaging and distribution.
+
 ## SVGDiscovery65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `7914bf959dab7f47057fd94c874189aa47ca3859`. The source fingerprint is

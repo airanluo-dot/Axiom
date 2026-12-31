@@ -99,6 +99,18 @@ for case in learning_cases:
     learning_outputs.append(derivation)
 assert [step['rule'] for step in learning_outputs[0]['steps']].count('factor-theorem-and-synthetic-division') == 3
 assert all(step['rule'] != 'square-free-distinct-roots' for step in learning_outputs[0]['steps'])
+term_inputs = [{'query': '驻点'}, {'query': 'STATIONARY POINT'}, {'query': '1/0 + random()'}]
+observed_rules = sorted({step['rule'] for output in learning_outputs for step in output['steps']})
+term_inputs.extend({'rule': rule, 'query': 'Domain'} for rule in observed_rules)
+term_outputs = [call('learning.terms', item) for item in term_inputs]
+if (term_outputs[0] != term_outputs[1] or
+        not any(term['id'] == 'stationary-point' and term['chinese'] == '驻点'
+                and term['english'] == 'Stationary point' for term in term_outputs[0]['concepts']) or
+        term_outputs[2]['count'] != 0):
+    raise ValueError('Learning concepts differ across languages or query text was interpreted')
+for rule, answer in zip(observed_rules, term_outputs[3:]):
+    if answer['rule']['id'] != rule or answer['rule']['known'] is not True or ' / ' not in answer['rule']['title']:
+        raise ValueError('Missing bilingual title for actual derivation rule '+rule)
 unsupported_arguments = {'expression':'sin(x)=0', 'lower':2, 'upper':4}
 unsupported_cli = subprocess.run([str(cli), 'request', json.dumps({'operation':'explain.solve', 'arguments':unsupported_arguments})],
                                  text=True, capture_output=True, timeout=30)
@@ -188,11 +200,14 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
     messages.extend({'jsonrpc':'2.0', 'id':'learning-'+str(index), 'method':'tools/call',
                      'params':{'name':'explain.solve', 'arguments':{key:case[key] for key in ('expression','lower','upper')}}}
                     for index, case in enumerate(learning_cases))
+    messages.extend({'jsonrpc':'2.0', 'id':'term-'+str(index), 'method':'tools/call',
+                     'params':{'name':'learning.terms', 'arguments':arguments}}
+                    for index, arguments in enumerate(term_inputs))
     messages.append({'jsonrpc':'2.0', 'id':'unsupported-learning', 'method':'tools/call',
                      'params':{'name':'explain.solve', 'arguments':unsupported_arguments}})
     process = subprocess.run([str(binary/'axiom-mcp'),'--root',folder], input='\n'.join(json.dumps(m) for m in messages)+'\n', text=True,capture_output=True,timeout=60,check=True)
     replies = [json.loads(line) for line in process.stdout.splitlines()]
-    assert len(replies) == 11 + len(solver_cases) + len(learning_cases) and not process.stderr.strip()
+    assert len(replies) == 11 + len(solver_cases) + len(learning_cases) + len(term_inputs) and not process.stderr.strip()
     by_id = {reply['id']:reply for reply in replies}
     assert by_id[1]['result']['serverInfo']['version'] == json.loads(subprocess.check_output([str(cli),'--version'],text=True))['version']
     assert len(by_id[2]['result']['tools']) >= 25
@@ -226,6 +241,10 @@ with tempfile.TemporaryDirectory(prefix='axiom-protocol-') as folder:
         actual = by_id['learning-'+str(index)]['result']
         assert actual['isError'] is False and actual['structuredContent'] == expected
         assert json.loads(actual['content'][0]['text']) == expected
+    for index, expected in enumerate(term_outputs):
+        actual = by_id['term-'+str(index)]['result']
+        if actual['isError'] is not False or actual['structuredContent'] != expected or json.loads(actual['content'][0]['text']) != expected:
+            raise ValueError('MCP and CLI learning entries differ')
     unsupported_mcp = by_id['unsupported-learning']['result']
     assert unsupported_mcp['isError'] is True
     assert unsupported_mcp['structuredContent']['error'] == unsupported_error
@@ -243,6 +262,7 @@ if source_fingerprint() != fingerprint:
 if any(hashlib.sha256((binary/name).read_bytes()).hexdigest() != value for name,value in binary_hashes.items()):
     raise RuntimeError('A protocol binary changed during verification')
 receipt = {
+    'learningTerms':{'requests':term_inputs, 'cli':term_outputs, 'mcp':[by_id['term-'+str(i)]['result'] for i in range(len(term_inputs))]},
     'schemaVersion':1, 'recordedAt':datetime.now(timezone.utc).isoformat(),
     'sourceCommit':subprocess.check_output(['git','-c','safe.directory='+str(ROOT),'rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
     'sourceFingerprint':fingerprint, 'system':platform.system(), 'architecture':platform.machine(),

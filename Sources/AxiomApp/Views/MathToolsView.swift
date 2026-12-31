@@ -452,16 +452,7 @@ private struct VerifiedDerivationStepsView: View {
         }
     }
     private func ruleName(_ rule: String) -> String {
-        if rule.hasPrefix("chain-") { return "链式法则 · " + String(rule.dropFirst(6)) }
-        return ["constant": "常数求导", "variable": "自变量求导", "constant-parameter": "常数参数", "constant-factor": "常数因子", "sum-difference": "和差法则", "product": "乘积法则", "quotient": "商法则", "variable-power": "对数求导", "power-chain": "幂函数与链式法则", "list": "逐项求导", "piecewise-interior": "分段内部求导", "equal-subtraction": "等式两边同减", "collect-polynomial-terms": "合并同次幂", "identity": "恒等式", "contradiction": "矛盾等式", "isolate-linear-term": "分离一次项", "divide-nonzero-coefficient": "除以非零系数", "complete-square": "配方法", "negative-discriminant": "负判别式", "double-root": "重根", "both-square-root-signs": "保留正负平方根", "original-domain-and-interval-check": "原式与区间检验", "distributive-law": "分配律", "finite-integer-power": "非负整数幂展开", "exact-algebraic-identity": "精确代数恒等式", "factor-theorem-and-synthetic-division": "因式定理与综合除法",
-                "empty-original-domain": "原定义域为空",
-                "collect-rational-terms": "整理有理式",
-                "clear-nonzero-denominator": "清除非零分母",
-                "divide-domain-excluded-factor": "除去定义域排除因式",
-                "zero-product-branches": "零积法则与解分支",
-                "discard-nonzero-remainder": "排除非零常数余式",
-                "unresolved-polynomial-remainder": "未解决的多项式余式",
-                "square-free-distinct-roots": "去重因子并保留不同实根"][rule] ?? rule
+        LearningReference.ruleTitle(rule, bilingual: bilingual)
     }
 }
 
