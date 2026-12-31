@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## Discrete validation history on the cloud computation branch
+
+Merged 59d5d95 after an independent size, SHA256, source, test and transcript
+check of both [prior discrete archives](DiscreteDistributionValidation.md).
+The 0c9f5cf failure and 0d4bf2f pass remain distinct. The current product
+tree still includes [0b87b2b](Evidence/Cloud-ExactDiscrete.json) and the
+latest [d7e7d2b angle reduction](Evidence/Cloud-AngleProducts.json).
+Next integrate d6e714e and inspect both native UI runs. No application
+source changed in this evidence merge.
+
 ## AngleProducts on `codex/cloud-computation-20261231`, build 64
 
 Parent `0b87b2b4d0a22e13d533a9bcdbc35fcc1321db3e`. The source fingerprint is
