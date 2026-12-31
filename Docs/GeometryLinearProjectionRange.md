@@ -207,3 +207,41 @@ is rescaled before rounding, preserving the corresponding three-unit offset.
 Projection and closest-parameter calculations use the stored normal's actual
 squared norm. The unrounded line residual also decides equality at a tolerance
 boundary. See [combined evidence](Evidence/Cloud-LinearSupport65.json).
+
+## Passing 18-case result and independent signed-zero review
+
+[Run 52936712208](https://github.com/airanluo-dot/Axiom/actions/runs/52936712208)
+tested `8efd8888d9070ac758c5c95f110a4ac17b3746a4`: 150/150 selected XCTest,
+20/20 range, 17/17 residual, 18/18 linear and 152/152 planar checks passed
+through both actual helpers. Its Sources tree is
+`7882b335805c8180bf60aac4c0b07c0eb986296a`.
+Complete passing evidence remains under `Docs/Evidence/GeometryLinear-18Passed/`.
+
+A separate read-only review then identified a missing derived-value check:
+native GeometrySegment restores unchanged negative-zero axes, while shared
+MathSegment interpolation converts zeros through unsigned Rational zero.
+The prior tests covered native interpolation and stored workspace points,
+not derived workspace gliders. This is not included in the 18-case pass.
+
+The next unchanged-product baseline adds two Swift methods for shared
+endpoint/interior/extrapolated zero bits, equal/opposite zero signs, exact
+Rational zero, and derived gliders after save/reopen. Four actual CLI/MCP
+requests check the branch of arg(complex(-1, gliderCoordinate)): a retained
+negative-zero component selects -pi. This avoids depending on a JSON
+renderer spelling negative zero. The original 18 requests stay unchanged;
+the linear suite now contains 22 cases. No native acceptance or full
+requirement completion is claimed.
+
+## Signed zero on interpolated segments
+
+The native and typed segment paths share the final projection in
+`MathSegment.interpolated`. Binary64 endpoints retain their selected zero
+sign. A constant negative-zero coordinate stays negative. Mixed-sign zero
+endpoints produce positive zero in the interior. Cancellation of nonzero
+coordinates does not inherit either endpoint's sign. All-exact input and
+parameter remain exact. Nonzero underflow still raises a range error.
+
+[Original failures and combined checks](Evidence/Cloud-GliderZeroSigns65.json)
+include the four negative-axis argument controls. Both real interfaces must
+give −π. The existing eighteen linear checks and both comparison branches are
+retained.

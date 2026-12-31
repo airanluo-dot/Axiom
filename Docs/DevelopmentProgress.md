@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## GliderZeroSigns65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `8a414ba48964fc77aeb4e322e8bfae75d593cf0a`. The source fingerprint is
+`4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985`. [Results and commands](Evidence/Cloud-GliderZeroSigns65.json)
+and [raw outputs](Evidence/Cloud-GliderZeroSigns65.zip) are from Linux before the push.
+
+The four added complex branch checks initially returned positive pi when the selected coordinate was negative zero. Shared segment interpolation now keeps endpoint and constant-axis signs without relabeling exact coordinates. Both interfaces passed 22/22 linear, 17/17 constraint, 20/20 range, 152/152 planar, 99/99 spatial and all arc checks. Linux passed 269 XCTest and four Swift Testing methods. The separate complex elementary set retained 140/140 through the ABI and both helpers.
+
+[Linear measurement details](GeometryLinearProjectionRange.md). Next combine the
+additional original evidence and native SVG/UI work, then check the actual
+distribution. Darwin verification still awaits the fresh combined PR.
+
 ## ToneSamples65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `a55b817be366173d1cd0142e34194a39ce79c3e1`. The source fingerprint is

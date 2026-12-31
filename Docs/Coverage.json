@@ -202,6 +202,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "Darwin elementary 140/140 for ABI, CLI and MCP. Hyperbolic 98 ABI and 94 per helper. Arithmetic 36 per helper."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
+          "record": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
+          "scope": "Negative-axis argument after real glider interpolation, alongside hyperbolic, elementary and arithmetic regressions."
         }
       ]
     },
@@ -3753,6 +3759,12 @@
           "sourceFingerprint": "e0ee1c9e2e9190b7356bcccbb148160eee66c7e934ad414178256b2d4da8b8e5",
           "record": "Docs/Evidence/Cloud-StoredLineInputs65.json",
           "scope": "Unrepresentable glider still requires the original resource_limit, with additional diagnostic checks."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
+          "record": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
+          "scope": "Signed zero, mixed endpoints, extrapolation, three-dimensional coordinates, exact types and underflow."
         }
       ]
     },
@@ -4144,6 +4156,12 @@
           "sourceFingerprint": "bd6655673357e72868b1541699a73749e60db07729d78c265a234a100a40351b",
           "record": "Docs/Evidence/Cloud-LinearSupport65.json",
           "scope": "Stable failing node and the original resource_limit value survive independent request UUIDs."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
+          "record": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
+          "scope": "Native, typed and saved/reopened segment gliders agree on original live input signs."
         }
       ]
     },
@@ -8949,19 +8967,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The nonmusical sine renderer is now shared between the actual source node and direct numerical tests. Silent output is flagged explicitly. An unrepresentable nonzero Float32 amplitude is rejected before changing the active controls. Linux passed 23 XCTest, three real sample-generation tests, 39 references per interface and four checker controls. The tested buffers stayed continuous across size changes and returned to zero after a fade.",
+    "validation": "The four added complex branch checks initially returned positive pi when the selected coordinate was negative zero. Shared segment interpolation now keeps endpoint and constant-axis signs without relabeling exact coordinates. Both interfaces passed 22/22 linear, 17/17 constraint, 20/20 range, 152/152 planar, 99/99 spatial and all arc checks. Linux passed 269 XCTest and four Swift Testing methods. The separate complex elementary set retained 140/140 through the ABI and both helpers.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "a55b817be366173d1cd0142e34194a39ce79c3e1",
+    "implementationParent": "8a414ba48964fc77aeb4e322e8bfae75d593cf0a",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "0daac2f99705edd7d5255a8fdb20cb490320570cb1a0be1cb9ce02320985043f",
+    "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ToneSamples65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",

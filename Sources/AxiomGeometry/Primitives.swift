@@ -167,15 +167,12 @@ public struct GeometrySegment: Codable, Equatable, Sendable {
         guard start.isFinite, end.isFinite, parameter.isFinite else {
             throw GeometryError.invalid("Segment interpolation requires finite coordinates and parameter.")
         }
-        // Preserve endpoint and constant-axis signed zeros while the shared
-        // kernel performs the actual coordinate arithmetic and range checks.
+        // The shared kernel preserves signed constant axes, projects each
+        // final coordinate once and rejects representational range loss.
         if parameter == 0 { return start }
         if parameter == 1 { return end }
         let segment = try MathSegment(start: start.mathPoint, end: end.mathPoint)
-        var value = try GeometryPoint(projecting: segment.interpolated(at: .real(parameter)))
-        if start.x == 0, start.x.bitPattern == end.x.bitPattern { value.x = start.x }
-        if start.y == 0, start.y.bitPattern == end.y.bitPattern { value.y = start.y }
-        return value
+        return try GeometryPoint(projecting: segment.interpolated(at: .real(parameter)))
     }
     public func point(at parameter: Double) -> GeometryPoint {
         (try? interpolated(at: parameter)) ?? GeometryPoint(x: .nan, y: .nan)

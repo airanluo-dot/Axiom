@@ -14,8 +14,26 @@ extension MathSegment {
         let t = try SpatialMath.rational(parameter)
         let delta = try SpatialMath.differences(end, start)
         let origin = try start.coordinates.map(SpatialMath.rational)
-        return try SpatialMath.point(zip(origin, delta).map { $0 + $1 * t },
-                                     exact: isExact && parameter.isExact)
+        let exact = isExact && parameter.isExact
+        return try MathPoint(origin.indices.map { index in
+            let coordinate = origin[index] + delta[index] * t
+            if !exact, coordinate.isZero {
+                // Rational arithmetic has a single zero. At an endpoint
+                // retain the selected input sign. A constant -0 axis also
+                // stays negative in the interior, including extrapolation.
+                func negativeZero(_ point: MathPoint) -> Bool {
+                    if case .real(let value) = point.coordinates[index] {
+                        return value == 0 && value.sign == .minus
+                    }
+                    return false
+                }
+                if (t.isZero && negativeZero(start)) || (t == 1 && negativeZero(end))
+                    || (negativeZero(start) && negativeZero(end)) {
+                    return .real(-0.0)
+                }
+            }
+            return try SpatialMath.value(coordinate, exact: exact)
+        })
     }
 
     /// Closest parameter on the closed segment. The dot products and ratio
