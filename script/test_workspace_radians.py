@@ -26,6 +26,7 @@ SOURCES = (
     ('apply', 'Assign(t)=a->if(true,t,1/0)'),
 )
 ACTION = 'Assign(h), L[2]->1, b->(pi+10000000000000000)-10000000000000000, c->mean([pi,3*pi])'
+REFERENCE_COUNT = 14
 
 
 def block(label, source):
@@ -125,6 +126,9 @@ def main():
     parser.add_argument('--output', type=Path, default=OUTPUT)
     args = parser.parse_args()
     binary = args.binary_dir.resolve()
+    fixed = references()
+    if len(fixed) != REFERENCE_COUNT or len({row[0] for row in fixed}) != REFERENCE_COUNT:
+        raise ValueError('The fixed workspace reference count or IDs changed')
     executable = json.loads(subprocess.check_output([binary / 'axiom', '--version'], text=True))
     release = version()
     if executable['version'] != release['semver'] or executable['build'] != str(release['build']):
@@ -135,6 +139,7 @@ def main():
               'system': platform.system(), 'architecture': platform.machine(), 'entryPointSHA256': digest(Path(__file__)),
               'binarySHA256': {name: digest(binary / name) for name in ('axiom', 'axiom-mcp')},
               'adjacentResourceSHA256': adjacent_resources(binary), 'directions': [],
+              'caseCount': REFERENCE_COUNT, 'expectedDirections': 2, 'verificationIssues': [],
               'scope': 'Editable document operations only. No native view or physical acceptance.'}
     (ROOT / 'artifacts').mkdir(exist_ok=True)
     for first, second in [('CLI', 'MCP'), ('MCP', 'CLI')]:
@@ -150,7 +155,24 @@ def main():
         item['passed'] = not item['issues'] and len(item['reads']) == len(references())
         print(first, 'to', second, sum(not check['issues'] for check in item['reads']), '/', len(references()),
               'reads;', 'passed' if item['passed'] else item['issues'])
-    result['passed'] = all(d['passed'] for d in result['directions'])
+    result['sourceFingerprintAfter'] = source_fingerprint()
+    if result['sourceFingerprintAfter'] != result['sourceFingerprint']:
+        result['verificationIssues'].append('Source changed during workspace verification')
+    if digest(Path(__file__)) != result['entryPointSHA256']:
+        result['verificationIssues'].append('The fixed reference script changed during verification')
+    if {name: digest(binary / name) for name in ('axiom', 'axiom-mcp')} != result['binarySHA256']:
+        result['verificationIssues'].append('An executable changed during workspace verification')
+    if adjacent_resources(binary) != result['adjacentResourceSHA256']:
+        result['verificationIssues'].append('Executable resources changed during workspace verification')
+    result['mathReadCount'] = sum(len(direction['reads']) for direction in result['directions'])
+    for protocol in ('CLI', 'MCP'):
+        result[protocol.lower() + 'Passed'] = sum(
+            not read['issues'] for direction in result['directions']
+            if direction['reader'] == protocol for read in direction['reads'])
+    result['passed'] = (not result['verificationIssues']
+                        and len(result['directions']) == result['expectedDirections']
+                        and result['mathReadCount'] == 2 * REFERENCE_COUNT
+                        and all(d['passed'] for d in result['directions']))
     result['finishedAt'] = datetime.now(timezone.utc).isoformat()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
