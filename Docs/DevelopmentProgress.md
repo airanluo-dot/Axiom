@@ -1,8 +1,8 @@
 # Axiom development continuation
 
-## 当前严格集成候选：Build 72，完整新源码验证尚未执行
+## 当前严格集成候选：Build 72，完整新源码验证已启动
 
-从严格分支 `3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7` 接续，保留并行 `e287452320df694fd15e0ed5bc8f60d59e1027d0` 前的有效源码、测试及原始证据。只把唯一 Version.json 的 build 从 68 改为 72；当时并行最新可执行构建为 71。生成 Xcode/Bundle 字段由实际 CI 的 `python3 script/version.py` 完成。本检查点尚未执行完整 CI，没有归用旧源码的成绩。main、发布标签与 Release 未更改。
+从严格分支 `3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7` 接续，保留并行 `e287452320df694fd15e0ed5bc8f60d59e1027d0` 前的有效源码、测试及原始证据。只把唯一 Version.json 的 build 从 68 改为 72；当时并行最新可执行构建为 71。生成 Xcode/Bundle 字段由实际 CI 的 `python3 script/version.py` 完成。既有 PR #1 已普通快进到 `fe7709d2`，完整 [run 52986161482](https://github.com/airanluo-dot/Axiom/actions/runs/52986161482)已启动。PR 合并提交 `a9ec8d0` 与候选的完整树均为 `147bbd47ccae710444bd6538d516884aa2913f73`；实际 checkout/指纹和最终结果仍以该次原件为准。main、发布标签与 Release 未更改。
 
 ### 本次实际整合
 
@@ -18,7 +18,7 @@
 
 此前实际 a69 原生学生与统计闭环、文件管理原件继续保留；原默认统计 82 个 Canvas 探针、设置流程 164 个探针、8 个设置动作及 CLI/MCP 对实际文件的读回只属于 a69。Build 69 的实际 portable merge `6804f15` 原 1502 项 XCTest、75 项 Swift Testing、71 套参考全部通过，原件另存 `Docs/Evidence/PortableCore-6804f15/`；这也不是本候选的成绩。并行 Build 69/70 Mac 作业仍在按各自源码执行，状态应以实际 run/job 为准。
 
-下一步核对 main/PR/并行远端，安全整合既有 PR #1，运行此新源码的全部共享及 Apple Silicon 验证。Finder、实体触控板、VoiceOver、Liquid Glass 体验和全部 358 项最终验收仍未完成。原始 ID/要求及全部最终 pending 保留，不采用 trial/physical 豁免，不发标签、空发行版或安装包。
+下一步读取上述当前源码的全部共享及 Apple Silicon 验证，保存实际失败与原件；并行隔离分支继续处理已由源码确认的非实复数 RREF 与变换后椭圆面积缺口，原输入/返回/最终结果须分别真实复现。Finder、实体触控板、VoiceOver、Liquid Glass 体验和全部 358 项最终验收仍未完成。原始 ID/要求及全部最终 pending 保留，不采用 trial/physical 豁免，不发标签、空发行版或安装包。
 
 ## 历史检查点记录
 
