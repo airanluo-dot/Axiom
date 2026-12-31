@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "kind": "read-only verification of existing inverse integration evidence",
+  "candidateCommit": "14d86be7ee8f677a071106665881c7dc239b7566",
+  "originalReport": {
+    "path": "Docs/Evidence/Cloud-InverseResidual68.json",
+    "gitBlob": "9a76a2364b3c59410141bc1c82704fb1ef987c3a",
+    "url": "https://github.com/airanluo-dot/Axiom/blob/14d86be7ee8f677a071106665881c7dc239b7566/Docs/Evidence/Cloud-InverseResidual68.json"
+  },
+  "originalArchive": {
+    "path": "Docs/Evidence/Cloud-InverseResidual68.zip",
+    "sha256": "ca598cfdf1646463225222efcf0c26221a543f36bd40a80abda6826fb6673064",
+    "bytes": 272804,
+    "gitBlob": "c2e243a7538b0959f1e9ab2be99645c02de09dd7",
+    "url": "https://github.com/airanluo-dot/Axiom/blob/14d86be7ee8f677a071106665881c7dc239b7566/Docs/Evidence/Cloud-InverseResidual68.zip",
+    "verifiedBytesAndSHA256": true,
+    "verifiedOriginalMemberCount": 22,
+    "allListedMembersMatch": true
+  },
+  "sourceIdentity": {
+    "sourceCommit": "3de04eb9b17ba9759d8042be435d6e48b6cb3c4c",
+    "baseSource": "0b2982df582207385ac7de4a5a5e7892cd1fbda2",
+    "sourceFingerprint": "562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomApp/Views/NativeStatisticReadout.swift",
+      "Sources/AxiomApp/Views/WorkspaceInspector.swift",
+      "Sources/AxiomMath/GaussianMatrix.swift",
+      "Sources/AxiomMath/MathMatrix.swift",
+      "Sources/AxiomMath/NativeComplexMatrixInverse.swift",
+      "Sources/CNativeMath/ComplexMatrixInverse.cpp",
+      "Sources/CNativeMath/GaussianMatrix.cpp",
+      "Sources/CNativeMath/include/AxiomComplexMatrixInverse.h",
+      "Sources/CNativeMath/include/AxiomGaussianMatrix.h",
+      "Sources/CNativeMath/include/module.modulemap"
+    ],
+    "worktreeChanges": [
+      "M  .github/workflows/complex-matrix-inverse.yml",
+      "M  .github/workflows/verify.yml",
+      "M  Docs/ComplexMatrixInverse.md",
+      "M  Docs/MatrixOperations.md",
+      "M  Docs/NativeMathLibraries.md",
+      "M  Sources/AxiomMath/GaussianMatrix.swift",
+      "M  Sources/AxiomMath/MathMatrix.swift",
+      "A  Sources/AxiomMath/NativeComplexMatrixInverse.swift",
+      "A  Sources/CNativeMath/ComplexMatrixInverse.cpp",
+      "A  Sources/CNativeMath/include/AxiomComplexMatrixInverse.h",
+      "M  Sources/CNativeMath/include/module.modulemap",
+      "A  Tests/AxiomAutomationTests/ComplexMatrixInverseBoundaryTests.swift",
+      "M  Tests/AxiomAutomationTests/MatrixBridgeTests.swift",
+      "A  Tests/AxiomMathTests/ComplexInverseToleranceTests.swift",
+      "M  script/collect_complex_matrix_inverse_evidence.py",
+      "A  script/test_complex_matrix_inverse_native.py"
+    ],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "nativeExecuted": false
+  },
+  "originalXML": [
+    {
+      "path": "logs/boundary-before.xml.orig",
+      "caseCount": 2,
+      "unique": 2,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "validTimes": true,
+      "identities": [
+        "AxiomAutomationTests.ComplexMatrixInverseBoundaryTests/testLargeExactRatiosDoNotInheritTheOld4096ByteProjectionLimit",
+        "AxiomAutomationTests.ComplexMatrixInverseBoundaryTests/testToleranceChecksRoundedResidualWithoutChangingExactRank"
+      ]
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/Tests.xml",
+      "caseCount": 32,
+      "unique": 32,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "validTimes": true,
+      "identities": [
+        "AxiomNumericsTests.MatrixRangeReplayTests/testRestoredSmallestCoordinateSurvivesAndUnrepresentableCoordinatesFail",
+        "AxiomNumericsTests.MatrixRangeReplayTests/testCancellationReachesOriginalInputReplay",
+        "AxiomNumericsTests.MatrixRangeReplayTests/testRestorationIsOnlyRequiredForRequestedCoordinates",
+        "AxiomNumericsTests.MatrixRangeReplayTests/testExactReplayKeepsRelativePivotAndConsistencyThresholds",
+        "AxiomNumericsTests.MatrixRangeReplayTests/testInconsistencyIsDecidedBeforeProjectingUnrepresentableCoordinates",
+        "AxiomNumericsTests.MatrixRangeReplayTests/testRetainsOffDiagonalInformationBeforeRestoringUnits",
+        "AxiomNumericsTests.SmallEigenTests/testOriginalNonzeroDiagonalRootsAndStructuredCancellation",
+        "AxiomAutomationTests.ComplexMatrixInverseBoundaryTests/testLargeExactRatiosDoNotInheritTheOld4096ByteProjectionLimit",
+        "AxiomAutomationTests.ComplexMatrixInverseBoundaryTests/testToleranceChecksRoundedResidualWithoutChangingExactRank",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testCancellationRemainsCancellation",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testExpandedDenseWorkBudgetIsReportedExplicitly",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testExtremeFiniteComponentsAndSmallestNonzeroComponent",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testExactRealCellsAreNotProjectedBeforeComplexInversion",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testNondiagonalAndDenseGaussianRationalInverses",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testScalarAndComplexDiagonalInverses",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testScalarZeroOrientationsAreRetainedWhereDefinedByTheInput",
+        "AxiomNumericsTests.SmallEigenTests/testIndependentClosedFormEigenvaluesAndNormalizedVectors",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testSingularDimensionsAndRepresentabilityHaveDistinctErrors",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testUnselectedSingularBranchIsNotEvaluated",
+        "AxiomAutomationTests.MatrixBridgeTests/testApproximateBackendKeepsScaledRowsAndTypedOutput",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testStructuredOperationPowersAndUserFunctionsShareTheInverse",
+        "AxiomAutomationTests.MatrixBridgeTests/testApproximateNullspaceReturnsIndependentColumnBasis",
+        "AxiomAutomationTests.MatrixBridgeTests/testComplexBackendInputIsRejectedWithoutDroppingImaginaryParts",
+        "AxiomAutomationTests.MatrixBridgeTests/testComplexEigenvectorsAreTypedColumnsPairedWithEigenvalues",
+        "AxiomAutomationTests.MatrixBridgeTests/testInstallingBackendPreservesExactDeterminantAndInverse",
+        "AxiomAutomationTests.MatrixBridgeTests/testDocumentAndAgentEvaluationShareTypedMatrixMultiplication",
+        "AxiomAutomationTests.MatrixBridgeTests/testNativeSVDAndPseudoinverseReturnTypedResults",
+        "AxiomAutomationTests.MatrixExpressionTests/testExactLinearSystemsDistinguishUniqueInfiniteAndInconsistent",
+        "AxiomAutomationTests.MatrixExpressionTests/testMathMLAndLaTeXMatrixRoundtripKeepsMatrixSemantics",
+        "AxiomAutomationTests.MatrixExpressionTests/testSourceMatrixToolsPreserveFractionsAndTheirArithmeticLabel",
+        "AxiomAutomationTests.MatrixExpressionTests/testProfessionalPrecisionRetainsTypedMatricesAndLazyScalarDependencies",
+        "AxiomAutomationTests.ComplexMatrixInverseTests/testOriginalMaximumDimensionIsNotHalvedByInternalRealBlocks"
+      ]
+    },
+    {
+      "path": "artifacts/combinedAdditional68.xml",
+      "caseCount": 11,
+      "unique": 11,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "validTimes": true,
+      "identities": [
+        "AxiomMathTests.ComplexInverseToleranceTests/testRoundedUnitFractionHonorsBothSidesOfItsResidual",
+        "AxiomMathTests.ComplexInverseToleranceTests/testInconclusiveEntryBoundUsesActualTwoSidedResidual",
+        "AxiomMathTests.GaussianDeterminantTests/testNonrepresentableIntermediatesCancelExactly",
+        "AxiomMathTests.ComplexInverseToleranceTests/testExactlyRepresentedSubnormalSurvivesStrictTolerance",
+        "AxiomMathTests.GaussianDeterminantTests/testConcurrentIndependentDenseDeterminants",
+        "AxiomMathTests.GaussianInverseScalingTests/testInverseRestoresDifferentRowScalesOnOutputColumns",
+        "AxiomMathTests.GaussianDeterminantTests/testTriangularMatrixAboveDenseLimitRetainsItsProduct",
+        "AxiomMathTests.GaussianDeterminantTests/testRealFractionsSurviveUntilTheFinalProjection",
+        "AxiomMathTests.GaussianInverseScalingTests/testDenseInversePreservesDifferencesThatWouldDisappearInBinary64",
+        "AxiomMathTests.GaussianDeterminantTests/testScalarSignAndRepresentableSubnormalSurvive",
+        "AxiomMathTests.GaussianInverseScalingTests/testPermutedScalarExactReciprocalKeepsSignedZero"
+      ]
+    }
+  ],
+  "reference": {
+    "caseCount": 32,
+    "cliPassed": 32,
+    "mcpPassed": 32,
+    "verificationIssues": [],
+    "passed": true,
+    "sourceCommit": "3de04eb9b17ba9759d8042be435d6e48b6cb3c4c",
+    "sourceFingerprint": "562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7"
+  },
+  "rationalABI": {
+    "caseCount": 42,
+    "passedCount": 42,
+    "verificationIssues": [],
+    "passed": true,
+    "backendVersion": "3.6.0",
+    "loadedNativeSymbols": {
+      "fmpq_mat_inv": {
+        "path": "/workspace/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "093869a383d58da930454b2172841ac3501fbe5abc16c1637fce753577e333ec"
+      },
+      "fmpq_mat_mul": {
+        "path": "/workspace/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "093869a383d58da930454b2172841ac3501fbe5abc16c1637fce753577e333ec"
+      },
+      "__gmpq_set_str": {
+        "path": "/workspace/Axiom/.native-math/lib/libgmp.so.10.5.0",
+        "sha256": "fd1cfdf09de8b58be86fd04e6741d06c5f994beee993b5e9966721184ad64a45"
+      },
+      "mpfr_get_version": {
+        "path": "/workspace/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+        "sha256": "025eae2dc5b6791c6e852a1ad3206b76c50d77af6ae1e84d01b166ec84f90951"
+      }
+    }
+  },
+  "gaussianABI": {
+    "determinantChecks": 20,
+    "inverseChecks": 10,
+    "determinantSymbol": "gr_mat_det_fflu",
+    "inverseSymbol": "gr_mat_nonsingular_solve_den_fflu",
+    "librarySHA256": "093869a383d58da930454b2172841ac3501fbe5abc16c1637fce753577e333ec"
+  },
+  "memberLedger": [
+    {
+      "path": "logs/boundary-before.log",
+      "bytes": 3883,
+      "sha256": "f1d8b5a25700bce0b552eb5db82c2303840412ea5a25bf98e07b6da4bed5395d"
+    },
+    {
+      "path": "logs/boundary-before.xml.orig",
+      "bytes": 592,
+      "sha256": "2531713cd7bfa49995d6ce1cfb4089f5030d0d687f9f0b9548844951c9c39f6b"
+    },
+    {
+      "path": "logs/after-source.log",
+      "bytes": 1631,
+      "sha256": "9c5701ebc16c75f4794721ac9e3d3e47ba8d8952c77cc042d501097ca90928da"
+    },
+    {
+      "path": "logs/after-abi.log",
+      "bytes": 7075,
+      "sha256": "d1fd49c9acfff422db00951a0d1f95fc9b7787ec9a504457ad792c768ee117fe"
+    },
+    {
+      "path": "logs/after-swift.log",
+      "bytes": 3974,
+      "sha256": "c7017253288145a13edab54f97ad7f99c38c4a34c99ce8a2d3f44ee06d8d3e2c"
+    },
+    {
+      "path": "logs/additional.log",
+      "bytes": 7871,
+      "sha256": "5fed32e014ba9a81785a6d47bee005d15ac0bb8ac459cb3b99876dd2ac4be978"
+    },
+    {
+      "path": "logs/collector.log",
+      "bytes": 597763,
+      "sha256": "e238778e445723fa1d27d52d504902fb7d9d32c2986273c94a39019362c5e34f"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/Tests.xml",
+      "bytes": 5298,
+      "sha256": "71631e787f71fff06fa5e9e45c5c137aff6e9bd057535cd17991729fffbc681c"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/SourceIdentity.json",
+      "bytes": 1763,
+      "sha256": "e5ced72afcdb2bd26ac3b0287cccd9daa6e7fb996f0631c024f4940b4efd8753"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/ValidationResults.json",
+      "bytes": 442981,
+      "sha256": "267a8b0c02e93422d72849c4225d9f2fbe15767ac9c7557d67a51dae70835afc"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "bytes": 183575,
+      "sha256": "3307c8cea150c79b35121062e341f1e963b5927e3d7dd68e69b0b1d096c433fd"
+    },
+    {
+      "path": "artifacts/combinedAdditional68.xml",
+      "bytes": 1860,
+      "sha256": "4c947184c6104229a243633dfc595a74f4acdf1b375b484b1bd9e0c208455169"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse-native/Results.json",
+      "bytes": 177395,
+      "sha256": "bffd4859fd195da8f31484398e090fcfe4a18ce071b5a3c7c764cd22750caee4"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 7075,
+      "sha256": "d1fd49c9acfff422db00951a0d1f95fc9b7787ec9a504457ad792c768ee117fe"
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "bytes": 109123,
+      "sha256": "4483fe815869945b8e065c27a02aa5d034bde94b988301a284308128a5aad710"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 519764,
+      "sha256": "96efe006d6e85534f4d2238ec277fe98de66630c14869136608dbe2d035674ba"
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "bytes": 314031,
+      "sha256": "be3eded70d6f42592a7841f709c943262dbf018e4b450bfabd364156a16cd448"
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "bytes": 185719,
+      "sha256": "89bd76c9829cb4e19df4bedbb17df87d7253e716850365beda065ab0e3d01464"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142314,
+      "sha256": "f094a904eac04fde26c02358834f687afa62181b8920d8381276f63a578fc8f9"
+    },
+    {
+      "path": "artifacts/complex/ComplexArithmeticResults.json",
+      "bytes": 75793,
+      "sha256": "3e6b63afad5e7b5161e8ada60864b194cfc79694d0a1c4b6f444a28de766a84d"
+    },
+    {
+      "path": "artifacts/polynomial-factor-native/NativeResults.json",
+      "bytes": 121650,
+      "sha256": "2108585e4a1b7739e2c933007250e49eed6af1107ece09de1cc60575038980b4"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "ce2de4d8e22902b22a83f372e38c8df2e580d2a98d8fcfd27ad8ac26122f727c"
+    }
+  ],
+  "staticReview": {
+    "files": [
+      "Sources/AxiomMath/GaussianMatrix.swift",
+      "Sources/AxiomMath/MathMatrix.swift",
+      "Sources/AxiomMath/MatrixAccumulation.swift",
+      "Tests/AxiomMathTests/ComplexInverseToleranceTests.swift"
+    ],
+    "toleranceRoutedToSharedInverse": true,
+    "findings": "No definite false-pass defect found in the entrywise sufficient certificate. MatrixAccumulation.project calls certified Rational.binary64 and rejects nonzero components rounding to zero or infinity. For a normal nearest-even result b, |q-b| <= 2^-53 |b|. The entrywise bound implies both product residual bounds by the real-block infinity norm. Inconclusive dense certificates use the existing exact two-sided rounded-result verification.",
+    "monomialScope": "Small tolerances and subnormals use the actual exact-bit scalar residual. The per-scalar acceptance can be more conservative than a full-matrix norm; the original 9306 diagonal route already applied the scalar-block policy. No new compilation or mathematical execution was performed by this review.",
+    "limitations": [
+      "Synchronous FLINT calls still have no internal cooperative cancellation hook.",
+      "SourceIdentity records a modified 3de worktree; this is not a clean 14d or Build69 rerun.",
+      "Original two failing boundary tests remain in the archive.",
+      "Physical Mac and complete 358-requirement acceptance remain pending."
+    ]
+  },
+  "newCIStarted": false,
+  "productSourceModified": false
+}

@@ -1,0 +1,62 @@
+{
+  "blocks" : [
+    {
+      "column" : 0,
+      "enabled" : true,
+      "id" : "D75A854B-A3C6-4750-B568-EC4A431966C9",
+      "kind" : "plot2D",
+      "source" : "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+      "style" : {
+        "color" : "#0A84FF",
+        "lineWidth" : 2,
+        "opacity" : 1
+      },
+      "title" : "统计直方图"
+    },
+    {
+      "column" : 0,
+      "enabled" : true,
+      "id" : "1E959FDB-120F-4907-AD5D-74F200502CDE",
+      "kind" : "plot2D",
+      "source" : "dotplot([0,0,1,1,1,2],1/2)",
+      "style" : {
+        "color" : "#FF9500",
+        "lineWidth" : 2,
+        "opacity" : 1
+      },
+      "title" : "统计点图"
+    },
+    {
+      "column" : 0,
+      "enabled" : true,
+      "id" : "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+      "kind" : "plot2D",
+      "source" : "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+      "style" : {
+        "color" : "#AF52DE",
+        "lineWidth" : 2,
+        "opacity" : 1
+      },
+      "title" : "统计箱线图"
+    }
+  ],
+  "id" : "9D3CB776-D657-4105-A515-45416FED947F",
+  "mode" : "learning",
+  "revision" : "6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F",
+  "schemaVersion" : 1,
+  "settings" : {
+    "angleMode" : "radians",
+    "precision" : 15,
+    "showGrid" : true,
+    "xMax" : 10,
+    "xMin" : -10,
+    "yMax" : 10,
+    "yMin" : -10,
+    "zMax" : 10,
+    "zMin" : -10
+  },
+  "title" : "Untitled",
+  "variables" : {
+
+  }
+}
