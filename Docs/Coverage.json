@@ -5672,6 +5672,13 @@
           "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
           "record": "Docs/Evidence/Cloud-IndependentWindows65.json",
           "scope": "Shared session state and action undo checks. XCUITest results are tracked separately."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
+          "scope": "One real XCUITest exercised two live native documents, visible evaluation, insert/undo/redo, actual save/open and both packaged readers without changing the original document. Final original-scope acceptance remains pending."
         }
       ]
     },
@@ -5708,6 +5715,13 @@
           "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
           "record": "Docs/Evidence/Cloud-IndependentWindows65.json",
           "scope": "Shared session state and action redo checks. No second-window completion is inferred."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
+          "scope": "One real XCUITest exercised two live native documents, visible evaluation, insert/undo/redo, actual save/open and both packaged readers without changing the original document. Final original-scope acceptance remains pending."
         }
       ]
     },
@@ -6963,7 +6977,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -6974,6 +6988,13 @@
           "record": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
           "sha256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
           "scope": "Window and inspector widths differ following system close and reopen. Multiple simultaneous documents not yet exercised."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
+          "scope": "One real XCUITest exercised two live native documents, visible evaluation, insert/undo/redo, actual save/open and both packaged readers without changing the original document. Final original-scope acceptance remains pending."
         }
       ]
     },
@@ -7027,9 +7048,17 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
+          "scope": "The real SceneKit native component test preserves camera pose and controls while changing inertia for reduced motion. System-wide/physical acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "NATIVE-014",
@@ -7037,9 +7066,17 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
+          "scope": "The real native document-card component renders opaque at both tested scales with reduced transparency. System-wide/physical acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "FILES-001",
@@ -8833,6 +8870,16 @@
     "studentUIRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
     "studentUIRecord": "Docs/Evidence/Cloud-Student-cea46e9.json",
     "networkControlResults": "Docs/Evidence/Cloud-OfflineChecks65.json",
-    "nativeFormatControlResults": "Docs/Evidence/Cloud-NativeFormatChecks65.json"
+    "nativeFormatControlResults": "Docs/Evidence/Cloud-NativeFormatChecks65.json",
+    "nativeMultiwindowEvidence": {
+      "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+      "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+      "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
+      "nativeComponentTests": 3,
+      "nativeUITests": 1,
+      "physicalAcceptance": "pending",
+      "currentCandidateNativeExecution": "pending"
+    }
   }
 }

@@ -1,5 +1,10 @@
 # Axiom development continuation
 
+## Actual native multiwindow evidence retained
+
+Source `7fc342f9dfa52d29f13a1a15938791c10098ab0d`, Build 65, passed [native run 52933142628](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628): three native editor/appearance component tests and one complete 14-step UI flow, both actual documents read back by CLI/MCP. All three canvases were 532x354 with 19 original probes each; save/reopen PNGs identical, post-window PNG has a different hash and shows a hover marker, while retaining all probes. Source artifact 18316817470 was independently downloaded and hashed in reader 52935786157. Original log, parsed review and two raw screenshots are preserved in Docs/Evidence/NativeMultiwindow-7fc342f*. Only source-specific partial coverage is recorded; current later code, point interaction, native tone and physical acceptance remain pending.
+
+
 ## Native point interaction validation prepared
 
 Base `bea175ace144468caf79644541923420165edfca`; adds a real third-window UI flow for literal point drag, pointer/keyboard trace, keyboard movement, document Undo/Redo and native save/reopen. Both packaged readers inspect the actual edited file through read-only document.open and plot.interaction. Original student curve assertions are unchanged. Code is committed for the next combined native run; no macOS, physical trackpad or coverage acceptance pass is claimed. See Docs/NativePointInteractionValidation.md.

@@ -45,7 +45,31 @@ The Python driver still requires exactly one successfully executed XCUITest,
 zero failures/skips, and valid original document/CLI/MCP readback. It does not
 weaken the preexisting geometry or identity checks.
 
-No native result is yet available for this commit. The next combined Mac job
-must build this test against the actual packaged app and execute it. NATIVE-009,
-WORK-011, undo/redo coverage, and physical acceptance are not upgraded based on
-source presence. The original 358 requirements remain mandatory.
+## Actual native result on the integrated source
+
+Source `7fc342f9dfa52d29f13a1a15938791c10098ab0d` (Build 65) passed in
+[run 52933142628](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628).
+The authorized runner was arm64 macOS 27.0.1 / Xcode 27.1, model VirtualMac2,1.
+All three native source-editor/appearance tests passed. One actual XCUITest
+completed all 14 original and two-window steps, with zero failures, skips or
+expected failures. Both helpers read both real UI-created files unchanged.
+
+All three original curve canvases measured 532 by 354 pixels and passed all
+19 fixed per-canvas probes. Save/reopen canvas PNGs were byte-identical. The
+post-independent-window image includes an actual hover marker, and its hash
+differs; its geometry probes and dimensions still passed. Do not describe all
+three PNGs as identical.
+
+The primary artifact is 18316817470, 4,708,455 bytes, SHA256
+`e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8`.
+A separate read-only job
+[52935786157](https://github.com/airanluo-dot/Axiom/actions/runs/52935786157)
+downloaded and hashed the original archive, read its genuine receipts and viewed
+the retained native screenshots. The review JSON, complete decoded source-job
+log and two original PNGs are preserved under
+`Docs/Evidence/NativeMultiwindow-7fc342f*`.
+
+This is source-specific native evidence. The later literal-point interaction
+flow, tone renderer, latest numeric changes and complete current candidate still
+require their own combined native run. Physical Mac/trackpad, VoiceOver,
+whole-application appearance and all 358 final acceptances remain pending.

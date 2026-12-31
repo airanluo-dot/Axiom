@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual source-bound native appearance and two-window student workflow, independently read back from the published artifact. Not complete requirement acceptance.",
+  "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+  "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628/job/163880633034",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom"
+  },
+  "nativeComponentTests": {
+    "count": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "names": [
+      "sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions",
+      "sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls",
+      "documentCardRendersOpaqueAtBothScalesWithReducedTransparency"
+    ]
+  },
+  "uiTest": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "29aec2e129f3ad2b0ed7f11c46b839b7c20ae8d4",
+          "deviceName": "My Mac",
+          "modelName": "Virtual Machine",
+          "osBuildNumber": "26A434",
+          "osVersion": "27.0.1",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 1,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "AxiomStudentUITests · Built with macOS 27.0.1",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1798707403.172,
+    "passedTests": 1,
+    "result": "Passed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1798707097.207,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - AxiomStudentUITests",
+    "topInsights": [],
+    "totalTestCount": 1
+  },
+  "workflow": {
+    "afterReopenCanvas": {
+      "canvasFrame": [
+        212,
+        315,
+        532,
+        354
+      ],
+      "diagnosticFrame": [
+        212,
+        670,
+        532,
+        38
+      ],
+      "diagnostics": [
+        "学生抛物线：Finite adaptive samples cannot prove continuity or resolve all narrow features.",
+        "学生直线：Finite adaptive samples cannot prove continuity or resolve all narrow features."
+      ],
+      "pixelHeight": 354,
+      "pixelWidth": 532,
+      "png": "06-canvas-after-reopen.png",
+      "pngSHA256": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31",
+      "probes": [
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 173,
+          "pixelY": 104,
+          "radiusPixels": 4,
+          "x": -3.5,
+          "y": 4.125
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 186,
+          "pixelY": 133,
+          "radiusPixels": 4,
+          "x": -3,
+          "y": 2.5
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 226,
+          "pixelY": 192,
+          "radiusPixels": 4,
+          "x": -1.5,
+          "y": -0.875
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 253,
+          "pixelY": 210,
+          "radiusPixels": 4,
+          "x": -0.5,
+          "y": -1.875
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 279,
+          "pixelY": 210,
+          "radiusPixels": 4,
+          "x": 0.5,
+          "y": -1.875
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 306,
+          "pixelY": 192,
+          "radiusPixels": 4,
+          "x": 1.5,
+          "y": -0.875
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 333,
+          "pixelY": 157,
+          "radiusPixels": 4,
+          "x": 2.5,
+          "y": 1.125
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 359,
+          "pixelY": 104,
+          "radiusPixels": 4,
+          "x": 3.5,
+          "y": 4.125
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 160,
+          "pixelY": 212,
+          "radiusPixels": 4,
+          "x": -4,
+          "y": -2
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 186,
+          "pixelY": 195,
+          "radiusPixels": 4,
+          "x": -3,
+          "y": -1
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 279,
+          "pixelY": 133,
+          "radiusPixels": 4,
+          "x": 0.5,
+          "y": 2.5
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 319,
+          "pixelY": 106,
+          "radiusPixels": 4,
+          "x": 2,
+          "y": 4
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 386,
+          "pixelY": 62,
+          "radiusPixels": 4,
+          "x": 4.5,
+          "y": 6.5
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 426,
+          "pixelY": 35,
+          "radiusPixels": 4,
+          "x": 6,
+          "y": 8
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 452,
+          "pixelY": 18,
+          "radiusPixels": 4,
+          "x": 7,
+          "y": 9
+        },
+        {
+          "curve": "background-control",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": false,
+          "pixelX": 53,
+          "pixelY": 35,
+          "radiusPixels": 4,
+          "x": -8,
+          "y": 8
+        },
+        {
+          "curve": "background-control",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": false,
+          "pixelX": 106,
+          "pixelY": 71,
+          "radiusPixels": 4,
+          "x": -6,
+          "y": 6
+        },
+        {
+          "curve": "background-control",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": false,
+          "pixelX": 452,
+          "pixelY": 124,
+          "radiusPixels": 4,
+          "x": 7,
+          "y": 3
+        },
+        {
+          "curve": "background-control",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": false,
+          "pixelX": 426,
+          "pixelY": 177,
+          "radiusPixels": 4,
+          "x": 6,
+          "y": 0
+        }
+      ],
+      "reference": "independent equations y=(x*x-4)/2 and y=x+2; default #0A84FF parabola and #FF9500 line",
+      "viewport": [
+        -10,
+        10,
+        -10,
+        10
+      ],
+      "windowFrame": [
+        0,
+        31,
+        1024,
+        677
+      ]
+    },
+    "appPath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+    "beforeSaveCanvas": {
+      "canvasFrame": [
+        212,
+        315,
+        532,
+        354
+      ],
+      "diagnosticFrame": [
+        212,
+        670,
+        532,
+        38
+      ],
+      "diagnostics": [
+        "学生抛物线：Finite adaptive samples cannot prove continuity or resolve all narrow features.",
+        "学生直线：Finite adaptive samples cannot prove continuity or resolve all narrow features."
+      ],
+      "pixelHeight": 354,
+      "pixelWidth": 532,
+      "png": "02-canvas-before-save.png",
+      "pngSHA256": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31",
+      "probes": [
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 173,
+          "pixelY": 104,
+          "radiusPixels": 4,
+          "x": -3.5,
+          "y": 4.125
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 186,
+          "pixelY": 133,
+          "radiusPixels": 4,
+          "x": -3,
+          "y": 2.5
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 226,
+          "pixelY": 192,
+          "radiusPixels": 4,
+          "x": -1.5,
+          "y": -0.875
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 253,
+          "pixelY": 210,
+          "radiusPixels": 4,
+          "x": -0.5,
+          "y": -1.875
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 279,
+          "pixelY": 210,
+          "radiusPixels": 4,
+          "x": 0.5,
+          "y": -1.875
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 306,
+          "pixelY": 192,
+          "radiusPixels": 4,
+          "x": 1.5,
+          "y": -0.875
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 333,
+          "pixelY": 157,
+          "radiusPixels": 4,
+          "x": 2.5,
+          "y": 1.125
+        },
+        {
+          "curve": "parabola",
+          "expectedBlueStroke": true,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": true,
+          "observedOrangeStroke": false,
+          "pixelX": 359,
+          "pixelY": 104,
+          "radiusPixels": 4,
+          "x": 3.5,
+          "y": 4.125
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 160,
+          "pixelY": 212,
+          "radiusPixels": 4,
+          "x": -4,
+          "y": -2
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 186,
+          "pixelY": 195,
+          "radiusPixels": 4,
+          "x": -3,
+          "y": -1
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 279,
+          "pixelY": 133,
+          "radiusPixels": 4,
+          "x": 0.5,
+          "y": 2.5
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 319,
+          "pixelY": 106,
+          "radiusPixels": 4,
+          "x": 2,
+          "y": 4
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 386,
+          "pixelY": 62,
+          "radiusPixels": 4,
+          "x": 4.5,
+          "y": 6.5
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 426,
+          "pixelY": 35,
+          "radiusPixels": 4,
+          "x": 6,
+          "y": 8
+        },
+        {
+          "curve": "line",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": true,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": true,
+          "pixelX": 452,
+          "pixelY": 18,
+          "radiusPixels": 4,
+          "x": 7,
+          "y": 9
+        },
+        {
+          "curve": "background-control",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": false,
+          "pixelX": 53,
+          "pixelY": 35,
+          "radiusPixels": 4,
+          "x": -8,
+          "y": 8
+        },
+        {
+          "curve": "background-control",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": false,
+          "pixelX": 106,
+          "pixelY": 71,
+          "radiusPixels": 4,
+          "x": -6,
+          "y": 6
+        },
+        {
+          "curve": "background-control",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": false,
+          "pixelX": 452,
+          "pixelY": 124,
+          "radiusPixels": 4,
+          "x": 7,
+          "y": 3
+        },
+        {
+          "curve": "background-control",
+          "expectedBlueStroke": false,
+          "expectedOrangeStroke": false,
+          "observedBlueStroke": false,
+          "observedOrangeStroke": false,
+          "pixelX": 426,
+          "pixelY": 177,
+          "radiusPixels": 4,
+          "x": 6,
+          "y": 0
+        }
+      ],
+      "reference": "independent equations y=(x*x-4)/2 and y=x+2; default #0A84FF parabola and #FF9500 line",
+      "viewport": [
+        -10,
+        10,
+        -10,
+        10
+      ],
+      "windowFrame": [
+        0,
+        31,
+        1024,
+        677
+      ]
+    },
+    "canvasPNGHashesEqual": true,
+    "completedSteps": [
+      "new",
+      "type-two-formulas",
+      "draw-two-curves",
+      "show-exact-intersections",
+      "system-save-panel",
+      "close",
+      "system-open-panel",
+      "read-both-editors",
+      "recheck-intersections-and-canvas",
+      "preserve-file-bytes",
+      "independent-window",
+      "insert-undo-redo",
+      "save-second-document",
+      "preserve-original-window-and-file"
+    ],
+    "currentStep": "complete",
+    "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StudentWorkflow.axiom",
+    "expressions": [
+      "y=(x²−4)/2",
+      "y=x+2"
+    ],
+    "fullVisualReview": "pending",
+    "independentWindow": {
+      "computedResult": "5",
+      "computedSource": "2+3",
+      "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/IndependentWorkspace.axiom",
+      "documentSHA256": "fd00a0bc392edf02d7e1362dbf74b891da00332541f0cba429221bb69eb60339",
+      "independentTitle": "Untitled",
+      "newWindowCommand": "command-n",
+      "originalCanvasAfter": {
+        "canvasFrame": [
+          212,
+          315,
+          532,
+          354
+        ],
+        "diagnosticFrame": [
+          212,
+          670,
+          532,
+          38
+        ],
+        "diagnostics": [
+          "学生抛物线：Finite adaptive samples cannot prove continuity or resolve all narrow features.",
+          "学生直线：Finite adaptive samples cannot prove continuity or resolve all narrow features."
+        ],
+        "pixelHeight": 354,
+        "pixelWidth": 532,
+        "png": "08-original-after-independent-window.png",
+        "pngSHA256": "64cac43c57948221d7ac6b0c0f37c4de81a506c9d64705ed8ffded00344b40f3",
+        "probes": [
+          {
+            "curve": "parabola",
+            "expectedBlueStroke": true,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": true,
+            "observedOrangeStroke": false,
+            "pixelX": 173,
+            "pixelY": 104,
+            "radiusPixels": 4,
+            "x": -3.5,
+            "y": 4.125
+          },
+          {
+            "curve": "parabola",
+            "expectedBlueStroke": true,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": true,
+            "observedOrangeStroke": false,
+            "pixelX": 186,
+            "pixelY": 133,
+            "radiusPixels": 4,
+            "x": -3,
+            "y": 2.5
+          },
+          {
+            "curve": "parabola",
+            "expectedBlueStroke": true,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": true,
+            "observedOrangeStroke": false,
+            "pixelX": 226,
+            "pixelY": 192,
+            "radiusPixels": 4,
+            "x": -1.5,
+            "y": -0.875
+          },
+          {
+            "curve": "parabola",
+            "expectedBlueStroke": true,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": true,
+            "observedOrangeStroke": false,
+            "pixelX": 253,
+            "pixelY": 210,
+            "radiusPixels": 4,
+            "x": -0.5,
+            "y": -1.875
+          },
+          {
+            "curve": "parabola",
+            "expectedBlueStroke": true,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": true,
+            "observedOrangeStroke": false,
+            "pixelX": 279,
+            "pixelY": 210,
+            "radiusPixels": 4,
+            "x": 0.5,
+            "y": -1.875
+          },
+          {
+            "curve": "parabola",
+            "expectedBlueStroke": true,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": true,
+            "observedOrangeStroke": false,
+            "pixelX": 306,
+            "pixelY": 192,
+            "radiusPixels": 4,
+            "x": 1.5,
+            "y": -0.875
+          },
+          {
+            "curve": "parabola",
+            "expectedBlueStroke": true,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": true,
+            "observedOrangeStroke": false,
+            "pixelX": 333,
+            "pixelY": 157,
+            "radiusPixels": 4,
+            "x": 2.5,
+            "y": 1.125
+          },
+          {
+            "curve": "parabola",
+            "expectedBlueStroke": true,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": true,
+            "observedOrangeStroke": false,
+            "pixelX": 359,
+            "pixelY": 104,
+            "radiusPixels": 4,
+            "x": 3.5,
+            "y": 4.125
+          },
+          {
+            "curve": "line",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": true,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": true,
+            "pixelX": 160,
+            "pixelY": 212,
+            "radiusPixels": 4,
+            "x": -4,
+            "y": -2
+          },
+          {
+            "curve": "line",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": true,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": true,
+            "pixelX": 186,
+            "pixelY": 195,
+            "radiusPixels": 4,
+            "x": -3,
+            "y": -1
+          },
+          {
+            "curve": "line",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": true,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": true,
+            "pixelX": 279,
+            "pixelY": 133,
+            "radiusPixels": 4,
+            "x": 0.5,
+            "y": 2.5
+          },
+          {
+            "curve": "line",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": true,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": true,
+            "pixelX": 319,
+            "pixelY": 106,
+            "radiusPixels": 4,
+            "x": 2,
+            "y": 4
+          },
+          {
+            "curve": "line",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": true,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": true,
+            "pixelX": 386,
+            "pixelY": 62,
+            "radiusPixels": 4,
+            "x": 4.5,
+            "y": 6.5
+          },
+          {
+            "curve": "line",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": true,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": true,
+            "pixelX": 426,
+            "pixelY": 35,
+            "radiusPixels": 4,
+            "x": 6,
+            "y": 8
+          },
+          {
+            "curve": "line",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": true,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": true,
+            "pixelX": 452,
+            "pixelY": 18,
+            "radiusPixels": 4,
+            "x": 7,
+            "y": 9
+          },
+          {
+            "curve": "background-control",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": false,
+            "pixelX": 53,
+            "pixelY": 35,
+            "radiusPixels": 4,
+            "x": -8,
+            "y": 8
+          },
+          {
+            "curve": "background-control",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": false,
+            "pixelX": 106,
+            "pixelY": 71,
+            "radiusPixels": 4,
+            "x": -6,
+            "y": 6
+          },
+          {
+            "curve": "background-control",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": false,
+            "pixelX": 452,
+            "pixelY": 124,
+            "radiusPixels": 4,
+            "x": 7,
+            "y": 3
+          },
+          {
+            "curve": "background-control",
+            "expectedBlueStroke": false,
+            "expectedOrangeStroke": false,
+            "observedBlueStroke": false,
+            "observedOrangeStroke": false,
+            "pixelX": 426,
+            "pixelY": 177,
+            "radiusPixels": 4,
+            "x": 6,
+            "y": 0
+          }
+        ],
+        "reference": "independent equations y=(x*x-4)/2 and y=x+2; default #0A84FF parabola and #FF9500 line",
+        "viewport": [
+          -10,
+          10,
+          -10,
+          10
+        ],
+        "windowFrame": [
+          0,
+          31,
+          1024,
+          677
+        ]
+      },
+      "originalDocumentSHA256After": "7d93e8c29083ac62a332ed250b7faf42ad9dfef488374714070342f810247303",
+      "originalIntersectionLabelsAfter": [
+        "交点，横坐标 -2，纵坐标 0，已证明",
+        "交点，横坐标 4，纵坐标 6，已证明"
+      ],
+      "originalTitle": "StudentWorkflow.axiom",
+      "redoCommand": "command-shift-z",
+      "separateDocumentAndBlockIDs": true,
+      "sidebarCounts": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "simultaneousDocumentWindows": 2,
+      "status": "passed",
+      "undoCommand": "command-z"
+    },
+    "inputMethod": "visible native formula source editor; synthesized keyboard events",
+    "intersectionLabelsAfterReopen": [
+      "交点，横坐标 -2，纵坐标 0，已证明",
+      "交点，横坐标 4，纵坐标 6，已证明"
+    ],
+    "intersectionLabelsBeforeSave": [
+      "交点，横坐标 -2，纵坐标 0，已证明",
+      "交点，横坐标 4，纵坐标 6，已证明"
+    ],
+    "nativeUIExecuted": true,
+    "newDocumentCommand": "NSOpenPanel.NewDocumentButton",
+    "physicalMacAcceptance": "pending",
+    "reopenedDocumentSHA256": "7d93e8c29083ac62a332ed250b7faf42ad9dfef488374714070342f810247303",
+    "savedDocumentSHA256": "7d93e8c29083ac62a332ed250b7faf42ad9dfef488374714070342f810247303",
+    "schemaVersion": 2,
+    "status": "passed",
+    "studentFlowStatus": "passed",
+    "test": "testTypedCurvesIntersectionsSaveAndReopen"
+  },
+  "readback": {
+    "passed": true,
+    "verificationIssues": [],
+    "crossProtocolResultsEqual": true,
+    "protocols": {
+      "CLI": {
+        "status": "passed",
+        "independentDocumentSHA256": "fd00a0bc392edf02d7e1362dbf74b891da00332541f0cba429221bb69eb60339"
+      },
+      "MCP": {
+        "status": "passed",
+        "independentDocumentSHA256": "fd00a0bc392edf02d7e1362dbf74b891da00332541f0cba429221bb69eb60339"
+      }
+    }
+  },
+  "primaryArtifact": {
+    "id": 18316817470,
+    "bytes": 4708455,
+    "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+    "independentlyDownloadedAndHashed": true
+  },
+  "xcresultArtifact": {
+    "id": 18317671047,
+    "bytes": 9721390,
+    "sha256": "49f83d9f77601cce13cbe15f5e5ba4233ebdf64673ff64ffcbc618eca60c07a2",
+    "independentlyDownloadedByThisRecord": false
+  },
+  "readerRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52935786157",
+  "originalReceiptIdentities": [
+    {
+      "path": "artifacts/native-student-ui/Documents/IndependentWorkspace.axiom",
+      "bytes": 986,
+      "sha256": "fd00a0bc392edf02d7e1362dbf74b891da00332541f0cba429221bb69eb60339"
+    },
+    {
+      "path": "artifacts/native-student-ui/Documents/StudentWorkflow.axiom",
+      "bytes": 1020,
+      "sha256": "7d93e8c29083ac62a332ed250b7faf42ad9dfef488374714070342f810247303"
+    },
+    {
+      "path": "artifacts/native-student-ui/NativeStudentUIResults.json",
+      "bytes": 11258,
+      "sha256": "97b550974179b29e53ee2ec0b51709897adcdfb211399fe4082482ced3065d26"
+    },
+    {
+      "path": "artifacts/native-student-ui/ReadbackResults.json",
+      "bytes": 148110,
+      "sha256": "49aa6c85e12499fe1c0a4df85a4b87a03b8e7d97d2fb9207698602e14f2897e0"
+    },
+    {
+      "path": "artifacts/native-student-ui/UIResults.json",
+      "bytes": 23562,
+      "sha256": "5d722cdc795a46bcc3866cabd2ca19dae34dcc7ad421b9a39e84d1eb06f9cec5"
+    }
+  ],
+  "physicalMacAcceptance": "pending",
+  "fullVisualReview": "pending",
+  "pointDragWorkflow": "not-executed-by-this-source",
+  "decodedJobLog": "Docs/Evidence/NativeMultiwindow-7fc342f.log",
+  "note": "Workflow and environment objects above are parsed copies for review. Their original byte identities refer to the immutable source artifact, not this reserialized review JSON."
+}
