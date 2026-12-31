@@ -1,0 +1,81 @@
+name: Verify native recognition modules
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-recognition.yml'
+      - 'Package.swift'
+      - 'Sources/AxiomRecognition/**'
+      - 'Sources/AxiomAutomation/RecognitionOperations.swift'
+      - 'Sources/AxiomApp/Services/AxiomIntents.swift'
+      - 'Tests/AxiomRecognitionTests/**'
+      - 'Tests/AxiomAppTests/NativeFormulaDrawingIntentTests.swift'
+      - 'script/prepare_handwriting_formula_fixture.py'
+      - 'script/bundle_formula_model.py'
+      - 'ThirdParty/formula-model-probe.lock.json'
+      - 'Docs/ValidationCases/HandwritingFraction.*'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axiom-native-recognition-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-recognition:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
+      - name: Record native environment and tested source
+        run: |
+          uname -m
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          swift --version
+          test "$(uname -m)" = arm64
+          mkdir -p artifacts/recognition-check
+          git rev-parse HEAD > artifacts/recognition-check/source-commit.txt
+          python3 script/release_gate.py --fingerprint > artifacts/recognition-check/source-fingerprint.txt
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
+        with:
+          path: artifacts/formula-model-probe/model
+          key: formula-model-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
+          restore-keys: |
+            formula-model-probe-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
+      - name: Prepare the same verified native product dependencies
+        run: |
+          python3 script/build_native_math.py --check
+          python3 script/prepare_formula_model_probe.py
+          python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
+          python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
+      - name: Exercise actual product recognition and retain original failures
+        env:
+          AXIOM_FORMULA_MODEL_DIRECTORY: artifacts/formula-model/compiled
+          AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/formula-model-probe/fixtures
+          AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
+          AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
+        run: |
+          set -o pipefail
+          swift test --parallel --filter 'native(Formula|ImageRecognition|TwoDimensionalFixture|HandwrittenFraction)' --xunit-output artifacts/recognition-check/tests.xml 2>&1 | tee artifacts/recognition-check/swift-tests.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
+        if: always()
+        with:
+          name: Axiom-recognition-evidence-${{ github.sha }}
+          path: |
+            artifacts/recognition-check/
+            artifacts/recognition/
+            artifacts/formula-recognition/
+            artifacts/formula-model-probe/preparation.json
+            artifacts/formula-model-probe/fixtures/handwriting-source-preparation.json
+            artifacts/formula-model/compiled/Manifest.json
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14
+
+# Focused product diagnostics run independently of full app packaging. They
+# preserve every original recognition fixture and never replace the complete
+# verify/release, installed-bundle, signing or physical acceptance requirements.

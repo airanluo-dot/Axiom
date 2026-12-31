@@ -3,11 +3,49 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **51**, exclusively sourced from
+- Existing branch: `main`; numeric build: **52**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 51, shared verification passed**, prepared from
-  committed Build50 below. The publishing commit/CI must be recorded after push.
+- Current implementation: **Build 52, shared verification passed**, based on
+  committed Build51 below. The publishing commit and native CI follow this
+  checkpoint; resolve its exact source with `git log -1 --format='%H %s'`.
+  **826 XCTest +58 Swift Testing passed**, with zero failures/errors and stable
+  source fingerprint `d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0`.
+  Actual CLI/MCP passed 68 cross-module boundary cases, 12 executable domain
+  guards, 14 imported-scope evaluations and 21 exact geometry/ordering cases.
+  The existing 95 precision, 16 matrix, 30 moment, 10 function-binding and
+  recognized-LaTeX references also passed, along with 8 solver and 7 derivation
+  cases per protocol. `Evidence/Build52-ReferenceResults.json` indexes unchanged
+  original logs/XML, requests/responses, binary hashes and validation archive.
+  The first full run passed 825 XCTest but failed one pre-existing Swift Testing
+  assertion: fence-first Markdown scanning split a cross-line backtick span.
+  The original assertion was preserved; source-order literal-region scanning
+  repaired the regression. Both runs and the extra regression are retained.
+  Implemented: shared GMP/MPFR elementary intersections before render conversion;
+  certified final spatial projection; exact stable sorting/mixed comparisons;
+  correct 3D section axes/resolution/budgets; foreign declaration/builtin scope;
+  literal Markdown code; and unknown-field rejection from the actual bundled
+  workspace schema through both files and inline machine documents.
+  Before-fix executable evidence is preserved in `Evidence/Build51-Scope-Audit.zip`.
+  A focused native recognition workflow now executes the same product modules
+  and original fixtures independently of app packaging. It is additional
+  diagnostic evidence, not a replacement for the full native/release gates.
+  **No new Mac or physical acceptance is established. All 358 requirements remain.**
+  Next: inspect full and focused native CI; resolve original Vision/PencilKit,
+  formula inference, installed resources/signing/relocation and actual App Intents
+  evidence. Explicit remaining shared gaps include arc intersections, list
+  Boolean/conditional semantics and complex hyperbolic functions. Their original
+  failure examples and scope remain documented, not deleted or accepted.
+- Previous committed implementation: **Build 51**,
+  `0f16e659933d2e6166da05b06938b9e87391134c` on `main`.
+  [CI 52867051457](https://github.com/airanluo-dot/Axiom/actions/runs/52867051457)
+  portable job `163662833066` succeeded with 776 XCTest/58 Swift Testing and all
+  executable references. Its unchanged 14-member archive is preserved in
+  `Evidence/Build51-Portable-CI.zip`; exact metadata is indexed by
+  `Evidence/Build51-CIResults.json`. Native job `163662832303` cancelled after 15 minutes
+  and 1 second with runner ID 0, an empty runner name and no steps. The cause
+  is not established; no native product test or build ran.
+  Local shared verification also passed.
   **776 XCTest +58 Swift Testing** passed with zero failures/errors in the
   actual parallel build. Source fingerprint remained `2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572`.
   Actual executable checks passed 8 solver and 7 derivation cases per CLI/MCP,
@@ -33,15 +71,17 @@
   signing/relocation and physical acceptance are pending.** No release follows
   from shared tests. Next: inspect the real native CI; review its saved PNG,
   raw LaTeX/token sequence, failure chain and installed bundle behavior.
-- Latest committed implementation: **Build 50**,
+- Previous implementation: **Build 50**,
   `6a05d5e77d3d742c0791e9f83662c8d4db13ca0b`, based on Build49
   `7c12e21d58511340d5b60eb2d6e86c4b4e2a354b` on `main`.
   [Verification CI 52865416531](https://github.com/airanluo-dot/Axiom/actions/runs/52865416531)
   portable job `163657283181` succeeded: 774 XCTest/55 Swift Testing and all
   executable references. The unchanged 14-member portable artifact and exact
   metadata are retained in `Evidence/Build50-Portable-CI.zip` and
-  `Evidence/Build50-CIResults.json`. Native job `163657282653` is queued at this
-  snapshot; no native result is inferred before actual execution.
+  `Evidence/Build50-CIResults.json`. Native job `163657282653` cancelled after 15 minutes
+  and 1 second with runner ID 0, empty runner name and no steps. Its log request
+  returned BlobNotFound. The underlying cancellation cause is not established;
+  independently queueing the jobs did not produce native execution in this run.
   Shared compilation passed, followed by **774 XCTest +55 Swift Testing** with
   zero failures/errors, including the actual CI parallel mode and XML. The first
   run's two tangent failures exposed lost parentheses around negative power bases;

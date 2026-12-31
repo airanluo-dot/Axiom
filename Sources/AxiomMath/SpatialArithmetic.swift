@@ -44,7 +44,7 @@ enum SpatialMath {
     static func value(_ number: Rational, exact: Bool) throws -> MathValue {
         _ = try checked(.exact(number))
         if exact { return .exact(number) }
-        let result = number.doubleValue
+        let result = try number.roundedBinary64()
         guard result.isFinite, result != 0 || number.isZero else {
             throw MathError.resourceLimit("The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic")
         }

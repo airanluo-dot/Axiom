@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
+  "binaryBuild": 51,
+  "binarySHA256": "d14a3080d9ed4cb67ffa92fbaade7fec34fec7ee454d0d98c1bfeb6913ff7753",
+  "scope": "Original actual Build51 CLI requests and responses before Build52 repairs. Includes actual errors/unsupported capabilities and positive controls; never full acceptance. Original executable requests and all synthetic document source/exports retained.",
+  "archive": "Docs/Evidence/Build51-Scope-Audit.zip",
+  "bytes": 65069,
+  "sha256": "8bc191bfe71b1a9a9614a4ada4389b98699358779adfac05cb5ec6099f5162c5",
+  "members": [
+    {
+      "path": "artifacts/build51-scope/audit_geometry.py",
+      "bytes": 15297,
+      "sha256": "878292a429cccf90c7db88e9a993779cc140241119f910eb5db91447522fe2a9"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/Analysis.json",
+      "bytes": 2593,
+      "sha256": "7d5b6d412e5ff8487f1154bee3dbf6b1032d4475fced7e00225f2c687cae2fe0"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/BuiltinIdentityAfterDeclarationRepair.json",
+      "bytes": 6040,
+      "sha256": "530e21abd2446abd8c3b428b215db7ac7bbabfbf419f68acdec4cdca9eedbeae"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/Results.json",
+      "bytes": 208239,
+      "sha256": "d1c91858ccbb7b29283501786a689369c2d08ba59a4732f94a517e963f9e6e29"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/audit.py",
+      "bytes": 11673,
+      "sha256": "cf0c51a4495d33d623e5a4f4851fd3081bfbdab2f840cef8c7b3948ea38c1ea0"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/outside-root-sentinel.json",
+      "bytes": 33,
+      "sha256": "164d10491111214e19c6a016e9a129af06282bcb31e59dfb2977b1c60ef0586e"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/edited-presentation.md",
+      "bytes": 4720,
+      "sha256": "d67ed28843c1e2c809a3ca287829e74741d2cbc218e364788b9ec9cf4eb22ab1"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/edited-presentation.tex",
+      "bytes": 5687,
+      "sha256": "d505f21577837ef40a75d6d06a945cfce8ce456a86b93793abb1fca197d7ea19"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/latex-builtin-versus-user-root.txt",
+      "bytes": 71,
+      "sha256": "8191009b32e948ffe14cfa2e1195b5236c03cd0463f631d7a07e0d49d74e28db"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/latex-function-declarations.txt",
+      "bytes": 23,
+      "sha256": "4c4212ca5eff01f4cc073e70dc37ff254778773426eaf038ddd57eb8bf6f350d"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/markdown-escaped-delimiters.txt",
+      "bytes": 34,
+      "sha256": "81bf31251b54a64ee3841167bd2b2043367124b88a5e6192148f4361644e05f7"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/markdown-fenced-code.txt",
+      "bytes": 32,
+      "sha256": "3322a22eb9a457a3a4b00ca6a8426e3ff1e84eb24d0db34e856860aade87b7a6"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/rendered.svg",
+      "bytes": 660,
+      "sha256": "806293e32268d2385401dc1464c3476e6f94e323a3e83f3006a4672e66c25bbf"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/synthetic-input.json",
+      "bytes": 3997,
+      "sha256": "a04ba6b442e847507057ba19f5ce6b38c7318edb850cf6beac680b79aaaae2ad"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/table.csv",
+      "bytes": 69,
+      "sha256": "e972fd343f9f39c7850ce9118f920a2aa9a04a7ea34e89aa7a966c3ab19563a4"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/table.tsv",
+      "bytes": 69,
+      "sha256": "4c3da67b40ddcd854506257a055657cdc16aee99d5f78bd5fe993cf23e6175eb"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/子目录 有空格/original.axiom",
+      "bytes": 4118,
+      "sha256": "b0c449a65a26ff21b2679415a0b045f4a606f109916182846a53c61292f14f08"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/往返 有空格/mixed.json",
+      "bytes": 4118,
+      "sha256": "b0c449a65a26ff21b2679415a0b045f4a606f109916182846a53c61292f14f08"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/往返 有空格/mixed.md",
+      "bytes": 4718,
+      "sha256": "0cc1ec6a05cb9529243f941fda23ec47cb2fab8f7a5ba99559b79452dfb6793e"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/往返 有空格/mixed.mml",
+      "bytes": 6639,
+      "sha256": "7c21143fbd5131b3dff2aa88bf8e01f8620e74d840a41157513b2c9f16de270f"
+    },
+    {
+      "path": "artifacts/build51-scope/documents/work/往返 有空格/mixed.tex",
+      "bytes": 5685,
+      "sha256": "1c00a477bfe230c30759f82af081f66fcf25b0a7837e3e7fb54bb88d76e447cf"
+    },
+    {
+      "path": "artifacts/build51-scope/geometry.json",
+      "bytes": 89205,
+      "sha256": "a56e6f90f0949653e98c9727fb044bc0c6cae6df18d4e621d82901cb297b7fd3"
+    },
+    {
+      "path": "artifacts/build51-scope/plot-sections.json",
+      "bytes": 178243,
+      "sha256": "a51359c825fcfbda194165f9ef6f0c297314cff6ae03392ba55c018787452106"
+    },
+    {
+      "path": "artifacts/build51-scope/scientific.json",
+      "bytes": 44799,
+      "sha256": "c2bc5bc525bf31ed248f4295cf7e2d5ce342caa75cb6e8de296470f6e6a86ce7"
+    }
+  ]
+}

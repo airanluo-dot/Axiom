@@ -12,6 +12,9 @@ public enum GeometryFunctionBridge {
             switch operation {
             case .intersections:
                 guard arguments.count == 2 else { throw AutomationError.invalidArgument("Geometry intersections require two objects") }
+                if let points = try GeometryOperations.elementaryIntersections(arguments[0], arguments[1]) {
+                    return .list(points.map(MathValue.point))
+                }
                 let result = try GeometryOperations.intersections(geometryValue(arguments[0]), geometryValue(arguments[1]))
                 return .list(try result.map { try mathValue(.point($0)) })
             case .circumcircle:

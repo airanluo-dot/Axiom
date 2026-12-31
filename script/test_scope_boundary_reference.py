@@ -55,10 +55,46 @@ def summary_reference(data):
 def check(case, output, error):
     expected = case['expected']
     if expected['kind'] == 'error':
-        return [] if error and error.get('code') == expected['code'] else ['Expected error '+expected['code']]
+        if not error or error.get('code') != expected['code']:
+            return ['Expected error '+expected['code']]
+        fragment = expected.get('messageContains')
+        return [] if fragment is None or fragment.lower() in error.get('message','').lower() else ['Expected error explanation '+fragment]
     if error is not None:
         return ['Unexpected operation error: '+str(error)]
     kind = expected['kind']
+    if kind == 'section':
+        points = [point for segment in output.get('segments',[]) for point in segment]
+        if not points:return ['The analytic section is missing']
+        issues = []
+        if any(point.get('x') != expected['u'] or not expected['vMin'] <= point.get('y',math.nan) <= expected['vMax'] for point in points):
+            issues.append('Section coordinates do not use the two unfixed world axes')
+        if min(point.get('y',math.nan) for point in points) != expected['vMin'] or max(point.get('y',math.nan) for point in points) != expected['vMax']:
+            issues.append('Section does not cover the independent analytic interval')
+        if not 0 < output.get('evaluationCount',0) <= case['request']['arguments']['maximumEvaluations']:
+            issues.append('The supplied evaluation budget was not respected')
+        if output.get('parameters') is not None:issues.append('An implicit section acquired invented curve parameters')
+        return issues
+    if kind == 'cylinder':
+        points = output.get('vertices',[])
+        if not points or not output.get('triangles'):return ['Missing surface of revolution geometry']
+        issues = []
+        if any(not 0 <= p.get('x',math.nan) <= 1 or abs(p.get('y',math.nan)**2+p.get('z',math.nan)**2-1)>1e-14 for p in points):
+            issues.append('Vertices differ from the independent unit-radius cylinder')
+        if not 0 < output.get('evaluationCount',0) <= case['request']['arguments']['maximumEvaluations']:
+            issues.append('The supplied evaluation budget was not respected')
+        if output.get('parameters') is not None:issues.append('A revolution acquired invented parametric metadata')
+        return issues
+    if kind == 'imported-document':
+        blocks = output.get('blocks',[])
+        issues = []
+        if output.get('schemaVersion') != 1:issues.append('Missing editable workspace document')
+        if len([b for b in blocks if b.get('kind')=='expression']) != expected['expressionCount']:
+            issues.append('The imported expression count changed')
+        if 'kinds' in expected and [b.get('kind') for b in blocks] != expected['kinds']:
+            issues.append('Code or prose was converted to executable mathematics')
+        if 'notes' in expected and [b.get('source') for b in blocks if b.get('kind')=='note'] != expected['notes']:
+            issues.append('Original literal/code note source changed')
+        return issues
     if kind == 'evaluation':
         return check_evaluation(output, expected['value'])
     if kind in ('number','convert'):
@@ -157,6 +193,32 @@ def main():
         results.append({'id':case['id'],'request':case['request'],'expected':case['expected'],
                         'cli':cli_reply,'mcp':mcp[case['id']],'cliPassed':not cli_issues,'mcpPassed':not mcp_issues,
                         'cliIssues':cli_issues,'mcpIssues':mcp_issues})
+    # Recompute the actual imported expression sources in their returned scope.
+    # Use each protocol's independently returned document, including its IDs;
+    # no repaired declarations or expected formula source is substituted.
+    import_requests = []
+    import_expected_count = 0
+    for case in cases:
+        if case['expected']['kind'] != 'imported-document':continue
+        record = next(row for row in results if row['id']==case['id'])
+        import_expected_count += 2*len(case['expected'].get('evaluations',[]))
+        for protocol, document in [('cli',record['cli'].get('result',{})),('mcp',record['mcp'].get('result',{}).get('structuredContent',{}))]:
+            expressions = [b for b in document.get('blocks',[]) if b.get('kind')=='expression']
+            for index, evaluation in enumerate(case['expected'].get('evaluations',[])):
+                if evaluation['expressionIndex'] >= len(expressions):continue
+                key = protocol+'-'+case['id']+'-'+str(index)
+                request = {'operation':'evaluate','arguments':{'document':document,'expression':expressions[evaluation['expressionIndex']]['source']}}
+                import_requests.append((key,request,evaluation['value']))
+    import_results = []
+    if import_requests:
+        cli_imports,mcp_imports = exchange(args.binary_dir,[(key,request) for key,request,_ in import_requests])
+        for (key,request,expected_value),response in zip(import_requests,cli_imports):
+            rpc = mcp_imports[key]['result']
+            error = rpc['structuredContent'].get('error') if rpc.get('isError') is not False else None
+            case = {'expected':{'kind':'evaluation','value':expected_value},'request':request}
+            issues = check(case,response.get('result'),None if response.get('ok') is True else response.get('error'))
+            issues += check(case,rpc['structuredContent'],error)
+            import_results.append({'id':key,'request':request,'expectedValue':expected_value,'cli':response,'mcp':mcp_imports[key],'passed':not issues,'issues':issues})
     # Execute the returned guards at independent analytically selected parameter
     # values. The solution is (1-t,t), with exactly t=1 excluded. This checks
     # serialized scope and eager-domain behavior in addition to the exact basis.
@@ -179,16 +241,17 @@ def main():
             guard_results.append({'id':key,'request':request,'expected':expected,'cli':response,'mcp':mcp_guards[key],'passed':not issues,'issues':issues})
     if len(guard_results)!=12:raise RuntimeError('The system did not return all executable domain guards')
     if fingerprint!=source_fingerprint():raise RuntimeError('Source changed during verification')
-    failed=[x['id'] for x in results if not x['cliPassed'] or not x['mcpPassed']]+[x['id'] for x in guard_results if not x['passed']]
+    failed=[x['id'] for x in results if not x['cliPassed'] or not x['mcpPassed']]+[x['id'] for x in guard_results+import_results if not x['passed']]
+    if len(import_results)!=import_expected_count:failed.append('Missing required imported-scope evaluations')
     receipt={'schemaVersion':1,'recordedAt':datetime.now(timezone.utc).isoformat(),'sourceCommit':git_metadata('rev-parse','HEAD'),
              'sourceFingerprint':fingerprint,'worktreeChanges':git_metadata('status','--porcelain').splitlines(),
              'version':actual_version,'fixture':str(FIXTURE.relative_to(ROOT)),'fixtureSHA256':digest(FIXTURE),
              'binarySHA256':{name:digest(args.binary_dir/name) for name in ['axiom','axiom-mcp']},
-             'caseCount':len(cases),'guardCaseCount':len(guard_results),'failedCases':failed,'results':results,'guardResults':guard_results}
+             'caseCount':len(cases),'guardCaseCount':len(guard_results),'importEvaluationCount':len(import_results),'failedCases':failed,'results':results,'guardResults':guard_results,'importResults':import_results}
     output=ROOT/'artifacts/scope-boundaries/ReferenceResults.json';output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(receipt,indent=2)+'\n')
     if failed:print('Scope reference failures: '+', '.join(failed),file=sys.stderr);return 1
-    print(f'{len(cases)} independent scope-boundary cases and {len(guard_results)} serialized domain guards passed through actual CLI/MCP.')
+    print(f'{len(cases)} independent scope-boundary cases, {len(guard_results)} serialized domain guards and {len(import_results)} imported-scope evaluations passed through actual CLI/MCP.')
     return 0
 
 

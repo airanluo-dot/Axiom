@@ -431,6 +431,20 @@ func checked(_ value: MathValue) throws -> MathValue {
     return value
 }
 
+/// Compare an exact scalar with the actual value of a finite real operand,
+/// including a complex value whose imaginary part is zero. Other pairs keep
+/// their existing complex, Boolean and typed-value comparison rules.
+private func exactRealComparisonOperands(_ a: MathValue, _ b: MathValue) throws -> (Rational, Rational)? {
+    switch (a, b) {
+    case (.exact, .exact): break
+    case (.exact, _): guard b.realValue != nil else { return nil }
+    case (_, .exact): guard a.realValue != nil else { return nil }
+    default: return nil
+    }
+    let values = try ListStatistics.exactValues([a, b])
+    return (values[0], values[1])
+}
+
 func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBackend: MatrixBackend? = nil) throws -> MathValue {
     if case .list(let left) = a {
         if case .list(let right) = b {
@@ -445,7 +459,7 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
     if a.pointValue != nil || b.pointValue != nil { return try pointArithmetic(operation, a, b) }
     if a.matrixValue != nil || b.matrixValue != nil { return try matrixArithmetic(operation, a, b, backend: matrixBackend) }
     if ["=", "!=", "<", ">", "<=", ">="].contains(operation) {
-        if case .exact(let left) = a, case .exact(let right) = b {
+        if let (left, right) = try exactRealComparisonOperands(a, b) {
             switch operation {
             case "=": return .boolean(left == right)
             case "!=": return .boolean(left != right)

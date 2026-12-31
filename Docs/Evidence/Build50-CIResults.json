@@ -16,21 +16,21 @@
       "head_sha": "6a05d5e77d3d742c0791e9f83662c8d4db13ca0b",
       "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163657282653",
       "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52865416531/job/163657282653",
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "cancelled",
       "created_at": "2026-12-30T23:51:16Z",
       "started_at": "2026-12-30T23:51:16Z",
-      "completed_at": null,
+      "completed_at": "2026-12-31T00:06:17Z",
       "name": "native",
       "steps": [],
       "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163657282653",
       "labels": [
         "xcode-27"
       ],
-      "runner_id": null,
-      "runner_name": null,
-      "runner_group_id": null,
-      "runner_group_name": null
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
     },
     {
       "id": 163657283181,
@@ -172,7 +172,7 @@
     "SwiftTesting": 55,
     "logExcerpts": [
       "2026-12-30T23:52:11.6336760Z 16 focused scope/status checks passed; repository metadata valid; actual release still blocked.",
-      "2026-12-30T23:53:59.1488229Z \u2714 Test run with 55 tests in 0 suites passed after 0.090 seconds.",
+      "2026-12-30T23:53:59.1488229Z ✔ Test run with 55 tests in 0 suites passed after 0.090 seconds.",
       "2026-12-30T23:54:09.5498009Z CLI/MCP interoperability passed: linked libraries, precision, 8 solver cases, 7 shared derivations, typed unsupported derivation, documents/sliders, plotting and cancellation. Receipt: artifacts/protocol/InterfaceResults.json",
       "2026-12-30T23:54:11.4705032Z 95 independent precision cases passed through CLI and MCP; exact values/error codes and text/structured output agree.",
       "2026-12-30T23:54:12.9221297Z 16 independent matrix cases passed through CLI and MCP; Decimal100 residuals and protocol shapes agree.",
@@ -211,7 +211,7 @@
     },
     "memberCount": 14
   },
-  "nativeStatus": "queued; no assigned runner or executed step at this snapshot. No product-native result inferred.",
+  "nativeStatus": "Cancelled after 15 minutes and 1 second, with runner_id 0, empty runner_name and no steps. The job log endpoint returned BlobNotFound. The underlying scheduling/cancellation cause is not established. Independent queueing did not produce native execution for this run; no native product result is inferred.",
   "physicalAcceptance": "not-performed",
   "release": "unreleased"
 }

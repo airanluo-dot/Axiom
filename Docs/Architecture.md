@@ -59,6 +59,20 @@ actual toolchains, ABI checks and relocations. GMP/MPFR shared libraries and
 their corresponding sources accompany the app. Python is a development/reference
 tool only. App/CLI/MCP calculations do not launch it or any other process.
 
+AxiomGeometry also uses AxiomMath directly for exact elementary intersection
+predicates. Typed inputs enter the shared point/line/segment/ray/circle path
+before numerical rendering conversion. GMP determines topology and closed-path
+membership; existing MPFR projection narrows only final irrational or numerical
+coordinates. Direct numerical geometry calls use their actual binary64 input
+values. General conics retain their existing separate numerical backend; arcs
+are not silently replaced by their supporting circles. See
+`ElementaryGeometryIntersections.md` for the boundaries and actual evidence.
+
+List ordering and mixed exact/real scalar comparisons preserve exact rationals
+and the actual stored binary64 values, sharing the existing bounded conversion.
+Spatial final projection uses the same certified rational rounding instead of
+a leading-decimal approximation. See `ScientificComparisonAndScope.md`.
+
 ## Native documents and Agent sessions
 
 The macOS 27 document model delegates OS file presentation/autosave to SwiftUI's
@@ -70,6 +84,16 @@ Agent sessions are process-local and use DocumentHistory with the same workspace
 model. Timers use the same simultaneous action evaluator. CLI `serve` and MCP
 enable these sessions; one-shot CLI invocations do not advertise persistent state.
 Sessions remain unsaved until an explicit session.save.
+
+Complete workspace reads use one codec for files, imports and inline Agent
+arguments. After existing Codable/type/version/value validation, the codec
+rejects unknown original fields using an immutable field shape compiled from
+the bundled canonical schema. Known optional nulls and the open variable
+dictionary retain their semantics; this is not a second general schema engine.
+Foreign LaTeX preserves declarations and standard builtin identity through the
+existing parser. Markdown imports and math notes share source-ordered literal
+code regions. See `ForeignDocumentImport.md` for original failure and rerun
+evidence and the limits of these format adapters.
 
 ## Native rendering and recognition
 

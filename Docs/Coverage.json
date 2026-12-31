@@ -241,6 +241,13 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
         }
       ]
     },
@@ -258,6 +265,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
         }
       ]
     },
@@ -451,9 +465,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 51,
+          "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
+          "record": "Docs/Evidence/Build51-Scope-Audit.json",
+          "scope": "Actual cosh(i*pi) returned non_real_result instead of the independent complex value -1. Complex hyperbolic support remains incomplete. This failure is preserved and is not corrected by Build52."
+        }
+      ]
     },
     {
       "id": "FN-015",
@@ -965,9 +986,17 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        }
+      ]
     },
     {
       "id": "LIST-021",
@@ -1035,9 +1064,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 51,
+          "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
+          "record": "Docs/Evidence/Build51-Scope-Audit.json",
+          "scope": "Actual list and/filter request returned domain_error; scalar-only condition path has not yet been extended with per-element short-circuit semantics. This failure is preserved and is not corrected by Build52."
+        }
+      ]
     },
     {
       "id": "LIST-026",
@@ -1045,9 +1081,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 51,
+          "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
+          "record": "Docs/Evidence/Build51-Scope-Audit.json",
+          "scope": "Actual Boolean list or request returned domain_error; shape-aware lazy logic remains incomplete. This failure is preserved and is not corrected by Build52."
+        }
+      ]
     },
     {
       "id": "DIST-001",
@@ -1976,6 +2019,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomPlotTests/PlotTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Actual CLI/MCP analytic sections now use the unfixed world-axis intervals; sampling resolution and explicit section/revolution budgets verified. Shared XCTest and unit-cylinder references passed; native interaction/full 3D acceptance remains pending."
         }
       ]
     },
@@ -1985,9 +2035,17 @@
       "module": "AxiomPlot",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Actual CLI/MCP analytic sections now use the unfixed world-axis intervals; sampling resolution and explicit section/revolution budgets verified. Shared XCTest and unit-cylinder references passed; native interaction/full 3D acceptance remains pending."
+        }
+      ]
     },
     {
       "id": "PLOT3-010",
@@ -2130,6 +2188,13 @@
           "result": "Docs/Evidence/Build46-ReferenceResults.json",
           "testSource": "Tests/AxiomAppTests/NativeGeometryEditingTests.swift",
           "scope": "All 8 actual shared-operation methods passed on Linux, including exact linked values, fixed values, document versus conic angle units, four conic forms, native glider constructors, invalid bindings and preserved drafts. Dedicated SwiftUI controls are implemented; their native/physical execution and full feature acceptance remain pending."
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
         }
       ]
     },
@@ -2139,9 +2204,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        }
+      ]
     },
     {
       "id": "GEO-003",
@@ -2149,9 +2222,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        }
+      ]
     },
     {
       "id": "GEO-004",
@@ -2159,9 +2240,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        }
+      ]
     },
     {
       "id": "GEO-005",
@@ -2169,9 +2258,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        }
+      ]
     },
     {
       "id": "GEO-006",
@@ -2217,9 +2314,17 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        }
+      ]
     },
     {
       "id": "GEO-010",
@@ -2257,9 +2362,16 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 51,
+          "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
+          "record": "Docs/Evidence/Build51-Scope-Audit.json",
+          "scope": "Actual line/arc intersection returned explicit unsupported. A supporting-circle result cannot substitute for correct closed-arc membership/overlap. This failure is preserved and is not corrected by Build52."
+        }
+      ]
     },
     {
       "id": "GEO-014",
@@ -3176,9 +3288,17 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        }
+      ]
     },
     {
       "id": "WORK-006",
@@ -3326,6 +3446,13 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
         }
       ]
     },
@@ -3570,6 +3697,13 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
         }
       ]
     },
@@ -4054,6 +4188,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
         }
       ]
     },
@@ -4071,6 +4212,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
         }
       ]
     },
@@ -4210,9 +4358,17 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        }
+      ]
     },
     {
       "id": "FILES-013",
@@ -4220,9 +4376,17 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        }
+      ]
     },
     {
       "id": "FILES-014",
@@ -4239,6 +4403,13 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
         }
       ]
     },
@@ -4262,6 +4433,13 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
         }
       ]
     },
@@ -4280,6 +4458,13 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
         }
       ]
     },
@@ -4298,6 +4483,13 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
         }
       ]
     },
@@ -4315,6 +4507,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
         }
       ]
     },
@@ -4332,6 +4531,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
         }
       ]
     },
@@ -4849,9 +5055,17 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
+        }
+      ]
     },
     {
       "id": "AGENT-014",
@@ -4909,9 +5123,17 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 52,
+          "record": "Docs/DevelopmentProgress.md",
+          "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+          "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+          "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
+        }
+      ]
     },
     {
       "id": "AGENT-018",
@@ -5217,18 +5439,18 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 51,
+    "build": 52,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build51 local shared build passed776 XCTest+58 SwiftTesting with zero failures/errors and stable source fingerprint. Actual CLI13 recognition guards/unsupported-host cases passed; Linux MCP correctly omits unavailable recognition. Actual shared CLI/MCP8solver+7derivation and existing protocol checks passed. New native fast recovery, actual PKDrawing rendering/formula inference, native Intent and relocation checks remain pending. Original358 rows and original Vision/PencilKit failures retained.",
+    "validation": "Build52 local shared build passed826 XCTest+58 SwiftTesting, zero failures/errors, source fingerprint stable. Actual CLI/MCP68scope+12guards+14imported evaluations+21exactgeometry/ordering passed, with all existing precision/matrix/moment/formula/interface references. Initial old Markdown code-span failure and original Build51 counterexamples preserved. No native/physical acceptance; list Boolean/conditional, arc and complex hyperbolic gaps remain explicit.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "6a05d5e77d3d742c0791e9f83662c8d4db13ca0b",
-    "implementationParent": "6a05d5e77d3d742c0791e9f83662c8d4db13ca0b",
-    "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52865416531",
+    "previousImplementationCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
+    "implementationParent": "0f16e659933d2e6166da05b06938b9e87391134c",
+    "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52867051457",
     "previousNativeJobs": [
-      163657282653
+      163662832303
     ],
     "latestImplementationCommit": null,
     "ci": null,
@@ -5237,9 +5459,9 @@
     "modelProbeJob": 163640077046,
     "nativeJob": null,
     "ciResults": null,
-    "previousCIResults": "Docs/Evidence/Build50-CIResults.json",
-    "sourceFingerprint": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
-    "previousPortableJob": 163657283181,
-    "previousReferenceResults": "Docs/Evidence/Build50-ReferenceResults.json"
+    "previousCIResults": "Docs/Evidence/Build51-CIResults.json",
+    "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+    "previousPortableJob": 163662833066,
+    "previousReferenceResults": "Docs/Evidence/Build51-ReferenceResults.json"
   }
 }

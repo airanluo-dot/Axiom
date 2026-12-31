@@ -112,9 +112,22 @@ extension AutomationService {
                 return try .from(verifiedTangentPlane(at: point, expression: parsed, engine: engine))
             case "section":
                 guard let axis = Axis3D(rawValue: try a.string("axis", default: "z")) else { throw AutomationError.invalidArgument("axis must be x, y or z") }
-                return try .from(MeshSampler3D.crossSection(axis: axis, value: a.number("value", default: 0), bounds: bounds2D(a), function: evaluate))
+                // A section's two output coordinates are the remaining world
+                // axes. Project the same 3D viewport instead of reinterpreting
+                // its x/y ranges for every fixed axis.
+                let sectionBounds: PlotBounds2D
+                switch axis {
+                case .x: sectionBounds = .init(xMin: bounds.yMin, xMax: bounds.yMax, yMin: bounds.zMin, yMax: bounds.zMax)
+                case .y: sectionBounds = .init(xMin: bounds.xMin, xMax: bounds.xMax, yMin: bounds.zMin, yMax: bounds.zMax)
+                case .z: sectionBounds = .init(xMin: bounds.xMin, xMax: bounds.xMax, yMin: bounds.yMin, yMax: bounds.yMax)
+                }
+                return try .from(MeshSampler3D.crossSection(axis: axis, value: a.number("value", default: 0), bounds: sectionBounds,
+                    resolution: a.integer("resolution", default: 128, range: 2...1024),
+                    maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000), function: evaluate))
             default:
-                return try .from(MeshSampler3D.revolution(xRange: interval(a, defaultLower: 0, defaultUpper: 5), resolution: a.integer("resolution", default: 64, range: 4...256)) { x in try evaluate(x, 0, 0) })
+                return try .from(MeshSampler3D.revolution(xRange: interval(a, defaultLower: 0, defaultUpper: 5),
+                    resolution: a.integer("resolution", default: 64, range: 4...256),
+                    maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000)) { x in try evaluate(x, 0, 0) })
             }
         }
         guard ["surface", "implicit", "parametric"].contains(kind) else { throw AutomationError.invalidArgument("Unknown 3D plot kind") }

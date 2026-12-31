@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "title": "Independent exact geometry and ordering references",
+  "scope": "Fixed elementary constructions and represented-binary64 comparisons. All original Beta requirements remain mandatory; these cases do not claim full geometry acceptance.",
+  "referencePolicy": "Expected values are fixed by elementary equations, exact rational inequalities, and IEEE nearest-even conversion. They are never derived by reading Axiom mathematics implementations or by passing expected outputs to the product.",
+  "cases": [
+    {
+      "id": "diameter-circle-small",
+      "coverageIDs": [
+        "GEO-005",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1e-6),line((0,0),(1,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1/1000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1/1000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Substitute y=0 into x^2+y^2=r^2.",
+        "conclusion": "For every positive nonzero r, the two intersections are (-r,0) and (r,0). Their signs, cardinality, and rational values must not collapse at a numerical threshold."
+      }
+    },
+    {
+      "id": "diameter-circle-very-small",
+      "coverageIDs": [
+        "GEO-005",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1e-12),line((0,0),(1,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1/1000000000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1/1000000000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Substitute y=0 into x^2+y^2=r^2.",
+        "conclusion": "For every positive nonzero r, the two intersections are (-r,0) and (r,0). Their signs, cardinality, and rational values must not collapse at a numerical threshold."
+      }
+    },
+    {
+      "id": "diameter-circle-large",
+      "coverageIDs": [
+        "GEO-005",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1e200),line((0,0),(1,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Substitute y=0 into x^2+y^2=r^2.",
+        "conclusion": "For every positive nonzero r, the two intersections are (-r,0) and (r,0). Their signs, cardinality, and rational values must not collapse at a numerical threshold."
+      }
+    },
+    {
+      "id": "small-circle-pair-345",
+      "coverageIDs": [
+        "GEO-005",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),5e-6),circle((6e-6,0),5e-6))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "3/1000000"
+                },
+                {
+                  "exact": "-1/250000"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "3/1000000"
+                },
+                {
+                  "exact": "1/250000"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Subtract equal-radius circle equations, then use 3^2+4^2=5^2.",
+        "conclusion": "The common chord is x=3e-6 and its endpoints have y=+-4e-6."
+      }
+    },
+    {
+      "id": "near-parallel-segment-crossing",
+      "coverageIDs": [
+        "GEO-004",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(segment((0,0),(1,0)),segment((0,-1e-12),(1,1e-12)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1/2"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "The second segment has y=(2x-1)*1e-12.",
+        "conclusion": "Its unique zero is x=1/2, inside both segments. The supporting lines are not coincident."
+      }
+    },
+    {
+      "id": "exact-oblique-tangent",
+      "coverageIDs": [
+        "GEO-002",
+        "GEO-005",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(linecoefficients(3,4,-5),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "3/5"
+                },
+                {
+                  "exact": "4/5"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "The line normal is (3,4) with length 5, and its offset is 5.",
+        "conclusion": "The unit-circle tangency point is (3/5,4/5). Replacing these coefficients by independently rounded 0.6,0.8,-1 before classifying would change their exact squared relation."
+      }
+    },
+    {
+      "id": "strictly-separated-line-circle",
+      "coverageIDs": [
+        "GEO-005",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),line((0,1+1e-30),(1,1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "On the line y=1+1e-30, y^2>1.",
+        "conclusion": "The unit circle requires x^2=1-y^2<0; there is no real intersection even though the offset may round to 1 in binary64."
+      }
+    },
+    {
+      "id": "closed-segment-endpoint",
+      "coverageIDs": [
+        "GEO-004",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(segment((0,0),(1,0)),segment((1,0),(2,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Intersection of the closed x intervals [0,1] and [1,2].",
+        "conclusion": "Exactly the common endpoint (1,0)."
+      }
+    },
+    {
+      "id": "strict-segment-gap",
+      "coverageIDs": [
+        "GEO-004",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(segment((0,0),(1,0)),segment((1+1e-30,0),(2,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "The second segment starts strictly beyond x=1.",
+        "conclusion": "The two closed intervals are disjoint; a positive gap is not a shared endpoint."
+      }
+    },
+    {
+      "id": "coincident-positive-circles",
+      "coverageIDs": [
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": {
+        "method": "Both objects are the same nonzero circle.",
+        "conclusion": "Their intersection has infinitely many points, not a finite list."
+      }
+    },
+    {
+      "id": "positive-length-segment-overlap",
+      "coverageIDs": [
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(segment((0,0),(2,0)),segment((1,0),(3,0)))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": {
+        "method": "The common x interval is [1,2].",
+        "conclusion": "A positive-length overlap has infinitely many points."
+      }
+    },
+    {
+      "id": "zero-radius-circle-singleton",
+      "coverageIDs": [
+        "GEO-005",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),0),circle((0,0),0))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "A zero-radius circle is its singleton center.",
+        "conclusion": "The common set is {(0,0)}, not an infinite circle."
+      }
+    },
+    {
+      "id": "irrational-root-outside-exact-segment",
+      "coverageIDs": [
+        "GEO-004",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),segment((0,1/2),(0.8660254037844386,1/2)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "The positive root on y=1/2 is sqrt(3)/2. Squaring the positive rational endpoint 0.8660254037844386 gives a value strictly below 3/4.",
+        "conclusion": "The true root is outside the segment even though its nearest binary64 x coordinate is the same decimal spelling."
+      }
+    },
+    {
+      "id": "irrational-root-inside-next-segment",
+      "coverageIDs": [
+        "GEO-004",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),segment((0,1/2),(0.8660254037844387,1/2)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": 0.8660254037844386,
+                  "maxULPs": 0
+                },
+                {
+                  "exact": "1/2"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "The endpoint 0.8660254037844387 has square greater than 3/4, so the positive root sqrt(3)/2 is included.",
+        "conclusion": "One point; nearest-even binary64 x=0.8660254037844386 and exact y=1/2. The reflected root is negative and excluded."
+      }
+    },
+    {
+      "id": "distinct-exact-roots-with-shared-binary64-display",
+      "coverageIDs": [
+        "GEO-005",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((1,0),1e-30),line((0,0),(1,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "999999999999999999999999999999/1000000000000000000000000000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1000000000000000000000000000001/1000000000000000000000000000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Substituting y=0 yields (x-1)^2=1e-60.",
+        "conclusion": "The two rational roots 1-1e-30 and 1+1e-30 are distinct even though both round to binary64 1."
+      }
+    },
+    {
+      "id": "mixed-line-coordinates-correct-nearest-rounding",
+      "coverageIDs": [
+        "GEO-002",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(linecoefficients(10^418,0,-(1234567890123456789*10^400+1)),linecoefficients(0,a,0))",
+          "variables": {
+            "a": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": 1.2345678901234567,
+                  "maxULPs": 0
+                },
+                {
+                  "numeric": 0,
+                  "maxULPs": 0
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "The vertical line has x=(1234567890123456789*10^400+1)/10^418; the second line is y=0 with finite stored real a=1.",
+        "conclusion": "Keep the exact rational abscissa until final nearest-even conversion; independently float(Fraction(numerator,denominator)) gives the binary64 value below.",
+        "binary64Hex": "0x1.3c0ca428c59fbp+0",
+        "numerator": "12345678901234567890000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "denominator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "exact-ordering-above-two-to-53",
+      "coverageIDs": [
+        "SCI-012"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sort([9007199254740993,9007199254740992])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "9007199254740992"
+            },
+            {
+              "exact": "9007199254740993"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Compare the consecutive exact integers 2^53 and 2^53+1.",
+        "conclusion": "They remain distinct and increasing; converting the keys to binary64 before sorting is incorrect."
+      }
+    },
+    {
+      "id": "paired-exact-ordering-above-two-to-53",
+      "coverageIDs": [
+        "SCI-012"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sort([10,20],[9007199254740993,9007199254740992])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "20"
+            },
+            {
+              "exact": "10"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "The key for 20 is 2^53 and the key for 10 is 2^53+1.",
+        "conclusion": "The values must be ordered [20,10] by their exact keys."
+      }
+    },
+    {
+      "id": "stable-mixed-exact-real-sort-ties",
+      "coverageIDs": [
+        "SCI-012"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sort([10,20,30,40],[9007199254740993,a,9007199254740992,a])",
+          "variables": {
+            "a": 9007199254740992
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "20"
+            },
+            {
+              "exact": "30"
+            },
+            {
+              "exact": "40"
+            },
+            {
+              "exact": "10"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": {
+        "method": "Stored binary64 a=2^53 exactly equals the third rational key.",
+        "conclusion": "Equal keys preserve input order 20,30,40; the strictly larger 2^53+1 key comes last."
+      }
+    },
+    {
+      "id": "all-six-mixed-real-comparisons-both-orders",
+      "coverageIDs": [
+        "SCI-001"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[9007199254740993=a,a=9007199254740993,9007199254740993!=a,a!=9007199254740993,9007199254740993<a,a<9007199254740993,9007199254740993>a,a>9007199254740993,9007199254740993<=a,a<=9007199254740993,9007199254740993>=a,a>=9007199254740993]",
+          "variables": {
+            "a": 9007199254740992
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": false
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "The exact integer n=2^53+1 is strictly greater than the finite stored real a=2^53.",
+        "conclusion": "The fixture lists =, !=, <, >, <=, >=, each with n on the left and then on the right. Equality is false, and strict order determines all twelve Booleans."
+      }
+    },
+    {
+      "id": "stored-decimal-real-versus-exact-fraction",
+      "coverageIDs": [
+        "SCI-001",
+        "SCI-002"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "[1/10=a,1/10<a,a>1/10,1/10!=a,1/2=b]",
+          "variables": {
+            "a": 0.1,
+            "b": 0.5
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "boolean": false
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            },
+            {
+              "boolean": true
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": {
+        "method": "IEEE binary64 0.1 equals 3602879701896397/36028797018963968, strictly above 1/10. Binary64 0.5 is exactly 1/2.",
+        "conclusion": "Finite real inputs are compared by their stored bits, not the rounded strings 0.1 or 0.5."
+      }
+    }
+  ]
+}

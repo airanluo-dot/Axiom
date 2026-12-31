@@ -33,8 +33,7 @@ public enum MathNoteTokenizer {
             return [MathNoteToken(range: NSRange(location: 0, length: text.length), original: source)]
         }
         var result: [MathNoteToken] = [], cursor = 0
-        let codePattern = try? NSRegularExpression(pattern: #"(?s)(`+)(.*?)\1|~~~.*?~~~"#)
-        let codeRanges = codePattern?.matches(in: source, range: NSRange(location: 0, length: text.length)).map(\.range) ?? []
+        let codeRanges = Self.codeRanges(in: source)
         for match in pattern.matches(in: source, range: NSRange(location: 0, length: text.length)) {
             if codeRanges.contains(where: { NSIntersectionRange($0, match.range).length > 0 }) { continue }
             if match.range.location > cursor {

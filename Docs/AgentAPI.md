@@ -510,6 +510,31 @@ independent normal errors of constant variance around a linear conditional mean.
 Reference: [SciPy linregress documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html).
 
 
+## Three-dimensional cross-sections and revolution budgets
+
+`plot3d` with `kind: "section"` fixes the world coordinate selected by `axis`
+to `value` (default `z = 0`). The existing `Curve2D` response uses its `x/y`
+fields as the two remaining plane coordinates, in this order:
+
+| Fixed world axis | Response `x` | Response `y` | Bounds used |
+| --- | --- | --- | --- |
+| `x` | world `y` | world `z` | `yMin/yMax`, `zMin/zMax` |
+| `y` | world `x` | world `z` | `xMin/xMax`, `zMin/zMax` |
+| `z` | world `x` | world `y` | `xMin/xMax`, `yMin/yMax` |
+
+The enclosing three-dimensional bounds default to `[-5,5]` on each axis.
+`resolution` is an integer from 2 through 1024, default 128. The existing
+implicit sampler retains its finite-grid and unresolved-component warnings;
+a returned contour is a rendering approximation, not a complete zero-set proof.
+The fixed coordinate is independent of the normal-axis display bounds.
+
+`kind: "revolution"` rotates the supplied radius expression around the world
+`x` axis over `lower...upper`. Its existing resolution range is 4 through 256,
+default 64. Both operations now pass `maximumEvaluations` to their actual shared
+sampler (integer 1 through 100000000, default 4000000). Exhausting it returns
+the actual sampling error instead of silently using a different budget. Neither
+operation fabricates curve/surface parameter metadata.
+
 ## Formula-driven plot colors
 
 `plot.colors` takes a document (or `path`), either `style` or a `blockID`, and

@@ -128,7 +128,11 @@ enum GeometryFunctions {
         case "circumcircle": return .geometry(try GeometryMath.circumcircle(GeometryMath.point(a[0]), GeometryMath.point(a[1]), GeometryMath.point(a[2])))
         case "intersection", "intersections":
             let result: MathValue
-            if let first = a[0].geometryValue, let second = a[1].geometryValue, first.kind == .line, second.kind == .line {
+            if backend != nil {
+                result = try run(.intersections, Array(a.prefix(2)))
+            } else if let first = a[0].geometryValue, let second = a[1].geometryValue, first.kind == .line, second.kind == .line {
+                // Keep standalone MathEngine line intersections available;
+                // installed geometry uses its shared primitive path instead.
                 result = .list(try GeometryMath.lineIntersections(first, second).map(MathValue.point))
             } else { result = try run(.intersections, Array(a.prefix(2))) }
             guard a.count == 3 else { return result }

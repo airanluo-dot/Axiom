@@ -1160,6 +1160,570 @@
           1
         ]
       }
+    },
+    {
+      "id": "section-x-world-bounds",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "section",
+          "expression": "y=101",
+          "axis": "x",
+          "value": 0,
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": 100,
+            "yMax": 102,
+            "zMin": 20,
+            "zMax": 22
+          },
+          "resolution": 8,
+          "maximumEvaluations": 2000
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "u": 101,
+        "vMin": 20,
+        "vMax": 22
+      }
+    },
+    {
+      "id": "section-y-world-bounds",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "section",
+          "expression": "x=0",
+          "axis": "y",
+          "value": 101,
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": 100,
+            "yMax": 102,
+            "zMin": 20,
+            "zMax": 22
+          },
+          "resolution": 8,
+          "maximumEvaluations": 2000
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "u": 0,
+        "vMin": 20,
+        "vMax": 22
+      }
+    },
+    {
+      "id": "section-z-world-bounds",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "section",
+          "expression": "x=0",
+          "axis": "z",
+          "value": 21,
+          "bounds": {
+            "xMin": -1,
+            "xMax": 1,
+            "yMin": 100,
+            "yMax": 102,
+            "zMin": 20,
+            "zMax": 22
+          },
+          "resolution": 8,
+          "maximumEvaluations": 2000
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "u": 0,
+        "vMin": 100,
+        "vMax": 102
+      }
+    },
+    {
+      "id": "section-explicit-budget",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "section",
+          "expression": "x=0",
+          "resolution": 4,
+          "maximumEvaluations": 1,
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": "evaluation budget"
+      }
+    },
+    {
+      "id": "revolution-explicit-budget",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "revolution",
+          "expression": "1",
+          "resolution": 4,
+          "maximumEvaluations": 1,
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": "evaluation budget"
+      }
+    },
+    {
+      "id": "section-invalid-resolution",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "section",
+          "expression": "x=0",
+          "resolution": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": "resolution"
+      }
+    },
+    {
+      "id": "revolution-unit-cylinder",
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "revolution",
+          "expression": "1",
+          "lower": 0,
+          "upper": 1,
+          "resolution": 4,
+          "maximumEvaluations": 10000
+        }
+      },
+      "expected": {
+        "kind": "cylinder"
+      }
+    },
+    {
+      "id": "foreign-function-declaration",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "latex",
+          "text": "\\[f(x)=x^2+1\\]\n\\[f(3)\\]"
+        }
+      },
+      "expected": {
+        "kind": "imported-document",
+        "expressionCount": 2,
+        "evaluations": [
+          {
+            "expressionIndex": 1,
+            "value": {
+              "exact": "10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "foreign-forward-function-scope",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "latex",
+          "text": "\\[g(3)\\]\n\\[g(t)=f_{1}(t)+a\\]\n\\[a=\\frac{1}{3}\\]\n\\[f_{1}(x)=x^2+1\\]"
+        }
+      },
+      "expected": {
+        "kind": "imported-document",
+        "expressionCount": 4,
+        "evaluations": [
+          {
+            "expressionIndex": 0,
+            "value": {
+              "exact": "31/3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "foreign-standard-notation-and-user-names",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "latex",
+          "text": "\\[\\sqrt{4}\\]\n\\[\\operatorname{sqrt}(4)\\]\n\\[\\sqrt[3]{8}\\]\n\\[\\operatorname{root}(8,3)\\]\n\\[\\operatorname{sqrt}(t)=t+10\\]\n\\[\\operatorname{root}(t,n)=t+n\\]"
+        }
+      },
+      "expected": {
+        "kind": "imported-document",
+        "expressionCount": 6,
+        "evaluations": [
+          {
+            "expressionIndex": 0,
+            "value": {
+              "exact": "2"
+            }
+          },
+          {
+            "expressionIndex": 1,
+            "value": {
+              "exact": "14"
+            }
+          },
+          {
+            "expressionIndex": 2,
+            "value": {
+              "numeric": 2,
+              "maxULPs": 0
+            }
+          },
+          {
+            "expressionIndex": 3,
+            "value": {
+              "exact": "11"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "markdown-fenced-is-literal",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "markdown",
+          "text": "Before\n```text\n$$1+2$$\n```\nAfter"
+        }
+      },
+      "expected": {
+        "kind": "imported-document",
+        "expressionCount": 0,
+        "kinds": [
+          "note"
+        ],
+        "notes": [
+          "Before\n```text\n$$1+2$$\n```\nAfter"
+        ]
+      }
+    },
+    {
+      "id": "markdown-unclosed-fence-is-literal",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "markdown",
+          "text": "~~~text\n$$1+2$$"
+        }
+      },
+      "expected": {
+        "kind": "imported-document",
+        "expressionCount": 0,
+        "kinds": [
+          "note"
+        ],
+        "notes": [
+          "~~~text\n$$1+2$$"
+        ]
+      }
+    },
+    {
+      "id": "markdown-inline-is-literal",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "markdown",
+          "text": "😀 ``a ` $$1+2$$ b`` after"
+        }
+      },
+      "expected": {
+        "kind": "imported-document",
+        "expressionCount": 0,
+        "kinds": [
+          "note"
+        ],
+        "notes": [
+          "😀 ``a ` $$1+2$$ b`` after"
+        ]
+      }
+    },
+    {
+      "id": "markdown-escaped-is-literal",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "markdown",
+          "text": "Literal \\$\\$1+2\\$\\$ remains prose."
+        }
+      },
+      "expected": {
+        "kind": "imported-document",
+        "expressionCount": 0,
+        "kinds": [
+          "note"
+        ],
+        "notes": [
+          "Literal \\$\\$1+2\\$\\$ remains prose."
+        ]
+      }
+    },
+    {
+      "id": "markdown-executable-display-outside-code",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "markdown",
+          "text": "😀 `$$2+3$$` before\n$$4+5$$\n~~~\n$$6+7$$\n~~~\nafter"
+        }
+      },
+      "expected": {
+        "kind": "imported-document",
+        "expressionCount": 1,
+        "kinds": [
+          "note",
+          "expression",
+          "note"
+        ],
+        "notes": [
+          "😀 `$$2+3$$` before\n",
+          "\n~~~\n$$6+7$$\n~~~\nafter"
+        ],
+        "evaluations": [
+          {
+            "expressionIndex": 0,
+            "value": {
+              "exact": "9"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "json-unknown-root-is-not-lost",
+      "request": {
+        "operation": "import",
+        "arguments": {
+          "format": "json",
+          "text": "{\"blocks\": [{\"column\": 1, \"enabled\": true, \"id\": \"598814FD-A654-5CFA-B782-B069A4CB2C0F\", \"kind\": \"note\", \"source\": \"KEEP_NOTE_START\\n# 标题\\n**bold** and $sin(30)$, 5 cm.\\n```text\\n$$literal$$\\n```\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"note\"}, {\"enabled\": true, \"id\": \"06159D2A-18AF-5096-9008-F888DCE614D0\", \"kind\": \"expression\", \"source\": \"f(t)=t^2+1\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"f-definition\"}, {\"enabled\": true, \"id\": \"4A2C1A1F-76D0-51B7-A2CC-B66C100B98FC\", \"kind\": \"expression\", \"source\": \"sqrt(t)=t+10\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"sqrt-definition\"}, {\"enabled\": true, \"id\": \"5BC1EF3D-CDC2-59EC-B9B6-7C91BF1C7C75\", \"kind\": \"expression\", \"source\": \"f(3)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"f-value\"}, {\"enabled\": true, \"id\": \"CC4DA113-679B-5671-AD6F-1CE320C45C68\", \"kind\": \"expression\", \"source\": \"sqrt(4)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"user-sqrt-value\"}, {\"enabled\": true, \"id\": \"067449B1-8E48-5960-AD83-275191D94677\", \"kind\": \"expression\", \"source\": \"builtin(sqrt,4)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"builtin-sqrt-value\"}, {\"enabled\": true, \"id\": \"FC81F455-741A-5213-81DC-5FA924806B10\", \"kind\": \"expression\", \"source\": \"sin(30)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"angle-value\"}, {\"column\": 1, \"enabled\": true, \"id\": \"E5E8D4E9-4445-5B9C-A0CF-E85EB1B0C650\", \"kind\": \"table\", \"source\": \"\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"table\": {\"columns\": [\"label\", \"value\", \"unit\"], \"rows\": [[\"01\", \"a,b \\\"q\\\"\\nnext\\r\\nline\\tend\", \"mm\"], [\"中文\", \"\", \"m/s\"], [\"\", \"\", \"\"]]}, \"title\": \"table\"}, {\"asset\": {\"data\": \"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iNCIvPjwvc3ZnPg==\", \"mimeType\": \"image/svg+xml\", \"name\": \"../附件 空格.svg\"}, \"enabled\": true, \"id\": \"190E7025-3EC4-5FE9-9D2B-5D353254411A\", \"kind\": \"image\", \"source\": \"\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"asset\"}, {\"column\": 1, \"enabled\": true, \"id\": \"BFD8022E-F26E-52C8-931E-B851CB072690\", \"kind\": \"action\", \"source\": \"a -> a+1\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"timerInterval\": 0.2, \"title\": \"timer\"}], \"id\": \"B625A158-C9A2-57AB-A902-39259335F769\", \"mode\": \"professional\", \"revision\": \"7E18D2E3-06E2-43BC-B7F9-BE8A94EFE0AC\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"degrees\", \"notebookColumns\": 2, \"precision\": 50, \"randomSeed\": \"18446744073709551615\", \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"接续 roundtrip $ & \\\\ 😀\", \"variables\": {\"a\": 2}, \"unknownFutureField\": {\"valuable\": \"must not disappear\"}}"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": "unknownFutureField"
+      }
+    },
+    {
+      "id": "inline-document-unknown-style-is-not-lost",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "document": {
+            "blocks": [
+              {
+                "column": 1,
+                "enabled": true,
+                "id": "598814FD-A654-5CFA-B782-B069A4CB2C0F",
+                "kind": "note",
+                "source": "KEEP_NOTE_START\n# 标题\n**bold** and $sin(30)$, 5 cm.\n```text\n$$literal$$\n```",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1,
+                  "unknownStyleField": null
+                },
+                "title": "note"
+              },
+              {
+                "enabled": true,
+                "id": "06159D2A-18AF-5096-9008-F888DCE614D0",
+                "kind": "expression",
+                "source": "f(t)=t^2+1",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "title": "f-definition"
+              },
+              {
+                "enabled": true,
+                "id": "4A2C1A1F-76D0-51B7-A2CC-B66C100B98FC",
+                "kind": "expression",
+                "source": "sqrt(t)=t+10",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "title": "sqrt-definition"
+              },
+              {
+                "enabled": true,
+                "id": "5BC1EF3D-CDC2-59EC-B9B6-7C91BF1C7C75",
+                "kind": "expression",
+                "source": "f(3)",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "title": "f-value"
+              },
+              {
+                "enabled": true,
+                "id": "CC4DA113-679B-5671-AD6F-1CE320C45C68",
+                "kind": "expression",
+                "source": "sqrt(4)",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "title": "user-sqrt-value"
+              },
+              {
+                "enabled": true,
+                "id": "067449B1-8E48-5960-AD83-275191D94677",
+                "kind": "expression",
+                "source": "builtin(sqrt,4)",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "title": "builtin-sqrt-value"
+              },
+              {
+                "enabled": true,
+                "id": "FC81F455-741A-5213-81DC-5FA924806B10",
+                "kind": "expression",
+                "source": "sin(30)",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "title": "angle-value"
+              },
+              {
+                "column": 1,
+                "enabled": true,
+                "id": "E5E8D4E9-4445-5B9C-A0CF-E85EB1B0C650",
+                "kind": "table",
+                "source": "",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "table": {
+                  "columns": [
+                    "label",
+                    "value",
+                    "unit"
+                  ],
+                  "rows": [
+                    [
+                      "01",
+                      "a,b \"q\"\nnext\r\nline\tend",
+                      "mm"
+                    ],
+                    [
+                      "中文",
+                      "",
+                      "m/s"
+                    ],
+                    [
+                      "",
+                      "",
+                      ""
+                    ]
+                  ]
+                },
+                "title": "table"
+              },
+              {
+                "asset": {
+                  "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iNCIvPjwvc3ZnPg==",
+                  "mimeType": "image/svg+xml",
+                  "name": "../附件 空格.svg"
+                },
+                "enabled": true,
+                "id": "190E7025-3EC4-5FE9-9D2B-5D353254411A",
+                "kind": "image",
+                "source": "",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "title": "asset"
+              },
+              {
+                "column": 1,
+                "enabled": true,
+                "id": "BFD8022E-F26E-52C8-931E-B851CB072690",
+                "kind": "action",
+                "source": "a -> a+1",
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                },
+                "timerInterval": 0.2,
+                "title": "timer"
+              }
+            ],
+            "id": "B625A158-C9A2-57AB-A902-39259335F769",
+            "mode": "professional",
+            "revision": "7E18D2E3-06E2-43BC-B7F9-BE8A94EFE0AC",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "degrees",
+              "notebookColumns": 2,
+              "precision": 50,
+              "randomSeed": "18446744073709551615",
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "接续 roundtrip $ & \\ 😀",
+            "variables": {
+              "a": 2
+            }
+          },
+          "expression": "1+2"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": "unknownStyleField"
+      }
     }
-  ]
+  ],
+  "additionalAudit": {
+    "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
+    "build": 51,
+    "reference": "Analytic coordinate-axis projection and unit cylinder; exact polynomial values and standard radical identity; original Markdown code/prose bytes; published workspace schema forbids unknown properties. Original 51 cases remain unchanged."
+  }
 }

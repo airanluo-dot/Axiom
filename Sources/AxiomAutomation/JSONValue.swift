@@ -1,4 +1,5 @@
 import Foundation
+import AxiomDocument
 
 public indirect enum JSONValue: Codable, Equatable, Sendable {
     case object([String: JSONValue]), array([JSONValue]), string(String), number(Double), bool(Bool), null
@@ -29,7 +30,17 @@ public indirect enum JSONValue: Codable, Equatable, Sendable {
     public var objectValue: [String: JSONValue]? { if case .object(let o) = self { o } else { nil } }
     public subscript(_ key: String) -> JSONValue { objectValue?[key] ?? .null }
     public static func from<T: Encodable>(_ value: T) throws -> Self { try JSONDecoder().decode(Self.self, from: JSONEncoder().encode(value)) }
-    public func decode<T: Decodable>(_ type: T.Type) throws -> T { try JSONDecoder().decode(type, from: JSONEncoder().encode(self)) }
+    public func decode<T: Decodable>(_ type: T.Type) throws -> T {
+        let data = try JSONEncoder().encode(self)
+        if type == WorkspaceDocument.self {
+            // Inline machine requests must use the same field/version checks
+            // as files and imports before Codable can discard unknown keys.
+            let document = try DocumentCodec.decode(data)
+            guard let value = document as? T else { throw AutomationError.invalidArgument("Unexpected workspace document decoding type") }
+            return value
+        }
+        return try JSONDecoder().decode(type, from: data)
+    }
     public func json(pretty: Bool = false) throws -> String {
         let encoder = JSONEncoder(); encoder.outputFormatting = pretty ? [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes] : [.sortedKeys, .withoutEscapingSlashes]
         return String(decoding: try encoder.encode(self), as: UTF8.self)

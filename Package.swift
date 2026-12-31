@@ -31,7 +31,7 @@ let package = Package(
         .target(name: "AxiomMath", dependencies: ["CNativeMath"]),
         .target(name: "AxiomNumerics", dependencies: ["AxiomMath"]),
         .target(name: "AxiomPlot"),
-        .target(name: "AxiomGeometry", dependencies: ["AxiomNumerics"]),
+        .target(name: "AxiomGeometry", dependencies: ["AxiomMath", "AxiomNumerics"]),
         .target(name: "AxiomDocument", dependencies: ["AxiomResources"], resources: [.process("Resources")]),
         .target(name: "AxiomRecognition"),
         .target(name: "AxiomAutomation", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomVersion"]),

@@ -46,13 +46,7 @@ extension AutomationService {
             guard let text else { throw AutomationError.invalidArgument("Markdown must use UTF-8") }
             let normalized = text.replacingOccurrences(of: "\r\n", with: "\n")
             if let decoded = try DocumentTextFormats.readMarkdown(normalized) { document = decoded }
-            else {
-                let chunks = normalized.components(separatedBy: "$$")
-                guard chunks.count % 2 == 1 else { throw AutomationError.invalidArgument("Unclosed display-math delimiter in Markdown") }
-                for (index, chunk) in chunks.enumerated() where !chunk.isEmpty {
-                    document.blocks.append(MathBlock(kind: index % 2 == 0 ? .note : .expression, source: chunk))
-                }
-            }
+            else { document.blocks = try DocumentTextFormats.importForeignMarkdown(normalized) }
         case "tex", "latex":
             guard let text else { throw AutomationError.invalidArgument("LaTeX must use UTF-8") }
             let normalized = text.replacingOccurrences(of: "\r\n", with: "\n")
@@ -269,25 +263,6 @@ enum DocumentTextFormats {
         let document = try DocumentCodec.decode(Data(json.utf8))
         guard String(text[..<start.lowerBound]) == (try latexBody(document, mathModules: mathModules)) else { throw AutomationError.invalidArgument("The LaTeX presentation differs from its embedded Axiom source. Resolve both edited versions, or remove the source comments to import the edited TeX without discarding them.") }
         return document
-    }
-    static func importForeignLaTeX(_ text: String, engine: MathEngine) throws -> [MathBlock] {
-        let regex = try NSRegularExpression(pattern: #"\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$"#)
-        let matches = regex.matches(in: text, range: NSRange(text.startIndex..., in: text))
-        if matches.isEmpty {
-            if let parsed = try? engine.parse(text) { return [MathBlock(kind: .expression, source: parsed.description)] }
-            return text.isEmpty ? [] : [MathBlock(kind: .note, title: "LaTeX source", source: text)]
-        }
-        var blocks: [MathBlock] = [], cursor = text.startIndex
-        for match in matches {
-            guard let full = Range(match.range, in: text), let inner = Range(match.range(at: match.range(at: 1).location == NSNotFound ? 2 : 1), in: text) else { continue }
-            if cursor < full.lowerBound { blocks.append(MathBlock(kind: .note, source: String(text[cursor..<full.lowerBound]))) }
-            let source = String(text[inner])
-            if let parsed = try? engine.parse(source) { blocks.append(MathBlock(kind: .expression, source: parsed.description)) }
-            else { blocks.append(MathBlock(kind: .note, title: "Unparsed LaTeX display source", source: String(text[full]))) }
-            cursor = full.upperBound
-        }
-        if cursor < text.endIndex { blocks.append(MathBlock(kind: .note, source: String(text[cursor...]))) }
-        return blocks
     }
     static func mathML(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) throws -> String {
         let engine = try parsingEngine(document, mathModules: mathModules)

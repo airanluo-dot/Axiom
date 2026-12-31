@@ -374,6 +374,7 @@ public enum GeometryOperations {
 
     public static func intersections(_ first: GeometryValue, _ second: GeometryValue, tolerance: Double = 1e-10) throws -> [GeometryPoint] {
         guard tolerance > 0, tolerance.isFinite else { throw GeometryError.invalid("Intersection tolerance must be positive.") }
+        if let elementary = try ElementaryIntersections.evaluate(first, second) { return elementary }
         func carrier(_ value: GeometryValue) throws -> GeometryValue {
             switch value {
             case .segment(let segment): return segment.length == 0 ? .point(segment.start) : .line(try GeometryLine(through: segment.start, and: segment.end))
@@ -396,44 +397,6 @@ public enum GeometryOperations {
         switch (a, b) {
         case (.point(let point), _): candidates = contains(point, in: b) ? [point] : []
         case (_, .point(let point)): candidates = contains(point, in: a) ? [point] : []
-        case (.line(let l), .line(let m)):
-            let determinant = l.a * m.b - l.b * m.a
-            if abs(determinant) <= tolerance {
-                if abs(l.signedDistance(to: m.origin)) <= tolerance {
-                    if case .line = first { throw GeometryError.nonUniqueIntersection }
-                    if case .line = second { throw GeometryError.nonUniqueIntersection }
-                    if case .ray(let firstRay) = first, case .ray(let secondRay) = second, firstRay.direction.dot(secondRay.direction) > 0 { throw GeometryError.nonUniqueIntersection }
-                    func endpoints(_ value: GeometryValue) -> [GeometryPoint] {
-                        switch value { case .segment(let segment): [segment.start, segment.end]; case .ray(let ray): [ray.origin]; default: [] }
-                    }
-                    var common: [GeometryPoint] = []
-                    for point in endpoints(first) + endpoints(second) where contains(point, in: first) && contains(point, in: second) {
-                        if !common.contains(where: { $0.distance(to: point) <= tolerance }) { common.append(point) }
-                    }
-                    if common.count > 1 { throw GeometryError.nonUniqueIntersection }
-                    return common
-                }
-                return []
-            }
-            candidates = [GeometryPoint(x: (l.b * m.c - l.c * m.b) / determinant, y: (l.c * m.a - l.a * m.c) / determinant)]
-        case (.line(let line), .circle(let circle)), (.circle(let circle), .line(let line)):
-            let distance = line.signedDistance(to: circle.center)
-            let squared = circle.radius * circle.radius - distance * distance
-            if squared < -tolerance * max(1, circle.radius * circle.radius) { return [] }
-            let center = line.projection(of: circle.center)
-            if abs(squared) <= tolerance * max(1, circle.radius * circle.radius) { candidates = [center] }
-            else { let offset = line.direction * sqrt(max(0, squared)); candidates = [center - offset, center + offset] }
-        case (.circle(let firstCircle), .circle(let secondCircle)):
-            let delta = secondCircle.center - firstCircle.center, distance = delta.length, r = firstCircle.radius, s = secondCircle.radius
-            if distance <= tolerance {
-                if abs(r - s) <= tolerance { if r == 0 { return [firstCircle.center] }; throw GeometryError.nonUniqueIntersection }
-                return []
-            }
-            if distance > r + s + tolerance || distance < abs(r - s) - tolerance { return [] }
-            let along = (r * r - s * s + distance * distance) / (2 * distance), h2 = r * r - along * along
-            let direction = delta * (1 / distance), center = firstCircle.center + direction * along
-            if h2 <= tolerance * max(1, r * r) { candidates = [center] }
-            else { let offset = GeometryPoint(x: -direction.y, y: direction.x) * sqrt(h2); candidates = [center - offset, center + offset] }
         case (.line(let line), .conic(let conic)), (.conic(let conic), .line(let line)):
             let p = line.origin, d = line.direction, c = conic.coefficients
             let aa = c[0] * d.x * d.x + c[1] * d.x * d.y + c[2] * d.y * d.y

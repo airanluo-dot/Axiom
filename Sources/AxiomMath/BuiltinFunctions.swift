@@ -145,9 +145,15 @@ enum BuiltinFunctions {
                 for value in list { if !result.contains(value) { result.append(value) } }
                 return .list(result)
             }
-            let keys = try (values.count == 2 ? values[1].requireList() : list).map { try $0.requireReal() }
+            // Preserve exact keys and the actual stored bits of finite real
+            // keys. Narrowing first can turn distinct rationals into a tie.
+            let keys = try ListStatistics.exactValues(values.count == 2 ? values[1].requireList() : list)
             guard keys.count == list.count else { throw MathError.dimensionMismatch("Sort keys must match the list length") }
-            return .list(list.indices.sorted { keys[$0] == keys[$1] ? $0 < $1 : keys[$0] < keys[$1] }.map { list[$0] })
+            let order = try list.indices.sorted { left, right in
+                try Task.checkCancellation()
+                return keys[left] == keys[right] ? left < right : keys[left] < keys[right]
+            }
+            return .list(order.map { list[$0] })
         case "at":
             try arity(name, values, 2...2); let list = try values[0].requireList()
             if case .list(let indices) = values[1] {

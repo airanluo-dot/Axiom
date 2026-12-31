@@ -12,7 +12,11 @@ public enum DocumentCodec {
         return try encoder.encode(document.validated())
     }
     public static func decode(_ data: Data) throws -> WorkspaceDocument {
-        try JSONDecoder().decode(WorkspaceDocument.self, from: data).validated()
+        let document = try JSONDecoder().decode(WorkspaceDocument.self, from: data).validated()
+        // Inspect original keys after the existing type/version/value checks;
+        // re-encoding the decoded value would already have discarded them.
+        try WorkspaceDocumentFields.check(data)
+        return document
     }
 }
 

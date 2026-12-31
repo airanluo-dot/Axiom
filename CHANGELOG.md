@@ -94,6 +94,20 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
   the same offline Core ML image engine, with raw source/render/model provenance
   and shared UI, CLI/MCP and App Intent access. Added original-stroke native and
   relocated-bundle checks; their actual macOS results remain required.
+- Reused GMP/MPFR for elementary intersection topology and final coordinates,
+  preserving exact source coefficients, closed path domains and explicit
+  overlap/representation errors; repaired the typed line shortcut and spatial
+  final rounding instead of retaining the old leading-digit approximation.
+- Preserved exact keys in stable sorting and exact-versus-binary64 comparisons;
+  corrected cross-section world-axis bounds and actual section/revolution budgets.
+- Preserved foreign LaTeX declarations and standard builtin notation, kept
+  Markdown code literal, and repaired the observed existing multiline code-span
+  regression without weakening its test. Complete workspace reads now reject
+  unknown fields using their bundled schema before any file or inline API write
+  can discard data. Existing optional-null and variable-dictionary semantics stay.
+- Added independent executable geometry/ordering and imported-scope references,
+  plus focused native recognition diagnostics. Original failures and every
+  requirement remain in durable evidence; code checkpoints are not releases.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

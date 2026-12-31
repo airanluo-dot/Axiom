@@ -15,12 +15,15 @@ python3 script/version.py
 python3 script/build_native_math.py --check
 python3 script/verify_swiftmath.py
 python3 script/prepare_formula_model_probe.py
+python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
 python3 script/bundle_formula_model.py --output artifacts/formula-model/compiled
 ./script/package_app.sh debug
 AXIOM_NATIVE_APP_BUNDLE=dist/Axiom.app \
 AXIOM_FORMULA_MODEL_DIRECTORY=artifacts/formula-model/compiled \
 AXIOM_FORMULA_FIXTURE_DIRECTORY=artifacts/formula-model-probe/fixtures \
 AXIOM_FORMULA_RESULT_OUTPUT=artifacts/formula-recognition \
+AXIOM_RECOGNITION_FIXTURE_OUTPUT=artifacts/recognition \
+AXIOM_RENDER_FIXTURE_OUTPUT=artifacts/rendering \
 swift test --parallel
 python3 script/test_native_math.py
 python3 script/test_interfaces.py
