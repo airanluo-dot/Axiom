@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "scope": "DIST-008 independently executed focused Linux verification; full native product acceptance remains pending.",
+  "sourceCommit": "0d4bf2f6d8ddc323ff805e8cb4d8c992fdd67460",
+  "workflowRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52922179606",
+  "workflowJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52922179606/job/163844682164",
+  "workflowConclusion": "success",
+  "verifiedReadbackRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52923149555",
+  "verifiedReadbackJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52923149555/job/163847840708",
+  "environment": {
+    "host": "GitHub Actions ubuntu-24.04",
+    "container": "swift:6.2-noble",
+    "architecture": "x86_64",
+    "localExecution": false,
+    "nativeMacExecution": false,
+    "swift": "Swift version 6.2.4 (swift-6.2.4-RELEASE)"
+  },
+  "originalArtifact": {
+    "id": 18312063240,
+    "sourceCommit": "0d4bf2f6d8ddc323ff805e8cb4d8c992fdd67460",
+    "bytes": 38341,
+    "sha256": "a2597bcaa5514d103c9d793412cbc3c929f4585407da872fc5a7bc1e6dd53c9a",
+    "repositoryFile": "Docs/Evidence/DiscreteDistribution-Build64-After.zip"
+  },
+  "receipt": {
+    "path": "artifacts/discrete-distribution/ReferenceResults.json",
+    "bytes": 131985,
+    "sha256": "b8947e1110f477601e9c67fe5eeb4428e668ddafd225c6ff5229cd61cca560ee",
+    "sourceCommit": "0d4bf2f6d8ddc323ff805e8cb4d8c992fdd67460",
+    "sourceFingerprint": "ef3ce943834ddf256f937d828b4e47b520c57bb9e6ae70bce3bd6447ce3db7f4",
+    "version": {
+      "build": "64",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    },
+    "binarySHA256": {
+      "axiom": "3adcf069dd32483c0020c544dd9f926230bbaa17d812c89d6949c5bdde69a245",
+      "axiom-mcp": "7400f41d557364d6509b117efa81e31e69d84a6d694f7a595dc350ae5d550378"
+    },
+    "caseCount": 50,
+    "cliPassed": 50,
+    "mcpPassed": 50,
+    "verificationIssues": [],
+    "passed": true
+  },
+  "xunit": {
+    "path": "artifacts/discrete-distribution/swift-tests.xml",
+    "bytes": 7676,
+    "sha256": "1093479d1eb7c6a83487ef86580744bf9fc59cf8e6b248139dcdff956667d80e",
+    "caseCount": 46,
+    "cases": [
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testExpressionNormalizationAndExactJumpSelectionUseTheSharedMeasure",
+        "time": "0.028480616"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testPDFPMFAndDomainConventionsRemainExplicit",
+        "time": "0.041702614"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testDocumentListsAndSampleSeedsSurviveSavingAndReopening",
+        "time": "0.041716984"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testQueryBroadcastingDoesNotSplitTheDistributionDataLists",
+        "time": "0.041883102"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testStructuredRandomOperationKeepsTheActualSeedAndPositiveSupport",
+        "time": "0.015818286"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalValueBridgeTests",
+        "name": "testTwoSampleAndCategoricalTestsUseSharedNumericalResults",
+        "time": "0.041899153"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalValueBridgeTests",
+        "name": "testPersistedSeedAndProfessionalTypedValuesAgreeWithAgentEvaluation",
+        "time": "0.052416014"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalValueBridgeTests",
+        "name": "testDistributionMembersPreserveDiscreteEndpointAndMassSemantics",
+        "time": "0.05557345"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalValueBridgeTests",
+        "name": "testInferenceNullAndConfidenceRecomputeWithSummaryEquivalence",
+        "time": "0.055722998"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testCancellationReachesTheExactMeasure",
+        "time": "0.019278775"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testCumulativeWeightsRetainEveryPositiveAtomAtQuantileBoundaries",
+        "time": "0.017924606"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testExactProbabilitiesDoNotCrossAJumpDuringProjection",
+        "time": "0.019028746"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testExistingRoundedPDFAndFiniteSupportBoundaryRulesAreUnchanged",
+        "time": "0.018912867"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testFiniteWeightsNormalizeWhenTheirSumExceedsBinary64",
+        "time": "0.017996637"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testInvalidDataAndZeroWeightsRemainExplicit",
+        "time": "0.016990685"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testRepeatedPointsAndClosedIntervalsRetainTheirCombinedMass",
+        "time": "0.016869149"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testProbabilitiesRoundOnlyAfterTheFullWeightSum",
+        "time": "0.018860746"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testSignedZeroSupportEntriesKeepTheirStableOrder",
+        "time": "0.020151544"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testTheExistingSeedStreamAndScaleInvariantSamplingArePreserved",
+        "time": "0.016228532"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testWeightedMomentsKeepFiniteDeviationWhenVarianceCannotFit",
+        "time": "0.016830997"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionDensityScalingTests",
+        "name": "testExistingSupportAndFiniteParameterContractsRemainExplicit",
+        "time": "0.01554945"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testBetaRetainsRepresentableDeviationWhenMeanAndVarianceAreTooSmall",
+        "time": "0.017697289"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionDensityScalingTests",
+        "name": "testIndependentScaledDensityValuesRetainRepresentableTails",
+        "time": "0.01969431"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testNormalAndExponentialDeviationDoesNotDependOnRepresentableVariance",
+        "time": "0.01472649"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testFVarianceAndLocationScaleStudentDeviationUseOriginalExactInputs",
+        "time": "0.01697692"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testBetaComplementsUseUpperTailRatherThanRoundedCDF",
+        "time": "0.0148493"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testSymmetricBetaMomentsSurviveIntermediateOverflow",
+        "time": "0.019536158"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testCDFAndStrictSurvivalPartitionProbabilityAtFiniteAndInfiniteBounds",
+        "time": "0.016447056"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testGammaAndChiSquareDirectUpperTailsAndTinyShape",
+        "time": "0.014019673"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testLargeDegreeBetaRatioAndStudentNormalLimit",
+        "time": "0.010865149"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testGeometricExponentialDiscreteAndFTailsRetainSmallMass",
+        "time": "0.015530963"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testNarrowNormalIntervalUsesDensityInsteadOfCancellingCentralCDFs",
+        "time": "0.015686636"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testNormalRightTailAndEightToNineIntervalRemainNonzero",
+        "time": "0.015670584"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testPoissonAndBinomialIntervalsKeepBothIntegerEndpoints",
+        "time": "0.014678124"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testStudentDirectComplementFixesThePublishedPooledTRegression",
+        "time": "0.014781766"
+      },
+      {
+        "classname": "AxiomMathTests.DiscreteDistributionModelTests",
+        "name": "testExpressionConstructorKeepsDataListsAndOptionalEqualWeights",
+        "time": "0.014775863"
+      },
+      {
+        "classname": "AxiomMathTests.DiscreteDistributionModelTests",
+        "name": "testFiniteOriginalWeightsSurviveConstructionAndRoundTrip",
+        "time": "0.015490853"
+      },
+      {
+        "classname": "AxiomMathTests.DiscreteDistributionModelTests",
+        "name": "testInvalidWeightedDataRemainRejected",
+        "time": "0.015140041"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testDistributionRandomBackendReceivesExactSeedAndValidatesShape",
+        "time": "0.021138864"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testFunctionRandomSeedsUseTheirOwnArgumentsAndRestoreCallerState",
+        "time": "0.014594222"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testDistributionConstructorsValidateAndPreserveDataArguments",
+        "time": "0.032980552"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testMemberSelectorsAreNotFreeVariablesAndSurviveSubstitution",
+        "time": "0.017991473"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testGeometryArgumentsRetainReproducibleFunctionSampling",
+        "time": "0.024765149"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testUndefinedMomentsAndGenuineDegenerateDistributionsRemainDistinct",
+        "time": "0.117539981"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testStatisticalModelsRoundTripWithoutLosingOriginalInputs",
+        "time": "0.013323651"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testRandomSamplingIsReproducibleBoundedAndPreservesExactChoices",
+        "time": "0.038480167"
+      }
+    ],
+    "newDiscreteCaseCount": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  "executedCommands": [
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "python3 script/version.py",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "swift test --parallel --filter 'DiscreteMeasureTests|DiscreteDistributionModelTests|DiscreteDistributionBridgeTests|DistributionTailTests|DistributionDensityScalingTests|DistributionMomentScalingTests|StatisticalValueTests|StatisticalValueBridgeTests' --xunit-output artifacts/discrete-distribution/swift-tests.xml",
+    "python3 script/test_discrete_distribution_reference.py"
+  ],
+  "originalNegative": "Docs/Evidence/DiscreteDistribution-Build64-Before.json",
+  "firstImplementationFailure": "Docs/Evidence/DiscreteDistribution-Build64-FirstImplementation.json",
+  "comparison": {
+    "originalCaseCount": 46,
+    "originalCaseObjectsUnchanged": true,
+    "before": {
+      "CLI": 33,
+      "MCP": 33
+    },
+    "after": {
+      "CLI": 46,
+      "MCP": 46
+    },
+    "additionalStructuredSamplingCases": 4
+  },
+  "structuredSamplingResults": [
+    {
+      "id": "structured-sampling-fixed-seed",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "requests": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "atomic": false,
+            "results": [
+              {
+                "ok": true,
+                "result": [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "structured-sampling-fixed-seed",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"atomic\":false,\"results\":[{\"ok\":true,\"result\":[1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1]}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "atomic": false,
+              "results": [
+                {
+                  "ok": true,
+                  "result": [
+                    1,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "structured-sampling-overflow-scale",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "requests": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  4.49423283715579e+307,
+                  1.348269851146737e+308
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "atomic": false,
+            "results": [
+              {
+                "ok": true,
+                "result": [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "structured-sampling-overflow-scale",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"atomic\":false,\"results\":[{\"ok\":true,\"result\":[1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1]}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "atomic": false,
+              "results": [
+                {
+                  "ok": true,
+                  "result": [
+                    1,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "structured-sampling-zero-weight-ends",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "requests": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  -9,
+                  0,
+                  1,
+                  9
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  0,
+                  1,
+                  3,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "atomic": false,
+            "results": [
+              {
+                "ok": true,
+                "result": [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "structured-sampling-zero-weight-ends",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"atomic\":false,\"results\":[{\"ok\":true,\"result\":[1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1]}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "atomic": false,
+              "results": [
+                {
+                  "ok": true,
+                  "result": [
+                    1,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "structured-sampling-zero-count",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "requests": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  7
+                ],
+                "count": 0,
+                "randomSeed": "0"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "batchSamples": []
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "atomic": false,
+            "results": [
+              {
+                "ok": true,
+                "result": []
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "structured-sampling-zero-count",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"atomic\":false,\"results\":[{\"ok\":true,\"result\":[]}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "atomic": false,
+              "results": [
+                {
+                  "ok": true,
+                  "result": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parallelIntegration": {
+    "commit": "74f65a51bf6b5b139c6eef54b017708114c7caad",
+    "first50CaseObjectsMatchThisFixture": true,
+    "additionalInvalidEnvelopeControls": 4,
+    "note": "The extra four schema rejection controls are not part of this independent 50-case receipt. Preserve the 54-case integrated fixture and use its own source-matched result."
+  },
+  "limitations": [
+    "Input support and weights retain the existing finite binary64 contract; no new arbitrary-precision data format is claimed.",
+    "The fixed seed check proves deterministic interoperability for the supplied draws, not statistical randomness.",
+    "Native macOS compilation, UI and full original 358-requirement final acceptance remain pending."
+  ]
+}
