@@ -1,5 +1,11 @@
 # Axiom development continuation
 
+[3c00c60](https://github.com/airanluo-dot/Axiom/commit/3c00c605519bc8ced99619e7f9b34dcfe47fc4b3)
+回收了当前分支的统计字段修复。与其第一父提交比较，除接续和覆盖记录外，
+全部 16 个变动文件在本分支均已逐字节一致。合并保留按源码区分的历史证据、
+现行 Beta 1 试用规则、已验证的原生测试宿主和全部原始需求。后续以提交对应的
+Mac 运行结果为准。
+
 ## InverseResidual68 on `codex/cloud-computation-20261231`, build 68
 
 Parent `3de04eb9b17ba9759d8042be435d6e48b6cb3c4c`. The source fingerprint is
