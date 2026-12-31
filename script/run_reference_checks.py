@@ -66,6 +66,7 @@ SUITES = (
     'test_discrete_distribution_reference.py',
     'test_discrete_exact_reference.py',
     'test_geometry_measurement_reference.py',
+    'test_geometry_constraint_residual_reference.py',
     'test_workspace_radians.py',
     'test_format_roundtrip_reference.py',
     'test_student_workflow.py',

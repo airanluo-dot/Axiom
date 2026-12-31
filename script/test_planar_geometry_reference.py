@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check fixed planar constructions, measurements and geometric constraints through CLI and MCP."""
 from fractions import Fraction
+from segment_length_reference import difference
 import json
 import math
 from pathlib import Path
@@ -31,6 +32,15 @@ def residuals(nodes, constraints):
     def direction(p,q):
         return tuple(Fraction(x)-Fraction(y) for x,y in zip(points[q],points[p]))
 
+    def length_difference(a, b, c, d):
+        # Round the full difference only after subtracting independent
+        # high-precision roots of the exact dyadic squared lengths.
+        value = difference([*a, *b, *c, *d])
+        projected = float(value)
+        if value and projected == 0:
+            raise ValueError('Nonzero distance residual falls below binary64')
+        return projected
+
     def line(name):
         construction = constructions[name]['line']
         p,q = construction['through'],construction['and']
@@ -50,7 +60,7 @@ def residuals(nodes, constraints):
             delta = [x-y for x,y in zip(points[params['_0']],points[params['_1']])]
             result.extend(delta if kind=='coincident' else [delta[1 if kind=='horizontal' else 0]])
         elif kind=='distance':
-            result.append(math.dist(points[params['first']],points[params['second']])-params['value'])
+            result.append(length_difference(points[params['first']], points[params['second']], (0, 0), (params['value'], 0)))
         elif kind=='angle':
             a,b = direction(params['vertex'],params['first'])
             c,d = direction(params['vertex'],params['second'])
@@ -66,14 +76,14 @@ def residuals(nodes, constraints):
             result.append(a*(u-x)+b*(v-y))
         elif kind=='pointOnCircle':
             circle = constructions[params['circle']]['circleRadius']
-            result.append(math.dist(points[params['point']],points[circle['center']])-circle['radius'])
+            result.append(length_difference(points[params['point']], points[circle['center']], (0, 0), (circle['radius'], 0)))
         elif kind in ('parallel','perpendicular'):
             a,b,_ = line(params['_0'])
             c,d,_ = line(params['_1'])
             result.append(a*d-b*c if kind=='parallel' else a*c+b*d)
         elif kind=='equalLength':
-            lengths = [math.dist(points[params[key+'Start']],points[params[key+'End']]) for key in ('first','second')]
-            result.append(lengths[0]-lengths[1])
+            result.append(length_difference(points[params['firstStart']], points[params['firstEnd']],
+                                            points[params['secondStart']], points[params['secondEnd']]))
         else:
             raise ValueError('Unverified constraint kind '+kind)
     return result

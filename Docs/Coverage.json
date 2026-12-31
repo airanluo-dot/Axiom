@@ -3741,6 +3741,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "Recovered the circumradius before center rounding, checked subnormal areas and circumference."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "243079c8f7c8ad6e636376ab89fd4774e01d926e1713cd6b73090e83533b295f",
+          "record": "Docs/Evidence/Cloud-LengthResiduals.json",
+          "scope": "A circle defined by its through point retains the actual center-to-point segment for constraint evaluation."
         }
       ]
     },
@@ -4106,6 +4112,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "22 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "243079c8f7c8ad6e636376ab89fd4774e01d926e1713cd6b73090e83533b295f",
+          "record": "Docs/Evidence/Cloud-LengthResiduals.json",
+          "scope": "GMP squared displacements and MPFR outward length differences before the final binary64 projection."
         }
       ]
     },
@@ -4123,6 +4135,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "6 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "243079c8f7c8ad6e636376ab89fd4774e01d926e1713cd6b73090e83533b295f",
+          "record": "Docs/Evidence/Cloud-LengthResiduals.json",
+          "scope": "Coordinate and target differences checked against direct 1800-digit roots, with exact tolerance decisions."
         }
       ]
     },
@@ -4478,6 +4496,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "17 fixed constraint cases. Residuals are independently recomputed on the returned document. The original convergence tolerance is unchanged."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "243079c8f7c8ad6e636376ab89fd4774e01d926e1713cd6b73090e83533b295f",
+          "record": "Docs/Evidence/Cloud-LengthResiduals.json",
+          "scope": "All 17 original solver cases, true residual comparison at the tolerance tie, local finite differences and power-of-two coordinate updates."
         }
       ]
     },
@@ -8629,19 +8653,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The separate cea46e9 Mac debug test completed the typed student workflow. Actual system panels saved and reopened the file. Both canvases were 532 × 354 with identical PNGs. All 19 probes passed on both, along with both exact intersections and two packaged readbacks. On this Linux checkout the strengthened verifier rechecked the 18 originals against the actual xcresult attachment, rejected 11 altered controls, and read the original Mac document with the current Build 65 helpers.",
+    "validation": "The seven original range methods initially had six failed methods. CLI and MCP each improved from 3/17 to 17/17 with identical request fixtures. All 152 planar cases and 20 adapter checks still pass. Linux passed 189 XCTest and 6 Swift Testing cases, plus 99 segment comparisons and the original 61 independent projection ABI checks. This includes signed, subnormal and overflowing segment pairs and a rounding boundary requiring 4096-bit refinement.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "0c95514467c5926b4df7116ace1d86fc16a6c19c",
+    "implementationParent": "bcd082f1361b8c2b38900d9121bef90331404c96",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "7a3c64e28b7b749d433a6a031b0d7c4362d3bd03b49bf10667de8f9e5eda9c4d",
+    "sourceFingerprint": "243079c8f7c8ad6e636376ab89fd4774e01d926e1713cd6b73090e83533b295f",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-StudentArchiveCheck.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-LengthResiduals.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "8eecb43bbc4a9b5d5d5e307323ad5410836c63a3",

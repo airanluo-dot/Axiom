@@ -6,6 +6,8 @@ on:
       - 'Sources/**'
       - 'Tests/AxiomGeometryTests/**'
       - 'script/test_geometry_measurement_reference.py'
+      - 'script/test_geometry_constraint_residual_reference.py'
+      - 'Docs/ValidationCases/GeometryConstraintResiduals.json'
       - 'Docs/ValidationCases/GeometryMeasurementRange.json'
       - 'ThirdParty/**'
       - 'Package.swift'
@@ -64,7 +66,7 @@ jobs:
           source = git_metadata("rev-parse", "HEAD")
           if not source or source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
-          base = "74f65a51bf6b5b139c6eef54b017708114c7caad"
+          base = "8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5"
           receipt = {
               "schemaVersion": 1,
               "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -98,6 +100,11 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_geometry_measurement_reference.py 2>&1 | tee artifacts/geometry-measurement/reference.log
+      - name: Verify independently recomputed constraint residuals
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_geometry_constraint_residual_reference.py 2>&1 | tee artifacts/geometry-measurement/residual-reference.log
       - name: Verify existing planar geometry references independently
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
@@ -121,7 +128,7 @@ jobs:
               print("END_GEOMETRY_XUNIT")
           else:
               summary["missingXCTestResults"] = True
-          for name in ["SourceIdentity.json", "ReferenceResults.json", "PlanarReferenceResults.json"]:
+          for name in ["SourceIdentity.json", "ReferenceResults.json", "ResidualReferenceResults.json", "PlanarReferenceResults.json"]:
               path = root / name
               if path.exists():
                   payload = json.loads(path.read_text())

@@ -14,6 +14,7 @@ import sys
 
 from test_formula_context_reference import git_metadata
 from version import ROOT
+from segment_length_reference import verify_segment_residuals
 
 FIXTURE = ROOT/'Tests/Fixtures/rational-projection-reference.json'
 
@@ -31,6 +32,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     sources = [ROOT/'Sources/CNativeMath'/name for name in ['RationalProjection.cpp','Decimal.cpp',
                 'include/AxiomRationalProjection.h','include/AxiomDecimal.h']]
+    sources.append(ROOT/"script/segment_length_reference.py")
     result = {'schemaVersion':1,'startedAt':datetime.now(timezone.utc).isoformat(),
               'sourceCommit':git_metadata('rev-parse','HEAD'),'worktreeChanges':git_metadata('status','--porcelain').splitlines(),
               'system':platform.system(),'architecture':platform.machine(),'sources':{str(p.relative_to(ROOT)):digest(p) for p in sources},
@@ -120,6 +122,9 @@ def main():
             after=flags_save()
             result['results'].append({'id':'mpfr-flags-restored','before':marked,'after':after,'passed':after==marked})
         finally:flags_restore(before,63)
+        result['segmentResiduals'] = verify_segment_residuals(native)
+        if not result['segmentResiduals']['passed']:
+            result['verificationIssues'].append('Independent segment length residual comparisons failed')
     except Exception as error:result['verificationIssues'].append(type(error).__name__+': '+str(error))
     finally:
         result['sourcesAfter']={str(p.relative_to(ROOT)):digest(p) for p in sources}

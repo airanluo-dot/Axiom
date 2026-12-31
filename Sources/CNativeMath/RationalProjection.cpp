@@ -135,3 +135,87 @@ extern "C" AxiomNativeStatus axiom_rational_project_binary64(
     } catch (const std::bad_alloc &) { return AXIOM_NATIVE_ALLOCATION_FAILURE; }
     catch (...) { return AXIOM_NATIVE_INTERNAL_FAILURE; }
 }
+
+namespace {
+void squared_distance(mpq_ptr result, const double *xy)
+{
+    RationalInput first, second;
+    mpq_set_ui(result, 0, 1);
+    for (size_t i = 0; i != 2; ++i) {
+        mpq_set_d(first.value, xy[i]);
+        mpq_set_d(second.value, xy[i + 2]);
+        mpq_sub(first.value, first.value, second.value);
+        mpq_mul(first.value, first.value, first.value);
+        mpq_add(result, result, first.value);
+    }
+}
+
+// |sqrt(a) - sqrt(b)| <= t exactly when a + b - t² <= 2 sqrt(ab).
+// Square only if both sides are positive. This comparison is needed only
+// when the rounded residual lands on the user's tolerance.
+bool near_enough(mpq_srcptr a, mpq_srcptr b, double tolerance)
+{
+    RationalInput left, right;
+    mpq_set_d(right.value, tolerance);
+    mpq_mul(right.value, right.value, right.value);
+    mpq_add(left.value, a, b);
+    mpq_sub(left.value, left.value, right.value);
+    if (mpq_sgn(left.value) <= 0) return true;
+    mpq_mul(left.value, left.value, left.value);
+    mpq_mul(right.value, a, b);
+    mpq_mul_2exp(right.value, right.value, 2);
+    return mpq_cmp(left.value, right.value) <= 0;
+}
+} // namespace
+
+extern "C" AxiomNativeStatus axiom_segment_length_difference(
+    const double *coordinates, size_t count, double tolerance,
+    double *output, int32_t *within_tolerance, uint32_t *working_precision) noexcept
+{
+    if (output) *output = 0;
+    if (within_tolerance) *within_tolerance = 0;
+    if (working_precision) *working_precision = 0;
+    if (!coordinates || count != 8 || !output || !within_tolerance || !working_precision ||
+        !std::isfinite(tolerance) || tolerance < 0) return AXIOM_NATIVE_INVALID_ARGUMENT;
+    for (size_t i = 0; i != count; ++i)
+        if (!std::isfinite(coordinates[i])) return AXIOM_NATIVE_INVALID_ARGUMENT;
+    try {
+        SavedFlags flags;
+        RationalInput a, b, delta;
+        squared_distance(a.value, coordinates);
+        squared_distance(b.value, coordinates + 4);
+        mpq_sub(delta.value, a.value, b.value);
+        const int sign = mpq_sgn(delta.value);
+        if (sign == 0) {
+            *within_tolerance = 1;
+            return AXIOM_NATIVE_SUCCESS;
+        }
+        mpq_abs(delta.value, delta.value);
+        // Rationalize before projecting. Outward bounds avoid losing a small
+        // difference even when neither length can be represented as a double.
+        for (mpfr_prec_t bits = 128; bits <= 32768; bits *= 2) {
+            *working_precision = static_cast<uint32_t>(bits);
+            Real lo(bits), hi(bits), numerator(bits), right(bits);
+            auto bound = [&](mpfr_ptr value, mpfr_rnd_t direction, mpfr_rnd_t reverse) {
+                mpfr_set_q(value, a.value, reverse);
+                mpfr_set_q(right.value, b.value, reverse);
+                mpfr_sqrt(value, value, reverse);
+                mpfr_sqrt(right.value, right.value, reverse);
+                mpfr_add(value, value, right.value, reverse);
+                mpfr_set_q(numerator.value, delta.value, direction);
+                mpfr_div(value, numerator.value, value, direction);
+                return mpfr_get_d(value, MPFR_RNDN);
+            };
+            const double lower = bound(lo.value, MPFR_RNDD, MPFR_RNDU);
+            const double upper = bound(hi.value, MPFR_RNDU, MPFR_RNDD);
+            if (lower != upper) continue;
+            if (lower == 0 || !std::isfinite(lower)) return AXIOM_NATIVE_RESOURCE_LIMIT;
+            *within_tolerance = lower == tolerance ? near_enough(a.value, b.value, tolerance)
+                                                   : lower < tolerance;
+            *output = sign < 0 ? -lower : lower;
+            return AXIOM_NATIVE_SUCCESS;
+        }
+        return AXIOM_NATIVE_INDETERMINATE;
+    } catch (const std::bad_alloc &) { return AXIOM_NATIVE_ALLOCATION_FAILURE; }
+    catch (...) { return AXIOM_NATIVE_INTERNAL_FAILURE; }
+}

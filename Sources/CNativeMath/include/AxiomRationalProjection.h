@@ -23,6 +23,16 @@ AxiomNativeStatus axiom_rational_project_binary64(const char *operation,
     const char *denominator, size_t denominator_length,
     int32_t angle_degrees, uint32_t maximum_precision,
     double *output, uint32_t *working_precision) AXIOM_NATIVE_NOEXCEPT;
+
+/* Signed difference of Euclidean segment lengths |AB| - |CD|. The eight
+ * finite binary64 entries are Ax,Ay,Bx,By,Cx,Cy,Dx,Dy. The tolerance is
+ * absolute, finite and nonnegative. The decision compares the true magnitude
+ * with the tolerance even at a rounding tie. Equal squared lengths return +0
+ * and zero working precision. A nonzero difference outside the finite nonzero
+ * binary64 range is a resource-limit error. Output and decision clear on error. */
+AxiomNativeStatus axiom_segment_length_difference(
+    const double *coordinates, size_t count, double tolerance,
+    double *output, int32_t *within_tolerance, uint32_t *working_precision) AXIOM_NATIVE_NOEXCEPT;
 #ifdef __cplusplus
 }
 #endif

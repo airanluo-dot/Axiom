@@ -259,11 +259,47 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
     }
 
     public func constraintResiduals(evaluator: ((GeometryDocument) throws -> [String: GeometryValue])? = nil) throws -> [Double] {
+        try measureConstraints(tolerance: 0, evaluator: evaluator).values
+    }
+
+    private func measureConstraints(tolerance: Double,
+                                    evaluator: ((GeometryDocument) throws -> [String: GeometryValue])?) throws
+        -> (values: [Double], satisfied: Bool, scales: [String: Double]) {
         let scene = try evaluator.map { try $0(self) } ?? evaluate()
         func point(_ id: String) throws -> GeometryPoint { guard case .point(let p)? = scene[id] else { throw GeometryError.wrongType(id) }; return p }
         func line(_ id: String) throws -> GeometryLine { guard case .line(let l)? = scene[id] else { throw GeometryError.wrongType(id) }; return l }
         var residuals: [Double] = []
+        var lengthsSatisfied = true
+        let origin = GeometryPoint(x: 0, y: 0)
+        var circles: [String: (center: String, through: String?)] = [:]
+        for node in nodes {
+            switch node.construction {
+            case .circle(let center, let through): circles[node.id] = (center, through)
+            case .circleRadius(let center, _): circles[node.id] = (center, nil)
+            default: break
+            }
+        }
+        // A unit-scale numerical derivative can move a shared endpoint
+        // many orders of magnitude farther than both incident segments.
+        // Keep the shortest nonzero local scale, including at the origin.
+        var scales: [String: Double] = [:]
+        func observe(_ a: String, _ b: String) throws {
+            guard tolerance > 0 else { return }
+            let delta = try point(a) - point(b)
+            let size = max(abs(delta.x), abs(delta.y))
+            if size > 0, size < 1 {
+                scales[a] = min(scales[a] ?? 1, size)
+                scales[b] = min(scales[b] ?? 1, size)
+            }
+        }
+        func lengthDifference(_ a: GeometryPoint, _ b: GeometryPoint, _ c: GeometryPoint, _ d: GeometryPoint) throws {
+            let result = try PlanarLength.difference((a.x, a.y), (b.x, b.y), (c.x, c.y), (d.x, d.y),
+                                                     tolerance: tolerance)
+            residuals.append(result.value)
+            lengthsSatisfied = lengthsSatisfied && result.withinTolerance
+        }
         for constraint in constraints {
+            try Task.checkCancellation()
             switch constraint {
             case .fixedPoint(let id, let position):
                 let difference = try point(id) - position; residuals += [difference.x, difference.y]
@@ -271,13 +307,21 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 let difference = try point(a) - point(b); residuals += [difference.x, difference.y]
             case .distance(let a, let b, let value):
                 guard value >= 0, value.isFinite else { throw GeometryError.invalid("Distance constraints require nonnegative finite lengths.") }
-                residuals.append(try point(a).distance(to: point(b)) - value)
+                try observe(a, b)
+                try lengthDifference(point(a), point(b), origin, .init(x: value, y: 0))
             case .horizontal(let a, let b): residuals.append(try point(a).y - point(b).y)
             case .vertical(let a, let b): residuals.append(try point(a).x - point(b).x)
             case .pointOnLine(let id, let source): residuals.append(try line(source).signedDistance(to: point(id)))
             case .pointOnCircle(let id, let source):
                 guard case .circle(let circle)? = scene[source] else { throw GeometryError.wrongType(source) }
-                residuals.append(try point(id).distance(to: circle.center) - circle.radius)
+                if let center = circles[source]?.center { try observe(id, center) }
+                if let through = circles[source]?.through {
+                    // A constructed radius is the original segment. Its
+                    // displayed binary64 radius may have rounded already.
+                    try lengthDifference(point(id), circle.center, point(through), circle.center)
+                } else {
+                    try lengthDifference(point(id), circle.center, origin, .init(x: circle.radius, y: 0))
+                }
             case .parallel(let a, let b):
                 let first = try line(a), second = try line(b); residuals.append(first.a * second.b - first.b * second.a)
             case .perpendicular(let a, let b):
@@ -291,11 +335,14 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 let turn = 2 * Double.pi
                 let target = abs(radians) <= turn ? radians : atan2(sin(radians), cos(radians))
                 residuals.append((actual - target).remainder(dividingBy: turn))
-            case .equalLength(let a, let b, let c, let d): residuals.append(try point(a).distance(to: point(b)) - point(c).distance(to: point(d)))
+            case .equalLength(let a, let b, let c, let d):
+                try observe(a, b)
+                try observe(c, d)
+                try lengthDifference(point(a), point(b), point(c), point(d))
             }
         }
         guard residuals.allSatisfy(\.isFinite) else { throw GeometryError.invalid("Constraint residuals overflowed.") }
-        return residuals
+        return (residuals, lengthsSatisfied && residuals.allSatisfy { abs($0) <= tolerance }, scales)
     }
 
     /// Local damped least-squares solve of free point coordinates. Never reports a nonconverged iterate as satisfied.
@@ -306,20 +353,25 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             if case .freePoint = nodes[$0].construction { return (nodes[$0].parameterExpressions ?? [:]).isEmpty }
             return false
         }
-        var current = self, residuals = try constraintResiduals(evaluator: evaluator), damping = 1e-5, iterations = 0
+        var current = self, damping = 1e-5, iterations = 0
+        var (residuals, satisfied, scales) = try measureConstraints(tolerance: tolerance, evaluator: evaluator)
         if residuals.isEmpty { return GeometryConstraintSolution(document: self, residuals: [], converged: true, iterations: 0) }
         let coordinateCount = freeIndices.count * 2
-        if coordinateCount == 0 { return GeometryConstraintSolution(document: self, residuals: residuals, converged: (residuals.map(abs).max() ?? 0) <= tolerance, iterations: 0) }
-        func changing(_ document: GeometryDocument, coordinate: Int, by amount: Double) -> GeometryDocument {
+        if coordinateCount == 0 { return GeometryConstraintSolution(document: self, residuals: residuals, converged: satisfied, iterations: 0) }
+        func changing(_ document: GeometryDocument, coordinate: Int, by amount: Double, scale: Double = 1) -> GeometryDocument {
             var copy = document
             let index = freeIndices[coordinate / 2]
-            if case .freePoint(var p) = copy.nodes[index].construction { if coordinate % 2 == 0 { p.x += amount } else { p.y += amount }; copy.nodes[index].construction = .freePoint(p) }
+            if case .freePoint(var p) = copy.nodes[index].construction {
+                if coordinate.isMultiple(of: 2) { p.x = p.x.addingProduct(amount, scale) }
+                else { p.y = p.y.addingProduct(amount, scale) }
+                copy.nodes[index].construction = .freePoint(p)
+            }
             return copy
         }
         for iteration in 0..<maxIterations {
             try Task.checkCancellation()
             let currentMaximum = residuals.map(abs).max() ?? 0
-            if currentMaximum <= tolerance { break }
+            if satisfied { break }
             iterations = iteration + 1
             var jacobian = Array(repeating: Array(repeating: 0.0, count: coordinateCount), count: residuals.count)
             for column in 0..<coordinateCount {
@@ -327,7 +379,8 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 guard case .freePoint(let p) = current.nodes[index].construction else { continue }
                 try Task.checkCancellation()
                 let coordinate = column % 2 == 0 ? p.x : p.y
-                let h = 1e-6 * max(1, abs(coordinate))
+                let scale = scales[current.nodes[index].id] ?? max(1, abs(coordinate))
+                let h = max(coordinate.ulp, 1e-6 * scale)
                 // At the largest finite coordinate only the inward sample
                 // exists. Measure the actual representable step in both cases.
                 let high = (coordinate + h).isFinite ? coordinate + h : coordinate
@@ -337,15 +390,23 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 for row in residuals.indices { jacobian[row][column] = (plus[row] - minus[row]) / (high - low) }
             }
             let j = try Matrix(jacobian), jt = try j.transposed(), normal = try jt.multiplied(by: j)
-            let gradient = try jt.multiplied(by: residuals.map { -$0 })
+            // Solve for delta / unit. A power-of-two change of units
+            // avoids underflow in Jᵀr for subnormal residuals. Apply the
+            // inverse scale in the coordinate update with one rounding.
+            let unit = Double(sign: .plus, exponent: min(0, currentMaximum.exponent), significand: 1)
+            let gradient = try jt.multiplied(by: residuals.map { -$0 / unit })
             var regularized = normal.values
             for i in 0..<coordinateCount { regularized[i][i] += damping * max(1, abs(regularized[i][i])) }
             let step = try Matrix(regularized).solve(gradient)
             guard step.kind == .unique, let delta = step.particular else { damping *= 10; continue }
             var candidate = current
-            for coordinate in 0..<coordinateCount { candidate = changing(candidate, coordinate: coordinate, by: delta[coordinate]) }
-            let candidateResiduals: [Double]
-            do { candidateResiduals = try candidate.constraintResiduals(evaluator: evaluator) }
+            for coordinate in 0..<coordinateCount {
+                candidate = changing(candidate, coordinate: coordinate, by: delta[coordinate], scale: unit)
+            }
+            let candidateResiduals: [Double], candidateSatisfied: Bool, candidateScales: [String: Double]
+            do {
+                (candidateResiduals, candidateSatisfied, candidateScales) = try candidate.measureConstraints(tolerance: tolerance, evaluator: evaluator)
+            }
             catch is CancellationError { throw CancellationError() }
             catch { damping *= 10; continue }
             // Use ONE scale for the two objectives, preserving their
@@ -359,16 +420,18 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                     return total.addingProduct(value, value)
                 }
             }
-            if candidateMaximum <= tolerance || objective(candidateResiduals) < objective(residuals) {
+            if candidateSatisfied || objective(candidateResiduals) < objective(residuals) {
                 current = candidate
                 residuals = candidateResiduals
+                satisfied = candidateSatisfied
+                scales = candidateScales
                 damping = max(1e-15, damping / 3)
             } else {
                 damping *= 10
             }
             if !damping.isFinite { break }
         }
-        return GeometryConstraintSolution(document: current, residuals: residuals, converged: (residuals.map(abs).max() ?? 0) <= tolerance, iterations: iterations)
+        return GeometryConstraintSolution(document: current, residuals: residuals, converged: satisfied, iterations: iterations)
     }
 }
 

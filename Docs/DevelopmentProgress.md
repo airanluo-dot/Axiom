@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## LengthResiduals on `codex/cloud-computation-20261231`, build 65
+
+Parent `bcd082f1361b8c2b38900d9121bef90331404c96`. The source fingerprint is
+`243079c8f7c8ad6e636376ab89fd4774e01d926e1713cd6b73090e83533b295f`. [Results and commands](Evidence/Cloud-LengthResiduals.json)
+and [raw outputs](Evidence/Cloud-LengthResiduals.zip) are from Linux before the push.
+
+The seven original range methods initially had six failed methods. CLI and MCP each improved from 3/17 to 17/17 with identical request fixtures. All 152 planar cases and 20 adapter checks still pass. Linux passed 189 XCTest and 6 Swift Testing cases, plus 99 segment comparisons and the original 61 independent projection ABI checks. This includes signed, subnormal and overflowing segment pairs and a rounding boundary requiring 4096-bit refinement.
+
+The native ABI and original failed inputs are in the [receipt](Evidence/Cloud-LengthResiduals.json).
+Next reconcile 57edf7b and retain its original CI files. The same mathematical
+projection must run on Darwin in the combined PR. Further constraints,
+interactive editing and physical acceptance remain open.
+
 ## StudentArchiveCheck on `codex/cloud-computation-20261231`, build 65
 
 Parent `0c95514467c5926b4df7116ace1d86fc16a6c19c`. The source fingerprint is

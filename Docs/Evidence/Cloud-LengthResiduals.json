@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:35:47.274599+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "bcd082f1361b8c2b38900d9121bef90331404c96",
+  "sourceFingerprint": "243079c8f7c8ad6e636376ab89fd4774e01d926e1713cd6b73090e83533b295f",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "swift test --parallel --filter 'Geometry|Constraint|Conic|RationalProjection|ArcIntersection|SpatialArithmetic|Primitive|NativeCamera' --xunit-output artifacts/constraint-final.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_exact_geometry_reference.py",
+    "python3 script/test_rational_projection_native.py",
+    "python3 script/test_rational_projection_reference.py",
+    "python3 script/test_native_math.py"
+  ],
+  "summary": "The seven original range methods initially had six failed methods. CLI and MCP each improved from 3/17 to 17/17 with identical request fixtures. All 152 planar cases and 20 adapter checks still pass. Linux passed 189 XCTest and 6 Swift Testing cases, plus 99 segment comparisons and the original 61 independent projection ABI checks. This includes signed, subnormal and overflowing segment pairs and a rounding boundary requiring 4096-bit refinement.",
+  "details": {
+    "incomingCases": "064f38166a02e6f1f3be116ea4a2b835a140ecf5",
+    "initialHelperPasses": 3,
+    "unchangedFixture": "032f20ee9620d547502c9e27d7db54769c6abd25893820af90d9a60d557af371",
+    "nativeResidualCount": 99,
+    "nativeProjectionCount": 61,
+    "intermediateFailures": [
+      "The first projection exposed an unrepresentable internal probe for a shared subnormal segment and a reference subtracting two rounded norms.",
+      "Local probe sizes exposed an out-of-range unscaled gradient in three extremely small cases. The matrix range contract was retained."
+    ],
+    "oracle": "The 17-case comparison uses 256-digit direct Decimal roots over the returned coordinates. The legacy planar script now uses a Fraction displacement and 1800-digit direct roots, with the original 2-ULP bound. No fixture targets were changed."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-018": "GMP squared displacements and MPFR outward length differences before the final binary64 projection.",
+    "GEO-019": "Coordinate and target differences checked against direct 1800-digit roots, with exact tolerance decisions.",
+    "GEO-005": "A circle defined by its through point retains the actual center-to-point segment for constraint evaluation.",
+    "GEO-036": "All 17 original solver cases, true residual comparison at the tolerance tie, local finite differences and power-of-two coordinate updates."
+  },
+  "files": [
+    {
+      "path": "artifacts/constraint-final.xml",
+      "bytes": 31118,
+      "sha256": "2d233ca7ab3e632ba9d37fc11c666549a95e00a97f537a2d4a7a3b9d84c27909"
+    },
+    {
+      "path": "artifacts/constraint-final-swift-testing.xml",
+      "bytes": 1005,
+      "sha256": "086fe30d21b1cc808763bf283100a8f25f9c5d9ac19cd8efc86012638359e342"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 161306,
+      "sha256": "2e3e8b9a38ffa1c91bad3c67c8b1a092e903fe4995d728e3baaa77187f340506"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 75154,
+      "sha256": "12923953b9633a9f5c16b4bc12876446eb17ef18506726d037385e6598266a74"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 624075,
+      "sha256": "92239320e7aed7922cf5dae6da9bfdac9cd3b538eea9f58d97d8e31cd62c53cd"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309564,
+      "sha256": "95bab82917226f265dbeb08df191bcf5002fa840ea6c21ce21ac2c7761324c6f"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 119713,
+      "sha256": "93e64a1468bf695fcf09951f14fa9eb78a146a40fef5a477681e67ab3abbbad2"
+    },
+    {
+      "path": "artifacts/rational-projection/ReferenceResults.json",
+      "bytes": 107835,
+      "sha256": "5d7912b9fc6161ad94b2db3cd56379c28f69c6424f99f16b937e1da224ca0f62"
+    },
+    {
+      "path": "artifacts/rational-projection-native/Results.json",
+      "bytes": 113738,
+      "sha256": "6fc507b9275c2c6ea69da79882613607a9b9891af83d0cee7b73a5b745c7ce84"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 758,
+      "sha256": "396426b0e28448cdbf709e9d20e67858b1f3dcaca20d6fd07239e1f2a2dbccfa"
+    },
+    {
+      "path": "logs/constraint-residual-baseline.json",
+      "bytes": 163427,
+      "sha256": "5d84fc78100b69242ba5401769c2ff3d978ce19fb4759ff56b4c327d050e7e78"
+    },
+    {
+      "path": "logs/constraint-residual-before.xml.orig",
+      "bytes": 1596,
+      "sha256": "36acc7acf6ab25bd5853eb56ef5f344143762a4dcd63a0107b80fc64c262ff16"
+    },
+    {
+      "path": "logs/residual-before.log",
+      "bytes": 18413,
+      "sha256": "f1d8bb6fb14e3ac837d52b22f5cba5d1b872d27e92fd3a795c414251bbe8ae39"
+    },
+    {
+      "path": "logs/residual-early.json",
+      "bytes": 155967,
+      "sha256": "363543171b048c44b3dd893e2840b60ff2c507b63509d4a473ac71bcec629c8c"
+    },
+    {
+      "path": "logs/residual-planar-early.json",
+      "bytes": 623937,
+      "sha256": "0e21ba28713cdc2279c19287b8c504c90ae86d936805fe2e20288ef04b372d28"
+    },
+    {
+      "path": "logs/residual-updated.json",
+      "bytes": 147412,
+      "sha256": "0ae029ac6e4f07e16e7cf8f6a5f5cda71a522331f4b7b80165700a6c60ac35b5"
+    },
+    {
+      "path": "logs/residual-steps.log",
+      "bytes": 13516,
+      "sha256": "4468de84be3a1c74491d0475e56a116670cf221cdb5c998918107a0a9a81589f"
+    },
+    {
+      "path": "logs/residual-steps2.log",
+      "bytes": 12534,
+      "sha256": "f0d097948b4ee5476642282cd266980b14f96ae81cb0d5d739e9a4691d93858a"
+    },
+    {
+      "path": "logs/constraint-final-first.log",
+      "bytes": 25615,
+      "sha256": "c116c6a794a1a7e532cd505020685d6fea23c31a529f929dcc0609179e43e276"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-LengthResiduals.zip",
+    "sha256": "e6d195165081c0c47b040760e9b6972077a1fdb3e6f32505ab816924ac760da0",
+    "bytes": 177772
+  }
+}
