@@ -26,8 +26,8 @@ control. Large dimensions are exercised by the public Swift API methods; they
 are not falsely counted as extra CLI/MCP cases.
 
 The before checkpoint changes only tests, fixtures, branch-only verification
-and this record. Product Sources remain byte-identical to 9306. Actual before
-execution is pending. Both original implementation receipts remain preserved;
+and this record. Product Sources remain byte-identical to 9306. The actual before
+result is recorded below. Both original implementation receipts remain preserved;
 neither is substituted for future combined-source verification.
 
 ## Focused commands
@@ -40,3 +40,29 @@ python3 script/test_complex_matrix_inverse_native.py
 
 This branch runs focused Linux verification only. No Mac run or complete
 matrix acceptance is implied.
+
+## Actual unchanged-product before
+
+Source `dced80795f3bbf2ba897a2986172ccd7cf856bb4`, fingerprint `3a503a92eac78ffa87085e53f9594efd72ef7bfd14de1f22c0237946789514a0`.
+Actual Linux x86_64 run [52977118992](https://github.com/airanluo-dot/Axiom/actions/runs/52977118992),
+job `164027007874`, Swift 6.2 / Build 68. The product diff from 9306 is empty;
+all setup, dependency, helper-build and source-identity checks succeeded.
+
+All 39 selected methods executed: **32 passed, 7 failed, zero skipped**. Each
+failed method stopped at the bare MathEngine unsupported entry. Any later
+installed-engine statements in those throwing methods did not run and are not
+reported as failed numerical observations. In particular, the baseline did not
+reach a separate installed-engine 85-dimensional inverse assertion.
+
+The new seven protocol cases passed **6/7 through each helper**, with no
+transport/verifier issues. The sole failed case used the actual variable
+`v=-0.0` in `matrix([[0,3],[complex(v,2),0]])`; the reciprocal's real zero at
+(0,1) was +0 instead of the required source-oriented -0. All other new cases,
+original inverse 32/32, matrix 97/97, range 124/124, small-eigen 20/20 and lazy
+32/32 passed per interface. Actual rational C ABI checks passed **42/42**.
+
+Complete original logs, both raw protocol receipts, the raw collector and XML
+are preserved under `Evidence/ComplexMatrixUnified-Before*`. Artifact
+`18334523840` has SHA256
+`18ad85aa99052b8eed8e5c950ddd9052345e4e6ffc9162d0f7402dd9e6639c8a`.
+No Mac result or complete capability acceptance is inferred.
