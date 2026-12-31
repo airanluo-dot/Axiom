@@ -40,9 +40,32 @@ private func archivedHandwritingResults() throws -> (primary: RecognitionResult,
     #expect(candidate.sourceStrokeIDs == fixture.drawing.strokes.map(\.id))
     #expect(candidate.sourceTokenIDs.isEmpty && candidate.sourceObservationIndices.isEmpty)
     #expect(candidate.latex == fixture.proposal.formula?.rawLaTeX)
+    #expect(candidate.expression == fixture.proposal.formula?.rawLaTeX)
     #expect(try MathEngine().evaluate(candidate.expression).description == "2/3")
     let preserved = try JSONDecoder().decode(RecognitionResult.self, from: JSONEncoder().encode(result))
     #expect(preserved == result)
+}
+
+@Test func handwritingCandidatePreservesSourceForTheAdoptingFunctionContext() async throws {
+    let fixture = try archivedHandwritingResults()
+    var engine = MathEngine()
+    try engine.define(name: "sqrt", parameters: ["x"], expression: "x+10")
+    try engine.define(name: "a", parameters: ["x"], expression: "x+10")
+    engine.setVariable(name: "a", value: .integer(3))
+    // Synthetic composition controls, not native recognition claims. Rewriting
+    // a default AST into source would turn explicit TeX sqrt into the user's
+    // override, or a single-letter user function into implicit multiplication.
+    for (raw, expected) in [(#"\sqrt{4}"#, 2.0), ("a(4)", 14.0)] {
+        var proposal = fixture.proposal
+        proposal.text = raw; proposal.formula?.rawLaTeX = raw
+        let control = proposal
+        let result = try await HandwritingFormulaRecovery.supplement(fixture.primary, drawing: fixture.drawing) { _ in control }
+        let candidate = try #require(result.layoutCandidates?.first)
+        #expect(candidate.expression == raw && candidate.latex == raw)
+        #expect(try engine.evaluateReal(candidate.expression) == expected)
+    }
+    #expect(try engine.evaluateReal("sqrt(4)") == 14)
+    #expect(try engine.evaluateReal("a*4") == 12)
 }
 
 @Test func usableNativeMathematicsDoesNotInvokeSupplementaryModel() async throws {

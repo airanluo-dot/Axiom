@@ -62,11 +62,14 @@ The supplementary candidate uses `heuristicVersion:coreml-formula-ast-1`.
 
 Only a complete, valid UTF-8, single-region model output within the actual
 budget can become a selectable candidate. The shared `MathParser` parses its
-raw LaTeX and supplies the expression AST and source serialization. Candidate
+raw LaTeX and supplies an expression AST for the structural hint. Candidate
 `kind` follows that AST: a division is a fraction, a power a superscript, a root
 a radical, a matrix call a matrix, and a piecewise AST a piecewise candidate.
-Other parsed expressions use `formula`. No expression is evaluated during
-recognition. Every candidate keeps `requiresCorrection:true`.
+Other parsed expressions use `formula`. The selectable expression keeps the
+raw LaTeX unchanged so the adopting workspace can apply its actual function
+context. Serializing a default AST could change `a(x)` into multiplication or
+change explicit `\sqrt{x}` into an overridable `sqrt(x)` call. No expression is
+evaluated during recognition. Every candidate keeps `requiresCorrection:true`.
 
 The model supplies no character rectangles. Its candidate therefore has empty
 `sourceTokenIDs` and `sourceObservationIndices`, retains the original drawing's
@@ -113,8 +116,8 @@ whether the new path works; replaying the archived output cannot establish it.
 4 mathematical checks. It additionally requests the default stroke operation
 from both relocated helpers, with only the original drawing and language hint
 as input. New receipt arrays count these separately: two
-`sharedStrokeRecognitionChecks`, six `sharedStrokeMathematicalChecks` (candidate
-AST, raw LaTeX AST and value through each protocol), and two
+`sharedStrokeRecognitionChecks`, four `sharedStrokeMathematicalChecks` (the
+unchanged candidate source's AST and value through each protocol), and two
 `sharedStrokeCorrectionChecks`. The explicit edit changes the selected
 candidate's denominator only after its original structure and value pass; the
 unmodified recognition result remains in the receipt. The verifier introduces

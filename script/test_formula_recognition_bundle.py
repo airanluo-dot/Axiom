@@ -280,7 +280,7 @@ def validate_stroke_candidate(output, drawing, source, lock, lock_hash, vocabula
         require(formula.get('rawTokenStrings') == [vocabulary[value] for value in ids],
                 'Supplementary raw token strings differ from the locked vocabulary')
         raw, valid, raw_hash = decoded_tokens(ids, vocabulary, configuration['tokens']['special'])
-        require(raw == formula.get('rawLaTeX') == candidate.get('latex') and valid and
+        require(raw == formula.get('rawLaTeX') == candidate.get('latex') == candidate.get('expression') and valid and
                 formula.get('rawUTF8Valid') is True and formula.get('unexpectedSpecialTokenIDs') == [],
                 'The candidate did not preserve the actual model token stream')
         require(formula.get('isComplete') is True and formula.get('termination') == 'end-token' and
@@ -554,7 +554,7 @@ def main():
                     'pngHashesEqualBetweenProtocols': left.get('formulaDrawing', {}).get('pngSHA256') == right.get('formulaDrawing', {}).get('pngSHA256'),
                     'rgbaHashesEqualBetweenProtocols': left.get('formulaDrawing', {}).get('rgbaBytesSHA256') == right.get('formulaDrawing', {}).get('rgbaBytesSHA256')}
             # The unchanged default entry point must now offer usable
-            # mathematics too. Keep its two requests, six mathematics checks
+            # mathematics too. Keep its two requests, four mathematics checks
             # and two explicit edits separate from the original formula mode.
             stroke_request = {'operation': 'recognize', 'arguments': {'drawing': drawing, 'languages': ['en-US']}}
             for protocol, executable in [('CLI', cli), ('MCP', mcp)]:
@@ -574,7 +574,6 @@ def main():
                         'left': {'kind': 'number', 'value': {'numerator': '2', 'denominator': '1'}},
                         'right': {'kind': 'number', 'value': {'numerator': '3', 'denominator': '1'}}}
                     requests = [('shared-stroke::parse', {'operation': 'parse', 'arguments': {'expression': candidate['expression']}}),
-                                ('shared-stroke::raw-parse', {'operation': 'parse', 'arguments': {'expression': candidate['latex']}}),
                                 ('shared-stroke::evaluate', {'operation': 'evaluate', 'arguments': {'expression': candidate['expression']}})]
                     record['mathematicalEvaluationAttempted'] = True
                     results = exchange(executable, protocol, requests, work, expected_version['semver'])
@@ -612,7 +611,7 @@ def main():
                     'A required actual packaged handwriting recognition/structure/value check failed')
             require(len(receipt['sharedStrokeRecognitionChecks']) == 2 and
                     all(item['passed'] for item in receipt['sharedStrokeRecognitionChecks']) and
-                    len(receipt['sharedStrokeMathematicalChecks']) == 6 and
+                    len(receipt['sharedStrokeMathematicalChecks']) == 4 and
                     all(item['passed'] for item in receipt['sharedStrokeMathematicalChecks']) and
                     len(receipt['sharedStrokeCorrectionChecks']) == 2 and
                     all(item['passed'] for item in receipt['sharedStrokeCorrectionChecks']),
@@ -621,7 +620,7 @@ def main():
                            drawingCasesPerProtocol=1, incompleteRequestsPerProtocol=1,
                            mathematicalRequestsPerProtocol=12, imageMathematicalRequestsPerProtocol=10,
                            drawingMathematicalRequestsPerProtocol=2, nonSingleMathematicalRequests=0,
-                           sharedStrokeCasesPerProtocol=1, sharedStrokeMathematicalRequestsPerProtocol=3,
+                           sharedStrokeCasesPerProtocol=1, sharedStrokeMathematicalRequestsPerProtocol=2,
                            sharedStrokeCorrectionRequestsPerProtocol=1)
             require(source_fingerprint() == fingerprint, 'Source changed during actual packaged validation')
             receipt['status'] = 'passed'

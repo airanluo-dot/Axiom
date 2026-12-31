@@ -108,10 +108,10 @@ enum HandwritingFormulaRecovery {
             width: ink.width / frame.width, height: ink.height / frame.height,
             unit: "normalized", origin: "bottomLeft")
         let candidate = RecognitionLayoutCandidate(id: "formula-drawing-" + formula.imageSHA256,
-            kind: kind(of: expression), expression: expression.description, latex: formula.rawLaTeX,
+            kind: kind(of: expression), expression: formula.rawLaTeX, latex: formula.rawLaTeX,
             bounds: bounds, sourceTokenIDs: [], sourceObservationIndices: [],
             evidence: ["The original pen samples were natively rasterized; the recorded PNG was read by the verified local Core ML mathematical model.",
-                "Candidate structure comes from the shared mathematical parser applied to the model's complete raw LaTeX, without evaluation.",
+                "The shared mathematical parser checks the complete raw LaTeX and supplies a structural hint, without evaluation. The selectable expression keeps the raw source for the adopting workspace's function context.",
                 "This whole-drawing candidate refers to the original stroke IDs and native ink bounds in layoutSource.coordinateFrame. It does not claim PencilKit character rectangles or text."],
             limitations: ["Core ML output is an unverified mathematical proposal. Parsing cannot establish that it matches the pen samples.",
                 "The whole drawing is highlighted; per-character locations and confidence are not supplied by this model.",
