@@ -1,8 +1,8 @@
-name: Read recorded Build 64 native and shared evidence
+name: Read original Build 65 student UI failure evidence
 on:
   push:
     branches: [codex/numerical-reproduction-20261231]
-    paths: ['.github/workflows/ci-evidence-readback.yml', 'script/read_build64_ci_evidence.py']
+    paths: ['.github/workflows/ci-evidence-readback.yml', 'script/read_student65_ci_evidence.py']
 permissions:
   contents: read
   actions: read
@@ -15,11 +15,11 @@ jobs:
       - name: Read and verify completed source-run artifacts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 script/read_build64_ci_evidence.py
+        run: python3 script/read_student65_ci_evidence.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: Axiom-build64-evidence-readback-${{ github.sha }}
-          path: artifacts/build64-evidence-readback/
+          name: Axiom-student65-evidence-readback-${{ github.sha }}
+          path: artifacts/student65-evidence-readback/
           if-no-files-found: warn
           retention-days: 14
