@@ -17,7 +17,11 @@
   "assertionFailures": 13,
   "unexpectedFailures": 0,
   "failedTestNames": [
-    "RadianPropagationTests.swift"
+    "RadianPropagationTests.testDerivativeListArgumentsRetainPerLeafSources",
+    "RadianPropagationTests.testPercentArithmeticRetainsTheSameSelectedSourceInBothEvaluators",
+    "RadianPropagationTests.testRawRebindingClearsTheOuterSourceAcrossDelayedScopes",
+    "RadianPropagationTests.testSequenceReducersRetainTheSourcesTheyActuallyCombine",
+    "RadianPropagationTests.testSourceCaptureDoesNotRepeatConditionsOrNativeCalls"
   ],
   "assertions": [
     "2026-12-31T07:20:46.9515691Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:201: error: RadianPropagationTests.testDerivativeListArgumentsRetainPerLeafSources : XCTAssertEqual failed: (\"[1.0, 1.2246467991473532e-16]\") is not equal to (\"[1.0, 0.0]\") - ",
