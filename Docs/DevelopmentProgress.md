@@ -1,5 +1,12 @@
 # Axiom development continuation
 
+## Recorded native isolation result and focused setup failure
+
+Source `bb3dc585614c22c0341169167431c915c8ed932b` passed the real ARM64/macOS 27.0.1 isolated raster job [52917415544 / 163829189023](https://github.com/airanluo-dot/Axiom/actions/runs/52917415544/job/163829189023). Exactly one completed case and all 27 original pen points were checked. The PNG hash remains `cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f`. See [results](Evidence/NativeRaster-bb3dc585-Results.json) and [original log](Evidence/NativeRaster-bb3dc585.log). This is only pen conversion/rasterization, not model inference or UI acceptance.
+
+The matrix focus at `a6e9daae000de9909dd763c98edd435a557947da` completed dependency and metadata checks but failed at Git baseline identification with exit 129 before any Swift test or protocol request. Its [original failure record](Evidence/MatrixBoundary-FirstSetupFailure.json) and [complete log](Evidence/MatrixBoundary-FirstSetupFailure.log) are retained. The next run explicitly identifies and trusts only this authorized checkout, checks the exact GitHub SHA before building, and retains the full baseline comparison. It does not relax a mathematical check.
+
+
 ## Pending native isolation and matrix boundary checks
 
 Branch `codex/native-diagnostics-20261231` merges the current cloud radian work

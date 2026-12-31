@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "run": 52917015863,
+  "job": 163827868870,
+  "sourceCommit": "a6e9daae000de9909dd763c98edd435a557947da",
+  "conclusion": "failure",
+  "stage": "Git source baseline check after successful dependency and repository metadata checks",
+  "exitCode": 129,
+  "diagnostic": "warning: Not a git repository. Use --no-index to compare two paths outside a working tree",
+  "actualSwiftTests": 0,
+  "actualProtocolRequests": 0,
+  "rootCause": "Not established by the original log; the next revision checks the exact checkout identity before dependency building.",
+  "dependenciesVerified": true,
+  "coverageControls": 16,
+  "scope": "CI setup failure only. This is not a mathematical result."
+}
