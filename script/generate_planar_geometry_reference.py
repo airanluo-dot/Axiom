@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Regenerate independent planar references. Only ordinary input expressions reach the helpers."""
+from decimal import Decimal, localcontext
 from fractions import Fraction as Q
 from pathlib import Path
 import json
 import math
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / 'Docs/ValidationCases/PlanarGeometry.json'
@@ -124,10 +126,185 @@ def main():
     add('adjacent-quarter',[33], 'rotate(circle((1,0),1),(0,0),90+1e-30).center.x',
         real('-1.7453292519943295769236907684886127e-32',1),
         'The first term of −sin(π·10⁻³⁰/180) determines binary64. The absolute cubic remainder is below 1e-95.')
-    output={'schemaVersion':1,'scope':'Exact planar constructions, orientation, original-domain diagnostics, typed transformations and incidence. All expected values are held outside the original requests.',
+    measurement_cases(add)
+    constraint_cases(cases)
+    output={'schemaVersion':1,'scope':'Planar constructions, orientation, measurements, transformations, incidence and independently reconstructed constraint residuals. All expected values are held outside the requests.',
             'cases':cases}
     OUTPUT.write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n')
     print(len(cases),'fixed planar geometry cases')
+
+
+def measurement_cases(add):
+    # Python Decimal square roots and the Machin identity are independent
+    # of the linked native libraries. No product output is used to set a target.
+    with localcontext() as ctx:
+        ctx.prec = 100
+        def atan_inverse(n):
+            x = Decimal(1) / n
+            term, result = x, Decimal(0)
+            for i in range(90):
+                result += term / (2*i+1)
+                term *= -x*x
+            return result
+        pi = 16*atan_inverse(5) - 4*atan_inverse(239)
+        root2 = Decimal(2).sqrt()
+        invroot2 = 1 / root2
+        for name, source, target, ids in [
+            ('segment-length', 'length(segment((1,2),(4,6)))', exact(5), [18]),
+            ('zero-length', 'segment((4,6),(4,6)).length', exact(0), [18]),
+            ('vector-length', 'vector((1,2),(4,6)).length', exact(5), [17,18]),
+            ('rational-length', 'length(vector((1/3,2/5),(4/3,2/5)))', exact(1), [17,18]),
+            ('anchored-start', 'vector((1/3,2/5),(4/3,2/5)).start', point('1/3','2/5'), [17,30]),
+            ('anchored-end', 'vector((1/3,2/5),(4/3,2/5)).end', point('4/3','2/5'), [17,31]),
+            ('point-distance', 'distance((1,2),(4,6))', exact(5), [19]),
+            ('distance-reversed', 'distance((4,6),(1,2))', exact(5), [19]),
+            ('distance-tiny', 'distance((1,2),(1+1e-400,2))', exact('1e-400'), [19]),
+            ('distance-translated', 'distance((1e400,1e400),(1e400+1,1e400-1))', real(root2), [19]),
+            ('distance-scaled', 'distance((0,0),(1e308,1e308))', real(root2*Decimal('1e308')), [19]),
+            ('distance-dimension', 'distance((0,0),(0,0,1))', 'dimension_mismatch', [19]),
+            ('midpoint-cancellation', 'midpoint((-1e400,2),(1e400,6))', point(0,4), [8]),
+            ('midpoint-real', 'midpoint((a,2),(a,6))', point(real(1e308),4), [8]),
+        ]:
+            variables = {'variables':{'a':1e308}} if name == 'midpoint-real' else {}
+            add(name,ids,source,target,'Endpoint substitution, exact differences and the Euclidean norm. A point pair must have equal dimensions.',**variables)
+        for name,source,value,ids in [
+            ('area-tiny','circle((0,0),1e-162).area',pi*Decimal('1e-324'),[20]),
+            ('area-ellipse-tiny','ellipse((0,0),1e-162,1e-162).area',pi*Decimal('1e-324'),[20]),
+            ('area-ellipse-mixed','ellipse((0,0),1e400,1e-400).area',pi,[20]),
+            ('area-circle-rational','circle((1/3,1/7),1/7).area',pi/49,[20,26]),
+            ('area-zero','circle((1,2),0).area',0,[20]),
+            ('perimeter-tiny','circle((0,0),1e-324).perimeter',2*pi*Decimal('1e-324'),[18,21]),
+            ('perimeter-rational','circle((1/3,1/7),1/7).perimeter',2*pi/7,[18,21]),
+            ('length-circumference','circle((1,2),3).length',6*pi,[18,21]),
+        ]:
+            add(name,ids,source,real(value),'Area = πab and circumference = 2πr. Evaluate at 100 decimal digits before rounding the final result.')
+        for name,source,coverage in [
+            ('area-underflow','circle((0,0),1e-163).area',[20]),
+            ('area-overflow','circle((0,0),1e155).area',[20]),
+            ('circumference-underflow','circle((0,0),1e-325).perimeter',[18,21]),
+            ('circumference-overflow','circle((0,0),1e308).length',[18,21]),
+            ('perimeter-underflow','polygon((0,0),(1e-325,1e-325),(2e-325,0)).perimeter',[21]),
+            ('perimeter-overflow','polygon((0,0),(1e308,1e308),(1e308,0)).perimeter',[21]),
+        ]:
+            add(name,coverage,source,'resource_limit','The positive irrational final value cannot be represented as a finite nonzero binary64 value.')
+        for name,source,target in [
+            ('perimeter-two','polygon((0,0),(1e308,1e308)).perimeter',real(root2*Decimal('1e308'))),
+            ('perimeter-two-exact','polygon((1,2),(4,6)).perimeter',exact(5)),
+            ('perimeter-three','polygon((0,0),(1,1),(-1,1)).perimeter',real(2+2*root2)),
+            ('perimeter-three-sharp','polygon((0,0),(1,1),(2,0)).perimeter',real(2+2*root2)),
+            ('perimeter-deep','polygon((0,0),(1e-324,1e-324),(2e-324,0),(1e-324,-1e-324)).perimeter',real(4*root2*Decimal('1e-324'))),
+            ('perimeter-diamond','polygon((0,0),(1,1),(2,0),(1,-1)).perimeter',real(4*root2)),
+            ('perimeter-exact','polygon((0,0),(1/3,0),(1/3,1/7),(0,1/7)).perimeter',exact('20/21')),
+        ]:
+            add(name,[7,18,21],source,target,'Two vertices define one segment. For three or more vertices include the last-to-first edge and round the full sum once.')
+        for name,side in [('tiny','5e-324'),('huge','1.5e308'),('outside','1e400'),('microscopic','1e-400')]:
+            add('ray-direction-'+name,[16,18],f'glider(rayDirection((0,0),({side},{side})),1)',
+                point(real(invroot2),real(invroot2)), 'The normalized diagonal is (1/√2,1/√2) independently of the positive direction scale.')
+        add('ray-distance',[16,18],'glider(rayDirection((1,2),(3e400,-4e400)),5)',point(4,-2),
+            'A rational direction with proportions 3:−4 gives a displacement of (3,−4) after five units.')
+        add('ray-origin',[16,18],'glider(rayDirection((1,2),(1e400,-1e400)),0)',point(1,2),
+            'An arc length of zero returns the exact initial point.')
+        add('ray-negative',[16],'glider(rayDirection((1,2),(3,4)),-1)','domain_error',
+            'A ray cannot take a negative arc length.')
+        for name,sign,kind in [('positive',1,'angle'),('unsigned',-1,'angle'),('negative',-1,'directedangle')]:
+            source=f'{kind}((1,0),(0,0),(1,{sign}e-325)).measure'
+            target=Decimal('1e-325')*180/pi * (sign if kind=='directedangle' else 1)
+            add('angle-subnormal-'+name,[14 if kind=='angle' else 15],source,real(target),
+                'For x = 10⁻³²⁵ the angular error of the linear term of atan(x) is below 10⁻⁹⁷⁵ radians. Round only in degrees.')
+        add('angle-unrepresentable',[14],'angle((1,0),(0,0),(1,1e-400)).radians','resource_limit',
+            'The angle is nonzero but cannot round to a positive binary64 radian measure.')
+    concave = 'polygon((0,0),(2,0),(2,2),(1,1),(0,2))'
+    clockwise = 'polygon((0,2),(1,1),(2,2),(2,0),(0,0))'
+    for key,polygon,angles,directed in [
+        ('positive',concave,[90,90,45,270,45],[-90,-90,-45,90,-45]),
+        ('negative',clockwise,[45,270,45,90,90],[45,-90,45,90,90]),
+    ]:
+        add('interior-'+key,[7,23],polygon+'.angles',items(*map(real,angles)),
+            'The notch has reflex angle 270°. Reversing the vertices reverses their order and preserves interior measures.')
+        add('directed-'+key,[7,24],polygon+'.directedangles',items(*map(real,directed)),
+            'Each signed angle goes from the previous vertex ray to the next. Reversal changes both sign and ordering.')
+    for key,a in [('tiny',1e-200),('large',1e200)]:
+        add('polygon-orientation-'+key,[7,23],'polygon((0,0),(a,0),(a,a),(0,a)).angles',items(*map(real,[90]*4)),
+            'Uniform positive scaling preserves all right angles even if the area is outside binary64 range.',variables={'a':a})
+        add('polygon-directed-'+key,[7,24],'polygon((0,0),(a,0),(a,a),(0,a)).directedangles',items(*map(real,[-90]*4)),
+            'The previous-to-next turn is clockwise for every vertex of this CCW square.',variables={'a':a})
+    for key,source,target,ids,why in [
+        ('property-two-angle','polygon((0,0),(3,4)).angles','domain_error',[7,23],'A segment has no interior angle list.'),
+        ('property-collinear-angle','polygon((0,0),(1,0),(2,0)).directedangles','domain_error',[7,24],'A zero-area boundary cannot define the requested polygon angle list.'),
+        ('crossed-polygon-angle','polygon((0,0),(2,2),(0,2),(2,0)).angles','domain_error',[7,23],'A self-crossing boundary has no simple interior.'),
+        ('crossed-polygon-area','polygon((0,0),(2,2),(0,2),(2,0)).area','domain_error',[7,20],'The self-crossing boundary is rejected by simple area.'),
+        ('crossed-oriented-area','signedarea(polygon((0,0),(2,2),(0,2),(2,0)))',exact(0),[7,20],'The two oppositely oriented triangular lobes cancel in the ordered boundary sum.'),
+        ('positive-area',concave+'.area',exact(3),[7,20],'A square of area four loses a triangular notch of area one.'),
+        ('negative-area',clockwise+'.signedarea',exact(-3),[7,20],'The clockwise signed sum negates the area of three.'),
+        ('translated-area','polygon((1e400,1e400),(1e400+3,1e400),(1e400,1e400+4)).area',exact(6),[7,20],'Translation preserves the area of a right triangle with legs three and four.'),
+        ('segment-single','length(polygon((1,2),(4,6)).segments)',exact(1),[7,25],'A two-point polygon has exactly one edge.'),
+        ('segment-first',concave+'.segments[1].start',point(0,0),[25],'The first edge begins at the first vertex.'),
+        ('segment-mid',concave+'.segments[3].end',point(1,1),[25],'The third edge terminates at the concave vertex.'),
+        ('segment-last',concave+'.segments[5].end',point(0,0),[25],'The last edge returns to the first vertex.'),
+        ('segment-count','length('+clockwise+'.segments)',exact(5),[25],'Reversal preserves all five edge records.'),
+    ]:
+        add(key,ids,source,target,why)
+
+
+def constraint_cases(cases):
+    def node(name,kind,params):
+        return {'id':name,'label':name,'construction':{kind:params}}
+
+    def pt(name,x,y):
+        return node(name,'freePoint',{'_0':{'x':x,'y':y}})
+
+    def fixed(name,x,y):
+        return {'fixedPoint':{'point':name,'position':{'x':x,'y':y}}}
+
+    def add(name,nodes,rules,why,tolerance=1e-8,steps=25,success=True,stationary=False):
+        args={'op':'constraints','geometry':{'nodes':nodes,'constraints':rules},'iterations':steps,'tolerance':tolerance}
+        expected={'kind':'constraints','coverageIDs':['GEO-036'],'basis':why,
+                  'converged':success,'stationary':stationary}
+        cases.append({'id':'constraint-'+name,'request':{'operation':'geometry','arguments':args},'expected':expected})
+
+    for key,start,target,tolerance in [
+        ('large-coordinate',1e200,0,1e-8),('tiny-coordinate',1e-200,0,1e-215),
+        ('large-target',1e200,1.5e200,1e188),('same-scale-error',1e-209,2e-209,1e-224),
+        ('normal-coordinate',2,3,1e-12),('max-coordinate',sys.float_info.max,1e308,1e294),
+    ]:
+        add(key,[pt('A',start,0)],[fixed('A',target,0)],
+            'A single fixed point has a unique solution, independently of scale. Check actual final x and y against the requested absolute tolerance.',tolerance)
+    for key,t,y,theta,tolerance in [
+        ('tiny-angle',1e-200,1e-200,math.pi/4,1e-12),
+        ('huge-angle',1e200,1e200,math.pi/4,1e-12),
+        ('different-angle',1e200,2e200,math.atan2(2,1),1e-18),
+        ('cw-negative',1,-1,-math.pi/4,1e-18),
+        ('cw-negative-tiny',1e-200,-1e-200,-math.pi/4,1e-18),
+        ('cw-coterminal',1,-1,7*math.pi/4,1e-18),
+    ]:
+        nodes=[pt('A',t,0),pt('O',0,0),pt('B',t,y)]
+        constraints=[{'angle':{'first':'A','vertex':'O','second':'B','radians':theta}}]
+        add(key,nodes,constraints,'The initial rays already meet the signed angular constraint modulo one turn. No movement or iteration is appropriate.',
+            tolerance,1,stationary=True)
+    add('simultaneous',[pt('A',0,0),pt('B',3,1)],
+        [fixed('A',0,0),{'horizontal':{'_0':'A','_1':'B'}},{'distance':{'first':'A','second':'B','value':2}}],
+        'A fixed origin, horizontal alignment and radius two hold simultaneously. Reconstruct all residuals from the returned points.')
+    add('inconsistent',[pt('A',0,0)],[fixed('A',0,0),fixed('A',1,0)],
+        'A single point cannot have two distinct fixed positions. Nonconvergence is required.',success=False)
+    add('iteration-budget',[pt('A',1e200,0)],[fixed('A',0,0)],
+        'One damped step from a large offset does not certify an absolute error below 1e-8.',steps=1,success=False)
+    add('empty',[pt('A',3,4)],[],'An unconstrained document stays unchanged.',stationary=True)
+    common=[pt('O',0,0),pt('X',3,0),pt('Y',0,4),pt('U',0,3),pt('V',3,3),pt('P',0,0)]
+    geometry=[
+        node('l','line',{'through':'O','and':'X'}),
+        node('m','line',{'through':'O','and':'Y'}),
+        node('n','line',{'through':'U','and':'V'}),
+        node('c','circleRadius',{'center':'O','radius':3})
+    ]
+    constraints=[
+        {'parallel':{'_0':'l','_1':'n'}}, {'perpendicular':{'_0':'l','_1':'m'}},
+        {'vertical':{'_0':'O','_1':'Y'}}, {'pointOnLine':{'point':'X','line':'l'}},
+        {'pointOnCircle':{'point':'U','circle':'c'}}, {'coincident':{'_0':'O','_1':'P'}},
+        {'equalLength':{'firstStart':'O','firstEnd':'X','secondStart':'U','secondEnd':'V'}}
+    ]
+    add('incidence',geometry+common,constraints,
+        'Parallel, orthogonal, vertical, line, circle, coincidence and equal-length relations are exact in this axis-aligned construction.',
+        tolerance=1e-15,stationary=True)
 
 
 if __name__ == '__main__':

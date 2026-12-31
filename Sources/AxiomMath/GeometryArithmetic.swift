@@ -65,7 +65,16 @@ enum GeometryMath {
         let data = try circumcircleComponents(first, second, third)
         let exact = first.isExact && second.isExact && third.isExact
         let center = try SpatialMath.point(data.center, exact: exact)
-        return try MathGeometryObject(kind: .circle, points: [center], parameters: [SpatialMath.distance(center, first)])
+        // The displayed center can round to one of the original points.
+        // Compute the radius from the original rational displacement.
+        _ = try checked(.exact(data.radiusSquared))
+        let radius: MathValue
+        if let exactLength = try SpatialMath.rationalLength(data.radiusSquared) {
+            radius = try SpatialMath.value(exactLength, exact: exact)
+        } else {
+            radius = .real(try data.radiusSquared.squareRootApproximation())
+        }
+        return try MathGeometryObject(kind: .circle, points: [center], parameters: [radius])
     }
     static func angleProducts(_ value: MathGeometryObject) throws -> (cross: Rational, dot: Rational) {
         guard value.isAngle else { throw MathError.domain("An angle object is required") }
@@ -73,28 +82,50 @@ enum GeometryMath {
         let b = try SpatialMath.differences(value.points[2], value.points[1])
         return (a[0]*b[1] - a[1]*b[0], a[0]*b[0] + a[1]*b[1])
     }
-    static func angleRadians(_ value: MathGeometryObject) throws -> Double {
-        // Retain the exact orientation even when the display angle rounds
-        // onto a quadrant boundary.
+    private static func projectedAngle(_ value: MathGeometryObject, degrees: Bool) throws -> Double {
         let (cross, dot) = try angleProducts(value)
+        // The output unit must be applied before rounding near zero. An
+        // angle may fit binary64 in degrees while its radian value does not.
+        if value.turns == 0, dot > 0 {
+            if cross.isZero { return 0 }
+            let ratio = try cross.divided(by: dot)
+            guard let angle = try ScalarElementary.exactUnary("atan", ratio, degrees: degrees) else {
+                throw MathError.unsupported("The native arctangent projection is unavailable")
+            }
+            let result = try angle.requireReal()
+            return value.kind == .angle ? abs(result) : result
+        }
+        // With a nonzero turn or an obtuse angle, only its orientation
+        // near the principal-value cut can affect a tiny cross product.
         let magnitudeCross = cross.numerator.isNegative ? -cross : cross
         let magnitudeDot = dot.numerator.isNegative ? -dot : dot
         let scale = max(magnitudeCross, magnitudeDot)
         guard !scale.isZero else { throw MathError.domain("An angle requires nonzero rays") }
         var result = atan2(try cross.divided(by: scale).binary64(), try dot.divided(by: scale).binary64())
         if value.kind == .angle { result = abs(result) }
-        return result + Double(value.turns) * 2 * Double.pi
+        return degrees ? result * (180 / Double.pi) + Double(value.turns) * 360
+                       : result + Double(value.turns) * 2 * Double.pi
+    }
+    static func angleRadians(_ value: MathGeometryObject) throws -> Double {
+        try projectedAngle(value, degrees: false)
     }
     static func angleMeasure(_ value: MathGeometryObject) throws -> Double {
-        let radians = try angleRadians(value)
-        return value.angleUnit == .degrees ? radians * (180 / Double.pi) : radians
+        try projectedAngle(value, degrees: value.angleUnit == .degrees)
+    }
+    static func piMultiple(_ coefficient: Rational) throws -> MathValue {
+        // radians(180q) = πq. Reuse the scalar Arb enclosure and project
+        // the complete expression, including a subnormal final result.
+        guard let result = try ScalarElementary.exactUnary("radians", 180 * coefficient, degrees: false) else {
+            throw MathError.unsupported("The native radian projection is unavailable")
+        }
+        return result
     }
     static func polygon(_ value: MathValue) throws -> [MathPoint] {
         if let geometry = value.geometryValue, geometry.kind == .polygon { return geometry.points }
         if let triangle = value.triangleValue, triangle.dimension == 2 { return triangle.vertices }
         throw MathError.domain("A planar polygon or triangle is required")
     }
-    static func signedArea(_ points: [MathPoint]) throws -> MathValue {
+    static func twiceSignedArea(_ points: [MathPoint]) throws -> Rational {
         guard points.count >= 2 else { throw MathError.domain("At least two vertices are required") }
         let origin = points[0]
         let coordinates = try points.map { try SpatialMath.differences($0, origin) }
@@ -105,7 +136,10 @@ enum GeometryMath {
             area = area + coordinates[index][0] * coordinates[next][1] - coordinates[index][1] * coordinates[next][0]
             _ = try checked(.exact(area))
         }
-        return try SpatialMath.value(area.divided(by: 2), exact: points.allSatisfy(\.isExact))
+        return area
+    }
+    static func signedArea(_ points: [MathPoint]) throws -> MathValue {
+        try SpatialMath.value(twiceSignedArea(points).divided(by: 2), exact: points.allSatisfy(\.isExact))
     }
     static func validateSimplePolygon(_ points: [MathPoint]) throws {
         if points.count <= 3 { return }
@@ -133,13 +167,73 @@ enum GeometryMath {
         }
     }
     static func perimeter(_ points: [MathPoint]) throws -> MathValue {
-        var result: MathValue = .integer(0)
-        for index in points.indices {
+        guard points.count >= 2 else { throw MathError.domain("A perimeter requires at least two vertices") }
+        // A two-vertex polygon is the segment. Doubling then halving its
+        // length can overflow even when the length is representable.
+        if points.count == 2 { return try SpatialMath.distance(points[0], points[1]) }
+        var rational: Rational = 0
+        var radicals = [Rational: Int64]()
+        for i in points.indices {
             try Task.checkCancellation()
-            result = try arithmetic("+", result, SpatialMath.distance(points[index], points[(index + 1) % points.count]))
+            let delta = try SpatialMath.differences(points[i], points[(i + 1) % points.count])
+            let square = try SpatialMath.dotRationals(delta, delta)
+            if let length = try SpatialMath.rationalLength(square) {
+                rational = rational + length
+                _ = try checked(.exact(rational))
+            } else {
+                radicals[square, default: 0] += 1
+            }
         }
-        // A two-point polygon is its one connecting segment, not a doubled edge.
-        return points.count == 2 ? try arithmetic("/", result, .integer(2)) : result
+        if radicals.isEmpty { return try SpatialMath.value(rational, exact: points.allSatisfy(\.isExact)) }
+        // Sum outward MPFR bounds before projecting, including edges
+        // shorter than the smallest positive binary64 value. A nonempty
+        // radical sum has a strictly positive mathematical perimeter.
+        var digits = 64
+        while true {
+            try Task.checkCancellation()
+            let arithmetic = try DecimalArithmetic(digits: digits, requestedDigits: 24)
+            var sum = try arithmetic.from(rational)
+            for (square, count) in radicals {
+                let edge = try arithmetic.elementary("sqrt", arithmetic.from(square))
+                sum = try arithmetic.add(sum, arithmetic.multiplyInteger(edge, count))
+            }
+            let lower = try Rational(sum.lower, arithmetic.scale).binary64()
+            let upper = try Rational(sum.upper, arithmetic.scale).binary64()
+            if lower == upper {
+                guard lower > 0, lower.isFinite else {
+                    throw MathError.resourceLimit("The nonzero perimeter is outside finite nonzero binary64 range")
+                }
+                return .real(lower)
+            }
+            guard digits < 12_000 else {
+                throw MathError.nonConvergence("The enclosed perimeter does not determine one binary64 result")
+            }
+            digits = min(12_000, max(digits * 2, arithmetic.requiredWorkingDigits + 8))
+        }
+    }
+    static func rayGlider(_ ray: MathGeometryObject, parameter: MathValue) throws -> MathPoint {
+        let distance = try SpatialMath.rational(parameter)
+        guard distance >= 0 else { throw MathError.domain("A ray glider parameter must be nonnegative") }
+        let origin = try ray.points[0].coordinates.map(SpatialMath.rational)
+        let vector = try ray.points[1].coordinates.map(SpatialMath.rational)
+        let exact = ray.isExact && parameter.isExact
+        if distance.isZero { return try SpatialMath.point(origin, exact: exact) }
+        let square = try SpatialMath.dotRationals(vector, vector)
+        guard !square.isZero else { throw MathError.domain("A ray requires a nonzero direction") }
+        if let length = try SpatialMath.rationalLength(square) {
+            let factor = try distance.divided(by: length)
+            return try SpatialMath.point(zip(origin, vector).map { $0 + $1 * factor }, exact: exact)
+        }
+        // Express each offset by its signed squared length. Even huge
+        // direction components then cancel before floating-point conversion.
+        var projection = MathEngine()
+        return try MathPoint(zip(origin, vector).map { base, component in
+            let offset = distance * component
+            let magnitudeSquared = try (offset * offset).divided(by: square)
+            projection.constants = ["u": .exact(base), "q": .exact(magnitudeSquared)]
+            let source = offset < 0 ? "u-builtin(sqrt,q)" : "u+builtin(sqrt,q)"
+            return .real(try projection.highPrecisionBinary64(source))
+        })
     }
     static func angleBisector(_ angle: MathGeometryObject, external: Bool = false) throws -> MathGeometryObject {
         guard angle.isAngle else { throw MathError.domain("An angle object is required") }

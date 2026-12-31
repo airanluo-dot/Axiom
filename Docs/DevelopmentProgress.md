@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## GeometryMeasurements on `codex/cloud-computation-20261231`, build 64
+
+Parent `1f31929598a095a81a9f67bbf07326430d7232d2`. The source fingerprint is
+`abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082`. [Results and commands](Evidence/Cloud-GeometryMeasurements.json)
+and [raw outputs](Evidence/Cloud-GeometryMeasurements.zip) are from Linux before the push.
+
+Linux passed 198 XCTest and 5 Swift Testing cases. CLI and MCP each passed 152/152 planar and 20/20 range checks. Frozen 1f31929 helpers had 120/152 and 6/20. The arc, conic, exact-geometry and spatial suites also passed. Verified the planar fixture regenerates byte for byte. Exact cross products now keep a nonzero angle of about 4.136e-25 radians on the display adapter. Unit lines, rays, transformed directions, circle and polygon measurements and extreme constraint residuals have direct regressions.
+
+The [original CI](https://github.com/airanluo-dot/Axiom/actions/runs/52923702413)
+and its corrected [angle-unit control](https://github.com/airanluo-dot/Axiom/actions/runs/52925154653)
+belong to separate sources. Next merge eadc93c and run its display controls,
+then integrate the workspace radian and interchange cases. The independent
+[Mac save panel check](https://github.com/airanluo-dot/Axiom/actions/runs/52925381794)
+is a separate source. Physical use, general constraints and release remain pending.
+
 ## IntegratedStudentEditor on `codex/cloud-computation-20261231`, build 64
 
 Parent `d6e21d44090d10983ccc90792bac2a009dc67e0b`. The source fingerprint is

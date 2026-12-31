@@ -125,26 +125,28 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             case .angle(let a, let vertex, let b, let directed):
                 value = .angle(try GeometryAngle(first: point(a), vertex: point(vertex), second: point(b), directed: directed))
             case .ray(let origin, let through):
-                let a = try point(origin); value = .ray(try GeometryRay(origin: a, direction: point(through) - a))
+                value = .ray(try GeometryRay(origin: point(origin), through: point(through)))
             case .circle(let center, let through):
                 let c = try point(center); value = .circle(try GeometryCircle(center: c, radius: c.distance(to: point(through))))
             case .circleRadius(let center, let radius): value = .circle(try GeometryCircle(center: point(center), radius: radius))
-            case .midpoint(let a, let b): value = .point(try (point(a) + point(b)) * 0.5)
+            case .midpoint(let a, let b): value = .point(try point(a).midpoint(with: point(b)))
             case .perpendicular(let source, let through):
                 let l = try line(source), p = try point(through)
-                value = .line(try GeometryLine(a: -l.b, b: l.a, c: l.b * p.x - l.a * p.y))
+                value = .line(try GeometryLine(normalX: Rational(exactBinary64: -l.b),
+                                               normalY: Rational(exactBinary64: l.a), through: p))
             case .parallel(let source, let through):
                 let l = try line(source), p = try point(through)
-                value = .line(try GeometryLine(a: l.a, b: l.b, c: -l.a * p.x - l.b * p.y))
+                value = .line(try GeometryLine(normalX: Rational(exactBinary64: l.a),
+                                               normalY: Rational(exactBinary64: l.b), through: p))
             case .perpendicularBisector(let first, let second):
-                let a = try point(first), b = try point(second), middle = (a + b) * 0.5, d = b - a
-                value = .line(try GeometryLine(a: d.x, b: d.y, c: -d.dot(middle)))
+                value = .line(try GeometryLine.perpendicularBisector(point(first), point(second)))
             case .angleBisector(let first, let vertex, let second, let external):
-                let v = try point(vertex), u = try point(first) - v, w = try point(second) - v
-                guard u.length > 0, w.length > 0 else { throw GeometryError.invalid("Angle-bisector rays must be nonzero.") }
-                let direction = u * (1 / u.length) + w * ((external ? -1 : 1) / w.length)
-                guard direction.length > 1e-12 else { throw GeometryError.invalid("The requested angle bisector is not uniquely oriented for these coincident or opposite rays.") }
-                value = .line(try GeometryLine(through: v, and: v + direction))
+                let v = try point(vertex)
+                let angle = try MathGeometryObject(kind: .angle, points: [point(first).mathPoint,
+                    v.mathPoint, point(second).mathPoint], angleUnit: .radians)
+                let axis = try angle.bisectingLineDirection(external: external)
+                value = .line(try GeometryLine(normalX: Rational(exactBinary64: -axis.y.requireReal()),
+                    normalY: Rational(exactBinary64: axis.x.requireReal()), through: v))
             case .intersection(let first, let second, let branch):
                 let intersections = try GeometryOperations.intersections(resolve(first), resolve(second))
                 guard branch >= 0, branch < intersections.count else { throw GeometryError.noIntersection }
@@ -282,8 +284,13 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 let first = try line(a), second = try line(b); residuals.append(first.a * second.a + first.b * second.b)
             case .angle(let first, let vertex, let second, let radians):
                 guard radians.isFinite else { throw GeometryError.invalid("Angle constraints must be finite.") }
-                var difference = try GeometryMeasurements.directedAngle(point(first), vertex: point(vertex), point(second)) - radians
-                difference = atan2(sin(difference), cos(difference)); residuals.append(difference)
+                // Compare the signed principal values first. Converting a
+                // negative angle to a positive turn and then taking sin(2π)
+                // introduces a spurious residual even at an identical target.
+                let actual = try GeometryMeasurements.signedAngle(point(first), vertex: point(vertex), point(second))
+                let turn = 2 * Double.pi
+                let target = abs(radians) <= turn ? radians : atan2(sin(radians), cos(radians))
+                residuals.append((actual - target).remainder(dividingBy: turn))
             case .equalLength(let a, let b, let c, let d): residuals.append(try point(a).distance(to: point(b)) - point(c).distance(to: point(d)))
             }
         }
@@ -311,16 +318,23 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
         }
         for iteration in 0..<maxIterations {
             try Task.checkCancellation()
-            if (residuals.map(abs).max() ?? 0) <= tolerance { break }
+            let currentMaximum = residuals.map(abs).max() ?? 0
+            if currentMaximum <= tolerance { break }
             iterations = iteration + 1
             var jacobian = Array(repeating: Array(repeating: 0.0, count: coordinateCount), count: residuals.count)
             for column in 0..<coordinateCount {
                 let index = freeIndices[column / 2]
                 guard case .freePoint(let p) = current.nodes[index].construction else { continue }
-                let h = 1e-6 * max(1, abs(column % 2 == 0 ? p.x : p.y))
-                let plus = try changing(current, coordinate: column, by: h).constraintResiduals(evaluator: evaluator)
-                let minus = try changing(current, coordinate: column, by: -h).constraintResiduals(evaluator: evaluator)
-                for row in residuals.indices { jacobian[row][column] = (plus[row] - minus[row]) / (2 * h) }
+                try Task.checkCancellation()
+                let coordinate = column % 2 == 0 ? p.x : p.y
+                let h = 1e-6 * max(1, abs(coordinate))
+                // At the largest finite coordinate only the inward sample
+                // exists. Measure the actual representable step in both cases.
+                let high = (coordinate + h).isFinite ? coordinate + h : coordinate
+                let low = (coordinate - h).isFinite ? coordinate - h : coordinate
+                let plus = try high == coordinate ? residuals : changing(current, coordinate: column, by: h).constraintResiduals(evaluator: evaluator)
+                let minus = try low == coordinate ? residuals : changing(current, coordinate: column, by: -h).constraintResiduals(evaluator: evaluator)
+                for row in residuals.indices { jacobian[row][column] = (plus[row] - minus[row]) / (high - low) }
             }
             let j = try Matrix(jacobian), jt = try j.transposed(), normal = try jt.multiplied(by: j)
             let gradient = try jt.multiplied(by: residuals.map { -$0 })
@@ -334,8 +348,24 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             do { candidateResiduals = try candidate.constraintResiduals(evaluator: evaluator) }
             catch is CancellationError { throw CancellationError() }
             catch { damping *= 10; continue }
-            let before = residuals.reduce(0) { $0 + $1 * $1 }, after = candidateResiduals.reduce(0) { $0 + $1 * $1 }
-            if after < before { current = candidate; residuals = candidateResiduals; damping = max(1e-15, damping / 3) } else { damping *= 10 }
+            // Use ONE scale for the two objectives, preserving their
+            // ordering without squaring the unscaled residuals. The caller's
+            // absolute tolerance always applies to the original coordinates.
+            let candidateMaximum = candidateResiduals.map(abs).max() ?? 0
+            let scale = max(currentMaximum, candidateMaximum)
+            func objective(_ values: [Double]) -> Double {
+                values.reduce(0.0) { total, residual in
+                    let value = residual / scale
+                    return total.addingProduct(value, value)
+                }
+            }
+            if candidateMaximum <= tolerance || objective(candidateResiduals) < objective(residuals) {
+                current = candidate
+                residuals = candidateResiduals
+                damping = max(1e-15, damping / 3)
+            } else {
+                damping *= 10
+            }
             if !damping.isFinite { break }
         }
         return GeometryConstraintSolution(document: current, residuals: residuals, converged: (residuals.map(abs).max() ?? 0) <= tolerance, iterations: iterations)
@@ -357,19 +387,32 @@ public struct SimilarityTransform: Codable, Sendable {
     public func apply(_ p: GeometryPoint) -> GeometryPoint { GeometryPoint(x: m11 * p.x + m12 * p.y + tx, y: m21 * p.x + m22 * p.y + ty) }
     public var determinant: Double { m11 * m22 - m12 * m21 }
     public var scale: Double { hypot(m11, m21) }
+    private var magnitude: Double { max(abs(m11), abs(m12), abs(m21), abs(m22)) }
+    var reversesOrientation: Bool {
+        let m = magnitude
+        return (m11 / m) * (m22 / m) < (m12 / m) * (m21 / m)
+    }
     public func validate() throws {
-        let firstLength = hypot(m11, m21), secondLength = hypot(m12, m22)
-        guard [m11,m12,m21,m22,tx,ty].allSatisfy(\.isFinite), firstLength > 0, abs(firstLength - secondLength) <= 1e-10 * firstLength, abs(m11 * m12 + m21 * m22) <= 1e-10 * firstLength * firstLength else { throw GeometryError.invalid("This transform must be a nonsingular Euclidean similarity.") }
+        let m = magnitude
+        guard [m11, m12, m21, m22, tx, ty].allSatisfy(\.isFinite), m > 0 else {
+            throw GeometryError.invalid("This transform must be a finite nonsingular Euclidean similarity.")
+        }
+        // Remove one common scale so the original relative length and
+        // orthogonality bounds apply even to a subnormal matrix.
+        let a = m11 / m, b = m12 / m, c = m21 / m, d = m22 / m
+        let first = hypot(a, c), second = hypot(b, d)
+        guard first > 0, abs(first - second) <= 1e-10 * first,
+              abs(a * b + c * d) <= 1e-10 * first * first else {
+            throw GeometryError.invalid("This transform must be a nonsingular Euclidean similarity.")
+        }
     }
 }
 
 public enum GeometryOperations {
     public static func circumcircle(_ a: GeometryPoint, _ b: GeometryPoint, _ c: GeometryPoint) throws -> GeometryCircle {
-        let u = b - a, v = c - a, determinant = 2 * u.cross(v)
-        guard abs(determinant) > 1e-12 * u.length * v.length else { throw GeometryError.invalid("Three distinct, noncollinear points define a circumcircle.") }
-        let uu = u.dot(u), vv = v.dot(v)
-        let center = a + GeometryPoint(x: (v.y * uu - u.y * vv) / determinant, y: (u.x * vv - v.x * uu) / determinant)
-        return try GeometryCircle(center: center, radius: center.distance(to: a))
+        let circle = try MathGeometryObject.circumcircle(a.mathPoint, b.mathPoint, c.mathPoint)
+        return try GeometryCircle(center: GeometryPoint(projecting: circle.points[0]),
+                                  radius: circle.parameters[0].requireReal())
     }
 
     public static func intersections(_ first: GeometryValue, _ second: GeometryValue, tolerance: Double = 1e-10) throws -> [GeometryPoint] {
@@ -378,7 +421,9 @@ public enum GeometryOperations {
         func carrier(_ value: GeometryValue) throws -> GeometryValue {
             switch value {
             case .segment(let segment): return segment.length == 0 ? .point(segment.start) : .line(try GeometryLine(through: segment.start, and: segment.end))
-            case .ray(let ray): return .line(try GeometryLine(through: ray.origin, and: ray.origin + ray.direction))
+            case .ray(let ray):
+                return .line(try GeometryLine(normalX: Rational(exactBinary64: -ray.direction.y),
+                                              normalY: Rational(exactBinary64: ray.direction.x), through: ray.origin))
             default: return value
             }
         }
@@ -415,20 +460,36 @@ public enum GeometryOperations {
     }
 
     public static func transform(_ value: GeometryValue, by transform: SimilarityTransform) throws -> GeometryValue {
-        // Arc images below validate the supplied matrix with the existing
-        // exact Gram predicates. The legacy unscaled Double dot product can
-        // overflow or underflow before that stronger check is reached.
+        // Arc images validate the supplied matrix using stricter, exact
+        // Gram predicates at construction time.
         switch value {
         case .arc: break
         default: try transform.validate()
         }
         switch value {
         case .point(let p): return .point(transform.apply(p))
-        case .line(let l): return .line(try GeometryLine(through: transform.apply(l.origin), and: transform.apply(l.origin + l.direction)))
+        case .line(let l):
+            // Transform the equation by the inverse transpose. Computing
+            // two points a unit apart is unstable far from the origin.
+            let x = try Rational(exactBinary64: l.a), y = try Rational(exactBinary64: l.b)
+            let u = try Rational(exactBinary64: transform.m11), v = try Rational(exactBinary64: transform.m12)
+            let w = try Rational(exactBinary64: transform.m21), z = try Rational(exactBinary64: transform.m22)
+            let a = x*z - y*w, b = y*u - x*v
+            let c = try Rational(exactBinary64: l.c) * (u*z - v*w)
+                - a * Rational(exactBinary64: transform.tx) - b * Rational(exactBinary64: transform.ty)
+            return .line(try GeometryLine(normalX: a, normalY: b, constant: c))
         case .segment(let s): return .segment(GeometrySegment(start: transform.apply(s.start), end: transform.apply(s.end)))
         case .vector(let s): return .vector(GeometrySegment(start: transform.apply(s.start), end: transform.apply(s.end)))
-        case .angle(let a): return .angle(try GeometryAngle(first: transform.apply(a.first), vertex: transform.apply(a.vertex), second: transform.apply(a.second), directed: a.directed, turns: a.directed && transform.determinant < 0 ? -a.turns : a.turns))
-        case .ray(let r): return .ray(try GeometryRay(origin: transform.apply(r.origin), direction: transform.apply(r.origin + r.direction) - transform.apply(r.origin)))
+        case .angle(let a): return .angle(try GeometryAngle(first: transform.apply(a.first), vertex: transform.apply(a.vertex), second: transform.apply(a.second), directed: a.directed, turns: a.directed && transform.reversesOrientation ? -a.turns : a.turns))
+        case .ray(let ray):
+            // A vector is acted on by the linear part. Subtracting two
+            // translated points would lose the direction at a large origin.
+            let x = try Rational(exactBinary64: ray.direction.x), y = try Rational(exactBinary64: ray.direction.y)
+            let a = try Rational(exactBinary64: transform.m11) * x + Rational(exactBinary64: transform.m12) * y
+            let b = try Rational(exactBinary64: transform.m21) * x + Rational(exactBinary64: transform.m22) * y
+            let vector = try MathVector(displacement: MathPoint([.exact(a), .exact(b)]))
+            let unit = try GeometryPoint(projecting: vector.unitDisplacement)
+            return .ray(try GeometryRay(origin: transform.apply(ray.origin), direction: unit))
         case .circle(let c): return .circle(try GeometryCircle(center: transform.apply(c.center), radius: c.radius * transform.scale))
         case .polygon(let points): return .polygon(points.map(transform.apply))
         case .arc(let a):
