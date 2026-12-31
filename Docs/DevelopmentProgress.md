@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## StoredLineInputs65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `d7befd540d192cfc92e329857e00da1233977a6c`. The source fingerprint is
+`e0ee1c9e2e9190b7356bcccbb148160eee66c7e934ad414178256b2d4da8b8e5`. [Results and commands](Evidence/Cloud-StoredLineInputs65.json)
+and [raw outputs](Evidence/Cloud-StoredLineInputs65.zip) are from Linux before the push.
+
+Integrated f8398f5 with four additional raw-coordinate cases. Preserved the exact 14 earlier requests and error codes. The half-minimum must return resource_limit and both specific range message fragments. Linux passed 191 XCTest, four Swift Testing cases, both adapters at 18/18, and the original 17, 20, 152 and closed-arc references.
+
+The historical f1f9c90 error envelope used the generic operation code.
+The current source already preserves the original resource error. Next combine
+8efd888's stable inline context and strengthen homogeneous scaling.
+Actual native rendering and physical acceptance await the combined build.
+
 ## LinearRange65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `e71a85ac11cb22d5966d79322ec30cfca350663d`. The source fingerprint is

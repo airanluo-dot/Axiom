@@ -3681,6 +3681,12 @@
           "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
           "record": "Docs/Evidence/Cloud-LinearRange65.json",
           "scope": "Huge and subnormal line supports, point projection and dragging across the full finite coordinate range."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "e0ee1c9e2e9190b7356bcccbb148160eee66c7e934ad414178256b2d4da8b8e5",
+          "record": "Docs/Evidence/Cloud-StoredLineInputs65.json",
+          "scope": "Stored huge, tiny and opposite endpoints including a strictly nonexact ordinary line."
         }
       ]
     },
@@ -3735,6 +3741,12 @@
           "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
           "record": "Docs/Evidence/Cloud-LinearRange65.json",
           "scope": "Nonzero range loss is an explicit resource_limit with the original request. Endpoints and constant signed-zero axes are retained."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "e0ee1c9e2e9190b7356bcccbb148160eee66c7e934ad414178256b2d4da8b8e5",
+          "record": "Docs/Evidence/Cloud-StoredLineInputs65.json",
+          "scope": "Unrepresentable glider still requires the original resource_limit, with additional diagnostic checks."
         }
       ]
     },
@@ -8802,19 +8814,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Merged f1f9c90 and checked the original 14 requests, up from 7/14 to 14/14 per helper. Segment interpolation, exact drag ratios and line residuals no longer need a representable intermediate displacement. Static free points retain their binary64 type and signed zero. Line projections cover a foot that remains finite when the distance does not. Linux passed 254 XCTest, four Swift Testing cases and all selected helper references.",
+    "validation": "Integrated f8398f5 with four additional raw-coordinate cases. Preserved the exact 14 earlier requests and error codes. The half-minimum must return resource_limit and both specific range message fragments. Linux passed 191 XCTest, four Swift Testing cases, both adapters at 18/18, and the original 17, 20, 152 and closed-arc references.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "e71a85ac11cb22d5966d79322ec30cfca350663d",
+    "implementationParent": "d7befd540d192cfc92e329857e00da1233977a6c",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
+    "sourceFingerprint": "e0ee1c9e2e9190b7356bcccbb148160eee66c7e934ad414178256b2d4da8b8e5",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-LinearRange65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-StoredLineInputs65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",

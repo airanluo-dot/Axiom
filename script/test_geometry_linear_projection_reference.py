@@ -40,11 +40,10 @@ def within_ulps(actual, expected, label):
     return issues
 
 
-def line_residual(document):
+def line_coefficients(document, source_id):
     coordinates = points(document)
-    constraint = document['constraints'][0]['pointOnLine']
     nodes = {node['id']: node for node in document['nodes']}
-    source = nodes[constraint['line']]['construction']['line']
+    source = nodes[source_id]['construction']['line']
     x, y = coordinates[source['through']]
     u, v = coordinates[source['and']]
     a, b = y-v, u-x
@@ -60,7 +59,13 @@ def line_residual(document):
         # Form its linear expression with exact integer ratios, then project
         # only the final sum. The product's evaluator is never a reference.
         coefficients = [Fraction(float(decimal(value) / norm)) for value in (a, b, c)]
-    px, py = coordinates[constraint['point']]
+    return coefficients
+
+
+def line_residual(document):
+    constraint = document['constraints'][0]['pointOnLine']
+    coefficients = line_coefficients(document, constraint['line'])
+    px, py = points(document)[constraint['point']]
     return coefficients[0]*px + coefficients[1]*py + coefficients[2]
 
 
@@ -109,6 +114,13 @@ def check(case, output, error):
             if set(construction) != {'pointOnSegment'} or construction['pointOnSegment']['segment'] != source['segment']:
                 raise ValueError('Dragging replaced the dependent point with another construction')
             issues += within_ulps(construction['pointOnSegment']['parameter'], expected, 'glider parameter')
+        elif kind == 'line-construction':
+            reference = line_coefficients(original, case['expected']['id'])
+            actual = output[case['expected']['id']]['line']['_0']
+            if set(actual) != {'a', 'b', 'c'}:
+                raise ValueError('Malformed line coefficients')
+            for key, value in zip(('a', 'b', 'c'), reference):
+                issues += within_ulps(actual[key], value, 'line.' + key)
         elif kind == 'line-residual':
             if output['document'] != original or output['iterations'] != 0:
                 issues.append('Expression-driven frozen coordinates were changed')

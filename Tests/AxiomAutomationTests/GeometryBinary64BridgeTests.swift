@@ -66,4 +66,43 @@ final class GeometryBinary64BridgeTests: XCTestCase {
         XCTAssertEqual(try MathEngine().evaluate("real(1/3)"), .exact(try Rational(1, 3)))
         XCTAssertEqual(try WorkspaceEvaluator.makeEngine(document).0.evaluate("real(1)"), .integer(7))
     }
+
+    private func checkStoredLine(_ first: GeometryPoint, _ last: GeometryPoint) throws {
+        let geometry = GeometryDocument(nodes: [
+            GeometryNode(id: "a", construction: .freePoint(first)),
+            GeometryNode(id: "b", construction: .freePoint(last)),
+            GeometryNode(id: "l", construction: .line(through: "a", and: "b"))
+        ])
+        let (document, id) = try reopened(geometry)
+        let snapshot = try WorkspaceGeometryEvaluator.evaluate(blockID: id, in: document)
+        XCTAssertTrue(snapshot.renderErrors.isEmpty)
+        XCTAssertFalse(try XCTUnwrap(snapshot.values["l"]).isExact)
+        guard case .line(let actual)? = snapshot.renderValues["l"] else {
+            return XCTFail("The stored finite endpoints lost their renderable line")
+        }
+        let reference = try GeometryLine(through: first, and: last)
+        for (value, expected) in [(actual.a, reference.a), (actual.b, reference.b), (actual.c, reference.c)] {
+            XCTAssertEqual(value, expected, accuracy: 2 * expected.ulp)
+            if expected != 0 { XCTAssertNotEqual(value, 0) }
+        }
+    }
+
+    func testStoredHugeOffsetLineNormalizesBeforeProjection() throws {
+        let value = 0.75 * Double.greatestFiniteMagnitude
+        try checkStoredLine(.init(x: value, y: 0), .init(x: 0, y: value))
+    }
+
+    func testStoredTinyOffsetLineNormalizesBeforeProjection() throws {
+        let value: Double = 0x1p-900
+        try checkStoredLine(.init(x: value, y: 0), .init(x: 0, y: value))
+    }
+
+    func testStoredOppositeEndpointsNormalizeBeforeProjection() throws {
+        let value = Double.greatestFiniteMagnitude
+        try checkStoredLine(.init(x: -value, y: -value), .init(x: value, y: value))
+    }
+
+    func testStoredOrdinaryLineRemainsApproximateAfterReopening() throws {
+        try checkStoredLine(.init(x: 3, y: 0), .init(x: 0, y: 3))
+    }
 }

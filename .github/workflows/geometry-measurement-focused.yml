@@ -69,7 +69,7 @@ jobs:
           source = git_metadata("rev-parse", "HEAD")
           if not source or source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
-          base = "1d6740d5e54e9373abd79550e0d99942327dfb6c"
+          base = "f1f9c90435c758f0bde9c41a08f148e9c2e79d8a"
           receipt = {
               "schemaVersion": 1,
               "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
