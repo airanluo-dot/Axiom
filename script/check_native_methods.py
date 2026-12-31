@@ -10,6 +10,11 @@ import xml.etree.ElementTree as ET
 from version import ROOT
 
 LISTING_TESTS = {
+    'AxiomDocumentTests.CoordinatedPathTests': [
+        'testResultsKeepEquivalentParentSpellingsButFollowSourceFiles',
+        'testMissingParentHasAStableDomainErrorAndIsNotCreated',
+        'testCoordinatedMoveNotifiesTheRegisteredPresenterOfTheActualNewFile',
+    ],
     'AxiomDocumentTests.DocumentListingTests': [
         'testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics',
         'testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks',
@@ -56,6 +61,7 @@ XCTESTS = {
         'testActualRendererUpdatesControlsAndProducesZeroAfterMute',
         'testActualMixerRetainsIndependentRelativeGains',
         'testActualRendererLimitsHeadroomAndRejectsExcessVoices',
+        'testCoordinateCueRendersTheSelectedStereoSideOffline',
         'testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats',
     ],
     'AxiomAutomationTests.WorkspaceToneTests': ['testNativeToneLayoutHasVisibleWidthAndHeight'],
@@ -64,6 +70,7 @@ SWIFT_TESTS = {
     'AxiomAppTests': [
         'nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()',
         'plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()',
+        'longStatisticalSourcePreservesEveryCommitDuringRapidInput()',
         'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
         'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',
         'documentCardRendersOpaqueAtBothScalesWithReducedTransparency()',

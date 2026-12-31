@@ -7,9 +7,12 @@ launch-comparison flag is enabled, and all original native failures remain
 failures. Native execution requires the actual Apple Silicon macOS 27 host.
 """
 import argparse
+import base64
+from contextlib import redirect_stdout
 from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 import math
 import os
@@ -43,6 +46,33 @@ TEST_IDENTIFIERS = frozenset('NativePointReadoutTests/' + name + '()' for name i
 FORBIDDEN_LAUNCH_FLAG = 'AXIOM_POINT_PROBE_COMPLETE_APP_LAUNCH'
 
 
+def emit_command_log(name, channel, path, *, maximum_bytes=65536):
+    """Emit a lossless bounded suffix; keep the complete original log on disk."""
+    raw = path.read_bytes()
+    first = max(0, len(raw) - maximum_bytes)
+    included = raw[first:]
+    payload = base64.b64encode(included).decode('ascii')
+    chunks = (len(payload) + 4095) // 4096
+    record = {'schemaVersion': 1, 'command': name, 'channel': channel,
+              'file': path.name, 'originalBytes': len(raw),
+              'originalSHA256': hashlib.sha256(raw).hexdigest(),
+              'byteRange': {'startInclusive': first, 'endExclusive': len(raw)},
+              'includedBytes': len(included), 'complete': first == 0,
+              'encoding': 'base64', 'chunks': chunks}
+    print('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_BEGIN ' + json.dumps(record), flush=True)
+    for index in range(chunks):
+        value = {'command': name, 'channel': channel, 'index': index,
+                 'data': payload[index * 4096:(index + 1) * 4096]}
+        print('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_DATA ' + json.dumps(value), flush=True)
+    print('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_END ' + json.dumps(record), flush=True)
+    # These escaped lines are readable diagnostics. The frames above preserve
+    # exact bytes, including invalid UTF-8 and a suffix beginning within a scalar.
+    for line in included.decode('utf-8', errors='backslashreplace').splitlines():
+        print('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_TEXT ' + json.dumps(
+            {'command': name, 'channel': channel, 'text': line}, ensure_ascii=True), flush=True)
+    return record
+
+
 def check_configuration(root=ROOT):
     """Static references only; the native run separately asks Xcode to parse."""
     project = (root / 'Axiom.xcodeproj/project.pbxproj').read_text()
@@ -58,6 +88,12 @@ def check_configuration(root=ROOT):
             and project.count('BUNDLE_LOADER = "$(TEST_HOST)";') == 2
             and 'dependencies = (C60000000000000000000005);' in project,
             'Debug/Release test bundle settings are not associated with the actual Axiom app')
+    entries = scheme.findall('./BuildAction/BuildActionEntries/BuildActionEntry')
+    require(len(entries) == 2
+            and [entry.find('BuildableReference').get('BlueprintIdentifier') for entry in entries] == [HOST_ID, TARGET_ID]
+            and all(entry.get('buildForTesting') == 'YES' and entry.get('buildForRunning') == 'NO'
+                    for entry in entries),
+            'The testing scheme must explicitly declare the actual app and test bundle')
     action = scheme.find('./TestAction')
     references = scheme.findall('./TestAction/Testables/TestableReference')
     require(action is not None and action.get('buildConfiguration') == 'Debug'
@@ -169,7 +205,9 @@ def check_build_settings(items, derived):
     require(isinstance(items, list), 'Xcode did not return structured build settings')
     app_items = [v for v in items if isinstance(v, dict) and v.get('target') == 'AxiomMac']
     test_items = [v for v in items if isinstance(v, dict) and v.get('target') == TARGET]
-    require(len(app_items) == len(test_items) == 1, 'Actual build settings omit or duplicate the app/test target')
+    require(len(app_items) == len(test_items) == 1,
+            'Actual build settings omit or duplicate the app/test target; observed: '
+            + repr([value.get('target') for value in items if isinstance(value, dict)]))
     host, test = app_items[0]['buildSettings'], test_items[0]['buildSettings']
     app = (Path(host['TARGET_BUILD_DIR']) / host['FULL_PRODUCT_NAME']).resolve()
     executable = (Path(host['TARGET_BUILD_DIR']) / host['EXECUTABLE_PATH']).resolve()
@@ -298,6 +336,12 @@ def main():
         command.update(exitCode=code, elapsedSeconds=time.monotonic() - started,
                        stdoutSHA256=digest(stdout), stderrSHA256=digest(stderr))
         retain()
+        if code != 0:
+            command['nonzeroLogs'] = {
+                'stdout': emit_command_log(name, 'stdout', stdout),
+                'stderr': emit_command_log(name, 'stderr', stderr),
+            }
+            retain()
         if required:
             require(code == 0, name + ' failed; original stdout and stderr are retained')
         return code, stdout.read_text(errors='replace')
@@ -336,7 +380,15 @@ def main():
                   '-configuration', 'Debug', '-destination', 'platform=macOS,arch=arm64',
                   '-derivedDataPath', derived, 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', 'CODE_SIGN_STYLE=Manual']
         run('build-for-testing', common + ['-resultBundlePath', output / 'Build.xcresult', 'build-for-testing'], timeout=1800)
-        _, settings_text = run('actual-build-settings', common + ['-quiet', '-showBuildSettings', '-json'])
+        generated = sorted((derived / 'Build/Products').glob('*.xctestrun'))
+        require(len(generated) == 1, 'Xcode did not generate one unambiguous component xctestrun')
+        (output / 'Generated.xctestrun').write_bytes(generated[0].read_bytes())
+        receipt['generatedTestRunOriginalSHA256'] = digest(generated[0])
+        retain()
+        # The scheme intentionally has no build-for-running target. Query the
+        # same testing action that just built the app and original test bundle.
+        _, settings_text = run('actual-build-settings',
+                               common + ['build-for-testing', '-quiet', '-showBuildSettings', '-json'])
         settings = parse_json(settings_text)
         (output / 'BuildSettings.json').write_text(json.dumps(settings, indent=2) + '\n')
         app = check_build_settings(settings, derived)
@@ -349,14 +401,11 @@ def main():
                        appInfo={key: info.get(key) for key in ('CFBundleIdentifier', 'CFBundleExecutable',
                                                              'CFBundleVersion', 'CFBundleShortVersionString')},
                        signingScope='local ad-hoc Debug test host only; no distribution signature or notarization')
-        generated = sorted((derived / 'Build/Products').glob('*.xctestrun'))
-        require(len(generated) == 1, 'Xcode did not generate one unambiguous component xctestrun')
         data = plistlib.loads(generated[0].read_bytes())
         prepared_data, identity = configured_test_run(data, generated[0], app, probes)
         prepared = generated[0].with_name('AxiomNativeComponent-Configured.xctestrun')
         require(not prepared.exists(), 'Configured xctestrun already exists')
         prepared.write_bytes(plistlib.dumps(prepared_data, sort_keys=False))
-        (output / 'Generated.xctestrun').write_bytes(generated[0].read_bytes())
         (output / 'Configured.xctestrun').write_bytes(prepared.read_bytes())
         receipt['generatedTestRun'] = dict(identity, originalSHA256=digest(generated[0]), configuredSHA256=digest(prepared),
                                            executedPath=str(prepared))
@@ -405,6 +454,15 @@ def main():
             # Raw per-process files are preserved even when their assertions fail.
     except Exception as error:
         receipt['verificationIssues'].append(str(error))
+        # A command may exit zero but return a configuration that fails a later
+        # strict check. Keep that command's original output readable as well.
+        if receipt['commands']:
+            command = receipt['commands'][-1]
+            if 'nonzeroLogs' not in command:
+                command['verificationFailureLogs'] = {
+                    channel: emit_command_log(command['name'], channel, output / command[channel])
+                    for channel in ('stdout', 'stderr')
+                }
     finally:
         try:
             if initial_source is not None:
@@ -421,6 +479,60 @@ def main():
 
 
 class GateControls(unittest.TestCase):
+    def test_actual_settings_require_both_unique_targets_and_the_same_host_binary(self):
+        with TemporaryDirectory() as directory:
+            derived = Path(directory)
+            products = derived / 'Build/Products/Debug'
+            executable = products / 'Axiom.app/Contents/MacOS/Axiom'
+            host = {'target': 'AxiomMac', 'buildSettings': {
+                'TARGET_BUILD_DIR': str(products), 'FULL_PRODUCT_NAME': 'Axiom.app',
+                'EXECUTABLE_PATH': 'Axiom.app/Contents/MacOS/Axiom',
+                'PRODUCT_MODULE_NAME': 'AxiomMac', 'PRODUCT_BUNDLE_IDENTIFIER': APP_IDENTIFIER,
+                'ENABLE_TESTABILITY': 'YES'}}
+            test = {'target': TARGET, 'buildSettings': {
+                'TEST_HOST': str(executable), 'BUNDLE_LOADER': str(executable)}}
+            self.assertEqual(check_build_settings([host, test], derived), products / 'Axiom.app')
+            wrong_host = deepcopy(host)
+            wrong_host['buildSettings']['PRODUCT_MODULE_NAME'] = 'UnrelatedModule'
+            wrong_loader = deepcopy(test)
+            wrong_loader['buildSettings']['BUNDLE_LOADER'] = str(products / 'other')
+            for values in ([test], [host], [host, test, test], [host, host, test],
+                           [wrong_host, test], [host, wrong_loader]):
+                with self.subTest(targets=[item['target'] for item in values]), self.assertRaises(RuntimeError):
+                    check_build_settings(values, derived)
+
+    def test_nonzero_logs_keep_complete_files_and_losslessly_bind_emitted_ranges(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'original.stderr.log'
+            for raw in (b'', b'original error\n\xff\x00\n', bytes(range(256)) * 400):
+                with self.subTest(bytes=len(raw)):
+                    path.write_bytes(raw)
+                    output = io.StringIO()
+                    with redirect_stdout(output):
+                        record = emit_command_log('failed-original', 'stderr', path)
+                    self.assertEqual(path.read_bytes(), raw)
+                    self.assertEqual(record['originalBytes'], len(raw))
+                    self.assertEqual(record['originalSHA256'], hashlib.sha256(raw).hexdigest())
+                    lines = output.getvalue().splitlines()
+                    starts = [json.loads(line.split(' ', 1)[1]) for line in lines
+                              if line.startswith('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_BEGIN ')]
+                    ends = [json.loads(line.split(' ', 1)[1]) for line in lines
+                            if line.startswith('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_END ')]
+                    frames = [json.loads(line.split(' ', 1)[1]) for line in lines
+                              if line.startswith('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_DATA ')]
+                    self.assertEqual(starts, [record])
+                    self.assertEqual(ends, [record])
+                    self.assertEqual(len(frames), record['chunks'])
+                    self.assertEqual([item['index'] for item in frames], list(range(len(frames))))
+                    self.assertTrue(all(item['command'] == 'failed-original' and item['channel'] == 'stderr'
+                                        for item in frames))
+                    actual = base64.b64decode(''.join(item['data'] for item in frames), validate=True)
+                    first = max(0, len(raw) - 65536)
+                    self.assertEqual(record['byteRange'], {'startInclusive': first, 'endExclusive': len(raw)})
+                    self.assertEqual(record['includedBytes'], len(actual))
+                    self.assertEqual(record['complete'], first == 0)
+                    self.assertEqual(actual, raw[first:])
+
     def test_configuration_remains_static_and_uses_original_three_methods(self):
         result = check_configuration()
         self.assertTrue(result['passed'])

@@ -97,6 +97,39 @@ final class NativeToneTests: XCTestCase {
         }
     }
 
+    @MainActor func testCoordinateCueRendersTheSelectedStereoSideOffline() throws {
+        for x in [0.0, 0.5, 1.0] {
+            let pulse = try TraceTonePulse(normalizedY: 0.4, normalizedX: x)
+            let buffer = try pulse.makeBuffer()
+            XCTAssertEqual(buffer.frameLength, 2640)
+            XCTAssertEqual(buffer.format.channelCount, 2)
+            XCTAssertEqual(buffer.format.sampleRate, 48_000)
+            let engine = AVAudioEngine()
+            let node = AVAudioPlayerNode()
+            engine.attach(node)
+            engine.connect(node, to: engine.mainMixerNode, format: buffer.format)
+            try engine.enableManualRenderingMode(.offline, format: buffer.format, maximumFrameCount: 4800)
+            engine.prepare()
+            try engine.start()
+            defer { node.stop(); engine.stop(); engine.detach(node) }
+            node.scheduleBuffer(buffer)
+            node.play()
+            let channels = try render(engine, format: buffer.format)
+            let peaks = channels.map { samples in samples.map { abs($0) }.max() ?? 0 }
+            for side in 0..<2 {
+                if (x == 0 && side == 1) || (x == 1 && side == 0) {
+                    XCTAssertEqual(peaks[side], 0, accuracy: 1e-7)
+                } else {
+                    XCTAssertGreaterThan(peaks[side], 0.05)
+                    XCTAssertLessThanOrEqual(peaks[side], 0.120001)
+                    XCTAssertGreaterThan(amplitude(channels[side], frequency: 440), 0.02)
+                }
+            }
+            if x == 0.5 { XCTAssertEqual(channels[0], channels[1]) }
+            XCTAssertTrue(channels.allSatisfy { $0.suffix(512).allSatisfy { $0 == 0 } })
+        }
+    }
+
     @MainActor func testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats() throws {
         let value = try MathEngine().evaluate("tone(400,1/4)")
         let layout = try MathTypesetting.layout(value: value)

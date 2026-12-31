@@ -375,6 +375,15 @@ final class FormulaKeyboardController {
         onFormulaAccessibilityAction = nil
     }
 
+    /// The document and the editor commit each keystroke immediately.
+    /// Only the cancellable calculation and drawing jobs wait for a pause.
+    static func waitForTypingPause() async throws {
+        if NSApplication.shared.keyWindow?.firstResponder is NativeFormulaTextView {
+            try await Task.sleep(for: .milliseconds(110))
+        }
+        try Task.checkCancellation()
+    }
+
     func configure(fontSize: CGFloat, monospaced: Bool = false) {
         guard !hasMarkedText(), inputDepth == 0 else { return }
         guard configuredFontSize != fontSize || configuredMonospaced != monospaced else { return }

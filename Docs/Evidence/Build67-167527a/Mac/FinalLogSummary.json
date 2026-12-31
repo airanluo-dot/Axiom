@@ -10,8 +10,23 @@
     "UTF8Bytes": 2108995,
     "SHA256": "80bf8f57af28af51fe3a22c894971965fb40bc98361547072a17366a58fd6a33"
   },
-  "originalXMLAvailable": false,
-  "verifiedXMLCounts": null,
+  "originalXMLAvailable": true,
+  "verifiedXMLCounts": {
+    "XCTest": {
+      "tests": 1410,
+      "unique": 1410,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0
+    },
+    "SwiftTesting": {
+      "tests": 135,
+      "unique": 135,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
   "failedMethodsFromOriginalLog": [
     {
       "text": "Test Case '-[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision]' failed (2.936 seconds).",
@@ -390,5 +405,6 @@
       "name": "Save verified formula sources"
     }
   ],
-  "scope": "Complete original Mac job log and final jobs API, not parsed native XML. Test/skip totals remain unverified; stage success does not establish all requirements or physical acceptance."
+  "scope": "Complete original Mac job log and final jobs API, subsequently cross-checked with original XML members and native Swift log in the repository repack. This failed virtual Mac run does not establish complete feature or physical acceptance.",
+  "originalXMLReadback": "Selected original XML members independently read from the repository repack; see Mac/VerifiedSummary.json and MemberIdentities.json. Original artifact whole-ZIP identity was not claimed."
 }

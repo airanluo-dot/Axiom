@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:44:40.250531+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "fa3c6aea1a44c5aab3de34456046767cf8e8d857",
+  "sourceFingerprint": "b37a0c02a6d0727ad4f90deb1de8e85293181afd3ab48c85a8771421ad658a7e",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'GraphExampleRequestTests|NativeStudentPlotWorkflowTests|OfflineLibraryTests|offlineGuide|DocumentHistory|PlotDomainCorrectnessTests' --xunit-output artifacts/starter67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_installed_docs.py",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/starter67",
+    "python3 script/test_interfaces.py",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/{Support/GraphExampleRequest,Views/WorkspaceView}.swift Tests/AxiomAppTests/OfflineGuideTests.swift"
+  ],
+  "summary": "The blank workspace now offers direct entry to a two-dimensional plot, the installed guide and an editable parabola and line example. The example uses the actual offline resource. It retains the new document identity and the original block relationships. Saved files, changed settings, a changed revision or edits made while loading cannot be replaced by a late result. The local adapter tested two exact intersections, Undo and Redo, editing, saving to an independent file and original resource byte preservation. Linux passed 25 focused XCTest, two Swift Testing cases, installed guide and helper tests.",
+  "details": {
+    "gesturesExecutedHere": false,
+    "template": "Examples/ParabolaAndLine.axiom",
+    "templateSHA256": "b2df03fb4c8e28981419f85a6217574ce1d30a79c304a7d37017c498a87446af"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FILES-001": "An editable example in a pristine unsaved document preserves the installed original and guards against intervening edits.",
+    "LEARN-006": "One-click access to the real curve example and offline manual, including the exact crossings and independent edit/save.",
+    "PLOT2-001": "Native starter loads original Unicode equations and computes the real intersections through the shared solver."
+  },
+  "files": [
+    {
+      "path": "logs/starter67-first.log",
+      "bytes": 3841,
+      "sha256": "8855f9b3826af35162c54fb4fdb2cbc206f9e2d6ce604aec25c499e5a1b4c80b"
+    },
+    {
+      "path": "artifacts/starter67.xml",
+      "bytes": 4407,
+      "sha256": "665050471678d257a55c61791fe786f99d1a96410deed56a5513cf2055bbb27d"
+    },
+    {
+      "path": "artifacts/starter67-swift-testing.xml",
+      "bytes": 424,
+      "sha256": "17964da12f20e8a0c7faf60405d7e707e2329d36a132e65c7d4004e0d87a1bae"
+    },
+    {
+      "path": "artifacts/student-workflow/starter67/Results.json",
+      "bytes": 586361,
+      "sha256": "9b2599eb394a497d01390b61cfa2ff4c43b82bc30818da89694296ae6d184cee"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 950591,
+      "sha256": "f80346df13adb3a5f7a48d53c90237f48c7feb760932582f9bb22176fa872d12"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "853a83e459030d754e7a2b7b56544d73042144257291798ee3e324a7e70cbfbf"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StartWithGraphs67.zip",
+    "sha256": "869672598765a770cbd06549f608a0738dfe453c26853fe99c6cd8296b1d4d06",
+    "bytes": 134762
+  }
+}

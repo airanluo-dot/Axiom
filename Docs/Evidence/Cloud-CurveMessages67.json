@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:16:52.567478+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "8342ae7196e85473b8ede6614d98e3c2328395ce",
+  "sourceFingerprint": "5ca4181879081646a2f01442f455e299ab10e1324a3f4ff8df621da8c660e298",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'NativePlotMessageTests|NativeStudentPlotWorkflowTests|NativePlotSeriesTests|PlotDomainCorrectnessTests|GraphAnalysis|NativePlotColorTests' --xunit-output artifacts/plotNotice67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/plot-notice67",
+    "python3 script/test_elementary_graph_reference.py",
+    "python3 script/test_graph_contact_reference.py",
+    "python3 script/test_installed_examples_reference.py",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/Plot2DView.swift Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_native_student_evidence.py",
+    "python3 script/test_native_statistical_ui_controls.py",
+    "python3 script/test_native_statistical_settings_controls.py",
+    "python3 script/test_student_canvas_archive.py",
+    "python3 script/test_native_student_artifact_replay.py --output <fresh-directory>"
+  ],
+  "summary": "A shared sampling limitation is now visible once in Chinese below the plot. The disclosure shows the original notices and titles for each curve. A real 1/x plot keeps its detected splits and omitted samples visible even when the general text is collapsed. Scope, sample budgets and the machine-readable warning text are unchanged. Both helper directions passed the editable student graph workflow. Each passed all 77 elementary and 63 contact cases. 37 XCTest and 5 Swift Testing cases passed.",
+  "details": {
+    "typedWorkflow": "passed",
+    "nativeUI": "not yet run on this change"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-001": "The two student curves retain both raw notices. The native UI case opens and closes the disclosure around its original detailed comparisons.",
+    "PLOT2-007": "The reciprocal plot regression keeps both real discontinuity and excluded-sample reports separate from general information."
+  },
+  "files": [
+    {
+      "path": "logs/plotNotice67-first.log",
+      "bytes": 13682,
+      "sha256": "f2eea2b25531093e62cc64c8de93e98d6e4770c060770c6c6d0a88c36b925118"
+    },
+    {
+      "path": "artifacts/student-workflow/plot-notice67/Results.json",
+      "bytes": 587249,
+      "sha256": "0525e92f409df15bb73f002c202d852eb035778d45474f6ab2d08c41b54ef94e"
+    },
+    {
+      "path": "artifacts/plotNotice67.xml",
+      "bytes": 6256,
+      "sha256": "34cdc097569de0b173734ea30389d7678ce77ab86730711b78f4199e68f06421"
+    },
+    {
+      "path": "artifacts/plotNotice67-swift-testing.xml",
+      "bytes": 866,
+      "sha256": "4d9e4faaab942c38d7c22ac52aa457c5f585d7f6c76e6f257a3ea749e73c764d"
+    },
+    {
+      "path": "artifacts/elementary-graphs/ReferenceResults.json",
+      "bytes": 2457071,
+      "sha256": "5f646ec64abee39e839add742b29d06f8feb524d9e0fa4984226f574b6613e95"
+    },
+    {
+      "path": "artifacts/graph-contacts/ReferenceResults.json",
+      "bytes": 2384304,
+      "sha256": "2a958a0dbf6a9bca4a2ed38321916ed2649302f695e0521f48e414c4ffb7cf78"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 950707,
+      "sha256": "bf641cc2d4d56830dc11020d9abe567df029b750b998278e85619577ec9d9458"
+    },
+    {
+      "path": "artifacts/native-statistical-ui-controls/Source.json",
+      "bytes": 600,
+      "sha256": "2e06e6bb0a901d161b1105eaf2fa3199d48b15d5e0c21b011c6c4abf9518abda"
+    },
+    {
+      "path": "logs/parse.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/test_native_statistical_settings_controls.log",
+      "bytes": 3111,
+      "sha256": "e5444a4f6ec1c3c5edb9a00ac32ddf1aa733a04ba53c14f197cb6a36b807ae80"
+    },
+    {
+      "path": "logs/test_native_statistical_ui_controls.log",
+      "bytes": 2139,
+      "sha256": "128682a19fca72e92bae05f2ee4567a42f2533574941456b0b8bb492d8eb3f6a"
+    },
+    {
+      "path": "logs/test_native_student_artifact_replay.log",
+      "bytes": 3989,
+      "sha256": "2983a15ca0e4d1cc15bf1e92a19a40b7e2b96dd1986eec8958c4012be192b9e3"
+    },
+    {
+      "path": "logs/test_native_student_evidence.log",
+      "bytes": 2314,
+      "sha256": "8910c80493bcde5b5cf55ed3cc90393588341f5de19a482965193f2777c25c13"
+    },
+    {
+      "path": "logs/test_student_attachments.log",
+      "bytes": 76,
+      "sha256": "6b55558f7177398e70c47d681e657745a63740cb89f2a296757ef3dfc9f4ee5c"
+    },
+    {
+      "path": "logs/test_student_canvas_archive.log",
+      "bytes": 100,
+      "sha256": "508b29aa999a2238a822bac7c3790e84eeb6c56f1f7ccdad1097d1533298ff2c"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-CurveMessages67.zip",
+    "sha256": "2b3660393cb1b319729585215e12b304db5eef4735abe16e4c63fca0f28ece71",
+    "bytes": 305178
+  }
+}

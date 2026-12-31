@@ -1,5 +1,38 @@
 # Axiom development continuation
 
+## 严格接续检查点：保留实际失败，整合可复核修复
+
+本检查点以同仓库独立分支 `codex/full-scope-continuation-20261231` 的 `a50ff4eb43bde1a8863a969299beaee299ea9113` 为基础。它是尚待统一验证的集成保存点，仍为 0.1.0 Beta 1、Build 67；没有修改版本号、发布标签或安装包发布状态。原始 358 项 ID、要求与最终验收状态不变，全部仍待最终验收。严格的 AGENTS、产品要求、Acceptance、release gate、coverage gate 和发布工作流没有采用并行分支的 Beta 豁免。
+
+### 当前代码与已发生的验证
+
+- 精确四次因子的零实根证明已有独立 before/after：`24ad5d4` 的 51 项 XCTest 中 4 项失败，固定 22 例在 CLI/MCP 各通过 5 例；`08124f3` 的同组 51 项及每接口 22 例全部通过，旧 17/39/27 例与 28 个 C ABI 检查保留并通过。[实际 after](https://github.com/airanluo-dot/Axiom/actions/runs/52964121499)。本集成选择 `4667083` 的显式因子证明与补充回归，保留 `1947e0d` 原件；该组合本身须重新执行统一验证，不能直接继承 08124 的通过结论。
+- 合入实际协同文件操作路径修复：I/O 仍用 NSFileCoordinator 提供的 URL，仅在同父目录等价且文件名完全一致时保留调用者的回执拼写；缺失父目录保持稳定错误；仅真实沙盒应用发送对应扩展请求，移动后的真实 presenter 通知保留。原固定 36 例不改。Linux 局部结果与原 Mac 29/36 失败分开保存，Darwin 新实现尚待验证。
+- 选择 `15dd39b` 的候选输入修复：每次按键仍立即提交文档；可取消的计算与绘图等待 110 ms 输入暂停。新增原生逐字符编辑检查；长公式界面用实际键盘事件逐段输入，并对每个可见前缀逐字断言。原公式、最终比较、保存重开与 CLI/MCP 读回要求不变。这不是已证实的 Mac 修复。
+- 合入离线可编辑图像示例入口、原始采样诊断折叠显示和非音乐双声道坐标提示。示例从真实内置文档读取，保存路径、文档身份、撤销与中途编辑保护保持明确。其局部 Linux 报告按各自指纹保存，原生显示和听觉体验仍待验证。
+- 原生测试原件日志导出新增 mathematical 与 student-ui 两种明确输入集合。导出完整原字节、长度、SHA256 和源身份；缺失或格式错误明确保留，不重写输入文件，不转换失败结论。新 Python 导出器尚未实际执行；下次完整运行会提供该执行证据。
+
+### 已确认的 Mac 阻塞
+
+[798d558 原生运行 52961519887](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887) 真实完成但失败。28 项文件协调/listing 原生方法通过；固定文件操作在两个接口均为 29/36。首个学生流程通过，并通过真实 Cmd-C 复制坐标 `(1, 2)`，测试没有写入预期剪贴板内容。第二个统计流程在第一个 histogram 的键盘事件合成超时，原截图显示输入停在 `histogram([-7,-7,-7,-6,-6,-5]`，尚未输入 `,1/2)`。不能把这个结果写成统计保存或设置流程通过。
+
+这次原生 point 探针的两处 signal 5 有确定原日志：AppKit 返回的 NSArray 包含 forwarding proxy，Swift 强制元素转换触发失败。已保留原始 XML、AX 观察、事件日志、stat99 截图与 accessibility 文本：
+[DarwinFileOperations-798d558.md](DarwinFileOperations-798d558.md)。保存的 11,020,949 字节 ZIP 是原 artifact 的归档子集，不冒充原 16,630,428 字节 artifact；逐成员身份及来源另记。
+
+随后真正的 App-host `be268ee` [运行 52966177405](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405) 已排除两个构建元数据阻塞：build-for-testing、真实 build settings、实际 ARM64 app/test 及签名检查通过；三个原方法实际执行，复制方法通过，两项 AX 方法失败，共 96 个断言。42 份原 probe 绑定真实 Axiom.app、同一实际 PID，App running/active、window key/visible，但 AX readouts 仍空。原日志与 Results 保存于 `Docs/Evidence/NativeComponentHost-*-be268ee.*`。不能将问题归因为“只缺 App 宿主”；没有删除 SwiftPM 方法、放宽断言或跳过 Mac。
+
+### 完整结果、后续合并和复现
+
+原 Build 67 完整运行 `167527a` 的 Linux 与 Mac 原件已完整补记，见 [Verification-Build67-167527a.md](Verification-Build67-167527a.md) 和 [Mac 原件核对](Verification-Build67-167527a-Mac.md)。Linux 1371 项 XCTest、75 项 Swift Testing 与当时的 64 套接口参考通过；Mac 1410 项 XCTest 含 8 个 failure 元素、135 项 Swift Testing 通过。原 Mac 110 个断言失败与 8 个失败方法不能混用。这些成绩只对应原提交。
+
+已纳入严格独立候选 `d34a1a8` 的公开 AX getter/hit-test/实际 AX parent 入口：原三个方法与所有断言保持，字段仅提供屏幕几何，观察节点必须由公开 AX API 返回。现有 `ab1f004` 的同探针 Mac 任务排队中，没有另跑重复 Mac。该候选和本集成尚无新原生通过结果。
+
+待整合工作：有理部分分式固定 before/after；公开 AX getter/hit-test 的真实宿主后续结果；失败 Trash 回执的已知测试文件恢复登记。并行源 `46c54e9` 的有效产品代码已逐文件选择，后续源码尚未自动视为已合入。
+
+下一次统一验证先更新唯一 Version.json 并实际运行 `python3 script/version.py`，再执行 `build_native_math.py --check`、`verify_swiftmath.py`、完整 Swift 测试及全部真实 CLI/MCP 参考。Mac 构建、手写/图像离线识别、移动后 bundle、真实 App-host、两条学生流程、统计设置与导出分别运行并保留失败。物理 Apple Silicon Mac 体验、完整 358 项逐项验收和 `release_gate.py` 仍是发布前置条件。
+
+本检查点推送前仅完成源码/原件整合核对；没有本地执行器，没有将静态检查冒充运行成绩。完整 Linux/Mac CI 结果将在其实际源提交上另记。没有新 Release、没有发布标签、没有后台未运行任务的声明。
+
 ## 严格完整接续：合并并行有效代码，保留原始失败
 
 本集成以 `b651889655d0ca8c34f992bbf9abd34218410c48` 为父提交，位于同仓库独立分支 `codex/full-scope-continuation-20261231`。选择性纳入并行源码 `8342ae7196e85473b8ede6614d98e3c2328395ce` 中有实际用途的修改：真实 App 宿主测试目标、统计界面证据路径控制、原创原生图标及安装后图标核对、Build 67 原始运行记录。没有纳入 `2ef05a8c94181fc124da6bea6a1576fa123762a3` 的发布放宽。

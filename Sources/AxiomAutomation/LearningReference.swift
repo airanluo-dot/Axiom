@@ -204,6 +204,7 @@ extension LearningReference {
         "divide-domain-excluded-factor": ("除去定义域排除的因式", "Divide out a factor excluded by the domain"),
         "zero-product-branches": ("零积法则与解分支", "Zero-product rule and solution branches"),
         "discard-nonzero-remainder": ("排除非零常数余式", "Discard a nonzero constant remainder"),
+        "native-sturm-no-real-roots": ("斯图姆定理判定无实根", "Sturm count of zero real roots"),
         "unresolved-polynomial-remainder": ("未解决的多项式余式", "Unresolved polynomial remainder"),
         "square-free-distinct-roots": ("去重因子并保留不同实根", "Preserve distinct roots by square-free reduction"),
         "retained-domain": ("保留原式定义域", "Original domain retained"),

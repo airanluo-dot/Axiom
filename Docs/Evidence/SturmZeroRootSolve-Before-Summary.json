@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "24ad5d493bf14480c0a7e850ffb7939fd6371743",
+  "productBase": "db1851c0ef4a4b7776a695a1b85d880fada6e07c",
+  "sourceFingerprint": "ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961776745",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52961776745/job/163976097863",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "version": {
+    "build": "67",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "baselineProductDifferences": [],
+  "xctest": {
+    "count": 51,
+    "passed": 47,
+    "failed": 4,
+    "skipped": 0,
+    "originalControlPassed": 44,
+    "newMethods": 7,
+    "newPassed": 3,
+    "newFailed": 4,
+    "groups": {
+      "AxiomMathTests.LearningPolynomialSolveTests": 6,
+      "AxiomMathTests.NativePolynomialSolveTests": 8,
+      "AxiomMathTests.RationalFactorSolverTests": 16,
+      "AxiomMathTests.SolverDomainPrecisionTests": 9,
+      "AxiomMathTests.SquareFreeSolverTests": 5,
+      "AxiomMathTests.SturmZeroRootSolveTests": 7
+    }
+  },
+  "reference": {
+    "caseCount": 22,
+    "cliPassed": 5,
+    "mcpPassed": 5,
+    "verificationIssues": [],
+    "failedCaseIDs": [
+      "strict-positive-irreducible-quartic",
+      "negative-polynomial-same-empty-zero-set",
+      "rational-content-same-empty-zero-set",
+      "translated-positive-quartic",
+      "reflected-positive-quartic",
+      "two-empty-irreducible-quartics",
+      "repeated-empty-quartic",
+      "original-rational-pole",
+      "cancelled-original-pole",
+      "original-irrational-poles",
+      "known-rational-root-plus-empty-factor",
+      "known-quadratic-roots-plus-empty-factor",
+      "outside-interval-known-root-plus-empty-factor",
+      "closed-endpoint-known-root-plus-empty-factor",
+      "explain-empty-factor",
+      "explain-known-roots-plus-empty-factor",
+      "empty-and-unresolved-factor-branches"
+    ]
+  },
+  "retainedReferences": [
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "caseCount": 17,
+      "cliPassed": 17,
+      "mcpPassed": 17,
+      "passed": true
+    },
+    {
+      "path": "artifacts/polynomial-exclusions/ReferenceResults.json",
+      "caseCount": 39,
+      "cliPassed": 39,
+      "mcpPassed": 39,
+      "passed": true
+    },
+    {
+      "path": "artifacts/quadratic-projection/ReferenceResults.json",
+      "caseCount": 27,
+      "cliPassed": 27,
+      "mcpPassed": 27,
+      "passed": true
+    }
+  ],
+  "fixedSHA256": {
+    "Docs/ValidationCases/SturmZeroRootSolve.json": "11f23b1b07ee94f03bb1c573595f4c0aae4d473dc6a0a0c27331240ec6ff6cd4",
+    "script/test_sturm_zero_root_solve_reference.py": "776b886055d014816ddf3945aff2594ebe1b4c91828d0ee7be7f5cf6565aeedc",
+    "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift": "90c7cac7c428cb4cf0c9b13954df24586b3329d7c63d17dc9cf52d46c9c31dcb",
+    "Docs/ValidationCases/NativePolynomialSolve.json": "77a77756f05677930acdced24cae185209e5a0c057e890f61796fbe50cf00d07",
+    "Docs/ValidationCases/PolynomialExclusions.json": "1fb6e2960b8dde1f86e084c1d3d0c2ccebd94aab523825779e71422341d17e08",
+    "Docs/ValidationCases/QuadraticProjection.json": "2535471f5021ee6df08dd7ed238cbd43878686f9d6401129b7a49d7c834b385a"
+  },
+  "binarySHA256": {
+    "axiom": "be048cb91974cb76bc633cc0699ef04f6b799a9a2358867d3d32e4e35d8f92ed",
+    "axiom-mcp": "34689108b919c9d5f440e3da28fc888180a39534d5095f73186cd112f7d0acd8"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+  },
+  "limitations": [
+    "This is an actually failed Linux baseline; no product source changed from db1851c0.",
+    "Zero-root classification and proof-step failures are preserved, not marked as passing.",
+    "No native Mac build, physical or complete feature acceptance is claimed."
+  ],
+  "artifacts": [
+    {
+      "id": 18327634238,
+      "name": "SturmZeroRootSolve-24ad5d493bf14480c0a7e850ffb7939fd6371743",
+      "size_in_bytes": 133816,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18327634238",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18327634238/zip",
+      "expired": false,
+      "created_at": "2026-12-31T12:17:31Z",
+      "expires_at": "2027-01-14T12:17:31Z",
+      "updated_at": "2026-12-31T12:17:31Z",
+      "digest": "sha256:cbe9df4c842225e1766f44d51e0a2197fbbb7b45c67641283999f0956e32f6fc",
+      "workflow_run": {
+        "id": 52961776745,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/sturm-zero-root-solve-20261231",
+        "head_sha": "24ad5d493bf14480c0a7e850ffb7939fd6371743"
+      }
+    }
+  ]
+}

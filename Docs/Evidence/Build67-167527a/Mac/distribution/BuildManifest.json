@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 2,
+  "target": "v0.1.0-beta.1",
+  "title": "Axiom 0.1.0 Beta 1",
+  "channel": "beta",
+  "release": "0.1.0-beta.1",
+  "build": 67,
+  "architecture": "arm64",
+  "commit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b",
+  "sdk": "27.0",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "applicationTree": {
+    "entries": 132,
+    "fileBytes": 269392027,
+    "sha256": "ab3f2002bfe43b2c3b26e46eb13bee10e25ab0763b49e2e659d141740703987f"
+  },
+  "offlineGuides": {
+    "files": {
+      "Docs/OfflineGuide.md": "03767d553a972aae09472c8a58f23ce1ecda4e9f0523aa9618cdfea317689994",
+      "Examples/ParabolaAndLine.axiom": "b2df03fb4c8e28981419f85a6217574ce1d30a79c304a7d37017c498a87446af",
+      "Examples/PreCalculus.axiom": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2",
+      "Docs/FormulaEditing.md": "34cf6f66785f9b68c4ab9cf17e529c8607463e316c709b7e0f193876a245aa88",
+      "Docs/FormulaAccessibility.md": "1aa09c02d8691559ecffcaa4ccf8416602e020da4b678ffa38e0ac69edf83932",
+      "Docs/NaturalLanguage.md": "65c937bbec308b10559c85cf64d75b960e7a00a55770646669d0e4540f01bdde",
+      "Docs/StudentPlotWorkflow.md": "8869d32270aa1bf7684d4ffaab2d93c9c1b90ce70109c8fbf0d88d70b80e6f8d",
+      "Docs/StudentWorkflow.md": "f61309acf3a188837041921acdad244e6e1d445522d5b5954d65989549abf236",
+      "Docs/Sliders.md": "068a13eee09525be7997e37cbabed684806be0d53d5d5a3395de104d6dde1a51",
+      "Docs/Actions.md": "af1e75cf8f7e005fe74897e4ea0e0c396858c51aabd64166385eeb49c05c88a9",
+      "Docs/PlotInteractions.md": "aafdfb03920c17fabd2cde339a87d489a58f77ca8b77f9e0202104fc076d959b",
+      "Docs/ListPlotting.md": "83eeb3e63fb10f6d425ce7b1cf5a44d7f62cb778e961352fbf8671b3059872ba",
+      "Docs/RenderingColors.md": "32edb4f41f3e4f7823d3fabc14e3a3b73b5cb348082a6013fd7e6d8b63adc417",
+      "Docs/GraphAnalysis.md": "f6d458ff3599da55c352624469637bbc7e694382565ff4b86ca45a3363df057a",
+      "Docs/CameraConfiguration.md": "aa2c714fa5a0e314aa1f8288be52e4605f352d97d50632197f9241174dea9db6",
+      "Docs/GeometryBindings.md": "31c0f8b2bc8e56ad58048f88c1518a67ef7eb87f2f6050e833bf729c6c274bb9",
+      "Docs/NativeGeometryEditing.md": "17d4e75f0db6c91281cbb832cbe356bb2def40859a9cbd78e3af9724efac65c2",
+      "Docs/SpatialEntities.md": "fc8eda8549dc490df39eb930242483d56d0ad888e77bf0b022ce1d13a88bbd02",
+      "Docs/Tone.md": "3a91953f783a6f6a13a933f678093bc4e3870d0b1339a5d32ad65f6140c665be",
+      "Docs/LearningDerivations.md": "38bcb4aa3a157c7628dcc63e31eac8f70b0234661935fb50dd837abe0ee6e373",
+      "Docs/NativeLearningSolve.md": "9d7969c7f0fb869b45d0d9c24d54f2ca58ad8d74a084d606c80513e7325e5a49",
+      "Docs/PolynomialExclusions.md": "12f82b5a12efb3fe5f667d34cb42c4ac50c802e1f37493608ab651312c9a22c7",
+      "Docs/MatrixInput.md": "a3c14bbafeaba892daddefbf1327b8b4856c4200fc198b6c61de690c6405b0fb",
+      "Docs/MatrixOperations.md": "d34864f0bd1dc5a7082cff35ae1b0a0230f295cfa3684b3b29faefbdf7df676c",
+      "Docs/DiscreteDistributionValidation.md": "8a06e100567e3b16f4a3449a2fd387911837919b238f86904602e993ba63ae32",
+      "Docs/Inference.md": "056b375a142ed726b09c008ead98f282af27d33a173bd58f759b5cebb668ea87",
+      "Docs/NaturalPrecisionContext.md": "4ca8d86dfd4bdf58c917d0315b39862cfe06c81907f3e89ad8786db99d5a10ac",
+      "Docs/NativeImportInteraction.md": "b5e888ab4ad2ffc369437575d300232d2fe842b9e83680629c6a3f9b4cb78f2f",
+      "Docs/FileFormats.md": "daa078320c07e27822568a0a8683663717e2bd6f7758744426f1fbcb3c421c88",
+      "Docs/ForeignDocumentImport.md": "939c2aba3fe4c0683221b8b25424b29098029018e6e195e5f7da5f9d6e0dc461",
+      "AGENTS.md": "fb9ed3cb82d8a7a0a52b5f0b9a521cee66a83a9f9d1f66bfbafe220485ee6ea1",
+      "Docs/AgentAPI.md": "c42d23e8e5bb405067fa77856eb1bc2aba4a0981ffabd2cf8e153576a77f9885",
+      "Examples/functions.axiomplugin.json": "8117a08cf5c3ed64de1fa3797584060abed5191c625447f64579e89790966743",
+      "Docs/ThirdPartyNotices.txt": "3c49877d971e8d3673b0ec4ffc11d247cfe7bdf480307ccaeceaf95454ac80c9",
+      "Schema/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+      "Schema/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+      "Schema/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+      "Schema/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+      "Schema/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+      "Docs/OfflineLibrary.json": "13a5cd9ffdeeb87fa77380c9fc653ab2324700442447fa753354fabe2be4a8d3"
+    },
+    "bytes": 367183,
+    "schemaNames": [
+      "function-plugin.schema.json",
+      "geometry.schema.json",
+      "plot-series.schema.json",
+      "strokes.schema.json",
+      "workspace.schema.json"
+    ],
+    "examples": [
+      "Examples/ParabolaAndLine.axiom",
+      "Examples/PreCalculus.axiom",
+      "Examples/functions.axiomplugin.json"
+    ]
+  },
+  "nativeMath": {
+    "elementaryLibrary": "MPFR",
+    "elementaryThreadLocalState": true,
+    "elementaryVersion": "4.2.2",
+    "integerLibrary": "GMP",
+    "integerVersion": "6.3.0",
+    "polynomialFactorLibrary": "FLINT",
+    "polynomialFactorVersion": "3.6.0",
+    "polynomialLibrary": "SymEngine",
+    "polynomialVersion": "0.16.1"
+  },
+  "nativeDependencies": {
+    "architecture": "arm64",
+    "libraries": [
+      {
+        "path": "Contents/Frameworks/libgmp.10.dylib",
+        "sha256": "5848ab842806bd9e8da44f2e3a8f3165d28b13255f694ee2ffd003072792417d",
+        "dependencies": [
+          "@rpath/libgmp.10.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/libmpfr.6.dylib",
+        "sha256": "efebdeb9f2cf696b937276fc83a93ec9a69b77df547887fd1f40d2b721580830",
+        "dependencies": [
+          "@rpath/libmpfr.6.dylib",
+          "@rpath/libgmp.10.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      },
+      {
+        "path": "Contents/Frameworks/libflint.24.0.dylib",
+        "sha256": "2e49b892329aa9d0032dc7c4087806f28a0cac02d50681733474954d06294e18",
+        "dependencies": [
+          "@rpath/libflint.24.0.dylib",
+          "@rpath/libmpfr.6.dylib",
+          "@rpath/libgmp.10.dylib",
+          "/usr/lib/libSystem.B.dylib"
+        ]
+      }
+    ],
+    "executables": [
+      {
+        "path": "Contents/MacOS/Axiom",
+        "dependencies": [
+          "/usr/lib/libc++.1.dylib",
+          "@rpath/libflint.24.0.dylib",
+          "@rpath/libmpfr.6.dylib",
+          "@rpath/libgmp.10.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/usr/lib/libSystem.B.dylib",
+          "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio",
+          "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+          "/System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/Charts.framework/Versions/A/Charts",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+          "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+          "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+          "/System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable",
+          "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+          "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+          "/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit",
+          "/System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit",
+          "/System/Library/Frameworks/SwiftUI.framework/Versions/A/SwiftUI",
+          "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+          "/usr/lib/swift/libswiftAVFoundation.dylib",
+          "/usr/lib/swift/libswiftAccelerate.dylib",
+          "/usr/lib/swift/libswiftCompression.dylib",
+          "/usr/lib/swift/libswiftCore.dylib",
+          "/usr/lib/swift/libswiftCoreAudio.dylib",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib",
+          "/usr/lib/swift/libswiftCoreImage.dylib",
+          "/usr/lib/swift/libswiftCoreLocation.dylib",
+          "/usr/lib/swift/libswiftCoreMIDI.dylib",
+          "/usr/lib/swift/libswiftDarwin.dylib",
+          "/usr/lib/swift/libswiftDispatch.dylib",
+          "/usr/lib/swift/libswiftGLKit.dylib",
+          "/usr/lib/swift/libswiftIOKit.dylib",
+          "/usr/lib/swift/libswiftMetal.dylib",
+          "/usr/lib/swift/libswiftModelIO.dylib",
+          "/usr/lib/swift/libswiftOSLog.dylib",
+          "/usr/lib/swift/libswiftObjectiveC.dylib",
+          "/usr/lib/swift/libswiftObservation.dylib",
+          "/usr/lib/swift/libswiftQuartzCore.dylib",
+          "/usr/lib/swift/libswiftSceneKit.dylib",
+          "/usr/lib/swift/libswiftSpatial.dylib",
+          "/usr/lib/swift/libswiftSynchronization.dylib",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+          "/usr/lib/swift/libswiftXPC.dylib",
+          "/usr/lib/swift/libswift_Builtin_float.dylib",
+          "/usr/lib/swift/libswift_Concurrency.dylib",
+          "/usr/lib/swift/libswiftos.dylib",
+          "/usr/lib/swift/libswiftsimd.dylib"
+        ]
+      },
+      {
+        "path": "Contents/Helpers/axiom",
+        "dependencies": [
+          "/usr/lib/libc++.1.dylib",
+          "@rpath/libflint.24.0.dylib",
+          "@rpath/libmpfr.6.dylib",
+          "@rpath/libgmp.10.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/usr/lib/libSystem.B.dylib",
+          "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+          "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+          "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+          "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+          "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+          "/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit",
+          "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+          "/usr/lib/swift/libswiftAVFoundation.dylib",
+          "/usr/lib/swift/libswiftAccelerate.dylib",
+          "/usr/lib/swift/libswiftCompression.dylib",
+          "/usr/lib/swift/libswiftCore.dylib",
+          "/usr/lib/swift/libswiftCoreAudio.dylib",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib",
+          "/usr/lib/swift/libswiftCoreImage.dylib",
+          "/usr/lib/swift/libswiftCoreMIDI.dylib",
+          "/usr/lib/swift/libswiftDarwin.dylib",
+          "/usr/lib/swift/libswiftDispatch.dylib",
+          "/usr/lib/swift/libswiftIOKit.dylib",
+          "/usr/lib/swift/libswiftMetal.dylib",
+          "/usr/lib/swift/libswiftOSLog.dylib",
+          "/usr/lib/swift/libswiftObjectiveC.dylib",
+          "/usr/lib/swift/libswiftQuartzCore.dylib",
+          "/usr/lib/swift/libswiftSpatial.dylib",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+          "/usr/lib/swift/libswiftXPC.dylib",
+          "/usr/lib/swift/libswift_Builtin_float.dylib",
+          "/usr/lib/swift/libswift_Concurrency.dylib",
+          "/usr/lib/swift/libswiftos.dylib",
+          "/usr/lib/swift/libswiftsimd.dylib"
+        ]
+      },
+      {
+        "path": "Contents/Helpers/axiom-mcp",
+        "dependencies": [
+          "/usr/lib/libc++.1.dylib",
+          "@rpath/libflint.24.0.dylib",
+          "@rpath/libmpfr.6.dylib",
+          "@rpath/libgmp.10.dylib",
+          "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation",
+          "/usr/lib/libobjc.A.dylib",
+          "/usr/lib/libSystem.B.dylib",
+          "/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate",
+          "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics",
+          "/System/Library/Frameworks/CoreML.framework/Versions/A/CoreML",
+          "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText",
+          "/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit",
+          "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO",
+          "/System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit",
+          "/System/Library/Frameworks/Vision.framework/Versions/A/Vision",
+          "/usr/lib/swift/libswiftAVFoundation.dylib",
+          "/usr/lib/swift/libswiftAccelerate.dylib",
+          "/usr/lib/swift/libswiftCompression.dylib",
+          "/usr/lib/swift/libswiftCore.dylib",
+          "/usr/lib/swift/libswiftCoreAudio.dylib",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib",
+          "/usr/lib/swift/libswiftCoreImage.dylib",
+          "/usr/lib/swift/libswiftCoreMIDI.dylib",
+          "/usr/lib/swift/libswiftDarwin.dylib",
+          "/usr/lib/swift/libswiftDispatch.dylib",
+          "/usr/lib/swift/libswiftIOKit.dylib",
+          "/usr/lib/swift/libswiftMetal.dylib",
+          "/usr/lib/swift/libswiftOSLog.dylib",
+          "/usr/lib/swift/libswiftObjectiveC.dylib",
+          "/usr/lib/swift/libswiftQuartzCore.dylib",
+          "/usr/lib/swift/libswiftSpatial.dylib",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+          "/usr/lib/swift/libswiftXPC.dylib",
+          "/usr/lib/swift/libswift_Builtin_float.dylib",
+          "/usr/lib/swift/libswift_Concurrency.dylib",
+          "/usr/lib/swift/libswiftos.dylib",
+          "/usr/lib/swift/libswiftsimd.dylib"
+        ]
+      }
+    ],
+    "signingIdentityKind": "ad-hoc",
+    "sourceArchives": [
+      {
+        "path": "Contents/Resources/ThirdParty/Sources/gmp-6.3.0.tar.xz",
+        "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/Sources/mpfr-4.2.2.tar.xz",
+        "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/Sources/flint-3.6.0.tar.gz",
+        "sha256": "b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b"
+      },
+      {
+        "path": "Contents/Resources/ThirdParty/Sources/symengine-0.16.1.tar.gz",
+        "sha256": "3e7e04c0f919cb25562409618d6f8da1c7e3e5f0758e4c84a29ff0551b0da893"
+      }
+    ]
+  },
+  "offlineFormulaModel": {
+    "schemaVersion": 1,
+    "status": "compiled",
+    "recordedAtUTC": "2026-12-31T11:02:00.847192+00:00",
+    "model": {
+      "name": "PP-FormulaNet_plus-L",
+      "convertedRepository": "MoraxCheng/ohmyshot-ppformulanet-plus-l-coreml",
+      "convertedRevision": "a994339cda5fe6ba90170981219395dfb025332b",
+      "packFormat": 2,
+      "license": "Apache-2.0",
+      "upstreamRepository": "PaddlePaddle/PP-FormulaNet_plus-L_safetensors",
+      "upstreamRevision": "6cc004a8e91ea3f3819b05317f40b290cbe99c2b",
+      "upstreamWeights": {
+        "path": "model.safetensors",
+        "bytes": 727633048,
+        "sha256": "582848cf9b7066bb1cf3166ad75a476da492c3661ffa61bb7439f9fd098bde13",
+        "downloadedByProbe": false
+      },
+      "hostCodeLicense": "GPL-3.0; host/converter code is not copied or linked by this probe."
+    },
+    "modelLockSHA256": "72eee716e21f5865899d434220392b40939d78362b27a264b676a270edc9011d",
+    "sourceFiles": [
+      {
+        "path": "LICENSE.txt",
+        "bytes": 13357,
+        "sha256": "ba28caa1f2207e9975828cd4e3f657ca0f61399dde7de4b2ee7ec18aa35fa6c8"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3290,
+        "sha256": "eeb466a278c01fbf2eea70a340c24e8b8a90d49a3327e7d336bb29bbe452b268"
+      },
+      {
+        "path": "config.json",
+        "bytes": 1068,
+        "sha256": "4c3cb1ebce4f5c5278abf381dd7bec0822c7cec1047bd88329df713d9346e1e2"
+      },
+      {
+        "path": "decoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 213277,
+        "sha256": "65076981addc92d1408c7b6d06cfd7eded00d05f8fb2608f28cc5e6d97e55566"
+      },
+      {
+        "path": "decoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 82426720,
+        "sha256": "7e3e7ea8340e989d2e0c2b0d0b81955e6c3a2a6da47a83c17bef2f7ed49d712c"
+      },
+      {
+        "path": "decoder.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "109a0d931308b09a23c8914cfd12e6b56c3d033210c3e55ccdf2228a2c7d288a"
+      },
+      {
+        "path": "encoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+        "bytes": 248151,
+        "sha256": "001a7421192cd23aca54fe84ab83bfbad0184bc116d48f1b947da57a6237d762"
+      },
+      {
+        "path": "encoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+        "bytes": 101601728,
+        "sha256": "3c298327ddbbf36e713c5f11422121098eff897abd28918d978b3d2dc161b694"
+      },
+      {
+        "path": "encoder.mlpackage/Manifest.json",
+        "bytes": 617,
+        "sha256": "80b712d7f2fd957a5f504df05b50ca1eef829b92a4557e1be491d314f75b388d"
+      },
+      {
+        "path": "tokens.txt",
+        "bytes": 424069,
+        "sha256": "1ad57fdc1a3b0fa2545f9cd241f7caaffec92d73186afffcc3ec67547e2df321"
+      }
+    ],
+    "bundledFiles": [
+      {
+        "path": "LICENSE.txt",
+        "bytes": 13357,
+        "sha256": "ba28caa1f2207e9975828cd4e3f657ca0f61399dde7de4b2ee7ec18aa35fa6c8"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3290,
+        "sha256": "eeb466a278c01fbf2eea70a340c24e8b8a90d49a3327e7d336bb29bbe452b268"
+      },
+      {
+        "path": "config.json",
+        "bytes": 1068,
+        "sha256": "4c3cb1ebce4f5c5278abf381dd7bec0822c7cec1047bd88329df713d9346e1e2"
+      },
+      {
+        "path": "decoder.mlmodelc/analytics/coremldata.bin",
+        "bytes": 243,
+        "sha256": "ba552340a33c2670a19fd5f386014f8e4e457a61654601d7d153e2412acf2410"
+      },
+      {
+        "path": "decoder.mlmodelc/coremldata.bin",
+        "bytes": 666,
+        "sha256": "43a802707507191dfa2b277cfc8237e9872a8c9b549921cfd378abe6debbcff5"
+      },
+      {
+        "path": "decoder.mlmodelc/metadata.json",
+        "bytes": 4409,
+        "sha256": "b11a474a7c03cace7276bf371c98d356a8ae377551297df7fd289b4b37ffd772"
+      },
+      {
+        "path": "decoder.mlmodelc/model.mil",
+        "bytes": 227949,
+        "sha256": "e6dc3ab2bc33f2f448a70a38311c97452e476c2eb86d8e4e78d76751086c1765"
+      },
+      {
+        "path": "decoder.mlmodelc/weights/weight.bin",
+        "bytes": 82426720,
+        "sha256": "7e3e7ea8340e989d2e0c2b0d0b81955e6c3a2a6da47a83c17bef2f7ed49d712c"
+      },
+      {
+        "path": "encoder.mlmodelc/analytics/coremldata.bin",
+        "bytes": 243,
+        "sha256": "d36a6dbb9941ce8639882c23a6475185cb91b08ccbe6caeaf01394ebde46828e"
+      },
+      {
+        "path": "encoder.mlmodelc/coremldata.bin",
+        "bytes": 542,
+        "sha256": "b4ab6aa4762198b126fe523d9f8c8276720c34d68cfe9007e24c219e6212b15c"
+      },
+      {
+        "path": "encoder.mlmodelc/metadata.json",
+        "bytes": 2579,
+        "sha256": "49ae7a8bfcfb4a003cfdb1f5c64f21cc9d3b41bdde98c7f643236cc2f8d3bbf8"
+      },
+      {
+        "path": "encoder.mlmodelc/model.mil",
+        "bytes": 263842,
+        "sha256": "2a6b32a76a0c9a63f842a5835bb593a86f96c2451271b5e1730e63967d334fc5"
+      },
+      {
+        "path": "encoder.mlmodelc/weights/weight.bin",
+        "bytes": 101601728,
+        "sha256": "3c298327ddbbf36e713c5f11422121098eff897abd28918d978b3d2dc161b694"
+      },
+      {
+        "path": "tokens.txt",
+        "bytes": 424069,
+        "sha256": "1ad57fdc1a3b0fa2545f9cd241f7caaffec92d73186afffcc3ec67547e2df321"
+      }
+    ],
+    "originalSourceBytes": 184932894,
+    "bundledBytes": 184970705,
+    "system": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "xcode": {
+      "arguments": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "Xcode 27.1\nBuild version 27A9275\n",
+      "stderr": ""
+    },
+    "sdk": {
+      "arguments": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "exitCode": 0,
+      "stdout": "27.0\n",
+      "stderr": ""
+    },
+    "compileCommands": [
+      {
+        "arguments": [
+          "xcrun",
+          "coremlcompiler",
+          "compile",
+          "/Users/runner/work/Axiom/Axiom/artifacts/formula-model-probe/model/encoder.mlpackage",
+          "/Users/runner/work/Axiom/Axiom/artifacts/formula-model/.axiom-formula-nl27igcg/FormulaRecognition"
+        ],
+        "exitCode": 0,
+        "stdout": "/Users/runner/work/Axiom/Axiom/artifacts/formula-model/.axiom-formula-nl27igcg/FormulaRecognition/encoder.mlmodelc/coremldata.bin\n",
+        "stderr": ""
+      },
+      {
+        "arguments": [
+          "xcrun",
+          "coremlcompiler",
+          "compile",
+          "/Users/runner/work/Axiom/Axiom/artifacts/formula-model-probe/model/decoder.mlpackage",
+          "/Users/runner/work/Axiom/Axiom/artifacts/formula-model/.axiom-formula-nl27igcg/FormulaRecognition"
+        ],
+        "exitCode": 0,
+        "stdout": "/Users/runner/work/Axiom/Axiom/artifacts/formula-model/.axiom-formula-nl27igcg/FormulaRecognition/decoder.mlmodelc/coremldata.bin\n",
+        "stderr": ""
+      }
+    ],
+    "nativeInferenceExecuted": false,
+    "license": "Apache-2.0 model; GPL host/converter source is not copied or linked.",
+    "scriptSHA256": "a2ebbe4be571b300059a3f0a0445b18447d0b5d967f90585bcbfc07052b76529"
+  },
+  "signature": "ad-hoc",
+  "notarized": false,
+  "notarizationCheck": "no-verified-staple",
+  "physicalMacAcceptance": "not-established-by-this-script",
+  "files": [
+    {
+      "name": "Axiom-0.1.0-beta.1-macos-arm64.dmg",
+      "bytes": 199579348,
+      "sha256": "56c5078f85a80ca2bf5a70a9c95cf68a77795c4e1a37464f1eba88669f883656"
+    },
+    {
+      "name": "Axiom-0.1.0-beta.1-macos-arm64.zip",
+      "bytes": 193528482,
+      "sha256": "3d7ded6f7376941dce45c879f87c93cab1bb85226e2900d5aa62b47cc3f6679b"
+    }
+  ]
+}

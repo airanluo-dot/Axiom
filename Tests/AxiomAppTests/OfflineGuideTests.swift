@@ -63,5 +63,16 @@ import Testing
     #expect(library.pages.first { $0.id == "Examples/ParabolaAndLine.axiom" }?.example?.blocks.map(\.source)
             == ["y=(x²−4)/2", "y=x+2"])
     #expect(!library.pages.contains { $0.id.contains("Evidence/") })
+    let blank = WorkspaceDocument()
+    let request = try #require(GraphExampleRequest(workspace: blank, fileURL: nil))
+    let sample = try request.load(from: #require(bundle.resourceURL))
+    #expect(sample.id == blank.id)
+    #expect(sample.revision != blank.revision)
+    #expect(NativePlotWorkflow.opensInPlotView(sample))
+    let first = try #require(NativePlotWorkflow.restoredSelection(nil, in: sample))
+    let analysis = try NativePlotWorkflow.analysis(for: first, in: sample)
+    let comparison = try #require(analysis.comparisons.first)
+    #expect(comparison.points.map(\.exactX) == ["-2", "4"])
+    #expect(comparison.points.map(\.exactY) == ["0", "6"])
 }
 #endif

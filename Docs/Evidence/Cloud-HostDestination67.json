@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:26:06.681129+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "50ac19197cc99cf5ab628b0ed73f27b8c03950e8",
+  "sourceFingerprint": "06cc16c3daa3ef3a5ef60a496b65cfb00011e421fd84097eb156c29fe769c1c3",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_component_host.py --check-configuration",
+    "python3 script/test_native_component_host.py --self-test",
+    "TMPDIR=<symlinked-directory> python3 script/test_native_component_host.py --self-test",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "actionlint .github/workflows/native-component-{host,artifact-reader}.yml"
+  ],
+  "summary": "The first Xcode build-for-testing completed, then the settings query exited 64 with no supported run destination. The scheme now exposes the actual AxiomMac host and its test target and queries settings for the test action. The generated xctestrun is retained first. A settings failure still fails the job while independently checked products can produce component diagnostics. The same workflow inspects Mac icon output separately. Six Linux verifier controls passed on both ordinary and symlinked temporary roots. The four product and test files guarded by the workflow are unchanged from 50ac191.",
+  "details": {
+    "earlierHostSource": "1da3cf909747611912a78050d5c009908da65801",
+    "earlierHostExit": 64,
+    "earlierTestsRun": 0,
+    "archiveSHA256": "9caa06b4163ff538f98e976720118ff1e996868619913ebaea32f96a13329a57",
+    "earlierControlTypoCorrected": "The new control initially referenced tempfile instead of the imported TemporaryDirectory. Both reruns passed."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "NATIVE-011": "First Xcode target built but zero methods ran due to a destination query failure. Repaired scheme and verifier under test. No new Mac result here."
+  },
+  "files": [
+    {
+      "path": "logs/scheme.json",
+      "bytes": 392,
+      "sha256": "3317e1cc36469fdd38d60950a41eef4a870323440b24a5c3e7034c6200eac22a"
+    },
+    {
+      "path": "logs/scoped.log",
+      "bytes": 2017,
+      "sha256": "556c628ad26101060212e6693689a9221d82dce9dc99ab29f692fc6645eed5d5"
+    },
+    {
+      "path": "logs/student.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/tests.log",
+      "bytes": 2017,
+      "sha256": "cd541ee569349bcd5b7eb31a0248ccee3c9910c84a37431e3009692b9a899c64"
+    },
+    {
+      "path": "logs/actual-build-settings.stderr.log",
+      "bytes": 491,
+      "sha256": "969795b679de93dc2f2244a713cbbe9e10380e598a659006d7a17d10be3911f0"
+    },
+    {
+      "path": "artifacts/native-component-gates/Source.json",
+      "bytes": 967,
+      "sha256": "dc17cd03fbea01855655d850a3fbf3827d6a3930487a4558db8f85836ded2cd9"
+    },
+    {
+      "path": "logs/host-suite.log",
+      "bytes": 2701,
+      "sha256": "2d9a4962725240a4657bef32e7fc31d3082d9faa6cf0a470caa93306a00d53f5"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-HostDestination67.zip",
+    "sha256": "69fc76bea2f6f6fc8e6772de2b9253caa9b323df96dac143771dbb9c4dcfae66",
+    "bytes": 4583
+  }
+}

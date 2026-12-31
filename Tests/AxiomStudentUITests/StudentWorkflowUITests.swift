@@ -1075,6 +1075,38 @@ final class StudentWorkflowUITests: XCTestCase {
         return ["status": "passed", "evidence": "PointCoordinateCopy.json", "evidenceSHA256": digest(raw)]
     }
 
+    /// Each call to typeText is a single timed system event. Preserve actual
+    /// keyboard input and check the live editor after each bounded sequence.
+    @MainActor
+    private func typeLongSource(_ value: String, into field: XCUIElement) {
+        field.click()
+        field.typeKey("a", modifierFlags: .command)
+        var remainder = value[...]
+        var prefix = ""
+        while !remainder.isEmpty {
+            let chunk = String(remainder.prefix(8))
+            remainder = remainder.dropFirst(chunk.count)
+            field.typeText(chunk)
+            prefix += chunk
+            let current = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", prefix), object: field)
+            XCTAssertEqual(XCTWaiter.wait(for: [current], timeout: 10), .completed,
+                           "The visible source editor lost input at character \(prefix.count)")
+        }
+    }
+
+    @MainActor
+    private func toggleSamplingDetails(_ app: XCUIApplication, show: Bool) throws {
+        let button = element("workspace.plot2d.sampling", app)
+        try require(button.waitForExistence(timeout: 10) && button.isHittable &&
+                    button.label == "有限采样不能证明曲线连续，也可能遗漏局部细节。",
+                    "The common sampling limitation is not visible")
+        let detail = app.staticTexts.matching(identifier: "workspace.plot2d.diagnostic").firstMatch
+        try require(detail.exists != show, "Unexpected initial state for the two regular curves")
+        button.click()
+        try wait(detail, predicate: show ? "exists == true" : "exists == false",
+                 message: "The sampling detail did not change its disclosure state")
+    }
+
     /// Exercise two live document windows through their visible controls.
     /// Both files are produced by the native Save panel, never by a test encoder.
     @MainActor
@@ -1648,12 +1680,14 @@ final class StudentWorkflowUITests: XCTestCase {
         try require(canvas.waitForExistence(timeout: 30), "The actual 2D Canvas is absent")
         try wait(canvas, predicate: "label == %@", argument: "二维数学图像，2 个图形分量", message: "The plot renderer did not produce both curves")
         try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false", message: "The plot renderer did not finish")
+        try toggleSamplingDetails(app, show: true)
         let samplingDisclaimer = "Finite adaptive samples cannot prove continuity or resolve all narrow features."
         let diagnostics = app.staticTexts.matching(identifier: "workspace.plot2d.diagnostic").allElementsBoundByIndex.map {
             $0.label.isEmpty ? ($0.value as? String ?? "") : $0.label
         }.sorted()
         try require(diagnostics == ["学生抛物线：" + samplingDisclaimer, "学生直线：" + samplingDisclaimer].sorted(),
                     "The renderer's actual diagnostics differ from the two fixed sampling limitations")
+        try toggleSamplingDetails(app, show: false)
         try require(!element("workspace.plot2d.interaction-error", app).exists, "The plot interaction reported an error")
         try require(canvas.frame.width >= 180 && canvas.frame.height >= 350,
                     "The visible Canvas is too small to inspect both curves with diagnostics present")
@@ -1726,6 +1760,10 @@ final class StudentWorkflowUITests: XCTestCase {
 
     @MainActor
     private func replace(_ field: XCUIElement, with value: String) {
+        if value.count > 12 && field.identifier == "formula.source.input" {
+            typeLongSource(value, into: field)
+            return
+        }
         field.click(); field.typeKey("a", modifierFlags: .command); field.typeText(value)
     }
 
