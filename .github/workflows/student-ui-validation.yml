@@ -4,11 +4,15 @@ on:
     branches: [codex/native-diagnostics-20261231]
     paths:
       - .github/workflows/student-ui-validation.yml
+      - Sources/AxiomVersion/Resources/Version.json
       - Tests/AxiomStudentUITests/StudentWorkflowUITests.swift
       - script/extract_native_student_evidence.py
       - script/test_native_student_evidence.py
       - script/test_native_student_ui.py
       - script/verify_native_student_document.py
+concurrency:
+  group: axiom-native-student-ui-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -21,10 +25,20 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p artifacts/ui-evidence-controls
-          python3 script/version.py
-          python3 script/check_repository.py
-          python3 script/test_coverage_gate.py
           python3 script/test_native_student_evidence.py 2>&1 | tee artifacts/ui-evidence-controls/TransportControls.log
+      - name: Check canonical metadata and the unchanged complete scope gate
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/ui-evidence-controls
+          python3 script/version.py | tee artifacts/ui-evidence-controls/Version.json
+          python3 script/check_repository.py 2>&1 | tee artifacts/ui-evidence-controls/RepositoryMetadata.log
+          python3 script/test_coverage_gate.py 2>&1 | tee artifacts/ui-evidence-controls/CoverageGate.log
+      - name: Inspect actual UI project configuration and record source identity
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/ui-evidence-controls
           python3 script/test_native_student_ui.py --check-configuration | tee artifacts/ui-evidence-controls/Configuration.json
           git rev-parse HEAD > artifacts/ui-evidence-controls/SourceCommit.txt
           python3 script/release_gate.py --fingerprint > artifacts/ui-evidence-controls/SourceFingerprint.txt

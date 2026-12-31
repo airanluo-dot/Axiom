@@ -1,5 +1,10 @@
 # Axiom development continuation
 
+## Build 65 前置元数据失败已保存，校正后重跑
+
+[第一次专用 Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52921765086/job/163843330866)在版本一致性门禁停止：唯一版本源已是 65，覆盖 checkpoint 顶层仍为 64。没有执行运输控制，也没有由该 job 执行产品或 UI。
+[原始失败](Evidence/UITransport-2007351-MetadataFailure.json)和完整日志已保存。现同步 checkpoint 的构建号及待验证出处，保留严格门禁与全部 358 项要求。合成运输控制、覆盖门禁和工程结构检查分为独立步骤，某一步失败时仍保存其余可独立执行的诊断。没有修改任何数学/图像断言。
+
 ## 原生 UI 证据路径修复，Build 65 待验证
 
 本分支从当前云端提交 `02008d53b6c35e49a18d64df8f3e91e9c5f39e12` 接续，保留其全部数学与图形增量，并保留原生诊断分支的已提交历史。

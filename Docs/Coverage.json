@@ -7663,20 +7663,19 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 64,
-    "branch": "codex/cloud-computation-20261231",
+    "build": 65,
+    "branch": "codex/native-diagnostics-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The ordinary evaluator, delayed lists and planned components now preserve the angle returned by an actual call or selected branch. The original four 5762528 regressions first failed locally and now pass. Each helper improved from 21/57 to 57/57 on symbolic, numeric, list and large-offset probes. All 89 focused XCTest, one Swift Testing, 138 original radian and 32 plus 19 list checks passed.",
+    "validation": "Build65 UI evidence transport is committed but not executed. The first focused Linux job stopped at the strict coverage/canonical-build mismatch before all transport controls; original failure retained. Prior Build64 native results remain source-specific evidence.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "aa4305a717642c81d3d5b98f5d42832560b51459",
+    "implementationParent": "02008d53b6c35e49a18d64df8f3e91e9c5f39e12",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
-    "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+    "ciStatus": "Focused run52921765086 has an actual Linux metadata failure before tests; the corrected source requires a new run. Full product and physical acceptance remain pending.",
+    "previousNativeCIResults": "Docs/Evidence/Build64-ActualCIResults.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
     "moduleReferenceResults": "Docs/Evidence/Cloud-SelectedRadians.json",
@@ -7685,8 +7684,8 @@
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
     "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
     "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
-    "implementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef",
-    "remoteImplementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+    "implementationCommit": "2007351dc4d78e2e4f5afdd05cdbb7a63171becd",
+    "remoteImplementationCommit": "2007351dc4d78e2e4f5afdd05cdbb7a63171becd",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "previousSharedCheckpoint": {
       "sourceCommit": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78",
@@ -7729,6 +7728,7 @@
       "nativeValidation": "not-run-for-this-change",
       "fullAcceptance": "pending",
       "build": 65
-    }
+    },
+    "previousComputedSourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e"
   }
 }
