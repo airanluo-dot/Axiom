@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-31T04:45:40.520039+00:00",
+  "recordedAt": "2026-12-31T05:13:52.014382+00:00",
   "scope": "GitHub Git-data commits preserve each verified local file tree. Commit metadata changes the commit SHA, so local test-source SHAs and remote commits are explicitly mapped rather than treated as identical. No force update was used.",
-  "checkpointRemote": "437573a67b0f74ffc5447e9f47a624e85883eb3b",
-  "checkpointTree": "86f7fc31581312eec3b88a88ebb79851e350b846",
-  "validationSourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
+  "checkpointRemote": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78",
+  "checkpointTree": "b2fa3432cdf7cd41d99da2efd281ced4be8c48b2",
+  "validationSourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
   "builds": {
     "58": [
       {
@@ -136,6 +136,86 @@
         "remote": "437573a67b0f74ffc5447e9f47a624e85883eb3b",
         "tree": "86f7fc31581312eec3b88a88ebb79851e350b846",
         "message": "Record same-source Build 60 verification and keep full release acceptance blocked"
+      },
+      {
+        "local": "c18d3704746582c964ccf46352e99ba99eb04e9d",
+        "remote": "1e97c96009098713cdb685c8a74220401dfb4e3d",
+        "tree": "b4a23ef82f89c0e572e4439fc4595e109b0ef020",
+        "message": "Preserve exact remote commit and tree associations for continuation"
+      }
+    ],
+    "61": [
+      {
+        "local": "6428b1820a33612c0def79b9346be2aaadd6fc58",
+        "remote": "3da875ae061d1b8011389e2c3a3e732640ced16e",
+        "tree": "980ea5e6b5e1fd5c036f1fcb35ed7a0483ea03e4",
+        "message": "Open isolated Build 61 continuation without reusing prior acceptance"
+      },
+      {
+        "local": "60e2529272588a9c3168273c37d0e0b14c5d3881",
+        "remote": "697d1ac62e52ea64a39d23ae8370aeb0f0ca9327",
+        "tree": "3704c889e281c3bb61b43ab74e7c240ddd44a72d",
+        "message": "Exercise new native function paths through relocated product helpers"
+      },
+      {
+        "local": "9805706207f9db5e83cc18c09909c422815a2ece",
+        "remote": "5d23428f8522fde1c5924fc39dfdb15fb4358c30",
+        "tree": "a3d1e99027143bdfb33fa0c05ebda935ce54d16b",
+        "message": "Preserve Build 58 native host raster and remaining stroke text evidence"
+      },
+      {
+        "local": "2e05d8b3b21102d651b598b0c3a03921c18d440e",
+        "remote": "2c28fe101c8b6a03856a7599dc06f28f494a402e",
+        "tree": "9a638df49b37afe279e65ccb28eed7ec8a7d4fb9",
+        "message": "Reconcile completed native evidence with the still-failing stroke candidate path"
+      },
+      {
+        "local": "c419205db8c3f12eafb1d54ea821c4e675f5e759",
+        "remote": "41c16aaf2c8912ee013212cf0944ab52f9117815",
+        "tree": "969db1085e042c3bbda5a58a9321895a5d76512b",
+        "message": "Add bounded GMP MPFR rational projection bridge and independent references"
+      },
+      {
+        "local": "828070eebb8c6c0a0ef535d4ce71982ebf88828f",
+        "remote": "c17cef87b45a5e91ba5d4ea1d362967be2b3f6a0",
+        "tree": "a918e46e37e8ff2ef79ad44216fff7c801d90dbc",
+        "message": "test: add native student document UI workflow harness"
+      },
+      {
+        "local": "0332cf60d3cc3f5de3312692afa05a55ae9440c3",
+        "remote": "b7c24915a0e61988007f935ffe929182bd56d037",
+        "tree": "47b1b35f1bf298e5bf7776785083700958ca841f",
+        "message": "Use exact-source projections throughout evaluator and machine results"
+      },
+      {
+        "local": "b93269d7df0a34f3b944c8d044be7e4091717c6a",
+        "remote": "2c19782d3d9231bb0dfb5bcc5d72d9ae8fb53fa4",
+        "tree": "84581674736e0fe024fb5996d9f2cc7eaf9a9f49",
+        "message": "Retain PencilKit evidence while adding real local formula candidates"
+      },
+      {
+        "local": "9feafc135820b7fea389b5276841bc8dca7bba63",
+        "remote": "7d8271f850fd4de2011f16991d061d184ac3cbe6",
+        "tree": "590473f89c14bf4f77d6c75dbd979a1bad01eb52",
+        "message": "Verify shared handwriting candidates and correction through relocated helpers"
+      },
+      {
+        "local": "a93b2a4fd7491dfbd5d764b994bc80ce0df158d1",
+        "remote": "69d1a06ac54496c081358a47f0f4060a0aeeba81",
+        "tree": "f82e7aea9fde568301a9bc0f755401d4d5f5a249",
+        "message": "Keep recognized LaTeX intact for the adopting function context"
+      },
+      {
+        "local": "eeb0df79a4eaa476dd2f58378228c3a6c2efcc24",
+        "remote": "3140a19b91b28ca8069e64042ca24bb0e76b3c61",
+        "tree": "1254c1987fe4c8915f88e422d2cf59bea1d6f2d4",
+        "message": "Continue independent handwriting diagnostics after image failures"
+      },
+      {
+        "local": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+        "remote": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78",
+        "tree": "b2fa3432cdf7cd41d99da2efd281ced4be8c48b2",
+        "message": "Integrate reviewed recognition provenance and exact projection verification"
       }
     ]
   }

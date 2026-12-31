@@ -123,3 +123,9 @@ value and original compiler logs. `Docs/Evidence/Build61-TargetedResults.json`
 records these exact source associations. Full shared regression, Darwin and
 relocated product checks remain pending at this checkpoint. The native ABI
 verifier uses Darwin `-dynamiclib` and Linux `-shared` explicitly.
+
+
+The complete integrated Linux sequence now also passes977 XCTest,65 Swift
+Testing and24 executable reference suites at the fingerprint recorded in
+`Docs/Evidence/Build61-ReferenceResults.json`. Native Mac/UI and full-scope
+acceptance are still pending; the prior module-only caveats remain applicable.

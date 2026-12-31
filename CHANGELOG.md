@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0 Beta 1 development — Build 61 (unreleased)
+
+- Preserve complete exact rational inputs through existing GMP/MPFR projections and supported whole-function rounding, including representable small components and domain boundaries. Actual new CLI/MCP references pass45/45 each and C ABI checks61/61.
+- Retain original PencilKit evidence while adding separately sourced real local formula candidates from the same original strokes. Keep raw LaTeX, explicit correction, incomplete-output and source diagnostics. New native recognition results remain pending.
+- Add a real native student XCUITest target for typing, plotting, intersections, native saving/reopening and read-only helper verification. Wire independent mathematical, recognition and UI diagnostics without treating a failed step as acceptance.
+- Complete Linux verification passes977 XCTest+65 Swift Testing and24 executable reference suites. Both initial test compilation failures remain archived. Mac/UI/physical and all358 final requirement acceptances remain pending; no release has been published.
+
 ## 0.1.0 Beta 1 development — Build 60 (unreleased)
 
 - Add bounded exact conic intersections using the existing native factors and FLINT Sturm-zero predicates; preserve arc membership, distinct points, exact incidence and unresolved-case diagnostics.

@@ -151,3 +151,9 @@ cancellation. The explicitly synthetic controls are not model performance
 claims. `Docs/Evidence/Build61-TargetedResults.json` preserves the actual source
 fingerprint and logs. The original native fraction assertion, packaged default
 strokes and new candidate UI still require the new source's Mac run.
+
+
+The complete integrated Linux sequence now also passes977 XCTest,65 Swift
+Testing and24 executable reference suites at the fingerprint recorded in
+`Docs/Evidence/Build61-ReferenceResults.json`. Native Mac/UI and full-scope
+acceptance are still pending; the prior module-only caveats remain applicable.

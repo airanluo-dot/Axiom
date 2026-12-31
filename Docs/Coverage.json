@@ -99,7 +99,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -150,6 +150,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
           "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
           "scope": "Build58 Darwin independently passes98/98 complex-hyperbolic native references+11 ABI controls and CLI/MCP94/94; elementary functions140/140+11 controls and CLI/MCP140/140; basic complex arithmetic36/36 per protocol. Original Mac lost-component and near-unit-log failures are preserved. Separate reproduced exact-rational projection gaps remain under repair; this does not establish complete complex-number acceptance."
+        },
+        {
+          "build": 61,
+          "sourceCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+          "sourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+          "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
+          "scope": "Original exact-source complex conversion and rounding failures repaired using bounded GMP/MPFR;12 targeted XCTest,45/45 CLI/MCP references and existing complex arithmetic/hyperbolic/elementary suites pass within the977+65 shared run. Build58 separately verifies the earlier Darwin range/log fixes. Current-source Mac and complete complex/high-precision scope remain pending."
         }
       ]
     },
@@ -4200,6 +4207,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
           "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
           "scope": "Build58 identified native hosts and relocated helpers complete without the previous signal trap. One original3-stroke/27-point drawing has2/2 relocated formula-recognition checks and4/4 structure/evaluation checks; independent raster retains27/27 original coordinates. However recognizeStrokes still returns nil text for the whole drawing and3 subsets, so the unchanged fraction-candidate assertion fails. This requirement remains failed/pending."
+        },
+        {
+          "build": 61,
+          "sourceCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+          "sourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+          "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
+          "scope": "Seven portable composition tests pass for the new independently sourced CoreML supplement, archived actual Build58 output, synthetic context/rejection/cancellation controls and explicit correction contracts. No new native inference is claimed; original native fraction-candidate failure remains failed/pending until this source executes on Mac."
         }
       ]
     },
@@ -5867,21 +5881,24 @@
     "branch": "codex/build61-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build61 targeted Linux12 XCTest+7 Swift Testing and CLI/MCP45/45 pass; full shared sequence and new-source Mac/UI remain pending.",
+    "validation": "Actual complete same-source Linux verification:977 XCTest+65 Swift Testing;24 independent executable reference suites;12 command groups passed. New-source Mac/UI and full acceptance remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
     "implementationParent": "1e97c96009098713cdb685c8a74220401dfb4e3d",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
     "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
-    "ciStatus": "Actual main Build58 completed failure: portable Git metadata rejection and native original handwriting fraction-candidate assertion. Native967 XCTest pass; Swift Testing108/109,20 executable suites pass; original printed and drawing formula fixtures pass within their recorded scope. Build61 integration has no complete shared/native/physical result yet.",
+    "ciStatus": "Build61 validated shared checkpoint awaiting new-source CI. Earlier Build58 completed failure remains preserved separately; no current Mac/physical result is inferred.",
     "sourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
     "previousNativeCIResults": "Docs/Evidence/Build58-NativeCIResults.json",
-    "lastCompleteSharedSourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
-    "lastCompleteSharedReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
+    "lastCompleteSharedSourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+    "lastCompleteSharedReferenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
     "moduleReferenceResults": "Docs/Evidence/NativeFactor-GitOwnership-Results.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
-    "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json"
+    "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
+    "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
+    "implementationCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+    "remoteImplementationCommit": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78"
   }
 }
