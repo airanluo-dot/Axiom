@@ -1,0 +1,2101 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual unchanged Build55 binaries evaluated against 36 independent arithmetic cases before the continuation repair. This is failure evidence, not validation of current worktree code.",
+  "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+  "fixtureSHA256": "bd9e22584f301112ee01dc056cdc532de8ba97221c70e33d5e99b55782e15b6f",
+  "resourceFiles": {
+    "Axiom_AxiomVersion.resources/Version.json": "24a46f77eff9825c3a059752f1150b91537efdfe3a9318b466a76fd84db00dde",
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f"
+  },
+  "cliBinarySHA256": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+  "mcpBinarySHA256": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8",
+  "version": {
+    "build": "55",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "cliRequests": [
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)*complex(3.0,4.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)/complex(1.0,-1.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.7e+308,8.5e+307)*complex(1.1,0.2)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(-1.7e+308,8.5e+307)*complex(1.1,-0.2)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)*complex(0.9999999999999998,1.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)*complex(1.0,-0.9999999999999998)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)/complex(1.0,0.9999999999999998)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)/complex(1.0,-0.9999999999999998)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(5e-324,5e-324)*complex(0.5,0.5)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(5e-324,0.0)*complex(0.5,0.5)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(5e-324,0.0)/complex(1e-308,1e-308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.7e+308,1.7e+308)/complex(1.7e+308,1.7e+308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+308,-5e+307)/complex(0.5,0.5)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)/complex(1e+308,1e-308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-320,1e-320)/complex(1e-308,1e-308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(3e-300,3e-300)/complex(1e+24,1e+24)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-300,1e-300)/complex(1e+100,1e+100)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,0.0)/complex(1e+308,1e-308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)/complex(0.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+308,1e+308)*complex(2.0,2.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,0.0)*complex(1e+308,-1e+308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(5e-324,0.0)*0.5"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-300,1e-300)/1e+100"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "1e-300/complex(1e+100,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+308,1e+308)*2.0"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,1.0)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,1.0)^complex(4.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,1.0)^complex(-2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)^complex(17.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.7e+308,8.5e+307)^complex(1.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+308,1e+308)^complex(-1.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-160,1e-160)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-200,1e-200)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+200,1e+200)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,0.0)^complex(0.0,0.0)"
+      }
+    }
+  ],
+  "cliTranscript": {
+    "command": [
+      "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+      "serve"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-1 + 7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":-1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2\",\"value\":{\"real\":{\"_0\":2}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1.0000000000000002}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2.22044604925031E-16 + 1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.0000000000000002,\"real\":2.220446049250313e-16}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2.47032822920623E-16 - 2.47032822920623E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4703282292062327e-16,\"real\":2.4703282292062327e-16}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"5E+307 - 1.5E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.5e+308,\"real\":5e+307}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1E-308 + 1E-308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1e-308,\"real\":1e-308}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"9.99988867182683E-13\",\"value\":{\"real\":{\"_0\":9.999888671826832e-13}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-1 + 1.22464679914735E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.2246467991473532e-16,\"real\":-1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1 - 2.44929359829471E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4492935982947064e-16,\"real\":1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-1 - 1.22464679914735E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.2246467991473532e-16,\"real\":-1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"256 + 256i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":256.00000000000006,\"real\":255.9999999999999}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"5.66553889764798E-16 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.0000000000000004,\"real\":5.665538897647981e-16}}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"5.00000000000007E-309 - 5.00000000000007E-309i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5.00000000000007e-309,\"real\":5.00000000000007e-309}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2E-320i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2e-320,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Zero to a nonpositive power is undefined\"},\"ok\":false}\n",
+    "stderr": ""
+  },
+  "mcpRequests": [
+    {
+      "jsonrpc": "2.0",
+      "id": "initialize",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "axiom-complex-reference",
+          "version": "1"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-ordinary",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)*complex(3.0,4.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-ordinary",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)/complex(1.0,-1.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-intermediate-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.7e+308,8.5e+307)*complex(1.1,0.2)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-negative-intermediate-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(-1.7e+308,8.5e+307)*complex(1.1,-0.2)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-real-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)*complex(0.9999999999999998,1.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-imaginary-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)*complex(1.0,-0.9999999999999998)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-imaginary-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)/complex(1.0,0.9999999999999998)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-real-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)/complex(1.0,-0.9999999999999998)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-subnormal-accumulation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(5e-324,5e-324)*complex(0.5,0.5)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-nonzero-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(5e-324,0.0)*complex(0.5,0.5)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-least-subnormal-numerator",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(5e-324,0.0)/complex(1e-308,1e-308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-identical-huge-values",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.7e+308,1.7e+308)/complex(1.7e+308,1.7e+308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-preserved-scaled-quotient",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+308,-5e+307)/complex(0.5,0.5)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-wide-denominator-components",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)/complex(1e+308,1e-308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-small-components",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-320,1e-320)/complex(1e-308,1e-308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-subnormal-accumulation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(3e-300,3e-300)/complex(1e+24,1e+24)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-nonzero-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-300,1e-300)/complex(1e+100,1e+100)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-zero",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,0.0)/complex(1e+308,1e-308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-zero-pole",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)/complex(0.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-true-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+308,1e+308)*complex(2.0,2.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-zero",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,0.0)*complex(1e+308,-1e+308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-real-scalar-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(5e-324,0.0)*0.5"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-real-scalar-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-300,1e-300)/1e+100"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "real-scalar-divide-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "1e-300/complex(1e+100,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-real-scalar-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+308,1e+308)*2.0"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-imaginary-square",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,1.0)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-imaginary-fourth",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,1.0)^complex(4.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-negative-square",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,1.0)^complex(-2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-seventeen",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)^complex(17.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-identity-huge",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.7e+308,8.5e+307)^complex(1.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-huge-reciprocal",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+308,1e+308)^complex(-1.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-subnormal-output",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-160,1e-160)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-entire-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-200,1e-200)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-true-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+200,1e+200)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-zero-zero",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,0.0)^complex(0.0,0.0)"
+        }
+      }
+    }
+  ],
+  "mcpTranscript": {
+    "command": [
+      "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"multiply-intermediate-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":\"multiply-negative-intermediate-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":\"multiply-imaginary-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":2}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2\",\"value\":{\"real\":{\"_0\":2}}}}}\n{\"id\":\"multiply-real-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":2,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2,\"real\":0}}}}}}\n{\"id\":\"divide-ordinary\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}}\n{\"id\":\"multiply-subnormal-accumulation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"divide-imaginary-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":1.0000000000000002}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1.0000000000000002}}}}}\n{\"id\":\"multiply-ordinary\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-1 + 7i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":7,\\\"real\\\":-1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-1 + 7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":-1}}}}}}\n{\"id\":\"divide-real-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2.22044604925031E-16 + 1i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1.0000000000000002,\\\"real\\\":2.220446049250313e-16}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2.22044604925031E-16 + 1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.0000000000000002,\"real\":2.220446049250313e-16}}}}}}\n{\"id\":\"multiply-nonzero-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"divide-least-subnormal-numerator\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2.47032822920623E-16 - 2.47032822920623E-16i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-2.4703282292062327e-16,\\\"real\\\":2.4703282292062327e-16}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2.47032822920623E-16 - 2.47032822920623E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4703282292062327e-16,\"real\":2.4703282292062327e-16}}}}}}\n{\"id\":\"divide-wide-denominator-components\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1E-308 + 1E-308i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1e-308,\\\"real\\\":1e-308}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1E-308 + 1E-308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1e-308,\"real\":1e-308}}}}}}\n{\"id\":\"divide-identical-huge-values\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":1}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1}}}}}\n{\"id\":\"divide-small-components\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"9.99988867182683E-13\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":9.999888671826832e-13}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"9.99988867182683E-13\",\"value\":{\"real\":{\"_0\":9.999888671826832e-13}}}}}\n{\"id\":\"multiply-true-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":\"divide-subnormal-accumulation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"divide-nonzero-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"divide-zero-pole\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"division_by_zero\\\",\\\"message\\\":\\\"Division by zero is undefined.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}}}}\n{\"id\":\"divide-preserved-scaled-quotient\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"5E+307 - 1.5E+308i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1.5e+308,\\\"real\\\":5e+307}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"5E+307 - 1.5E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.5e+308,\"real\":5e+307}}}}}}\n{\"id\":\"divide-real-scalar-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"multiply-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"divide-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"multiply-real-scalar-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"real-scalar-divide-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"power-imaginary-fourth\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1 - 2.44929359829471E-16i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-2.4492935982947064e-16,\\\"real\\\":1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1 - 2.44929359829471E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4492935982947064e-16,\"real\":1}}}}}}\n{\"id\":\"power-seventeen\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"256 + 256i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":256.00000000000006,\\\"real\\\":255.9999999999999}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"256 + 256i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":256.00000000000006,\"real\":255.9999999999999}}}}}}\n{\"id\":\"power-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"5.66553889764798E-16 + 2i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":2.0000000000000004,\\\"real\\\":5.665538897647981e-16}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"5.66553889764798E-16 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.0000000000000004,\"real\":5.665538897647981e-16}}}}}}\n{\"id\":\"multiply-real-scalar-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":\"power-imaginary-square\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-1 + 1.22464679914735E-16i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1.2246467991473532e-16,\\\"real\\\":-1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-1 + 1.22464679914735E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.2246467991473532e-16,\"real\":-1}}}}}}\n{\"id\":\"power-huge-reciprocal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"5.00000000000007E-309 - 5.00000000000007E-309i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-5.00000000000007e-309,\\\"real\\\":5.00000000000007e-309}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"5.00000000000007E-309 - 5.00000000000007E-309i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5.00000000000007e-309,\"real\":5.00000000000007e-309}}}}}}\n{\"id\":\"power-subnormal-output\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2E-320i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":2e-320,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2E-320i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2e-320,\"real\":0}}}}}}\n{\"id\":\"power-negative-square\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-1 - 1.22464679914735E-16i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1.2246467991473532e-16,\\\"real\\\":-1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-1 - 1.22464679914735E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.2246467991473532e-16,\"real\":-1}}}}}}\n{\"id\":\"power-identity-huge\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":\"power-entire-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"power-zero-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Zero to a nonpositive power is undefined\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Zero to a nonpositive power is undefined\"}}}}\n{\"id\":\"power-true-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n",
+    "stderr": ""
+  },
+  "machineCaseCount": 36,
+  "machineResults": [
+    {
+      "id": "multiply-ordinary",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-1 + 7i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 7,
+                "real": -1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-ordinary",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-1 + 7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":-1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-1 + 7i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 7,
+                  "real": -1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-ordinary",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-ordinary",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-intermediate-overflow",
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Complex result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "multiply-intermediate-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Complex result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "multiply-negative-intermediate-overflow",
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Complex result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "multiply-negative-intermediate-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Complex result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "multiply-real-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 2,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-real-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 2,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "multiply-imaginary-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2",
+          "value": {
+            "real": {
+              "_0": 2
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-imaginary-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2\",\"value\":{\"real\":{\"_0\":2}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2",
+            "value": {
+              "real": {
+                "_0": 2
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-imaginary-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "real": {
+              "_0": 1.0000000000000002
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-imaginary-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1.0000000000000002}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "real": {
+                "_0": 1.0000000000000002
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-real-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2.22044604925031E-16 + 1i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.0000000000000002,
+                "real": 2.220446049250313e-16
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-real-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2.22044604925031E-16 + 1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.0000000000000002,\"real\":2.220446049250313e-16}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2.22044604925031E-16 + 1i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.0000000000000002,
+                  "real": 2.220446049250313e-16
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "multiply-subnormal-accumulation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-subnormal-accumulation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "multiply-nonzero-underflow",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-nonzero-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-least-subnormal-numerator",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2.47032822920623E-16 - 2.47032822920623E-16i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -2.4703282292062327e-16,
+                "real": 2.4703282292062327e-16
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-least-subnormal-numerator",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2.47032822920623E-16 - 2.47032822920623E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4703282292062327e-16,\"real\":2.4703282292062327e-16}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2.47032822920623E-16 - 2.47032822920623E-16i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -2.4703282292062327e-16,
+                  "real": 2.4703282292062327e-16
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-identical-huge-values",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "real": {
+              "_0": 1
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-identical-huge-values",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "real": {
+                "_0": 1
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-preserved-scaled-quotient",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "5E+307 - 1.5E+308i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -1.5e+308,
+                "real": 5e+307
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-preserved-scaled-quotient",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"5E+307 - 1.5E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.5e+308,\"real\":5e+307}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "5E+307 - 1.5E+308i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -1.5e+308,
+                  "real": 5e+307
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-wide-denominator-components",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1E-308 + 1E-308i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1e-308,
+                "real": 1e-308
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-wide-denominator-components",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1E-308 + 1E-308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1e-308,\"real\":1e-308}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1E-308 + 1E-308i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1e-308,
+                  "real": 1e-308
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-small-components",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "9.99988867182683E-13",
+          "value": {
+            "real": {
+              "_0": 9.999888671826832e-13
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-small-components",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"9.99988867182683E-13\",\"value\":{\"real\":{\"_0\":9.999888671826832e-13}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "9.99988867182683E-13",
+            "value": {
+              "real": {
+                "_0": 9.999888671826832e-13
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-subnormal-accumulation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-subnormal-accumulation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-nonzero-underflow",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-nonzero-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-zero",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-zero",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-zero-pole",
+      "cli": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "divide-zero-pole",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "division_by_zero",
+              "message": "Division by zero is undefined."
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-true-overflow",
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Complex result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "multiply-true-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Complex result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "multiply-zero",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-zero",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "multiply-real-scalar-underflow",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-real-scalar-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "divide-real-scalar-underflow",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-real-scalar-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "real-scalar-divide-underflow",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "real-scalar-divide-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "multiply-real-scalar-overflow",
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Complex result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "multiply-real-scalar-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Complex result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-imaginary-square",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-1 + 1.22464679914735E-16i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.2246467991473532e-16,
+                "real": -1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-imaginary-square",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-1 + 1.22464679914735E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.2246467991473532e-16,\"real\":-1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-1 + 1.22464679914735E-16i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.2246467991473532e-16,
+                  "real": -1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-imaginary-fourth",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1 - 2.44929359829471E-16i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -2.4492935982947064e-16,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-imaginary-fourth",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1 - 2.44929359829471E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4492935982947064e-16,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1 - 2.44929359829471E-16i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -2.4492935982947064e-16,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-negative-square",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-1 - 1.22464679914735E-16i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -1.2246467991473532e-16,
+                "real": -1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-negative-square",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-1 - 1.22464679914735E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.2246467991473532e-16,\"real\":-1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-1 - 1.22464679914735E-16i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -1.2246467991473532e-16,
+                  "real": -1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-seventeen",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "256 + 256i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 256.00000000000006,
+                "real": 255.9999999999999
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-seventeen",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"256 + 256i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":256.00000000000006,\"real\":255.9999999999999}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "256 + 256i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 256.00000000000006,
+                  "real": 255.9999999999999
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "5.66553889764798E-16 + 2i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 2.0000000000000004,
+                "real": 5.665538897647981e-16
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"5.66553889764798E-16 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.0000000000000004,\"real\":5.665538897647981e-16}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "5.66553889764798E-16 + 2i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 2.0000000000000004,
+                  "real": 5.665538897647981e-16
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-identity-huge",
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Complex result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "power-identity-huge",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Complex result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-huge-reciprocal",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "5.00000000000007E-309 - 5.00000000000007E-309i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -5.00000000000007e-309,
+                "real": 5.00000000000007e-309
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-huge-reciprocal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"5.00000000000007E-309 - 5.00000000000007E-309i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5.00000000000007e-309,\"real\":5.00000000000007e-309}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "5.00000000000007E-309 - 5.00000000000007E-309i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -5.00000000000007e-309,
+                  "real": 5.00000000000007e-309
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-subnormal-output",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2E-320i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 2e-320,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-subnormal-output",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2E-320i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2e-320,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2E-320i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 2e-320,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-entire-underflow",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-entire-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-true-overflow",
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Complex result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "power-true-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Complex result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "power-zero-zero",
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Zero to a nonpositive power is undefined"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "power-zero-zero",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Zero to a nonpositive power is undefined\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Zero to a nonpositive power is undefined"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    }
+  ],
+  "cliPassed": 8,
+  "mcpPassed": 8,
+  "passed": false
+}

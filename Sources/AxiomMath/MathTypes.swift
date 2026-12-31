@@ -69,20 +69,16 @@ public struct ComplexNumber: Codable, Hashable, Sendable, CustomStringConvertibl
     public static func + (a: ComplexNumber, b: ComplexNumber) -> ComplexNumber { ComplexNumber(real: a.real + b.real, imaginary: a.imaginary + b.imaginary) }
     public static func - (a: ComplexNumber, b: ComplexNumber) -> ComplexNumber { a + (-b) }
     public static func * (a: ComplexNumber, b: ComplexNumber) -> ComplexNumber {
-        ComplexNumber(real: a.real * b.real - a.imaginary * b.imaginary, imaginary: a.real * b.imaginary + a.imaginary * b.real)
+        // Like the other nonthrowing floating-point primitives, invalid or
+        // unrepresentable results are nonfinite. Evaluators use multiplied(by:)
+        // so structured range errors and cancellation propagate unchanged.
+        (try? a.multiplied(by: b)) ?? ComplexNumber(real: .nan, imaginary: .nan)
+    }
+    public func multiplied(by b: ComplexNumber) throws -> ComplexNumber {
+        try NativeComplexArithmetic.multiply(self, b)
     }
     public func divided(by b: ComplexNumber) throws -> ComplexNumber {
-        guard b.real != 0 || b.imaginary != 0 else { throw MathError.divisionByZero }
-        // Scale the divisor and divide before summing, so representable complex
-        // quotients are not lost to overflowing intermediate numerators.
-        let scale = max(abs(b.real), abs(b.imaginary))
-        let br = b.real / scale, bi = b.imaginary / scale, denominator = br * br + bi * bi
-        func normalized(_ value: Double) -> Double {
-            let scaled = value / scale
-            return scaled.isFinite ? scaled / denominator : (value / denominator) / scale
-        }
-        let ar = normalized(real), ai = normalized(imaginary)
-        return ComplexNumber(real: ar * br + ai * bi, imaginary: ai * br - ar * bi)
+        try NativeComplexArithmetic.divide(self, b)
     }
     public func exponential() -> ComplexNumber {
         NativeComplexElementary.unchecked(AXIOM_COMPLEX_ELEMENTARY_EXP, to: self)
@@ -116,14 +112,14 @@ public struct ComplexNumber: Codable, Hashable, Sendable, CustomStringConvertibl
             while remaining > 0 {
                 try Task.checkCancellation()
                 if remaining & 1 == 1 {
-                    result = try bounded(result.map { $0 * factor } ?? factor)
+                    result = try bounded(result.map { try $0.multiplied(by: factor) } ?? factor)
                 }
                 remaining >>= 1
-                if remaining > 0 { factor = try bounded(factor * factor) }
+                if remaining > 0 { factor = try bounded(factor.multiplied(by: factor)) }
             }
             return result ?? ComplexNumber(real: 1)
         }
-        return try (exponent * logarithm()).exponential()
+        return try exponent.multiplied(by: logarithm()).exponential()
     }
     public func squareRoot() -> ComplexNumber {
         NativeComplexElementary.unchecked(AXIOM_COMPLEX_ELEMENTARY_SQRT, to: self)

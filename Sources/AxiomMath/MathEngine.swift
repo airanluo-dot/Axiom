@@ -541,18 +541,14 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         result = ComplexNumber(real: left.real - right.real,
             imaginary: !leftIsComplex ? -right.imaginary : (!rightIsComplex ? left.imaginary : left.imaginary - right.imaginary))
     case "*":
-        if !rightIsComplex { result = ComplexNumber(real: left.real * right.real, imaginary: left.imaginary * right.real) }
-        else if !leftIsComplex { result = ComplexNumber(real: left.real * right.real, imaginary: left.real * right.imaginary) }
-        else { result = left * right }
+        if !rightIsComplex { result = try NativeComplexArithmetic.scale(left, by: right.real) }
+        else if !leftIsComplex { result = try NativeComplexArithmetic.scale(right, by: left.real) }
+        else { result = try left.multiplied(by: right) }
     case "/":
         if !rightIsComplex {
-            guard right.real != 0 else { throw MathError.divisionByZero }
-            result = ComplexNumber(real: left.real / right.real, imaginary: left.imaginary / right.real)
-        } else if !leftIsComplex && right.imaginary == 0 {
-            guard right.real != 0 else { throw MathError.divisionByZero }
-            result = ComplexNumber(real: left.real / right.real, imaginary: -right.imaginary * left.real)
-        } else if !leftIsComplex && right.real == 0 {
-            result = ComplexNumber(real: right.real * left.real, imaginary: -left.real / right.imaginary)
+            result = try NativeComplexArithmetic.scale(left, by: right.real, divide: true)
+        } else if !leftIsComplex {
+            result = try NativeComplexArithmetic.scalarDivided(left.real, by: right)
         } else { result = try left.divided(by: right) }
     case "^": result = try left.power(right)
     default: throw MathError.unsupported("Unknown operation: \(operation)")
