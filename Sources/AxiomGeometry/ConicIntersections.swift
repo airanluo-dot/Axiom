@@ -17,6 +17,12 @@ public extension GeometryOperations {
         try first.validate(); try second.validate()
         guard tolerance > 0, tolerance < 1, tolerance.isFinite else { throw GeometryError.invalid("Intersection tolerance must lie strictly between zero and one.") }
         let a = try ConicPolynomial(first.coefficients), b = try ConicPolynomial(second.coefficients)
+        if let points = try ElementaryIntersections.evaluate(.conic(first), .conic(second)) {
+            let residual = points.map { max(a.residual($0),b.residual($0)) }.max() ?? 0
+            return ConicIntersectionResult(points: points, maximumNormalizedResidual: residual, tolerance: tolerance,
+                method: "Exact rational quadratic reduction and incidence; certified MPFR coordinate projection",
+                notes: ["The shared exact reduction determines cardinality and path membership before coordinate projection; tolerance does not merge its distinct points."])
+        }
         if let finite = try a.exact.finiteLocus() { return try exactFiniteConicResult(finite, first: a, second: b, tolerance: tolerance) }
         if let finite = try b.exact.finiteLocus() { return try exactFiniteConicResult(finite, first: a, second: b, tolerance: tolerance) }
         if a.isProportional(to: b) { throw GeometryError.nonUniqueIntersection }
