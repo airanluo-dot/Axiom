@@ -38,3 +38,16 @@ Focused Linux 工作流使用现有固定 Swift 6.2.0 镜像、依赖锁和检�
 原始 XCTest XML、完整协议回执、源码指纹、实际版本及二进制 SHA256、构建/测试日志均保留于 `artifacts/student-interval/`。收集器不覆盖失败状态，也不将基线失败改为通过。当前候选尚未执行，后续基线与修复结果须分别记载其真实源码和 run。
 
 本地执行环境不可用；没有运行本地 Swift、没有启动 Mac。本模块原生编译/行为以及全库组合需由主线程后续统一验证。
+
+## 首轮实际基线：d4baacc8
+
+- 源码：`d4baacc8fba0b5a3472587fc30f03f7fbb179ccc`，FP `858ec1a40cad5a642b4bdf6b870b8bb55f33ef41b07e7f8b0c621d4a1b1030fa`。实际 helpers 为 Build 72；没有把它叫作主线程后续 Build 75。
+- [实际 Linux run52998109065](https://github.com/airanluo-dot/Axiom/actions/runs/52998109065)，job `164097179450`，结论 failure。依赖检查、两个 debug helpers 构建及独立参考自校验通过。
+- 原 XML 21 个唯一方法，17 通过、4 失败，0 error/skip；7 个新增方法中 4 个失败，原 14 个方法全部通过。
+- 两协议均 exit 0、stderr 空，完整执行 78 请求。原检查器各 19/78 通过：58 个数值不符，另 1 个错误码夹具不符。后者是逆序表达式原本已有 `domain_error` 保护，不能记为产品缺陷；仅更正此预期，保留原响应和原夹具历史。
+- `tdist(1).cdf(0,2^-80)` 实际返回 0；`tdist(2).cdf(0,2^-80)` 实际返回 `5.551115123125783e-17`。独立 nearest binary64 应分别为 `0x1.45f306dc9c883p-82` 与 `0x1.6a09e667f3bcdp-82`。跨零的两份最小 subnormal 半区间也不能在相加前分别舍入为 0。
+- 原 inference 104/104、normal interval 35/35，每个接口都通过。
+
+原件在 `Docs/Evidence/StudentInterval-Before/`：完整分阶段协议/源码/二进制收据、原 XML、构建和测试日志在原 `Evidence.zip` 内，原 decoded job log 以 `Job.log.gz` 保存。逐帧和全部 16 个 ZIP member 的 bytes/SHA256 已独立核验。外层 upload-artifact ZIP 只保存官方 metadata，未下载，不能将内部 collector ZIP 的校验称为外层包校验。
+
+这些是修复前的实际失败，不是修复结果。下一步保持数学期望/普通远尾/空与无穷端点语义，增加既有 FLINT/Arb 的完整区间有界计算，在最终概率上一次投影。

@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "phase": "before",
+  "nativeExecuted": false,
+  "issues": [
+    "Original XCTest assertions failed, errored or were skipped",
+    "CLI original interval assertions failed",
+    "MCP original interval assertions failed",
+    "Student interval reference did not pass",
+    "TESTS step did not succeed: failure",
+    "REFERENCE step did not succeed: failure"
+  ],
+  "references": {
+    "StudentInterval": {
+      "sha256": "a4d360665e1446e47143c66aeadb5268f3e8be6949e8996224c854e1b8e123df",
+      "cases": 78,
+      "protocols": {
+        "CLI": {
+          "status": "complete",
+          "executedCases": 78,
+          "checkedCases": 78,
+          "passedCases": 19,
+          "issues": []
+        },
+        "MCP": {
+          "status": "complete",
+          "executedCases": 78,
+          "checkedCases": 78,
+          "passedCases": 19,
+          "issues": []
+        }
+      },
+      "passed": false,
+      "verificationIssues": []
+    },
+    "Inference": {
+      "sha256": "b32855eafb97c79a154ccb782b8a81c8f3a92ba784d2c391a071d0fd8a219ee0",
+      "cases": 104,
+      "cliPassed": 104,
+      "mcpPassed": 104,
+      "passed": true,
+      "verificationIssues": []
+    },
+    "NormalInterval": {
+      "sha256": "424ebfebaf59b2ab1b801fc80cbb67729f61ce26de925ab61a821729aa0259a5",
+      "cases": 35,
+      "cliPassed": 35,
+      "mcpPassed": 35,
+      "passed": true,
+      "verificationIssues": []
+    }
+  },
+  "scope": "Fixed Student-t interval and retained tail/inference checks on Linux. No native, physical or complete-release acceptance.",
+  "sourceCommit": "d4baacc8fba0b5a3472587fc30f03f7fbb179ccc",
+  "sourceFingerprint": "858ec1a40cad5a642b4bdf6b870b8bb55f33ef41b07e7f8b0c621d4a1b1030fa",
+  "worktreeChanges": [],
+  "sourceIdentity": {
+    "sourceCommit": "d4baacc8fba0b5a3472587fc30f03f7fbb179ccc",
+    "baseSource": "2806df84f4e310ca1812f36e0b350550067ad2f0",
+    "sourceFingerprint": "858ec1a40cad5a642b4bdf6b870b8bb55f33ef41b07e7f8b0c621d4a1b1030fa",
+    "phase": "before",
+    "productDifferencesFromBase": [],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "nativeExecuted": false
+  },
+  "stepOutcomes": {
+    "IDENTITY": "success",
+    "DEPENDENCIES": "success",
+    "HELPERS": "success",
+    "TESTS": "failure",
+    "REFERENCE": "failure",
+    "INFERENCE": "success",
+    "NORMAL": "success"
+  },
+  "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "binarySHA256": {
+    "axiom": "3ee09bd715a5de96b390b8ac7fe40b63dd77cede9dccd6a15d0d201e72e2d6fb",
+    "axiom-mcp": "3caf4570a0b56aa10f70c65739756db50b3ac6a666bc0a2e7503ab69f41665f7"
+  },
+  "xctest": {
+    "path": "Tests.xml",
+    "sha256": "0d2632bb00de4f7c27bf1f09758603dddd067234d0de3a10c971210fab37ed5a",
+    "executed": 21,
+    "unique": 21,
+    "passed": 17,
+    "failures": [
+      {
+        "class": "StudentIntervalProbabilityTests",
+        "method": "testAdjacentNoncentralEndpointsUseTheirWholeInterval",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.StudentIntervalProbabilityTests\" name=\"testAdjacentNoncentralEndpointsUseTheirWholeInterval\" time=\"0.029060141\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "StudentIntervalProbabilityTests",
+        "method": "testCentralIntervalsPreservePositiveMassAcrossIntegerDegrees",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.StudentIntervalProbabilityTests\" name=\"testCentralIntervalsPreservePositiveMassAcrossIntegerDegrees\" time=\"0.02990651\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "StudentIntervalProbabilityTests",
+        "method": "testMirroredAndCrossCenterIntervalsKeepTheSameMass",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.StudentIntervalProbabilityTests\" name=\"testMirroredAndCrossCenterIntervalsKeepTheSameMass\" time=\"0.027256925\">\n<failure message=\"failure\" />\n</testcase>\n"
+      },
+      {
+        "class": "StudentIntervalProbabilityTests",
+        "method": "testTwoTinyHalvesAreCombinedBeforeUnderflowRounding",
+        "elements": {
+          "failure": 1,
+          "error": 0,
+          "skipped": 0
+        },
+        "xml": "<testcase classname=\"AxiomNumericsTests.StudentIntervalProbabilityTests\" name=\"testTwoTinyHalvesAreCombinedBeforeUnderflowRounding\" time=\"0.019860699\">\n<failure message=\"failure\" />\n</testcase>\n"
+      }
+    ],
+    "identities": [
+      [
+        "DistributionTailTests",
+        "testCDFAndStrictSurvivalPartitionProbabilityAtFiniteAndInfiniteBounds"
+      ],
+      [
+        "NativeInferenceTailTests",
+        "testProjectionUsesTheRequestedSideAndRejectsWrongDegrees"
+      ],
+      [
+        "NativeInferenceCancellationTests",
+        "testCancellationPropagatesBeforeEnteringTheNativeKernel"
+      ],
+      [
+        "DistributionTailTests",
+        "testBetaComplementsUseUpperTailRatherThanRoundedCDF"
+      ],
+      [
+        "DistributionTailTests",
+        "testNarrowNormalIntervalUsesDensityInsteadOfCancellingCentralCDFs"
+      ],
+      [
+        "DistributionTailTests",
+        "testGammaAndChiSquareDirectUpperTailsAndTinyShape"
+      ],
+      [
+        "DistributionTailTests",
+        "testLargeDegreeBetaRatioAndStudentNormalLimit"
+      ],
+      [
+        "DistributionTailTests",
+        "testGeometricExponentialDiscreteAndFTailsRetainSmallMass"
+      ],
+      [
+        "DistributionTailTests",
+        "testNormalRightTailAndEightToNineIntervalRemainNonzero"
+      ],
+      [
+        "DistributionTailTests",
+        "testStudentDirectComplementFixesThePublishedPooledTRegression"
+      ],
+      [
+        "DistributionTailTests",
+        "testPoissonAndBinomialIntervalsKeepBothIntegerEndpoints"
+      ],
+      [
+        "NormalIntervalAccuracyTests",
+        "testEndpointsAreHandledBeforeTheFiniteNativeOperation"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testAdjacentNoncentralEndpointsUseTheirWholeInterval"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testCentralIntervalsPreservePositiveMassAcrossIntegerDegrees"
+      ],
+      [
+        "NormalIntervalAccuracyTests",
+        "testEqualAndUnequalRoundedTailsDoNotDecideIntervalMass"
+      ],
+      [
+        "NormalIntervalAccuracyTests",
+        "testShortIntervalsKeepTheirOriginalWidthAndFinalRounding"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testEqualReversedAndInvalidParameterSemanticsRemainExplicit"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testMirroredAndCrossCenterIntervalsKeepTheSameMass"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testOriginalInfiniteEndpointAndFullRangeSemanticsRemain"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testLocationScaleIsAppliedBeforeTheFinalProbabilityProjection"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testTwoTinyHalvesAreCombinedBeforeUnderflowRounding"
+      ]
+    ]
+  },
+  "passed": false
+}
