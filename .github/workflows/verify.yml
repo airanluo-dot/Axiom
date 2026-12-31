@@ -64,6 +64,7 @@ jobs:
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
             artifacts/polynomial-factor/ReferenceResults.json
+            artifacts/native-polynomial-solve/ReferenceResults.json
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/protocol/InterfaceResults.json
@@ -247,6 +248,7 @@ jobs:
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
             artifacts/polynomial-factor/ReferenceResults.json
+            artifacts/native-polynomial-solve/ReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn

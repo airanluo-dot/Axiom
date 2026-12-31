@@ -1,6 +1,72 @@
 # Axiom development continuation
 
-## Current checkpoint — Build58 shared verification, native SDK repair pending
+## Current checkpoint — Build59 solver verification; native evidence pending
+
+- Target remains **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`, **unreleased**.
+  All 358 original IDs and requirements remain pending final acceptance.
+- Base main: **Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`**, verified
+  tree `dfb9f9be9336c21458f15aab69330721f541aeae`. Build59 is isolated on
+  `codex/build59-20261231`; previous local history and old worktrees are retained.
+- This pre-push local checkpoint passed **945 XCTest + 58 Swift Testing**,
+  **21 independent executable reference suites**, and native dependency/ABI,
+  SwiftMath, repository and 16 coverage-gate checks. Source fingerprint before
+  and after validation: `0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96`. See `Evidence/Build59-ReferenceResults.json`
+  and its raw `Build59-Validation.zip`. No Mac result is inferred from Linux.
+- `NumericalCalculus.swift` now reuses verified native rational factors after
+  the existing rational-root and square-free steps. Every factor retains exact
+  interval membership and the original equation/domain checks. Linear and
+  quadratic factors can establish completeness; unresolved higher factors and
+  failed candidate validation still block that claim.
+- Original omitted root `-2/1000001` and incomplete quadratic-factor quartic
+  outputs are preserved. The new actual CLI/MCP fixed suite passes **17/17 per
+  protocol**, versus **1/17** on the old Build58 executables; **35 targeted
+  XCTest methods** also pass. The learning trace retains sibling branches and
+  states the actual verified factor identity without inventing internal steps.
+- Build58 [full CI52898681523](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523)
+  and [focused52898681552](https://github.com/airanluo-dot/Axiom/actions/runs/52898681552)
+  were launched for that exact main SHA. The captured snapshot still has the
+  portable dependency build in progress and native jobs queued. Do not replace
+  this with an assumed success or reuse their future results as Build59 evidence.
+- Build57 native attempt 1 never acquired a hosted runner. Focused attempt 2
+  did run on ARM64/macOS27.0.1/Xcode27.1 but failed test-host compilation before
+  Swift/recognition execution. Build58 explicitly added the SDK sysroot; the
+  new actual Mac test-host, PencilKit, raster/PNG/model and packaged helper
+  results remain separate pending questions. Original failures and artifacts
+  remain indexed in the archived Build58 section below.
+
+### Next concrete work and save procedure
+
+1. Save this independently validated solver branch with verified remote SHA/tree.
+   Keep the running Build58 Mac jobs alive; do not repeatedly cancel them by
+   publishing another main checkpoint just to refresh documentation.
+2. Read Build58 actual native logs and receipts. Preserve each independent
+   failure, SDK/host identity, test counts, original strokes, candidate sources,
+   model output and moved helper result. An empty text candidate and a process
+   trap are different observations; do not force the expected fraction into input.
+3. After native results and any necessary source fixes are integrated, safely
+   advance main only if its head is still the expected parent. Run full native
+   verification of that new exact source including the new solver reference.
+4. Continue actual conic intersection and normal-distribution tail/quantile gaps
+   in separate worktrees; these investigations are not implemented or verified
+   by this frozen solver checkpoint. Keep broader graphics, UI, documents,
+   accessibility, offline/physical use and all remaining original requirements.
+5. Required commands are `python3 script/build_native_math.py --check`,
+   `python3 script/verify_swiftmath.py`, `swift test --parallel`,
+   `python3 script/test_native_math.py`,
+   `python3 script/test_polynomial_factor_candidate.py --installed`,
+   `python3 script/run_reference_checks.py`, and repository/coverage checks.
+   Mac runs use `script/native_swift_test.py` and the actual build/distribution,
+   moved bundle and formula checks in `Docs/FormulaImageRecognition.md`.
+6. `script/release_gate.py` still blocks release because original acceptance is
+   incomplete. No release tag, empty release or accepted installer is produced.
+
+## Previous source-specific checkpoints
+
+These older pre-push statements and logs retain their original time and source.
+The current checkpoint above supersedes their then-pending execution plans.
+
+
+## Archived Build58 pre-push checkpoint
 
 - Single target: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
   All358 original requirements remain pending final acceptance; no scope or

@@ -2875,6 +2875,12 @@
           "result": "Docs/Evidence/Build46-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
           "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        },
+        {
+          "build": 59,
+          "sourceFingerprint": "0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96",
+          "referenceResults": "Docs/Evidence/Build59-ReferenceResults.json",
+          "scope": "Verified native rational factors reused by original-domain and exact interval solver paths. 35 targeted XCTest and CLI/MCP 17/17 pass against old Build58 1/17. Unresolved cubic and unverified near-pole candidates remain incomplete; complete general real-root isolation and native/physical acceptance remain pending."
         }
       ]
     },
@@ -3003,6 +3009,12 @@
           "testSource": "Tests/AxiomMathTests/RationalFactorSolverTests.swift",
           "result": "Docs/Evidence/Solver-Build45-ReferenceResults.json",
           "scope": "654 XCTest +49 Swift Testing and 8 actual CLI/MCP solver cases passed; exact rational/quadratic interval and original-domain regressions covered. Bounded factor reuse does not establish complete higher-degree solving or full product acceptance."
+        },
+        {
+          "build": 59,
+          "sourceFingerprint": "0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96",
+          "referenceResults": "Docs/Evidence/Build59-ReferenceResults.json",
+          "scope": "Verified native rational factors reused by original-domain and exact interval solver paths. 35 targeted XCTest and CLI/MCP 17/17 pass against old Build58 1/17. Unresolved cubic and unverified near-pole candidates remain incomplete; complete general real-root isolation and native/physical acceptance remain pending."
         }
       ]
     },
@@ -3012,9 +3024,16 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 59,
+          "sourceFingerprint": "0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96",
+          "referenceResults": "Docs/Evidence/Build59-ReferenceResults.json",
+          "scope": "Verified native rational factors reused by original-domain and exact interval solver paths. 35 targeted XCTest and CLI/MCP 17/17 pass against old Build58 1/17. Unresolved cubic and unverified near-pole candidates remain incomplete; complete general real-root isolation and native/physical acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "CAS-008",
@@ -5764,20 +5783,20 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 58,
-    "branch": "codex/build58-20261231",
-    "restoredCommit": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
+    "build": 59,
+    "branch": "codex/build59-20261231",
+    "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build58 same-source Linux verification passed937 XCTest +58 Swift Testing and20 independent executable suites. Installed FLINT ABI18+12+54 checks and native dependency/metadata checks passed. Original358 final requirements remain pending.",
+    "validation": "Build59 same-source Linux verification passed 945 XCTest, 58 Swift Testing and 21 independent executable suites; targeted solver tests 35/35 and actual CLI/MCP each 17/17. All 358 final acceptance rows remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
-    "implementationParent": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
-    "previousReferenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52895040763",
+    "previousImplementationCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+    "implementationParent": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+    "previousReferenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
     "previousCIResults": "Docs/Evidence/Build57-PortableCIResults.json",
-    "ciStatus": "Pre-push Build58 record. Build57 portable completed success; Build57 initial Mac jobs could not acquire hosted runners. Its focused retry reached the Mac but failed native test-host compilation because CoreFoundation headers were outside the selected search path. Build58 explicitly selects the SDK sysroot; new native verification is pending.",
-    "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
-    "referenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
+    "ciStatus": "Pre-push Build59 branch evidence. Main Build58 CI is still running/queued in the recorded snapshot. Build59 has no native or physical result; do not substitute Build58 results for this source.",
+    "sourceFingerprint": "0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96",
+    "referenceResults": "Docs/Evidence/Build59-ReferenceResults.json",
     "previousNativeCIResults": "Docs/Evidence/Build57-FocusedAttempt2Results.json"
   }
 }

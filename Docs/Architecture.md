@@ -33,7 +33,13 @@ Ordinary numerical algorithms use binary64 and return convergence/residual
 information appropriate to the operation. Exact rationals preserve integer
 arithmetic through immutable GMP values behind a C ABI. MPFR supplies the real
 elementary functions used by the existing decimal evaluator; SymEngine supplies
-exact rational polynomial powers. These libraries are actually linked and their
+exact rational polynomial powers, and FLINT supplies ordinary rational-polynomial
+factorization through a typed C ABI. The factor bridge multiplies the complete
+content and factors back exactly before accepting a result. Equation solving
+reuses these factors with the original exact interval and domain checks and
+existing linear/quadratic methods; unresolved higher-degree factors still make
+the whole answer incomplete. Learning output records the verified factor identity
+without inventing the backend's internal derivation. These libraries are actually linked and their
 running versions are available in `capabilities.nativeMath`. They do not replace
 the parser, lexical function scopes, domain restrictions or extraneous-root checks.
 High precision resolves original source definitions using outward-rounded real
@@ -62,7 +68,7 @@ quantile paths remain separate; see `DistributionMomentsAndInverseHyperbolic.md`
 
 Native sources, versions, hashes and license choices are locked in
 `ThirdParty/native-math.lock.json`; build and installed-library receipts record
-actual toolchains, ABI checks and relocations. GMP/MPFR shared libraries and
+actual toolchains, ABI checks and relocations. GMP/MPFR/FLINT shared libraries and
 their corresponding sources accompany the app. Python is a development/reference
 tool only. App/CLI/MCP calculations do not launch it or any other process.
 

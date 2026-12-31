@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0 Beta 1 development — Build 59 (unreleased)
+
+- Reuse verified FLINT rational factors in equation solving while preserving
+  original-domain, exact interval, multiplicity and candidate validation rules.
+- Retain all sibling branches in learning derivations; expose the actual factor
+  identity without inventing backend-internal steps. Higher-degree unresolved
+  branches remain incomplete.
+- Preserve the original missing/incomplete Build58 outputs. Actual shared
+  validation passes 35 targeted tests, CLI/MCP each 17/17 new references, and the
+  complete 945 XCTest + 58 Swift Testing / 21-suite run. Native and physical
+  acceptance remain pending, and all original 358 requirements are retained.
+
 ## Internal Build 58 — same unreleased Beta 1 target
 
 - Integrated fixed FLINT 3.6.0 ordinary rational-polynomial factorization through

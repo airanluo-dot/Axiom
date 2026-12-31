@@ -128,3 +128,22 @@ CLI/MCP executables. Keep all failing cases and do not reuse the Linux baseline
 as Mac evidence. A high-degree irreducible factor still has only the existing
 numerical candidate path; this increment does not add certified general real
 root isolation or complete higher-degree algebraic solutions.
+
+## Coordinated Build 59 validation
+
+The root integration passed **35 targeted XCTest methods** and the actual
+Build 59 CLI/MCP each passed **17/17** fixed cases, with no verifier issues.
+The complete same-source run then passed **945 XCTest + 58 Swift Testing** and
+**21 independent executable reference suites**. The fixed expected cases and
+original negative-baseline replies were not weakened or replaced.
+
+The source fingerprint was `0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96` before and after the complete run.
+`Evidence/Build59-ReferenceResults.json` indexes its full commands, raw output,
+binary/resource hashes and `Build59-Validation.zip`. Native dependency integrity,
+the existing independent C arithmetic/factor checks, repository metadata and
+all 16 coverage-gate checks also passed. This reused the already verified locked
+library installation; it does not claim a new upstream library build.
+
+Build 59 is isolated from the still-running Build 58 main CI. Its Darwin and
+physical results remain pending. The previous isolated-branch observations above
+remain historical evidence; they are not substituted for these new runs.
