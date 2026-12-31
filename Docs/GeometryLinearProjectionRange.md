@@ -1,5 +1,12 @@
 # Linear geometry projection range
 
+Current frozen product source: `b5c2bdc2a3fac19e43369ba02bb654921e04076f`.
+The latest focused Linux run passed 154 XCTest methods and actual CLI/MCP
+20/20 range, 17/17 residual, 22/22 linear and 152/152 planar references.
+The final section records that exact run. macOS UI and complete requirement
+acceptance remain separate pending gates; the historical failures below are
+retained with their original source identities.
+
 This focused work resumes `1d6740d5e54e9373abd79550e0d99942327dfb6c`. Its existing
 PlanarLength constraint implementation, local endpoint scales, power-of-two
 normal-equation scaling and fused trial-coordinate range checks are preserved.
@@ -271,3 +278,62 @@ extrapolation semantics are unchanged. Native GeometrySegment now delegates
 completely to that shared path and has no separate endpoint/axis fixup.
 The original failing signed-zero tests and four requests remain unchanged.
 The integrated source requires its own focused and macOS validation.
+
+## Final focused verification
+
+[Run 52938364155](https://github.com/airanluo-dot/Axiom/actions/runs/52938364155),
+[job 163898077155](https://github.com/airanluo-dot/Axiom/actions/runs/52938364155/job/163898077155),
+tested `b5c2bdc2a3fac19e43369ba02bb654921e04076f` on Linux x86_64 / Swift 6.2.4.
+All 154 selected XCTest methods passed. Actual CLI and MCP each passed
+20/20 measurement-range, 17/17 norm-difference residual, 22/22 linear and
+152/152 planar checks. All four independent exact-numerator controls passed.
+No verification issues or test failures were reported.
+
+All four actual derived-glider argument checks returned the expected -pi.
+Shared interpolation, native delegation, derived workspace save/reopen,
+equal/opposite zero signs, exact-source zero and approximate parameter
+metadata passed their dedicated tests. The restored typed resource_limit
+diagnostic and all upstream line/tolerance regressions were retained.
+
+The required native-math check, SwiftMath verification and real helper builds
+passed. The native dependency cache was explicitly restored in the job log.
+No Apple Silicon, macOS UI, signing or release test was executed by this job.
+
+- Product Sources tree: `dad5c26054ce13c707f31cfe2e28f8f1d143deb4`.
+- Source fingerprint: `15ac4a0493f38e94e3877874f633756d685071275b0fa39a306fe48f064afc11`.
+- Raw job, XML, source identity, four complete interface receipts and source
+  blob identities: `Docs/Evidence/GeometryLinear-Passed/`.
+- Artifact 18319156675 digest:
+  `sha256:773f44167c358cdec539dd2ab341e81cbf0e938ff0fbeb365fe538df1d70108b`.
+  Permanent repository evidence does not depend on that artifact's expiry.
+
+The scoped audit recomputes each mapping from this run's actual case records:
+
+| Original requirement | Passing planar cases | Additional focused cases | Acceptance |
+| --- | ---: | ---: | --- |
+| GEO-018 length | 22 | 0 | pending |
+| GEO-019 distance | 6 | 0 | pending |
+| GEO-020 area | 12 | 0 | pending |
+| GEO-021 perimeter | 14 | 0 | pending |
+| GEO-025 polygon segments | 5 | 0 | pending |
+| GEO-036 constraints | 17 | 17 residual + 3 line residual | pending |
+
+See `ScopeAudit.json` for every case ID. Segment/glider and stored-line
+construction cases retain their own GEO-004/016 and GEO-002 mappings; they
+are not counted as additional GEO-025 polygon-edge evidence. None of these
+counts establishes complete coverage or replaces native acceptance.
+
+The aggregate registry runs the following fixed suites on both full Linux
+and Mac validation:
+
+```sh
+python3 script/test_geometry_measurement_reference.py              # 20 cases
+python3 script/test_geometry_constraint_residual_reference.py      # 17 cases + 4 reference controls
+python3 script/test_geometry_linear_projection_reference.py       # 22 cases
+python3 script/test_planar_geometry_reference.py                   # 152 cases
+```
+
+Only evidence and scoped documentation are appended after this successful
+product commit. That documentation update is not described as a newly tested
+product revision. The main thread owns the frozen Build 66 integrated native
+run and the complete 358-requirement acceptance gate.
