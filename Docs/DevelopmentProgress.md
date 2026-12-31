@@ -1,5 +1,29 @@
 # Axiom development continuation
 
+## Build 70 两套 Linux 验证记录
+
+[bd79740](https://github.com/airanluo-dot/Axiom/commit/bd797400dd33ce756c5b2dca201dcac3add3d883) 与
+[PR 1 临时合并提交](https://github.com/airanluo-dot/Axiom/commit/cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8)
+文件树相同，均为 `9f1c30e8b1bee2708ee37fdc9527b1984e77ca4e`，指纹为 `d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656`。
+
+- [本地干净验证](Evidence/Cloud-clean70-Results.json)共 46 条命令，1,525 项 XCTest、
+  75 项 Swift Testing、73 套参考验证通过，无跳过。已核对[原始记录](Evidence/Cloud-clean70-Validation.zip)
+  中所有脚本的结果及日志摘要。本机为 Linux x86_64，Swift 6.2。
+- [本地优化版](Evidence/Cloud-Optimized70.json)在单独的新构建目录生成两个 Release 助手，
+  18 份[原始结果](Evidence/Cloud-Optimized70.zip)含两种学生文档交叉读回和额外复矩阵抽测。
+- [GitHub Linux](https://github.com/airanluo-dot/Axiom/actions/runs/52980778444/job/164039132217)
+  同样通过 1,525 + 75 项测试和 73 套脚本。通过[原始归档](Evidence/Cloud-Portable-cde98ec.zip)
+  复核每份 XML 身份和 73 个日志摘要，确认另外构建的 Release 助手二进制与 Debug 不同。
+  两接口的 95 个精度、16 个线性代数、32 个条件列表和 19 个变长集合样例均通过。
+- [首次版本历史检查](Evidence/Cloud-Preflight70.json)当时没有既有公开发布或同名标签。
+  这次检查未核验安装包。[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52980778444/job/164039131648)
+  及之后的正式预发行分别记录。
+
+原始 Build 70 的取样范围为合入 0f91bca 前的代码。随后[直接几何 API 的负零补正](Evidence/Cloud-SignedGeometry70.json)
+在同仓库独立工作区验证并合入当前开发分支。原生依赖在独立目录首次检查时，
+由于安装前缀不同触发了 GMP 配置。已在安装前停止，主目录 333 个已安装文件与校验回执一致，
+独立目录使用了单独的已验证头文件和链接库副本。此前的界面、签名和原生测试仍绑定原源码。
+
 ## SignedGeometry70 on `codex/cloud-affine-sign-20261231`, build 70
 
 Parent `bd797400dd33ce756c5b2dca201dcac3add3d883`. The source fingerprint is

@@ -560,6 +560,13 @@
           "sourceFingerprint": "fb1ebf20047eadae362564d977ba35a89fc79abd2f02d8205c4062809fdfb69e",
           "record": "Docs/Evidence/Cloud-OptimizedComponents69.json",
           "scope": "Direct traversal for dynamic reductions keeps empty sum/product behavior and rejects nested changing shapes. Both optimized and debug helpers were exercised."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+          "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+          "record": "Docs/Evidence/Cloud-Optimized70.json",
+          "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
         }
       ]
     },
@@ -4197,6 +4204,13 @@
           "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
           "record": "Docs/Evidence/Cloud-SignedGeometry70.json",
           "scope": "Zero signs are preserved through a direct similarity with all-zero products, without allowing tiny nonzero radii to become zero."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+          "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+          "record": "Docs/Evidence/Cloud-Optimized70.json",
+          "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
         }
       ]
     },
@@ -4464,6 +4478,13 @@
           "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
           "record": "Docs/Evidence/Cloud-AffineFinal69.json",
           "scope": "24 arc cases and 14 returned document checks retained with exact image translation and approximate provenance."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+          "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+          "record": "Docs/Evidence/Cloud-Optimized70.json",
+          "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
         }
       ]
     },
@@ -4985,6 +5006,13 @@
           "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
           "record": "Docs/Evidence/Cloud-SignedGeometry70.json",
           "scope": "The original 12 affine requests and two conic bridge cases pass. Verified huge finite and subnormal coordinates, signed zero, genuine range errors and both document paths."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+          "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+          "record": "Docs/Evidence/Cloud-Optimized70.json",
+          "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
         }
       ]
     },
@@ -5872,6 +5900,13 @@
           "sourceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
           "record": "Docs/Evidence/Cloud-MatrixSampling69/Results.json",
           "scope": "108 CLI and MCP requests each. Exact permutation sums and rank-one formulas for orders 2 to 85. Singular controls and 27,868 numeric components per helper."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+          "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+          "record": "Docs/Evidence/Cloud-Optimized70.json",
+          "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
         }
       ]
     },
@@ -5938,6 +5973,13 @@
           "sourceFingerprint": "446c349507db215185f6439f5a851e41fbf2de33b8e6c0fd544d417e77fcff07",
           "record": "Docs/Evidence/Cloud-UnifiedInverseControls69.json",
           "scope": "Verified reciprocal negative zero on a permuted input. Retained uninstalled and installed API checks for dense order 85 and wide rational inputs. All seven additional requests return the independently expected result."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+          "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+          "record": "Docs/Evidence/Cloud-Optimized70.json",
+          "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
         }
       ]
     },
@@ -10655,7 +10697,7 @@
     "implementationParent": "bd797400dd33ce756c5b2dca201dcac3add3d883",
     "continuation": "Docs/DevelopmentProgress.md",
     "validation": "Both added conic range cases pass on bd79740. The supplementary direct API XCTest lost a negative center zero in the exact-rational conversion. Reproduced the failure against the compiled original geometry objects. Preserved signed-zero addition only for true zero products and a zero translation. The exact projection still governs nonzero terms, underflow and cancellation. A zero radius also retains its sign. All 166 original and additional selected XCTest methods passed, including the three added regressions from 102125e and three extra zero and cancellation controls. Both CLI and MCP pass all 14 centered cases.",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
+    "ciStatus": "Build 70 on bd79740 passed hosted Linux on the matching cde98ec tree. The Mac job 164039131648 runs separately. This evidence predates the signed-zero patch in 0f91bca.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10803,7 +10845,15 @@
       }
     },
     "previousNativeCIResults": "Docs/Evidence/Cloud-Native-a69bcfd.json",
-    "cleanPortableVerification": "Docs/Evidence/Cloud-clean67-Results.json",
+    "cleanPortableVerification": {
+      "commit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+      "fingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+      "records": [
+        "Docs/Evidence/Cloud-clean70-Results.json",
+        "Docs/Evidence/Cloud-Optimized70.json",
+        "Docs/Evidence/Cloud-Portable-cde98ec.json"
+      ]
+    },
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/1",
@@ -10854,6 +10904,8 @@
       "integratedVerification": "not-run"
     },
     "priorPortableVerification": "Docs/Evidence/Cloud-clean69-Results.json",
-    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52976879480"
+    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52976879480",
+    "verificationRecord": "Docs/Evidence/Cloud-clean70-Results.json",
+    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52980778444"
   }
 }
