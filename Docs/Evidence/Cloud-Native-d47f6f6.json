@@ -1,0 +1,2124 @@
+{
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+  "status": "failure",
+  "job": 163905473966,
+  "actualCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+  "prHead": "2348378d5bdaed515b33d1fdec5d2e32c2c08617",
+  "tree": "ede5278127c07ac481cf4f500762f1f8865b091d",
+  "sourceFingerprint": "520176416ab826161e9737fa0fb86bb7f324efde5bfc489ef4d5ffb1cf6a057d",
+  "archivesVerified": [
+    {
+      "id": 18321338247,
+      "name": "Axiom-native-evidence-d47f6f677b335a8c57b00918d9ad853a11a9e798",
+      "size_in_bytes": 15661128,
+      "digest": "sha256:d78366112b73e3005514c0aeae8092c11eb7267a06a34ed0b77dea0e449a5798"
+    },
+    {
+      "id": 18320359488,
+      "name": "Axiom-native-format-d47f6f677b335a8c57b00918d9ad853a11a9e798",
+      "size_in_bytes": 7474540,
+      "digest": "sha256:79a2461adaff213c20b813a3554af66ea8008d76fc2628f178ae479500f33093"
+    },
+    {
+      "id": 18319922736,
+      "name": "Axiom-core-evidence-d47f6f677b335a8c57b00918d9ad853a11a9e798",
+      "size_in_bytes": 3063824,
+      "digest": "sha256:a7e9a2868d59f07a8cb0f9768ccec241e64a340c9580ee53c3244b8a9f28a3a1"
+    }
+  ],
+  "nativeEnvironment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "nativeTests": {
+    "XCTest": 1322,
+    "SwiftTesting": 131,
+    "skips": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "nativeReferenceSuites": 54,
+  "complex": {
+    "Elementary": {
+      "CLI": 140,
+      "MCP": 140,
+      "nativeCases": 140
+    },
+    "Hyperbolic": {
+      "CLI": 94,
+      "MCP": 94,
+      "nativeCases": 98
+    },
+    "Arithmetic": {
+      "CLI": 36,
+      "MCP": 36,
+      "nativeCases": null
+    }
+  },
+  "polynomialSolverPerHelper": 17,
+  "polynomialSolverExamples": {
+    "original-large-linear-missing": {
+      "expected": [
+        "-2/1000001"
+      ],
+      "received": [
+        "-2/1000001"
+      ]
+    },
+    "original-quartic-incomplete": {
+      "expected": [
+        "-sqrt(3)",
+        "-sqrt(2)",
+        "sqrt(2)",
+        "sqrt(3)"
+      ],
+      "received": [
+        "(-(0) - builtin(sqrt,12))/(2*(1))",
+        "(-(0) - builtin(sqrt,8))/(2*(1))",
+        "(-(0) + builtin(sqrt,8))/(2*(1))",
+        "(-(0) + builtin(sqrt,12))/(2*(1))"
+      ]
+    }
+  },
+  "recognition": {
+    "native-offline/recognition/Results": {
+      "imageSampleIDs": [
+        "printed-text",
+        "printed-two-dimensional",
+        "swiftmath-cases",
+        "swiftmath-fraction",
+        "swiftmath-indexed-root",
+        "swiftmath-matrix"
+      ],
+      "countsAcrossTwoAdapters": {
+        "recognitionChecks": 12,
+        "mathematicalChecks": 20,
+        "incompleteChecks": 2,
+        "drawingRecognitionChecks": 2,
+        "drawingMathematicalChecks": 4,
+        "sharedStrokeRecognitionChecks": 2,
+        "sharedStrokeMathematicalChecks": 4,
+        "sharedStrokeCorrectionChecks": 2
+      },
+      "handwriting": [
+        {
+          "adapter": "CLI",
+          "candidateSource": "coreml-formula-drawing",
+          "pencilKitWholeTextReturned": false,
+          "coreMLSupplementUsed": true
+        },
+        {
+          "adapter": "MCP",
+          "candidateSource": "coreml-formula-drawing",
+          "pencilKitWholeTextReturned": false,
+          "coreMLSupplementUsed": true
+        }
+      ],
+      "correctionMode": "Explicit programmatic edit of the returned candidate, no physical handwriting or user action claimed."
+    },
+    "formula-recognition-bundle/Results": {
+      "imageSampleIDs": [
+        "printed-text",
+        "printed-two-dimensional",
+        "swiftmath-cases",
+        "swiftmath-fraction",
+        "swiftmath-indexed-root",
+        "swiftmath-matrix"
+      ],
+      "countsAcrossTwoAdapters": {
+        "recognitionChecks": 12,
+        "mathematicalChecks": 20,
+        "incompleteChecks": 2,
+        "drawingRecognitionChecks": 2,
+        "drawingMathematicalChecks": 4,
+        "sharedStrokeRecognitionChecks": 2,
+        "sharedStrokeMathematicalChecks": 4,
+        "sharedStrokeCorrectionChecks": 2
+      },
+      "handwriting": [
+        {
+          "adapter": "CLI",
+          "candidateSource": "coreml-formula-drawing",
+          "pencilKitWholeTextReturned": false,
+          "coreMLSupplementUsed": true
+        },
+        {
+          "adapter": "MCP",
+          "candidateSource": "coreml-formula-drawing",
+          "pencilKitWholeTextReturned": false,
+          "coreMLSupplementUsed": true
+        }
+      ],
+      "correctionMode": "Explicit programmatic edit of the returned candidate, no physical handwriting or user action claimed."
+    }
+  },
+  "independentlyCalibratedNetworkDenial": true,
+  "handwritingDiagnosticsStatus": "processes-completed",
+  "studentTyped": "passed",
+  "failedStep": "WorkflowFailure(message: \"Pointer tracing did not report the actual original point\")",
+  "autosave": "not reached on this source",
+  "fixedInSeparateFocusedRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+  "resourceWarning": {
+    "event": "disk writes",
+    "command": "axiom-mcp",
+    "capturedReportSHA256": "b550b00819b90942b9c68481e29c0300616a0c7888ff0c0be04c0f7960a0ea49",
+    "reportedMegabytes": 8589.95,
+    "intervalSeconds": 1275,
+    "action": "none",
+    "scope": "Diagnostic includes Core ML loader frames. It does not isolate the byte count per request or indicate a process crash."
+  },
+  "retainedSubset": {
+    "file": "Docs/Evidence/Cloud-Native-d47f6f6.zip",
+    "sha256": "011d2668dc2712a71a47d06becd45a55b741dc79437840742d2dd87be7a08e39",
+    "files": [
+      {
+        "file": "artifacts/debug-launch/build-and-run.log",
+        "sha256": "7f695c31a89475ab9d0f538faef8655e3e8a185b213992449ac8f03dac7df8fa"
+      },
+      {
+        "file": "artifacts/debug-launch/processes.txt",
+        "sha256": "bd061cbfff5e1e1d573e5545e2d98a6e868339c18eacccaab4a4ca6a821241c1"
+      },
+      {
+        "file": "artifacts/native-swift-tests.log",
+        "sha256": "340fa97571dd7c04922131dd88054189bd104d137fe5de816ff28b7526e4ef29"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/Results.json",
+        "sha256": "616c097220016a63272fa8225c07e2b2b8df3c518e1f0ca72265bac9468be198"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-45208.json",
+        "sha256": "aaf04c41fb4c18436155fb21e95d66361ab6708bb453330343360280e2e7a13b"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-47317.json",
+        "sha256": "40bd0ab0575a8f8d38e9edbefe438f852f1cd7ed2add6e7e46d721d90cf50b1e"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-47318.json",
+        "sha256": "a8266e8610d57bdb2fe04c0b697714b2a217020c20709a2b04650272818139da"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-45210.json",
+        "sha256": "a0d15d0a885b7184e943f7c57ae22195a93d772746e54fb4072642056a9ba5b6"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-47319.json",
+        "sha256": "6563262e79afc1a2ac20e508d5daaf1e1ad605c72a8a19fc17cba76ff7aadceb"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-47320.json",
+        "sha256": "b0e6bb72c9b11d25b27145d9c4c413f5a49e45e2d05d3df180312ca97edf9499"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-47321.json",
+        "sha256": "e622914447daef731f2ff2604438dbd4e8c308dd057477a94bb54e6c9cf1d01c"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-47324.json",
+        "sha256": "42f0c5309467640e700b755c9f8c9018213f5075bc4a7e2f8c7dd630bab83881"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095105.413376Z/processes/host-47325.json",
+        "sha256": "e1861b61ace9c0df6a9ec7c646f1ab790341a55d3a0e83f96de16a7639aaf9f6"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095502.827668Z/Results.json",
+        "sha256": "cd8f7cca5f71c2ea04a6d17e8370fd9c9a3ac683bce9937f45915c109bf0588b"
+      },
+      {
+        "file": "artifacts/native-test-host/20261231T095502.827668Z/processes/host-47861.json",
+        "sha256": "f41f3f91bf1458b39cac4d73be9e7300486fef017d4be3d5afff6054c03032cc"
+      },
+      {
+        "file": "artifacts/recognition-check/RasterXUnitGate.json",
+        "sha256": "dd0ca58b775261819264f9186dbe21a85f71a896ad4e233b1bb29778f5d98b9d"
+      },
+      {
+        "file": "artifacts/recognition-check/raster-tests-swift-testing.xml",
+        "sha256": "b32a00e0ffebcf7aa1017f95843c18ed770edd350983f04e5d1124be11104f1d"
+      },
+      {
+        "file": "artifacts/recognition-check/raster-tests.log",
+        "sha256": "327ea6cc4c5fffa54c51fc6637780e02a4b3cea1a3e6d551eca1dc41976d5a9a"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/Results.json",
+        "sha256": "2ee47693fdc7762d51e921db0cead62b82b6a312d8cadcb02ec2c84106e7124b"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/derived-image-formula-cli.stderr.txt",
+        "sha256": "277ebb56ad620b41c75fc4d2767b572b52fb85e9e1da30fd10984ce276733120"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/derived-image-formula-cli.stdout.txt",
+        "sha256": "5c4189f8348d2a313e8e1ee072000fe1f52231fed2388ee366726739150238eb"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/derived-image-formula-mcp.stderr.txt",
+        "sha256": "0aaaa238b5eed9236478792402297686acbc14563235df8c369093a1753d8fd2"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/derived-image-formula-mcp.stdout.txt",
+        "sha256": "ba0370b7b3a316fa4099f96c061313a3c9a4b2f08ab223940ad483f3941acf2d"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/relocate-app.stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/relocate-app.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-formula-cli.stderr.txt",
+        "sha256": "6dfeb730ff96dc572da0a47c6570bd67b9e56068f55b10de4f96bb94ce112a11"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-formula-cli.stdout.txt",
+        "sha256": "f0b072bfe506082b951a8edbd3d7b35f29fd18cbbcb8f92d080bf3c339a1c71e"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-formula-mcp.stderr.txt",
+        "sha256": "2e34a92ffc4a6633c63788209995ded898023e336a45f7a4c232705ec55bfdc6"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-formula-mcp.stdout.txt",
+        "sha256": "49af92aa5dc14aab282a70a86b6cb57d48b2c73f234cc18649f2ee29e33a8a34"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-cli-edited.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-cli-edited.stdout.txt",
+        "sha256": "18ad007f02a4af289be9b70c8ff720548c619b63a63923a5b1ced75d515aff4b"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-cli-recognized.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-cli-recognized.stdout.txt",
+        "sha256": "244eede6cf2bfeae021fafe4c4c75b03edc2a6a13e43c06f0b7ae622b417147c"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-cli.stderr.txt",
+        "sha256": "61ca63ac5166cbb40aab604dcd19862d7dbd5b63c78eb41655482a230e7248cd"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-cli.stdout.txt",
+        "sha256": "57880023a451db2ac994d63b1af9a497336b558a3eb348b081f6d63e678b061c"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-mcp-edited.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-mcp-edited.stdout.txt",
+        "sha256": "706fb4412d0833e37fcff33db8f8a29ff116115f27400a4a9992a89e06160292"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-mcp-recognized.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-mcp-recognized.stdout.txt",
+        "sha256": "bba72e9ab10dc239ed1f31cb2988d9aead20ef4b4c3b61794f17f439feaf9a5c"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-mcp.stderr.txt",
+        "sha256": "2cee8c50f6eb3c6685bb47eeb92eab6b32f36d7bec90ec8081b6fca8940da47e"
+      },
+      {
+        "file": "artifacts/handwriting-diagnostics/stroke-text-mcp.stdout.txt",
+        "sha256": "d846ef967dd6409dfec571a8bd3039b58418879320c5cc1ad0539d5820e51c43"
+      },
+      {
+        "file": "artifacts/native-student-ui/00-empty-workspace-accessibility.txt",
+        "sha256": "298328b2c81d6104cfce89696ebc4fb6dbce8123b2e6be1e31c317965438aeeb"
+      },
+      {
+        "file": "artifacts/native-student-ui/00-empty-workspace.png",
+        "sha256": "5071178cafe4ab41c252626ce355c3a5fd821ebbdc31e27238224fd3695a0cad"
+      },
+      {
+        "file": "artifacts/native-student-ui/00-open-panel-accessibility.txt",
+        "sha256": "2db7e79bf9ab382d384b96a35ca6e9c866a5c0e9ff39a9ca0644733d03fac8db"
+      },
+      {
+        "file": "artifacts/native-student-ui/01-entered-curves-and-intersections-accessibility.txt",
+        "sha256": "c55d984d4c85a9c13047f052a6635555f73823e2100d4d388f98926673640a53"
+      },
+      {
+        "file": "artifacts/native-student-ui/01-entered-curves-and-intersections.png",
+        "sha256": "bb087028e53bbd7a503b8a0e0e98a3ec60321e2dee28b772b8381df6891721f7"
+      },
+      {
+        "file": "artifacts/native-student-ui/02-canvas-before-save.png",
+        "sha256": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31"
+      },
+      {
+        "file": "artifacts/native-student-ui/03-location-accessibility.txt",
+        "sha256": "8b49795efe40e16bf867bef08c7e081cd70a0851ff09a1cc7dfea0ef0e702589"
+      },
+      {
+        "file": "artifacts/native-student-ui/03-location.png",
+        "sha256": "c3524b8003b5651763dbd444a215600e85d3b1e59b05d081bd607b6904fd2b06"
+      },
+      {
+        "file": "artifacts/native-student-ui/03-system-save-panel-accessibility.txt",
+        "sha256": "78da018c1a58117812449e6ee60465d5493ea914562d1fea4fbb9a908057cdc4"
+      },
+      {
+        "file": "artifacts/native-student-ui/03-system-save-panel.png",
+        "sha256": "1a4bf7c74f5c83a457d56aff861506f007735c3efe5a98992e5ae99663474048"
+      },
+      {
+        "file": "artifacts/native-student-ui/04-location-accessibility.txt",
+        "sha256": "1391a205bef860549d77fb4e392b1d1b7ca54c3a90764e44f9d50ae906c2f3e3"
+      },
+      {
+        "file": "artifacts/native-student-ui/04-location.png",
+        "sha256": "61e3cbb641b5628d1934b09a14cce39c47bab6c37e637af7b151b10766e5e18f"
+      },
+      {
+        "file": "artifacts/native-student-ui/04-system-open-panel-accessibility.txt",
+        "sha256": "443ae335f32c961f565da574de27a091f1afcd110c3944e57abad7e6dfe157c1"
+      },
+      {
+        "file": "artifacts/native-student-ui/04-system-open-panel.png",
+        "sha256": "b65ed592f41b6ac06b17ecd8063564723fe1e4d71d26b42219b293d588712e42"
+      },
+      {
+        "file": "artifacts/native-student-ui/05-reopened-curves-and-intersections-accessibility.txt",
+        "sha256": "c7cc454b46235701247c9455dc163427be64efe1663a897758d38123378452a4"
+      },
+      {
+        "file": "artifacts/native-student-ui/05-reopened-curves-and-intersections.png",
+        "sha256": "f2982a601cec1b2302309cc873041a340f7c9b4df4cd2dca8144d7665c8233d3"
+      },
+      {
+        "file": "artifacts/native-student-ui/06-canvas-after-reopen.png",
+        "sha256": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31"
+      },
+      {
+        "file": "artifacts/native-student-ui/07-independent-window-after-redo-accessibility.txt",
+        "sha256": "f43b322b87df66b23154859a79eae7a8d29d3da9352e8f1e28df585cd4132074"
+      },
+      {
+        "file": "artifacts/native-student-ui/07-independent-window-after-redo.png",
+        "sha256": "2dd9a8f53b33c5555343e3cb896e4fc0c6c15518cfa244244571f9651ececb1c"
+      },
+      {
+        "file": "artifacts/native-student-ui/07-location-accessibility.txt",
+        "sha256": "253f152ee137e4673bc3a52e5272536c6cf9b0e4c5b7479a21fd6e2888fcc84b"
+      },
+      {
+        "file": "artifacts/native-student-ui/07-location.png",
+        "sha256": "a738e25c7de0cc5aa9a4674d80f7f452c1747cdd202c4ce5fc1fe9bc832ef3ad"
+      },
+      {
+        "file": "artifacts/native-student-ui/07-new-window-accessibility.txt",
+        "sha256": "12c8f17db6023d54211188514aba5a9fc826ee01053a84e72357eeef680c5e7a"
+      },
+      {
+        "file": "artifacts/native-student-ui/07-new-window.png",
+        "sha256": "e280bfacf07b3a026fc69a92f343ae1f1d2c365527055d5d6e29d9e0c4bd5074"
+      },
+      {
+        "file": "artifacts/native-student-ui/07-system-save-panel-accessibility.txt",
+        "sha256": "08390a092ed9d273c7266a9016caa677d17e7a526410dcce5670cda441bd43d3"
+      },
+      {
+        "file": "artifacts/native-student-ui/07-system-save-panel.png",
+        "sha256": "15ad9364211e80e50c24a756dde4c3b291cc171b7f3d95758f7a2fc1f3c1bc23"
+      },
+      {
+        "file": "artifacts/native-student-ui/08-original-after-independent-window.png",
+        "sha256": "dba0994711d0799c747cc028c244f0d5dad6168a6508ac211a146546c82106e7"
+      },
+      {
+        "file": "artifacts/native-student-ui/99-final-ui-state-accessibility.txt",
+        "sha256": "7200e65dacff0370d53680fb1e6f35981cdb884149d8cddec6450dcb4b95a989"
+      },
+      {
+        "file": "artifacts/native-student-ui/99-final-ui-state.png",
+        "sha256": "99c535a51c9dfd9f0e90c341ecd98fe3d019549a04df5755a098196b1551e500"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/06CF774D-CFEB-406E-8695-D81E0F125FDB.txt",
+        "sha256": "253f152ee137e4673bc3a52e5272536c6cf9b0e4c5b7479a21fd6e2888fcc84b"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/1348F3A1-C754-4205-A8AF-660B5250EB81.txt",
+        "sha256": "29cc4aa19b77e801f97fbb360a554492cd9c439fe72d736ed7ad3989315fbc2e"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/1968C274-772B-4129-A292-5753E478F7FF.txt",
+        "sha256": "f43b322b87df66b23154859a79eae7a8d29d3da9352e8f1e28df585cd4132074"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/1F169B8C-42DA-4E54-87F8-4ABE8AB74FF6.txt",
+        "sha256": "443ae335f32c961f565da574de27a091f1afcd110c3944e57abad7e6dfe157c1"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/214AE8E9-4C19-4814-A891-EC3407B14F0C.txt",
+        "sha256": "12c8f17db6023d54211188514aba5a9fc826ee01053a84e72357eeef680c5e7a"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/2019BE5E-4B69-47E2-A6E1-E4B865675F2B.txt",
+        "sha256": "298328b2c81d6104cfce89696ebc4fb6dbce8123b2e6be1e31c317965438aeeb"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/38168A4D-B7BF-43A4-B1A1-2DED7CE89958.txt",
+        "sha256": "ab76f783f87e7cc79740d63187f819ca0c27491e6373b65f9f48da0e1ec64930"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/3F7C1C5A-37BF-4C71-8657-CB64DDF1AAEF.txt",
+        "sha256": "5a82b4c5346be2657017932665492636f22faf35cf5713a4d4af96d5a8035e3e"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/430B05C2-3930-4AB7-AEEE-899C0AF36A4D.txt",
+        "sha256": "834e22e6b5bf459c21551644fb8d3f39fca404ab458d2f2588f30ff1aa9863b4"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/3CB2C896-63E3-4085-A804-71095FF09E55.txt",
+        "sha256": "0a71f33f24667af7314cb4a656c99484b462a72e9e7b5bd576d5aa66f1f02a8b"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/514337B0-0A7F-45EF-BA15-8187A6B8138E.txt",
+        "sha256": "c55d984d4c85a9c13047f052a6635555f73823e2100d4d388f98926673640a53"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/67F1EC23-D644-4721-8583-4DDE1B06A527.txt",
+        "sha256": "e20b316004d80a058167c15f08c93443ce787fb4e82880d13c2c58e94e714bd0"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/6CB31B87-8860-436E-BF3F-4F0EEE1C6831.txt",
+        "sha256": "78da018c1a58117812449e6ee60465d5493ea914562d1fea4fbb9a908057cdc4"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/7072FE0D-D330-43A7-A026-2F4496DF44F8.txt",
+        "sha256": "68cf1792c76d6be020999e400efba13d6a02c0ff7beadc583cee866adfa78643"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/73DE2341-21D0-4E96-8680-227669080760.txt",
+        "sha256": "2172304785b2283a2a5e301553e6907f5860898af93fc3b5ed65b87341b9b816"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/74E6B13B-81E7-4A9C-9520-CC2357D669F3.txt",
+        "sha256": "d4995d045b67a3983dcd7d6620cf4e21fd72d4932b621d2b4d592e2adf12afc0"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/76879DDB-CFBC-4450-BEB6-48F4559B479A.txt",
+        "sha256": "5708ccc967c8f9ee1de9705a79f15e5046e0cfd9f9a3acd568943e9516d430e2"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/78BAE98E-F193-45CA-AF21-5C63E46742B0.txt",
+        "sha256": "534b1c60716c6d3741801871ab517f7200d129dd744678e3089461c06ad4cb7a"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/8464A10F-1402-46C8-99A4-0D64D76D0D7A.json",
+        "sha256": "e133d2117c6565f067221283ccf82f256aae1df35a3b2c56289f2b1ec17a3f8d"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/994851B3-E78F-43C8-8D1F-FD305F953AED.txt",
+        "sha256": "5a82b4c5346be2657017932665492636f22faf35cf5713a4d4af96d5a8035e3e"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/A737DCF0-F374-443B-9B11-87642C03C71D.txt",
+        "sha256": "5b6323594744d3f7825954ba0e8e8e0090be7d68b2c8f27ed56c8c9b235c003b"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/BB5220AA-ABE2-4EAE-B14A-73BE4CD47A99.txt",
+        "sha256": "a1200c34b9eb5eb81e6ec3e8f3fa70b2ae5faa3eef9fd5165bd53698c5d9e642"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/C6524B55-3816-40FC-94AD-077D3873F7A6.txt",
+        "sha256": "08390a092ed9d273c7266a9016caa677d17e7a526410dcce5670cda441bd43d3"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/C8386DC5-C2EF-465A-B602-EA13A42FB70D.txt",
+        "sha256": "1391a205bef860549d77fb4e392b1d1b7ca54c3a90764e44f9d50ae906c2f3e3"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/C84C374B-CA61-4676-8B72-B8ED625CF323.txt",
+        "sha256": "049767d56e9d43d5cf6fdff169ca088842e0821861b6997dd1b2578c1655db73"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/C988B555-74CA-4A05-8ABF-403DDE59A122.txt",
+        "sha256": "6b473f878ce26928da2a5655228f42722eada3ae12a69e15e2752f75161f44cb"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/CC892CC2-E740-4472-AAC9-2D3F00335F43.txt",
+        "sha256": "8b49795efe40e16bf867bef08c7e081cd70a0851ff09a1cc7dfea0ef0e702589"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/CFFFB3A8-3B9E-445C-B2E0-83C61E1D9F84.txt",
+        "sha256": "5953937570997497fa37301d27e0302da6a2a10d73451de4c0bdcd219871c49b"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/D27154E7-6E52-46E1-8615-515D82AD7B9C.txt",
+        "sha256": "29ea5104dcbcd40e6000281e21ffbc259d2ec81ad8297433aae2b6c1ff539167"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/DD1D0CC3-1B16-4420-880F-8856D331C0BC.txt",
+        "sha256": "9fc386357b206cb7ef15796c4fae23634d74db964e83eb3371e2b09d217fba95"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/F40D441D-75B8-4253-A9FF-F159642F8F45.txt",
+        "sha256": "02935f982a8490a2732d6736a0652df1544cf3fbe64f527beba7c942f39d82f4"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/F5CB96C1-FD76-473B-83B3-47B62B5298CE.txt",
+        "sha256": "7d000de2aa50f3ec4535ca47fea9b13373ede9a8dbd4a570529044719bc50f25"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/F8B98FC0-C8FB-4A51-B46D-633A94688D10.txt",
+        "sha256": "c7cc454b46235701247c9455dc163427be64efe1663a897758d38123378452a4"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/F90970CF-A0A8-4BC1-918E-3E752A21E386.txt",
+        "sha256": "0d65c2602683efa00f054e9b1bbb1a79b2270d86128192d3cf1404c360824701"
+      },
+      {
+        "file": "artifacts/native-student-ui/Attachments/manifest.json",
+        "sha256": "116e910e00098f2a083f8375cd889e1651ce856929ec1c589180ab9ee331fdf0"
+      },
+      {
+        "file": "artifacts/native-student-ui/Documents/IndependentWorkspace.axiom",
+        "sha256": "bd8e34d7ea7114af01bd59249b9a7c08bea136276d8895454a0db875bbda4c5b"
+      },
+      {
+        "file": "artifacts/native-student-ui/Documents/StudentWorkflow.axiom",
+        "sha256": "075a426c90326007ae110d4b27cd4636b45cdc96c2ac970dc3d664170a0346cc"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/app-signature-verification.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/build-for-testing.log",
+        "sha256": "45d7e241c31b681004ab14a764bf2ba86bf6920e99c0bcf1a2aabac5b7e88ad4"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/existing-app-processes.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/hw-memsize.log",
+        "sha256": "ae0cc22f5ea218082f5dec9c827424ea217b458c0891472d43332507e3435b13"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/hw-model.log",
+        "sha256": "89ec503a97fe44e0427f4b470006d152f8df0d2797f393363c46ecaf2d20ceaa"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/macos-version.log",
+        "sha256": "2035e21f9b58eea2c669f2bab5c2c90d87c1cdcb4dc8ccf96d8f25e64870ce9d"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/read-only-cli-mcp.log",
+        "sha256": "194d65baf5132bdb27033e7d9894cd2baa7abd94118e67a2bf4b63b2a9f550cf"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/sdk-version.log",
+        "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/test-without-building.log",
+        "sha256": "23354068bdb9e3377ca3fd00b0bfb5fa29945ef81134d488378a14290843fc02"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/xcode-version.log",
+        "sha256": "ee3fe26035862d2b9653c1a570be3eca4ee5be2815f0ce99ff2d8ffa3399e4c8"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/xcresult-attachments.log",
+        "sha256": "2d995039bacba4cb4c8879ac015182de84f268cbd071ef2ed647fcda29c117e3"
+      },
+      {
+        "file": "artifacts/native-student-ui/Logs/xcresult-summary.log",
+        "sha256": "1ebb9267732249c26e5dfd0c99fb623ef56731fa88d049fe6330e74cdcb77690"
+      },
+      {
+        "file": "artifacts/native-student-ui/NativeStudentUIResults.json",
+        "sha256": "d8408580b3dbb263577a5f634e558a9f71849394439c0a51263790bd77379548"
+      },
+      {
+        "file": "artifacts/native-student-ui/ReadbackResults.json",
+        "sha256": "88ae5873519efac536a5142f3334f37f39d19ab845126ae54082521e244a1277"
+      },
+      {
+        "file": "artifacts/native-student-ui/UIResults.json",
+        "sha256": "8514997a8296368f1ea517e0fd581b2f03c26a3c1eca2e28352be596e24a1afe"
+      },
+      {
+        "file": "artifacts/native-student-ui/failure-accessibility.txt",
+        "sha256": "534b1c60716c6d3741801871ab517f7200d129dd744678e3089461c06ad4cb7a"
+      },
+      {
+        "file": "artifacts/native-student-ui/failure.png",
+        "sha256": "99c535a51c9dfd9f0e90c341ecd98fe3d019549a04df5755a098196b1551e500"
+      },
+      {
+        "file": "artifacts/NativeMethods.json",
+        "sha256": "d17a9b496f352e616da30505b07119b6f355f90320b7b39c1eaa5e2f78595b03"
+      },
+      {
+        "file": "artifacts/native-tests.xml",
+        "sha256": "19064f94817123a1822c857c2d6a6cacae064e3d15f017ccb7d263533a5a1bf5"
+      },
+      {
+        "file": "artifacts/native-tests-swift-testing.xml",
+        "sha256": "1cc63ad955c624ab8646ed6c030d7475e5f4458feefe47b1f9ca3ea5d8583559"
+      },
+      {
+        "file": "artifacts/recognition/handwriting-fraction.correction.json",
+        "sha256": "d326ed26c11d06f12969ab8934ed0260c43f8eddf42da620433499cfd1dc0682"
+      },
+      {
+        "file": "artifacts/recognition/handwriting-fraction.result.json",
+        "sha256": "d4cf7cb571db7956d60da43fc27cab8bc9f78d3a712a0579d11e617eac5b2a20"
+      },
+      {
+        "file": "artifacts/recognition/handwriting-fraction.strokes.json",
+        "sha256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf"
+      },
+      {
+        "file": "artifacts/recognition/handwriting-missing-model.result.json",
+        "sha256": "aaf72cbe6f6e138c07731c5f30534b3b830a2a91984f2872c62b898c93389f08"
+      },
+      {
+        "file": "artifacts/recognition/printed-text.json",
+        "sha256": "abdec6f40641f85e85ba0681f1276e70f9bf8ff1afe2a1bb27af20872d3227f3"
+      },
+      {
+        "file": "artifacts/recognition/printed-text.png",
+        "sha256": "05334433d1ba305e35ed2c2b47e4ce0134aba754458002d71593a36c9bb5cc1b"
+      },
+      {
+        "file": "artifacts/recognition/printed-two-dimensional.json",
+        "sha256": "cc50aeb6bfd734867e81545f6cdeba094f3264313f8053e61585a73dd3b0bcc0"
+      },
+      {
+        "file": "artifacts/recognition/printed-two-dimensional.png",
+        "sha256": "8dc82cc50fb3b01423b4d2b3a6de5878eb5feb5bdfb4942fb7ede13dfd273ef7"
+      },
+      {
+        "file": "artifacts/rendering/NativeSVGImageResults.json",
+        "sha256": "724886f6e0ba197a5a7a2f4bcb0018a03ed2ca01a3e277747261547fde4c3558"
+      },
+      {
+        "file": "artifacts/rendering/coincident-parameter-opaque.json",
+        "sha256": "3cd5636f64e197c2395867ca62c5b4395280836405ea2cebcbb9f1ddac4d9d92"
+      },
+      {
+        "file": "artifacts/rendering/coincident-parameter-opaque.png",
+        "sha256": "d97b04e1579dc31d097c533b53d67836e797d3281173519bd7a5da79703a7074"
+      },
+      {
+        "file": "artifacts/rendering/coincident-parameter-translucent.json",
+        "sha256": "ef2667d2646b03c314b8e8bd427e8746cbdf3cbaa0e659103e47e3d427bc58fd"
+      },
+      {
+        "file": "artifacts/rendering/coincident-parameter-translucent.png",
+        "sha256": "5a8796f86a51123a3134427cd52222d9bb3e06d92d7cf8af7757ee34b22d755d"
+      },
+      {
+        "file": "artifacts/rendering/native-svg-decoded-1x.png",
+        "sha256": "3336b88b919c18704a154d70d3d6b6fb4cc16e23526d33e0f11101fd428776b9"
+      },
+      {
+        "file": "artifacts/rendering/native-svg-decoded-2x.png",
+        "sha256": "deaefedf654bbce69612a08be5968998612efb03f204db4dc4c7421afcd2065d"
+      },
+      {
+        "file": "artifacts/rendering/native-svg-reference-input-2x.png",
+        "sha256": "baafa6ae6a22840fab1e2c1dccd08b91483cc4b042af7e6717123d25f3989f98"
+      },
+      {
+        "file": "artifacts/rendering/native-svg-reference-input-1x.png",
+        "sha256": "5f3bea8fada18e39189ce80e2aad3a29c65d81ba328b9649e0c1c3b2dcea14fd"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-fraction-30-display.png",
+        "sha256": "cc925ff968b14bd1f3156d9978425db6b23c5ba4c7d7b896297d004670bc25bd"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-fraction-30-inline.png",
+        "sha256": "bbb84d6b0acf357dfdfcb405f9cfb369cc3bc0fa5d49d0ef8d5a0f00107868bf"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-fraction-48-inline.png",
+        "sha256": "efefceabbd02451777f4c96c21d2cee8f09bd8264dc1324307a2c44c6579a800"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-high-30-display.png",
+        "sha256": "5b3dac8f73613a2f3875293259c60bc24533618c5e94afd4e254a1e368ef84b8"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-fraction-48-display.png",
+        "sha256": "d5fae2b335f1d7e5d33e05ade44e92d3cd0743c3bd62dd4b262ae3578d1498d5"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-high-30-inline.png",
+        "sha256": "ad2b335e5e5fc471a8efcfa57f1baaeb4751a8b0ffb2a273a1145ab9267796ec"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-high-48-display.png",
+        "sha256": "483cbe26a6cd5f1e8b5797f209471547019d0663f7ad1b1147040d4900daa71a"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-high-48-inline.png",
+        "sha256": "b38d399a6d3ca6ed1a5c2c06bee69ffa6fa4c1dc4200d5d013f00f6954fa5465"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-nested-30-display.png",
+        "sha256": "914349ea9b2b4b822c6be11395cb2bcfa7c2398b25dc50d676b213d249311a48"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-nested-30-inline.png",
+        "sha256": "d64a90feedfca144269a96eb84fa3702ae28bb11c95ba8350959259395e5a6ec"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-nested-48-display.png",
+        "sha256": "a15808b4d84ec5acd71e4fb474076e8ad542e4cea671acd20dd888a690dc85e9"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-nested-48-inline.png",
+        "sha256": "e62d622e7b00182adbcedc4378fe2c57094e5a1290491fc5da3226f4dba0999c"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-simple-30-display.png",
+        "sha256": "f578b0c3ecb65de3851a892260482082b6f999b065afba5bd4b1597dec8ee8cd"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-simple-30-inline.png",
+        "sha256": "c1a568c92f9050309e2deb6c6947e19135a8f38a4bae56617b5666f5724606f2"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-simple-48-display.png",
+        "sha256": "c09b13a2c2fe49a3453f602c53a147552bd4a6da1e865cf215e5e7220776fa8f"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-simple-48-inline.png",
+        "sha256": "4359e1bc94377828e973262efabb75da91e66c6ec58b64d982572ab951302646"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-wide-30-display.png",
+        "sha256": "f8ab54ef7dfd041521568e69dd6365308447f8c9c6c2fd3aaaddfd6bc2912cb4"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-wide-30-inline.png",
+        "sha256": "a893824d9819d64c55ebec6f25c8b43653cba6c8974ba45286493d4437738914"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-wide-48-display.png",
+        "sha256": "dc59bf7ae30ae5b80030f0f3c3addc8d761ce659387ebb9c98e63ba46c9da865"
+      },
+      {
+        "file": "artifacts/rendering/radical-overscan-wide-48-inline.png",
+        "sha256": "ddbdb22d655de6f8c10b475f1269d21ff94a2586c1cb4b7fa22520239f8e2594"
+      },
+      {
+        "file": "artifacts/rendering/swiftmath-cases.png",
+        "sha256": "653c75f32eedd288681e1f0832e158a8795f09673f311f1bf6df346813a3344f"
+      },
+      {
+        "file": "artifacts/rendering/swiftmath-fraction.png",
+        "sha256": "b7b294f27d5e0f97a760b09edae41682670f792f62304849b7000a120765834a"
+      },
+      {
+        "file": "artifacts/rendering/swiftmath-indexed-root.png",
+        "sha256": "e60c188f1eabd7ead5e56164e8319ec8c70eed36ca1374668a289419fc2c6c6c"
+      },
+      {
+        "file": "artifacts/rendering/swiftmath-matrix.png",
+        "sha256": "1e956d06ca429f21dbca40b254a1bc10bf820aa636f6bd992ba013ed1c72ab77"
+      },
+      {
+        "file": "artifacts/rendering/swiftmath-note-attachment.png",
+        "sha256": "9b8013ad837f197b3335c44bd709a2c136816008a9606907e29242ac1406f309"
+      },
+      {
+        "file": "artifacts/rendering/swiftmath-scripts.png",
+        "sha256": "f865288976910f7b8d02b210f80eb1820b1a505960370a3d787e6ee5d71f8638"
+      },
+      {
+        "file": "artifacts/rendering/swiftmath-unicode.png",
+        "sha256": "528b41696914d2218c2956869c6646e0c90b99806c9f304c2107c9cd09f8ef1f"
+      },
+      {
+        "file": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.json",
+        "sha256": "d0b58ecc1f4eddc1c7edd4c81eca54dee3a1e0f3e2035374311f0a8bd8c6010c"
+      },
+      {
+        "file": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.pdf",
+        "sha256": "15df7d287daf97398fc4a741fca97897128f41b75c53a3bc99ca19b0b61bd262"
+      },
+      {
+        "file": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.png",
+        "sha256": "096710218771ae0e060fa7accf6d69721e789b05c67bb489defc5668b17b2896"
+      },
+      {
+        "file": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.json",
+        "sha256": "94b83cf8e57d23e03d724d4527fd5324b134feb907e0a6c3a129d883feb528ae"
+      },
+      {
+        "file": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.pdf",
+        "sha256": "65fa2bcebe56ccca79d76f21e6401f8690d2f42dda888f910b191d202597ee48"
+      },
+      {
+        "file": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.png",
+        "sha256": "f07a8cddd7056889d308637b9b4857a7dc79b300aa1be8d6956578a972bc624e"
+      },
+      {
+        "file": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.pdf",
+        "sha256": "f76fe8823a6441d12ee71704ac6e2c1754f2a7f9d637437fa5216f805fc0f139"
+      },
+      {
+        "file": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.png",
+        "sha256": "02101c4937b2647f23f3e70ebf6333c3c29dece9360bd2d30de1a7e8a1432abf"
+      },
+      {
+        "file": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.json",
+        "sha256": "467bc69a836cb42d794534106d223ad2f0e51329a6dfb1710e41ef5f0652d4af"
+      },
+      {
+        "file": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.json",
+        "sha256": "5ae48e2c8be5dbbc2167cf0290549f50d6c034940fc81f21aef0288f9bbe3259"
+      },
+      {
+        "file": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.pdf",
+        "sha256": "e0c1fbc87b0e234c50bac25838eeed09d47b2eac48cf6c993a58d68657a44feb"
+      },
+      {
+        "file": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.png",
+        "sha256": "010381480a4bacd70699ae4bc4b1f2c5ebd578c2244bfbdbaeba306fa060c061"
+      },
+      {
+        "file": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.json",
+        "sha256": "b4b130065cf126b2c9156ac1462ff43e39d5297b755239a686adf64483dc485e"
+      },
+      {
+        "file": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.pdf",
+        "sha256": "2afe553ff34d93bfd181c811d44b50349702696e05d949b43e972d73cbeb6f09"
+      },
+      {
+        "file": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.json",
+        "sha256": "d9efe125b5afd2914cd338f5248bf816f6693c6d63021c30366af76c26144dd1"
+      },
+      {
+        "file": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.pdf",
+        "sha256": "cfaf97174f15fa2243480cd811cd5eea841b9e97971b0cd043bee8613fd2635d"
+      },
+      {
+        "file": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.png",
+        "sha256": "e58ba4fa9a087ac9f69abde771c1ce6f0eed9ab3cbe7fe89d7bcf10f2504d554"
+      },
+      {
+        "file": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.png",
+        "sha256": "0062481ea4b3b4c9f93538fecd1d836b86928033c458b46f4862c16e6510b9e8"
+      },
+      {
+        "file": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.json",
+        "sha256": "a175f3e01031b80b8c94a41c8bab709541b006cbd0905b46ee0178cab206ba45"
+      },
+      {
+        "file": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.pdf",
+        "sha256": "0da1538a8ac1f172cd3605b858cb8f1fe90ca98ce8c0d148d9dac3d11f895f9a"
+      },
+      {
+        "file": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.png",
+        "sha256": "6618e48980f4be549b4e2045149fd62158ecff474d51ed26e80dd2141daab131"
+      },
+      {
+        "file": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.json",
+        "sha256": "8988ce0c627a1c877f1d613b27e7ccbc73da3ac0e7bef569f560b6e4b33a3d4f"
+      },
+      {
+        "file": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.pdf",
+        "sha256": "e7bb24b04a28d9ed3fc8a0a88f42b1a7f68adf0143442556fa96647b30badd2c"
+      },
+      {
+        "file": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.png",
+        "sha256": "16d41cec84d29071d966527b9e8b2d2298b3849ad13cf04be905cfcf1a4205df"
+      },
+      {
+        "file": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.json",
+        "sha256": "d21bdbae156cfbaecc4b6db7a7b4fd0665b80cc761bb461436a470cb0ecbe302"
+      },
+      {
+        "file": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.pdf",
+        "sha256": "ac0f756307b30b82ee6c2af8ac70c987e2b91a788c782544a6d9e2679450ef0f"
+      },
+      {
+        "file": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.png",
+        "sha256": "e2f7730c143bd43bad8da56173a9682f10c5cd1c965a1aabe4ce7668660f89fc"
+      },
+      {
+        "file": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.json",
+        "sha256": "993bf803a884532ccc3fd339d321b4bfe6dce70715ee34c70b435b3449bda572"
+      },
+      {
+        "file": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.pdf",
+        "sha256": "52e555891afa27718961814f89d31a42b4c9488b25bb7a562674b290eda65898"
+      },
+      {
+        "file": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.png",
+        "sha256": "e2f7730c143bd43bad8da56173a9682f10c5cd1c965a1aabe4ce7668660f89fc"
+      },
+      {
+        "file": "artifacts/native-bundle/RelocationResults.json",
+        "sha256": "97f95caf0cde6caae015c176d527b93d2c99d121e6240e2ebabacfdbfb4e04c1"
+      },
+      {
+        "file": "artifacts/native-bundle/factored-conic-RelocatedResults.json",
+        "sha256": "fe4c21983d06c6d7bf90f43f0b3401007102fe2e9a3505a0225c838d0e38b77a"
+      },
+      {
+        "file": "artifacts/native-bundle/normal-interval-RelocatedResults.json",
+        "sha256": "08cb8e8db5ea369afe93b4a9641b51be199c4a7f21c98670197b206d8b976b85"
+      },
+      {
+        "file": "artifacts/native-bundle/normal-tail-RelocatedResults.json",
+        "sha256": "aa3f9b7d2df09aaae590498b47cb9bf8e01b82dee79b944344373f7d67384106"
+      },
+      {
+        "file": "artifacts/native-bundle/rational-projection-RelocatedResults.json",
+        "sha256": "b4cb0d16bc7dc5a66f1c0acc5498202fd8fdbd5420af946f40073563c716c8f3"
+      },
+      {
+        "file": "artifacts/native-bundle/scientific-functions-RelocatedResults.json",
+        "sha256": "c8d6351f182cb8ec1be5b829fcb5a4a3f5a35ed69996b50729aa4b212aeaf51d"
+      },
+      {
+        "file": "artifacts/native-offline/recognition/NetworkPolicy.json",
+        "sha256": "1a814342d3b1b2a863dc148f381f6d4a57a97c372acfcedcb690183b8dbaf41c"
+      },
+      {
+        "file": "artifacts/native-offline/recognition/NetworkPolicy.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/native-offline/recognition/NetworkPolicy.stdout.log",
+        "sha256": "71897b21e8ef3afb78d6decc0013b08662249d675cdf953992d99ac87f6427ac"
+      },
+      {
+        "file": "artifacts/native-offline/recognition/Results.json",
+        "sha256": "1a9234f08b5af9f0b88b749434a0e1a340c2a7bafcd921a88b66c8066b2f0822"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/NetworkPolicy.json",
+        "sha256": "8acc12d3c691157da4e211443432088a9ffe9360d23afdd0136d34b1865226d2"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/NetworkPolicy.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/NetworkPolicy.stdout.log",
+        "sha256": "8d4be6ee4dfc307404d34e3aa5314d927afe570368595554227f3c40d788989f"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/RelocationResults.json",
+        "sha256": "b1aad72769b3fe4bcbd9ce661cd244fc4b18d9d59208be5db181879f0768fcb4"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/factored-conic-RelocatedResults.json",
+        "sha256": "a1b9e9ef57544281761c31d08aa711e0ad07698d6a4af875eeee133e700196dd"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/normal-interval-RelocatedResults.json",
+        "sha256": "c9e2566826b8c4d93a4e926fb60c87d964e6e1178f042681b6bd54d3d6ef2ca1"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/normal-tail-RelocatedResults.json",
+        "sha256": "e22dc361c2075981f54e7180de7ff76ea961f50f226ba745f822f558f92f530a"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/rational-projection-RelocatedResults.json",
+        "sha256": "1c294c26ada398f7fd5708d5570b3e2f3f2c334c473eb9efe7dac3f626193102"
+      },
+      {
+        "file": "artifacts/native-offline/relocation/scientific-functions-RelocatedResults.json",
+        "sha256": "635a21540a3e5fdc88747770a9d47fa2be7920db20a25c09939699fc841b87a4"
+      },
+      {
+        "file": "artifacts/native-format-roundtrip/NativeResults.json",
+        "sha256": "17e34db5d237240c1aa732cd4ad7033e5bd9e165a87e1ef9bbf6ea60ba754112"
+      },
+      {
+        "file": "artifacts/formula-recognition/deadline.json",
+        "sha256": "ee50b2c4c252d2e697387a5581221f503e04e8558c579349e55395f82ad9a129"
+      },
+      {
+        "file": "artifacts/formula-recognition/fraction-after-other-images.json",
+        "sha256": "7c30b21911f618b68458730ece7366fd0f7b570a706bb4a831630a0e559f6eb2"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-fraction-derived.png",
+        "sha256": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-fraction-prepared.png",
+        "sha256": "e7f3c1dd3f6c081134ada34d768004ad9aedce8c2425880aa2438b2bcca46d0c"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-fraction.formula-result.json",
+        "sha256": "02ca9988d7460c94465a62ce18b3bce6e32be50d08d4d26910319c66ce60f9d0"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-fraction.pixel-registration.json",
+        "sha256": "62855f9d6f8ea093e4d41ddcd8a320b6985151a253b164038e24e505c99b38c0"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-fraction.pkdrawing",
+        "sha256": "9eb9294b9026bc849189378003da4b851b358c47a247b1089dc89cabef95161d"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-fraction.rasterization.json",
+        "sha256": "7cfe823d2b8193ea555b4ff66d7c16ce206ed2d13fea5b113122592b8deefb3a"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-fraction.source.json",
+        "sha256": "3fe80ba1328ef1f28821b02890d6ffa2352328358d3581770cf9de22dbdba669"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-fraction.source.strokes.json",
+        "sha256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-raster-isolated.json",
+        "sha256": "cdba6e61d253e3df97bf690d1a09c6c01882a2e90931e4eafec11619b8d7cb71"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-raster-isolated.pixel-registration.json",
+        "sha256": "62855f9d6f8ea093e4d41ddcd8a320b6985151a253b164038e24e505c99b38c0"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-raster-isolated.pkdrawing",
+        "sha256": "4d3e622bd5e0cd844758d9c490ee5762fd77663d5247ffee50fde2cb9431fab7"
+      },
+      {
+        "file": "artifacts/formula-recognition/handwriting-raster-isolated.png",
+        "sha256": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f"
+      },
+      {
+        "file": "artifacts/formula-recognition/one-step-limit.json",
+        "sha256": "1a2a06a835a6dababe99882b945420f7f9e1f56a58edaeb04e9a8ec88f6ba367"
+      },
+      {
+        "file": "artifacts/formula-recognition/printed-text-prepared.png",
+        "sha256": "13e9bc7b26aac074daf7928ab15de0325e49d18e92ece25a8d17addc20d473dc"
+      },
+      {
+        "file": "artifacts/formula-recognition/printed-text.json",
+        "sha256": "1f3a4a902aff82ab537f33542689396d76380b961af59fb7979051a7ce4580c0"
+      },
+      {
+        "file": "artifacts/formula-recognition/printed-two-dimensional-prepared.png",
+        "sha256": "70e59281ee961f65f1497acc834eed61744392606b3625e5c1812ce5397a6b18"
+      },
+      {
+        "file": "artifacts/formula-recognition/printed-two-dimensional.json",
+        "sha256": "ae497c1607fe7e48d52d78c9cf5c7a511d81574f102f82067560b2139939020a"
+      },
+      {
+        "file": "artifacts/formula-recognition/resource-private-tmp-alias.json",
+        "sha256": "8e8428806ac258cfc30fff70e05705a771eb10862c2026fb0f91fe14d919e0cc"
+      },
+      {
+        "file": "artifacts/formula-recognition/same-size-model-corruption.failure.json",
+        "sha256": "f9f68923dfaa2bf47d24b63d27509bcc24b8767cd183a2aded97b493a229b920"
+      },
+      {
+        "file": "artifacts/formula-recognition/swiftmath-cases-prepared.png",
+        "sha256": "7612358755c088933bb732ce9743543b57a350e6411dc73ce8ea687b2c74ab39"
+      },
+      {
+        "file": "artifacts/formula-recognition/swiftmath-cases.json",
+        "sha256": "a6c1e10a2fa2b42ddaf9d93e9b84bc4f6d1188c9dd631f9facab573f951ffb7e"
+      },
+      {
+        "file": "artifacts/formula-recognition/swiftmath-fraction-prepared.png",
+        "sha256": "24e2978bb9d20843cf697a4ae153627e2643823c0ae5e9177f4c45abfd052ec9"
+      },
+      {
+        "file": "artifacts/formula-recognition/swiftmath-fraction.json",
+        "sha256": "ef23089551f50dbe26600bb0631c54f741589824e29ab8cd79c6fdde6989c391"
+      },
+      {
+        "file": "artifacts/formula-recognition/swiftmath-indexed-root-prepared.png",
+        "sha256": "807a1585725884b3e7c9cf21b527896648b9a3899690892a9a6c6c29ca3e840e"
+      },
+      {
+        "file": "artifacts/formula-recognition/swiftmath-indexed-root.json",
+        "sha256": "133c0d4f60897c2f97735012c1300e9bc6e860ddd73037b6377068a2ab8be1a4"
+      },
+      {
+        "file": "artifacts/formula-recognition/swiftmath-matrix-prepared.png",
+        "sha256": "591c9b6ab31096afa6101c6d04cc8c1efcdd2c897dc8074d3bf9ef0f56ff0d98"
+      },
+      {
+        "file": "artifacts/formula-recognition/swiftmath-matrix.json",
+        "sha256": "1060c17b7ae5b35c624e4b9b5bbab729db3157cb27c5f18e2b554d0c7dd0bfa1"
+      },
+      {
+        "file": "artifacts/formula-recognition-bundle/Results.json",
+        "sha256": "6b9d4f71bd7223190d8a8fa53df7f549a8948de7bace0d5d5b4b0ccfd440e3b7"
+      },
+      {
+        "file": "artifacts/formula-model-probe/preparation.json",
+        "sha256": "5eebd9163146f51a70a0896287d19da89c2f55332bc1d70e2ba447438eab462b"
+      },
+      {
+        "file": "artifacts/formula-model-probe/fixtures/handwriting-source-preparation.json",
+        "sha256": "f2b36ae6b0485b4d1fb8231a2185f839cc09f606d4eeeda5ee3439411b156b36"
+      },
+      {
+        "file": "artifacts/formula-model/compiled/Manifest.json",
+        "sha256": "2f367a879b8845c82f5410f94e8a95292bcc829cde191bab583680bb67bee28d"
+      },
+      {
+        "file": "artifacts/precision/BoundaryReferenceResults.json",
+        "sha256": "36799850dbbafbb05dbabfc6db312779b0c328338402dc6ee977c18e203a47fd"
+      },
+      {
+        "file": "artifacts/linear-algebra/ScalingReferenceResults.json",
+        "sha256": "1bb1d6e4323722eb0d7fae7687e965a45c93429d6c982625ce9dddd1368fce08"
+      },
+      {
+        "file": "artifacts/matrix-operations/ReferenceResults.json",
+        "sha256": "3aac58b2d7c2f6f29b8736e6b4b9db1c35252620dacb02ad5611e4b2df01ee29"
+      },
+      {
+        "file": "artifacts/matrix-input/ReferenceResults.json",
+        "sha256": "432a7c682c45c1c7b8da6bc9a160eff62102e3327dbb806e47efa2f670148e4e"
+      },
+      {
+        "file": "artifacts/protocol/InterfaceResults.json",
+        "sha256": "618fadc0618a88fe545d65a7b8696289d1a12826789b6498d79f96b5e6220574"
+      },
+      {
+        "file": "artifacts/protocol/ReferenceSuiteResults.json",
+        "sha256": "3e448502884f214681da3d6fedae205db1b619452c1c44c10916dbdb8b26ebf6"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_arc_intersections_reference.log",
+        "sha256": "7e90a35eff0176ff5c6954e7ec10cdb07e1729678b4e18ef5bc70a1991bb25d1"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_centered_rank_one_reference.log",
+        "sha256": "7686a18b1152a47a430277c7044e9adb1d72bad562eb51cbf81120d736eb3557"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_collection_control_shapes.log",
+        "sha256": "32ed8a4648300087fa8edf4728aee2b7f602e0dd727e60ad80d720899c2de3c4"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_complex_arithmetic_reference.log",
+        "sha256": "58b58de40cb8378af3597ff06f1028a7ce12da93deae7c2fa8ad4dd29614b374"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_complex_elementary_reference.log",
+        "sha256": "6388730d0f9f75b7addd5b1ec7403dcdf1d4f9410fcae26ecd9cd5e87c96f629"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_complex_hyperbolic_reference.log",
+        "sha256": "4031aeff3475b57b25cefe02f77d2aeefd6a3d559046d1f1c58fbb7fa88fc773"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_conditional_component_shapes.log",
+        "sha256": "ee6cb608940eb82718fe087d88516edf04b06437c2f0ae1311881fa34420d4b1"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_conic_precision_reference.log",
+        "sha256": "6715b482388c28d61881ae80aa6d4a896e5aa4099a766aa9084c9b1fb0f52456"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_descriptive_reference.log",
+        "sha256": "fa1c7c6651e9b5993ad03fa56036e005cb84d4c895345a2aef8094bacc58a5b1"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_discrete_distribution_reference.log",
+        "sha256": "7d7e26c6e4fe43ceb0c3692504b0a0dbe99ec6b292894416613b5c1a53500bb0"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_discrete_exact_reference.log",
+        "sha256": "4d22fb5e591eed47386d4ea7a5c4976e03ae552897de5c80ab6b45350bdaaa1f"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_distribution_density_reference.log",
+        "sha256": "27d97d783b96a4aca96da983c7380221acc3aa28aa68bed706cf442005c0b23d"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_distribution_moments_reference.log",
+        "sha256": "d16650a08bff9405ff3865db72977eae9a8d335824bbe3fb18c2cad36692052b"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_elementary_graph_reference.log",
+        "sha256": "70792a7b8f0dd99d457785b75fb17a9c19ccd0918469eb45669d5da564502693"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_exact_geometry_reference.log",
+        "sha256": "d34333dc55f012a695b9b3136bf0c444aa653ec90d59bdd6bfc634f9796f7525"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_factored_conic_reference.log",
+        "sha256": "edf4a95fea99f05c8072eae358abc854ab6c34ab492ce6a4c484a62f1863808e"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_format_roundtrip_reference.log",
+        "sha256": "dda4391eec6a3766f055429d68c70514f7d1f02faddee7d331403f2f3c8003b1"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_formula_context_reference.log",
+        "sha256": "11c37680eb2999fcb4729a15d15e525815b55510a443e41825ed2c721b3883b6"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_geometry_constraint_residual_reference.log",
+        "sha256": "3ef0e5ba91a66ba95b24c53bdec75f1fe863846a9e2c973ad66f29f1dbbe5b23"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_geometry_linear_projection_reference.log",
+        "sha256": "ffd57783ee673e5b1c3f5cf8f7e29530175ae271fcfc0f56923d9df7f611f280"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_geometry_measurement_reference.log",
+        "sha256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_graph_contact_reference.log",
+        "sha256": "81ae7586ad72628d56380765f0e231d2e87014abec7ddb20b277db43dd3832ac"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_handwriting_diagnostics.log",
+        "sha256": "373ad80b489ddaf4cc76e8e249d2deec19843609507bc6275285a145329ed363"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_inference_quantile_reference.log",
+        "sha256": "39a4d7b832e757d2924b7f5fee52d811ed8e87393063e19eecec0e28b50fd887"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_inference_reference.log",
+        "sha256": "baca97615aa43bc64fc42e7e44895c8d536a4fab5587e63ed6743963ba05d3e0"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_interfaces.log",
+        "sha256": "20ce22b09cb6e420ce4dc89ecd0457fd4fb3b93f2255fe0ebf2f7e30dfdde9ed"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_linear_algebra_reference.log",
+        "sha256": "07580769a8740fcf9aefd94146b9df7c69c00885e4b6dadc222f50c4a12345d6"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_list_control_reference.log",
+        "sha256": "da29b0f8d87d607628dddf8f9f788cebdefede50c144e09918dfbb115f94c156"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_matrix_operations_reference.log",
+        "sha256": "d2d9f93f84d7a5d753a0b650b5e287c60f3ddfaf9911f6390463b75e7a501935"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_matrix_quadrature_reference.log",
+        "sha256": "112b7a7e748effe3d52da201bec23a6a999d330f0084616edc61d9f226827a10"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_matrix_range_reference.log",
+        "sha256": "78fc4d691e2d95edb11083812d4dc243c29a62ebc50fb2ca1fa16f133dd2f328"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_matrix_input_reference.log",
+        "sha256": "5dd298deacc37d10da38990a86ac5d1f4a4cc988f6dbad6c21a920de35cb1bcd"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_native_polynomial_solve_reference.log",
+        "sha256": "bba3f73794fe75823e9260600111006a4a569e510021f035a9c827149aaf3414"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_natural_precision_reference.log",
+        "sha256": "c31c642cc936991403f1c0079f4ba916b0885e697923801ed05725b90548d9a6"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_nested_control_shapes.log",
+        "sha256": "efcd584c647ae47703faf08b4729876aaeedbd4531679e12692ab83496f20ff9"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_normal_interval_reference.log",
+        "sha256": "6f63b57d7d9dcf95c873d5a92e95affe677271b2fbcd4c73a9296d2c2c19c5d1"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_normal_tail_reference.log",
+        "sha256": "e43dd865a0429eb3716d11ddb4c446f336349035f16ac88b860e287b66014e14"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_planar_geometry_reference.log",
+        "sha256": "0878e098fc538bc5304a79e56d1a5478419fa1bfb5f76006b7ca379ff3ca20a9"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_polynomial_exclusions_reference.log",
+        "sha256": "82079b48d5b7172d4af72d273721d36b53e170c59322e834cf8dd38c35edb29f"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_polynomial_factor_reference.log",
+        "sha256": "7edc5fad76ff7f485d5615d0f5ebc7e670096eb52d6738ab6322898c0807f26c"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_precision_reference.log",
+        "sha256": "3e025c792303ff9f9d5de72b4fc40ec76014a6457d183741ab78e7c8998898f4"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_quadratic_projection_reference.log",
+        "sha256": "7d321ee18a8e2ff866883d87c25e54b916b3515a496a282092875d9f55ed9513"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_radian_propagation_reference.log",
+        "sha256": "61c11035b857613d4e5de51f0de3570a25a337f4fa3d7499c6cae4213cb4106a"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_radian_reference.log",
+        "sha256": "079056381947db96ae028fb4ad28b088b6397b500206c51c1e6b9354f14a9f56"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_rational_projection_reference.log",
+        "sha256": "ba3b48f1682990943920c9b97043d0453ea9c7d2dab55808aede1434b7512386"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_reciprocal_domain_reference.log",
+        "sha256": "b3cc10860559f708c58dcf37e103b4ecd847b48defae88f9c7c437aa8303da6e"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_recognized_latex_reference.log",
+        "sha256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_scientific_functions_reference.log",
+        "sha256": "0501dd6cbc8f3d56f5f2db6768112b3eca49fd9bbe2034a6d0707fd2548d9762"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_scope_boundary_reference.log",
+        "sha256": "c557351723cd0a6782f8b24ffcd7b442d502ef74471db8c24cdcbf3e7838b577"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_small_eigen_reference.log",
+        "sha256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_spatial_entities_reference.log",
+        "sha256": "b6f481c8480a4b0c5c9f9ae71d985c096df68f6efd34a0021df31ff62abdfa68"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_student_workflow.log",
+        "sha256": "24eb6ca5fe4825768acf8045bcb08ba85d9dcce758f5e5442b90102763fbe365"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_tone_reference.log",
+        "sha256": "82079b48d5b7172d4af72d273721d36b53e170c59322e834cf8dd38c35edb29f"
+      },
+      {
+        "file": "artifacts/protocol/reference-logs/test_workspace_radians.log",
+        "sha256": "3d04ece12bcca904c951ac47e100b4664d68b50b86cae3b10b5105062f1659fd"
+      },
+      {
+        "file": "artifacts/arc-intersections/ReferenceResults.json",
+        "sha256": "c8eab2dd42a9da8b7f30477f5dbae648987d4d6a97fdcebd9a8aacb2a3834f5f"
+      },
+      {
+        "file": "artifacts/conic-precision/ReferenceResults.json",
+        "sha256": "b62b66371433cad5f2169c233dca839369f98db6cc9da5c0d4532feafb22f58f"
+      },
+      {
+        "file": "artifacts/small-eigen/ReferenceResults.json",
+        "sha256": "3b9ecbfbbb229dd6965ff131b8f99f0132d93a611b51d98118c31d81fc4ca9f4"
+      },
+      {
+        "file": "artifacts/list-control-shape/ReferenceResults.json",
+        "sha256": "3433f898c6f77c303e36c7db39827c874907f9bec60ea5a6a7f10d08e7f71365"
+      },
+      {
+        "file": "artifacts/distribution-density/ReferenceResults.json",
+        "sha256": "0b6c03615a47a78e3e4baa24025f52065db29da10b84afa40f822e95c62911cd"
+      },
+      {
+        "file": "artifacts/nested-control-shape/ReferenceResults.json",
+        "sha256": "dc484bc4b0eb043119e9c9678c9242d14c54e2330c9f241f4470e938ce43c017"
+      },
+      {
+        "file": "artifacts/collection-control-shape/ReferenceResults.json",
+        "sha256": "35474e24810e50235cfc5fb375acd9e9ab2c02a231e241ae5df0a5b3855718ae"
+      },
+      {
+        "file": "artifacts/distribution-moments/MomentReferenceResults.json",
+        "sha256": "d2e4d68eed76e8d7892f380f28907cca8fb5ee6c68781efdcd707c0cd8513595"
+      },
+      {
+        "file": "artifacts/formula-context/FunctionContextReferenceResults.json",
+        "sha256": "b4455e981acc8db332a4cc1ed8e6b8785f340cc3d901611b030d4a8781fb300f"
+      },
+      {
+        "file": "artifacts/recognized-latex/ReferenceResults.json",
+        "sha256": "62e1781f7aabe95f6efb1366c7410830cd77c45f57fea52ee45146080abaa474"
+      },
+      {
+        "file": "artifacts/scope-boundaries/ReferenceResults.json",
+        "sha256": "828cb3fa5038a38a0ca27b1e522b14f377f526e2e168850cec157e43c90bb4f9"
+      },
+      {
+        "file": "artifacts/exact-geometry/ReferenceResults.json",
+        "sha256": "e25e83ec0b435b129bb62b4f8a869e0d967bf68a75c08504a54a5ab7c0e4cd3c"
+      },
+      {
+        "file": "artifacts/spatial-entities/ReferenceResults.json",
+        "sha256": "25e9518ad992b4c88fafff1ceda85fc4b6ab381788972548efeba3de5f4c133d"
+      },
+      {
+        "file": "artifacts/complex/ComplexHyperbolicResults.json",
+        "sha256": "9f116a97a5e2152d571f524bf61cac51da61f89d5ccca8c0c1c93bb547406c35"
+      },
+      {
+        "file": "artifacts/complex/ComplexElementaryResults.json",
+        "sha256": "a8b70f148f7d8657465aa5e05d64b336be97c7078593ec09f26ba4e884ece9c3"
+      },
+      {
+        "file": "artifacts/complex/ComplexArithmeticResults.json",
+        "sha256": "c3180b738dac89ce8569f90606406e0e7ea12fc5ae7ff15ca66ad83bd2ab3b76"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/Results.json",
+        "sha256": "b5c610365f8f64688327e64eab0a57238ad561d4d2761fdea4dd287727babc90"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-cli/before-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-cli/before-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-cli/cross-protocol-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-cli/cross-protocol-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-cli/fresh-writer-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-cli/fresh-writer-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-cli/student-intersections.axiom",
+        "sha256": "36a15fea26a4c2005fc6a76d22b1dd4ad4b58724354d67c69ad7532fb021c70c"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-cli/student-intersections.axiom.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-mcp/before-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-mcp/before-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-mcp/cross-protocol-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-mcp/cross-protocol-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-mcp/fresh-writer-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-mcp/fresh-writer-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-mcp/student-intersections.axiom",
+        "sha256": "aed6b0fc500344a70f18a892d0c6dcd7b0240e485e0c378e21c485ba7c53a6e2"
+      },
+      {
+        "file": "artifacts/student-workflow/runs/9f4a17e1f4864f458272da4cc52e5805/created-by-mcp/student-intersections.axiom.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "artifacts/list-control-reference/ReferenceResults.json",
+        "sha256": "589c4210401c91a298dc96038551d49a76b378c6ba0732d3d54fa5429bdb98e6"
+      },
+      {
+        "file": "artifacts/native-math/IndependentReferenceResults.json",
+        "sha256": "eef913b03a6d2e1483f55a1fdfc8e4b868590fb961dfef581f0dc28d169b2b27"
+      },
+      {
+        "file": "artifacts/polynomial-factor-native/NativeResults.json",
+        "sha256": "edcfb2a932553076538bc28d9baa94801ce4521f0b5f33ccdfdaa41c42d23599"
+      },
+      {
+        "file": "artifacts/polynomial-real-root-count/Results.json",
+        "sha256": "72303fb691b21574439ccb1e107f7e5f8310f564b76b2d7fece9cf8d7c71518a"
+      },
+      {
+        "file": "artifacts/native-flint-functions/Results.json",
+        "sha256": "357351edb3fd5cfe9660ce3d04efd8f0dad26f80d4b4bb7bd5dd79c5876ab999"
+      },
+      {
+        "file": "artifacts/native-flint-functions/arb_hypgeom.log",
+        "sha256": "3ab7ccdb68c5adc2df1426277b5e6a4b025e46921ca64da17a8696e2ad0434b5"
+      },
+      {
+        "file": "artifacts/native-flint-functions/fmpz_poly.log",
+        "sha256": "79b84d953bc1545612d51d2f0357c765624e3c8984204365acb328013e6608c6"
+      },
+      {
+        "file": "artifacts/normal-tail-native/NativeResults.json",
+        "sha256": "d3262e0d5ddf47ae6f2b7da3736ff4a4ab423913a7f94704149326a0abc42e2e"
+      },
+      {
+        "file": "artifacts/normal-tail-native/libAxiomNormalNative.dylib",
+        "sha256": "e8fd05f1e7bf86e359494b26085a767ed3cc7beb565a3394c408e1e8bc2d3ece"
+      },
+      {
+        "file": "artifacts/rational-projection-native/Results.json",
+        "sha256": "f602f1faa25ae663c6fb4f7a89288a066df3e183ee8aa86bf8077eb1c0db4c3b"
+      },
+      {
+        "file": "artifacts/rational-projection-native/libAxiomRationalProjection.dylib",
+        "sha256": "94bd9313b3ddb44280f0bc4123fbcc444c7792fff52070f1b5b3a52f8b814ac5"
+      },
+      {
+        "file": "artifacts/rational-projection/ReferenceResults.json",
+        "sha256": "1a92cb0a5b489407a5caeed9e085e0a3fa453d320a4bf49ec9cd624331d1f182"
+      },
+      {
+        "file": "artifacts/scientific-functions/ReferenceResults.json",
+        "sha256": "7c835a73b0ad3332115b639caca7f69b02051d6261cc15b27a39a8428648013a"
+      },
+      {
+        "file": "artifacts/scientific-functions/NativeResults.json",
+        "sha256": "f2bcb75d5de95e3312b59016471ceff8244a6f6e3c6b7400c175594e82bf5d8d"
+      },
+      {
+        "file": "artifacts/normal-tail/ReferenceResults.json",
+        "sha256": "9229c73455a1fbc902441cd3562f1076bc69c7958b8353aca585d60847aaef85"
+      },
+      {
+        "file": "artifacts/normal-interval/ReferenceResults.json",
+        "sha256": "93e85d97230b29b87e3d4aaeabff48defe6471e4314f127a7f8a7cf4c5f1302e"
+      },
+      {
+        "file": "artifacts/inference/NativeResults.json",
+        "sha256": "c9a46ad5319f6194424c1adfe8d08042a4e9e8ef700e5d29e5964e7b8ab9224d"
+      },
+      {
+        "file": "artifacts/inference/ReferenceResults.json",
+        "sha256": "52dbe730a7a195159310adbbfb9807b829c387a7254d03789c5e68de2ea77ca0"
+      },
+      {
+        "file": "artifacts/descriptive/ReferenceResults.json",
+        "sha256": "6a15b92953a80f8b44f25e9f2697876f00e922d631c82e21f05ce4ad88e246c8"
+      },
+      {
+        "file": "artifacts/natural-precision/ReferenceResults.json",
+        "sha256": "a2edc24175d79f76ef766400c7e78feea2e54af527579059c8904bb5679ea28b"
+      },
+      {
+        "file": "artifacts/format-roundtrip/ReferenceResults.json",
+        "sha256": "1d6f558629834a57d5e84c400971596399101f9d359e543dbffacf61526f4b4f"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-bom-header-csv/cells.csv",
+        "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+      },
+      {
+        "file": "artifacts/tone/ReferenceResults.json",
+        "sha256": "736cb92bb25dd2df93a47449415d0cd413ff7d42f53551b718e46fee0aa4ae2b"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-bom-header-tsv/cells.tsv",
+        "sha256": "363cb0e1e92dd902adc3a166d48ec39f5994f9db7ade75872d699a3b97bf0705"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-combining-leading-header-csv/cells.csv",
+        "sha256": "1102d0c2fce8881128c3b9f9b6185511943546f4aa404e89644537a5cfd0ac82"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-combining-leading-header-tsv/cells.tsv",
+        "sha256": "938b48a57724963fd2e9adb0e1d3c2c5f239e7f84a879574f64b568685639cf2"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-combining-leading-row-cell-csv/cells.csv",
+        "sha256": "b34bc290a9c17bd6d00bca061bd3a9c9e94a09f8a404aeed4bc4ddd6058f1103"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-combining-leading-row-cell-tsv/cells.tsv",
+        "sha256": "e1df2830965de6682e9f1612b5ab48b7af993fbf5f2474f37891cad4e07a852a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-empty-single-column-csv/cells.csv",
+        "sha256": "a4ac417d5aea856b02ffcc1e240cfe3c55ef44073e5d893673dbb9fe6e741bc4"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-empty-single-column-tsv/cells.tsv",
+        "sha256": "a4ac417d5aea856b02ffcc1e240cfe3c55ef44073e5d893673dbb9fe6e741bc4"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-foreign-csv-file-bom/foreign-restored.csv",
+        "sha256": "3e0229d10db286a4ba7dd2e6e69a41a1a03128c563649b40db307d3634a7bc11"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-foreign-csv-file-bom/foreign.csv",
+        "sha256": "5737baf2035931406e7bfac63a317dcd2293b90a8f305b24e8a2cd30aac03e0a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-foreign-csv-quoted-content-bom/foreign-restored.csv",
+        "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-foreign-csv-quoted-content-bom/foreign.csv",
+        "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-foreign-csv-quoted-leading-combining/foreign-restored.csv",
+        "sha256": "e2660e96319f922dd5cac4e1332674eaa72f3dccd817c691bc7ae299efceb1c6"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-foreign-csv-quoted-leading-combining/foreign.csv",
+        "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-foreign-tsv-quoted-leading-combining/foreign-restored.tsv",
+        "sha256": "e2660e96319f922dd5cac4e1332674eaa72f3dccd817c691bc7ae299efceb1c6"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-foreign-tsv-quoted-leading-combining/foreign.tsv",
+        "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-mixed-json/complete.json",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-mixed-json/restored.axiom",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-mixed-latex/complete.latex",
+        "sha256": "5cf7ca1f58970c14f068b88e43d801d8a50268521b39a976de2f22afbfe71db4"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-mixed-latex/restored.axiom",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-mixed-markdown/complete.markdown",
+        "sha256": "42f05bfd6381e0a0c937f775670223008dcf83779003c547f31b1d9498a62948"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-mixed-markdown/restored.axiom",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-mixed-mathml/complete.mathml",
+        "sha256": "77b61957995c591ed061db8d0bad10749261ff357c57a16e44bab75e2b6502fc"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-mixed-mathml/restored.axiom",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-original-pdf/embedded.axiom",
+        "sha256": "8aa40acf7ca76a3236f85293389aac14667ee05e02e0d51c601467c0e1901bec"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-original-pdf/原始 附件.pdf",
+        "sha256": "731fd8eb960b23b31e2a1d76d7eb4978e5428240186902dfa6ea3d7b816ceba0"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-original-png/embedded.axiom",
+        "sha256": "5036d9d23851312b1f87c38415e297fa46999e8431a661f3930476ef4625d8aa"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-original-png/原始 附件.png",
+        "sha256": "3b7ee1a6d3e39f45e9bcc74c9ca9c7979af8bdbdd16dbcf5896333e8e820767e"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-original-svg/embedded.axiom",
+        "sha256": "4fe4be868510aca333646cf4e8ef798336bde47515a80789ec9cf5cdc354f5fc"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-original-svg/原始 附件.svg",
+        "sha256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-quote-combining-mark-csv/cells.csv",
+        "sha256": "e16ca437387c6b2aa5b3d82d8ecbb2f0e1ae9b442382980b140cfea09d5759e0"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-quote-combining-mark-tsv/cells.tsv",
+        "sha256": "96f6a0aa1123a85032a9aa264095a23f2b7a573398f73714b9b759a61cc72807"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-rendered-svg/graph.svg",
+        "sha256": "4be8aca0dbc57facaf76560622212843a2a9c38992d429ffe0cc8222ccff3f8f"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-standard-quoted-controls-csv/cells.csv",
+        "sha256": "513e99de6237e93f8a3728c3df523c952bf32a9ba49978e13b3ba848c5796437"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-standard-quoted-controls-tsv/cells.tsv",
+        "sha256": "412150264d1a9faf3c23925518138bc7aaf2b1242ae52d701db0fe2330ce0535"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-unicode-scalar-preservation-csv/cells.csv",
+        "sha256": "aaf173bf10ee4f1c802be3d23490dcfef033b29f7d98ccb47b14c5bf520467e5"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-unicode-scalar-preservation-tsv/cells.tsv",
+        "sha256": "fe6cacedab3b471656e0e76a5a037758a72fe56b583027b59ea1a53d06c007f0"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-without-expressions-json/complete.json",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-without-expressions-json/restored.axiom",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-without-expressions-latex/complete.latex",
+        "sha256": "7d77d0bfd6cb576e9d66eba8b9d52c065291ae225eae730006ec45a4edf70636"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-without-expressions-latex/restored.axiom",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-without-expressions-markdown/complete.markdown",
+        "sha256": "587c57a785de81ef3ccf64e1431718a2fec700ba378b5f87664a2a236f05b5dd"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-without-expressions-markdown/restored.axiom",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-without-expressions-mathml/complete.mathml",
+        "sha256": "abf6ed4f85d65a58cbc8c1b696567d38ca4d69a73df1a243383aaa915e5f3efb"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/cli-to-mcp-without-expressions-mathml/restored.axiom",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-bom-header-csv/cells.csv",
+        "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-bom-header-tsv/cells.tsv",
+        "sha256": "363cb0e1e92dd902adc3a166d48ec39f5994f9db7ade75872d699a3b97bf0705"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-combining-leading-header-csv/cells.csv",
+        "sha256": "1102d0c2fce8881128c3b9f9b6185511943546f4aa404e89644537a5cfd0ac82"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-combining-leading-header-tsv/cells.tsv",
+        "sha256": "938b48a57724963fd2e9adb0e1d3c2c5f239e7f84a879574f64b568685639cf2"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-combining-leading-row-cell-csv/cells.csv",
+        "sha256": "b34bc290a9c17bd6d00bca061bd3a9c9e94a09f8a404aeed4bc4ddd6058f1103"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-combining-leading-row-cell-tsv/cells.tsv",
+        "sha256": "e1df2830965de6682e9f1612b5ab48b7af993fbf5f2474f37891cad4e07a852a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-empty-single-column-csv/cells.csv",
+        "sha256": "a4ac417d5aea856b02ffcc1e240cfe3c55ef44073e5d893673dbb9fe6e741bc4"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-empty-single-column-tsv/cells.tsv",
+        "sha256": "a4ac417d5aea856b02ffcc1e240cfe3c55ef44073e5d893673dbb9fe6e741bc4"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-foreign-csv-file-bom/foreign-restored.csv",
+        "sha256": "3e0229d10db286a4ba7dd2e6e69a41a1a03128c563649b40db307d3634a7bc11"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-foreign-csv-file-bom/foreign.csv",
+        "sha256": "5737baf2035931406e7bfac63a317dcd2293b90a8f305b24e8a2cd30aac03e0a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-foreign-csv-quoted-content-bom/foreign-restored.csv",
+        "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-foreign-csv-quoted-content-bom/foreign.csv",
+        "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-foreign-csv-quoted-leading-combining/foreign-restored.csv",
+        "sha256": "e2660e96319f922dd5cac4e1332674eaa72f3dccd817c691bc7ae299efceb1c6"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-foreign-csv-quoted-leading-combining/foreign.csv",
+        "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-foreign-tsv-quoted-leading-combining/foreign-restored.tsv",
+        "sha256": "e2660e96319f922dd5cac4e1332674eaa72f3dccd817c691bc7ae299efceb1c6"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-foreign-tsv-quoted-leading-combining/foreign.tsv",
+        "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-mixed-json/complete.json",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-mixed-json/restored.axiom",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-mixed-latex/complete.latex",
+        "sha256": "5cf7ca1f58970c14f068b88e43d801d8a50268521b39a976de2f22afbfe71db4"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-mixed-latex/restored.axiom",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-mixed-markdown/complete.markdown",
+        "sha256": "42f05bfd6381e0a0c937f775670223008dcf83779003c547f31b1d9498a62948"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-mixed-mathml/complete.mathml",
+        "sha256": "77b61957995c591ed061db8d0bad10749261ff357c57a16e44bab75e2b6502fc"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-mixed-mathml/restored.axiom",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-original-pdf/embedded.axiom",
+        "sha256": "beaf4ac003535f58a4a08cb188908c7223ca1723ef03f6220c998fae2fe6ba6e"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-mixed-markdown/restored.axiom",
+        "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-original-png/embedded.axiom",
+        "sha256": "6f0307c5b68d944901243ef18719f1d95582a8c0988331c26ef9e6f38f5d82c6"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-original-pdf/原始 附件.pdf",
+        "sha256": "731fd8eb960b23b31e2a1d76d7eb4978e5428240186902dfa6ea3d7b816ceba0"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-original-png/原始 附件.png",
+        "sha256": "3b7ee1a6d3e39f45e9bcc74c9ca9c7979af8bdbdd16dbcf5896333e8e820767e"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-original-svg/embedded.axiom",
+        "sha256": "5042a6adc06fb0b7588f71d729716827efd782e695d03c0bdb3c8915667d6446"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-original-svg/原始 附件.svg",
+        "sha256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-quote-combining-mark-tsv/cells.tsv",
+        "sha256": "96f6a0aa1123a85032a9aa264095a23f2b7a573398f73714b9b759a61cc72807"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-rendered-svg/graph.svg",
+        "sha256": "4be8aca0dbc57facaf76560622212843a2a9c38992d429ffe0cc8222ccff3f8f"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-quote-combining-mark-csv/cells.csv",
+        "sha256": "e16ca437387c6b2aa5b3d82d8ecbb2f0e1ae9b442382980b140cfea09d5759e0"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-standard-quoted-controls-csv/cells.csv",
+        "sha256": "513e99de6237e93f8a3728c3df523c952bf32a9ba49978e13b3ba848c5796437"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-standard-quoted-controls-tsv/cells.tsv",
+        "sha256": "412150264d1a9faf3c23925518138bc7aaf2b1242ae52d701db0fe2330ce0535"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-unicode-scalar-preservation-csv/cells.csv",
+        "sha256": "aaf173bf10ee4f1c802be3d23490dcfef033b29f7d98ccb47b14c5bf520467e5"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-unicode-scalar-preservation-tsv/cells.tsv",
+        "sha256": "fe6cacedab3b471656e0e76a5a037758a72fe56b583027b59ea1a53d06c007f0"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-without-expressions-json/complete.json",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-without-expressions-json/restored.axiom",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-without-expressions-latex/complete.latex",
+        "sha256": "7d77d0bfd6cb576e9d66eba8b9d52c065291ae225eae730006ec45a4edf70636"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-without-expressions-latex/restored.axiom",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-without-expressions-markdown/complete.markdown",
+        "sha256": "587c57a785de81ef3ccf64e1431718a2fec700ba378b5f87664a2a236f05b5dd"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-without-expressions-markdown/restored.axiom",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-without-expressions-mathml/complete.mathml",
+        "sha256": "abf6ed4f85d65a58cbc8c1b696567d38ca4d69a73df1a243383aaa915e5f3efb"
+      },
+      {
+        "file": "artifacts/format-roundtrip/runs/83edffaec3db41f398b1e440a570c46c/mcp-to-cli-without-expressions-mathml/restored.axiom",
+        "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+      },
+      {
+        "file": "artifacts/workspace-radians/ReferenceResults.json",
+        "sha256": "32a1335fd3c790cea659c061003f5b7c2b55ae7269300074b90c7801e6335237"
+      },
+      {
+        "file": "artifacts/geometry-measurement/ReferenceResults.json",
+        "sha256": "4cf93f67c2b951d6fca17fe8cfd7d4a913b46163460eecefca20fcd286fd5f05"
+      },
+      {
+        "file": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+        "sha256": "8c3fc675f916dc4bd95beeb71604d22a42ff45115a771baf6a7415e85fe3fe67"
+      },
+      {
+        "file": "artifacts/geometry-measurement/LinearReferenceResults.json",
+        "sha256": "19fc654ea34158c083ea1ac5571e4e32e518e6a0b85ab618b641bb221e362c3c"
+      },
+      {
+        "file": "artifacts/discrete-exact/ReferenceResults.json",
+        "sha256": "8288d1366f6bd8eca840d62a44d6ee029094f49f8f99f1378549cc05d1f1a039"
+      },
+      {
+        "file": "artifacts/discrete-distribution/ReferenceResults.json",
+        "sha256": "bdf21117bb9928e56413b6233e73d4641f628997e55debc044e7cd21feabae6c"
+      },
+      {
+        "file": "artifacts/radian-propagation/ReferenceResults.json",
+        "sha256": "3dc033c597a54e8e0666ade8b9667334d280e878c7b3036f5130123b71cd5734"
+      },
+      {
+        "file": "artifacts/elementary-graphs/ReferenceResults.json",
+        "sha256": "1172fc68226d31f95a829fa5baaa3987a5e8a2df465013e4ff81ad409d843e04"
+      },
+      {
+        "file": "artifacts/reciprocal-domain/ReferenceResults.json",
+        "sha256": "8d593fe787cfb0164b5f57789a55595200493d4a6ebc15b593f0ff8fdfbe6fc5"
+      },
+      {
+        "file": "artifacts/graph-contacts/ReferenceResults.json",
+        "sha256": "d580cc622a8a89a4978e841a0cfbcf37a3da4456ef3eaa00e91fd5b3d1c0e0a7"
+      },
+      {
+        "file": "artifacts/radians/ReferenceResults.json",
+        "sha256": "4a36170211d4101ae3cd33350733d4c77ae0c62e92804b79fa24ee9f62b4a0d0"
+      },
+      {
+        "file": "artifacts/matrix-range/ReferenceResults.json",
+        "sha256": "ff3f003c2df9f87d0b37b59b2f5669ca92992944f774cd95ad66ff4dbe3cd5f9"
+      },
+      {
+        "file": "artifacts/inference-quantiles/NativeResults.json",
+        "sha256": "030f73a1db897f75fef066f8862963b1548b34fffbec36d0f10ae74140596814"
+      },
+      {
+        "file": "artifacts/inference-quantiles/ReferenceResults.json",
+        "sha256": "c1e91ff9a6d9a1b71e25394978f7c68910a7922d4b83e7323f3edec59f6f6505"
+      },
+      {
+        "file": "artifacts/matrix-quadrature/ReferenceResults.json",
+        "sha256": "5f309bdc5e6e368d6a6d37c00ff0432b08367f90d5c50a184026a5c9d9f6d51e"
+      },
+      {
+        "file": "artifacts/planar-geometry/ReferenceResults.json",
+        "sha256": "aa1731d3eb3a92c2511cc0501c9250e84a90f19a47fafcd7ef3facf66244af67"
+      },
+      {
+        "file": "artifacts/factored-conic-intersections/ReferenceResults.json",
+        "sha256": "f891e073d2b50a84362846f53305d8e230ae24a850226de629cef35e1492caec"
+      },
+      {
+        "file": "artifacts/centered-rank-one/ReferenceResults.json",
+        "sha256": "cc62ca6311dd1e74694f28b8d1af6ba33fa507250e7e93807cf386b574116552"
+      },
+      {
+        "file": "artifacts/polynomial-factor/ReferenceResults.json",
+        "sha256": "707d2989a3391a6a376762a7517cb407e695ed4dc00d4fcb862a52f6ffa5f3a7"
+      },
+      {
+        "file": "artifacts/native-polynomial-solve/ReferenceResults.json",
+        "sha256": "0717f1ab466ec2b0c6546d8e0e6c24be37511c552c9dee4cc803c770a39fbf7f"
+      },
+      {
+        "file": "artifacts/polynomial-exclusions/ReferenceResults.json",
+        "sha256": "e497c792903ecbb4051ab18d73b0bb014524eb8ca2c4f2468ffa75bc6f73e80b"
+      },
+      {
+        "file": "artifacts/quadratic-projection/ReferenceResults.json",
+        "sha256": "480c657b74b6f5d7c18d4056ecb46c3621cd2a118d28ad522577831d440f66c7"
+      },
+      {
+        "file": ".native-math/BuildReceipt.json",
+        "sha256": "28ae2e782f22e0e82f462c3af9adfcb143bac3364440c9e39b518b94439fbbc9"
+      },
+      {
+        "file": ".native-math/logs/flint.log",
+        "sha256": "e1f36cd4da77f825243031578ea4b0b4cc03a9fad34ff404360916794dd58660"
+      },
+      {
+        "file": ".native-math/logs/gmp.log",
+        "sha256": "c617f5c68d8355a90daf5c2337fb78bd8e7c6db2e8e8fb0db78bf8cd4d0ed7cc"
+      },
+      {
+        "file": ".native-math/logs/mpfr.log",
+        "sha256": "dcb38613d7d126cffba2828fd2c82a329bf002fc2cfed4548bf9afc983b7e19d"
+      },
+      {
+        "file": ".native-math/logs/symengine.log",
+        "sha256": "578d070087b22cf1a3dc9ee5c88968553ec81fe38c330c6c987e2fe0d62bb050"
+      }
+    ],
+    "exclusions": "OS diagnostics omitted from the copy. Original archive digests recorded above. Separate native format data archive was checked independently."
+  },
+  "physicalAcceptance": "pending"
+}

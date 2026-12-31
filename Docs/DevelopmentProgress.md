@@ -1,5 +1,24 @@
 # Axiom development continuation
 
+## PR 2 original Mac readback from codex/cloud-computation-20261231
+
+Parent `0b8c18459b12e37c28440a25a05f319bf01ce05e`. The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415/job/163905473966)
+failed at pointer hover. [Verified archive results](Evidence/Cloud-Native-d47f6f6.json)
+and [original file bytes excluding OS diagnostics](Evidence/Cloud-Native-d47f6f6.zip) belong to
+`d47f6f677b335a8c57b00918d9ad853a11a9e798`, the merge tree of the same contents as `2348378d5bdaed515b33d1fdec5d2e32c2c08617`.
+On macOS 27.0.1 arm64 with Xcode 27.1, 1,322 XCTest and 131 Swift Testing methods
+completed with no errors or skips, followed by 54 executable suites. Original
+complex, exact polynomial, Core ML recognition, programmatic correction and
+network-denied checks are itemized in the report. One disk-write diagnostic
+for axiom-mcp recorded 8,589.95 MB over 1,275 seconds without a termination.
+Measure repeated model loads separately before attributing this to one request.
+
+The old hover failure prevented drag and autosave on PR 2. See the separate
+[successful point run](https://github.com/airanluo-dot/Axiom/actions/runs/52941743467)
+and [subsequent UI checks](https://github.com/airanluo-dot/Axiom/actions/runs/52945996033).
+Repeat python3 script/run_reference_checks.py and the full packaged Mac suite on
+the combined source. Physical acceptance remains open.
+
 ## Focused Mac checks for the new point inspector and offline help bundle
 
 Parent `354fc16c4f179583bc543f3b3461134fceb9f70e`, `codex/cloud-student-20261231`, Build 66.
@@ -20,6 +39,12 @@ and [raw outputs](Evidence/Cloud-PointCoordinates66.zip) are from Linux before t
 Both helpers went from 0/7 to 7/7 verified drag and readback pairs. Mouse coordinates keep the shortest round-tripping decimal, while an untouched 1/3 or a higher-precision decimal keeps its exact value. A keyboard step now acts directly on graph coordinates. The points inspector uses the same point and axis bindings as plot.interaction. Thirty-four selected XCTest methods, both student cross-reads and the real interface checks passed.
 
 Run python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui on the authorized Mac. The 506b355 readback had a disabled AX readout. Its replacement still needs live confirmation. Physical VoiceOver and trackpad use remain pending.
+
+## 根线程独立原件复核：506学生流程成功，完整Build66仍失败
+
+原源码506b355e的ZIP已通过只读运行[52945302821](https://github.com/airanluo-dot/Axiom/actions/runs/52945302821)独立核对，1项XCUITest、5项原生组件、5项音频及12项格式交换实际通过；57个Canvas探针匹配，点拖动/键盘/Undo/Redo/系统重开和打开文档的自动保存都有原始文件与真实CLI/MCP读回。见[完整复核](NativePointSuccessReview.md)，包括原截图、摘要和仍然存在的AX Disabled、长分数及点导数提示问题。物理验收未完成。
+
+Build66完整运行[52940573415](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415)现已结束：Linux XML为1286 XCTest及73 SwiftTesting全过、无跳过；Mac的54个独立参考脚本全过，最后学生UI仍在旧的点追踪断言失败。实际checkout d47f6f6与PR头2348378整棵树相同；不能把506专项成功记为该完整运行成功。[完整Mac日志与结论](Evidence/Build66-Native-Summary.json)已保存。下一次完整整合必须包含506之后的修复并实际重跑。
 
 ## Verified original Mac point workflow and independent Build 66 portable run
 

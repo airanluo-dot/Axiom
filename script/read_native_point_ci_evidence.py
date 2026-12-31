@@ -11,8 +11,9 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "artifacts/native-point-evidence-readback"
 ARCHIVES = [
-    ("Docs/Evidence/Cloud-Student-92d1709.zip", 11301944, "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8"),
-    ("Docs/Evidence/Cloud-NativeFormat-92d1709.zip", 7474414, "c0af4f29ace1867897b9d580e6662633bde6adc92818313fdbf2f129fc86a6fd"),
+    ("Docs/Evidence/Cloud-Student-506b355.zip", 15041729, "71bff283ddcbc75508e4bbde3e4eb0198f97ec432bff28b347366156ea5c2790"),
+    ("Docs/Evidence/Cloud-NativeFormat-506b355.zip", 7474452, "0c5566a44930a034fd922844548eb404868604d7e4938fce7a88e6c389e0fce9"),
+    ("Docs/Evidence/Cloud-Core-d47f6f6.zip", 3063824, "a7e9a2868d59f07a8cb0f9768ccec241e64a340c9580ee53c3244b8a9f28a3a1"),
 ]
 
 
@@ -22,8 +23,10 @@ def emit(label, value):
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    index = {"schemaVersion": 1, "sourceCommit": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",
-             "sourceRun": 52936835735, "sourceRunConclusion": "failure",
+    index = {"schemaVersion": 1, "nativeSourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+             "nativeSourceRun": 52941743467, "nativeSourceRunConclusion": "success",
+             "portableSourceCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+             "portableSourceRun": 52940573415, "portableJob": 163905474610,
              "readerSucceeded": False, "networkUsedByReader": False,
              "scope": "Read and hash original repository archives only. No product or native test execution.",
              "archives": []}
@@ -43,13 +46,17 @@ def main():
                     continue
                 choose = (short in ("failure.png", "99-final-ui-state.png", "failure-accessibility.txt",
                                     "99-final-ui-state-accessibility.txt", "UIResults.json", "ReadbackResults.json",
-                                    "NativeStudentUIResults.json", "NativeResults.json")
+                                    "NativeStudentUIResults.json", "NativeResults.json", "AutosaveResults.json",
+                                    "ReferenceSuiteResults.json", "native-svg-evidence.json",
+                                    "01-entered-curves-and-intersections.png", "15-point-after-reopen.png",
+                                    "10-point-after-drag-accessibility.txt", "15-point-after-reopen-accessibility.txt")
                           or info.filename.endswith(".xml")
                           or ("test-without-building" in short and info.filename.endswith((".log", ".stdout", ".stderr"))))
                 if not choose:
                     continue
-                if info.file_size > 8 * 1024 * 1024:
-                    entry["selected"].append({"path": info.filename, "notRead": "Over 8 MiB selected-file limit"})
+                limit = 128 * 1024 * 1024 if short == "NativeResults.json" else 8 * 1024 * 1024
+                if info.file_size > limit:
+                    entry["selected"].append({"path": info.filename, "notRead": "Over selected-file byte limit", "limit": limit})
                     continue
                 data = archive.read(info)
                 item = {"archive": name, "path": info.filename, "bytes": len(data),
@@ -64,7 +71,8 @@ def main():
                     root = ET.fromstring(data)
                     cases = list(root.iter("testcase"))
                     emit("AXIOM_XUNIT", {**item, "root": root.tag, "attributes": root.attrib,
-                        "caseCount": len(cases), "cases": [c.attrib for c in cases],
+                        "caseCount": len(cases), "cases": [c.attrib for c in cases[:100]],
+                        "printedCasesTruncated": len(cases) > 100,
                         "failures": [{"attributes": c.attrib, "messages": [ET.tostring(e, encoding="unicode")
                                      for e in c if e.tag in ("failure", "error")]}
                                      for c in cases if any(e.tag in ("failure", "error") for e in c)],
