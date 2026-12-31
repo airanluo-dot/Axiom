@@ -67,6 +67,11 @@ struct WorkspaceView: View {
                         .accessibilityIdentifier("workspace.inspector")
                 }
         }
+        .background {
+            WorkspaceWindowSizingObserver()
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
         .searchable(text: $searchText, placement: .sidebar, prompt: "搜索表达式、笔记与数据")
         .navigationTitle(workspace.title == "Untitled" ? "未命名" : workspace.title)
         .toolbar { toolbar }

@@ -1,6 +1,7 @@
 import AppKit
 import CryptoKit
 import Foundation
+import UniformTypeIdentifiers
 import XCTest
 import XCUIAutomation
 
@@ -214,6 +215,7 @@ final class FinderWorkflowUITests: XCTestCase {
             let clickTarget = elementObservation(target.item)
             try require(sameClickTarget(confirmedSelection["selectionTarget"] as? [String: Any] ?? [:], clickTarget),
                         "The double-click target changed after its actual file URL was confirmed")
+            output.receipt["handlersBeforeClick"] = handlerObservation(document, expected: appURL)
             output.receipt["doubleClick"] = [
                 "method": "doubleClick", "target": clickTarget,
                 "finderForeground": true, "issuedUptime": ProcessInfo.processInfo.systemUptime]
@@ -221,8 +223,9 @@ final class FinderWorkflowUITests: XCTestCase {
             try output.retain()
             target.item.doubleClick()
 
-            try require(app.wait(for: .runningForeground, timeout: 30),
-                        "Finder double-click did not activate the configured Axiom application")
+            let activated = app.wait(for: .runningForeground, timeout: 30)
+            output.receipt["handlersAfterClick"] = handlerObservation(document, expected: appURL)
+            try require(activated, "Finder double-click did not activate the configured Axiom application")
             output.receipt["reopenedApp"] = try actualApp(appURL)
             let reopenedWindow = try originalStudentWindow(app, rowIDs)
             output.ownedWindow = reopenedWindow
@@ -499,6 +502,41 @@ final class FinderWorkflowUITests: XCTestCase {
         if button.exists { button.click() }
         else if radio.exists { radio.click() }
         else { throw Failure(message: "The actual picker has no 2D control") }
+    }
+
+    /// Distinguish an unregistered file type, a second build of this app, and
+    /// a running document window that never returned to the foreground. Read
+    /// only the system routing state for the already verified fixture.
+    @MainActor
+    private func handlerObservation(_ document: URL, expected: URL) -> [String: Any] {
+        let workspace = NSWorkspace.shared
+        let selected = workspace.urlForApplication(toOpen: document)
+        let available = workspace.urlsForApplications(toOpen: document)
+        let active = workspace.frontmostApplication
+        let running = NSRunningApplication.runningApplications(withBundleIdentifier: "io.github.airanluo-dot.Axiom")
+        let expectedPath = expected.resolvingSymlinksInPath().standardizedFileURL.path
+        func matches(_ url: URL?) -> Bool {
+            url?.resolvingSymlinksInPath().standardizedFileURL.path == expectedPath
+        }
+        let type = try? document.resourceValues(forKeys: [.contentTypeKey])
+        let category: String
+        switch active?.bundleIdentifier {
+        case "com.apple.finder": category = "Finder"
+        case "io.github.airanluo-dot.Axiom": category = matches(active?.bundleURL) ? "packaged-Axiom" : "other-Axiom"
+        case nil: category = "unknown"
+        default: category = "other"
+        }
+        return [
+            "contentType": type?.contentType?.identifier ?? "unknown",
+            "hasDefaultHandler": selected != nil,
+            "defaultIsPackagedApp": matches(selected),
+            "defaultIsAxiom": selected.map { Bundle(url: $0)?.bundleIdentifier == "io.github.airanluo-dot.Axiom" } ?? false,
+            "availableHandlerCount": available.count,
+            "packagedAppIsAvailable": available.contains { matches($0) },
+            "runningAxiomCount": running.count,
+            "packagedAppPIDs": running.filter { matches($0.bundleURL) }.map(\.processIdentifier),
+            "foreground": category
+        ]
     }
 
     @MainActor

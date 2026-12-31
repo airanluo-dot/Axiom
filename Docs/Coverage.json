@@ -10800,12 +10800,12 @@
   ],
   "developmentCheckpoint": {
     "build": 73,
-    "branch": "codex/cloud-computation-20261231",
+    "branch": "codex/cloud-student-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+    "implementationParent": "6991494bae9436f19ec3521953e1084077b88843",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build 73 integrates the explicit parser stack on the 71 line with the parallel 72 verification evidence. All earlier results remain scoped to their tested sources.",
-    "ciStatus": "A separate native focused run on c215854 is independent of final integrated evidence.",
+    "validation": "Earlier Mac recordings show an inspector-expanded document at width 1178 on a 1024-point display. A point document had grown to 1143. The later 70 run passed both original methods at width 1024. A document-local observer now constrains automatic oversized width, excluding live or user resizing, sheets, full screen and multi-display frames. Added four Linux frame tests. A first test found that CGRect.infinite uses finite sentinel components. Explicit infinite-rectangle rejection now passes the original controls.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10929,8 +10929,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "ec17f794597e3acbe5696cbf5019fef78244e374ecb3f27fa116b6a796b4973e",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ParsingStack71.json",
+    "sourceFingerprint": "6cb94224a98a545a868fd64f251d5f5e0f86dcd0d8070439818e441dee2453e4",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-RestoredWidth73.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
