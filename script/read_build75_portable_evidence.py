@@ -83,7 +83,9 @@ def main():
         area.append({"path": path, "bytes": len(selected[path]),
                      "SHA256": transport.checksum(selected[path]), "caseCount": 38,
                      "cliPassed": 38, "mcpPassed": 37, "failures": failures,
-                     "binarySHA256": receipt["binarySHA256"], "binaryDirectory": receipt["binaryDirectory"]})
+                     "binarySHA256": receipt["binarySHA256"],
+                     "recordedBinaryDirectory": receipt.get("binaryDirectory"),
+                     "recordedBinaryPaths": receipt.get("binaryPaths")})
     report = {"schemaVersion": 1, "readerCommit": os.environ.get("GITHUB_SHA"),
               "sourceRun": RUN, "sourceJob": JOB, "sourceCommit": SOURCE,
               "sourceTree": TREE, "sourceFingerprint": FINGERPRINT,
