@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "scope": "CAS-001/CAS-015: exact zero-real-root factor proofs and unchanged unresolved branches; fixed expected mathematical results, not full algebra acceptance",
+  "baseSource": "db1851c0ef4a4b7776a695a1b85d880fada6e07c",
+  "reference": {
+    "caseCount": 22,
+    "maximumULPs": 8,
+    "numericalCoordinateAbsoluteTolerance": "1e-8",
+    "note": "Only unresolved cubic/quartic controls use the existing solver's 1e-8 absolute coordinate allowance. No tolerance from any original suite is changed.",
+    "positivePolynomials": {
+      "quartic": {
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        "squares": [
+          {
+            "weight": "1",
+            "coefficients": [
+              "-1/2",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "weight": "1",
+            "coefficients": [
+              "1/2",
+              "1"
+            ]
+          }
+        ],
+        "positiveConstant": "1/2"
+      },
+      "reflectedQuartic": {
+        "coefficients": [
+          "1",
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        "squares": [
+          {
+            "weight": "1",
+            "coefficients": [
+              "-1/2",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "weight": "1",
+            "coefficients": [
+              "-1/2",
+              "1"
+            ]
+          }
+        ],
+        "positiveConstant": "1/2"
+      },
+      "translatedQuartic": {
+        "coefficients": [
+          "79",
+          "-107",
+          "54",
+          "-12",
+          "1"
+        ],
+        "squares": [
+          {
+            "weight": "1",
+            "coefficients": [
+              "17/2",
+              "-6",
+              "1"
+            ]
+          },
+          {
+            "weight": "1",
+            "coefficients": [
+              "-5/2",
+              "1"
+            ]
+          }
+        ],
+        "positiveConstant": "1/2"
+      },
+      "degreeSix": {
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        "squares": [
+          {
+            "weight": "1",
+            "coefficients": [
+              "1/2",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "positiveConstant": "3/4"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "strict-positive-irreducible-quartic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "negative-polynomial-same-empty-zero-set",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "-(x^4+x+1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "rational-content-same-empty-zero-set",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(7/13)*(x^4+x+1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "translated-positive-quartic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-3)^4+(x-3)+1)=0",
+          "lower": -4,
+          "upper": 6
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "translatedQuartic"
+      ]
+    },
+    {
+      "id": "reflected-positive-quartic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4-x+1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "reflectedQuartic"
+      ]
+    },
+    {
+      "id": "two-empty-irreducible-quartics",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)*(x^4-x+1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic",
+        "reflectedQuartic"
+      ]
+    },
+    {
+      "id": "repeated-empty-quartic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)^3=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "original-rational-pole",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)/(x-1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [
+          "1"
+        ],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "cancelled-original-pole",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-1)*(x^4+x+1))/(x-1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [
+          "1"
+        ],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "original-irrational-poles",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)/(x^2-2)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "known-rational-root-plus-empty-factor",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)*(3*x-1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "1/3"
+        ],
+        "exactRoots": [
+          "1/3"
+        ],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "known-quadratic-roots-plus-empty-factor",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)*(x^2-2)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ],
+        "exactRoots": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "outside-interval-known-root-plus-empty-factor",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)*(x-1)=0",
+          "lower": 2,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "closed-endpoint-known-root-plus-empty-factor",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)*(x+2)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-2"
+        ],
+        "exactRoots": [
+          "-2"
+        ],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "explain-empty-factor",
+      "request": {
+        "operation": "explain.solve",
+        "arguments": {
+          "expression": "(x^4+x+1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true,
+        "zeroRootProofSteps": 1,
+        "unresolvedSteps": 0
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "explain-known-roots-plus-empty-factor",
+      "request": {
+        "operation": "explain.solve",
+        "arguments": {
+          "expression": "(x^4+x+1)*(x^2-2)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "roots": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ],
+        "exactRoots": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true,
+        "zeroRootProofSteps": 1,
+        "unresolvedSteps": 0
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "positive-cubic-root-count-is-not-isolation",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^3-x-1=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "roots": [
+          "plastic"
+        ],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true,
+        "numericalCoordinateAbsoluteTolerance": "1e-8"
+      }
+    },
+    {
+      "id": "positive-quartic-root-count-is-not-isolation",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^4-2=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "roots": [
+          "-fourthroot(2)",
+          "fourthroot(2)"
+        ],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true,
+        "numericalCoordinateAbsoluteTolerance": "1e-8"
+      }
+    },
+    {
+      "id": "higher-degree-empty-factor-stays-unresolved",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^6+x^3+1=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "undetermined",
+        "isComplete": false,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      },
+      "positiveFactorCertificates": [
+        "degreeSix"
+      ]
+    },
+    {
+      "id": "empty-and-unresolved-factor-branches",
+      "request": {
+        "operation": "explain.solve",
+        "arguments": {
+          "expression": "(x^4+x+1)*(x^3-x-1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "roots": [
+          "plastic"
+        ],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true,
+        "numericalCoordinateAbsoluteTolerance": "1e-8",
+        "zeroRootProofSteps": 1,
+        "unresolvedSteps": 1
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    },
+    {
+      "id": "existing-quadratic-empty-control",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": true
+      }
+    },
+    {
+      "id": "empty-original-domain-is-preserved",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)/(x-x)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "maximumULPs": 8,
+        "excludedPoints": [],
+        "exclusionsAreComplete": null
+      },
+      "positiveFactorCertificates": [
+        "quartic"
+      ]
+    }
+  ]
+}
