@@ -130,3 +130,23 @@ FormulaTree、FormulaEditing、FormulaPresentationParser 三个文件与基准 b
 故不存在覆盖它们的并行修改。本候选仍在独立分支，未写 main、PR2、版本、覆盖清单或原生缓存。
 workflow 另纠正旧函数上下文脚本的参数和默认产物收集位置；18 条基线夹具及新接口检查器
 原样保留。候选的实际 Linux CI 结果须在下一节补证，原生 UI/实机仍未执行。
+
+## 首次修复真实结果与同类边界追加检查
+
+[run 52943897882/job163916621091](https://github.com/airanluo-dot/Axiom/actions/runs/52943897882/job/163916621091)
+已成功，实际源码 `002d3c5392206914861e598356a61861b50f2d42`、指纹
+`3719060c1e3d07471946012be65cbc17f91c8a5fa2f1beef24eb0387b60a6a88`。两项依赖检查通过，18 个 XCTest 方法全部通过；
+原 18 个固定编辑样本全部恢复期望 AST 和值，CLI/MCP 各 18/18，`verificationIssues=[]`。
+原夹具 SHA `cc2c8c5f6e2414812066472ab1067e79bc77a3b93b2584e2b444be931972f7b9` 和新检查器 SHA 与数学失败基线完全相同。
+旧函数上下文及互操作脚本按原入口实际执行，CLI/MCP 各 10/10，无 verificationErrors。
+
+原始 JSON 请求/回复、实际生成源串、xunit、来源及产物元数据永久保存在
+`Docs/Evidence/FormulaInsertion-After18/`。JSON/XML 从实际 job log 的明确标记提取，
+仅移除 GitHub 时间戳前缀（包含日志分段的 BOM），没有重新生成数学响应。
+产物 [18320569950](https://github.com/airanluo-dot/Axiom/actions/runs/52943897882/artifacts/18320569950)
+服务端 SHA 已记录；未声称本地独立下载校验。仍是 Linux 共享模型与接口测试，不是原生界面验收。
+
+继续核对同一序列化边界发现：分组下标 `{a}_{1}` 会在共享 normalizer 中合并为
+`a_1`；Unicode `′″‴` 会规范为标识符中的 apostrophe。只检查源串最后一个字母或数字
+尚不能覆盖它们。后续将保留原 18 条夹具/期望不变，增加专属固定编辑控制，先验证这些
+尾部规范化条件，不通过修改共享 Parser 或用户合法名称来处理。此处尚无追加控制的运行结果。
