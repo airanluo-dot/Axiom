@@ -58,6 +58,13 @@ def check_configuration(root=ROOT):
             and project.count('BUNDLE_LOADER = "$(TEST_HOST)";') == 2
             and 'dependencies = (C60000000000000000000005);' in project,
             'Debug/Release test bundle settings are not associated with the actual Axiom app')
+    entries = scheme.findall('./BuildAction/BuildActionEntries/BuildActionEntry')
+    require(len(entries) == 2 and all(e.get('buildForTesting') == e.get('buildForRunning') == 'YES' for e in entries)
+            and {e.find('BuildableReference').get('BlueprintIdentifier') for e in entries} == {HOST_ID, TARGET_ID},
+            'The scheme needs both the runnable app and component test buildables')
+    launch = scheme.find('./LaunchAction/BuildableProductRunnable/BuildableReference')
+    require(launch is not None and launch.get('BlueprintIdentifier') == HOST_ID,
+            'The destination must be the application, never the XCTest bundle')
     action = scheme.find('./TestAction')
     references = scheme.findall('./TestAction/Testables/TestableReference')
     require(action is not None and action.get('buildConfiguration') == 'Debug'
@@ -336,10 +343,24 @@ def main():
                   '-configuration', 'Debug', '-destination', 'platform=macOS,arch=arm64',
                   '-derivedDataPath', derived, 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', 'CODE_SIGN_STYLE=Manual']
         run('build-for-testing', common + ['-resultBundlePath', output / 'Build.xcresult', 'build-for-testing'], timeout=1800)
-        _, settings_text = run('actual-build-settings', common + ['-quiet', '-showBuildSettings', '-json'])
-        settings = parse_json(settings_text)
-        (output / 'BuildSettings.json').write_text(json.dumps(settings, indent=2) + '\n')
-        app = check_build_settings(settings, derived)
+        # Capture the actual Xcode product identity immediately. A failure
+        # to query additional build settings must stay visible without
+        # preventing diagnostic execution of independently verified products.
+        generated = sorted((derived / 'Build/Products').glob('*.xctestrun'))
+        require(len(generated) == 1, 'Xcode did not generate one unambiguous component xctestrun')
+        (output / 'Generated.xctestrun').write_bytes(generated[0].read_bytes())
+        app = (generated[0].parent / 'Debug/Axiom.app').resolve(strict=True)
+        require(app.is_relative_to(derived.resolve()), 'Generated host escaped its isolated build')
+        try:
+            _, settings_text = run('actual-build-settings',
+                                   common + ['build-for-testing', '-quiet', '-showBuildSettings', '-json'])
+            settings = parse_json(settings_text)
+            (output / 'BuildSettings.json').write_text(json.dumps(settings, indent=2) + '\n')
+            require(check_build_settings(settings, derived) == app, 'Built host and generated run disagree')
+            receipt['actualBuildSettingsVerified'] = True
+        except Exception as error:
+            receipt['actualBuildSettingsVerified'] = False
+            receipt['verificationIssues'].append('Application and test build settings: ' + str(error))
         info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
         configured = parse_json((ROOT / 'Sources/AxiomVersion/Resources/Version.json').read_bytes())
         require(info.get('CFBundleIdentifier') == APP_IDENTIFIER and info.get('CFBundleExecutable') == 'Axiom'
@@ -349,14 +370,11 @@ def main():
                        appInfo={key: info.get(key) for key in ('CFBundleIdentifier', 'CFBundleExecutable',
                                                              'CFBundleVersion', 'CFBundleShortVersionString')},
                        signingScope='local ad-hoc Debug test host only; no distribution signature or notarization')
-        generated = sorted((derived / 'Build/Products').glob('*.xctestrun'))
-        require(len(generated) == 1, 'Xcode did not generate one unambiguous component xctestrun')
         data = plistlib.loads(generated[0].read_bytes())
         prepared_data, identity = configured_test_run(data, generated[0], app, probes)
         prepared = generated[0].with_name('AxiomNativeComponent-Configured.xctestrun')
         require(not prepared.exists(), 'Configured xctestrun already exists')
         prepared.write_bytes(plistlib.dumps(prepared_data, sort_keys=False))
-        (output / 'Generated.xctestrun').write_bytes(generated[0].read_bytes())
         (output / 'Configured.xctestrun').write_bytes(prepared.read_bytes())
         receipt['generatedTestRun'] = dict(identity, originalSHA256=digest(generated[0]), configuredSHA256=digest(prepared),
                                            executedPath=str(prepared))
@@ -413,7 +431,8 @@ def main():
                     'A linked dependency receipt or actual binary changed during the test')
         except Exception as error:
             receipt['verificationIssues'].append(str(error))
-        receipt['passed'] = (not receipt['verificationIssues'] and receipt['nativeExecution'] == 'passed'
+        receipt['passed'] = (not receipt['verificationIssues'] and receipt.get('actualBuildSettingsVerified') is True
+                             and receipt['nativeExecution'] == 'passed'
                              and 'actualSummary' in receipt and 'actualTests' in receipt and 'probeChecks' in receipt)
         retain()
     print('AXIOM_NATIVE_COMPONENT_HOST_RESULTS ' + json.dumps(receipt, ensure_ascii=False), flush=True)
@@ -421,6 +440,27 @@ def main():
 
 
 class GateControls(unittest.TestCase):
+    def test_build_settings_require_both_targets_and_consistent_executables(self):
+        with TemporaryDirectory() as folder:
+            derived = Path(folder).resolve()
+            products = derived / 'Build/Products/Debug'
+            host = products / 'Axiom.app'
+            executable = str(host / 'Contents/MacOS/Axiom')
+            app = {'target': 'AxiomMac', 'buildSettings': {
+                'TARGET_BUILD_DIR': str(products), 'FULL_PRODUCT_NAME': 'Axiom.app',
+                'EXECUTABLE_PATH': 'Axiom.app/Contents/MacOS/Axiom', 'PRODUCT_MODULE_NAME': 'AxiomMac',
+                'PRODUCT_BUNDLE_IDENTIFIER': APP_IDENTIFIER, 'ENABLE_TESTABILITY': 'YES'}}
+            tests = {'target': TARGET, 'buildSettings': {'TEST_HOST': executable, 'BUNDLE_LOADER': executable}}
+            self.assertEqual(check_build_settings([tests, app], derived), host)
+            for invalid in ([app], [tests], [app, tests, tests], [app, app, tests]):
+                with self.assertRaises(RuntimeError):
+                    check_build_settings(invalid, derived)
+            for key in ('BUNDLE_LOADER', 'TEST_HOST'):
+                altered = deepcopy(tests)
+                altered['buildSettings'][key] = str(products / 'Other.app/Contents/MacOS/Other')
+                with self.assertRaises(RuntimeError):
+                    check_build_settings([app, altered], derived)
+
     def test_configuration_remains_static_and_uses_original_three_methods(self):
         result = check_configuration()
         self.assertTrue(result['passed'])

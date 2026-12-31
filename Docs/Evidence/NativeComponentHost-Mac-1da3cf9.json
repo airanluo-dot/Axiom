@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1da3cf909747611912a78050d5c009908da65801",
+  "sourceFingerprint": "a0092e33d55b277ef891b360c52021be17c51cce1e52be7f333ef51660bf5850",
+  "sourceWorktreeChanges": [],
+  "workflowRun": 52961802044,
+  "jobID": 163976328908,
+  "workflowURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52961802044/job/163976328908",
+  "conclusion": "failure",
+  "actualEnvironment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0"
+  },
+  "actualBuildForTestingExitCode": 0,
+  "actualBuildSettingsExitCode": 64,
+  "nativeTestsExecuted": 0,
+  "nativeExecution": "not-run",
+  "verificationIssues": [
+    "actual-build-settings failed; original stdout and stderr are retained"
+  ],
+  "log": {
+    "path": "NativeComponentHost-Mac-1da3cf9.log",
+    "utf8Bytes": 51913,
+    "origin": "Complete decoded GitHub job-log response, including timestamps; no filtering"
+  },
+  "resultReceiptFromLog": {
+    "schemaVersion": 1,
+    "startedUTC": "2026-12-31T12:13:49.723746+00:00",
+    "scope": "Three existing point component tests in the real AxiomMac host; final acceptance remains pending",
+    "expectedTests": [
+      "NativePointReadoutTests/testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes()",
+      "NativePointReadoutTests/testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates()",
+      "NativePointReadoutTests/testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision()"
+    ],
+    "commands": [
+      {
+        "name": "macos",
+        "argv": [
+          "sw_vers",
+          "-productVersion"
+        ],
+        "stdout": "Logs/macos.stdout.log",
+        "stderr": "Logs/macos.stderr.log",
+        "processID": 1400,
+        "exitCode": 0,
+        "elapsedSeconds": 0.051322958000000085,
+        "stdoutSHA256": "2035e21f9b58eea2c669f2bab5c2c90d87c1cdcb4dc8ccf96d8f25e64870ce9d",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "xcode",
+        "argv": [
+          "xcodebuild",
+          "-version"
+        ],
+        "stdout": "Logs/xcode.stdout.log",
+        "stderr": "Logs/xcode.stderr.log",
+        "processID": 1401,
+        "exitCode": 0,
+        "elapsedSeconds": 0.18347458300000596,
+        "stdoutSHA256": "ee3fe26035862d2b9653c1a570be3eca4ee5be2815f0ce99ff2d8ffa3399e4c8",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "sdk",
+        "argv": [
+          "xcrun",
+          "--sdk",
+          "macosx",
+          "--show-sdk-version"
+        ],
+        "stdout": "Logs/sdk.stdout.log",
+        "stderr": "Logs/sdk.stderr.log",
+        "processID": 1403,
+        "exitCode": 0,
+        "elapsedSeconds": 3.338077417000008,
+        "stdoutSHA256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "existing-app",
+        "argv": [
+          "pgrep",
+          "-x",
+          "Axiom"
+        ],
+        "stdout": "Logs/existing-app.stdout.log",
+        "stderr": "Logs/existing-app.stderr.log",
+        "processID": 1415,
+        "exitCode": 1,
+        "elapsedSeconds": 0.05031979099999262,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "native-dependency-check",
+        "argv": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/build_native_math.py",
+          "--check"
+        ],
+        "stdout": "Logs/native-dependency-check.stdout.log",
+        "stderr": "Logs/native-dependency-check.stderr.log",
+        "processID": 1416,
+        "exitCode": 0,
+        "elapsedSeconds": 3.3088523330000044,
+        "stdoutSHA256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "swiftmath-check",
+        "argv": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/verify_swiftmath.py"
+        ],
+        "stdout": "Logs/swiftmath-check.stdout.log",
+        "stderr": "Logs/swiftmath-check.stderr.log",
+        "processID": 1497,
+        "exitCode": 0,
+        "elapsedSeconds": 0.3802220000000034,
+        "stdoutSHA256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "project-plist",
+        "argv": [
+          "plutil",
+          "-lint",
+          "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj/project.pbxproj"
+        ],
+        "stdout": "Logs/project-plist.stdout.log",
+        "stderr": "Logs/project-plist.stderr.log",
+        "processID": 1503,
+        "exitCode": 0,
+        "elapsedSeconds": 0.08419533299999671,
+        "stdoutSHA256": "18a4cb2c77a56ee8c1a61d337131e41d7de62eb158c6f3b61e1bcc3cacee320c",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "build-for-testing",
+        "argv": [
+          "xcodebuild",
+          "-project",
+          "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+          "-scheme",
+          "AxiomNativeComponentTests",
+          "-configuration",
+          "Debug",
+          "-destination",
+          "platform=macOS,arch=arm64",
+          "-derivedDataPath",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData",
+          "CODE_SIGNING_ALLOWED=YES",
+          "CODE_SIGN_IDENTITY=-",
+          "CODE_SIGN_STYLE=Manual",
+          "-resultBundlePath",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Build.xcresult",
+          "build-for-testing"
+        ],
+        "stdout": "Logs/build-for-testing.stdout.log",
+        "stderr": "Logs/build-for-testing.stderr.log",
+        "processID": 1505,
+        "exitCode": 0,
+        "elapsedSeconds": 249.27856724999998,
+        "stdoutSHA256": "3de07ea431a743ae9bd449f1941fc99c48ae4f6c8959e53dbd006259e3052b02",
+        "stderrSHA256": "e2b5dfb60cfb57804799141377cb01e9176bbc9c524e042bfe6b781419bfc634"
+      },
+      {
+        "name": "actual-build-settings",
+        "argv": [
+          "xcodebuild",
+          "-project",
+          "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+          "-scheme",
+          "AxiomNativeComponentTests",
+          "-configuration",
+          "Debug",
+          "-destination",
+          "platform=macOS,arch=arm64",
+          "-derivedDataPath",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData",
+          "CODE_SIGNING_ALLOWED=YES",
+          "CODE_SIGN_IDENTITY=-",
+          "CODE_SIGN_STYLE=Manual",
+          "-quiet",
+          "-showBuildSettings",
+          "-json"
+        ],
+        "stdout": "Logs/actual-build-settings.stdout.log",
+        "stderr": "Logs/actual-build-settings.stderr.log",
+        "processID": 8109,
+        "exitCode": 64,
+        "elapsedSeconds": 11.915204749999987,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "969795b679de93dc2f2244a713cbbe9e10380e598a659006d7a17d10be3911f0"
+      }
+    ],
+    "verificationIssues": [
+      "actual-build-settings failed; original stdout and stderr are retained"
+    ],
+    "environment": {
+      "system": "Darwin",
+      "machine": "arm64",
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "macos": "27.0.1",
+      "xcode": "Xcode 27.1\nBuild version 27A9275",
+      "sdk": "27.0"
+    },
+    "nativeExecution": "not-run",
+    "physicalMacAcceptance": "pending",
+    "passed": false,
+    "sourceRoot": "/Users/runner/work/Axiom/Axiom",
+    "sourceCommit": "1da3cf909747611912a78050d5c009908da65801",
+    "sourceWorktreeChanges": [],
+    "sourceFingerprint": "a0092e33d55b277ef891b360c52021be17c51cce1e52be7f333ef51660bf5850",
+    "configuration": {
+      "passed": true,
+      "declaredTests": [
+        "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates",
+        "testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes",
+        "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision"
+      ],
+      "hostModule": "AxiomMac",
+      "xcodeParse": "not-run-by-static-check",
+      "swiftCompile": "not-run",
+      "nativeExecution": false
+    },
+    "testSourceSHA256": "60475d958ef7d2c70c09c82532b8288a2a23ad877532b612c586bfdaac26384d",
+    "productReadoutSHA256": "d69237909a121af0cdbb674b2ab6206aed933c4c686c3dc4babb24781e94ba31"
+  },
+  "artifacts": [
+    {
+      "id": 18328893173,
+      "name": "Axiom-native-component-host-1da3cf909747611912a78050d5c009908da65801",
+      "size_in_bytes": 172375,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18328893173",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18328893173/zip",
+      "expired": false,
+      "created_at": "2026-12-31T12:18:22Z",
+      "expires_at": "2027-01-14T12:18:20Z",
+      "updated_at": "2026-12-31T12:18:22Z",
+      "digest": "sha256:9caa06b4163ff538f98e976720118ff1e996868619913ebaea32f96a13329a57",
+      "workflow_run": {
+        "id": 52961802044,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/native-component-host-20261231",
+        "head_sha": "1da3cf909747611912a78050d5c009908da65801"
+      }
+    }
+  ],
+  "archiveValidation": "ZIP fetched through GitHub connector; bytes/digest not independently decoded or verified at this checkpoint",
+  "remaining": [
+    "Read original Logs/actual-build-settings.stderr.log from immutable artifact before selecting a fix",
+    "Run all three current original methods in the real App host after the runner blockage is resolved",
+    "Keep original SwiftPM tests, full native/UI gates, physical acceptance and 358 requirements pending"
+  ]
+}

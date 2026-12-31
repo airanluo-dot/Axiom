@@ -7889,6 +7889,12 @@
           "sourceFingerprint": "c8b068eedbeb0e22fa6f0135b274664c4717e6f3b8a4d3d577fa7e890e27aa9e",
           "record": "Docs/Evidence/Cloud-ComponentHost67.json",
           "scope": "Five result-verifier controls and structural project checks. No new application execution or VoiceOver outcome inferred."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "06cc16c3daa3ef3a5ef60a496b65cfb00011e421fd84097eb156c29fe769c1c3",
+          "record": "Docs/Evidence/Cloud-HostDestination67.json",
+          "scope": "First Xcode target built but zero methods ran due to a destination query failure. Repaired scheme and verifier under test. No new Mac result here."
         }
       ]
     },
@@ -10092,10 +10098,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef",
+    "implementationParent": "50ac19197cc99cf5ab628b0ed73f27b8c03950e8",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Reproduced four failing methods and 5/22 cases per helper on the original inputs. The shared solver now calls the existing FLINT Sturm adapter on verified irreducible quartic factors. A zero count discharges only that factor. A positive count supplies no root coordinates, and an unsupported higher degree still has no completeness claim. A new bilingual derivation step reports only the proof obtained in the same solve. All 70 focused XCTest and all 22 fixed cases per helper passed. The original 17 solver, 39 exclusion, 27 quadratic projection and 21 factor checks passed in both interfaces. The native root count ABI passed 28 checks on Linux.",
+    "validation": "The first Xcode build-for-testing completed, then the settings query exited 64 with no supported run destination. The scheme now exposes the actual AxiomMac host and its test target and queries settings for the test action. The generated xctestrun is retained first. A settings failure still fails the job while independently checked products can produce component diagnostics. The same workflow inspects Mac icon output separately. Six Linux verifier controls passed on both ordinary and symlinked temporary roots. The four product and test files guarded by the workflow are unchanged from 50ac191.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10220,8 +10226,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-Sturm67.json",
+    "sourceFingerprint": "06cc16c3daa3ef3a5ef60a496b65cfb00011e421fd84097eb156c29fe769c1c3",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-HostDestination67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

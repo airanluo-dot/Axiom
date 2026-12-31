@@ -37,7 +37,7 @@ applied、undo、redo、reopened 各有 41 个固定世界坐标探针，共 **1
 下一次主线程合并后的统一 Mac 继续调用：
 
 ```sh
-python3 script/test_native_student_ui.py dist/Axiom.app --output artifacts/native-student-ui
+python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
 ```
 
 runner 仍只执行一次 build-for-testing 和 test-without-building，严格要求 2/2 实际 XCTest、零失败/跳过/expected failure，以及两个精确测试身份。统计默认文件与配置副本分别通过 CLI/MCP 的 `document.open` 和 `plot2d(document, blockID)` 只读回验；原学生继续原读回并要求坐标复制证据。缺失文件时明确失败，helpers 不创建文件。原学生失败不会抑制独立统计诊断。

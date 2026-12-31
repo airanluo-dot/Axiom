@@ -1,0 +1,270 @@
+﻿2026-12-31T12:08:12.5573785Z Current runner version: '2.338.2'
+2026-12-31T12:08:12.5607771Z ##[group]Runner Image Provisioner
+2026-12-31T12:08:12.5609064Z Hosted Compute Agent
+2026-12-31T12:08:12.5610718Z Version: 20261207.648
+2026-12-31T12:08:12.5611739Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T12:08:12.5612940Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T12:08:12.5614018Z Worker ID: {2839874f-2384-4806-859e-77d1036fb9e5}
+2026-12-31T12:08:12.5615169Z Region: eastus2
+2026-12-31T12:08:12.5616064Z Cloud: Azure
+2026-12-31T12:08:12.5616860Z ##[endgroup]
+2026-12-31T12:08:12.5619139Z ##[group]Operating System
+2026-12-31T12:08:12.5620094Z Ubuntu
+2026-12-31T12:08:12.5621290Z 26.04.1
+2026-12-31T12:08:12.5622062Z LTS
+2026-12-31T12:08:12.5622930Z ##[endgroup]
+2026-12-31T12:08:12.5623862Z ##[group]Runner Image
+2026-12-31T12:08:12.5624928Z Image: ubuntu-26.04
+2026-12-31T12:08:12.5625800Z Version: 20261214.36.1
+2026-12-31T12:08:12.5627758Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T12:08:12.5630333Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T12:08:12.5632200Z ##[endgroup]
+2026-12-31T12:08:12.5634058Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T12:08:12.5636875Z Contents: read
+2026-12-31T12:08:12.5637924Z Metadata: read
+2026-12-31T12:08:12.5638867Z ##[endgroup]
+2026-12-31T12:08:12.5642362Z Secret source: Actions
+2026-12-31T12:08:12.5643811Z Cache mode: write
+2026-12-31T12:08:12.5645135Z Prepare workflow directory
+2026-12-31T12:08:12.6163222Z Prepare all required actions
+2026-12-31T12:08:12.6231124Z Getting action download info
+2026-12-31T12:08:12.8980852Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T12:08:13.0006683Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T12:08:13.1462121Z Complete job name: evidence-gates
+2026-12-31T12:08:13.2219640Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-31T12:08:13.2220910Z with:
+2026-12-31T12:08:13.2221375Z   fetch-depth: 0
+2026-12-31T12:08:13.2221955Z   repository: airanluo-dot/Axiom
+2026-12-31T12:08:13.2225679Z   token: ***
+2026-12-31T12:08:13.2226220Z   ssh-strict: true
+2026-12-31T12:08:13.2226689Z   ssh-user: git
+2026-12-31T12:08:13.2227172Z   persist-credentials: true
+2026-12-31T12:08:13.2227680Z   clean: true
+2026-12-31T12:08:13.2228161Z   sparse-checkout-cone-mode: true
+2026-12-31T12:08:13.2228783Z   fetch-tags: false
+2026-12-31T12:08:13.2229468Z   show-progress: true
+2026-12-31T12:08:13.2229999Z   lfs: false
+2026-12-31T12:08:13.2230592Z   submodules: false
+2026-12-31T12:08:13.2231078Z   set-safe-directory: true
+2026-12-31T12:08:13.2231641Z   allow-unsafe-pr-checkout: false
+2026-12-31T12:08:13.2232829Z env:
+2026-12-31T12:08:13.2233328Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T12:08:13.2233853Z ##[endgroup]
+2026-12-31T12:08:13.3412882Z Syncing repository: airanluo-dot/Axiom
+2026-12-31T12:08:13.3414774Z ##[group]Getting Git version info
+2026-12-31T12:08:13.3415561Z Working directory is '/home/runner/work/Axiom/Axiom'
+2026-12-31T12:08:13.3416570Z [command]/usr/bin/git version
+2026-12-31T12:08:13.3417150Z git version 2.56.1
+2026-12-31T12:08:13.3418889Z ##[endgroup]
+2026-12-31T12:08:13.3424100Z Temporarily overriding HOME='/home/runner/work/_temp/af89cb3f-c4b9-4c33-acac-99ec9bce0721' before making global git config changes
+2026-12-31T12:08:13.3425416Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T12:08:13.3426643Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Axiom/Axiom
+2026-12-31T12:08:13.3456508Z Deleting the contents of '/home/runner/work/Axiom/Axiom'
+2026-12-31T12:08:13.3460303Z ##[group]Initializing the repository
+2026-12-31T12:08:13.3466971Z [command]/usr/bin/git init /home/runner/work/Axiom/Axiom
+2026-12-31T12:08:13.3592771Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T12:08:13.3594376Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T12:08:13.3595258Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T12:08:13.3595941Z hint: call:
+2026-12-31T12:08:13.3596350Z hint:
+2026-12-31T12:08:13.3596920Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T12:08:13.3597638Z hint:
+2026-12-31T12:08:13.3598166Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T12:08:13.3599014Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T12:08:13.3599666Z hint:
+2026-12-31T12:08:13.3600143Z hint: 	git branch -m <name>
+2026-12-31T12:08:13.3600904Z hint:
+2026-12-31T12:08:13.3601541Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T12:08:13.3606144Z Initialized empty Git repository in /home/runner/work/Axiom/Axiom/.git/
+2026-12-31T12:08:13.3649247Z [command]/usr/bin/git remote add origin https://github.com/airanluo-dot/Axiom
+2026-12-31T12:08:13.3715555Z ##[endgroup]
+2026-12-31T12:08:13.3717023Z ##[group]Disabling automatic garbage collection
+2026-12-31T12:08:13.3718322Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T12:08:13.3737802Z ##[endgroup]
+2026-12-31T12:08:13.3738467Z ##[group]Setting up auth
+2026-12-31T12:08:13.3747186Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T12:08:13.3778955Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T12:08:13.4198607Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T12:08:13.4227337Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T12:08:13.4435052Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T12:08:13.4464908Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T12:08:13.4671269Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T12:08:13.4704495Z ##[endgroup]
+2026-12-31T12:08:13.4705910Z ##[group]Fetching the repository
+2026-12-31T12:08:13.4715732Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-31T12:08:18.4055630Z From https://github.com/airanluo-dot/Axiom
+2026-12-31T12:08:18.4062138Z  * [new branch]      codex/bilingual-terms-20261231 -> origin/codex/bilingual-terms-20261231
+2026-12-31T12:08:18.4064348Z  * [new branch]      codex/build57-20261231  -> origin/codex/build57-20261231
+2026-12-31T12:08:18.4065944Z  * [new branch]      codex/build58-20261231  -> origin/codex/build58-20261231
+2026-12-31T12:08:18.4066880Z  * [new branch]      codex/build59-20261231  -> origin/codex/build59-20261231
+2026-12-31T12:08:18.4067694Z  * [new branch]      codex/build60-20261231  -> origin/codex/build60-20261231
+2026-12-31T12:08:18.4068893Z  * [new branch]      codex/build61-20261231  -> origin/codex/build61-20261231
+2026-12-31T12:08:18.4069935Z  * [new branch]      codex/build63-20261231  -> origin/codex/build63-20261231
+2026-12-31T12:08:18.4071779Z  * [new branch]      codex/build67-evidence-reader-20261231 -> origin/codex/build67-evidence-reader-20261231
+2026-12-31T12:08:18.4073167Z  * [new branch]      codex/build67-run-evidence-20261231 -> origin/codex/build67-run-evidence-20261231
+2026-12-31T12:08:18.4074378Z  * [new branch]      codex/cloud-computation-20261231 -> origin/codex/cloud-computation-20261231
+2026-12-31T12:08:18.4075829Z  * [new branch]      codex/cloud-integration-20261231 -> origin/codex/cloud-integration-20261231
+2026-12-31T12:08:18.4077422Z  * [new branch]      codex/cloud-matrix-20261231 -> origin/codex/cloud-matrix-20261231
+2026-12-31T12:08:18.4079107Z  * [new branch]      codex/cloud-native-evidence-20261231 -> origin/codex/cloud-native-evidence-20261231
+2026-12-31T12:08:18.4081693Z  * [new branch]      codex/cloud-student-20261231 -> origin/codex/cloud-student-20261231
+2026-12-31T12:08:18.4083864Z  * [new branch]      codex/conic-transform-range-20261231 -> origin/codex/conic-transform-range-20261231
+2026-12-31T12:08:18.4086104Z  * [new branch]      codex/continuation-20261231 -> origin/codex/continuation-20261231
+2026-12-31T12:08:18.4088348Z  * [new branch]      codex/discrete-distribution-20261231 -> origin/codex/discrete-distribution-20261231
+2026-12-31T12:08:18.4090946Z  * [new branch]      codex/discrete-evidence-20261231 -> origin/codex/discrete-evidence-20261231
+2026-12-31T12:08:18.4093407Z  * [new branch]      codex/document-compatibility-20261231 -> origin/codex/document-compatibility-20261231
+2026-12-31T12:08:18.4095847Z  * [new branch]      codex/document-list-types-20261231 -> origin/codex/document-list-types-20261231
+2026-12-31T12:08:18.4098173Z  * [new branch]      codex/file-management-20261231 -> origin/codex/file-management-20261231
+2026-12-31T12:08:18.4100737Z  * [new branch]      codex/format-roundtrip-20261231 -> origin/codex/format-roundtrip-20261231
+2026-12-31T12:08:18.4103375Z  * [new branch]      codex/formula-insertion-boundary-20261231 -> origin/codex/formula-insertion-boundary-20261231
+2026-12-31T12:08:18.4105888Z  * [new branch]      codex/full-scope-continuation-20261231 -> origin/codex/full-scope-continuation-20261231
+2026-12-31T12:08:18.4107340Z  * [new branch]      codex/geometry-measurement-20261231 -> origin/codex/geometry-measurement-20261231
+2026-12-31T12:08:18.4108818Z  * [new branch]      codex/native-autosave-20261231 -> origin/codex/native-autosave-20261231
+2026-12-31T12:08:18.4110338Z  * [new branch]      codex/native-component-host-20261231 -> origin/codex/native-component-host-20261231
+2026-12-31T12:08:18.4112383Z  * [new branch]      codex/native-diagnostics-20261231 -> origin/codex/native-diagnostics-20261231
+2026-12-31T12:08:18.4113861Z  * [new branch]      codex/native-file-actions-20261231 -> origin/codex/native-file-actions-20261231
+2026-12-31T12:08:18.4115528Z  * [new branch]      codex/native-format-reference-20261231 -> origin/codex/native-format-reference-20261231
+2026-12-31T12:08:18.4117356Z  * [new branch]      codex/native-motion-20261231 -> origin/codex/native-motion-20261231
+2026-12-31T12:08:18.4118677Z  * [new branch]      codex/native-multiwindow-20261231 -> origin/codex/native-multiwindow-20261231
+2026-12-31T12:08:18.4119939Z  * [new branch]      codex/native-offline-20261231 -> origin/codex/native-offline-20261231
+2026-12-31T12:08:18.4121383Z  * [new branch]      codex/native-point-host-20261231 -> origin/codex/native-point-host-20261231
+2026-12-31T12:08:18.4122779Z  * [new branch]      codex/native-point-hosted-tests-20261231 -> origin/codex/native-point-hosted-tests-20261231
+2026-12-31T12:08:18.4124326Z  * [new branch]      codex/native-point-interaction-20261231 -> origin/codex/native-point-interaction-20261231
+2026-12-31T12:08:18.4126881Z  * [new branch]      codex/native-point-readout-20261231 -> origin/codex/native-point-readout-20261231
+2026-12-31T12:08:18.4129124Z  * [new branch]      codex/native-source-toggle-reader-20261231 -> origin/codex/native-source-toggle-reader-20261231
+2026-12-31T12:08:18.4132164Z  * [new branch]      codex/native-statistical-presentation-20261231 -> origin/codex/native-statistical-presentation-20261231
+2026-12-31T12:08:18.4134984Z  * [new branch]      codex/native-statistical-ui-20261231 -> origin/codex/native-statistical-ui-20261231
+2026-12-31T12:08:18.4137049Z  * [new branch]      codex/native-svg-20261231 -> origin/codex/native-svg-20261231
+2026-12-31T12:08:18.4139139Z  * [new branch]      codex/native-test-diagnostics-20261231 -> origin/codex/native-test-diagnostics-20261231
+2026-12-31T12:08:18.4142047Z  * [new branch]      codex/native-ui-attachment-20261231 -> origin/codex/native-ui-attachment-20261231
+2026-12-31T12:08:18.4144387Z  * [new branch]      codex/natural-precision-20261231 -> origin/codex/natural-precision-20261231
+2026-12-31T12:08:18.4145909Z  * [new branch]      codex/numerical-reproduction-20261231 -> origin/codex/numerical-reproduction-20261231
+2026-12-31T12:08:18.4147076Z  * [new branch]      codex/pi-value-20261231 -> origin/codex/pi-value-20261231
+2026-12-31T12:08:18.4148337Z  * [new branch]      codex/release-history-20261231 -> origin/codex/release-history-20261231
+2026-12-31T12:08:18.4149611Z  * [new branch]      codex/spatial-export-context-20261231 -> origin/codex/spatial-export-context-20261231
+2026-12-31T12:08:18.4151938Z  * [new branch]      codex/statistical-options-candidate-20261231 -> origin/codex/statistical-options-candidate-20261231
+2026-12-31T12:08:18.4153509Z  * [new branch]      codex/statistical-persistence-20261231 -> origin/codex/statistical-persistence-20261231
+2026-12-31T12:08:18.4155055Z  * [new branch]      codex/statistical-plot-expressions-20261231 -> origin/codex/statistical-plot-expressions-20261231
+2026-12-31T12:08:18.4156581Z  * [new branch]      codex/statistical-plots-20261231 -> origin/codex/statistical-plots-20261231
+2026-12-31T12:08:18.4157878Z  * [new branch]      codex/sturm-zero-root-solve-20261231 -> origin/codex/sturm-zero-root-solve-20261231
+2026-12-31T12:08:18.4159476Z  * [new branch]      codex/tone-20261231     -> origin/codex/tone-20261231
+2026-12-31T12:08:18.4165444Z  * [new branch]      codex/ui-evidence-transport-20261231 -> origin/codex/ui-evidence-transport-20261231
+2026-12-31T12:08:18.4166633Z  * [new branch]      main                    -> origin/main
+2026-12-31T12:08:18.4168783Z [command]/usr/bin/git branch --list --remote origin/codex/native-component-host-20261231
+2026-12-31T12:08:18.4169673Z   origin/codex/native-component-host-20261231
+2026-12-31T12:08:18.4171537Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/native-component-host-20261231
+2026-12-31T12:08:18.4172501Z 1da3cf909747611912a78050d5c009908da65801
+2026-12-31T12:08:18.4173918Z ##[endgroup]
+2026-12-31T12:08:18.4175203Z ##[group]Determining the checkout info
+2026-12-31T12:08:18.4176534Z ##[endgroup]
+2026-12-31T12:08:18.4177175Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T12:08:18.4224582Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T12:08:18.4251991Z ##[group]Checking out the ref
+2026-12-31T12:08:18.4257369Z [command]/usr/bin/git checkout --progress --force -B codex/native-component-host-20261231 refs/remotes/origin/codex/native-component-host-20261231
+2026-12-31T12:08:19.1172412Z Switched to a new branch 'codex/native-component-host-20261231'
+2026-12-31T12:08:19.1177591Z branch 'codex/native-component-host-20261231' set up to track 'origin/codex/native-component-host-20261231'.
+2026-12-31T12:08:19.1223251Z ##[endgroup]
+2026-12-31T12:08:19.1284050Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T12:08:19.1311711Z 1da3cf909747611912a78050d5c009908da65801
+2026-12-31T12:08:19.1501146Z ##[group]Run set -euo pipefail
+2026-12-31T12:08:19.1501648Z [36;1mset -euo pipefail[0m
+2026-12-31T12:08:19.1502024Z [36;1mmkdir -p artifacts/native-component-gates[0m
+2026-12-31T12:08:19.1502400Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T12:08:19.1502721Z [36;1mimport ast, json, os, pathlib, subprocess, sys[0m
+2026-12-31T12:08:19.1503166Z [36;1mroot = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()[0m
+2026-12-31T12:08:19.1503581Z [36;1msys.path.insert(0, str(root/'script'))[0m
+2026-12-31T12:08:19.1503976Z [36;1mfrom verify_native_student_document import source_metadata[0m
+2026-12-31T12:08:19.1504370Z [36;1mmeta = source_metadata(root)[0m
+2026-12-31T12:08:19.1504817Z [36;1mif not meta.get('sourceCommit') or meta['sourceCommit'] != os.environ['GITHUB_SHA']:[0m
+2026-12-31T12:08:19.1505431Z [36;1m    raise RuntimeError('The real checkout does not match the requested source commit')[0m
+2026-12-31T12:08:19.1506200Z [36;1mbase = 'db1851c0ef4a4b7776a695a1b85d880fada6e07c'[0m
+2026-12-31T12:08:19.1506679Z [36;1mfor path in ('Tests/AxiomAppTests/NativePointReadoutTests.swift',[0m
+2026-12-31T12:08:19.1507200Z [36;1m             'Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift',[0m
+2026-12-31T12:08:19.1507759Z [36;1m             'Tests/AxiomStudentUITests/StudentWorkflowUITests.swift', 'Package.swift'):[0m
+2026-12-31T12:08:19.1508380Z [36;1m    original = subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),[0m
+2026-12-31T12:08:19.1508884Z [36;1m                                        'show',base+':'+path])[0m
+2026-12-31T12:08:19.1509251Z [36;1m    if (root/path).read_bytes() != original:[0m
+2026-12-31T12:08:19.1509710Z [36;1m        raise RuntimeError('The hosted target changed the preserved source: '+path)[0m
+2026-12-31T12:08:19.1510252Z [36;1mast.parse((root/'script/test_native_component_host.py').read_text())[0m
+2026-12-31T12:08:19.1510980Z [36;1mrecord = dict(meta, currentDB185ProductAndAssertionsUnchanged=True,[0m
+2026-12-31T12:08:19.1511479Z [36;1m              nativeExecution=False, swiftCompile='not-run')[0m
+2026-12-31T12:08:19.1512041Z [36;1m(root/'artifacts/native-component-gates/Source.json').write_text(json.dumps(record,indent=2)+'\n')[0m
+2026-12-31T12:08:19.1512599Z [36;1mprint(json.dumps(record,ensure_ascii=False))[0m
+2026-12-31T12:08:19.1512938Z [36;1mPY[0m
+2026-12-31T12:08:19.1539431Z shell: /usr/bin/bash -e {0}
+2026-12-31T12:08:19.1539744Z env:
+2026-12-31T12:08:19.1539993Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T12:08:19.1540278Z ##[endgroup]
+2026-12-31T12:08:19.4780676Z {"sourceRoot": "/home/runner/work/Axiom/Axiom", "sourceCommit": "1da3cf909747611912a78050d5c009908da65801", "sourceWorktreeChanges": [], "sourceFingerprint": "a0092e33d55b277ef891b360c52021be17c51cce1e52be7f333ef51660bf5850", "currentDB185ProductAndAssertionsUnchanged": true, "nativeExecution": false, "swiftCompile": "not-run"}
+2026-12-31T12:08:19.4915786Z ##[group]Run set -euo pipefail
+2026-12-31T12:08:19.4916100Z [36;1mset -euo pipefail[0m
+2026-12-31T12:08:19.4916657Z [36;1mpython3 script/test_native_component_host.py --check-configuration 2>&1 | tee artifacts/native-component-gates/configuration.log[0m
+2026-12-31T12:08:19.4917447Z [36;1mpython3 script/test_native_component_host.py --self-test 2>&1 | tee artifacts/native-component-gates/gates.log[0m
+2026-12-31T12:08:19.4939475Z shell: /usr/bin/bash -e {0}
+2026-12-31T12:08:19.4939736Z env:
+2026-12-31T12:08:19.4939944Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T12:08:19.4940179Z ##[endgroup]
+2026-12-31T12:08:19.5757056Z {
+2026-12-31T12:08:19.5757530Z   "passed": true,
+2026-12-31T12:08:19.5758017Z   "declaredTests": [
+2026-12-31T12:08:19.5758885Z     "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates",
+2026-12-31T12:08:19.5759759Z     "testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes",
+2026-12-31T12:08:19.5760669Z     "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision"
+2026-12-31T12:08:19.5761414Z   ],
+2026-12-31T12:08:19.5761645Z   "hostModule": "AxiomMac",
+2026-12-31T12:08:19.5761950Z   "xcodeParse": "not-run-by-static-check",
+2026-12-31T12:08:19.5762283Z   "swiftCompile": "not-run",
+2026-12-31T12:08:19.8934855Z   "nativeExecution": false
+2026-12-31T12:08:19.8935311Z }
+2026-12-31T12:08:19.8936486Z test_actual_case_count_gate_rejects_empty_skipped_extra_failed_or_incomplete (__main__.GateControls.test_actual_case_count_gate_rejects_empty_skipped_extra_failed_or_incomplete) ... ok
+2026-12-31T12:08:19.8937821Z test_actual_test_identities_are_required (__main__.GateControls.test_actual_test_identities_are_required) ... ok
+2026-12-31T12:08:19.8947838Z test_configuration_remains_static_and_uses_original_three_methods (__main__.GateControls.test_configuration_remains_static_and_uses_original_three_methods) ... ok
+2026-12-31T12:08:19.8960794Z test_generated_host_is_preserved_and_only_probe_directory_is_added (__main__.GateControls.test_generated_host_is_preserved_and_only_probe_directory_is_added) ... ok
+2026-12-31T12:08:19.9137486Z test_runtime_identity_and_all_actual_ax_traversals_are_required (__main__.GateControls.test_runtime_identity_and_all_actual_ax_traversals_are_required) ... ok
+2026-12-31T12:08:19.9138562Z 
+2026-12-31T12:08:19.9138830Z ----------------------------------------------------------------------
+2026-12-31T12:08:19.9139452Z Ran 5 tests in 0.021s
+2026-12-31T12:08:19.9139677Z 
+2026-12-31T12:08:19.9139819Z OK
+2026-12-31T12:08:20.1454190Z AXIOM_NATIVE_COMPONENT_GATE_CONTROLS {"sourceRoot": "/home/runner/work/Axiom/Axiom", "sourceCommit": "1da3cf909747611912a78050d5c009908da65801", "sourceWorktreeChanges": [], "sourceFingerprint": "a0092e33d55b277ef891b360c52021be17c51cce1e52be7f333ef51660bf5850", "testsRun": 5, "failures": 0, "errors": 0, "skipped": 0, "passed": true, "nativeExecution": false, "swiftCompile": "not-run", "scope": "synthetic result-gate controls only"}
+2026-12-31T12:08:20.1644723Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-31T12:08:20.1645127Z with:
+2026-12-31T12:08:20.1645461Z   name: Axiom-native-component-gates-1da3cf909747611912a78050d5c009908da65801
+2026-12-31T12:08:20.1645876Z   path: artifacts/native-component-gates/
+2026-12-31T12:08:20.1646153Z   if-no-files-found: error
+2026-12-31T12:08:20.1646370Z   retention-days: 14
+2026-12-31T12:08:20.1646574Z   compression-level: 6
+2026-12-31T12:08:20.1646778Z   overwrite: false
+2026-12-31T12:08:20.1646982Z   include-hidden-files: false
+2026-12-31T12:08:20.1647199Z env:
+2026-12-31T12:08:20.1647387Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T12:08:20.1647619Z ##[endgroup]
+2026-12-31T12:08:20.3212759Z (node:2357) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T12:08:20.3214102Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T12:08:20.3391529Z With the provided path, there will be 3 files uploaded
+2026-12-31T12:08:20.3441339Z Artifact name is valid!
+2026-12-31T12:08:20.3463239Z Root directory input is valid!
+2026-12-31T12:08:20.5776674Z Beginning upload of artifact content to blob storage
+2026-12-31T12:08:20.5983656Z (node:2357) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T12:08:20.6585296Z Uploaded bytes 1423
+2026-12-31T12:08:20.6709317Z Finished uploading artifact content to blob storage!
+2026-12-31T12:08:20.6710884Z SHA256 digest of uploaded artifact zip is 14353e50b4fbed66275c1d61e1642262f89cb63a60c6a2b8a42d5c672e49f106
+2026-12-31T12:08:20.6712155Z Finalizing artifact upload
+2026-12-31T12:08:21.0256293Z Artifact Axiom-native-component-gates-1da3cf909747611912a78050d5c009908da65801.zip successfully finalized. Artifact ID 18327959610
+2026-12-31T12:08:21.0258475Z Artifact Axiom-native-component-gates-1da3cf909747611912a78050d5c009908da65801 has been successfully uploaded! Final size is 1423 bytes. Artifact ID is 18327959610
+2026-12-31T12:08:21.0264767Z Artifact download URL: https://github.com/airanluo-dot/Axiom/actions/runs/52961802044/artifacts/18327959610
+2026-12-31T12:08:21.0458416Z Post job cleanup.
+2026-12-31T12:08:21.1300559Z [command]/usr/bin/git version
+2026-12-31T12:08:21.1340682Z git version 2.56.1
+2026-12-31T12:08:21.1375138Z Temporarily overriding HOME='/home/runner/work/_temp/4b0bf15b-32b1-41c4-a31c-0818186fedc7' before making global git config changes
+2026-12-31T12:08:21.1376819Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T12:08:21.1381156Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Axiom/Axiom
+2026-12-31T12:08:21.1419315Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T12:08:21.1449754Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T12:08:21.1717151Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T12:08:21.1735039Z http.https://github.com/.extraheader
+2026-12-31T12:08:21.1747101Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T12:08:21.1793062Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T12:08:21.2048177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T12:08:21.2080285Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T12:08:21.2451208Z Cleaning up orphan processes
+2026-12-31T12:08:21.2775747Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

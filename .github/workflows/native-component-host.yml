@@ -1,7 +1,7 @@
 name: Verify native components in the actual Axiom app host
 on:
   push:
-    branches: [codex/native-component-host-20261231]
+    branches: [codex/native-component-host-20261231, codex/cloud-components-20261231]
     paths:
       - '.github/workflows/native-component-host.yml'
       - 'Axiom.xcodeproj/project.pbxproj'
@@ -36,7 +36,7 @@ jobs:
           meta = source_metadata(root)
           if not meta.get('sourceCommit') or meta['sourceCommit'] != os.environ['GITHUB_SHA']:
               raise RuntimeError('The real checkout does not match the requested source commit')
-          base = 'db1851c0ef4a4b7776a695a1b85d880fada6e07c'
+          base = '50ac19197cc99cf5ab628b0ed73f27b8c03950e8'
           for path in ('Tests/AxiomAppTests/NativePointReadoutTests.swift',
                        'Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift',
                        'Tests/AxiomStudentUITests/StudentWorkflowUITests.swift', 'Package.swift'):
@@ -45,7 +45,7 @@ jobs:
               if (root/path).read_bytes() != original:
                   raise RuntimeError('The hosted target changed the preserved source: '+path)
           ast.parse((root/'script/test_native_component_host.py').read_text())
-          record = dict(meta, currentDB185ProductAndAssertionsUnchanged=True,
+          record = dict(meta, inputBase=base, productAndAssertionsUnchanged=True,
                         nativeExecution=False, swiftCompile='not-run')
           (root/'artifacts/native-component-gates/Source.json').write_text(json.dumps(record,indent=2)+'\n')
           print(json.dumps(record,ensure_ascii=False))
@@ -81,6 +81,24 @@ jobs:
           set -euo pipefail
           python3 script/version.py
           python3 script/test_native_component_host.py --output artifacts/native-component-host
+      - name: Inspect the Mac application icon independently of the component outcome
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          out=artifacts/native-component-host
+          app="$out/DerivedData/Build/Products/Debug/Axiom.app"
+          test -d "$app"
+          PYTHONPATH=script python3 - "$app" "$out" <<'PY'
+          import json, plistlib, sys
+          from pathlib import Path
+          from app_icon import check_installation, check_source
+          app, out = map(Path, sys.argv[1:])
+          info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
+          result = dict(sources=check_source(), installed=check_installation(app, info))
+          (out / 'ApplicationIcon.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(result)
+          PY
+          xcrun swift script/InspectAppIcon.swift "$app" "$out"
       - name: Retain readable original results and actual process observations
         if: always()
         run: |
@@ -97,7 +115,7 @@ jobs:
                   print(marker+'_END')
               else:
                   print(marker+'_MISSING')
-          for name in ('build-for-testing','test-without-building'):
+          for name in ('build-for-testing','actual-build-settings','test-without-building'):
               for channel in ('stdout','stderr'):
                   path = root/'Logs'/(name+'.'+channel+'.log')
                   if not path.is_file():
@@ -115,6 +133,7 @@ jobs:
           name: Axiom-native-component-host-${{ github.sha }}
           path: |
             artifacts/native-component-host/*.json
+            artifacts/native-component-host/AppIcon-*.png
             artifacts/native-component-host/*.xctestrun
             artifacts/native-component-host/Logs/
             artifacts/native-component-host/Probes/

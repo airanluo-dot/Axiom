@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## HostDestination67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `50ac19197cc99cf5ab628b0ed73f27b8c03950e8`. The source fingerprint is
+`06cc16c3daa3ef3a5ef60a496b65cfb00011e421fd84097eb156c29fe769c1c3`. [Results and commands](Evidence/Cloud-HostDestination67.json)
+and [raw outputs](Evidence/Cloud-HostDestination67.zip) are from Linux before the push.
+
+The first Xcode build-for-testing completed, then the settings query exited 64 with no supported run destination. The scheme now exposes the actual AxiomMac host and its test target and queries settings for the test action. The generated xctestrun is retained first. A settings failure still fails the job while independently checked products can produce component diagnostics. The same workflow inspects Mac icon output separately. Six Linux verifier controls passed on both ordinary and symlinked temporary roots. The four product and test files guarded by the workflow are unchanged from 50ac191.
+
+See the [original failed job](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044/job/163976328908). Run the independent Mac check on codex/cloud-components-20261231 and keep its actual app-hosted result separate from ordinary SwiftPM and the packaged user-gesture tests.
+
 ## Sturm67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `df9475f478869c481cb89f1c9eb2ca742095c975`. The source fingerprint is
