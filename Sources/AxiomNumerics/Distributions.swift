@@ -164,7 +164,12 @@ public enum Distribution: Codable, Sendable, Equatable {
         if x == -.infinity { return 0 }; if x == .infinity { return 1 }
         let result: Double
         switch self {
-        case .normal(let mean, let sd): result = 0.5 * erfc(-standardized(x, location: mean, scale: sd) / sqrt(2))
+        case .normal(let mean, let sd):
+            let ordinary = 0.5 * erfc(-standardized(x, location: mean, scale: sd) / sqrt(2))
+            // Keep the established platform path in its normal range. Near
+            // underflow, rounding erfc and then halving can lose a nonzero tail.
+            result = ordinary.isNormal ? ordinary
+                : try NativeNormal.probability(x, mean: mean, standardDeviation: sd)
         case .studentT(let nu):
             let tail = try studentTail(abs(x), degrees: nu)
             result = x > 0 ? 1 - tail : tail
@@ -204,7 +209,10 @@ public enum Distribution: Codable, Sendable, Equatable {
         if x == -.infinity { return 1 }; if x == .infinity { return 0 }
         let result: Double
         switch self {
-        case .normal(let mean, let deviation): result = 0.5 * erfc(standardized(x, location: mean, scale: deviation) / sqrt(2))
+        case .normal(let mean, let deviation):
+            let ordinary = 0.5 * erfc(standardized(x, location: mean, scale: deviation) / sqrt(2))
+            result = ordinary.isNormal ? ordinary
+                : try NativeNormal.probability(x, mean: mean, standardDeviation: deviation, upperTail: true)
         case .studentT(let degrees):
             let tail = try studentTail(abs(x), degrees: degrees)
             result = x >= 0 ? tail : 1 - tail
@@ -425,7 +433,11 @@ public enum Distribution: Codable, Sendable, Equatable {
         case .normal(let mean, let deviation):
             if p == 0 || p == 1 { throw NumericsError.invalidArgument("Endpoint quantiles for this distribution are unbounded.") }
             if p == 0.5 { return mean }
-            if mean != 0 || deviation != 1 { return try finiteQuantile(mean + deviation * Distribution.normal(mean: 0, standardDeviation: 1).quantile(p)) }
+            // The mature inverse-complementary-error-function ball retains the
+            // probability before a CDF can round to one or a subnormal plateau.
+            // Apply location/scale to the enclosure, not an already rounded
+            // standard quantile; the final finite-range policy is unchanged.
+            return try finiteQuantile(NativeNormal.quantile(p, mean: mean, standardDeviation: deviation))
         case .studentT:
             if p == 0 || p == 1 { throw NumericsError.invalidArgument("Endpoint quantiles for this distribution are unbounded.") }
             if p == 0.5 { return 0 }

@@ -315,7 +315,15 @@ public enum Statistics {
         switch alternative {
         case .less: return try distribution.cdf(statistic)
         case .greater: return try distribution.cdf(-statistic)
-        case .twoSided: return min(1, 2 * (try distribution.cdf(-abs(statistic))))
+        case .twoSided:
+            let tail = try distribution.cdf(-abs(statistic))
+            if case .normal(let mean, let deviation) = distribution, statistic.isFinite, !tail.isNormal {
+                // A single tail may round to zero while its double remains
+                // representable. Preserve that factor until final projection.
+                return min(1, try NativeNormal.probability(-abs(statistic), mean: mean,
+                    standardDeviation: deviation, multiplier: 2))
+            }
+            return min(1, 2 * tail)
         }
     }
     static func symmetricInterval(estimate: Double, standardError: Double, distribution: Distribution, confidence: Double, method: String) throws -> ConfidenceInterval {

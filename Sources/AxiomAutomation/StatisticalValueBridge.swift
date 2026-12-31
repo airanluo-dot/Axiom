@@ -52,7 +52,21 @@ public enum StatisticalValueBridge {
             return .real(try d.probability(from: arguments[0].requireReal(), through: arguments[1].requireReal()))
         case .inverseCDF:
             try arity(1)
-            return .real(try d.quantile(arguments[0].requireReal()))
+            // Exact decimal probabilities close to one must not pass through
+            // Rational.doubleValue's independent numerator/denominator
+            // approximations: that can turn the last interior value into 1.
+            // Keep this conversion local to the inverse-CDF input contract.
+            let probability: Double
+            if case .exact(let value) = arguments[0] {
+                guard value >= 0, value <= 1 else {
+                    throw NumericsError.invalidArgument("Probability must be between zero and one.")
+                }
+                probability = try value.roundedBinary64()
+                if value > 0, value < 1, probability == 0 || probability == 1 {
+                    throw NumericsError.unsupported("This interior exact probability becomes an endpoint in binary64; inverse CDF requires greater input probability precision.")
+                }
+            } else { probability = try arguments[0].requireReal() }
+            return .real(try d.quantile(probability))
         case .random:
             try arity(2)
             let count = try integer(arguments[0], name: "sample count", maximum: 1_000_000)
