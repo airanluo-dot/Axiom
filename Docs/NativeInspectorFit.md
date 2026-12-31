@@ -1,5 +1,19 @@
 # 原生统计检查器横向可见性
 
+## Build 82 · 依据实测外框与绘图区分配高度
+
+[Build 81 原始附件摘录](Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json)与
+[Build 80 记录](Evidence/MacWindow80/Integrated/Main/CanvasFailure.json)
+表明，提议高度 618、606 点时的 AX 窗口高分别是 621、609 点。
+标题栏占用的是框内的 52 点，先前模型又从屏幕可用高度额外减去了标题栏。
+当前初始放置给桌面留出上下共 16 点，独立保留检查器底部 12 点。
+公式区域取绘图栏的 30%，在 184 到 200 点间调整。标题、编辑框与采样提示继续显示。
+原生学生曲线检查要求高至少 350 点，统计图的 300 点门槛适用于不同流程。
+
+[本地对照](Evidence/MacWindow82/LocalChecks.json)保留了之前的估算和失败。
+覆盖 670 到 800 点的可用高度，并将默认文档的标题区、公式编辑、图形工具条与采样提示同时计入。
+未降低任何原生 UI 或像素门槛。以新作业的真实屏幕读数确定实际结果。
+
 ## Build 81 的绘图区域
 
 Build 80 的[实际界面](Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json)中，

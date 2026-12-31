@@ -1,5 +1,14 @@
 # Axiom development continuation
 
+## Build 82 · 同时验证画布和检查器
+
+分支 `codex/mac-canvas-space-20270101`，延续 [PR 7](https://github.com/airanluo-dot/Axiom/pull/7)。
+按实际窗口边界修正标题栏重复扣减的问题，保留 350 点学生曲线门槛、完整的统计和 Finder 流程。
+[本地结果](Evidence/MacWindow82/LocalChecks.json)保存此前两个新增尺寸测试的失败及新结果。
+修改后共享环境 1,628 项 XCTest、75 项 Swift Testing 通过，学生双向读回及统计持久化 17/17 通过。
+完整说明见[检查器布局记录](NativeInspectorFit.md)。
+候选的原生结果由同源工作流另行确认，公开版仍为 Build 79，未改变任何发行字节。
+
 ## Build 81 · 实际画布复核与读数更正
 
 [原始屏幕和辅助功能记录](Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json)
