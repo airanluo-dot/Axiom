@@ -160,3 +160,16 @@ workflow 另纠正旧函数上下文脚本的参数和默认产物收集位置�
 原 18 条 JSON 夹具与双接口检查器完全未改。来源门禁把 baseline 对照设为已通过的
 `002d3c5392206914861e598356a61861b50f2d42`，要求产品 Sources tree 完全相同。
 追加结果写入 `NormalizedIdentifierCases.json`；此提交时尚未执行，不能预先称为失败或通过。
+
+### 追加基线真实失败
+
+[797b228f / run 52944841052](https://github.com/airanluo-dot/Axiom/actions/runs/52944841052)
+已实际结束失败，Sources tree 与先前修复 002d3c5 相同。
+19 个 XCTest 中既有 18 个通过；追加方法四个样本全部失败，实际值都为 100。
+例如实际源串 `{a}_{1}sqrt(9)` 规范为调用 `a_1sqrt(9)`；三个 Unicode prime 也融合到合法
+拼接函数名。重新载入时均未保留独立 root。原 18 个双接口检查仍各 18/18，旧函数上下文
+仍各 10/10，说明本轮失败来自新增边界。
+
+原始四条结果、xunit、来源和失败 Swift step 原文保存在
+`Docs/Evidence/FormulaInsertion-NormalizedBefore/`；日志文件明确只包含该失败步骤，
+没有冒称完整 job log。后续仍沿用这四条原输入、期望及 AST/值/重新载入断言。
