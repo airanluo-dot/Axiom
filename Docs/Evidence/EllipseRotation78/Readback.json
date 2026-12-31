@@ -1,0 +1,45 @@
+{
+  "beforeCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+  "beforeRecord": "Docs/Evidence/Cloud-Verification77/ExtraChecks.json",
+  "afterWorktreeParent": "b3be4737746c3842b97601cecab79457f40e11c2",
+  "afterWorktreeFingerprint": "0d430766c7a540be7e256bc08faa7b9992c7b80559d7ce74f453f5b807c7b297",
+  "sourceFiles": {
+    "Sources/AxiomGeometry/GeometryDocument.swift": "9177048419e69044a5420e0b973eb32dffecb026b0d74d24b6a8ab17325bfec2",
+    "Sources/AxiomMath/GeometryTransforms.swift": "213edac3fe662f23c37db18046646f3e70569e8fe2c748a91dbfea74b318cc3c",
+    "Tests/AxiomAutomationTests/EllipseRotationTests.swift": "fdc0e9b5f7c207507446d988eb013e2dd7ba982fb379dc312a9b4026bd280994"
+  },
+  "originalInputBytesPreserved": true,
+  "inputSHA256": {
+    "CLI": "2b62df67d9f6605966ec8ed25b2dadd3d54371286ee317690c8ccf14dc2c4ee9",
+    "MCP": "6f7a14381295a7e83062d725c0d76ece105f17225468c8f1d6ed426cf6e9e39f"
+  },
+  "initialFocusedXCTest": {
+    "methods": 4,
+    "assertionFailures": 32,
+    "unexpected": 18,
+    "source": "before.log"
+  },
+  "finalFocusedXCTest": {
+    "methods": 54,
+    "ellipseRotationMethods": 6,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "final-focused.xml"
+  },
+  "perInterface": {
+    "beforePerimeters": 52,
+    "afterPerimeters": 80,
+    "perimeters": 80,
+    "complexSpaceChecks": 255,
+    "fixedArea": 38,
+    "fixedPerimeter": 34,
+    "fixedTransforms": 14
+  },
+  "archive": {
+    "name": "Originals.zip",
+    "sha256": "cfdc53c842dc51a66d1f6b2ea169873c502c7a8f5974116870554df512662e17",
+    "bytes": 125415
+  },
+  "scope": "Focused Linux checks on the working tree before the version increment. The old binary identifies Build 77. The fixed source files and test inputs are included. The final two additional XCTest methods cover glider position and directed and large centered turns. Only the initial four methods were run on the unfixed binary. Clean tests on the committed candidate are recorded separately."
+}

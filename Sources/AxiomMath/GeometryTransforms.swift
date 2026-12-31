@@ -161,10 +161,32 @@ enum GeometryTransforms {
             // independent approximate-input provenance cap.
             return .geometry(try MathArcSource.image(base: geometry, matrix: matrix(exact: true),
                 translation: SpatialMath.point(t, exact: true), inputExact: exact).object())
+        case .ellipse where name == "rotate" && (m[0][0] != 1 || !m[1][0].isZero):
+            // This is a rotation, not an arbitrary matrix. Preserve the two
+            // semiaxes, even when squaring them for a quadratic would overflow.
+            let direction = try MathGeometryObject.rotatedEllipseDirection(
+                geometry.parameters[2].requireReal(), cosine: m[0][0], sine: m[1][0])
+            return .geometry(try MathGeometryObject(kind: .ellipse, points: [point(geometry.points[0])],
+                parameters: [geometry.parameters[0], geometry.parameters[1], .real(direction)]))
         case .ellipse, .hyperbola, .parabola, .conic:
             guard let backend else { throw MathError.unsupported("A conic/arc transformation requires the numerical geometry backend") }
             return try checked(backend(.transform, [original, .matrix(matrix(exact: exact)),
                                                      .point(SpatialMath.point(t, exact: true))]))
         }
+    }
+}
+
+extension MathGeometryObject {
+    /// The axis turns by the directed angle of (cosine, sine). Measure
+    /// from the reflected original axis to add the two directions modulo
+    /// a turn. This avoids adding a small turn to a huge radian coordinate.
+    package static func rotatedEllipseDirection(_ original: Double, cosine: Rational,
+                                                sine: Rational) throws -> Double {
+        guard original.isFinite else { throw MathError.domain("Ellipse orientation must be finite") }
+        let prior = try MathPoint([.real(cos(original)), .real(-sin(original))])
+        let origin = try MathPoint([.integer(0), .integer(0)])
+        let rotation = try MathPoint([.exact(cosine), .exact(sine)])
+        return try GeometryMath.angleRadians(MathGeometryObject(kind: .directedAngle,
+            points: [prior, origin, rotation], angleUnit: .radians))
     }
 }

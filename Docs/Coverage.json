@@ -4412,6 +4412,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
           "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
           "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
+        },
+        {
+          "worktreeParent": "b3be4737746c3842b97601cecab79457f40e11c2",
+          "record": "Docs/Evidence/EllipseRotation78/Readback.json",
+          "scope": "Retained ellipse axes, rotated center and glider parameter after named rotations. All 80 supplemental perimeter inputs passed in each protocol after repair. Prior failures remain in Cloud-Verification77."
         }
       ]
     },
@@ -4765,6 +4770,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
           "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
           "scope": "Independent Linux CI at b5c2bdc. Verified source tree, 154 actual cases and all four original protocol suites."
+        },
+        {
+          "worktreeParent": "b3be4737746c3842b97601cecab79457f40e11c2",
+          "record": "Docs/Evidence/EllipseRotation78/Readback.json",
+          "scope": "Retained ellipse axes, rotated center and glider parameter after named rotations. All 80 supplemental perimeter inputs passed in each protocol after repair. Prior failures remain in Cloud-Verification77."
         }
       ]
     },
@@ -4820,6 +4830,11 @@
           "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
           "caseMapping": "Docs/Evidence/GeometryLinear-Passed/ScopeAudit.json",
           "scope": "Source-specific Linux result: 154 selected XCTest, measurement20/residual17/linear22/planar152 per actual CLI and MCP. The linked mapping distinguishes this requirement's checks. No complete requirement or current integrated/native acceptance is claimed."
+        },
+        {
+          "worktreeParent": "b3be4737746c3842b97601cecab79457f40e11c2",
+          "record": "Docs/Evidence/EllipseRotation78/Readback.json",
+          "scope": "Retained ellipse axes, rotated center and glider parameter after named rotations. All 80 supplemental perimeter inputs passed in each protocol after repair. Prior failures remain in Cloud-Verification77."
         }
       ]
     },
@@ -4922,6 +4937,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
           "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
           "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
+        },
+        {
+          "worktreeParent": "b3be4737746c3842b97601cecab79457f40e11c2",
+          "record": "Docs/Evidence/EllipseRotation78/Readback.json",
+          "scope": "Retained ellipse axes, rotated center and glider parameter after named rotations. All 80 supplemental perimeter inputs passed in each protocol after repair. Prior failures remain in Cloud-Verification77."
         }
       ]
     },
@@ -4961,6 +4981,11 @@
           "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
           "record": "Docs/Evidence/Cloud-Verification77/ExtraChecks.json",
           "scope": "Student t 20/78 to 78/78 per interface on identical requests. Additional constructed complex spaces 255/255. Independent ellipse arc-length checks found 28 differences per interface for rotations."
+        },
+        {
+          "worktreeParent": "b3be4737746c3842b97601cecab79457f40e11c2",
+          "record": "Docs/Evidence/EllipseRotation78/Readback.json",
+          "scope": "Retained ellipse axes, rotated center and glider parameter after named rotations. All 80 supplemental perimeter inputs passed in each protocol after repair. Prior failures remain in Cloud-Verification77."
         }
       ]
     },
@@ -5090,6 +5115,11 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "6 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive."
+        },
+        {
+          "worktreeParent": "b3be4737746c3842b97601cecab79457f40e11c2",
+          "record": "Docs/Evidence/EllipseRotation78/Readback.json",
+          "scope": "Retained ellipse axes, rotated center and glider parameter after named rotations. All 80 supplemental perimeter inputs passed in each protocol after repair. Prior failures remain in Cloud-Verification77."
         }
       ]
     },
@@ -5297,6 +5327,11 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
           "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
           "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
+        },
+        {
+          "worktreeParent": "b3be4737746c3842b97601cecab79457f40e11c2",
+          "record": "Docs/Evidence/EllipseRotation78/Readback.json",
+          "scope": "Retained ellipse axes, rotated center and glider parameter after named rotations. All 80 supplemental perimeter inputs passed in each protocol after repair. Prior failures remain in Cloud-Verification77."
         }
       ]
     },
@@ -11181,87 +11216,27 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 77,
-    "branch": "codex/cloud-math-integration-20261231",
-    "implementationParent": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
-    "integrationParent": "17686b24054d3799d23a1d11daf8c0e919aa5bb0",
-    "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
+    "build": 78,
+    "branch": "codex/cloud-ellipse-rotation-20261231",
+    "implementationParent": "dbf4ea6b0dce09b7034c7896c088935a52e85317",
+    "integrationParent": "8851dc9631795d21bbebf8e8b843bd64ac0d8911",
+    "sourceFingerprint": "4839878e67aa9bfd73bf78e9571233c45c02e44f93a2f8e72429a8e13fb7c389",
+    "verificationRecord": "Docs/Evidence/EllipseRotation78/Readback.json",
+    "validation": "Focused Linux worktree passed 54 XCTest methods and 335 independent requests per interface. Recheck the complete clean build after commit.",
+    "ciStatus": "Build 78 has not yet run on GitHub. Build 77 had a separate job.",
+    "releaseStatus": "Unpublished at this checkpoint. The first trial uses verified binaries, version history and honest signing disclosures.",
+    "previousSource": {
+      "commit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+      "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/53003124134",
+      "validation": "59 local checks, 1611 XCTest, 75 Swift Testing, 78 reference suites and 24 optimized groups passed. Extra angular probes found 28 of 80 perimeter differences per protocol. See Cloud-Verification77/ExtraChecks.json.",
+      "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
+      "localReceipt": "Docs/Evidence/Cloud-Verification77/Cloud-clean77-Results.json",
+      "verifiedPortable": "Docs/Evidence/Cloud-Verification77/Cloud-Portable-90aa412.json"
+    },
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/DevelopmentProgress.md",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
-    "validation": "59 local checks, 1611 XCTest, 75 Swift Testing, 78 reference suites and 24 optimized groups passed. Extra angular probes found 28 of 80 perimeter differences per protocol. See Cloud-Verification77/ExtraChecks.json.",
-    "ciStatus": "GitHub Linux passed 78 suites and 10 optimized groups. Mac run is independent. No earlier CI is a release inspection.",
     "sourceIdentity": "The fingerprint covers release sources. Check actual commit and tree from the matching workflow before use.",
-    "releaseStatus": "Build 77 trial candidate under review. No release at this checkpoint.",
-    "precedingMain": {
-      "build": 75,
-      "commit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
-      "workflow": "https://github.com/airanluo-dot/Axiom/actions/runs/52997986447",
-      "record": "Docs/Strict-Build75-Integration.md",
-      "thenCurrentPolicy": {
-        "fromMain": "a500c36399d3317f949e3eb70e35623646c2ba52",
-        "unacceptedOriginalRequirements": 358,
-        "unacceptedDispatchedRun": 52995052748,
-        "cancelGuardRun": 52997148961,
-        "cancelRequestHTTP": 202,
-        "cancelTerminalStatus": "pending verification",
-        "scope": "Restore all original full-scope and physical acceptance requirements; preserve valid Build 74 source changes.",
-        "record": "Docs/PublicationPolicyRestoration.md"
-      },
-      "supersededBy": "Docs/ContinuationAuthority-2026-12-31.md",
-      "previousReleaseAttempts": "Cancelled before publication in both attempts."
-    },
-    "precedingTrial": {
-      "build": 74,
-      "commit": "a500c36399d3317f949e3eb70e35623646c2ba52",
-      "tree": "d132eff3d39582ed6e5e77db3d0e031f7ab50b0e",
-      "verifiedSources": "Docs/Evidence/Cloud-Verification74/VerifiedSources.json",
-      "evidence": "Docs/Evidence/Cloud-Verification74/VerifiedSources.json"
-    },
-    "latestActualNativeMultiwindow": {
-      "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
-      "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
-      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
-      "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
-      "nativeComponentTests": 3,
-      "nativeUITests": 1,
-      "physicalAcceptance": "pending",
-      "currentCandidateNativeExecution": "pending"
-    },
-    "geometrySourceSpecific": {
-      "sourceCommit": "b5c2bdc2a3fac19e43369ba02bb654921e04076f",
-      "sourceFingerprint": "15ac4a0493f38e94e3877874f633756d685071275b0fa39a306fe48f064afc11",
-      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
-      "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
-      "nativeAcceptance": "pending"
-    },
-    "pointAndAutosave": {
-      "pointSource": "2d85afd0a9c4e9d0fa4e3492d8d882f2b0409a4b",
-      "autosaveSource": "ae1f2d95051b0f639657b0f9b7ccbf1aef41d0df",
-      "autosaveRecord": "Docs/NativeAutosaveValidation.md",
-      "currentCandidateNativeExecution": "pending"
-    },
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ReadoutRelaunch67.json",
-    "parallelNativeStatistics": {
-      "branch": "codex/native-statistical-presentation-20261231",
-      "sharedParent": "c3e869fbb89e352a970df1769db75d69f0cd6642",
-      "cloudParent": "ab55eba10caff9192146db7fb9794b39568b4af3",
-      "record": "Docs/NativeStatisticalPresentation.md",
-      "automatedVerification": "Source-specific portable checks passed; actual evidence linked. No native acceptance.",
-      "nativeAcceptance": "pending",
-      "physicalAcceptance": "pending",
-      "actualVerification": {
-        "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
-        "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
-        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
-        "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
-        "xctestCount": 66,
-        "failedOrSkipped": 0,
-        "nativeVisualExecution": "pending",
-        "physicalAcceptance": "pending"
-      }
-    },
     "nativeUIFailureReadback": {
       "record": "Docs/Evidence/NativeUIFailures-69-70/RootReadback.json",
       "sourceSpecific": true,
@@ -11278,26 +11253,6 @@
       "finder": "failed on both original runs; activation target not yet diagnosed",
       "physicalMacAcceptance": "pending"
     },
-    "latestCompletedNative": {
-      "record": "Docs/Evidence/NativeBuild71-3bb243/Readback.json",
-      "run": 52983806686,
-      "checkout": "3bb243b29ed136afb6765a593c193b0092afe809",
-      "passedXCTest": 1578,
-      "passedSwiftTesting": 137,
-      "studentMethods": 2,
-      "conclusion": "failure",
-      "physicalAcceptance": "pending",
-      "currentSourceValidated": false
-    },
-    "independentArchiveReadback": {
-      "proofCommit": "a522eb20ae3c8c9dbdbe37ed04a0de48a25c0357",
-      "records": [
-        "Docs/NativeStatistical15ddReadback.md",
-        "Docs/StatisticalNames68Readback.md",
-        "Docs/GaussianDeterminant68Readback.md"
-      ],
-      "newProductTestsExecuted": false
-    },
     "nativeFileManagement": {
       "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
       "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
@@ -11310,15 +11265,6 @@
       "integratedVerification": "not-run",
       "physicalAcceptance": "pending"
     },
-    "uiProcessTimeout": {
-      "sourceCommit": "53380bb586c3d68c4745766efe29e39ffe2d908f",
-      "record": "Docs/Evidence/Cloud-UIProcess68.json",
-      "actualEvidenceSource": "993739f1e8f21866604f021d60e7e06e34254f3f worktree",
-      "sourceFingerprint": "d826e28be9bce4e0cb0278d1202a42f6a451bf7f72fc50f0bae5f4eb66676d93",
-      "ownedChildControlsPassed": 4,
-      "timeoutStillFails": true,
-      "integratedVerification": "not-run"
-    },
     "nativeRecognitionAndArcs": {
       "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
       "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
@@ -11329,18 +11275,7 @@
       "physicalAcceptance": "pending",
       "currentBuild76Validated": false
     },
-    "studentIntervalParent": "e73f389758efa830a141d106a7c824bb465fc5a2",
-    "conicContractParent": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
-    "priorBuild76": "Docs/Evidence/Cloud-Verification76/Cloud-Portable-0547844.json",
-    "priorBuild76CI": "https://github.com/airanluo-dot/Axiom/actions/runs/53000090320",
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
-    "evidenceParent": "fd434ca0919d97d047538827b05be3835f0adabb",
-    "featureAndPhysicalAcceptanceRequired": false,
-    "implementationCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
-    "sourceTree": "50067206bef40416f695debd598aa6cb347932b8",
-    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53003124134",
-    "verifiedPortable": "Docs/Evidence/Cloud-Verification77/Cloud-Portable-90aa412.json",
-    "localReceipt": "Docs/Evidence/Cloud-Verification77/Cloud-clean77-Results.json",
-    "priorMathEvidenceCommit": "8851dc9631795d21bbebf8e8b843bd64ac0d8911"
+    "featureAndPhysicalAcceptanceRequired": false
   }
 }

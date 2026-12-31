@@ -1,5 +1,26 @@
 # Axiom development continuation
 
+## Build 78 · 保留旋转椭圆的半轴与滑动点
+
+从 `dbf4ea6` 继续，包含 `6a2ecef` 的数学修复与 `8851dc9` 的并行证据。
+分支 `codex/cloud-ellipse-rotation-20261231`。
+只有内部构建号递增，目标仍为 `0.1.0-beta.1`。
+[试用政策](ContinuationAuthority-2026-12-31.md)保留原 358 项功能目标，
+逐项签核与实体 Mac 验收不作为本次预发行的前提。
+
+- `Sources/AxiomMath/GeometryTransforms.swift` 与
+  `Sources/AxiomGeometry/GeometryDocument.swift` 保留显式椭圆的两个半轴，
+  旋转中心并合成方向。任意二次曲线仍按原系数测量。
+- [改动前后记录](Evidence/EllipseRotation78/Readback.json)保留了原始失败。
+  版本递增前本地针对性检查 54 项通过。用相同请求字节测试 CLI 和 MCP，
+  每端椭圆从 52/80 提升到 80/80，复数向量空间 255 项通过。
+  早期调试证据与正式候选均按来源区分。
+- 复现时运行 `swift test --parallel --filter EllipseRotationTests` 和
+  `python3 script/test_conic_perimeter_reference.py`。完整验证包括
+  `swift test --parallel`、实际构建两个 helper 以及
+  `python3 script/run_reference_checks.py`。
+  发布前检查工作流读取的真实 main、安装包、签名和公开下载。
+
 ## Build 77 · 两种配置的交叉验证
 
 [6a2ecef](https://github.com/airanluo-dot/Axiom/commit/6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec)

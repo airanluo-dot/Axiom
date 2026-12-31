@@ -247,3 +247,19 @@ will discover the 16 added XCTest methods normally.
 
 No new Mac run, release tag, installable release, scope reduction or acceptance
 claim was made for this focused repair.
+
+## Named rotations of explicit ellipses
+
+[Focused checks and original failures](Evidence/EllipseRotation78/Readback.json)
+show why an isometry should retain the axes. Rotating an ellipse by 0.5 radians
+and expanding its equation forced a coefficient projection before measurement.
+At extreme scales, that projection could fail even though the final length fit
+in binary64. With ordinary axes, 12 of the additional 80 direct and rotated
+measurements shifted by one ULP.
+
+The expression engine and document construction now rotate the center with
+the existing rational affine image and compose the axis direction as a
+directed angle. A change of direction leaves the two lengths and their order
+intact. This does not infer a rotation from an arbitrary matrix or change
+the interpretation of a stored quadratic. The identity case, original
+quadratic controls and explicitly rounded coefficients remain covered.

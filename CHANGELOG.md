@@ -12,6 +12,8 @@ exact real fractions through elimination. Matrix inversion distinguishes
 singularity, rounding limits and resource bounds. Centered planar transformations
 retain coordinates even when the intermediate offset is outside binary64 range.
 Area and perimeter calculations handle real ellipses in implicit quadratic form.
+Named rotations preserve explicit ellipse semiaxes and glider directions,
+including extreme scales where a quadratic coefficient can overflow.
 Complex matrices support rank and bases for the row, column and null spaces.
 Finite Student t intervals retain narrow probability masses by rounding once
 after evaluating the full interval with FLINT/Arb.

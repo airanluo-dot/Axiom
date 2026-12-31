@@ -177,7 +177,22 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             case .rotate(let object, let center, let angle):
                 let c = try point(center), cosine = cos(angle), sine = sin(angle)
                 let linear = SimilarityTransform(m11: cosine, m12: -sine, m21: sine, m22: cosine, tx: 0, ty: 0)
-                value = try GeometryOperations.transform(resolve(object), linear: linear, about: c)
+                let source = try resolve(object)
+                if case .conic(.ellipse(let center, let a, let b, let angle)) = source,
+                   cosine != 1 || sine != 0 {
+                    // Keep the original parameter frame for a named rotation.
+                    // The existing identity image and generic matrix path still
+                    // expose the stored homogeneous quadratic coefficients.
+                    guard case .point(let image) = try GeometryOperations.transform(
+                        .point(center), linear: linear, about: c) else {
+                        throw GeometryError.wrongType("An ellipse center must rotate to a point")
+                    }
+                    let direction = try MathGeometryObject.rotatedEllipseDirection(
+                        angle, cosine: Rational(exactBinary64: cosine), sine: Rational(exactBinary64: sine))
+                    value = .conic(.ellipse(center: image, semiMajor: a, semiMinor: b, rotation: direction))
+                } else {
+                    value = try GeometryOperations.transform(source, linear: linear, about: c)
+                }
             case .reflect(let object, let source):
                 let l = try line(source), original = try resolve(object)
                 if case .arc(let arc) = original { value = .arc(try arc.reflected(in: l)) }
