@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": 1,
+  "expectedCaseCount": 18,
+  "reference": "A structured root/typed matrix adjacent to an existing variable is a product. Written identifiers and registered calls remain intact; fixed values follow exact integer arithmetic and positive perfect roots. Inputs and expected expressions remain unchanged between baseline and correction.",
+  "cases": [
+    {
+      "id": "template-root-after-variable",
+      "original": "a",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "a*sqrt(9)",
+      "expected": {
+        "exact": "6"
+      }
+    },
+    {
+      "id": "template-root-after-word",
+      "original": "alpha",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "alpha",
+      "selection": {
+        "location": 5,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "alpha*sqrt(9)",
+      "expected": {
+        "exact": "6"
+      }
+    },
+    {
+      "id": "template-root-after-unicode",
+      "original": "α",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "α",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "α*sqrt(9)",
+      "expected": {
+        "exact": "6"
+      }
+    },
+    {
+      "id": "template-indexed-root-after-variable",
+      "original": "a",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "indexedRoot",
+      "fill": [
+        "8",
+        "3"
+      ],
+      "expectedSource": "a*root(8,3)",
+      "expected": {
+        "exact": "4"
+      }
+    },
+    {
+      "id": "template-root-with-sqrt-override",
+      "original": "a",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        },
+        {
+          "name": "sqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "a*builtin(sqrt,9)",
+      "expected": {
+        "exact": "6"
+      }
+    },
+    {
+      "id": "latex-root-after-variable",
+      "original": "a",
+      "mode": "paste",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "content": "\\sqrt{9}",
+      "format": "latex",
+      "expectedSource": "a*sqrt(9)",
+      "expected": {
+        "exact": "6"
+      }
+    },
+    {
+      "id": "mathml-root-after-variable",
+      "original": "a",
+      "mode": "paste",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "content": "<math><msqrt><mn>9</mn></msqrt></math>",
+      "format": "mathML",
+      "expectedSource": "a*sqrt(9)",
+      "expected": {
+        "exact": "6"
+      }
+    },
+    {
+      "id": "template-root-before-existing-sum",
+      "original": "a+4",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "a*sqrt(9)+4",
+      "expected": {
+        "exact": "10"
+      }
+    },
+    {
+      "id": "explicit-product-remains-product",
+      "original": "a*",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a*",
+      "selection": {
+        "location": 2,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "a*sqrt(9)",
+      "expected": {
+        "exact": "6"
+      },
+      "layout": "atom"
+    },
+    {
+      "id": "selected-operand-remains-in-radical",
+      "original": "a+9",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "9",
+      "selection": {
+        "location": 0,
+        "length": 1
+      },
+      "kind": "root",
+      "fill": [],
+      "expectedSource": "a+sqrt(9)",
+      "expected": {
+        "exact": "5"
+      }
+    },
+    {
+      "id": "written-user-call-remains-user-call",
+      "original": "asqrt(9)",
+      "mode": "presentation",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "expectedSource": "asqrt(9)",
+      "expected": {
+        "exact": "100"
+      }
+    },
+    {
+      "id": "plain-text-insertion-keeps-one-name",
+      "original": "a",
+      "mode": "paste",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "content": "b",
+      "format": "source",
+      "expectedSource": "ab",
+      "expected": {
+        "exact": "7"
+      }
+    },
+    {
+      "id": "numeric-coefficient-remains-product",
+      "original": "2",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "2",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "2*sqrt(9)",
+      "expected": {
+        "exact": "6"
+      }
+    },
+    {
+      "id": "radical-between-two-identifier-fragments",
+      "original": "ab",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "ab",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "a*sqrt(9)*b",
+      "expected": {
+        "exact": "18"
+      }
+    },
+    {
+      "id": "written-custom-call-with-radical-argument",
+      "original": "f(sqrt(9))",
+      "mode": "presentation",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "expectedSource": "f(sqrt(9))",
+      "expected": {
+        "exact": "4"
+      }
+    },
+    {
+      "id": "radical-inside-matrix-cell",
+      "original": "matrix([[a,0],[0,1]])",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "matrix([[a*sqrt(9),0],[0,1]])",
+      "expected": {
+        "matrix": [
+          [
+            {
+              "exact": "6"
+            },
+            {
+              "exact": "0"
+            }
+          ],
+          [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "radical-inside-fraction-numerator",
+      "original": "a/2",
+      "mode": "template",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "kind": "root",
+      "fill": [
+        "9"
+      ],
+      "expectedSource": "(a*sqrt(9))/2",
+      "expected": {
+        "exact": "3"
+      }
+    },
+    {
+      "id": "latex-matrix-after-variable",
+      "original": "a",
+      "mode": "paste",
+      "bindings": {
+        "a": "2",
+        "alpha": "2",
+        "α": "2",
+        "b": "3",
+        "ab": "7"
+      },
+      "functions": [
+        {
+          "name": "asqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "alphasqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "αsqrt",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "aroot",
+          "parameters": [
+            "t",
+            "n"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "amatrix",
+          "parameters": [
+            "t"
+          ],
+          "expression": "100"
+        },
+        {
+          "name": "f",
+          "parameters": [
+            "t"
+          ],
+          "expression": "t+1"
+        }
+      ],
+      "atomText": "a",
+      "selection": {
+        "location": 1,
+        "length": 0
+      },
+      "content": "\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}",
+      "format": "latex",
+      "expectedSource": "a*matrix([[1,0],[0,1]])",
+      "expected": {
+        "matrix": [
+          [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "0"
+            }
+          ],
+          [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "2"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}
