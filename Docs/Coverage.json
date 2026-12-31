@@ -3185,6 +3185,16 @@
           "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
           "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
           "scope": "Actual hosted Mac student workflow and readback verified with 57 sampled coordinates. Manual sign-off remains separate."
+        },
+        {
+          "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
+          "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
+          "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
+        },
+        {
+          "sourceCommit": "00f82d10216970bef3ad3b631899f4506657f202",
+          "record": "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json",
+          "scope": "Actual first canvas 532 x 322. The unchanged student requirement is 180 x 350. There was no saved UI document for Finder."
         }
       ]
     },
@@ -3438,6 +3448,16 @@
           "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
           "record": "Docs/Evidence/MacWindow80/LocalChecks.json",
           "scope": "Initial placement now leaves vertical clearance. Statistical persistence passed 17/17 per adapter in-root. The actual macOS inspector requires a new original UI run."
+        },
+        {
+          "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
+          "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
+          "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
+        },
+        {
+          "sourceCommit": "00f82d10216970bef3ad3b631899f4506657f202",
+          "record": "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json",
+          "scope": "Actual first canvas 532 x 322. The unchanged student requirement is 180 x 350. There was no saved UI document for Finder."
         }
       ]
     },
@@ -9345,6 +9365,16 @@
           "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
           "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
           "scope": "Actual macOS Finder selection, unchanged original document and double-click to the packaged app passed. User association unchanged."
+        },
+        {
+          "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
+          "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
+          "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
+        },
+        {
+          "sourceCommit": "00f82d10216970bef3ad3b631899f4506657f202",
+          "record": "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json",
+          "scope": "Actual first canvas 532 x 322. The unchanged student requirement is 180 x 350. There was no saved UI document for Finder."
         }
       ]
     },
@@ -11382,30 +11412,25 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 80,
-    "branch": "codex/mac-inspector-20270101",
-    "implementationParent": "6f99a8b582b44e4882aaff1cc8179e46ddf423d8",
-    "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
-    "verificationRecord": "Docs/Evidence/MacWindow80/LocalChecks.json",
-    "validation": "Linux worktree: 1624 XCTest, 75 Swift Testing, student readback both directions, statistical persistence 17/17 per helper inside the required workspace. Before/after and out-of-root refusal preserved.",
-    "ciStatus": "Source correction is pending the unmodified hosted Mac UI workflow.",
-    "releaseStatus": "Beta 1 remains the immutable Build 79 prerelease. Build 80 is a later unreleased workspace fix. No tag or installer update.",
+    "build": 82,
+    "branch": "codex/mac-canvas-space-20270101",
+    "implementationParent": "aa996780c47ff9fe73211b6b4d58b71780bbf224",
+    "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+    "verificationRecord": "Docs/Evidence/MacWindow82/LocalChecks.json",
+    "validation": "Prior proposal failed the two new geometry checks. After correction, 64 selected XCTest, 5 Swift Testing, full 1628 XCTest and 75 Swift Testing, both student file directions and statistical persistence 17/17 per interface passed on Linux.",
+    "ciStatus": "Pending the new real hosted UI workflow. The prior 299- and 322-point canvases and gate correction are retained.",
+    "releaseStatus": "Unreleased Mac follow-up. The public version remains Build 79. No new release, tag or installer replacement.",
     "previousSource": {
-      "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
-      "releaseTag": "v0.1.0-beta.1",
-      "sourceTree": "51bfe393db263fc0eed93e79193fed69d1d0c1af",
-      "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
-      "releasePublishedAt": "2026-12-31T18:15:55Z",
-      "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824772",
-      "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53009236364",
-      "ciStatus": "The official workflow succeeded. Both hosted integration runs failed the first histogram inspector containment check by 3 points. Both independently passed Finder double-click and the student save/reopen checks. No physical Mac acceptance claimed.",
-      "validation": "Linux 61 local commands, 1622 XCTest, 75 Swift Testing, 78 protocol suites, 24 optimized groups. Actual helper copies also passed 560 requests per adapter and configuration.",
-      "localReceipt": "Docs/Evidence/Cloud-Verification79/Cloud-clean79-Results.json",
-      "verificationRecord": "Docs/Evidence/Release-0.1.0-beta.1/README.md",
+      "implementationCommit": "37af388820bf66659d4b46559880b205f6a73965",
+      "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
+      "sourceTree": "feaab2b1922a45c903f572f778b31f3a82fddf65",
+      "ciStatus": "The hosted Mac retry passed packaging, math, offline and helper checks. Actual student canvas measured 532 by 322, below the original height of 350. No student document was saved. Finder did not run.",
       "nativeRecords": [
-        "Docs/Evidence/Cloud-Verification79/NativeUISelection.json",
-        "Docs/Evidence/Main-8b0f7b6/NativeUISelection.json"
-      ]
+        "Docs/Evidence/MacWindow81/Integrated/PR7/SourceIndex.json",
+        "Docs/Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json"
+      ],
+      "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53027214065",
+      "localReceipt": "Docs/Evidence/MacWindow81/Integrated/Cloud-verified81-Results.json"
     },
     "continuation": "Docs/DevelopmentProgress.md",
     "publicationPolicy": "beta-trial",
@@ -11451,7 +11476,7 @@
     },
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
     "featureAndPhysicalAcceptanceRequired": false,
-    "localReceipt": "Docs/Evidence/MacWindow80/LocalChecks.json",
+    "localReceipt": "Docs/Evidence/MacWindow82/LocalChecks.json",
     "previousHostedPackage": "Docs/Evidence/Cloud-Verification77/HostedVerification.json",
     "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
     "releaseID": 505694341,
@@ -11460,7 +11485,7 @@
     "releasePublishedAt": "2026-12-31T18:15:55Z",
     "releaseWorkflow": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730",
     "publicEvidence": "Docs/Evidence/Release-0.1.0-beta.1/Readback.json",
-    "verificationBranch": "codex/cloud-trial-evidence-20261231",
-    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778"
+    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778",
+    "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/7"
   }
 }

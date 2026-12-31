@@ -1,0 +1,67 @@
+{
+  "measuredBase": "9fed82058d1fa98ced718ecdcdc037392633087e",
+  "parentCommit": "3967398653f4b74f589ca7d15760370cb694834c",
+  "branch": "codex/mac-canvas-space-20270101",
+  "internalBuild": 81,
+  "releaseSource": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+  "tests": {
+    "before": {
+      "count": 13,
+      "failed": 2,
+      "failedMethods": [
+        "testCompactFormulaEditorSharesSpaceWithTheGraphAndItsDiagnostics",
+        "testFormulaEditorAdaptsContinuouslyWithinItsCompactAndDesktopLimits"
+      ],
+      "sha256": "883a2e886abc612cfc1c05177519414e869b902d23d1966891160dc3ef922dca"
+    },
+    "after": {
+      "count": 62,
+      "failed": 0,
+      "failedMethods": [],
+      "sha256": "8cc799863f17fba13ae7ac2e63fdd37c01e5c6e6c8822d7e9a8b2507dde1f84d"
+    },
+    "after-swift-testing": {
+      "count": 5,
+      "failed": 0,
+      "failedMethods": [],
+      "sha256": "a65cd0b36e9437dae37c8f00324af6e252a33331ecb0cc2ea487d9918b274957"
+    },
+    "full": {
+      "count": 1626,
+      "failed": 0,
+      "failedMethods": [],
+      "sha256": "d7203033ba276aed7427c716ad668130331316ab8a4183287f3f765b7d03375d"
+    },
+    "full-swift-testing": {
+      "count": 75,
+      "failed": 0,
+      "failedMethods": [],
+      "sha256": "94fb1a4a76f7ddc548f81473b3c77d69191afef221d17ee81ef3cd42c9796084"
+    }
+  },
+  "sourceFiles": {
+    "Sources/AxiomApp/Views/WorkspaceView.swift": "bf4165645bcc6c493261a9c60d1494d38024632ff1218806c94c791b486c3985",
+    "Sources/AxiomApp/Views/WorkspaceWindowSizing.swift": "ab34f0ec48e105220c947e7a8b34ca5ccf4747d71013d2b522b9fe3f8700f88d",
+    "Sources/AxiomApp/Views/WorkspaceBlockCard.swift": "4d86ffef0c9823efe083497ed7c431aa35f3d16f97abebb99789fee608664f86",
+    "Tests/AxiomAppTests/WorkspaceWindowSizingTests.swift": "d8eeb644448524b32ffd0e7778932ea1daac64c0bc52b4e44d3f196969a0044d",
+    "Sources/AxiomVersion/Resources/Version.json": "02d165e9b591175776f4e4ef282e0e8b85f627dd7b1fbbddfd2a4b8261416c5c"
+  },
+  "scope": "Unreleased Linux worktree, before commit. Extract the old editor cap for regression checks. Compare the first failure and the adaptive layout with unchanged native UI thresholds. Mac product results are collected separately.",
+  "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
+  "studentDirections": [
+    [
+      "CLI",
+      "MCP"
+    ],
+    [
+      "MCP",
+      "CLI"
+    ]
+  ],
+  "statisticalCasesPerHelper": 17,
+  "archive": {
+    "path": "Docs/Evidence/MacWindow81/LocalChecks.zip",
+    "sha256": "afea0b00715b28263070b483c32c081ce6f2f28f86b040483d9a453558e61fbe",
+    "bytes": 197907
+  }
+}

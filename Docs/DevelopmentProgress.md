@@ -1,5 +1,83 @@
 # Axiom development continuation
 
+## Build 82 · 同时验证画布和检查器
+
+分支 `codex/mac-canvas-space-20270101`，延续 [PR 7](https://github.com/airanluo-dot/Axiom/pull/7)。
+按实际窗口边界修正标题栏重复扣减的问题，保留 350 点学生曲线门槛、完整的统计和 Finder 流程。
+[本地结果](Evidence/MacWindow82/LocalChecks.json)保存此前两个新增尺寸测试的失败及新结果。
+修改后共享环境 1,628 项 XCTest、75 项 Swift Testing 通过，学生双向读回及统计持久化 17/17 通过。
+完整说明见[检查器布局记录](NativeInspectorFit.md)。
+候选的原生结果由同源工作流另行确认，公开版仍为 Build 79，未改变任何发行字节。
+
+## Build 81 · 实际画布复核与读数更正
+
+[原始屏幕和辅助功能记录](Evidence/MacWindow81/Integrated/PR7/CanvasFailure.json)
+对应 `00f82d1` 的第二次 Mac 作业。学生画布高 322 点，原生用例仍在保存前停止。
+第一个读数说明误用了统计设置页的 300 点要求。学生场景同时绘制抛物线与直线，
+[原断言](../Tests/AxiomStudentUITests/StudentWorkflowUITests.swift#L1731)为宽度至少 180、高度至少 350。
+两处 Build 80 的摘要已更正，原始日志、截图和断言都没有改动。
+
+Build 80 和 81 的窗口高度分别为 609 和 621，编辑器与诊断条以外的画布分别为 299 和 322。
+第二个测试需要空白窗口，Finder 需要首次保存的真实文件。本次均未获得所需前置输入，
+不能据此推断文件关联再次失效。主发布包及其下载校验保持原状。
+
+## Build 81 · 已提交源码的复核
+
+[PR 7](https://github.com/airanluo-dot/Axiom/pull/7) 使用 `37af388`。
+临时合并 `00f82d1` 与候选树均为 `feaab2b1922a45c903f572f778b31f3a82fddf65`。
+[提交后本地检查](Evidence/MacWindow81/Integrated/Cloud-verified81-Results.json)执行 61 条命令。
+[云端共享原件](Evidence/MacWindow81/Integrated/PR7/SourceIndex.json)
+验证了 1,626 项 XCTest、75 项 Swift Testing、78 份接口日志和 10 组优化版检查。
+[初次 Mac 排队](Evidence/MacWindow81/Integrated/InitialMacQueue.json)没有获得运行器，未执行产品。
+[同一提交的重试](https://github.com/airanluo-dot/Axiom/actions/runs/53027214065/job/164201374351)
+单独记录实际结果。
+
+Build 80 已在[主分支原件](Evidence/MacWindow80/Integrated/Main/CanvasFailure.json)
+复核与 PR 6 一致的 299 点画布问题。两次 Finder 均因没有可用学生文档而未执行。
+
+## Build 81 · 在紧凑窗口内保留图形与编辑空间
+
+分支 `codex/mac-canvas-space-20270101`，基于 Build 80 发布后开发源码 `9fed820`，
+含 [Build 80 的原始失败](Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json)。
+调整绘图页公式卡片间距与两维、三维画布上方编辑器的可用高度。保留滑块、提示条、源输入、
+检查器以及所有原生用例。工作区的文档、求值和绘图算法不变。
+
+[本地原件](Evidence/MacWindow81/LocalChecks.json)中，原高度规则未通过两项新增检查。
+修改后 62 项重点 XCTest、5 项重点 Swift Testing 通过，全部 1,626 项 XCTest 和 75 项 Swift Testing 通过。
+学生文档双向互读、每端 17 项统计持久化验证通过。用 `swift test --parallel --filter WorkspaceWindowSizingTests`
+复核尺寸计算。保留同源 Mac 的独立屏幕、画布和 Finder 结果，未用本地布局计算代替实际 UI。
+
+Build 81 只用于验证修复。[公开 Beta 1](Evidence/Release-0.1.0-beta.1/README.md)仍为 Build 79。
+
+## Build 80 · 原生画布回归
+
+[PR 6 的原始记录](Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json)
+显示首次输入的窗口高度为 609 点。检查器高度已降至 545 点，
+曲线画布只有 532 × 299 点，两条学生曲线所在画布的原要求至少 180 × 350 点。
+学生用例在保存前停止，第二个统计测试没有取得全新空白文档。
+Finder 步骤因缺少原始学生文档回执而未运行，未据此认定文件关联回归。
+
+[PR 6](Evidence/MacWindow80/Integrated/PR6/SourceIndex.json)和
+[合并源码](Evidence/MacWindow80/Integrated/Main/SourceIndex.json)的两次托管 Mac 检查
+各通过 1,671 项 XCTest、137 项 Swift Testing、78 套接口测试和安装包离线检查。
+保留早期失败，并在不修改学生、统计、画布或 Finder 断言的前提下调整编辑器与画布的空间分配。
+
+## Build 80 · 合入主分支后的复核
+
+[PR 6](https://github.com/airanluo-dot/Axiom/pull/6) 已合入
+[9fed820](https://github.com/airanluo-dot/Axiom/commit/9fed82058d1fa98ced718ecdcdc037392633087e)。
+候选 `ae44107`、临时合并 `3effe6e` 与最终合并具有同一文件树
+`91523fcfe8f65234f7943396ee0fbde884c61c75`。
+[本地完整检查](Evidence/MacWindow80/Integrated/Cloud-verified80-Results.json)
+执行 61 条命令，[PR 的 Linux 结果](Evidence/MacWindow80/Integrated/PR6/SourceIndex.json)
+独立复核了 1,624 项 XCTest、75 项 Swift Testing 和 78 套接口检查。
+[合并后主分支两端复测](Evidence/MacWindow80/Integrated/MainHelperChecks.json)
+完成学生文档双向互读和统计持久化 17/17。
+
+验证链接：[PR 运行](https://github.com/airanluo-dot/Axiom/actions/runs/53019964997)、
+[main 运行](https://github.com/airanluo-dot/Axiom/actions/runs/53022948448)。
+标签 `v0.1.0-beta.1` 和公开下载仍是 Build 79。
+
 ## Build 80 · Mac 发布后统计检查器修复
 
 已发布的 [Beta 1](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)

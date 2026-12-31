@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "00f82d10216970bef3ad3b631899f4506657f202",
+  "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
+  "artifact": 18358270447,
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53027214065/artifacts/18358270447",
+  "completeArchiveSHA256": "2b0710218ab5c88ebe056dbeba04882c1f6838dad16cb82a17ac851648bb240d",
+  "studentAttachmentSHA256": "52cebdfd9d041fec3b138d155ef75c4a63e3529957b806c90de97b73c8c91219",
+  "statisticsAttachmentSHA256": "ffc7db2fc25b804bdaf78773339bc91bb3a89ea07f140aafe8878cb9c5d7cc7a",
+  "studentError": "WorkflowFailure(message: \"The visible Canvas is too small to inspect both curves with diagnostics present\")",
+  "statisticsError": "The statistical test requires a new, empty workspace",
+  "windowFrame": [
+    0.0,
+    59.0,
+    1024.0,
+    621.0
+  ],
+  "canvasFrame": [
+    212.0,
+    332.0,
+    532.0,
+    322.0
+  ],
+  "inspectorFrame": [
+    744.0,
+    111.0,
+    280.0,
+    557.0
+  ],
+  "minimumCanvasHeight": 350,
+  "finderExecution": "not-run",
+  "finderIssues": [
+    "[Errno 2] No such file or directory: '/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/ReadbackResults.json'"
+  ],
+  "scope": "Original Build 81 failure. The student case stopped before saving its file, so Finder could not run. No claim of a new Finder routing failure or a successful statistical UI measurement.",
+  "selectedArchiveSHA256": "19f37068b1d0e7c0ba4bf7b19cf7e352d105c2d2d931c7645e4fae35a585d121",
+  "minimumCanvasWidth": 180,
+  "gatePath": "Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+  "gateSourceSHA256": "dc25aefc4e9e4f2577f8580de3d70118d5e93e9bc54424df4b10cbf369f088a1",
+  "gateLine": 1731
+}

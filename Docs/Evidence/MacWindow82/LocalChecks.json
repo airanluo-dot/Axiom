@@ -1,0 +1,67 @@
+{
+  "measuredBase": "37af388820bf66659d4b46559880b205f6a73965",
+  "parentCommit": "aa996780c47ff9fe73211b6b4d58b71780bbf224",
+  "branch": "codex/mac-canvas-space-20270101",
+  "internalBuild": 82,
+  "releaseSource": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+  "tests": {
+    "before": {
+      "count": 15,
+      "failed": 2,
+      "failedMethods": [
+        "testActualStudentCanvasAndInspectorBothFitWithSamplingDisclosure",
+        "testStudentCanvasRetainsSpaceForSmallChangesInWindowChrome"
+      ],
+      "sha256": "f327ff915707d154fb0a567a8099783d739d0d19e8ff5e2ef9d2dfb31ac11e07"
+    },
+    "after": {
+      "count": 64,
+      "failed": 0,
+      "failedMethods": [],
+      "sha256": "8e5ad5281a85d09e7a607e64bf5b9870775248479e0182034b96aa6e85733b68"
+    },
+    "after-swift-testing": {
+      "count": 5,
+      "failed": 0,
+      "failedMethods": [],
+      "sha256": "1bdd858bbb070b407e7ec144f6d72ac4757631beed7b85a6871d10862012b65b"
+    },
+    "full": {
+      "count": 1628,
+      "failed": 0,
+      "failedMethods": [],
+      "sha256": "1160e12e4cf7fdd3804f1decf80007907009a1d32186a1a583e6759ce9051045"
+    },
+    "full-swift-testing": {
+      "count": 75,
+      "failed": 0,
+      "failedMethods": [],
+      "sha256": "0d8d35dce6c931469a45cce136ad8717fea00c9a035a2ccd95463c794b04d5a3"
+    }
+  },
+  "sourceFiles": {
+    "Sources/AxiomApp/Views/WorkspaceView.swift": "bf4165645bcc6c493261a9c60d1494d38024632ff1218806c94c791b486c3985",
+    "Sources/AxiomApp/Views/WorkspaceWindowSizing.swift": "2b8701a3218c9e7a235e5cfbae104cb7ba02e745983192f9c5dfb470e24c9a6b",
+    "Sources/AxiomApp/Views/WorkspaceBlockCard.swift": "4d86ffef0c9823efe083497ed7c431aa35f3d16f97abebb99789fee608664f86",
+    "Tests/AxiomAppTests/WorkspaceWindowSizingTests.swift": "439902f919cfffd20b7ac97deb2730a4ae24a1962f86bf2812d40cecf90b797a",
+    "Sources/AxiomVersion/Resources/Version.json": "930a7987211c83fd8ba58796120a3c4f497824f70b05ab55fa188a7e9fca2d3d"
+  },
+  "scope": "Unreleased Linux worktree, before commit. The original 350-point UI assertion was never changed. Use actual Mac dimensions to test both the previous and corrected proposals. The earlier synthetic estimate had counted the title bar twice. Compare the first failure and the adaptive layout with unchanged native UI thresholds. Mac product results are collected separately.",
+  "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+  "studentDirections": [
+    [
+      "CLI",
+      "MCP"
+    ],
+    [
+      "MCP",
+      "CLI"
+    ]
+  ],
+  "statisticalCasesPerHelper": 17,
+  "archive": {
+    "path": "Docs/Evidence/MacWindow82/LocalChecks.zip",
+    "sha256": "7795071b96b1fdb7cf79e344fd1f293b61e3e8670fc87801c911cf1c54a78743",
+    "bytes": 203660
+  }
+}
