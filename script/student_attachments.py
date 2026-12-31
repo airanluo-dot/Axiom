@@ -7,7 +7,7 @@ from pathlib import Path
 TEST = 'StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()'
 FORMAT = 'io.github.airanluo-dot.Axiom.student-evidence'
 STEPS = {'00-empty-workspace', '01-entered-curves-and-intersections', '02-canvas-before-save',
-         '03-system-save-panel', '04-system-open-panel', '05-reopened-curves-and-intersections',
+         '03-location', '04-location', '03-system-save-panel', '04-system-open-panel', '05-reopened-curves-and-intersections',
          '06-canvas-after-reopen', '99-final-ui-state', 'failure'}
 ALLOWED = {'UIResults.json', '00-open-panel-accessibility.txt'} | {
     name+suffix for name in STEPS for suffix in ('.png', '-accessibility.txt')}

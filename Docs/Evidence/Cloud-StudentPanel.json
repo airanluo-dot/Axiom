@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:08:43.712103+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "a54d38fc02998907726be07201b61141913302d4",
+  "sourceFingerprint": "38bf08fa2b6a6c6da034115f1b56eda03d1610c483cd7e98461a280af4b08c3f",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swift test --parallel --filter 'Formula|Student|GraphContact|ElementaryGraph|WorkspaceFeatureSelection|NativePlot|NativeGraph|WorkspaceRadian' --xunit-output artifacts/student-roundtrip.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_workspace_radians.py",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/merged-panel",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_5cc/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --output artifacts/student-stored/ReadbackResults.json",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_5cc/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --output artifacts/student-stored/IntegratedReadbackResults.json"
+  ],
+  "summary": "Combined the real Save and Open panel selectors with the shared computation changes. The earlier Mac 5cc1db4 UI saved and reopened an actual file. Its two canvas widths differed, so that UI test failed despite successful read-only packaged CLI and MCP checks. Linux independently read the same file with both current helpers, preserved its exact SHA256 and passed both new-document cross-reads, 92 XCTest and 21 Swift Testing cases.",
+  "details": {
+    "appleSource": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
+    "inputSHA256": "2fb2742fa87e2af48d90af921cc5f24bb8e01e3cc773dbdc9d92b84293187e90",
+    "appleArchiveSHA256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
+    "appleRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794",
+    "harnessNote": "A second attempt at the same result path was refused as designed. The second run used a fresh output filename. Both successful receipts are present."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FILES-001": "Both Linux helpers read the same file created on Mac. File bytes unchanged.",
+    "AGENT-020": "Independent read-only comparisons against the original Mac document.",
+    "PLOT2-011": "Both computed intersections survived opening the UI-created workspace through both Linux helpers."
+  },
+  "files": [
+    {
+      "path": "artifacts/student-stored/IntegratedReadbackResults.json",
+      "bytes": 139779,
+      "sha256": "7526099f288aa87513b173e764c4c97aa0be84838ea0b89b13111c8967562eed"
+    },
+    {
+      "path": "artifacts/student-stored/ReadbackResults.json",
+      "bytes": 139781,
+      "sha256": "e1f26eb7eadddf8f36844f46b13869bdd3b8e750693684d8d475961ce9d519a0"
+    },
+    {
+      "path": "artifacts/student-roundtrip.xml",
+      "bytes": 15216,
+      "sha256": "71e3ce1f3e047b00bbb789bc5a3bab0c2e0f420154950526ed4ad86d55a04fa4"
+    },
+    {
+      "path": "artifacts/student-roundtrip-swift-testing.xml",
+      "bytes": 3112,
+      "sha256": "10207d7f2dd6e240970dd5940217d983dcde1eef36588efc5658a906b2d25356"
+    },
+    {
+      "path": "artifacts/student-workflow/merged-panel/Results.json",
+      "bytes": 586895,
+      "sha256": "1a10f03f8d516a807da72804755925cb6271be396df0bfbd00e28537b4ef1a90"
+    },
+    {
+      "path": "artifacts/workspace-radians/ReferenceResults.json",
+      "bytes": 223894,
+      "sha256": "a175fbfeb72b2fb391ccfc5ef6c14a25dad359e4d03da0d55acf26553c1acde6"
+    },
+    {
+      "path": "logs/student-roundtrip-first.log",
+      "bytes": 15333,
+      "sha256": "2c2874529ae52eecf404633c26d9eba6448acb0a72802e72ba77dbd94b932b43"
+    },
+    {
+      "path": "logs/StudentWorkflow.axiom",
+      "bytes": 1020,
+      "sha256": "2fb2742fa87e2af48d90af921cc5f24bb8e01e3cc773dbdc9d92b84293187e90"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StudentPanel.zip",
+    "sha256": "d94ed15ad8d5f215028256a7d58fce55a48795daec7ed9b06c0469f7fc2aee5b",
+    "bytes": 81298
+  }
+}

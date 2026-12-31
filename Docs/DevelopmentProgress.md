@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## StudentPanel on `codex/cloud-computation-20261231`, build 64
+
+Parent `a54d38fc02998907726be07201b61141913302d4`. The source fingerprint is
+`38bf08fa2b6a6c6da034115f1b56eda03d1610c483cd7e98461a280af4b08c3f`. [Results and commands](Evidence/Cloud-StudentPanel.json)
+and [raw outputs](Evidence/Cloud-StudentPanel.zip) are from Linux before the push.
+
+Combined the real Save and Open panel selectors with the shared computation changes. The earlier Mac 5cc1db4 UI saved and reopened an actual file. Its two canvas widths differed, so that UI test failed despite successful read-only packaged CLI and MCP checks. Linux independently read the same file with both current helpers, preserved its exact SHA256 and passed both new-document cross-reads, 92 XCTest and 21 Swift Testing cases.
+
+[Mac 5cc1db4 original artifact](https://github.com/airanluo-dot/Axiom/actions/runs/52925381794/artifacts/18315130861)
+contains both screenshots and the actual document. Next incorporate the
+[display fix on cea46e9](https://github.com/airanluo-dot/Axiom/actions/runs/52928668157)
+and the other Build 65 attachment controls. No physical Mac or release acceptance.
+
 ## FileRoundtrips on `codex/cloud-computation-20261231`, build 64
 
 Parent `e53f40a42eebb4645a1a18911da0af4018b7fa2b`. The source fingerprint is
@@ -157,6 +170,20 @@ for that case and replays a mixed large offset once unit resolution is lost.
 Next reconcile the parallel typed result work 6f93de0 and its four additional
 tests, especially raw rebinding inside delayed scopes. The [UI run](https://github.com/airanluo-dot/Axiom/actions/runs/52920392637)
 checks 82ec37b separately.
+## System save panel and ordered native input on `codex/cloud-student-20261231`
+
+Parent `d6e714eaa8f24fd885739676983462035d8bfae5`. Pre-push fingerprint `58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6`.
+[Mac run for d6e714e](https://github.com/airanluo-dot/Axiom/actions/runs/52922781618) and [original evidence](Evidence/Cloud-Student-d6e714e.zip)
+have archive SHA256 `42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008`.
+
+The identified AxiomAppTests product executed the source-field/IME test successfully on macOS 27. The UI typed both equations, preserved their order, exposed both proved intersection labels and passed 19/19 color and background probes. Save opened a real sheet, then the filename query failed before the file was written. The tree identifies save-panel, saveAsNameTextField and OKButton. A compatibility form of the Chinese title character 直 was committed by the keyboard and appeared as a missing glyph.
+
+The test uses the observed window sheet and field identities. It retains both location dialogs, uses the system path command and verifies the selected name. Only edited titles receive NFC normalization. Formula source text and the helper byte checks remain unchanged.
+
+Swift parsing and the four Xcode project checks passed on Linux along with twelve attachment controls. Actual Save, Close, Reopen and helper readback are pending.
+Run `./script/package_app.sh debug`, then
+`python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on an authorized Apple Silicon Mac. Full physical and release acceptance remain pending.
 
 ## Native source editing and panel readback on `codex/cloud-student-20261231`
 
