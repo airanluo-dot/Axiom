@@ -66,7 +66,10 @@ struct Plot2DView: View {
                 } else { Text("拖动点或平移 · 双指缩放 · 指针追踪").foregroundStyle(.secondary) }
                 Spacer()
                 if snapshot.curves.count > 1 { tracePicker }
-                if isRendering { ProgressView().controlSize(.small) }
+                if isRendering {
+                    ProgressView().controlSize(.small)
+                        .accessibilityIdentifier("workspace.plot2d.rendering")
+                }
                 Toggle("声音追踪", systemImage: "waveform", isOn: $audioEnabled)
                     .toggleStyle(.button).controlSize(.small)
                 Button("缩小", systemImage: "minus.magnifyingglass") { zoom(1.5) }
@@ -169,6 +172,7 @@ struct Plot2DView: View {
                     click(member); return .handled
                 }
                 .accessibilityElement(children: .ignore)
+                .accessibilityIdentifier("workspace.plot2d.canvas")
                 .accessibilityLabel("二维数学图像，\(snapshot.curves.count) 个图形分量")
                 .accessibilityValue(traceDescription)
                 .accessibilityHint("在追踪图形菜单中选择分量，使用左右方向键或调整操作追踪。自动选择会沿最近追踪的图形移动。声音追踪可将高度映射为音调。")
@@ -182,13 +186,21 @@ struct Plot2DView: View {
                     if !snapshot.errors.isEmpty || interactionError != nil {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 4) {
-                                ForEach(snapshot.errors, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
-                                if let interactionError { Text(interactionError).font(.caption).textSelection(.enabled) }
+                                ForEach(snapshot.errors, id: \.self) {
+                                    Text($0).font(.caption).textSelection(.enabled)
+                                        .accessibilityIdentifier("workspace.plot2d.diagnostic")
+                                }
+                                if let interactionError {
+                                    Text(interactionError).font(.caption).textSelection(.enabled)
+                                        .accessibilityIdentifier("workspace.plot2d.interaction-error")
+                                }
                             }.padding(10)
                         }
                         .frame(maxHeight: 120)
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
                         .padding(10)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityIdentifier("workspace.plot2d.errors")
                     }
                 }
             }

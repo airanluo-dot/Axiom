@@ -1,0 +1,159 @@
+# 原生学生贯通 UI 验证
+
+本接入验证一个真实用户流程：在可见公式编辑器录入
+`y=(x²−4)/2` 和 `y=x+2`，查看同一 Canvas 中的两条曲线和检查器自动列出的
+交点 `(-2, 0)`、`(4, 6)`，通过系统面板保存、关闭、重开，再由打包的 CLI/MCP
+只读打开该文件。它不代替完整 358 项需求、识别、编辑器全功能、辅助功能、性能或
+人工实机验收，也不构成发布许可。
+
+## 当前事实
+
+- 接续基础为已推送的 Build 58 / `1d0745ae81c70933db1561661dfa92bdc8ed5745`。
+  原工程只有 `AxiomMac` 应用 target，原共享 scheme 的 `Testables` 为空。
+- 新增 `AxiomStudentUITests` 原生 Xcode UI 测试 target 和独立共享 scheme。
+  测试源码位于 `Tests/AxiomStudentUITests/`，进入原有源码指纹范围；没有将它登记
+  为 SwiftPM 单元测试，也没有更改生成的版本配置。
+- `DocumentGroup`、`NativeWorkspaceDocument`、公式编辑器、Canvas 和检查器保持
+  原有产品路径。产品改动只有实际控件的 accessibility identifiers，以及将已有
+  交点行/绘图诊断明确分组为可访问元素；没有测试启动后门、文件注入、替代渲染器或
+  期望答案输入。
+- 本次接入是在 Linux x86_64 环境准备的。**尚未编译、运行 Xcode UI target；
+  没有原生截图、xcresult 或 UI 通过记录。** 下述共享 verifier 自测不改变这一事实。
+
+## 已执行的共享校验器自测
+
+`verify_native_student_document.py` 的真实 helper 自测使用一份明确标记的合成文件，
+只用于检查校验器，不冒充 UI 保存结果。实际执行的是现有 **Build 60** 两个 helpers，
+不是此 worktree 的 Build 58，也不是当时 root 正在准备的 Build 61。
+
+- 二进制路径：主工作区 `.build/debug/{axiom,axiom-mcp}`，原始 SHA256、`--version`
+  与每次进程的请求、响应、stderr、退出码保存在原始记录中。
+- 对应只读源码 worktree：`Axiom-build60-source`，HEAD
+  `0489f74e88410fa521866412c67fd53e39fbc659`；与 root 实际测试源码 `d82c75e`
+  同树，源码指纹为
+  `ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364`。
+- 修正后每个协议完成 `document.open`、`analyze`、两次 `plot2d`，合计 8 次真实
+  只读操作。每协议两条曲线各 65 个点逐点作独立有理数代回；两个交点作精确代回；
+  CLI/MCP 原始结构一致；输入文件 SHA256 前后不变；`verificationIssues=[]`。
+- 首轮校验器误把采样器固定的连续性范围说明当作失败。原始失败保留；修正只允许
+  并保留这一条固定说明，任何额外绘图诊断仍失败。产品数学结果没有因此修改。
+- 原始记录：
+  [NativeStudentUIReadbackSelfCheck-Build60.json.gz](Evidence/NativeStudentUIReadbackSelfCheck-Build60.json.gz)。
+  该包的 `nativeUIExecuted` 为 `false`，没有 UI 截图或伪造的 UIResults。
+
+## 真正执行的界面操作
+
+`StudentWorkflowUITests.testTypedCurvesIntersectionsSaveAndReopen` 在独立测试进程中
+使用 `XCUIApplication(url:)` 启动指定的已打包应用，测试 target 不导入 Axiom 数学或
+文档模块，也不直接调用计算引擎。
+
+1. 使用真实“新建”命令创建文档；从工具栏“插入 → 二维图像”新增两个内容块。
+2. 在标题字段录入“学生抛物线”和“学生直线”；打开现有“源表达式”按钮，向实际
+   `NSTextView` 键入两条 Unicode 表达式。没有设置模型对象或把字符串写入文档文件。
+3. 选择抛物线，等待原有检查器 `analyze` 结束。检查精确交点与“已证明”标记，并通过
+   滚动将两行实际带入视野。检查器计算错误、报告缺失、交点缺失或不完整都会失败。
+4. 检查实际 Canvas 有两个渲染分量，保存真实 PNG。另按两个独立方程投影到截图坐标，
+   对抛物线 8 个位置、直线 7 个位置和 4 个背景对照位置检查实际蓝色描边像素。
+   坐标不是提供给产品的输入。默认视口/颜色之后还须从保存文件只读核对。
+5. 调用系统 Save 面板，通过“Go to Folder”定位本次空的输出目录，保存新文件；
+   关闭文档，再通过系统 Open 面板选中同一文件重开。
+6. 再次逐一选择两块并读取可见源编辑器，核对原始 Unicode；再次检查交点、绘图诊断
+   与 19 个像素位置，保存第二张 Canvas PNG。读回编辑器不得重写文档字节。
+
+原有绘图提示明确说明有限采样不能证明连续性。测试保留并核对两个带内容块标题的
+原文说明；它不会删除提示，也不会忽略额外错误。像素位置避开底部提示覆层；所需
+可见 Canvas 至少为 180 × 350 点。前后 PNG 哈希是否相同也会记录，但 hover 标记、
+窗口栅格化等差异不等于数学图像改变，因此不把 PNG 字节相等当作唯一判据。19 个
+位置不覆盖每个像素，完整视觉复核始终单列为 `pending`，需要查看真实截图。
+
+## 在已有授权 Mac 上运行
+
+要求 Apple Silicon、macOS 27、Xcode/SDK 27 和已登录、可交互的图形会话。使用
+已有授权测试账户/CI GUI 会话；首轮 Xcode UI 自动化权限若尚未授权，应按系统提示
+完成授权并保留失败记录，不修改 TCC 数据库或绕过系统控制。本 runner 不连接外部
+机器，不申请新资源，不终止用户其他 Axiom 进程；检测到已有同名进程会直接失败。
+请在独立 GUI 会话运行，保留足够窗口空间，并避免同时操作桌面。
+
+先按仓库既有说明准备原生依赖、字体、真实模型和打包应用。`package_app.sh` 会按
+唯一版本源生成配置；UI runner 自身不会更改版本。打包步骤不能被“UI 只输入文字”
+当作理由跳过，否则实际包及资源状态失真。
+
+```sh
+python3 script/build_native_math.py --check
+python3 script/verify_swiftmath.py
+./script/package_app.sh debug
+# 此时不要先以 build_and_run.sh 启动一个会与 UI runner 冲突的 Axiom 进程。
+python3 script/test_native_student_ui.py \
+  --app dist/Axiom.app \
+  --output artifacts/native-student-ui
+```
+
+输出目录必须不存在。复跑使用新目录，保留首轮结果。runner 使用本轮输出目录下的
+独立 DerivedData 构建测试 bundle；不会把测试产物写入 `.native-math`。它对生成的
+真实 `.xctestrun` 只登记本次 app/输出路径，并显式绑定打包 app；测试输入仍来自
+可见编辑器。测试 runner 使用 ad-hoc 签名，不声明 Developer ID 或公证。
+
+```sh
+# 可在 Linux 执行；它只检查若干工程/scheme 引用，不代表 Xcode 解析或编译。
+python3 script/test_native_student_ui.py --check-configuration
+
+# 单独重做已由真实 UI 保存的文件的只读检查；不创建/改写该文件。
+python3 script/verify_native_student_document.py \
+  artifacts/native-student-ui/Documents/StudentWorkflow.axiom \
+  --binary-dir dist/Axiom.app/Contents/Helpers \
+  --source-root . \
+  --ui-receipt artifacts/native-student-ui/UIResults.json \
+  --output artifacts/native-student-ui/ReadbackResults-rerun.json
+```
+
+`--source-root` 必须指向 helpers 对应的实际源码，不能拿当前已前进的工作区版本
+解释旧二进制。两个脚本对 Git 使用逐命令 `-c safe.directory=<实际ROOT>`；不会
+修改用户全局 Git 配置。
+
+## 证据与失败行为
+
+- `NativeStudentUIResults.json`：真实源码 SHA/指纹、版本、app/CLI/MCP 哈希、OS、
+  Xcode/SDK、硬件型号/内存、命令退出码、原始日志路径和整体结论。
+- `UIResults.json`：仅由实际执行的 XCTest 写入；完成步骤、前后文件哈希、实际交点
+  标签、前后 Canvas 像素检查与图片哈希。测试没有运行时，不会伪造这份文件。
+- `Build.xcresult`、`StudentUI.xcresult`、`Attachments/`：实际构建/测试产物，
+  XCTest 截图/辅助功能树附件一律 `keepAlways`。
+- 编号 PNG 与 `*-accessibility.txt`：真实编辑、系统保存/打开面板、重开、Canvas
+  与失败时状态。失败截图只在真实应用已启动时产生。
+- `ReadbackResults.json`：每次真实 CLI/MCP 进程的原始请求与响应、独立数学复核、
+  采样曲线完整数据、保存文件的前后哈希。只允许 `document.open`、`analyze`、
+  `plot2d`，没有文档写操作。
+
+原生测试失败后，只要系统文档写入器已经产生文件，runner 仍继续独立只读诊断，
+但整体保持失败。没有文件时，CLI/MCP 不得补建；没有实际 UI receipt 或 xcresult
+时，不能以 `xcodebuild` 零测试退出成功冒充贯通通过。非 Mac 上正常运行会返回
+失败并明确 `uiTestExecution=not-run`，只有 `--check-configuration` 是静态检查。
+
+## 仍待真实 Mac 验证的具体风险
+
+- 新 UI target、ad-hoc XCTest runner 与所选 Xcode 27 SDK 的真实编译和签名行为。
+- macOS 27 的系统面板可访问名称/角色，尤其 Save As 字段和 Go 按钮，以及中文
+  文档界面下的英语系统面板参数是否按预期生效。
+- SwiftUI toolbar picker、原生源编辑器、检查器滚动与诊断覆层的实际 AX 层级。
+- Unicode 合成键盘输入、窗口布局/Retina 缩放和真实 Canvas 截图像素位置。
+- 上述测试真实执行后的截图人工复核；语音、触控板、IME、识别和其他全部验收范围。
+
+这些是待运行事项，不是测试豁免；失败应修复/复跑并保留原始产物。
+
+## 使用的 Apple 公开接口依据
+
+- [XCUIApplication](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication)：
+  创建指定文件 URL 的应用代理、启动和监测真实应用。
+- [typeKey(_:modifierFlags:)](https://developer.apple.com/documentation/xcuiautomation/xcuielement/typekey(_:modifierflags:)-9ubn)：
+  实际键盘组合键。
+- [XCUIScreenshot](https://developer.apple.com/documentation/xcuiautomation/xcuiscreenshot)
+  与 [XCTAttachment](https://developer.apple.com/documentation/xctest/xctattachment)：
+  实际 UI 截图和保留附件。
+- [NSBitmapImageRep.getPixel](https://developer.apple.com/documentation/appkit/nsbitmapimagerep/getpixel(_:atx:y:))：
+  位图像素坐标原点在左上，供截图的独立坐标检查使用。
+- [TN2339](https://developer.apple.com/library/archive/technotes/tn2339/)：
+  `build-for-testing`、`test-without-building` 的命令行流程。
+- [Xcode 16.3 Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-16_3-release-notes)：
+  `xcresulttool get test-results summary`、`export attachments` 等公开命令。
+
+已核对公开接口文档不等于已核对本机 Mac SDK；本次 Linux 环境没有 Xcode SDK。

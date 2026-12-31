@@ -824,6 +824,7 @@ struct NativeFormulaSourceEditor: NSViewRepresentable {
         view.sharedUndoManager = undoManager
         view.configure(fontSize: NSFont.systemFontSize, monospaced: true)
         view.setAccessibilityLabel("公式源表达式")
+        view.setAccessibilityIdentifier("formula.source.input")
         view.onCommittedText = { [weak coordinator] value in coordinator?.parent.text = value }
         view.onComposition = { [weak coordinator] value in coordinator?.parent.composing(value) }
         view.onPasteFormula = { [weak coordinator, weak view] text, format, range in
