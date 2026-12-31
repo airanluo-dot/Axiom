@@ -133,3 +133,24 @@ approximation in that case.
 - 本次严格合并仅采用 `GeometryConic.projectedImage` 中检测比例变化并调用现有比例保真算法的分支。之前已验证的 `preservingZeroSignsOf` 参数及精确偏移来源保护保留，不恢复并行分支旧的坐标带符号零路径。原始 358 个要求、完整最终验收和发布门槛不变。
 
 当前组合源码、已移动安装包及离线 CLI/MCP 的实际成绩尚待下一完整 run。新的 38 项参考也加入已移动帮助程序检查，旧 36 项原件保留以支持复现。
+
+
+## Build 75 MCP 数值声明回归
+
+严格源码 `8b6f40954c2ed392ef7839be9ec05658e3d81823` 的实际 Debug 和 Release
+均为 CLI 38/38、MCP 37/38。唯一失败是 `stored-document-measure`：
+CLI 返回 `6.283185307179586`，MCP 的文本与单一 `structuredContent.result`
+也返回同一数值。38 项整合夹具丢失了旧 7e5d5de 已验证的顶层
+`numericScalar: true` 声明，使严格检查器未按已声明的数值合同解包。
+
+原始 [Debug](Evidence/PortableBuild75-8b6f409/ConicAreaDebugOriginal.json)
+和 [Release](Evidence/PortableBuild75-8b6f409/ConicAreaReleaseOriginal.json)
+回执保持原字节。失败数量按它们的嵌套 CLI/MCP 字段核对；
+回收工具一度使用错误的平铺元数据键，不作为产品失败计数。
+
+本次修复仅恢复这个明确的类型声明，保留全部 38 请求与数学期望，包括比例保真与显式
+舍入系数的区别。参考自检增加对该声明的验证，并继续拒绝删去声明的包装；
+额外字段、布尔、缺失值及文本不一致的原拒绝控制不变。
+产品计算、近似来源、binary64 投影与零 ULP 比较均不改变。
+完整来源和新旧原件回放见 [ConicAreaMCPContract.md](ConicAreaMCPContract.md)。
+新的 Linux 实测结果将按其实际源码追加，不能用原回放充作新 Release 或 Mac 运行。

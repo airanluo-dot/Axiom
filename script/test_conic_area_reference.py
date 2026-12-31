@@ -199,7 +199,11 @@ def self_test():
     scalar_reply = {'jsonrpc': '2.0', 'id': 'stored-document-measure', 'result': {'isError': False,
         'structuredContent': {'result': projected_square(Fraction(4))},
         'content': [{'type': 'text', 'text': repr(projected_square(Fraction(4)))}]}}
-    decoded, error, issues = unpack_mcp(scalar_reply, numeric_scalar=True)
+    scalar_case = cases['stored-document-measure']
+    verify('numeric measure fixture explicitly declares its MCP scalar wrapper',
+           scalar_case.get('numericScalar') is True)
+    decoded, error, issues = unpack_mcp(scalar_reply,
+                                      numeric_scalar=scalar_case.get('numericScalar') is True)
     verify('declared numeric scalar MCP wrapper',
            not issues and error is None and not check(cases['stored-document-measure'], decoded, error))
     for label, replacement in [('extra field', {'result': 2.0, 'extra': 1}),
@@ -212,6 +216,10 @@ def self_test():
     disagreement['result']['content'][0]['text'] = '0'
     verify('reject scalar text disagreement', bool(unpack_mcp(disagreement, numeric_scalar=True)[2]))
     verify('undeclared scalar wrapper stays rejected', bool(unpack_mcp(scalar_reply, numeric_scalar=False)[2]))
+    missing_declaration = deepcopy(scalar_case)
+    missing_declaration.pop('numericScalar')
+    verify('removing the fixture declaration still rejects the numeric wrapper',
+           bool(unpack_mcp(scalar_reply, numeric_scalar=missing_declaration.get('numericScalar') is True)[2]))
     result = {'schemaVersion': 1, 'passed': True, 'referenceControlCount': len(checks),
               'checks': checks, 'scope': 'Independent Fraction determinant and Machin/Decimal references; no product execution.'}
     output = ROOT / 'artifacts/conic-area/ReferenceControls.json'
