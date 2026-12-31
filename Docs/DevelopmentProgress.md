@@ -1,6 +1,15 @@
 # Axiom development continuation
 
-## Current checkpoint — Build60 shared verification; native blockers remain
+## Current checkpoint — Build61 integration in progress
+
+- The complete unreleased goal remains0.1.0 Beta1, `v0.1.0-beta.1`; all358 original requirements remain mandatory and pending final acceptance.
+- Current isolated branch is `codex/build61-20261231`, based on the verified remote Build60 checkpoint `1e97c96009098713cdb685c8a74220401dfb4e3d`, tree `b4a23ef82f89c0e572e4439fc4595e109b0ef020`. Main remains Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`; no newer main writer was found at the last read. Earlier branches, dirty worktrees and exact local/remote mappings remain preserved.
+- New-source complete Build61 verification has not run. The archived Build60 result of965 XCTest+58 Swift Testing and23 executable reference suites applies only to its recorded fingerprint.
+- Actual Build58 native evidence is now available:967 XCTest passed;109 Swift Testing methods ran,108 passed and the original handwriting fraction candidate assertion failed. Independent rasterization succeeded; the actual drawing PNG reached CoreML and returned a fraction. PencilKit text candidate generation still returned nil. Complete native artifact/log indexing and the source-specific repair are being saved on the recognition branch.
+- Next: integrate the actual native CI evidence and the candidate-path repair, shared exact rational projection fixes, and the real native student UI target from isolated branches. Run their targeted checks before a new complete shared sequence. Preserve the original fraction assertion, raw strokes and candidate origins; do not claim recognition/UI acceptance from the earlier numeric results.
+
+
+## Archived Build60 same-source shared verification
 
 - Target is **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`, unreleased. All **358** original IDs and requirements remain pending final acceptance. No installer release or tag has been created.
 - This isolated branch is `codex/build60-20261231`, based on remote Build59 `b4851cbed8794dd45d570b14d3a8e3b676794308`, itself descended from main Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`. Old dirty worktrees and prior validated checkpoints are retained.
