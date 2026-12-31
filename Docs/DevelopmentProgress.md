@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## GraphContacts on `codex/cloud-computation-20261231`, build 64
+
+Parent `ceb1e0d21d454c42c8258e245cca245c59621ca6`. The source fingerprint is
+`0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011`. [Results and commands](Evidence/Cloud-GraphContacts.json)
+and [raw outputs](Evidence/Cloud-GraphContacts.zip) are from Linux before the push.
+
+Removed spurious finite points at irrational poles and holes. Exact contact tests retain high orders and distinguish nearby extrema even at an identical display coordinate. CLI and MCP each passed 63/63 fixed cases, 144/144 independent SymPy comparisons and both student cross-read workflows. Earlier helpers passed 3/63 on the extended contract, partly because fields were absent. All 60 focused Linux XCTest passed.
+
+[Methods and limits](GraphContacts.md) cover the original source, local
+proofs and the distinction between global counts and projected locations.
+The inspector source has passed syntax parsing only. The [running Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+uses 3e569da. Next integrate fcd7c08 with its four additional matrix
+boundaries, then handle elementary domain boundaries including trigonometric
+poles. No physical acceptance or release.
+
 ## RadianArithmetic on `codex/cloud-computation-20261231`, build 64
 
 Parent `3e569da64e28916365fac703b844c4c2f2bc3aef`. The source fingerprint is

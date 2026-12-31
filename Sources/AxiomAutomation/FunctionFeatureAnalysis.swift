@@ -11,6 +11,8 @@ public struct FunctionFeaturePoint: Codable, Sendable, Equatable {
     public let exactX: String?
     public let exactY: String?
     public let locationIsApproximate: Bool
+    /// The first nonzero derivative order, present only when established.
+    public internal(set) var contactOrder: Int?
 
     public init(x: Double, y: Double, kind: Kind, isProven: Bool, method: String,
                 exactX: String? = nil, exactY: String? = nil, locationIsApproximate: Bool = true) {
@@ -33,6 +35,8 @@ public struct FunctionFeatureAnalysis: Codable, Sendable, Equatable {
     public let variable: String
     public let classification: String
     public let freeSymbols: [String]
+    /// Names requiring bindings before this is a numerical function.
+    public internal(set) var unboundSymbols: [String]?
     public let searchInterval: [Double]
     public let domainConditions: [String]
     public let domainConditionsComplete: Bool
@@ -105,18 +109,53 @@ public enum FunctionFeatureAnalyzer {
                         locationIsApproximate: !isExact))
                 }
             } catch { zerosDiagnostic = try recoverable(error) }
+            var locatedAllContacts = false
+            var contactLocations = [Double: Int]()
+            if rational != nil {
+                do {
+                    let verified = try engine.rationalGraphContacts(expression, variable: variable, interval: interval)
+                    locatedAllContacts = verified.allFactorsLocated
+                    for contact in verified.contacts {
+                        let kind: FunctionFeaturePoint.Kind = contact.order.isMultiple(of: 2)
+                            ? (contact.increasingOnRight ? .localMinimum : .localMaximum)
+                            : .stationaryInflection
+                        var point = FunctionFeaturePoint(x: contact.x, y: contact.y, kind: kind, isProven: true,
+                            method: "The original domain includes this exact coordinate. The derivative numerator vanishes to order \(contact.order - 1). The first nonzero derivative has order \(contact.order) and is \(contact.increasingOnRight ? "positive" : "negative").",
+                            exactX: contact.exactX, exactY: contact.exactY,
+                            locationIsApproximate: contact.locationIsApproximate)
+                        point.contactOrder = contact.order
+                        try append(point)
+                        contactLocations[contact.x, default: 0] += 1
+                    }
+                } catch { notes.append(try recoverable(error)) }
+            }
             do {
                 let derived = try engine.derivative(expression, variable: variable)
                 derivative = derived
                 stationary = try engine.solve("(\(derived))=0", variable: variable, interval: interval)
-                for x in stationary?.roots ?? [] {
-                    try Task.checkCancellation()
-                    if let point = try classify(x: x, expression: expression, derivative: derived, engine: engine,
-                        variable: variable, interval: interval, rational: rational != nil, boundary: false) { try append(point) }
+                if !locatedAllContacts {
+                    for x in stationary?.roots ?? [] {
+                        try Task.checkCancellation()
+                        if let count = contactLocations[x], count > 0 {
+                            contactLocations[x] = count - 1
+                            continue
+                        }
+                        // A rounded candidate alone cannot distinguish a pole,
+                        // hole or another root at the same display position.
+                        if rational?.excludedPoints?.roots.contains(x) == true {
+                            notes.append("An unresolved stationary projection coincides with an original exclusion. No finite feature was inferred there.")
+                            continue
+                        }
+                        if let point = try classify(x: x, expression: expression, derivative: derived, engine: engine,
+                            variable: variable, interval: interval, rational: rational != nil, boundary: false) { try append(point) }
+                    }
                 }
             } catch { derivativeDiagnostic = try recoverable(error) }
             var boundaryCandidates: [Double] = []
-            let boundaries = domain.boundaryCandidates ?? []
+            // A rational expression is smooth throughout its original domain.
+            // Solving its denominators again and evaluating at rounded roots
+            // would turn excluded points into fictitious finite extrema.
+            let boundaries = rational == nil ? (domain.boundaryCandidates ?? []) : []
             for boundary in boundaries.prefix(64) {
                 try Task.checkCancellation()
                 do {
@@ -189,13 +228,18 @@ public enum FunctionFeatureAnalyzer {
             "isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections."]
         if rational == nil { notes.append("Real-elementary conditions retain branch guards; complex intermediates may extend the final real-valued domain. No complete domain proof is claimed.") }
         let freeSymbols = domain.freeSymbols ?? expression.symbols.sorted()
-        let classification = domain.freeSymbols.map { $0.contains(variable) ? "function" : "constant" } ?? "unresolved"
-        return .init(expression: body, variable: variable, classification: classification,
+        let known = MathEngine.builtinConstantNames.union(engine.constants.keys.map(MathEngine.canonicalIdentifier))
+        let missing = freeSymbols.filter { $0 != variable && !known.contains($0) }
+        let classification = domain.freeSymbols != nil && missing.isEmpty
+            ? (freeSymbols.contains(variable) ? "function" : "constant") : "unresolved"
+        var report = FunctionFeatureAnalysis(expression: body, variable: variable, classification: classification,
             freeSymbols: freeSymbols, searchInterval: [interval.lowerBound, interval.upperBound], domainConditions: conditions,
             domainConditionsComplete: rational != nil, domain: domain, rational: rational, zeros: zeros, zerosDiagnostic: zerosDiagnostic,
             derivative: derivative?.description, derivativeDiagnostic: derivativeDiagnostic, stationaryCandidates: stationary,
             keyPoints: points.sorted { $0.x == $1.x ? $0.kind.rawValue < $1.kind.rawValue : $0.x < $1.x },
             excludedCandidates: rational?.excludedPoints?.roots ?? [], comparisons: intersections, notes: Array(Set(notes)).sorted())
+        report.unboundSymbols = domain.freeSymbols == nil ? nil : missing
+        return report
     }
 
     private static func exactRootValues(_ solution: EquationSolution, engine: MathEngine) throws -> [Rational] {

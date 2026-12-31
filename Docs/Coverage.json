@@ -2614,9 +2614,16 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "Exact one-sided pole limits, signs, orders and end behavior for the tested rational expressions."
+        }
+      ]
     },
     {
       "id": "PLOT2-009",
@@ -2641,9 +2648,16 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "Proved local minima, maxima and flat inflections at rational and quadratic roots."
+        }
+      ]
     },
     {
       "id": "PLOT2-011",
@@ -5677,9 +5691,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "Distinguishes missing parameters from constants and functions when symbol scope is inspectable."
+        }
+      ]
     },
     {
       "id": "LEARN-002",
@@ -5687,9 +5708,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "Original rational exclusions survive simplification. Global counts remain separate from viewport locations."
+        }
+      ]
     },
     {
       "id": "LEARN-003",
@@ -5744,9 +5772,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "The analyzer returns the exact first nonzero derivative order and proof basis. Native display pending."
+        }
+      ]
     },
     {
       "id": "LEARN-006",
@@ -7436,19 +7471,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Removed the rounded-π remainder test that turned numeric inputs into false zeros and poles. Direct symbolic turns retain their rational offsets through the native Arb calculation. The CLI and MCP improved from 67/138 each to 138/138. The ABI passed all 138 radian, 94 existing scientific, 18 boundary and 94 concurrent checks. Linux passed 1113 XCTest, 70 Swift Testing and 41 executable suites.",
+    "validation": "Removed spurious finite points at irrational poles and holes. Exact contact tests retain high orders and distinguish nearby extrema even at an identical display coordinate. CLI and MCP each passed 63/63 fixed cases, 144/144 independent SymPy comparisons and both student cross-read workflows. Earlier helpers passed 3/63 on the extended contract, partly because fields were absent. All 60 focused Linux XCTest passed.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+    "implementationParent": "ceb1e0d21d454c42c8258e245cca245c59621ca6",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
+    "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-RadianArithmetic.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-GraphContacts.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

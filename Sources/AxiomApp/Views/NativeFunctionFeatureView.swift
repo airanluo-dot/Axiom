@@ -14,6 +14,11 @@ struct NativeFunctionFeatureView: View {
             LabeledContent("类型", value: ["function": "函数", "constant": "常量", "unresolved": "依赖关系尚未确定"][report.classification] ?? report.classification)
             Text("分析范围：\(report.variable) ∈ [\(number(report.searchInterval.first ?? 0)), \(number(report.searchInterval.last ?? 0))]")
                 .font(.caption).foregroundStyle(.secondary)
+            if let missing = report.unboundSymbols, !missing.isEmpty {
+                Label("请先定义 " + missing.joined(separator: "、"), systemImage: "questionmark.circle")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("function.analysis.unbound")
+            }
             domain
             if let derivative = report.derivative {
                 heading("导数", english: "Derivative")
@@ -59,6 +64,8 @@ struct NativeFunctionFeatureView: View {
         if report.rational?.domainIsEmpty == true {
             Label("原式对所有实数输入均未定义", systemImage: "exclamationmark.circle")
                 .font(.caption).foregroundStyle(.orange)
+        } else if report.rational?.realExclusionCount == 0 {
+            Text("全部实数").font(.caption)
         } else if report.domainConditions.isEmpty {
             Text(report.domainConditionsComplete ? "全部实数" : "未得到额外的结构性条件；完整定义域仍未证明。")
                 .font(.caption)
@@ -72,10 +79,27 @@ struct NativeFunctionFeatureView: View {
     }
 
     @ViewBuilder private func rationalDetails(_ analysis: RationalGraphAnalysis) -> some View {
-        if let equation = analysis.poleEquation {
+        if let equation = analysis.poleEquation, analysis.realPoleCount != 0 {
             heading("垂直渐近线", english: "Vertical asymptotes")
-            formula(equation)
-            if let result = analysis.poles { solution(result) }
+            if let count = analysis.realPoleCount {
+                detail("实轴上共有 \(count) 条，下面列出分析范围内已确定的极限。")
+            }
+            if let poles = analysis.verticalAsymptotes {
+                ForEach(Array(poles.enumerated()), id: \.offset) { _, pole in
+                    VStack(alignment: .leading, spacing: 3) {
+                        formula("\(report.variable) = " + displayValue(pole.exactX))
+                        if let order = pole.poleOrder { detail("\(order) 阶极点") }
+                        detail("从左趋近 \(side(pole.leftLimit))，从右趋近 \(side(pole.rightLimit))")
+                    }
+                    .help(pole.method)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("function.asymptote.vertical")
+                }
+            }
+            if analysis.verticalAsymptotes?.count != analysis.realPoleCount || analysis.realPoleCount == nil {
+                formula(equation)
+                if let result = analysis.poles { solution(result) }
+            }
         }
         if let asymptote = analysis.asymptote {
             let label = asymptote.kind == .horizontal ? "水平渐近线" : asymptote.kind == .oblique ? "斜渐近线" : "多项式渐近曲线"
@@ -148,13 +172,17 @@ struct NativeFunctionFeatureView: View {
     }
 
     private func pointRow(_ point: FunctionFeaturePoint) -> some View {
-        let x = point.exactX ?? "≈ " + number(point.x), y = point.exactY ?? "≈ " + number(point.y)
+        let x = point.exactX.map(displayValue) ?? "≈ " + number(point.x)
+        let y = point.exactY.map(displayValue) ?? "≈ " + number(point.y)
         let names: [FunctionFeaturePoint.Kind: String] = [
             .zero: "零点", .verticalIntercept: "纵轴截距", .localMinimum: "局部极小值", .localMaximum: "局部极大值",
             .stationaryInflection: "水平拐点", .stationary: "驻点候选", .boundaryCandidate: "边界候选", .intersection: "交点"
         ]
         return VStack(alignment: .leading, spacing: 2) {
             Text("\(names[point.kind] ?? point.kind.rawValue)：(\(x), \(y))").font(.caption)
+            if let order = point.contactOrder {
+                Text("首个非零导数为 \(order) 阶").font(.caption2).foregroundStyle(.secondary)
+            }
             Text(point.isProven ? "已证明此项结论" : "数值或结构性候选，未作证明")
                 .font(.caption2).foregroundStyle(.secondary)
         }
@@ -162,6 +190,18 @@ struct NativeFunctionFeatureView: View {
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("function.point.\(point.kind.rawValue)")
         .accessibilityLabel("\(names[point.kind] ?? point.kind.rawValue)，横坐标 \(x)，纵坐标 \(y)，\(point.isProven ? "已证明" : "候选")")
+    }
+
+    private func side(_ value: LimitClassification?) -> String {
+        switch value {
+        case .positiveInfinity: return "+∞"
+        case .negativeInfinity: return "−∞"
+        default: return "未确定"
+        }
+    }
+
+    private func displayValue(_ value: String) -> String {
+        value.replacingOccurrences(of: "builtin(sqrt,", with: "√(")
     }
 
     private func heading(_ chinese: String, english: String) -> some View {
