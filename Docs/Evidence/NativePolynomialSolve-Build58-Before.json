@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-31T03:47:53.708422+00:00",
+  "sourceCheckout": "/workspace/scratch/043efd7648fb/Axiom",
+  "sourceCommit": "48faba057b22ab1f38f1668468cd03923ecbf2ad",
+  "sourceFingerprint": "b210ffc72cd7181b0e67eff8b3b1ca62ec53cdbf0b16de0b8db025e8a5b0fe06",
+  "worktreeChanges": [
+    " M .github/workflows/release.yml",
+    " M .github/workflows/verify.yml",
+    " M Docs/NativeMathLibraries.md",
+    " M Package.swift",
+    " M Sources/AxiomVersion/Resources/Version.json",
+    " M ThirdParty/NativeMathDistribution.md",
+    " M ThirdParty/native-math.lock.json",
+    " M script/build_native_math.py",
+    " M script/run_reference_checks.py",
+    " M script/test_interfaces.py",
+    " M script/test_native_bundle.py",
+    " M script/test_native_math.py"
+  ],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "binarySHA256": {
+    "axiom": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+    "axiom-mcp": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733"
+  },
+  "requests": [
+    {
+      "operation": "solve",
+      "arguments": {
+        "expression": "1000001*x^3+2*x^2+1000001*x+2=0",
+        "lower": -2,
+        "upper": 2
+      }
+    },
+    {
+      "operation": "solve",
+      "arguments": {
+        "expression": "x^4-5*x^2+6=0",
+        "lower": -2,
+        "upper": 2
+      }
+    }
+  ],
+  "scope": "Actual Build58 solver before-fix observations. Factor integration is already present; this does not describe a new solver build.",
+  "versionCall": {
+    "command": [
+      "/workspace/scratch/043efd7648fb/Axiom/.build/debug/axiom",
+      "--version"
+    ],
+    "stdin": null,
+    "startedAt": "2026-12-31T03:47:53.782962+00:00",
+    "exitCode": 0,
+    "stdout": "{\"build\":\"58\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+    "stderr": "",
+    "finishedAt": "2026-12-31T03:47:53.793509+00:00",
+    "elapsedMilliseconds": 10.541846000705846
+  },
+  "CLI": {
+    "command": [
+      "/workspace/scratch/043efd7648fb/Axiom/.build/debug/axiom",
+      "serve"
+    ],
+    "stdin": "{\"operation\": \"solve\", \"arguments\": {\"expression\": \"1000001*x^3+2*x^2+1000001*x+2=0\", \"lower\": -2, \"upper\": 2}}\n{\"operation\": \"solve\", \"arguments\": {\"expression\": \"x^4-5*x^2+6=0\", \"lower\": -2, \"upper\": 2}}\n",
+    "startedAt": "2026-12-31T03:47:53.793566+00:00",
+    "exitCode": 0,
+    "stdout": "{\"ok\":true,\"result\":{\"exactRoots\":[],\"excludedPoints\":[],\"isComplete\":false,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-2.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\",\"The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established.\",\"Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.\"],\"roots\":[],\"status\":\"undetermined\"}}\n{\"ok\":true,\"result\":{\"exactRoots\":[],\"excludedPoints\":[],\"isComplete\":false,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-2.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\",\"The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established.\"],\"roots\":[-1.732050808040663,-1.414213562172141,1.414213562172141,1.732050808040663],\"status\":\"finite\"}}\n",
+    "stderr": "",
+    "finishedAt": "2026-12-31T03:47:53.813723+00:00",
+    "elapsedMilliseconds": 20.16559799812967
+  },
+  "MCP": {
+    "command": [
+      "/workspace/scratch/043efd7648fb/Axiom/.build/debug/axiom-mcp"
+    ],
+    "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-solver-continuation-baseline\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"0\", \"method\": \"tools/call\", \"params\": {\"name\": \"solve\", \"arguments\": {\"expression\": \"1000001*x^3+2*x^2+1000001*x+2=0\", \"lower\": -2, \"upper\": 2}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"1\", \"method\": \"tools/call\", \"params\": {\"name\": \"solve\", \"arguments\": {\"expression\": \"x^4-5*x^2+6=0\", \"lower\": -2, \"upper\": 2}}}\n",
+    "startedAt": "2026-12-31T03:47:53.813783+00:00",
+    "exitCode": 0,
+    "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exactRoots\\\":[],\\\"excludedPoints\\\":[],\\\"isComplete\\\":false,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [-2.0, 2.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\",\\\"The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established.\\\",\\\"Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.\\\"],\\\"roots\\\":[],\\\"status\\\":\\\"undetermined\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exactRoots\":[],\"excludedPoints\":[],\"isComplete\":false,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-2.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\",\"The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established.\",\"Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.\"],\"roots\":[],\"status\":\"undetermined\"}}}\n{\"id\":\"1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exactRoots\\\":[],\\\"excludedPoints\\\":[],\\\"isComplete\\\":false,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [-2.0, 2.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\",\\\"The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established.\\\"],\\\"roots\\\":[-1.732050808040663,-1.414213562172141,1.414213562172141,1.732050808040663],\\\"status\\\":\\\"finite\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exactRoots\":[],\"excludedPoints\":[],\"isComplete\":false,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-2.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\",\"The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established.\"],\"roots\":[-1.732050808040663,-1.414213562172141,1.414213562172141,1.732050808040663],\"status\":\"finite\"}}}\n",
+    "stderr": "",
+    "finishedAt": "2026-12-31T03:47:53.831485+00:00",
+    "elapsedMilliseconds": 17.71005099726608
+  },
+  "binarySHA256After": {
+    "axiom": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+    "axiom-mcp": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b"
+  },
+  "adjacentResourceSHA256After": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733"
+  },
+  "sourceFingerprintAfter": "b210ffc72cd7181b0e67eff8b3b1ca62ec53cdbf0b16de0b8db025e8a5b0fe06",
+  "inputsStable": true
+}
