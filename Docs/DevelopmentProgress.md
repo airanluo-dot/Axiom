@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## LinearSupport65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `0d42fdeedea0b0289b83cd42f301ca2629f6617c`. The source fingerprint is
+`bd6655673357e72868b1541699a73749e60db07729d78c265a234a100a40351b`. [Results and commands](Evidence/Cloud-LinearSupport65.json)
+and [raw outputs](Evidence/Cloud-LinearSupport65.zip) are from Linux before the push.
+
+Integrated 8efd888 with the same stable inline label for both adapters. A new exact-coordinate regression covers premature rounding of a subnormal determinant. The original typed range error and node label are both required. Linux passed 227 XCTest, three Swift Testing cases and the original 18 linear, 17 constraint, 20 range, 152 planar, arc and nine natural command references through both helpers.
+
+See [linear projection behavior](GeometryLinearProjectionRange.md). Next retain
+the current combined Mac interaction evidence, review the independent
+formula context and tone branches and verify the distribution. Native and
+physical acceptance remain source-specific and pending.
+
 ## StoredLineInputs65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `d7befd540d192cfc92e329857e00da1233977a6c`. The source fingerprint is

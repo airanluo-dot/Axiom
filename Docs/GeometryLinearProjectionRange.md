@@ -154,3 +154,56 @@ This follow-up baseline changes no product Sources from f1f9c904.
 The checker currently runs 18 fixed requests: the original 14 requests with
 the documented one error-envelope correction, plus four line controls.
 The next CI establishes the actual result.
+
+## Stored-double line baseline and final targeted changes
+
+[Run 52936030435](https://github.com/airanluo-dot/Axiom/actions/runs/52936030435)
+tested `f8398f5470cb8ed2af008f165282b17231da47f9`, with the same product
+Sources tree `f38a7d71221530ef1ab66de944d143bdc0a1577e` as f1f9c904.
+149 XCTest methods ran. Only the three new extreme stored-line methods
+failed; the ordinary stored-line control and corrected arc exact/binary64
+checks passed. CLI passed 15/18 and MCP 14/18, while all 20/17/152 existing
+checks passed on each interface.
+
+Three real stored-line requests failed while their normalized line was
+representable: the large offset determinant overflowed, the tiny offset
+determinant underflowed, and opposite maximum finite endpoint differences
+overflowed during the shared homogeneous coefficient projection. The
+original-input coefficient arithmetic was still exact; the first loss was
+the projection of each unnormalized coefficient. Complete evidence is saved
+under `Docs/Evidence/GeometryStoredLine-Baseline/`.
+
+The extra MCP mismatch was diagnostic identity: the correctly rejected
+minimum-subnormal midpoint included a newly generated temporary block UUID,
+so CLI and MCP error strings differed even though the code and range failure
+agreed. The strict cross-interface comparison is retained. A transient
+inline geometry block now has a deterministic readable title; persisted
+block titles and all original requests remain unchanged. An added real
+service regression compares two independently created inline failures.
+
+The line constructor now keeps its exact coefficients and, only when a
+nonzero raw coefficient lies outside finite nonzero binary64 magnitude,
+divides them by the largest exact normal component before projection.
+Existing GMP rational division and MPFR conversion perform the work.
+Ordinary representable coefficient scales and exact-source values retain
+their existing path. A final nonzero coefficient that remains
+unrepresentable still throws; no tolerance or geometry input is altered.
+All eighteen fixed requests are unchanged from f8398f54. The following
+focused run must verify this correction before any native acceptance claim.
+
+## Combined behavior
+
+The original 14 requests retain their inputs and machine error codes. The
+four additional stored-line cases are registered alongside them. Anonymous
+geometry now uses stable Inline context and the original failing node label.
+The range failure preserves `resource_limit` as well as the required diagnostic
+text. A signed zero or an integer-valued stored Double does not become an
+authored exact number. The two arc paths check the original numerical
+endpoints and explicit exact sources independently, without a tolerance.
+
+Homogeneous scaling occurs before projecting an overflowing or subnormal
+coefficient. A determinant of three quarters of the smallest positive Double
+is rescaled before rounding, preserving the corresponding three-unit offset.
+Projection and closest-parameter calculations use the stored normal's actual
+squared norm. The unrounded line residual also decides equality at a tolerance
+boundary. See [combined evidence](Evidence/Cloud-LinearSupport65.json).

@@ -146,8 +146,8 @@ enum WorkspaceRegressions {
                 } catch {
                     // The UI keeps the labeled diagnostic. Machine-facing
                     // operations also need the original typed range error.
-                    if diagnostics.isEmpty, let math = error as? MathError, case .resourceLimit = math {
-                        primaryResourceError = math
+                    if diagnostics.isEmpty, let math = error as? MathError, case .resourceLimit(let message) = math {
+                        primaryResourceError = .resourceLimit(work.label + ": " + message)
                     }
                     record(error, blockID: work.blockID, label: work.label, value: values[work.blockID]?.value, diagnostics: &diagnostics, blockErrors: &blockErrors)
                     progressed = true

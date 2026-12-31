@@ -16,22 +16,23 @@ enum GeometryMath {
     }
 
     private static func linearSupport(_ coefficients: [Rational], exact: Bool) throws -> MathGeometryObject {
-        // A homogeneous equation is unchanged by a common positive scale.
-        // Preserve the original coefficients whenever they fit. Tiny input
-        // points can underflow the determinant, and huge ones can overflow it.
-        do {
-            return try MathGeometryObject(kind: .line, parameters: coefficients.map { try SpatialMath.value($0, exact: exact) })
-        } catch MathError.resourceLimit where !exact {
-            let normal = coefficients.prefix(2).map { $0 < 0 ? -$0 : $0 }.max() ?? 0
-            guard !normal.isZero else { throw MathError.domain("A line requires a nonzero normal") }
-            let constant = coefficients[2]
-            let limit = try normal * Rational(exactBinary64: .greatestFiniteMagnitude)
-            // A unit normal can be up to sqrt(2) times its largest component.
-            let scale = (constant < 0 ? -constant : constant) > limit ? 2 * normal : normal
-            return try MathGeometryObject(kind: .line, parameters: coefficients.map {
-                try SpatialMath.value($0.divided(by: scale), exact: false)
-            })
+        // Keep a common exact scale if a raw coefficient would overflow,
+        // underflow or lose relative precision in the subnormal range.
+        var values = coefficients
+        if !exact {
+            let least = try Rational(exactBinary64: Double.leastNormalMagnitude)
+            let greatest = try Rational(exactBinary64: Double.greatestFiniteMagnitude)
+            func magnitude(_ value: Rational) -> Rational { value < 0 ? -value : value }
+            for value in coefficients { _ = try checked(.exact(value)) }
+            if coefficients.contains(where: { !$0.isZero && (magnitude($0) < least || magnitude($0) > greatest) }) {
+                let normal = max(magnitude(coefficients[0]), magnitude(coefficients[1]))
+                guard !normal.isZero else { throw MathError.domain("A line requires a nonzero normal") }
+                // A unit normal can be up to sqrt(2) times its largest component.
+                let scale = magnitude(coefficients[2]) > normal * greatest ? 2 * normal : normal
+                values = try coefficients.map { try $0.divided(by: scale) }
+            }
         }
+        return try MathGeometryObject(kind: .line, parameters: values.map { try SpatialMath.value($0, exact: exact) })
     }
 
     static func supportingLine(_ value: MathValue) throws -> MathGeometryObject {

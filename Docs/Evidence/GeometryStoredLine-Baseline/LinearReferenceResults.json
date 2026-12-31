@@ -1,0 +1,3033 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T09:04:15.147555+00:00",
+  "sourceCommit": "f8398f5470cb8ed2af008f165282b17231da47f9",
+  "sourceFingerprint": "7f7b6f1c33ec6d91a32f7fdf0aef03b89631e1fc42c79a7f8fe34c523ab76831",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/GeometryLinearProjectionRange.json",
+  "entryPointSHA256": "654aa04b12171193a17bace5d89c352d52f1664b39c718a4b93c0c61e24b0441",
+  "fixtureSHA256": "bb0d03eebb4d659b61900d04a0379d0fe973de1a4019b22fe1e663cd1e0a3514",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 18,
+  "binarySHA256": {
+    "axiom": "8f9ed5669cc50443ad9c06ac572055e265f65ce08acf06a90a538ea25ee0247c",
+    "axiom-mcp": "aeac4c07823654224f2509e0ce516281dcd72413b3e4a7a58b4d75e869ec9c35"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "33cb96cd353a100ab870cea335e33f34e1e0cd910731a5473dda8f2801d5ce5d"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T09:04:15.270307+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"65\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T09:04:15.279524+00:00",
+      "elapsedMilliseconds": 9.21280700001148
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1e-323, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.3810849992682576e+271, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 8.452712498170644e+270, \"y\": 8.452712498170644e+270}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.732208744667099e-271, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 1.1830521861667747e-271, \"y\": 1.1830521861667747e-271}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 2e-323, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 5e-324, \"y\": 5e-324}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 1, \"y\": 1}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": -1.7976931348623157e+308, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.7976931348623157e+308, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 0, \"y\": 1}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": -1, \"y\": 2}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 5, \"y\": 2}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 2, \"y\": 2}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.3482698511467367e+308, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,1.3482698511467367e+308)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 1.3482698511467367e+308}}}, \"parameterExpressions\": {\"x\": \"builtin(real,0)\", \"y\": \"builtin(real,1.3482698511467367e+308)\"}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.7976931348623157e+308, \"y\": 1.7976931348623157e+308}}}, \"parameterExpressions\": {\"x\": \"builtin(real,1.7976931348623157e+308)\", \"y\": \"builtin(real,1.7976931348623157e+308)\"}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": [{\"pointOnLine\": {\"point\": \"p\", \"line\": \"l\"}}]}, \"iterations\": 1, \"tolerance\": 1e-08}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,0)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": -0.25}}}, \"parameterExpressions\": {\"x\": \"builtin(real,1)\", \"y\": \"builtin(real,-0.25)\"}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,5e-324)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": [{\"pointOnLine\": {\"point\": \"p\", \"line\": \"l\"}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,0)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": -0.25}}}, \"parameterExpressions\": {\"x\": \"builtin(real,1)\", \"y\": \"builtin(real,-0.25)\"}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,0)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": [{\"pointOnLine\": {\"point\": \"p\", \"line\": \"l\"}}]}, \"iterations\": 1, \"tolerance\": 1e-08}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.3482698511467367e+308, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 1.3482698511467367e+308}}}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": []}}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.1830521861667747e-271, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 1.1830521861667747e-271}}}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": []}}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": -1.7976931348623157e+308, \"y\": -1.7976931348623157e+308}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.7976931348623157e+308, \"y\": 1.7976931348623157e+308}}}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": []}}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 3}}}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": []}}}\n",
+      "startedAt": "2026-12-31T09:04:15.279885+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"a\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"g\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"s\":{\"segment\":{\"_0\":{\"end\":{\"x\":5e-324,\"y\":0},\"start\":{\"x\":5e-324,\"y\":0}}}}}}\n{\"ok\":true,\"result\":{\"a\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":1e-323,\"y\":0}}},\"g\":{\"point\":{\"_0\":{\"x\":1e-323,\"y\":0}}},\"s\":{\"segment\":{\"_0\":{\"end\":{\"x\":1e-323,\"y\":0},\"start\":{\"x\":5e-324,\"y\":0}}}}}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Geometry 511DE514 / g: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.3810849992682576e+271,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}\n{\"ok\":true,\"result\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.732208744667099e-271,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}\n{\"ok\":true,\"result\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2e-323,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}\n{\"ok\":true,\"result\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}\n{\"ok\":true,\"result\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":-1.7976931348623157e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.5,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}\n{\"ok\":true,\"result\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}\n{\"ok\":true,\"result\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":1,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Cannot drag a glider on a zero-length segment.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnLine\":{\"line\":\"l\",\"point\":\"p\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.3482698511467367e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\",\"parameterExpressions\":{\"x\":\"builtin(real,1.3482698511467367e+308)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":1.3482698511467367e+308}}},\"id\":\"b\",\"label\":\"b\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,1.3482698511467367e+308)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":1.7976931348623157e+308}}},\"id\":\"p\",\"label\":\"p\",\"parameterExpressions\":{\"x\":\"builtin(real,1.7976931348623157e+308)\",\"y\":\"builtin(real,1.7976931348623157e+308)\"}},{\"construction\":{\"line\":{\"and\":\"b\",\"through\":\"a\"}},\"id\":\"l\",\"label\":\"l\"}]},\"iterations\":0,\"residuals\":[1.588951257692058e+308]}}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The nonzero line distance is outside binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"converged\":true,\"document\":{\"constraints\":[{\"pointOnLine\":{\"line\":\"l\",\"point\":\"p\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":-0.25}}},\"id\":\"b\",\"label\":\"b\",\"parameterExpressions\":{\"x\":\"builtin(real,1)\",\"y\":\"builtin(real,-0.25)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"p\",\"label\":\"p\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"line\":{\"and\":\"b\",\"through\":\"a\"}},\"id\":\"l\",\"label\":\"l\"}]},\"iterations\":0,\"residuals\":[0]}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Geometry 2BBC114F / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Geometry 0A18B22D / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Geometry 539DB7A2 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"a\":{\"point\":{\"_0\":{\"x\":3,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":0,\"y\":3}}},\"l\":{\"line\":{\"_0\":{\"a\":0.7071067811865476,\"b\":0.7071067811865476,\"c\":-2.1213203435596424}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T09:04:15.623028+00:00",
+      "elapsedMilliseconds": 343.15701599999215
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"subnormal-constant-interpolation\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"subnormal-neighbor-midpoint\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1e-323, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unrepresentable-nonzero-midpoint\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"drag-large\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.3810849992682576e+271, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 8.452712498170644e+270, \"y\": 8.452712498170644e+270}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"drag-tiny\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.732208744667099e-271, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 1.1830521861667747e-271, \"y\": 1.1830521861667747e-271}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"drag-subnormal\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 2e-323, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 5e-324, \"y\": 5e-324}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"drag-ordinary\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 1, \"y\": 1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"drag-opposite-finite-endpoints\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": -1.7976931348623157e+308, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.7976931348623157e+308, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 0, \"y\": 1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"drag-clamp-before\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": -1, \"y\": 2}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"drag-clamp-after\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 5, \"y\": 2}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"drag-degenerate\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"move\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}, {\"id\": \"s\", \"label\": \"s\", \"construction\": {\"segment\": {\"from\": \"a\", \"to\": \"b\"}}}, {\"id\": \"g\", \"label\": \"g\", \"construction\": {\"pointOnSegment\": {\"segment\": \"s\", \"parameter\": 0.5}}}], \"constraints\": []}, \"id\": \"g\", \"x\": 2, \"y\": 2}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"line-finite-cancellation\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.3482698511467367e+308, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,1.3482698511467367e+308)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 1.3482698511467367e+308}}}, \"parameterExpressions\": {\"x\": \"builtin(real,0)\", \"y\": \"builtin(real,1.3482698511467367e+308)\"}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.7976931348623157e+308, \"y\": 1.7976931348623157e+308}}}, \"parameterExpressions\": {\"x\": \"builtin(real,1.7976931348623157e+308)\", \"y\": \"builtin(real,1.7976931348623157e+308)\"}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": [{\"pointOnLine\": {\"point\": \"p\", \"line\": \"l\"}}]}, \"iterations\": 1, \"tolerance\": 1e-08}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"line-nonzero-below-binary64\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,0)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": -0.25}}}, \"parameterExpressions\": {\"x\": \"builtin(real,1)\", \"y\": \"builtin(real,-0.25)\"}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,5e-324)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": [{\"pointOnLine\": {\"point\": \"p\", \"line\": \"l\"}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"line-exact-zero\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,0)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": -0.25}}}, \"parameterExpressions\": {\"x\": \"builtin(real,1)\", \"y\": \"builtin(real,-0.25)\"}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}, \"parameterExpressions\": {\"x\": \"builtin(real,0)\", \"y\": \"builtin(real,0)\"}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": [{\"pointOnLine\": {\"point\": \"p\", \"line\": \"l\"}}]}, \"iterations\": 1, \"tolerance\": 1e-08}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"stored-line-huge-offset\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.3482698511467367e+308, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 1.3482698511467367e+308}}}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": []}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"stored-line-tiny-offset\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.1830521861667747e-271, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 1.1830521861667747e-271}}}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": []}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"stored-line-opposite-endpoints\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": -1.7976931348623157e+308, \"y\": -1.7976931348623157e+308}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.7976931348623157e+308, \"y\": 1.7976931348623157e+308}}}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": []}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"stored-line-ordinary-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 3}}}}, {\"id\": \"l\", \"label\": \"l\", \"construction\": {\"line\": {\"through\": \"a\", \"and\": \"b\"}}}], \"constraints\": []}}}}\n",
+      "startedAt": "2026-12-31T09:04:15.623473+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"unrepresentable-nonzero-midpoint\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Geometry 14F55557 / g: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Geometry 14F55557 / g: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}}}}\n{\"id\":\"subnormal-constant-interpolation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"a\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":5e-324,\\\"y\\\":0}}},\\\"b\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":5e-324,\\\"y\\\":0}}},\\\"g\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":5e-324,\\\"y\\\":0}}},\\\"s\\\":{\\\"segment\\\":{\\\"_0\\\":{\\\"end\\\":{\\\"x\\\":5e-324,\\\"y\\\":0},\\\"start\\\":{\\\"x\\\":5e-324,\\\"y\\\":0}}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"a\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"g\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"s\":{\"segment\":{\"_0\":{\"end\":{\"x\":5e-324,\"y\":0},\"start\":{\"x\":5e-324,\"y\":0}}}}}}}\n{\"id\":\"subnormal-neighbor-midpoint\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"a\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":5e-324,\\\"y\\\":0}}},\\\"b\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":1e-323,\\\"y\\\":0}}},\\\"g\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":1e-323,\\\"y\\\":0}}},\\\"s\\\":{\\\"segment\\\":{\\\"_0\\\":{\\\"end\\\":{\\\"x\\\":1e-323,\\\"y\\\":0},\\\"start\\\":{\\\"x\\\":5e-324,\\\"y\\\":0}}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"a\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":1e-323,\"y\":0}}},\"g\":{\"point\":{\"_0\":{\"x\":1e-323,\"y\":0}}},\"s\":{\"segment\":{\"_0\":{\"end\":{\"x\":1e-323,\"y\":0},\"start\":{\"x\":5e-324,\"y\":0}}}}}}}\n{\"id\":\"drag-large\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"constraints\\\":[],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":3.3810849992682576e+271,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"segment\\\":{\\\"from\\\":\\\"a\\\",\\\"to\\\":\\\"b\\\"}},\\\"id\\\":\\\"s\\\",\\\"label\\\":\\\"s\\\"},{\\\"construction\\\":{\\\"pointOnSegment\\\":{\\\"parameter\\\":0.25,\\\"segment\\\":\\\"s\\\"}},\\\"id\\\":\\\"g\\\",\\\"label\\\":\\\"g\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.3810849992682576e+271,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}}\n{\"id\":\"drag-ordinary\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"constraints\\\":[],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"segment\\\":{\\\"from\\\":\\\"a\\\",\\\"to\\\":\\\"b\\\"}},\\\"id\\\":\\\"s\\\",\\\"label\\\":\\\"s\\\"},{\\\"construction\\\":{\\\"pointOnSegment\\\":{\\\"parameter\\\":0.25,\\\"segment\\\":\\\"s\\\"}},\\\"id\\\":\\\"g\\\",\\\"label\\\":\\\"g\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}}\n{\"id\":\"drag-subnormal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"constraints\\\":[],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":2e-323,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"segment\\\":{\\\"from\\\":\\\"a\\\",\\\"to\\\":\\\"b\\\"}},\\\"id\\\":\\\"s\\\",\\\"label\\\":\\\"s\\\"},{\\\"construction\\\":{\\\"pointOnSegment\\\":{\\\"parameter\\\":0.25,\\\"segment\\\":\\\"s\\\"}},\\\"id\\\":\\\"g\\\",\\\"label\\\":\\\"g\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2e-323,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}}\n{\"id\":\"drag-tiny\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"constraints\\\":[],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4.732208744667099e-271,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"segment\\\":{\\\"from\\\":\\\"a\\\",\\\"to\\\":\\\"b\\\"}},\\\"id\\\":\\\"s\\\",\\\"label\\\":\\\"s\\\"},{\\\"construction\\\":{\\\"pointOnSegment\\\":{\\\"parameter\\\":0.25,\\\"segment\\\":\\\"s\\\"}},\\\"id\\\":\\\"g\\\",\\\"label\\\":\\\"g\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.732208744667099e-271,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}}\n{\"id\":\"drag-degenerate\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Cannot drag a glider on a zero-length segment.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Cannot drag a glider on a zero-length segment.\"}}}}\n{\"id\":\"drag-opposite-finite-endpoints\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"constraints\\\":[],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":-1.7976931348623157e+308,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1.7976931348623157e+308,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"segment\\\":{\\\"from\\\":\\\"a\\\",\\\"to\\\":\\\"b\\\"}},\\\"id\\\":\\\"s\\\",\\\"label\\\":\\\"s\\\"},{\\\"construction\\\":{\\\"pointOnSegment\\\":{\\\"parameter\\\":0.5,\\\"segment\\\":\\\"s\\\"}},\\\"id\\\":\\\"g\\\",\\\"label\\\":\\\"g\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":-1.7976931348623157e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.5,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}}\n{\"id\":\"line-finite-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"pointOnLine\\\":{\\\"line\\\":\\\"l\\\",\\\"point\\\":\\\"p\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1.3482698511467367e+308,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\",\\\"parameterExpressions\\\":{\\\"x\\\":\\\"builtin(real,1.3482698511467367e+308)\\\",\\\"y\\\":\\\"builtin(real,0)\\\"}},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":1.3482698511467367e+308}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\",\\\"parameterExpressions\\\":{\\\"x\\\":\\\"builtin(real,0)\\\",\\\"y\\\":\\\"builtin(real,1.3482698511467367e+308)\\\"}},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1.7976931348623157e+308,\\\"y\\\":1.7976931348623157e+308}}},\\\"id\\\":\\\"p\\\",\\\"label\\\":\\\"p\\\",\\\"parameterExpressions\\\":{\\\"x\\\":\\\"builtin(real,1.7976931348623157e+308)\\\",\\\"y\\\":\\\"builtin(real,1.7976931348623157e+308)\\\"}},{\\\"construction\\\":{\\\"line\\\":{\\\"and\\\":\\\"b\\\",\\\"through\\\":\\\"a\\\"}},\\\"id\\\":\\\"l\\\",\\\"label\\\":\\\"l\\\"}]},\\\"iterations\\\":0,\\\"residuals\\\":[1.588951257692058e+308]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnLine\":{\"line\":\"l\",\"point\":\"p\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.3482698511467367e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\",\"parameterExpressions\":{\"x\":\"builtin(real,1.3482698511467367e+308)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":1.3482698511467367e+308}}},\"id\":\"b\",\"label\":\"b\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,1.3482698511467367e+308)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":1.7976931348623157e+308}}},\"id\":\"p\",\"label\":\"p\",\"parameterExpressions\":{\"x\":\"builtin(real,1.7976931348623157e+308)\",\"y\":\"builtin(real,1.7976931348623157e+308)\"}},{\"construction\":{\"line\":{\"and\":\"b\",\"through\":\"a\"}},\"id\":\"l\",\"label\":\"l\"}]},\"iterations\":0,\"residuals\":[1.588951257692058e+308]}}}\n{\"id\":\"line-nonzero-below-binary64\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The nonzero line distance is outside binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The nonzero line distance is outside binary64 range\"}}}}\n{\"id\":\"drag-clamp-after\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"constraints\\\":[],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"segment\\\":{\\\"from\\\":\\\"a\\\",\\\"to\\\":\\\"b\\\"}},\\\"id\\\":\\\"s\\\",\\\"label\\\":\\\"s\\\"},{\\\"construction\\\":{\\\"pointOnSegment\\\":{\\\"parameter\\\":1,\\\"segment\\\":\\\"s\\\"}},\\\"id\\\":\\\"g\\\",\\\"label\\\":\\\"g\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":1,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}}\n{\"id\":\"drag-clamp-before\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"constraints\\\":[],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"segment\\\":{\\\"from\\\":\\\"a\\\",\\\"to\\\":\\\"b\\\"}},\\\"id\\\":\\\"s\\\",\\\"label\\\":\\\"s\\\"},{\\\"construction\\\":{\\\"pointOnSegment\\\":{\\\"parameter\\\":0,\\\"segment\\\":\\\"s\\\"}},\\\"id\\\":\\\"g\\\",\\\"label\\\":\\\"g\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}}}\n{\"id\":\"line-exact-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":true,\\\"document\\\":{\\\"constraints\\\":[{\\\"pointOnLine\\\":{\\\"line\\\":\\\"l\\\",\\\"point\\\":\\\"p\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\",\\\"parameterExpressions\\\":{\\\"x\\\":\\\"builtin(real,0)\\\",\\\"y\\\":\\\"builtin(real,0)\\\"}},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1,\\\"y\\\":-0.25}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\",\\\"parameterExpressions\\\":{\\\"x\\\":\\\"builtin(real,1)\\\",\\\"y\\\":\\\"builtin(real,-0.25)\\\"}},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"p\\\",\\\"label\\\":\\\"p\\\",\\\"parameterExpressions\\\":{\\\"x\\\":\\\"builtin(real,0)\\\",\\\"y\\\":\\\"builtin(real,0)\\\"}},{\\\"construction\\\":{\\\"line\\\":{\\\"and\\\":\\\"b\\\",\\\"through\\\":\\\"a\\\"}},\\\"id\\\":\\\"l\\\",\\\"label\\\":\\\"l\\\"}]},\\\"iterations\\\":0,\\\"residuals\\\":[0]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":true,\"document\":{\"constraints\":[{\"pointOnLine\":{\"line\":\"l\",\"point\":\"p\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":-0.25}}},\"id\":\"b\",\"label\":\"b\",\"parameterExpressions\":{\"x\":\"builtin(real,1)\",\"y\":\"builtin(real,-0.25)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"p\",\"label\":\"p\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"line\":{\"and\":\"b\",\"through\":\"a\"}},\"id\":\"l\",\"label\":\"l\"}]},\"iterations\":0,\"residuals\":[0]}}}\n{\"id\":\"stored-line-tiny-offset\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Geometry 6F9C70DC / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Geometry 6F9C70DC / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}}}}\n{\"id\":\"stored-line-huge-offset\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Geometry E47D3569 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Geometry E47D3569 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}}}}\n{\"id\":\"stored-line-opposite-endpoints\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Geometry 2B64E8B7 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Geometry 2B64E8B7 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}}}}\n{\"id\":\"stored-line-ordinary-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"a\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":3,\\\"y\\\":0}}},\\\"b\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":3}}},\\\"l\\\":{\\\"line\\\":{\\\"_0\\\":{\\\"a\\\":0.7071067811865476,\\\"b\\\":0.7071067811865476,\\\"c\\\":-2.1213203435596424}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"a\":{\"point\":{\"_0\":{\"x\":3,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":0,\"y\":3}}},\"l\":{\"line\":{\"_0\":{\"a\":0.7071067811865476,\"b\":0.7071067811865476,\"c\":-2.1213203435596424}}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T09:04:15.796598+00:00",
+      "elapsedMilliseconds": 173.14819000000625
+    }
+  },
+  "results": [
+    {
+      "id": "subnormal-constant-interpolation",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "interpolation",
+        "id": "g",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "a": {
+              "point": {
+                "_0": {
+                  "x": 5e-324,
+                  "y": 0
+                }
+              }
+            },
+            "b": {
+              "point": {
+                "_0": {
+                  "x": 5e-324,
+                  "y": 0
+                }
+              }
+            },
+            "g": {
+              "point": {
+                "_0": {
+                  "x": 5e-324,
+                  "y": 0
+                }
+              }
+            },
+            "s": {
+              "segment": {
+                "_0": {
+                  "end": {
+                    "x": 5e-324,
+                    "y": 0
+                  },
+                  "start": {
+                    "x": 5e-324,
+                    "y": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "subnormal-constant-interpolation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"a\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"g\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"s\":{\"segment\":{\"_0\":{\"end\":{\"x\":5e-324,\"y\":0},\"start\":{\"x\":5e-324,\"y\":0}}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "a": {
+                "point": {
+                  "_0": {
+                    "x": 5e-324,
+                    "y": 0
+                  }
+                }
+              },
+              "b": {
+                "point": {
+                  "_0": {
+                    "x": 5e-324,
+                    "y": 0
+                  }
+                }
+              },
+              "g": {
+                "point": {
+                  "_0": {
+                    "x": 5e-324,
+                    "y": 0
+                  }
+                }
+              },
+              "s": {
+                "segment": {
+                  "_0": {
+                    "end": {
+                      "x": 5e-324,
+                      "y": 0
+                    },
+                    "start": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "subnormal-neighbor-midpoint",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1e-323,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "interpolation",
+        "id": "g",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "a": {
+              "point": {
+                "_0": {
+                  "x": 5e-324,
+                  "y": 0
+                }
+              }
+            },
+            "b": {
+              "point": {
+                "_0": {
+                  "x": 1e-323,
+                  "y": 0
+                }
+              }
+            },
+            "g": {
+              "point": {
+                "_0": {
+                  "x": 1e-323,
+                  "y": 0
+                }
+              }
+            },
+            "s": {
+              "segment": {
+                "_0": {
+                  "end": {
+                    "x": 1e-323,
+                    "y": 0
+                  },
+                  "start": {
+                    "x": 5e-324,
+                    "y": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "subnormal-neighbor-midpoint",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"a\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":1e-323,\"y\":0}}},\"g\":{\"point\":{\"_0\":{\"x\":1e-323,\"y\":0}}},\"s\":{\"segment\":{\"_0\":{\"end\":{\"x\":1e-323,\"y\":0},\"start\":{\"x\":5e-324,\"y\":0}}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "a": {
+                "point": {
+                  "_0": {
+                    "x": 5e-324,
+                    "y": 0
+                  }
+                }
+              },
+              "b": {
+                "point": {
+                  "_0": {
+                    "x": 1e-323,
+                    "y": 0
+                  }
+                }
+              },
+              "g": {
+                "point": {
+                  "_0": {
+                    "x": 1e-323,
+                    "y": 0
+                  }
+                }
+              },
+              "s": {
+                "segment": {
+                  "_0": {
+                    "end": {
+                      "x": 1e-323,
+                      "y": 0
+                    },
+                    "start": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unrepresentable-nonzero-midpoint",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ],
+        "messageContains": [
+          "geometry result",
+          "outside binary64 range"
+        ],
+        "basis": "The original binary64 half-minimum is nonzero but rounds to zero. The existing workspace definition resolver wraps the required explicit range failure as operation_error; it must never return a point."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Geometry 511DE514 / g: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "CLI/MCP results differ"
+        ],
+        "reply": {
+          "id": "unrepresentable-nonzero-midpoint",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Geometry 14F55557 / g: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Geometry 14F55557 / g: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-large",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.3810849992682576e+271,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 8.452712498170644e+270,
+          "y": 8.452712498170644e+270
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "constraints": [],
+            "nodes": [
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.3810849992682576e+271,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                },
+                "id": "s",
+                "label": "s"
+              },
+              {
+                "construction": {
+                  "pointOnSegment": {
+                    "parameter": 0.25,
+                    "segment": "s"
+                  }
+                },
+                "id": "g",
+                "label": "g"
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "drag-large",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.3810849992682576e+271,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "constraints": [],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 3.3810849992682576e+271,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "segment": {
+                      "from": "a",
+                      "to": "b"
+                    }
+                  },
+                  "id": "s",
+                  "label": "s"
+                },
+                {
+                  "construction": {
+                    "pointOnSegment": {
+                      "parameter": 0.25,
+                      "segment": "s"
+                    }
+                  },
+                  "id": "g",
+                  "label": "g"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-tiny",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.732208744667099e-271,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 1.1830521861667747e-271,
+          "y": 1.1830521861667747e-271
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "constraints": [],
+            "nodes": [
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.732208744667099e-271,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                },
+                "id": "s",
+                "label": "s"
+              },
+              {
+                "construction": {
+                  "pointOnSegment": {
+                    "parameter": 0.25,
+                    "segment": "s"
+                  }
+                },
+                "id": "g",
+                "label": "g"
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "drag-tiny",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.732208744667099e-271,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "constraints": [],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4.732208744667099e-271,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "segment": {
+                      "from": "a",
+                      "to": "b"
+                    }
+                  },
+                  "id": "s",
+                  "label": "s"
+                },
+                {
+                  "construction": {
+                    "pointOnSegment": {
+                      "parameter": 0.25,
+                      "segment": "s"
+                    }
+                  },
+                  "id": "g",
+                  "label": "g"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-subnormal",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 2e-323,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 5e-324,
+          "y": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "constraints": [],
+            "nodes": [
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 2e-323,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                },
+                "id": "s",
+                "label": "s"
+              },
+              {
+                "construction": {
+                  "pointOnSegment": {
+                    "parameter": 0.25,
+                    "segment": "s"
+                  }
+                },
+                "id": "g",
+                "label": "g"
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "drag-subnormal",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2e-323,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "constraints": [],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 2e-323,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "segment": {
+                      "from": "a",
+                      "to": "b"
+                    }
+                  },
+                  "id": "s",
+                  "label": "s"
+                },
+                {
+                  "construction": {
+                    "pointOnSegment": {
+                      "parameter": 0.25,
+                      "segment": "s"
+                    }
+                  },
+                  "id": "g",
+                  "label": "g"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-ordinary",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 1,
+          "y": 1
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "constraints": [],
+            "nodes": [
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                },
+                "id": "s",
+                "label": "s"
+              },
+              {
+                "construction": {
+                  "pointOnSegment": {
+                    "parameter": 0.25,
+                    "segment": "s"
+                  }
+                },
+                "id": "g",
+                "label": "g"
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "drag-ordinary",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.25,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "constraints": [],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "segment": {
+                      "from": "a",
+                      "to": "b"
+                    }
+                  },
+                  "id": "s",
+                  "label": "s"
+                },
+                {
+                  "construction": {
+                    "pointOnSegment": {
+                      "parameter": 0.25,
+                      "segment": "s"
+                    }
+                  },
+                  "id": "g",
+                  "label": "g"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-opposite-finite-endpoints",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": -1.7976931348623157e+308,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.7976931348623157e+308,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "constraints": [],
+            "nodes": [
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": -1.7976931348623157e+308,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.7976931348623157e+308,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                },
+                "id": "s",
+                "label": "s"
+              },
+              {
+                "construction": {
+                  "pointOnSegment": {
+                    "parameter": 0.5,
+                    "segment": "s"
+                  }
+                },
+                "id": "g",
+                "label": "g"
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "drag-opposite-finite-endpoints",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":-1.7976931348623157e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0.5,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "constraints": [],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": -1.7976931348623157e+308,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1.7976931348623157e+308,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "segment": {
+                      "from": "a",
+                      "to": "b"
+                    }
+                  },
+                  "id": "s",
+                  "label": "s"
+                },
+                {
+                  "construction": {
+                    "pointOnSegment": {
+                      "parameter": 0.5,
+                      "segment": "s"
+                    }
+                  },
+                  "id": "g",
+                  "label": "g"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-clamp-before",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": -1,
+          "y": 2
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "constraints": [],
+            "nodes": [
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                },
+                "id": "s",
+                "label": "s"
+              },
+              {
+                "construction": {
+                  "pointOnSegment": {
+                    "parameter": 0,
+                    "segment": "s"
+                  }
+                },
+                "id": "g",
+                "label": "g"
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "drag-clamp-before",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":0,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "constraints": [],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "segment": {
+                      "from": "a",
+                      "to": "b"
+                    }
+                  },
+                  "id": "s",
+                  "label": "s"
+                },
+                {
+                  "construction": {
+                    "pointOnSegment": {
+                      "parameter": 0,
+                      "segment": "s"
+                    }
+                  },
+                  "id": "g",
+                  "label": "g"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-clamp-after",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 5,
+          "y": 2
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "constraints": [],
+            "nodes": [
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                },
+                "id": "b",
+                "label": "b"
+              },
+              {
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                },
+                "id": "s",
+                "label": "s"
+              },
+              {
+                "construction": {
+                  "pointOnSegment": {
+                    "parameter": 1,
+                    "segment": "s"
+                  }
+                },
+                "id": "g",
+                "label": "g"
+              }
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "drag-clamp-after",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"constraints\":[],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"segment\":{\"from\":\"a\",\"to\":\"b\"}},\"id\":\"s\",\"label\":\"s\"},{\"construction\":{\"pointOnSegment\":{\"parameter\":1,\"segment\":\"s\"}},\"id\":\"g\",\"label\":\"g\"}]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "constraints": [],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "segment": {
+                      "from": "a",
+                      "to": "b"
+                    }
+                  },
+                  "id": "s",
+                  "label": "s"
+                },
+                {
+                  "construction": {
+                    "pointOnSegment": {
+                      "parameter": 1,
+                      "segment": "s"
+                    }
+                  },
+                  "id": "g",
+                  "label": "g"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drag-degenerate",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 2,
+          "y": 2
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Cannot drag a glider on a zero-length segment."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "drag-degenerate",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Cannot drag a glider on a zero-length segment.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Cannot drag a glider on a zero-length segment."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "line-finite-cancellation",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.3482698511467367e+308,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,1.3482698511467367e+308)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 1.3482698511467367e+308
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,0)",
+                  "y": "builtin(real,1.3482698511467367e+308)"
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.7976931348623157e+308,
+                      "y": 1.7976931348623157e+308
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,1.7976931348623157e+308)",
+                  "y": "builtin(real,1.7976931348623157e+308)"
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnLine": {
+                  "point": "p",
+                  "line": "l"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 1e-08
+        }
+      },
+      "expected": {
+        "kind": "line-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "pointOnLine": {
+                    "line": "l",
+                    "point": "p"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1.3482698511467367e+308,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a",
+                  "parameterExpressions": {
+                    "x": "builtin(real,1.3482698511467367e+308)",
+                    "y": "builtin(real,0)"
+                  }
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 1.3482698511467367e+308
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b",
+                  "parameterExpressions": {
+                    "x": "builtin(real,0)",
+                    "y": "builtin(real,1.3482698511467367e+308)"
+                  }
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1.7976931348623157e+308,
+                        "y": 1.7976931348623157e+308
+                      }
+                    }
+                  },
+                  "id": "p",
+                  "label": "p",
+                  "parameterExpressions": {
+                    "x": "builtin(real,1.7976931348623157e+308)",
+                    "y": "builtin(real,1.7976931348623157e+308)"
+                  }
+                },
+                {
+                  "construction": {
+                    "line": {
+                      "and": "b",
+                      "through": "a"
+                    }
+                  },
+                  "id": "l",
+                  "label": "l"
+                }
+              ]
+            },
+            "iterations": 0,
+            "residuals": [
+              1.588951257692058e+308
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "line-finite-cancellation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnLine\":{\"line\":\"l\",\"point\":\"p\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.3482698511467367e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\",\"parameterExpressions\":{\"x\":\"builtin(real,1.3482698511467367e+308)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":1.3482698511467367e+308}}},\"id\":\"b\",\"label\":\"b\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,1.3482698511467367e+308)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":1.7976931348623157e+308}}},\"id\":\"p\",\"label\":\"p\",\"parameterExpressions\":{\"x\":\"builtin(real,1.7976931348623157e+308)\",\"y\":\"builtin(real,1.7976931348623157e+308)\"}},{\"construction\":{\"line\":{\"and\":\"b\",\"through\":\"a\"}},\"id\":\"l\",\"label\":\"l\"}]},\"iterations\":0,\"residuals\":[1.588951257692058e+308]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "pointOnLine": {
+                      "line": "l",
+                      "point": "p"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1.3482698511467367e+308,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a",
+                    "parameterExpressions": {
+                      "x": "builtin(real,1.3482698511467367e+308)",
+                      "y": "builtin(real,0)"
+                    }
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 1.3482698511467367e+308
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b",
+                    "parameterExpressions": {
+                      "x": "builtin(real,0)",
+                      "y": "builtin(real,1.3482698511467367e+308)"
+                    }
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1.7976931348623157e+308,
+                          "y": 1.7976931348623157e+308
+                        }
+                      }
+                    },
+                    "id": "p",
+                    "label": "p",
+                    "parameterExpressions": {
+                      "x": "builtin(real,1.7976931348623157e+308)",
+                      "y": "builtin(real,1.7976931348623157e+308)"
+                    }
+                  },
+                  {
+                    "construction": {
+                      "line": {
+                        "and": "b",
+                        "through": "a"
+                      }
+                    },
+                    "id": "l",
+                    "label": "l"
+                  }
+                ]
+              },
+              "iterations": 0,
+              "residuals": [
+                1.588951257692058e+308
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "line-nonzero-below-binary64",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,0)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": -0.25
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,1)",
+                  "y": "builtin(real,-0.25)"
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,5e-324)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnLine": {
+                  "point": "p",
+                  "line": "l"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "coverageIDs": [
+          "GEO-036"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The nonzero line distance is outside binary64 range"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "line-nonzero-below-binary64",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The nonzero line distance is outside binary64 range\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The nonzero line distance is outside binary64 range"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "line-exact-zero",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,0)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": -0.25
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,1)",
+                  "y": "builtin(real,-0.25)"
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,0)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnLine": {
+                  "point": "p",
+                  "line": "l"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 1e-08
+        }
+      },
+      "expected": {
+        "kind": "line-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": true,
+            "document": {
+              "constraints": [
+                {
+                  "pointOnLine": {
+                    "line": "l",
+                    "point": "p"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a",
+                  "parameterExpressions": {
+                    "x": "builtin(real,0)",
+                    "y": "builtin(real,0)"
+                  }
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1,
+                        "y": -0.25
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b",
+                  "parameterExpressions": {
+                    "x": "builtin(real,1)",
+                    "y": "builtin(real,-0.25)"
+                  }
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "p",
+                  "label": "p",
+                  "parameterExpressions": {
+                    "x": "builtin(real,0)",
+                    "y": "builtin(real,0)"
+                  }
+                },
+                {
+                  "construction": {
+                    "line": {
+                      "and": "b",
+                      "through": "a"
+                    }
+                  },
+                  "id": "l",
+                  "label": "l"
+                }
+              ]
+            },
+            "iterations": 0,
+            "residuals": [
+              0
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "line-exact-zero",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":true,\"document\":{\"constraints\":[{\"pointOnLine\":{\"line\":\"l\",\"point\":\"p\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"a\",\"label\":\"a\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":-0.25}}},\"id\":\"b\",\"label\":\"b\",\"parameterExpressions\":{\"x\":\"builtin(real,1)\",\"y\":\"builtin(real,-0.25)\"}},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"p\",\"label\":\"p\",\"parameterExpressions\":{\"x\":\"builtin(real,0)\",\"y\":\"builtin(real,0)\"}},{\"construction\":{\"line\":{\"and\":\"b\",\"through\":\"a\"}},\"id\":\"l\",\"label\":\"l\"}]},\"iterations\":0,\"residuals\":[0]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": true,
+              "document": {
+                "constraints": [
+                  {
+                    "pointOnLine": {
+                      "line": "l",
+                      "point": "p"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a",
+                    "parameterExpressions": {
+                      "x": "builtin(real,0)",
+                      "y": "builtin(real,0)"
+                    }
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1,
+                          "y": -0.25
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b",
+                    "parameterExpressions": {
+                      "x": "builtin(real,1)",
+                      "y": "builtin(real,-0.25)"
+                    }
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "p",
+                    "label": "p",
+                    "parameterExpressions": {
+                      "x": "builtin(real,0)",
+                      "y": "builtin(real,0)"
+                    }
+                  },
+                  {
+                    "construction": {
+                      "line": {
+                        "and": "b",
+                        "through": "a"
+                      }
+                    },
+                    "id": "l",
+                    "label": "l"
+                  }
+                ]
+              },
+              "iterations": 0,
+              "residuals": [
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stored-line-huge-offset",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.3482698511467367e+308,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 1.3482698511467367e+308
+                    }
+                  }
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "line-construction",
+        "id": "l",
+        "coverageIDs": [
+          "GEO-002"
+        ],
+        "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected geometry operation failure: {'code': 'operation_error', 'message': 'Geometry 2BBC114F / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Geometry 2BBC114F / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected geometry operation failure: {'code': 'operation_error', 'message': 'Geometry E47D3569 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}",
+          "CLI/MCP results differ"
+        ],
+        "reply": {
+          "id": "stored-line-huge-offset",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Geometry E47D3569 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Geometry E47D3569 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stored-line-tiny-offset",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.1830521861667747e-271,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 1.1830521861667747e-271
+                    }
+                  }
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "line-construction",
+        "id": "l",
+        "coverageIDs": [
+          "GEO-002"
+        ],
+        "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected geometry operation failure: {'code': 'operation_error', 'message': 'Geometry 0A18B22D / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Geometry 0A18B22D / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected geometry operation failure: {'code': 'operation_error', 'message': 'Geometry 6F9C70DC / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}",
+          "CLI/MCP results differ"
+        ],
+        "reply": {
+          "id": "stored-line-tiny-offset",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Geometry 6F9C70DC / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Geometry 6F9C70DC / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stored-line-opposite-endpoints",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": -1.7976931348623157e+308,
+                      "y": -1.7976931348623157e+308
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.7976931348623157e+308,
+                      "y": 1.7976931348623157e+308
+                    }
+                  }
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "line-construction",
+        "id": "l",
+        "coverageIDs": [
+          "GEO-002"
+        ],
+        "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected geometry operation failure: {'code': 'operation_error', 'message': 'Geometry 539DB7A2 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Geometry 539DB7A2 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected geometry operation failure: {'code': 'operation_error', 'message': 'Geometry 2B64E8B7 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}",
+          "CLI/MCP results differ"
+        ],
+        "reply": {
+          "id": "stored-line-opposite-endpoints",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Geometry 2B64E8B7 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Geometry 2B64E8B7 / l: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stored-line-ordinary-control",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 3
+                    }
+                  }
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "line-construction",
+        "id": "l",
+        "coverageIDs": [
+          "GEO-002"
+        ],
+        "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "a": {
+              "point": {
+                "_0": {
+                  "x": 3,
+                  "y": 0
+                }
+              }
+            },
+            "b": {
+              "point": {
+                "_0": {
+                  "x": 0,
+                  "y": 3
+                }
+              }
+            },
+            "l": {
+              "line": {
+                "_0": {
+                  "a": 0.7071067811865476,
+                  "b": 0.7071067811865476,
+                  "c": -2.1213203435596424
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "stored-line-ordinary-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"a\":{\"point\":{\"_0\":{\"x\":3,\"y\":0}}},\"b\":{\"point\":{\"_0\":{\"x\":0,\"y\":3}}},\"l\":{\"line\":{\"_0\":{\"a\":0.7071067811865476,\"b\":0.7071067811865476,\"c\":-2.1213203435596424}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "a": {
+                "point": {
+                  "_0": {
+                    "x": 3,
+                    "y": 0
+                  }
+                }
+              },
+              "b": {
+                "point": {
+                  "_0": {
+                    "x": 0,
+                    "y": 3
+                  }
+                }
+              },
+              "l": {
+                "line": {
+                  "_0": {
+                    "a": 0.7071067811865476,
+                    "b": 0.7071067811865476,
+                    "c": -2.1213203435596424
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Exact-input segment interpolation, drag projection and line residual references. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "7f7b6f1c33ec6d91a32f7fdf0aef03b89631e1fc42c79a7f8fe34c523ab76831",
+  "cliPassed": 15,
+  "mcpPassed": 14,
+  "passed": false,
+  "finishedAt": "2026-12-31T09:04:15.919625+00:00"
+}
