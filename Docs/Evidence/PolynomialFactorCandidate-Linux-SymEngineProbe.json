@@ -1,0 +1,53 @@
+{
+  "scope": "Configured SymEngine 0.16.1 API probes only, not a claim about every optional upstream backend.",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "configSHA256": "d40e5d3241005b4d82d5e21256fa3427c6a3bf527a2379f1b15f9abf67f221a3",
+  "results": [
+    {
+      "operation": "power",
+      "source": "#include <symengine/polys/uratpoly.h>\n#include <symengine/symbol.h>\n#include <vector>\nint main() {\n    std::vector<SymEngine::rational_class> values = {4, 0, 0, 0, 1};\n    auto polynomial = SymEngine::URatPoly::from_vec(SymEngine::symbol(\"x\"), values);\n    auto result = SymEngine::pow_upoly(*polynomial, 2); return result->get_coeff(0) == 16 ? 0 : 1;\n}\n",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-I/workspace/scratch/043efd7648fb/Axiom/.native-math/include",
+        "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/SymEngine-power-probe.cpp",
+        "-L/workspace/scratch/043efd7648fb/Axiom/.native-math/lib",
+        "-Wl,-rpath,/workspace/scratch/043efd7648fb/Axiom/.native-math/lib",
+        "-lsymengine",
+        "-lmpfr",
+        "-lgmp",
+        "-o",
+        "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/SymEngine-power-probe"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "execution": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "factor",
+      "source": "#include <symengine/polys/uratpoly.h>\n#include <symengine/symbol.h>\n#include <vector>\nint main() {\n    std::vector<SymEngine::rational_class> values = {4, 0, 0, 0, 1};\n    auto polynomial = SymEngine::URatPoly::from_vec(SymEngine::symbol(\"x\"), values);\n    auto result = SymEngine::factors(*polynomial); return result.empty() ? 1 : 0;\n}\n",
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-I/workspace/scratch/043efd7648fb/Axiom/.native-math/include",
+        "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/SymEngine-factor-probe.cpp",
+        "-L/workspace/scratch/043efd7648fb/Axiom/.native-math/lib",
+        "-Wl,-rpath,/workspace/scratch/043efd7648fb/Axiom/.native-math/lib",
+        "-lsymengine",
+        "-lmpfr",
+        "-lgmp",
+        "-o",
+        "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/SymEngine-factor-probe"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/SymEngine-factor-probe.cpp: In function \u2018int main()\u2019:\n/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/SymEngine-factor-probe.cpp:7:30: error: \u2018factors\u2019 is not a member of \u2018SymEngine\u2019; did you mean \u2018factor\u2019?\n    7 |     auto result = SymEngine::factors(*polynomial); return result.empty() ? 1 : 0;\n      |                              ^~~~~~~\n      |                              factor\n"
+    }
+  ]
+}

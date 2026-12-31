@@ -28,6 +28,9 @@ Its `uratpoly.h/.cpp` does not provide the required factor operation. The
 `WITH_FLINT=OFF` in `script/build_native_math.py`. This is a statement about the
 actual fixed configuration, not a claim that optional SymEngine backends can
 never factor polynomials.
+The committed `PolynomialFactorCandidate-Linux-SymEngineProbe.json` also records
+a real successful compile/run of `URatPoly` power and the compiler's rejection
+of `factors(URatPoly)` in that same installed configuration.
 
 ## Locked candidate and why this API
 
@@ -91,7 +94,17 @@ The fixed references are in `Tests/Fixtures/polynomial-factor-reference.json`.
 and installed file hashes. `CandidateResults.json` records actual ABI outputs,
 timings, source hashes, loaded dependency paths, statuses and independent checks.
 Timings are single local verification observations, not a performance benchmark.
-Committed copies are named in the evidence checkpoint accompanying this file.
+The native ABI verifier was rerun from clean source commit
+`b86a44516fa6eaaeb44c5e5afba4eb77a3196a78` on branch
+`codex/polynomial-factor-20261231`. Its committed evidence is
+`Evidence/PolynomialFactorCandidate-Linux-Results.json`; the dependency build
+receipt is `Evidence/PolynomialFactorCandidate-Linux-Build.json`, and the complete
+build/test log is retained losslessly as
+`Evidence/PolynomialFactorCandidate-Linux-Build.log.gz`. The build receipt's
+`logSHA256` identifies the decompressed raw log. The source-specific result
+records a clean worktree and verifies its source and dependency hashes before
+and after execution. This code is based on `aa8635d`; no remote or native Mac
+validation of this candidate is implied.
 
 The bridge has explicit documented resource budgets: degree≤64; input≤262144
 bytes; each reduced input numerator/denominator≤4096 bits; aggregate input bit

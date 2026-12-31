@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T03:27:39.254613+00:00",
+  "sourceCommit": "b86a44516fa6eaaeb44c5e5afba4eb77a3196a78",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "sourceSHA256": {
+    "script/native/polynomial_factor_candidate.cpp": "681791bc9dd82e853daed4ac5c16cca2f50a59a6947d2b203cb6a65798a7a381",
+    "script/native/AxiomPolynomialFactorCandidate.h": "d2080f8a15a46003026b7b3e1551852ac8ddd3a6267ed2a7232cde1a3fa2da80",
+    "Sources/CNativeMath/NativeStatus.cpp": "afc45f27e10c906420efd2f8e2eae31b78b90cb83a1f5daaab92c4e96d979216",
+    "Sources/CNativeMath/include/AxiomNativeStatus.h": "07922bcdec3fa943157a94c6ce7c1a9ac4e16985299af35f2de56b71b198dd55",
+    "Tests/Fixtures/polynomial-factor-reference.json": "6a21288415decabae346bf07a812fce09edcf5143a388fb27a563e44a5cb6a53",
+    "ThirdParty/flint-factor-candidate.lock.json": "c2b9f43ed82a10872efdc7748cb633fb5c0d53f99b344e7ba794186ae1f3d5fe",
+    "script/test_polynomial_factor_candidate.py": "5666860fdfc2c734a4afb5820077880328a2d2a09cdaae0542803431e8d3394a"
+  },
+  "dependencySHA256": {
+    "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib/libflint.so.24": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04",
+    "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib/libflint.so.24.0.0": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04",
+    "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib/libflint.so": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/include/gmp.h": "ed215387aee8f1e62d68f9c6cea9f18611bbdf434be6468ead7a44667b869f8d",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/include/mpfr.h": "588c2bd606cba060afb49cd024f9119e996089a341a99d1dc7e0367622335a13",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/BuildReceipt.json": "3aa15a32c3f9eed2f6d6b6799208eb5f9b771be111d3a46ffa42281f9c097c22",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libgmp.so.10.5.0": "bf634b87ddf000f7b58e0a7c75092415b804bde0ca7437a08d3e8fbcf7fe3523",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libmpfr.so.6.2.2": "d5eb17f39149ae5c6b96b8f8fb2477bc9aa6c420997610438af38b9793f43983"
+  },
+  "buildReceiptSHA256": "e822a14cfb05df37deab9661426d7c1b322aeb9dc91a7a32d161c25d257b6ef8",
+  "compileCommand": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-shared",
+    "-I/workspace/scratch/043efd7648fb/Axiom-factor/Sources/CNativeMath/include",
+    "-I/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/include",
+    "-I/workspace/scratch/043efd7648fb/Axiom/.native-math/include",
+    "/workspace/scratch/043efd7648fb/Axiom-factor/script/native/polynomial_factor_candidate.cpp",
+    "/workspace/scratch/043efd7648fb/Axiom-factor/Sources/CNativeMath/NativeStatus.cpp",
+    "-L/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib",
+    "-Wl,-rpath,/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib",
+    "-L/workspace/scratch/043efd7648fb/Axiom/.native-math/lib",
+    "-Wl,-rpath,/workspace/scratch/043efd7648fb/Axiom/.native-math/lib",
+    "-lflint",
+    "-lmpfr",
+    "-lgmp",
+    "-o",
+    "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/libAxiomPolynomialFactorCandidate.so"
+  ],
+  "swiftWasRun": false,
+  "results": [
+    {
+      "id": "original-x4-plus4",
+      "input": "4;0;0;0;1",
+      "reference": {
+        "id": "original-x4-plus4",
+        "coefficients": [
+          "4",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "content": "1",
+        "factors": [
+          {
+            "coefficients": [
+              "2",
+              "-2",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "2",
+              "2",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "1\n1|2;2;1\n1|2;-2;1",
+        "length": 18,
+        "elapsedNanoseconds": 196614
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "original-biquadratic",
+      "input": "4;0;5;0;1",
+      "reference": {
+        "id": "original-biquadratic",
+        "coefficients": [
+          "4",
+          "0",
+          "5",
+          "0",
+          "1"
+        ],
+        "content": "1",
+        "factors": [
+          {
+            "coefficients": [
+              "1",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "4",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "1\n1|1;0;1\n1|4;0;1",
+        "length": 17,
+        "elapsedNanoseconds": 10526
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "negative-rational-content-repeated",
+      "input": "-3/10;-12/5;-81/10;-78/5;-39/2;-81/5;-42/5;-12/5",
+      "reference": {
+        "id": "negative-rational-content-repeated",
+        "coefficients": [
+          "-3/10",
+          "-12/5",
+          "-81/10",
+          "-78/5",
+          "-39/2",
+          "-81/5",
+          "-42/5",
+          "-12/5"
+        ],
+        "content": "-3/10",
+        "factors": [
+          {
+            "coefficients": [
+              "1",
+              "2"
+            ],
+            "multiplicity": 3
+          },
+          {
+            "coefficients": [
+              "1",
+              "1",
+              "1"
+            ],
+            "multiplicity": 2
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "-3/10\n2|1;1;1\n3|1;2",
+        "length": 19,
+        "elapsedNanoseconds": 29064
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "mixed-denominators",
+      "input": "-1/4;5/12;1/6",
+      "reference": {
+        "id": "mixed-denominators",
+        "coefficients": [
+          "-1/4",
+          "5/12",
+          "1/6"
+        ],
+        "content": "1/12",
+        "factors": [
+          {
+            "coefficients": [
+              "-1",
+              "2"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "3",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "1/12\n1|-1;2\n1|3;1",
+        "length": 17,
+        "elapsedNanoseconds": 4547
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "common-content-canonical",
+      "input": "2/3;4/3;2/3",
+      "reference": {
+        "id": "common-content-canonical",
+        "coefficients": [
+          "2/3",
+          "4/3",
+          "2/3"
+        ],
+        "content": "2/3",
+        "factors": [
+          {
+            "coefficients": [
+              "1",
+              "1"
+            ],
+            "multiplicity": 2
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "2/3\n2|1;1",
+        "length": 9,
+        "elapsedNanoseconds": 3295
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "leading-over-old-root-search-cap",
+      "input": "2;1000001;2;1000001",
+      "reference": {
+        "id": "leading-over-old-root-search-cap",
+        "coefficients": [
+          "2",
+          "1000001",
+          "2",
+          "1000001"
+        ],
+        "content": "1",
+        "factors": [
+          {
+            "coefficients": [
+              "2",
+              "1000001"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "1",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "1\n1|2;1000001\n1|1;0;1",
+        "length": 21,
+        "elapsedNanoseconds": 12689
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "nonmonic-linear-factors",
+      "input": "-15/7;-3;18/7",
+      "reference": {
+        "id": "nonmonic-linear-factors",
+        "coefficients": [
+          "-15/7",
+          "-3",
+          "18/7"
+        ],
+        "content": "3/7",
+        "factors": [
+          {
+            "coefficients": [
+              "1",
+              "2"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "-5",
+              "3"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "3/7\n1|-5;3\n1|1;2",
+        "length": 16,
+        "elapsedNanoseconds": 3986
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "zero",
+      "input": "0",
+      "reference": {
+        "id": "zero",
+        "coefficients": [
+          "0"
+        ],
+        "content": "0",
+        "factors": []
+      },
+      "actual": {
+        "status": 0,
+        "output": "0",
+        "length": 1,
+        "elapsedNanoseconds": 1892
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "negative-constant",
+      "input": "-7/11",
+      "reference": {
+        "id": "negative-constant",
+        "coefficients": [
+          "-7/11"
+        ],
+        "content": "-7/11",
+        "factors": []
+      },
+      "actual": {
+        "status": 0,
+        "output": "-7/11",
+        "length": 5,
+        "elapsedNanoseconds": 2233
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "unit",
+      "input": "1",
+      "reference": {
+        "id": "unit",
+        "coefficients": [
+          "1"
+        ],
+        "content": "1",
+        "factors": []
+      },
+      "actual": {
+        "status": 0,
+        "output": "1",
+        "length": 1,
+        "elapsedNanoseconds": 1603
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "zero-root-multiplicity",
+      "input": "0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;-2/3",
+      "reference": {
+        "id": "zero-root-multiplicity",
+        "coefficients": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-2/3"
+        ],
+        "content": "-2/3",
+        "factors": [
+          {
+            "coefficients": [
+              "0",
+              "1"
+            ],
+            "multiplicity": 16
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "-2/3\n16|0;1",
+        "length": 11,
+        "elapsedNanoseconds": 5448
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "trailing-zero-coefficients",
+      "input": "2;3;1;0;0",
+      "reference": {
+        "id": "trailing-zero-coefficients",
+        "coefficients": [
+          "2",
+          "3",
+          "1",
+          "0",
+          "0"
+        ],
+        "content": "1",
+        "factors": [
+          {
+            "coefficients": [
+              "1",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "2",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "1\n1|1;1\n1|2;1",
+        "length": 13,
+        "elapsedNanoseconds": 4046
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "irreducible-quadratic",
+      "input": "-2;0;1",
+      "reference": {
+        "id": "irreducible-quadratic",
+        "coefficients": [
+          "-2",
+          "0",
+          "1"
+        ],
+        "content": "1",
+        "factors": [
+          {
+            "coefficients": [
+              "-2",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "1\n1|-2;0;1",
+        "length": 10,
+        "elapsedNanoseconds": 3665
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "irreducible-cubic",
+      "input": "1;1;0;1",
+      "reference": {
+        "id": "irreducible-cubic",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        "content": "1",
+        "factors": [
+          {
+            "coefficients": [
+              "1",
+              "1",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "1\n1|1;1;0;1",
+        "length": 11,
+        "elapsedNanoseconds": 2754
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "degree64-repeated-quadratic",
+      "input": "1;0;32;0;496;0;4960;0;35960;0;201376;0;906192;0;3365856;0;10518300;0;28048800;0;64512240;0;129024480;0;225792840;0;347373600;0;471435600;0;565722720;0;601080390;0;565722720;0;471435600;0;347373600;0;225792840;0;129024480;0;64512240;0;28048800;0;10518300;0;3365856;0;906192;0;201376;0;35960;0;4960;0;496;0;32;0;1",
+      "reference": {
+        "id": "degree64-repeated-quadratic",
+        "coefficients": [
+          "1",
+          "0",
+          "32",
+          "0",
+          "496",
+          "0",
+          "4960",
+          "0",
+          "35960",
+          "0",
+          "201376",
+          "0",
+          "906192",
+          "0",
+          "3365856",
+          "0",
+          "10518300",
+          "0",
+          "28048800",
+          "0",
+          "64512240",
+          "0",
+          "129024480",
+          "0",
+          "225792840",
+          "0",
+          "347373600",
+          "0",
+          "471435600",
+          "0",
+          "565722720",
+          "0",
+          "601080390",
+          "0",
+          "565722720",
+          "0",
+          "471435600",
+          "0",
+          "347373600",
+          "0",
+          "225792840",
+          "0",
+          "129024480",
+          "0",
+          "64512240",
+          "0",
+          "28048800",
+          "0",
+          "10518300",
+          "0",
+          "3365856",
+          "0",
+          "906192",
+          "0",
+          "201376",
+          "0",
+          "35960",
+          "0",
+          "4960",
+          "0",
+          "496",
+          "0",
+          "32",
+          "0",
+          "1"
+        ],
+        "content": "1",
+        "factors": [
+          {
+            "coefficients": [
+              "1",
+              "0",
+              "1"
+            ],
+            "multiplicity": 32
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "1\n32|1;0;1",
+        "length": 10,
+        "elapsedNanoseconds": 25118
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "large-exact-coefficient",
+      "input": "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014/17;2/17;2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014/17;2/17",
+      "reference": {
+        "id": "large-exact-coefficient",
+        "coefficients": [
+          "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014/17",
+          "2/17",
+          "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014/17",
+          "2/17"
+        ],
+        "content": "2/17",
+        "factors": [
+          {
+            "coefficients": [
+              "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "1",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "2/17\n1|1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007;1\n1|1;0;1",
+        "length": 138,
+        "elapsedNanoseconds": 73259
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "distinct-quadratics",
+      "input": "600/13;0;1370/13;0;1125/13;0;425/13;0;75/13;0;5/13",
+      "reference": {
+        "id": "distinct-quadratics",
+        "coefficients": [
+          "600/13",
+          "0",
+          "1370/13",
+          "0",
+          "1125/13",
+          "0",
+          "425/13",
+          "0",
+          "75/13",
+          "0",
+          "5/13"
+        ],
+        "content": "5/13",
+        "factors": [
+          {
+            "coefficients": [
+              "1",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "2",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "3",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "4",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "5",
+              "0",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "5/13\n1|5;0;1\n1|1;0;1\n1|4;0;1\n1|2;0;1\n1|3;0;1",
+        "length": 44,
+        "elapsedNanoseconds": 69244
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "mixed-zero-and-quadratic",
+      "input": "0;0;0;11/19;-33/19;55/19;-55/19;33/19;-11/19",
+      "reference": {
+        "id": "mixed-zero-and-quadratic",
+        "coefficients": [
+          "0",
+          "0",
+          "0",
+          "11/19",
+          "-33/19",
+          "55/19",
+          "-55/19",
+          "33/19",
+          "-11/19"
+        ],
+        "content": "-11/19",
+        "factors": [
+          {
+            "coefficients": [
+              "0",
+              "1"
+            ],
+            "multiplicity": 3
+          },
+          {
+            "coefficients": [
+              "1",
+              "-1",
+              "1"
+            ],
+            "multiplicity": 2
+          },
+          {
+            "coefficients": [
+              "-1",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ]
+      },
+      "actual": {
+        "status": 0,
+        "output": "-11/19\n3|0;1\n1|-1;1\n2|1;-1;1",
+        "length": 28,
+        "elapsedNanoseconds": 23676
+      },
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "boundaryResults": [
+    {
+      "id": "null",
+      "input": null,
+      "inputLength": null,
+      "inputSHA256": null,
+      "expectedStatus": 1,
+      "actual": {
+        "status": 1,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 1562
+      },
+      "passed": true
+    },
+    {
+      "id": "empty",
+      "input": "",
+      "inputLength": 0,
+      "inputSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expectedStatus": 1,
+      "actual": {
+        "status": 1,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 1082
+      },
+      "passed": true
+    },
+    {
+      "id": "empty-coefficient",
+      "input": "1;;2",
+      "inputLength": 4,
+      "inputSHA256": "cd484a6edd952a6363bc348b572755e8c11e8f782c5a09c8098405d6af1b2b8b",
+      "expectedStatus": 1,
+      "actual": {
+        "status": 1,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 1872
+      },
+      "passed": true
+    },
+    {
+      "id": "zero-denominator",
+      "input": "1/0;1",
+      "inputLength": 5,
+      "inputSHA256": "dbf6cae7d2d95283965bd7d75c71a77300433f590df946e57c6636757aaec461",
+      "expectedStatus": 2,
+      "actual": {
+        "status": 2,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 1161
+      },
+      "passed": true
+    },
+    {
+      "id": "negative-denominator",
+      "input": "1/-2;1",
+      "inputLength": 6,
+      "inputSHA256": "3d8b04cf51e8c3d687ba397ee4a5e52a3c7def0969daade2a78ec55108786045",
+      "expectedStatus": 1,
+      "actual": {
+        "status": 1,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 932
+      },
+      "passed": true
+    },
+    {
+      "id": "embedded-nul",
+      "input": "1\u0000;1",
+      "inputLength": 4,
+      "inputSHA256": "9cd655a7d4e936450f11611f0c0707bd15400dbb3a413163856ad07900d1adb5",
+      "expectedStatus": 1,
+      "actual": {
+        "status": 1,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 891
+      },
+      "passed": true
+    },
+    {
+      "id": "expression-not-coefficients",
+      "input": "x^4+4",
+      "inputLength": 5,
+      "inputSHA256": "8e6200fb31a62b4cc3d16f1e3fc810f2586deef952877e3823c1746a0bdff66a",
+      "expectedStatus": 1,
+      "actual": {
+        "status": 1,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 901
+      },
+      "passed": true
+    },
+    {
+      "id": "two-slashes",
+      "input": "1/2/3;1",
+      "inputLength": 7,
+      "inputSHA256": "f8683881ab270c82f35aa6229e5f8b45f1ac16f7d191a16fdf059bb870a30aeb",
+      "expectedStatus": 1,
+      "actual": {
+        "status": 1,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 992
+      },
+      "passed": true
+    },
+    {
+      "id": "space",
+      "input": "1; 2",
+      "inputLength": 4,
+      "inputSHA256": "bb2d2c9ad7747746b9fe76f34ad673db4feebf46e1294c48e8065ae4aefd961e",
+      "expectedStatus": 1,
+      "actual": {
+        "status": 1,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 1432
+      },
+      "passed": true
+    },
+    {
+      "id": "degree-over-budget",
+      "input": "1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1",
+      "inputLength": 131,
+      "inputSHA256": "79129b55977dddece4df3d85f070f0699534bce4aabd9087b7351a2d72678e6b",
+      "expectedStatus": 3,
+      "actual": {
+        "status": 3,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 6409
+      },
+      "passed": true
+    },
+    {
+      "id": "coefficient-over-budget",
+      "input": "1044388881413152506691752710716624382579964249047383780384233483283953907971557456848826811934997558340890106714439262837987573438185793607263236087851365277945956976543709998340361590134383718314428070011855946226376318839397712745672334684344586617496807908705803704071284048740118609114467977783598029006686938976881787785946905630190260940599579453432823469303026696443059025015972399867714215541693835559885291486318237914434496734087811872639496475100189041349008417061675093668333850551032972088269550769983616369411933015213796825837188091833656751221318492846368125550225998300412344784862595674492194617023806505913245610825731835380087608622102834270197698202313169017678006675195485079921636419370285375124784014907159135459982790513399611551794271106831134090584272884279791554849782954323534517065223269061394905987693002122963395687782878948440616007412945674919823050571642377154816321380631045902916136926708342856440730447899971901781465763473223850267253059899795996090799469201774624817718449867455659250178329070473119433165550807568221846571746373296884912819520317457002440926616910874148385078411929804522981857338977648103126085903001302413467189726673216491511131602920781738033436090243804708340403154190336;1",
+      "inputLength": 1236,
+      "inputSHA256": "928bd5a767cb1b94719f0c0ccbd57b27fc8986826fbabc53b07ef14f2a4a106c",
+      "expectedStatus": 3,
+      "actual": {
+        "status": 3,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 6549
+      },
+      "passed": true
+    },
+    {
+      "id": "input-over-budget",
+      "input": null,
+      "inputLength": 262145,
+      "inputSHA256": "04e2aa625304b03e70be409fe992c97598829890bba3ee6d8ea8a779d726900b",
+      "expectedStatus": 3,
+      "actual": {
+        "status": 3,
+        "output": null,
+        "length": 0,
+        "elapsedNanoseconds": 841
+      },
+      "passed": true
+    }
+  ],
+  "scope": "Actual isolated native ABI and exact coefficient references. Axiom CLI/MCP, Swift domains and macOS packaging remain unverified.",
+  "verificationIssues": [],
+  "compile": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "librarySHA256": "f8aa48f0e943b3e7815f3da810454eb78c33fa9cf6f2f827f1020a609cf8e61b",
+  "linkage": {
+    "exitCode": 0,
+    "stdout": "\tlinux-vdso.so.1 (0x00007fa24b327000)\n\tlibflint.so.24 => /workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib/libflint.so.24 (0x00007fa24a600000)\n\tlibgmp.so.10 => /workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libgmp.so.10 (0x00007fa24b29e000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fa24a39a000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fa24b24c000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fa24a1a6000)\n\tlibmpfr.so.6 => /workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libmpfr.so.6 (0x00007fa24b191000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fa24a0b6000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fa24b329000)\n",
+    "stderr": ""
+  },
+  "actualVersions": {
+    "flint": "3.6.0",
+    "gmp": "6.3.0",
+    "mpfr": "4.2.2"
+  },
+  "concurrency": {
+    "workers": 4,
+    "calls": 54,
+    "passed": 54,
+    "failures": []
+  },
+  "sourceSHA256After": {
+    "script/native/polynomial_factor_candidate.cpp": "681791bc9dd82e853daed4ac5c16cca2f50a59a6947d2b203cb6a65798a7a381",
+    "script/native/AxiomPolynomialFactorCandidate.h": "d2080f8a15a46003026b7b3e1551852ac8ddd3a6267ed2a7232cde1a3fa2da80",
+    "Sources/CNativeMath/NativeStatus.cpp": "afc45f27e10c906420efd2f8e2eae31b78b90cb83a1f5daaab92c4e96d979216",
+    "Sources/CNativeMath/include/AxiomNativeStatus.h": "07922bcdec3fa943157a94c6ce7c1a9ac4e16985299af35f2de56b71b198dd55",
+    "Tests/Fixtures/polynomial-factor-reference.json": "6a21288415decabae346bf07a812fce09edcf5143a388fb27a563e44a5cb6a53",
+    "ThirdParty/flint-factor-candidate.lock.json": "c2b9f43ed82a10872efdc7748cb633fb5c0d53f99b344e7ba794186ae1f3d5fe",
+    "script/test_polynomial_factor_candidate.py": "5666860fdfc2c734a4afb5820077880328a2d2a09cdaae0542803431e8d3394a"
+  },
+  "dependencySHA256After": {
+    "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib/libflint.so.24": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04",
+    "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib/libflint.so.24.0.0": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04",
+    "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install/lib/libflint.so": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/include/gmp.h": "ed215387aee8f1e62d68f9c6cea9f18611bbdf434be6468ead7a44667b869f8d",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/include/mpfr.h": "588c2bd606cba060afb49cd024f9119e996089a341a99d1dc7e0367622335a13",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/BuildReceipt.json": "3aa15a32c3f9eed2f6d6b6799208eb5f9b771be111d3a46ffa42281f9c097c22",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libgmp.so.10.5.0": "bf634b87ddf000f7b58e0a7c75092415b804bde0ca7437a08d3e8fbcf7fe3523",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libmpfr.so.6.2.2": "d5eb17f39149ae5c6b96b8f8fb2477bc9aa6c420997610438af38b9793f43983"
+  },
+  "caseCount": 18,
+  "passedCases": 18,
+  "passedBoundaries": 12,
+  "passed": true,
+  "finishedAt": "2026-12-31T03:27:39.920227+00:00"
+}

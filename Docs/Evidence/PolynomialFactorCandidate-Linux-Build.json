@@ -1,0 +1,812 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T03:21:27.722231+00:00",
+  "identity": {
+    "lockSHA256": "c2b9f43ed82a10872efdc7748cb633fb5c0d53f99b344e7ba794186ae1f3d5fe",
+    "buildScriptSHA256": "207cbd014cd0dafa27c9f3afdbdf65067467e1cf0f93b6ef9146d28b0a6236e6",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "deploymentTarget": null,
+    "nativePrefix": "/workspace/scratch/043efd7648fb/Axiom/.native-math",
+    "dependencyVersions": {
+      "gmp": "6.3.0",
+      "mpfr": "4.2.2"
+    },
+    "dependencySHA256": {
+      "/workspace/scratch/043efd7648fb/Axiom/.native-math/include/gmp.h": "ed215387aee8f1e62d68f9c6cea9f18611bbdf434be6468ead7a44667b869f8d",
+      "/workspace/scratch/043efd7648fb/Axiom/.native-math/include/mpfr.h": "588c2bd606cba060afb49cd024f9119e996089a341a99d1dc7e0367622335a13",
+      "/workspace/scratch/043efd7648fb/Axiom/.native-math/BuildReceipt.json": "3aa15a32c3f9eed2f6d6b6799208eb5f9b771be111d3a46ffa42281f9c097c22",
+      "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libgmp.so.10.5.0": "bf634b87ddf000f7b58e0a7c75092415b804bde0ca7437a08d3e8fbcf7fe3523",
+      "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libmpfr.so.6.2.2": "d5eb17f39149ae5c6b96b8f8fb2477bc9aa6c420997610438af38b9793f43983"
+    },
+    "flags": {
+      "CC": "cc",
+      "CFLAGS": "-O2 -fPIC",
+      "CPPFLAGS": "-I/workspace/scratch/043efd7648fb/Axiom/.native-math/include",
+      "LDFLAGS": "-L/workspace/scratch/043efd7648fb/Axiom/.native-math/lib -Wl,-rpath,/workspace/scratch/043efd7648fb/Axiom/.native-math/lib"
+    }
+  },
+  "source": {
+    "schemaVersion": 1,
+    "scope": "Isolated QQ[x] polynomial-factorization candidate; not yet a bundled Axiom dependency.",
+    "name": "flint",
+    "version": "3.6.0",
+    "archive": "flint-3.6.0.tar.gz",
+    "source": "https://flintlib.org/download/flint-3.6.0.tar.gz",
+    "releaseIndex": "https://flintlib.org/downloads.html",
+    "releaseDate": "2026-06-29",
+    "sha256": "b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b",
+    "license": "LGPL-3.0-or-later",
+    "selectedLicense": "LGPL-3.0-or-later",
+    "linkage": "shared",
+    "licenseFiles": [
+      "COPYING",
+      "COPYING.LESSER"
+    ],
+    "minimumDependencies": {
+      "gmp": "6.2.1",
+      "mpfr": "4.1.0"
+    },
+    "testedDependencyLock": "ThirdParty/native-math.lock.json",
+    "sourceModifications": []
+  },
+  "passed": true,
+  "upstreamPolynomialTests": "passed",
+  "scope": "Isolated candidate library build, not Axiom linkage, macOS acceptance, or a release.",
+  "configureArguments": [
+    "/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/src/flint-3.6.0/configure",
+    "--prefix=/workspace/scratch/043efd7648fb/Axiom-factor/artifacts/factor-native/install",
+    "--with-gmp=/workspace/scratch/043efd7648fb/Axiom/.native-math",
+    "--with-mpfr=/workspace/scratch/043efd7648fb/Axiom/.native-math",
+    "--enable-shared",
+    "--disable-static",
+    "--enable-thread-safe",
+    "--enable-reentrant",
+    "--disable-gmp-internals",
+    "--disable-debug"
+  ],
+  "artifacts": [
+    {
+      "path": "install/include/flint/NTL-interface.h",
+      "sha256": "8f86efa1661b3fbc43c5eea00fb3ab38cc4837d4b468191447f54caa7ba4d06e"
+    },
+    {
+      "path": "install/include/flint/acb.h",
+      "sha256": "6bca1b7d9e7801b7b9c6531ef21b76ec485e84287f8db7797fdf462d5d1bc268"
+    },
+    {
+      "path": "install/include/flint/acb_calc.h",
+      "sha256": "f3be9484c96bf895033efe97d5f706cdfd96478e533414e931649b6b101f612c"
+    },
+    {
+      "path": "install/include/flint/acb_dft.h",
+      "sha256": "260b7345f146a2b376595cb8cd569527b2fb47e429ac3e9292243f426b53ef66"
+    },
+    {
+      "path": "install/include/flint/acb_dirichlet.h",
+      "sha256": "8a55cb61366201df2796a85eacd69fe2e2bdd2d2ff60746b67ceb1b355c3df6d"
+    },
+    {
+      "path": "install/include/flint/acb_elliptic.h",
+      "sha256": "454d8423b9176fb6aefac1194d2f157535265e07ad5d772617c1a079de610698"
+    },
+    {
+      "path": "install/include/flint/acb_hypgeom.h",
+      "sha256": "257bb706af40bf9e928f8299a9731ab8640a54f93daa6747619748d2e1da8f4f"
+    },
+    {
+      "path": "install/include/flint/acb_mat.h",
+      "sha256": "593892dfa61c612bc410764e1cd6af7c64b6f068bf0353301f81edd103f703b5"
+    },
+    {
+      "path": "install/include/flint/acb_modular.h",
+      "sha256": "bd32e817b092d490c60ec265a164f326a63b50cc569ab040e75453587ab5051c"
+    },
+    {
+      "path": "install/include/flint/acb_poly.h",
+      "sha256": "52ad43515d2b0feb57fce6c47afc76e9a373f66925b3e41179dc908272453bc7"
+    },
+    {
+      "path": "install/include/flint/acb_theta.h",
+      "sha256": "f54da7089781585a5b0b83933bb436796e1a6b094cb7d1418e549e6894be99e8"
+    },
+    {
+      "path": "install/include/flint/acb_types.h",
+      "sha256": "6155f2d71c41801d0afc2d4c62bb2f9f1faaa2c68b5d293a3cd450b52a1639c3"
+    },
+    {
+      "path": "install/include/flint/acf.h",
+      "sha256": "fcfd85a412956a0cf236367edbc6f60fd0c5cc1f92b34bbe001aa250ce84c582"
+    },
+    {
+      "path": "install/include/flint/acf_types.h",
+      "sha256": "b7658a059648dbf4eaebdac3003ec3492a81d98dd193ffb41830e61a2104e5b3"
+    },
+    {
+      "path": "install/include/flint/aprcl.h",
+      "sha256": "7f52139859c2dc2f41a079cc6d5b0de704353825bb1422a8b9ca899e237e53c9"
+    },
+    {
+      "path": "install/include/flint/arb.h",
+      "sha256": "5fdc75090e378b03b936eb394d71fbfec58cf13218fb6739f8ea195fc864fb4b"
+    },
+    {
+      "path": "install/include/flint/arb_calc.h",
+      "sha256": "d56bfb910f3b6d480f8070dee356f36dc535890a157fc1ee0ef25c0b7bd289c3"
+    },
+    {
+      "path": "install/include/flint/arb_fmpz_poly.h",
+      "sha256": "f6862d0aa08e71802009b511aa84a8eb160bd0556880ddac82f25e163537734c"
+    },
+    {
+      "path": "install/include/flint/arb_fpwrap.h",
+      "sha256": "5a09f25f79b6e78dfbc4b5c8ff5c388e7affe4d4344335f7498ebb7015e0cd10"
+    },
+    {
+      "path": "install/include/flint/arb_hypgeom.h",
+      "sha256": "8a88e863ff8c7775b3bbd59418af6ebaedb93b844625ee2a476f80d71efe1aff"
+    },
+    {
+      "path": "install/include/flint/arb_mat.h",
+      "sha256": "20601fda9af1de047fb2b92d97a23958296fe9bc9701da7da649d08afba8414b"
+    },
+    {
+      "path": "install/include/flint/arb_poly.h",
+      "sha256": "59458e0750ea002dd9a1dae98110fef3899b6467cb58af6e8c4103d9ba00c43e"
+    },
+    {
+      "path": "install/include/flint/arb_types.h",
+      "sha256": "4d1c50fdc4297b369dd7303ae64ff88cfa5f90421d7746ef22697ec4238d89b9"
+    },
+    {
+      "path": "install/include/flint/arf.h",
+      "sha256": "78e4f0260e35ac049e1627f001f847d333e74536e2409957e71929badd1f347b"
+    },
+    {
+      "path": "install/include/flint/arf_types.h",
+      "sha256": "b2fdc5aef847cc3c946728c55e2f4d310a6ae2209e090bb1a6ab691d56dba366"
+    },
+    {
+      "path": "install/include/flint/arith.h",
+      "sha256": "f7e3dbd91735f65c3cd7296588f1e7d40a5ed5981f54e2a0625bab6fdc900d28"
+    },
+    {
+      "path": "install/include/flint/bernoulli.h",
+      "sha256": "420a06ae35d2c91c70ac35b719b8aac9880b9679e35ce20dc7cc5b76327cdd14"
+    },
+    {
+      "path": "install/include/flint/bool_mat.h",
+      "sha256": "6fce410cc2445b827a23e472418dadd433872bac80388670d30a1a6cc1765e0d"
+    },
+    {
+      "path": "install/include/flint/ca.h",
+      "sha256": "9d49ab730272e0b54c6c4bf9ce4e309d3d193c210cbb81f4b6aa603344bba186"
+    },
+    {
+      "path": "install/include/flint/ca_ext.h",
+      "sha256": "fe1e23e68441c162e2e48fe44df258101c103994e24ba1003fa99195fd4d8e51"
+    },
+    {
+      "path": "install/include/flint/ca_field.h",
+      "sha256": "be1fd2ccd065ae5ba0bc5c4c8cd78163d1ea1c549d626813e55f89d880622c1e"
+    },
+    {
+      "path": "install/include/flint/ca_mat.h",
+      "sha256": "7035c029951e54fb5a65f1bf6b6d9caf95b9dc210b44b3033686dea32394418f"
+    },
+    {
+      "path": "install/include/flint/ca_poly.h",
+      "sha256": "aa56667a9f0864aeab638d750d09e257f5e33ffc70e977ca2938096bb9cbe1ad"
+    },
+    {
+      "path": "install/include/flint/ca_types.h",
+      "sha256": "b596a6cf153b9c9a6b226569086d0ffaae52a2309a91a76066e26b256b171e58"
+    },
+    {
+      "path": "install/include/flint/ca_vec.h",
+      "sha256": "7d04901ae8a58a73fb98fedeb87b8faadbdca8e74b7f622928f4eb9a3e81b33f"
+    },
+    {
+      "path": "install/include/flint/calcium.h",
+      "sha256": "5d7bed081695a05e2fb8695f0e3f10ea27055a60ba1e078fb0d0ede4b4999471"
+    },
+    {
+      "path": "install/include/flint/config.h",
+      "sha256": "867d67ff5719006651ab5549ea7efc65ca243841f31350632d7ccc5b8f85a59d"
+    },
+    {
+      "path": "install/include/flint/crt_helpers.h",
+      "sha256": "7ca689cdd16d828059ebb839e56f2d4c081bee13f14d529396d2a08c8d1abbb4"
+    },
+    {
+      "path": "install/include/flint/d_mat.h",
+      "sha256": "c230153a569b2555fb276c5869a582c277671ee343e2a4d2d065033d37011329"
+    },
+    {
+      "path": "install/include/flint/d_vec.h",
+      "sha256": "dfdba77ac37684148223e834bf3756d4e051ab85a570d0c6bdd89690c2b05fea"
+    },
+    {
+      "path": "install/include/flint/dirichlet.h",
+      "sha256": "4f3c8c6008ebbaeec2e0bc097376c0484dd8439dcffb69fedffa4ed7f8c0f04a"
+    },
+    {
+      "path": "install/include/flint/dlog.h",
+      "sha256": "dff8d1450c9d31a310192639608897a10d5abbff265bb1a26e9496309a06144a"
+    },
+    {
+      "path": "install/include/flint/double_extras.h",
+      "sha256": "abaa3e095dddbea7a556c14f1c230b3f5096279e5b89bd477aaa7c639c7f713f"
+    },
+    {
+      "path": "install/include/flint/double_interval.h",
+      "sha256": "f447c14cd321680f5788f0c4aaa9bc99875799266aaa56d7f326e9ca5a471faa"
+    },
+    {
+      "path": "install/include/flint/fexpr.h",
+      "sha256": "b565ab623222f3b0434964ff8674139f44ff0f021a4fd9a98d9afc2a40ea279b"
+    },
+    {
+      "path": "install/include/flint/fexpr_builtin.h",
+      "sha256": "699ae5829dc9268d146b649ba253cd8ad82cf2a46952a6cfbcbffe6553744e86"
+    },
+    {
+      "path": "install/include/flint/fft.h",
+      "sha256": "39d7653497393c2263164b6508ea0609b4848b9969795f7d5a3ea1ee574fece2"
+    },
+    {
+      "path": "install/include/flint/fft_small.h",
+      "sha256": "a713a4d46b5c3c8928803ee789273a44e7e9537af0e6e9f9ed548b9a2942b139"
+    },
+    {
+      "path": "install/include/flint/flint-config.h",
+      "sha256": "88a213701ddf117e66147787c80ec07bef0f4800e95e008ed43f35530a24ed2a"
+    },
+    {
+      "path": "install/include/flint/flint-mparam.h",
+      "sha256": "6b755a4303ddf492ee905ec99dc67ae098076f6c3a395dc576940e7916bfd1ae"
+    },
+    {
+      "path": "install/include/flint/flint.h",
+      "sha256": "b6c28ba42a0eb5e6cdfd67dacf491c5b374f7f23da1ebf2fc1065148e029e132"
+    },
+    {
+      "path": "install/include/flint/fmpq.h",
+      "sha256": "6404254ce9838a32a864da7d0e65daf53779a35985b572e7e41581d1bcbd6dfb"
+    },
+    {
+      "path": "install/include/flint/fmpq_mat.h",
+      "sha256": "221a331c00f5b7fc7ad22f5d95f0a1292b1dc47575fe8e8479122aa187dda61c"
+    },
+    {
+      "path": "install/include/flint/fmpq_mpoly.h",
+      "sha256": "315686fd5cc7d4bb12fcda4b386085ffbf9991d692298b176266b215cbf35fd3"
+    },
+    {
+      "path": "install/include/flint/fmpq_mpoly_factor.h",
+      "sha256": "28dfb73d89b70a48e0449788b0b5eb3ca086dc0886070fe882f9c1242a493b10"
+    },
+    {
+      "path": "install/include/flint/fmpq_poly.h",
+      "sha256": "e2acd369a99544cfdd9aa7d253ef4a1d5d2ccf519167a98d9bfa75b6bafe768d"
+    },
+    {
+      "path": "install/include/flint/fmpq_types.h",
+      "sha256": "6f09b5b86f7384dede10a54e4ef6937843db99d18a0a990e31ff6962289749ee"
+    },
+    {
+      "path": "install/include/flint/fmpq_vec.h",
+      "sha256": "795452cbb851acbf1c94191500bc55bbe81fa1bcbfb86329cee3a5c2d0639c8a"
+    },
+    {
+      "path": "install/include/flint/fmpz.h",
+      "sha256": "506389bb5ea90f98387b58154ad335e47f5007a4f5ce75371bde80aadcb36594"
+    },
+    {
+      "path": "install/include/flint/fmpz_extras.h",
+      "sha256": "9970fad7f9abd08286fd38bdbdd31ac03f90f836c061bcf3dc16f55516b0e23d"
+    },
+    {
+      "path": "install/include/flint/fmpz_factor.h",
+      "sha256": "481195606e12c604277f7ba51a6dd4837298cbdba123a5ba42848d7145db0b4d"
+    },
+    {
+      "path": "install/include/flint/fmpz_lll.h",
+      "sha256": "7952213f6206b1858f93521ccbe023df4870bcc16012ed810eea0901d156770f"
+    },
+    {
+      "path": "install/include/flint/fmpz_mat.h",
+      "sha256": "c0654bd51f9265800d4b45242c38eb4df393fc68289e5e020c48cf0a56b8fa1d"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod.h",
+      "sha256": "8a940231631182b3522052540b5214ec45db58e0be3d426d10230e2ee71b8f61"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod_mat.h",
+      "sha256": "9dda40e3470de26a23d07ca7ed5b9cda40332ed7ada3a254e3ee2d76b3d329a2"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod_mpoly.h",
+      "sha256": "054e0169907489c375ba3b8ae58c60ee1792f08c708a5ba6325f7721ad9a0118"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod_mpoly_factor.h",
+      "sha256": "457349aa739267be8c871ca252ec496308d911c0517db60464e04fcd45509ad0"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod_mpoly_q.h",
+      "sha256": "b52e7f533c8e9b27b6029b355d37d942984bdf3ac09ff15e059c3bfeb7144fb6"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod_poly.h",
+      "sha256": "1426e8ad6bdc590d77f285e16811d21c86363f86381db2142bc38d3828681a9f"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod_poly_factor.h",
+      "sha256": "582f3a662774e6d0f0fd111a0e9385883d5a60d02b96d0094c00e64834eef138"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod_types.h",
+      "sha256": "4f05334828b90c1d07abffe5aa818bb63f618b15c50ce7cec1d80d22715704cf"
+    },
+    {
+      "path": "install/include/flint/fmpz_mod_vec.h",
+      "sha256": "0dfe36cd047df8c1e0e6fc4f0d1670129d3f3f6b863ab0d12d8b586c82f9c042"
+    },
+    {
+      "path": "install/include/flint/fmpz_mpoly.h",
+      "sha256": "cee1034dc0b26deba814011e082500b2ed01e7be77f31fd23a8c8c8a25bda3d8"
+    },
+    {
+      "path": "install/include/flint/fmpz_mpoly_factor.h",
+      "sha256": "b37185e202a93e2d0f7b73164c1802625896da28b8bbfeb7eb911bce40d9530c"
+    },
+    {
+      "path": "install/include/flint/fmpz_mpoly_q.h",
+      "sha256": "ebf22da4144003447b8c9e976f25d742b118b4ff45b955e24a9549ddf54233ea"
+    },
+    {
+      "path": "install/include/flint/fmpz_poly.h",
+      "sha256": "1f5ab8ffe620e13b0ffe2f7e1a0aa7057f4789aeb17c969b5a7a849e372f85bb"
+    },
+    {
+      "path": "install/include/flint/fmpz_poly_factor.h",
+      "sha256": "5eec444475fdb638629b87e49734fbda1bbebd6d94141e3a48b874c6123edb0b"
+    },
+    {
+      "path": "install/include/flint/fmpz_poly_mat.h",
+      "sha256": "77ae2176d26b12ca73aeb9033229a117d6c9e712007fc05432bbb20f266f5863"
+    },
+    {
+      "path": "install/include/flint/fmpz_poly_q.h",
+      "sha256": "4c4855ede578b25193445b7e7249bdf913111902d9ecefb0e642c70393a8eae3"
+    },
+    {
+      "path": "install/include/flint/fmpz_types.h",
+      "sha256": "5eed21fe080b078fe55bc544af7ae96ef740c9b01b8a620d3039f6f34bfcbd00"
+    },
+    {
+      "path": "install/include/flint/fmpz_vec.h",
+      "sha256": "48e69c4354deacb85bc6c164ef3e09efa8b2249c9b45f0f2d7c57f87b6aeecb7"
+    },
+    {
+      "path": "install/include/flint/fmpzi.h",
+      "sha256": "c03a347c0e93a5d39f9fb0b0e329a2cc94ae972be031776631e50b368461dfbc"
+    },
+    {
+      "path": "install/include/flint/fq.h",
+      "sha256": "a1fdd577b441676f3743821a4e4b04028fc2465c2a7f9dd30d3de9a84c9b50ee"
+    },
+    {
+      "path": "install/include/flint/fq_default.h",
+      "sha256": "ccdcca6bbe13cf138449801f5858576e0c02b23341f2748d11fca4e85f348898"
+    },
+    {
+      "path": "install/include/flint/fq_default_mat.h",
+      "sha256": "235c4054162a3213834ada50325422d74d1006d69fd772001164f82a6649abab"
+    },
+    {
+      "path": "install/include/flint/fq_default_poly.h",
+      "sha256": "377fa3d95128cdbf884ae3dfb8420997d2d8c057c308d624cd0c1e9a8f96e5a0"
+    },
+    {
+      "path": "install/include/flint/fq_default_poly_factor.h",
+      "sha256": "587859aaf6ea8aecb5fdb9d34038d11e84f3d8f8ea14301e9a9ca660747b2e82"
+    },
+    {
+      "path": "install/include/flint/fq_embed.h",
+      "sha256": "adaa94b95d63e4f7d6db6991de4e73160d3f45035cb943ff28bf2e81d2d3c690"
+    },
+    {
+      "path": "install/include/flint/fq_embed_templates.h",
+      "sha256": "ccccaf2090641503d1b841f9eecd58bebc88dc087c88c3ee975f130afc96be11"
+    },
+    {
+      "path": "install/include/flint/fq_mat.h",
+      "sha256": "ad0832994a1384d007ee47f68d701865e2ca35f9c9175338b3dfd9e6e0030fce"
+    },
+    {
+      "path": "install/include/flint/fq_mat_templates.h",
+      "sha256": "442c2ac51c1c199da4e4d69f153f5bc3cd545b5e7a06a035adea35ad8696b5dc"
+    },
+    {
+      "path": "install/include/flint/fq_nmod.h",
+      "sha256": "905f9314c82eab90271fef8768ce028a9344d4664c77e72ffdd2000a196fef8c"
+    },
+    {
+      "path": "install/include/flint/fq_nmod_embed.h",
+      "sha256": "f0b31ca2cc39244e247e740184f30bb1817b33bd9e6bb93b428b33e09802db1e"
+    },
+    {
+      "path": "install/include/flint/fq_nmod_mat.h",
+      "sha256": "1c966e9409f8a8423e765d1fb3d2cce36dfda005ebbd20ab1e40ba0f7fa599fd"
+    },
+    {
+      "path": "install/include/flint/fq_nmod_mpoly.h",
+      "sha256": "9ec24e1d24ae23fe27ebd6214a51d239531517b0f74630d0a8edc98c68452b2e"
+    },
+    {
+      "path": "install/include/flint/fq_nmod_mpoly_factor.h",
+      "sha256": "b04b0986695815efbaea01ed1d6ea8b23df98384e052c6694f2a59d9dfccfc03"
+    },
+    {
+      "path": "install/include/flint/fq_nmod_poly.h",
+      "sha256": "3545245b804fb1b394d8c5744a2c26dcc30bd2afe4f3fc9ec841ff88683fc9ec"
+    },
+    {
+      "path": "install/include/flint/fq_nmod_poly_factor.h",
+      "sha256": "d5345d6271cd1e48b5be85586a516e4732037ad1c766e8f46f1dd5d1e0f797cd"
+    },
+    {
+      "path": "install/include/flint/fq_nmod_types.h",
+      "sha256": "83953e2f71fcf1e60c4c05e3ed45d2f82a5933489e5d7ace8a89f67391640e94"
+    },
+    {
+      "path": "install/include/flint/fq_nmod_vec.h",
+      "sha256": "1a7d9f5d33d474e9f22fe409e67b85340c1ee5ee16319e78bf6949ea82427a28"
+    },
+    {
+      "path": "install/include/flint/fq_poly.h",
+      "sha256": "52aa50b022d3e552cbbc8025c34781671be4a242544ab4d5984d333d95f6d001"
+    },
+    {
+      "path": "install/include/flint/fq_poly_factor.h",
+      "sha256": "77b2e720113100da80570651928c3b232e13d4f07cccbd21b1823f7e940780fc"
+    },
+    {
+      "path": "install/include/flint/fq_poly_factor_templates.h",
+      "sha256": "1e1c6d5dca1cfdf23872913711205a8f146d8a99874e191fd6560ced822b834f"
+    },
+    {
+      "path": "install/include/flint/fq_poly_templates.h",
+      "sha256": "764d0a53038662f9bff4758220e817963ab4a1016d844e979f2a7e0985a7838c"
+    },
+    {
+      "path": "install/include/flint/fq_templates.h",
+      "sha256": "26f7d346c9e1fabb3c079e24c76761d8f6a39773bf58ee28b572746ebdfb93eb"
+    },
+    {
+      "path": "install/include/flint/fq_types.h",
+      "sha256": "0a11730c883b92ad19284750c5ef7b917c8ee0c8628eb014afe4e16798239370"
+    },
+    {
+      "path": "install/include/flint/fq_vec.h",
+      "sha256": "d64bdf73803f94cdd08514d061859d97b6ede7c864d17191b3d77071da83a1b4"
+    },
+    {
+      "path": "install/include/flint/fq_vec_templates.h",
+      "sha256": "00b161ee8e405b9deff74cadfc09073a15095c361bad90bc1a7ed16b6cf71f14"
+    },
+    {
+      "path": "install/include/flint/fq_zech.h",
+      "sha256": "19fd7389bb81494db5c8cc64efc2ff4d960832d4749a6f1934ae41db21dd7017"
+    },
+    {
+      "path": "install/include/flint/fq_zech_embed.h",
+      "sha256": "bea1c8fbe6b5b43388431081bf43f3c53b27ee0a7dde633b68bc9fb6b58793be"
+    },
+    {
+      "path": "install/include/flint/fq_zech_mat.h",
+      "sha256": "3a2c9dbd29a52bcdbf9d7b55cef8b9e8beb86e49c9bc1eddb5d917a5e4845e63"
+    },
+    {
+      "path": "install/include/flint/fq_zech_mpoly.h",
+      "sha256": "87222f4c245c9a4198986b76b64415816e24ae1a3539ca50f8d85400a5791432"
+    },
+    {
+      "path": "install/include/flint/fq_zech_mpoly_factor.h",
+      "sha256": "f699fe9033cc456b42d37b2be015c8b38010283b4412452bb00ac3a32a31411c"
+    },
+    {
+      "path": "install/include/flint/fq_zech_poly.h",
+      "sha256": "2219fa71aede6d9f791fcf3eafd7eb763c3b2049fa23305cee50d6aadd4f2102"
+    },
+    {
+      "path": "install/include/flint/fq_zech_poly_factor.h",
+      "sha256": "4ec06c0c578b9cb0557ea881fc9d2053eeb5a6af01b7f4836d74ebd68d1b45d5"
+    },
+    {
+      "path": "install/include/flint/fq_zech_types.h",
+      "sha256": "39f4646f639c45ff1e2d73024cfa85dcb965105008c748a674269c355662f999"
+    },
+    {
+      "path": "install/include/flint/fq_zech_vec.h",
+      "sha256": "5fe4ad33af0ea167ae5cac5e7cdc93b37bda40a8b0e01ad678d11e3338dcab0b"
+    },
+    {
+      "path": "install/include/flint/gettimeofday.h",
+      "sha256": "582ac575749ba7337c96f9ca7963dc39614582231928831da9ecd0a3ae7b7aad"
+    },
+    {
+      "path": "install/include/flint/gmpcompat.h",
+      "sha256": "ab19724c2f04bae804c668367463696907fac54346eceeb1d422df7dc3a6480f"
+    },
+    {
+      "path": "install/include/flint/gr.h",
+      "sha256": "8ef8086505004ca0ed6a695375098eaf2c12646cf73c0d4656d6033955ebd4e6"
+    },
+    {
+      "path": "install/include/flint/gr_generic.h",
+      "sha256": "673b5b4f42e35c8f3435e4689a2abd423101faf4e5b0f051a927b9e4f4781205"
+    },
+    {
+      "path": "install/include/flint/gr_mat.h",
+      "sha256": "20df168a79c674da97643bebca3552c95baf7eed7eb487d8a77d607d653b5ed4"
+    },
+    {
+      "path": "install/include/flint/gr_mpoly.h",
+      "sha256": "d985f6f412f0d6f3767da144ff5e24cc0ba8455cebed9e8b1c813c3115edf6eb"
+    },
+    {
+      "path": "install/include/flint/gr_ore_poly.h",
+      "sha256": "f3544227fa6e54e3b845c679715ddd72e003212a58c0c02912fa9b9429c40dc0"
+    },
+    {
+      "path": "install/include/flint/gr_poly.h",
+      "sha256": "0ac27beaad1015b5127186d87ef69a276de9acdf5780b7116213ba1aa07bafda"
+    },
+    {
+      "path": "install/include/flint/gr_series.h",
+      "sha256": "e5fb4ed641b18becdbe88af7d6a02f708a1914dd995d6fc80e0a8c29d063082b"
+    },
+    {
+      "path": "install/include/flint/gr_special.h",
+      "sha256": "20fce7b539fb16a6c027944070126f0eab4568b4b7d160c932a2f44d2acb841e"
+    },
+    {
+      "path": "install/include/flint/gr_types.h",
+      "sha256": "dc9927b642c4415bac90433cb1fc35516ce02c88a087bba3afcc8fda115bf706"
+    },
+    {
+      "path": "install/include/flint/gr_vec.h",
+      "sha256": "1b2f8bad4238f347f86a09d8154d16c118e69ece78cae37eee7355d3d40ee7cd"
+    },
+    {
+      "path": "install/include/flint/hypgeom.h",
+      "sha256": "38e1364d7ec6dfa017400dc03ac81edc76e635b0b94c09f579af5b8b6637dcb0"
+    },
+    {
+      "path": "install/include/flint/limb_types.h",
+      "sha256": "a1a6254ff5f98869ca62c3648630f103c419a41377cdce71c40ff1e1387cfcff"
+    },
+    {
+      "path": "install/include/flint/long_extras.h",
+      "sha256": "52526b0b0975ef02daca0faa53cf59ee6876ad79d7c99a2955af9993edad734e"
+    },
+    {
+      "path": "install/include/flint/longlong.h",
+      "sha256": "65c50b373fcf1e195286fe693358e5ba3608a37d0098cd1f780bab718e015899"
+    },
+    {
+      "path": "install/include/flint/longlong_asm_clang.h",
+      "sha256": "a336ef594558a727ebf59dab5e9122c022309629df09a8a2f72eb2ecac60e41f"
+    },
+    {
+      "path": "install/include/flint/longlong_asm_gcc.h",
+      "sha256": "049b937556b8de3ec263ac1af7d7f47fb901fd836e41fb0e132acc267c591634"
+    },
+    {
+      "path": "install/include/flint/longlong_asm_gnu.h",
+      "sha256": "7ccd2643d03b2d6e6e58851d95dc1b904deca12029aa118981f7f20f43949084"
+    },
+    {
+      "path": "install/include/flint/longlong_div_gnu.h",
+      "sha256": "95b458fbb609a78bc5f873199eccf8c3570c004317b6deb1c8b7e7d1e94228dd"
+    },
+    {
+      "path": "install/include/flint/longlong_msc_arm64.h",
+      "sha256": "ae6b409bda48b891dd4d84a6b037965a0696d2b2ea6a4d42f14d677cbfe0ffb1"
+    },
+    {
+      "path": "install/include/flint/longlong_msc_x86.h",
+      "sha256": "d71ad8b19f9a26d3228c122d57bec72d9d9692909218c855b50c1ca63d9e64fd"
+    },
+    {
+      "path": "install/include/flint/machine_vectors.h",
+      "sha256": "375e77961856bc98e36fd950583f548f558f176dec89c2a463efd4d40c98555a"
+    },
+    {
+      "path": "install/include/flint/mag.h",
+      "sha256": "488b445df6d68e49cb29e0b2f65ebea8cd3b41190e7d4320a746fe851f568deb"
+    },
+    {
+      "path": "install/include/flint/mpn_extras.h",
+      "sha256": "ffb0053363c7df5c7ebfc16de6f260ab413ae96e6da1abd84c0e1a9bd033d682"
+    },
+    {
+      "path": "install/include/flint/mpn_mod.h",
+      "sha256": "16d42b3a222f49e157d7549a8f97a34e11cdc01a5e3f0380dccbeaf538b0ffa8"
+    },
+    {
+      "path": "install/include/flint/mpoly.h",
+      "sha256": "fdc8c01b107b4a64a7f05bf3a5d0d64912dac1fd79bba96090203cb5f81345c9"
+    },
+    {
+      "path": "install/include/flint/mpoly_types.h",
+      "sha256": "f803f5166a9130e18006fb51881c18eae7d2548b9993a1838acef0b385a254c2"
+    },
+    {
+      "path": "install/include/flint/n_poly.h",
+      "sha256": "5ab47a7533496eaf275c1ea0d431f1b37fe2b68caea7fff645fb08de8f44e9d7"
+    },
+    {
+      "path": "install/include/flint/n_poly_types.h",
+      "sha256": "e98a9e6ec93659564552427de4b8284a01175e26ce4a7adeb35d41cc41edc3e4"
+    },
+    {
+      "path": "install/include/flint/nf.h",
+      "sha256": "9b88eb650d6317e5ed6f6144e7e8196101aecd7e1e0b8df7b84c5ee61660d146"
+    },
+    {
+      "path": "install/include/flint/nf_elem.h",
+      "sha256": "06053f645ca6efcb16a14bb91c3a7eb611414efe064a6e921019a153c1b20425"
+    },
+    {
+      "path": "install/include/flint/nfloat.h",
+      "sha256": "7217230d343ed218964205169e66b9fc09f279e9d013b8d47f728c040e487afd"
+    },
+    {
+      "path": "install/include/flint/nmod.h",
+      "sha256": "a6f5c106e1341400cbdd66bd26579597bffb23ffc4093c5f4ab4bece1471a948"
+    },
+    {
+      "path": "install/include/flint/nmod_mat.h",
+      "sha256": "492af6964dbfdc2b5630f971866d9a40a08164d2d0e775cf01f2cafcdbdb14dd"
+    },
+    {
+      "path": "install/include/flint/nmod_mpoly.h",
+      "sha256": "83785667bbf5e7d46e611b7d4f62c51fa91bc9beb41280524fdd9c6b89ac7827"
+    },
+    {
+      "path": "install/include/flint/nmod_mpoly_factor.h",
+      "sha256": "74a472e11f3c0d73db3641cd1573d2064759e8792b87fe2d2d1ed425e0c6e3bb"
+    },
+    {
+      "path": "install/include/flint/nmod_poly.h",
+      "sha256": "3d83a795dded559065d09117c6bc2ddfc55c6e0c276440c823269e0134bb380f"
+    },
+    {
+      "path": "install/include/flint/nmod_poly_factor.h",
+      "sha256": "a9f6d7da02a39173e2e9be41b8de4ce5c122705b1c5bcc16a5584064b3adadf8"
+    },
+    {
+      "path": "install/include/flint/nmod_poly_mat.h",
+      "sha256": "8a947e8b5621bfd5e18730fa5b135165671e730eebaa36aa1709073a1dfdea6f"
+    },
+    {
+      "path": "install/include/flint/nmod_types.h",
+      "sha256": "ec2b77f82009f1cb6335851be4635e3f243d0ddf5ba4066a628ccc813c6bbeb3"
+    },
+    {
+      "path": "install/include/flint/nmod_vec.h",
+      "sha256": "bf8859690359608bb907b2d9e4bbb6320807ff479c41e691a2679a17b0492ad1"
+    },
+    {
+      "path": "install/include/flint/padic.h",
+      "sha256": "3f1e64c2f08c08c172e98a6f69535419dff572726ab44556bf90c27274b7aec2"
+    },
+    {
+      "path": "install/include/flint/padic_mat.h",
+      "sha256": "cb6bbe2263be079b6913d5dc01fddb5b0bdefc59769ba64eee80657d8c748a94"
+    },
+    {
+      "path": "install/include/flint/padic_poly.h",
+      "sha256": "b2ba4d4c9c2d2d4a6542aed04c6c13fa48c7cc0b15ecf3b8c103b90946186106"
+    },
+    {
+      "path": "install/include/flint/padic_radix.h",
+      "sha256": "603c72bad8724b5f99f6eab243964abf8b1c7d240bbd4c56afb1359a146305de"
+    },
+    {
+      "path": "install/include/flint/padic_types.h",
+      "sha256": "18380274723afb12c3939998c149645413da6f5f113098d46c08c56fefa1c7fc"
+    },
+    {
+      "path": "install/include/flint/partitions.h",
+      "sha256": "30e39f9d93f2031b1df99e75b26322d2c8b8f59d21e506df5cafaf03536aa773"
+    },
+    {
+      "path": "install/include/flint/perm.h",
+      "sha256": "5eaff15fee66354cc94d86b30801f80c73d3be80f907a968327a14dc90db9f42"
+    },
+    {
+      "path": "install/include/flint/profiler.h",
+      "sha256": "f2de4e56627b22ea47fac0f39fde5620eb4edf7bcda887f07d09c94c835b7501"
+    },
+    {
+      "path": "install/include/flint/qadic.h",
+      "sha256": "7e716f697af03e5466b16d6b44871c6180e8c1585a6d4e2641e12700afc77201"
+    },
+    {
+      "path": "install/include/flint/qfb.h",
+      "sha256": "44136ffe2c613994ca4e034ea19bc5265161ce691e46829a52f573ddcdf96f14"
+    },
+    {
+      "path": "install/include/flint/qqbar.h",
+      "sha256": "adb4ffd2d50de4ada2069f248e32e9fb19ae8bba4953015621464d9ad30ab787"
+    },
+    {
+      "path": "install/include/flint/qsieve.h",
+      "sha256": "aa5e0a3cad7c9cb3375cd748d9aa22cfe11132c3e2f4bfdedf5df578e4720211"
+    },
+    {
+      "path": "install/include/flint/radix.h",
+      "sha256": "ac7da3d4f25da815808d5a1cc875717fe3b9b2d807b930f76543b736cf00db99"
+    },
+    {
+      "path": "install/include/flint/templates.h",
+      "sha256": "f657ee775d125cd9109183f2b48e9a2b7a668e682de380bb9b385406b7669f75"
+    },
+    {
+      "path": "install/include/flint/test_helpers.h",
+      "sha256": "4bf2461991c818536c683b1a89fb16486f64364de618d9af22e726f66c06e6aa"
+    },
+    {
+      "path": "install/include/flint/thread_pool.h",
+      "sha256": "8e665fc14c92c3365120ba3126ee057e1e25a39c3e81a895f6a8ee3dc0ac6b78"
+    },
+    {
+      "path": "install/include/flint/thread_support.h",
+      "sha256": "a7190d1b81848981633fdf9b6971c0ef0caf1fcd02752dd06d3189f5fa4f03c1"
+    },
+    {
+      "path": "install/include/flint/ulong_extras.h",
+      "sha256": "ba652022211579c8fff78ff48d1bfadd3c18a491a4bcea8e99097790576330f7"
+    },
+    {
+      "path": "install/lib/libflint.so",
+      "sha256": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04"
+    },
+    {
+      "path": "install/lib/libflint.so.24",
+      "sha256": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04"
+    },
+    {
+      "path": "install/lib/libflint.so.24.0.0",
+      "sha256": "3dc73816b1736b0f9c6d752acda892cc85d83d672f70b7f52c21638cf0303c04"
+    },
+    {
+      "path": "install/lib/pkgconfig/flint.pc",
+      "sha256": "2027af636254c05071a28b6a84edf65709efce1ca14a63b2775e6d9f20fb2000"
+    },
+    {
+      "path": "licenses/COPYING",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "licenses/COPYING.LESSER",
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    }
+  ],
+  "dependencySHA256After": {
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/include/gmp.h": "ed215387aee8f1e62d68f9c6cea9f18611bbdf434be6468ead7a44667b869f8d",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/include/mpfr.h": "588c2bd606cba060afb49cd024f9119e996089a341a99d1dc7e0367622335a13",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/BuildReceipt.json": "3aa15a32c3f9eed2f6d6b6799208eb5f9b771be111d3a46ffa42281f9c097c22",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libgmp.so.10.5.0": "bf634b87ddf000f7b58e0a7c75092415b804bde0ca7437a08d3e8fbcf7fe3523",
+    "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libmpfr.so.6.2.2": "d5eb17f39149ae5c6b96b8f8fb2477bc9aa6c420997610438af38b9793f43983"
+  },
+  "logSHA256": "8d18f8eae15b44a1fe051f76bc7531a571278992d5690c641a5e1405c79bff7e",
+  "finishedAt": "2026-12-31T03:24:25.581742+00:00"
+}
