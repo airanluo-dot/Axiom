@@ -1,0 +1,123 @@
+name: Uniform distribution finite-range checks
+on:
+  push:
+    branches: [codex/uniform-range-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - 'Docs/ValidationCases/UniformDistributionRange.json'
+      - '.github/workflows/uniform-range.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-uniform-range-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  uniform-range:
+    runs-on: ubuntu-24.04
+    container: swift:6.2.0-noble@sha256:ff6b4a90306fb98099c55f0e89cb913a705924e8f51a322758122f113be02e4c
+    timeout-minutes: 30
+    env:
+      AXIOM_UNIFORM_RANGE_PHASE: before
+      AXIOM_UNIFORM_RANGE_BASE: fc8cf9b8e6a5e901f47ccad6e374c5a90974f927
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify actual source and unchanged-product baseline
+        id: identity
+        run: |
+          mkdir -p artifacts/uniform-range
+          python3 -u - <<'PY'
+          import json, os, pathlib, platform, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual checkout differs from the triggering source')
+          paths = git_metadata('diff', '--name-only', os.environ['AXIOM_UNIFORM_RANGE_BASE'], '--',
+                               'Sources', 'Package.swift', 'Package.resolved', 'Schema', 'ThirdParty').splitlines()
+          record = dict(sourceCommit=source, baseSource=os.environ['AXIOM_UNIFORM_RANGE_BASE'],
+                        sourceFingerprint=source_fingerprint(), phase=os.environ['AXIOM_UNIFORM_RANGE_PHASE'],
+                        productDifferencesFromBase=paths,
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(), nativeExecuted=False)
+          pathlib.Path('artifacts/uniform-range/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          if os.environ['AXIOM_UNIFORM_RANGE_PHASE'] == 'before' and paths:
+              raise SystemExit('The before run must retain the actual baseline product source')
+          PY
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify actual dependencies and independent fixed reference
+        id: dependencies
+        run: |
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/uniform-range/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/uniform-range/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/test_uniform_range_reference.py script/collect_uniform_range_evidence.py
+          python3 script/test_uniform_range_reference.py --check-reference 2>&1 | tee artifacts/uniform-range/independent-reference.log
+      - name: Preserve verified native dependencies
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Build both actual helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/uniform-range/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/uniform-range/mcp-build.log
+      - name: Run all frozen uniform, moment, density and Student-tail methods
+        id: tests
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'UniformDistributionRangeTests|DistributionMomentScalingTests|DistributionSummaryCancellationTests|DistributionDensityScalingTests|StudentIntervalProbabilityTests|DistributionTailTests' --xunit-output artifacts/uniform-range/Tests.xml 2>&1 | tee artifacts/uniform-range/tests.log
+      - name: Exercise every frozen uniform operation through actual CLI and MCP
+        id: reference
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_uniform_range_reference.py 2>&1 | tee artifacts/uniform-range/reference.log
+      - name: Retain the already repaired 78 Student interval requests on each interface
+        id: student
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_student_interval_reference.py --output artifacts/uniform-range/StudentResults.json 2>&1 | tee artifacts/uniform-range/student.log
+      - name: Preserve original outcomes and complete source-bound evidence
+        if: ${{ !cancelled() }}
+        env:
+          UNIFORM_RANGE_IDENTITY: ${{ steps.identity.outcome }}
+          UNIFORM_RANGE_DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          UNIFORM_RANGE_HELPERS: ${{ steps.helpers.outcome }}
+          UNIFORM_RANGE_TESTS: ${{ steps.tests.outcome }}
+          UNIFORM_RANGE_REFERENCE: ${{ steps.reference.outcome }}
+          UNIFORM_RANGE_STUDENT: ${{ steps.student.outcome }}
+        run: python3 -u script/collect_uniform_range_evidence.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: UniformRange-${{ github.sha }}
+          path: |
+            artifacts/uniform-range
+            .native-math/BuildReceipt.json
+          retention-days: 14
+          if-no-files-found: error

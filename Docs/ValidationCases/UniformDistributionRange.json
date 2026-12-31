@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "reference": {
+    "scope": "Uniform distribution operations for exact stored binary64 endpoints. Fraction exact formulas and one final nearest-even projection; Decimal refinements only for standard deviation. Existing SimulationRandom open-grid seed stream is retained.",
+    "officialFunctionContract": "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions",
+    "ulpTolerance": 0,
+    "signedZero": "Final underflow signs are checked from real bit patterns; JSON -0 is decoded without losing its sign.",
+    "sampleChecks": "Structured samples have a fixed independently generated seed stream. Expression samples must have the correct cardinality, finite values in support and the same results on CLI and MCP for the same explicit seed; no assertion of identical streams between the two different seed-resolution APIs."
+  },
+  "cases": [
+    {
+      "id": "wide-center-cdf",
+      "op": "cdf",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "x": "0x0.0p+0"
+    },
+    {
+      "id": "wide-left-quarter-cdf",
+      "op": "cdf",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "x": "-0x1.1ccf385ebc8a0p+1022"
+    },
+    {
+      "id": "wide-right-half",
+      "op": "probability",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "lower": "0x0.0p+0",
+      "upper": "0x1.1ccf385ebc8a0p+1023"
+    },
+    {
+      "id": "wide-complete-support",
+      "op": "probability",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "lower": "-0x1.1ccf385ebc8a0p+1023",
+      "upper": "0x1.1ccf385ebc8a0p+1023"
+    },
+    {
+      "id": "wide-clipped-left-half",
+      "op": "probability",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "lower": "-0x1.fffffffffffffp+1023",
+      "upper": "0x0.0p+0"
+    },
+    {
+      "id": "wide-true-final-underflow",
+      "op": "probability",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "lower": "0x0.0p+0",
+      "upper": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "wide-positive-density",
+      "op": "pdf",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "x": "0x0.0p+0"
+    },
+    {
+      "id": "wide-outside-density",
+      "op": "pdf",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "x": "0x1.fffffffffffffp+1023"
+    },
+    {
+      "id": "wide-cdf-below-support",
+      "op": "cdf",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "x": "-0x1.fffffffffffffp+1023"
+    },
+    {
+      "id": "wide-cdf-above-support",
+      "op": "cdf",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "x": "0x1.fffffffffffffp+1023"
+    },
+    {
+      "id": "wide-quantile-zero",
+      "op": "quantile",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "p": "0x0.0p+0"
+    },
+    {
+      "id": "wide-quantile-quarter",
+      "op": "quantile",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "p": "0x1.0000000000000p-2"
+    },
+    {
+      "id": "wide-quantile-half",
+      "op": "quantile",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "p": "0x1.0000000000000p-1"
+    },
+    {
+      "id": "wide-quantile-three-quarter",
+      "op": "quantile",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "p": "0x1.8000000000000p-1"
+    },
+    {
+      "id": "wide-quantile-one",
+      "op": "quantile",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "p": "0x1.0000000000000p+0"
+    },
+    {
+      "id": "wide-quantile-before-one",
+      "op": "quantile",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "p": "0x1.fffffffffffffp-1"
+    },
+    {
+      "id": "wide-summary",
+      "op": "summary",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023"
+    },
+    {
+      "id": "wide-seeded-sample",
+      "op": "sample",
+      "minimum": "-0x1.1ccf385ebc8a0p+1023",
+      "maximum": "0x1.1ccf385ebc8a0p+1023",
+      "count": 16,
+      "seed": 42
+    },
+    {
+      "id": "rounded-width-density",
+      "op": "pdf",
+      "minimum": "-0x1.0000000000000p-53",
+      "maximum": "0x1.0000000000000p+0",
+      "x": "0x0.0p+0"
+    },
+    {
+      "id": "rounded-width-cdf",
+      "op": "cdf",
+      "minimum": "-0x1.0000000000000p-53",
+      "maximum": "0x1.0000000000000p+0",
+      "x": "0x0.0p+0"
+    },
+    {
+      "id": "rounded-width-right-probability",
+      "op": "probability",
+      "minimum": "-0x1.0000000000000p-53",
+      "maximum": "0x1.0000000000000p+0",
+      "lower": "0x0.0p+0",
+      "upper": "0x1.0000000000000p+0"
+    },
+    {
+      "id": "rounded-width-quantile",
+      "op": "quantile",
+      "minimum": "-0x1.0000000000000p-53",
+      "maximum": "0x1.0000000000000p+0",
+      "p": "0x1.999999999999ap-4"
+    },
+    {
+      "id": "subnormal-center-cdf",
+      "op": "cdf",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "x": "0x0.0p+0"
+    },
+    {
+      "id": "subnormal-right-half",
+      "op": "probability",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "lower": "0x0.0p+0",
+      "upper": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "subnormal-quantile-quarter",
+      "op": "quantile",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "p": "0x1.0000000000000p-2"
+    },
+    {
+      "id": "subnormal-quantile-half",
+      "op": "quantile",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "p": "0x1.0000000000000p-1"
+    },
+    {
+      "id": "subnormal-quantile-three-quarter",
+      "op": "quantile",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "p": "0x1.8000000000000p-1"
+    },
+    {
+      "id": "subnormal-density-final-overflow",
+      "op": "pdf",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "x": "0x0.0p+0",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "operation_error"
+      }
+    },
+    {
+      "id": "subnormal-outside-density",
+      "op": "pdf",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "x": "0x1.0000000000000p+0"
+    },
+    {
+      "id": "subnormal-summary",
+      "op": "summary",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "subnormal-seeded-sample",
+      "op": "sample",
+      "minimum": "-0x0.0000000000001p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "count": 16,
+      "seed": 42
+    },
+    {
+      "id": "subnormal-asymmetric-median",
+      "op": "quantile",
+      "minimum": "-0x0.0000000000002p-1022",
+      "maximum": "0x0.0000000000001p-1022",
+      "p": "0x1.0000000000000p-1"
+    },
+    {
+      "id": "subnormal-asymmetric-summary",
+      "op": "summary",
+      "minimum": "-0x0.0000000000002p-1022",
+      "maximum": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "near-maximum-quantile",
+      "op": "quantile",
+      "minimum": "0x1.ffffffffffffep+1023",
+      "maximum": "0x1.fffffffffffffp+1023",
+      "p": "0x1.8000000000000p-1"
+    },
+    {
+      "id": "near-maximum-summary",
+      "op": "summary",
+      "minimum": "0x1.ffffffffffffep+1023",
+      "maximum": "0x1.fffffffffffffp+1023"
+    },
+    {
+      "id": "ordinary-center-cdf",
+      "op": "cdf",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "x": "0x1.0000000000000p+0"
+    },
+    {
+      "id": "ordinary-density",
+      "op": "pdf",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "x": "0x0.0p+0"
+    },
+    {
+      "id": "ordinary-clipped-probability",
+      "op": "probability",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "lower": "-0x1.4000000000000p+3",
+      "upper": "0x1.0000000000000p+1"
+    },
+    {
+      "id": "ordinary-quantile",
+      "op": "quantile",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "p": "0x1.0000000000000p-3"
+    },
+    {
+      "id": "ordinary-summary",
+      "op": "summary",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2"
+    },
+    {
+      "id": "ordinary-seeded-sample",
+      "op": "sample",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "count": 16,
+      "seed": 42
+    },
+    {
+      "id": "ordinary-empty-sample",
+      "op": "sample",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "count": 0,
+      "seed": 42
+    },
+    {
+      "id": "ordinary-equal-interval",
+      "op": "probability",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "lower": "0x1.0000000000000p+0",
+      "upper": "0x1.0000000000000p+0"
+    },
+    {
+      "id": "equal-distribution-endpoints",
+      "op": "cdf",
+      "minimum": "0x1.0000000000000p+0",
+      "maximum": "0x1.0000000000000p+0",
+      "x": "0x1.0000000000000p+0",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "domain_error"
+      }
+    },
+    {
+      "id": "reversed-distribution-endpoints",
+      "op": "pdf",
+      "minimum": "0x1.0000000000000p+1",
+      "maximum": "0x1.0000000000000p+0",
+      "x": "0x1.0000000000000p+0",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "domain_error"
+      }
+    },
+    {
+      "id": "negative-probability",
+      "op": "quantile",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "p": "-0x1.0000000000000p-2",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "operation_error"
+      }
+    },
+    {
+      "id": "above-one-probability",
+      "op": "quantile",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "p": "0x1.4000000000000p+0",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "operation_error"
+      }
+    },
+    {
+      "id": "reversed-interval",
+      "op": "probability",
+      "minimum": "-0x1.8000000000000p+1",
+      "maximum": "0x1.4000000000000p+2",
+      "lower": "0x1.0000000000000p+1",
+      "upper": "0x1.0000000000000p+0",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "domain_error"
+      }
+    }
+  ]
+}
