@@ -10,6 +10,9 @@ import xml.etree.ElementTree as ET
 from version import ROOT
 
 XCTESTS = {
+    'AxiomAutomationTests.StatisticalFenceRenderingTests': [
+        'testNativeCoreGraphicsSeparatesTheOutlierFromTheWhisker',
+    ],
     'AxiomAppTests.NativeToneTests': [
         'testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds',
         'testActualRendererUpdatesControlsAndProducesZeroAfterMute',
@@ -21,6 +24,8 @@ XCTESTS = {
 }
 SWIFT_TESTS = {
     'AxiomAppTests': [
+        'nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()',
+        'plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()',
         'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
         'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',
         'documentCardRendersOpaqueAtBothScalesWithReducedTransparency()',

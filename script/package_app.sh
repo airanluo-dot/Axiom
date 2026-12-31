@@ -44,8 +44,7 @@ for RESOURCE in "$BUILD_PATH"/*.bundle; do
   NAME="$(basename "$RESOURCE")"
   if [[ ! -d "$CONTENTS/Resources/$NAME" ]]; then cp -R "$RESOURCE" "$CONTENTS/Resources/"; fi
 done
-cp -R Schema "$CONTENTS/Resources/Schema"
-cp -R Docs "$CONTENTS/Resources/Docs"
+python3 script/installed_docs.py install "$CONTENTS/Resources"
 python3 script/bundle_native_math.py "$STAGE_DIR/Axiom.app"
 FORMULA_CACHE="$ROOT_DIR/artifacts/formula-model-probe/model"
 FORMULA_COMPILED="$ROOT_DIR/artifacts/formula-model/compiled"

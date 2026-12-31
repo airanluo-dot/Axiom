@@ -151,25 +151,42 @@ workflow 另纠正旧函数上下文脚本的参数和默认产物收集位置�
 尚不能覆盖它们。后续将保留原 18 条夹具/期望不变，增加专属固定编辑控制，先验证这些
 尾部规范化条件，不通过修改共享 Parser 或用户合法名称来处理。此处尚无追加控制的运行结果。
 
-### 追加规范化尾部基线（未修改产品）
+## 在合并源码中复现并补查相邻运算符
 
-新增方法对 `a_1`、`a′`、`a″`、`a‴` 四个原输入，沿原生编辑器同一
-`withInsertionEdges` / `insertTemplate` 路径在末尾插入根式并键入 radicand 9。
-每个变量绑定为 2，且合法拼接名函数返回 100；固定数学期望为对应变量乘平方根、值 6。
-同时重新载入实际生成的源串，检查共享 AST 和可编辑根式仍保留，不仅比较一个显示标签。
-原 18 条 JSON 夹具与双接口检查器完全未改。来源门禁把 baseline 对照设为已通过的
-`002d3c5392206914861e598356a61861b50f2d42`，要求产品 Sources tree 完全相同。
-追加结果写入 `NormalizedIdentifierCases.json`；此提交时尚未执行，不能预先称为失败或通过。
+Linux 先在未修改的编辑器上独立生成了 18 条输入。原始 12 条失败和每条实际
+语法树、值、源文均与 9330dc6 的 CI 记录相同。以 `a=2` 为例，邻接根式曾误调用
+`asqrt(9)` 并返回 100。现在写入的 `a*sqrt(9)` 返回精确值 6，手动写出的调用仍为 100。
 
-### 追加基线真实失败
+集成时把 `002d3c5` 的工作流修正和 `55f4551` 的行序列化放在一起。两种实现都能通过
+原 18 个编辑用例。另用同一组新增检查对比发现，仅对命名结构加乘号时，已定义的
+`f` 会捕获随后插入的分数或幂，紧贴根式的文字运算符也会被错误拼接。因此集成版本
+顺序遍历行内节点，保留原子字段、空插入槽、分隔符及 `and`、`or`、`not`、
+`for`、`with` 边界。它不递归调用源文序列化来寻找首个非空节点。
 
-[797b228f / run 52944841052](https://github.com/airanluo-dot/Axiom/actions/runs/52944841052)
-已实际结束失败，Sources tree 与先前修复 002d3c5 相同。
-19 个 XCTest 中既有 18 个通过；追加方法四个样本全部失败，实际值都为 100。
-例如实际源串 `{a}_{1}sqrt(9)` 规范为调用 `a_1sqrt(9)`；三个 Unicode prime 也融合到合法
-拼接函数名。重新载入时均未保留独立 root。原 18 个双接口检查仍各 18/18，旧函数上下文
-仍各 10/10，说明本轮失败来自新增边界。
+`python3 script/test_formula_insertion_boundary_reference.py --exercise-editor` 每次在新目录
+生成真实编辑结果，核对实际提交、源指纹和测试发现，再把源串送入两个接口。macOS 上
+由仓库的原生测试宿主执行。21 项本地编辑回归、18 条编辑求值、10 项上下文及四个
+既有识别结果的解析均已复测。后者没有重新运行模型。详见
+[本地结果](Evidence/Cloud-FormulaEdits66.json)。
 
-原始四条结果、xunit、来源和失败 Swift step 原文保存在
-`Docs/Evidence/FormulaInsertion-NormalizedBefore/`；日志文件明确只包含该失败步骤，
-没有冒称完整 job log。后续仍沿用这四条原输入、期望及 AST/值/重新载入断言。
+## 规范化尾部的独立失败与最新并行实现整合
+
+追加四输入的真实基线 `797b228f0f90b444dc72c00aec760e86621d8693` /
+[52944841052](https://github.com/airanluo-dot/Axiom/actions/runs/52944841052) 已结束失败。
+产品 Sources tree 与 002d3c5 相同，19 个 XCTest 中原 18 个通过，新方法 1 个失败；
+`a_1`、`a′`、`a″`、`a‴` 后插入 root(9) 均实际调用拼接名称、返回 100，应为 6。
+四个 AST/值/重新载入断言原件及失败 Swift step 已保存
+`Docs/Evidence/FormulaInsertion-NormalizedBefore/`（提交 53041b1）。原 18 个接口样本及旧
+10 个上下文样本在该运行仍分别全部通过。
+
+最终修改前发现 cloud `c49e3e10305a6f07063ef75579e7ea7fa8917815` 已包含
+55f4551 的 `appendRow` 实现与三个 `FormulaOperandBoundaryTests`，以及实际指纹校验和
+`--exercise-editor` 入口。本分支保留完整 cloud 源码、这些新增保护及原 18 条夹具，
+不覆盖成较窄的旧实现。本次仅合入四条尾部控制，并增加独立 subscript 不变和
+括号/分数/已注册调用后的根式控制；产品仍与 c49e3e1 的 Sources tree 完全一致。
+
+补充控制移到独立 `FormulaNormalizedBoundaryTests`，保留原
+`FormulaInsertionBoundaryTests` 的唯一方法，因而不弱化或破坏现有 `--exercise-editor`
+严格 xunit 发现检查。所有原四条失败断言与输入不变。专项 workflow 纳入原新增 operand
+类及 normalized 类，校验两项新增方法实际执行，同时保留原 helper/旧上下文诊断。
+合并源码的这次运行尚未执行完；不能把旧 002 的通过结果称作本次 cloud 源码结果。

@@ -1,0 +1,133 @@
+name: Statistical plot fence focused checks
+on:
+  push:
+    branches: [codex/statistical-plots-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - 'Docs/ValidationCases/StatisticalPlotFences.json'
+      - '.github/workflows/statistical-plot-fences.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-statistical-plot-fences-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  statistical-plot-fences:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install locked build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check actual native arithmetic, formula sources and version
+        id: dependencies
+        run: |
+          mkdir -p artifacts/statistical-plot-fences
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/statistical-plot-fences/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/statistical-plot-fences/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/test_statistical_plot_fences_reference.py
+      - name: Preserve verified dependencies even if a mathematical assertion fails
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Identify the actual checkout
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, platform, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual source differs from the triggering commit')
+          record = dict(sourceCommit=source, sourceFingerprint=source_fingerprint(),
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(),
+                        nativeUIExecuted=False, nativePixelsInspected=False)
+          pathlib.Path('artifacts/statistical-plot-fences/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - name: Build actual CLI and MCP helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/statistical-plot-fences/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/statistical-plot-fences/mcp-build.log
+      - name: Keep the original statistical and rendering regressions
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'StatisticalPlotTests|TableChartTests|StatisticalChartRenderingTests|BoxPlotFencePrecisionTests|StatisticalFenceRenderingTests' --xunit-output artifacts/statistical-plot-fences/tests.xml 2>&1 | tee artifacts/statistical-plot-fences/swift-tests.log
+      - name: Parse native test syntax without claiming SDK compilation
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomAutomationTests/StatisticalFenceRenderingTests.swift 2>&1 | tee artifacts/statistical-plot-fences/native-test-syntax-only.log
+      - name: Compare actual statistics, table charts and exported SVG with exact references
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_plot_fences_reference.py 2>&1 | tee artifacts/statistical-plot-fences/reference.log
+      - name: Preserve complete results independently of mathematical success
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib, xml.etree.ElementTree as ET
+          path = pathlib.Path('artifacts/statistical-plot-fences/ReferenceResults.json')
+          raw = path.read_bytes()
+          receipt = json.loads(raw)
+          print('AXIOM_FENCE_METADATA '+json.dumps({key: receipt[key] for key in (
+              'sourceCommit','datasetCount','caseCount','cliPassed','mcpPassed','failedCases','verificationIssues','passed')}))
+          encoded = base64.b64encode(raw).decode('ascii')
+          print('AXIOM_FENCE_RECEIPT_BEGIN')
+          for offset in range(0, len(encoded), 120):
+              print(encoded[offset:offset+120])
+          print('AXIOM_FENCE_RECEIPT_END')
+          tree = ET.parse('artifacts/statistical-plot-fences/tests.xml').getroot()
+          cases = tree.findall('.//testcase')
+          groups = {}
+          for case in cases:
+              name = case.get('classname')
+              groups[name] = groups.get(name, 0) + 1
+          failures = [case.attrib for case in cases if any(case.find(tag) is not None for tag in ('failure','error','skipped'))]
+          print('AXIOM_FENCE_XCTEST '+json.dumps(dict(count=len(cases), groups=groups, failedOrSkipped=failures)))
+          expected = {'AxiomNumericsTests.StatisticalPlotTests': 8,
+                      'AxiomAutomationTests.TableChartTests': 3,
+                      'AxiomAutomationTests.StatisticalChartRenderingTests': 5,
+                      'AxiomNumericsTests.BoxPlotFencePrecisionTests': 6,
+                      'AxiomAutomationTests.StatisticalFenceRenderingTests': 2}
+          if any(groups.get(name, 0) < count for name, count in expected.items()) or failures:
+              raise SystemExit('Required statistical XCTest coverage failed, was skipped or did not execute')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: StatisticalPlotFences-${{ github.sha }}
+          path: |
+            artifacts/statistical-plot-fences/
+            .native-math/BuildReceipt.json
+          if-no-files-found: error
+          retention-days: 14

@@ -20,6 +20,7 @@ from version import ROOT, version
 
 SUITES = (
     'test_interfaces.py',
+    'test_installed_examples_reference.py',
     'test_precision_reference.py',
     'test_rational_projection_reference.py',
     'test_scientific_functions_reference.py',
@@ -32,6 +33,7 @@ SUITES = (
     'test_normal_interval_reference.py',
     'test_inference_reference.py',
     'test_descriptive_reference.py',
+    'test_statistical_plot_fences_reference.py',
     'test_formula_context_reference.py',
     'test_recognized_latex_reference.py',
     'test_handwriting_diagnostics.py',
@@ -72,6 +74,8 @@ SUITES = (
     'test_format_roundtrip_reference.py',
     'test_tone_reference.py',
     'test_natural_precision_reference.py',
+    'test_conic_transform_reference.py',
+    'test_formula_insertion_boundary_reference.py',
     'test_student_workflow.py',
 )
 
@@ -93,6 +97,8 @@ def main():
     for name in SUITES:
         log = directory / (Path(name).stem + '.log')
         command = [sys.executable, str(ROOT / 'script' / name)]
+        if name == 'test_formula_insertion_boundary_reference.py':
+            command += ['--exercise-editor']
         if name == 'test_handwriting_diagnostics.py':
             command += ['--binary-dir', str(ROOT / '.build/debug')]
         if name == 'test_student_workflow.py':

@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/student-ui-validation.yml'
       - 'Tests/AxiomStudentUITests/**'
-      - 'Tests/AxiomAppTests/NativeAppearanceTests.swift'
+      - 'Tests/AxiomAppTests/**'
       - 'Sources/AxiomApp/**'
       - 'script/test_native_student_ui.py'
       - 'script/student_attachments.py'
@@ -67,8 +67,9 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           set -euo pipefail
-          mkdir -p artifacts/native-source
-          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
+          mkdir -p artifacts/native-source artifacts/rendering
+          export AXIOM_RENDER_FIXTURE_OUTPUT="$PWD/artifacts/rendering"
+          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency|plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument|nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
           python3 - <<'PY'
           from xml.etree import ElementTree as ET
           root = ET.parse('artifacts/native-source/tests-swift-testing.xml')
@@ -77,9 +78,16 @@ jobs:
               'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
               'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',
               'documentCardRendersOpaqueAtBothScalesWithReducedTransparency()',
+              'plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()',
+              'nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation()',
           }
           if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
-              raise ValueError('Expected all three native source and display tests to complete without skips')
+              raise ValueError('Expected all five native source, accessibility and display tests without skips')
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'script')
+          from check_native_methods import check_svg
+          check_svg(Path('artifacts/rendering'))
           PY
       - name: Measure signal rendering in the native audio engine without opening a speaker
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
@@ -121,6 +129,7 @@ jobs:
             artifacts/native-student-ui/Attachments/*.txt
             artifacts/student-application-build.log
             artifacts/native-source/
+            artifacts/rendering/
             artifacts/native-tone/
             artifacts/native-format-roundtrip/NativeResults.json
             artifacts/native-test-host/

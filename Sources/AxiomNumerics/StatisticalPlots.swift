@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 
 public enum StatisticalBinAlignment: String, Codable, Sendable, CaseIterable { case center, left }
 public enum HistogramScale: String, Codable, Sendable, CaseIterable { case count, relative, density }
@@ -180,21 +181,47 @@ public enum StatisticalPlots {
             q1 = median(sorted, from: 0, through: n / 2)
             q3 = median(sorted, from: (n + 1) / 2, through: n)
         }
-        let iqr = q3 - q1, lowerFence = q1 - 1.5 * iqr, upperFence = q3 + 1.5 * iqr
-        let scale = max(abs(sorted[0]), abs(sorted[n - 1]))
-        func isOutlier(_ value: Double) -> Bool {
-            if lowerFence.isFinite, upperFence.isFinite { return value < lowerFence || value > upperFence }
-            // Range/fence overflow must not make an otherwise finite box plot
-            // fail because a separate, unused variance or sum overflows.
-            let lower = q1 / scale, upper = q3 / scale, spread = upper - lower
-            let normalized = value / scale
-            return normalized < lower - 1.5 * spread || normalized > upper + 1.5 * spread
+        // Classification uses the exact values of the binary64 observations,
+        // including the unrounded medians of even halves. Display quartiles
+        // retain their existing floating-point projection and signed zero.
+        // Rounding either quartiles or fences first can absorb a real outlier.
+        let q1Source: Rational, q3Source: Rational
+        if n == 1 {
+            q1Source = try Rational(exactBinary64: sorted[0]); q3Source = q1Source
+        } else {
+            q1Source = try exactMedian(sorted, from: 0, through: n / 2)
+            q3Source = try exactMedian(sorted, from: (n + 1) / 2, through: n)
         }
-        let identified = sorted.filter(isOutlier)
-        let inliers = excludeOutliers ? sorted.filter { !isOutlier($0) } : sorted
-        guard let lower = inliers.first, let upper = inliers.last else { throw NumericsError.notConverged("Box-plot whiskers could not be determined.") }
+        let distance = try ((q3Source - q1Source) * 3).divided(by: 2)
+        let lowerFence = q1Source - distance, upperFence = q3Source + distance
+        // The two strict comparisons form contiguous tails in sorted order.
+        // Search the original binary64 samples, never a rounded fence. This
+        // also avoids materializing either tail for the inclusive display.
+        func firstIndex(where predicate: (Rational) -> Bool) throws -> Int {
+            var low = 0, high = n
+            while low < high {
+                try Task.checkCancellation()
+                let middle = low + (high - low) / 2
+                if predicate(try Rational(exactBinary64: sorted[middle])) { high = middle }
+                else { low = middle + 1 }
+            }
+            return low
+        }
+        let first = try firstIndex { $0 >= lowerFence }
+        let end = try firstIndex { $0 > upperFence }
+        guard first < end else { throw NumericsError.notConverged("Box-plot whiskers could not be determined.") }
+        let lower = sorted[excludeOutliers ? first : 0]
+        let upper = sorted[excludeOutliers ? end - 1 : n - 1]
+        let identifiedCount = first + (n - end)
+        var outliers: [Double] = []
+        if excludeOutliers, identifiedCount > 0 {
+            outliers.reserveCapacity(identifiedCount)
+            outliers.append(contentsOf: sorted[..<first])
+            outliers.append(contentsOf: sorted[end...])
+        }
+        try Task.checkCancellation()
         return BoxPlot(minimum: sorted[0], maximum: sorted[n - 1], firstQuartile: q1, median: medianValue, thirdQuartile: q3,
-                       lowerWhisker: lower, upperWhisker: upper, outliers: excludeOutliers ? identified : [], identifiedOutlierCount: identified.count,
+                       lowerWhisker: lower, upperWhisker: upper, outliers: outliers, identifiedOutlierCount: identifiedCount,
                        excludeOutliers: excludeOutliers, verticalOffset: verticalOffset, boxHeight: boxHeight, sampleCount: n,
                        quartileMethod: "Moore–McCabe; medians of halves, excluding an odd-length sample's median")
     }
@@ -210,6 +237,13 @@ public enum StatisticalPlots {
     private static func midpoint(_ a: Double, _ b: Double) -> Double {
         let sum = a + b
         return sum.isFinite ? sum / 2 : a / 2 + b / 2
+    }
+
+    private static func exactMedian(_ sorted: [Double], from start: Int, through end: Int) throws -> Rational {
+        let count = end - start, middle = start + count / 2
+        let upper = try Rational(exactBinary64: sorted[middle])
+        if count % 2 == 1 { return upper }
+        return try (Rational(exactBinary64: sorted[middle - 1]) + upper).divided(by: 2)
     }
 
     private static func median(_ sorted: [Double], from start: Int, through end: Int) -> Double {

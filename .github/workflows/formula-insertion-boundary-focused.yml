@@ -61,7 +61,7 @@ jobs:
           source = git_metadata("rev-parse", "HEAD")
           if not source or source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
-          base = "002d3c5392206914861e598356a61861b50f2d42"
+          base = "c49e3e10305a6f07063ef75579e7ea7fa8917815"
           phase = "baseline"
           actual_tree = git_metadata("rev-parse", "HEAD:Sources")
           base_tree = git_metadata("rev-parse", base + ":Sources")
@@ -76,6 +76,8 @@ jobs:
               "nativeUIExecuted": False, "releaseAcceptance": "pending"}
           pathlib.Path("artifacts/formula-insertion-boundary/SourceIdentity.json").write_text(
               json.dumps(receipt, indent=2, ensure_ascii=False)+"\n")
+          with open(os.environ["GITHUB_ENV"], "a") as environment:
+              environment.write("AXIOM_FORMULA_BOUNDARY_FINGERPRINT="+receipt["sourceFingerprint"]+"\n")
           print(json.dumps(receipt, sort_keys=True))
           PY
       - name: Generate and assert actual structural edits
@@ -85,7 +87,7 @@ jobs:
           AXIOM_FORMULA_BOUNDARY_OUTPUT: ${{ github.workspace }}/artifacts/formula-insertion-boundary/GeneratedCases.json
         run: |
           set -o pipefail
-          swift test --parallel --filter 'FormulaInsertionBoundaryTests|FormulaStructuralEditingTests|FormulaFunctionContextTests|MatrixShortcutEditingTests' --xunit-output artifacts/formula-insertion-boundary/tests.xml 2>&1 | tee artifacts/formula-insertion-boundary/swift-tests.log
+          swift test --parallel --filter 'FormulaInsertionBoundaryTests|FormulaStructuralEditingTests|FormulaFunctionContextTests|MatrixShortcutEditingTests|FormulaOperandBoundaryTests|FormulaNormalizedBoundaryTests' --xunit-output artifacts/formula-insertion-boundary/tests.xml 2>&1 | tee artifacts/formula-insertion-boundary/swift-tests.log
       - name: Build actual helpers independently of assertions
         id: helpers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
@@ -119,6 +121,9 @@ jobs:
                           and x.get("name") == "testActualStructuralEditsPreserveTheIndependentExpressionAndBindings"]
               summary.update(xctestCount=len(cases), failedTests=failed, boundaryMethodCount=len(selected),
                   boundaryMethodSkipped=any(x.find("skipped") is not None for x in selected))
+              normalized = [x for x in cases if x.get("classname","").endswith(".FormulaNormalizedBoundaryTests")]
+              summary["normalizedMethods"] = [x.get("name") for x in normalized]
+              summary["normalizedMethodSkipped"] = any(x.find("skipped") is not None for x in normalized)
               print("BEGIN_FORMULA_BOUNDARY_XUNIT")
               print(xml.read_text())
               print("END_FORMULA_BOUNDARY_XUNIT")
@@ -138,6 +143,10 @@ jobs:
           print(json.dumps(summary, sort_keys=True))
           if summary.get("boundaryMethodCount") != 1 or summary.get("boundaryMethodSkipped"):
               raise SystemExit("The actual structural-edit test was absent or skipped")
+          expected_normalized = {"testSubscriptAndUnicodePrimeSuffixesKeepTheNewRootSeparate",
+                                 "testStandaloneSubscriptsAndFollowingGroupedOperandsRetainTheirMeaning"}
+          if set(summary.get("normalizedMethods", [])) != expected_normalized or len(summary.get("normalizedMethods", [])) != 2 or summary.get("normalizedMethodSkipped"):
+              raise SystemExit("The actual normalized-boundary tests were absent or skipped")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

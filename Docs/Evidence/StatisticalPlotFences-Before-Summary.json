@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "07dadd59116305d74d848f48eb3fa9e517279e57",
+  "productBase": "8a414ba48964fc77aeb4e322e8bfae75d593cf0a",
+  "productSourcesChanged": false,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52938577812",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52938577812/job/163898791788",
+  "artifact": {
+    "id": 18319700950,
+    "name": "StatisticalPlotFences-07dadd59116305d74d848f48eb3fa9e517279e57",
+    "size_in_bytes": 84940,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18319700950",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18319700950/zip",
+    "expired": false,
+    "created_at": "2026-12-31T09:29:45Z",
+    "expires_at": "2027-01-14T09:29:44Z",
+    "updated_at": "2026-12-31T09:29:45Z",
+    "digest": "sha256:edaf2e75794ab6b6a702be6cd68d72367dbaac7d126a9fcdec9f373c3751063b",
+    "workflow_run": {
+      "id": 52938577812,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/statistical-plots-20261231",
+      "head_sha": "07dadd59116305d74d848f48eb3fa9e517279e57"
+    }
+  },
+  "sourceFingerprint": "a3d7d9508048fa5171a75ac08d4b055f5666a85abeb75b3653f434e6ad375b23",
+  "binarySHA256": {
+    "axiom": "bbf28f86b3e1d2f53164e1fb5624ebb59c008fa528357beb7392be3c9ac5044f",
+    "axiom-mcp": "a80d40a8e5f570f0cc44bfcd8ee4d548f1171a1abcebe58916f0d93e39b03825"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "33cb96cd353a100ab870cea335e33f34e1e0cd910731a5473dda8f2801d5ce5d"
+  },
+  "fixtureSHA256": "a0fce81871b8a7faf5faf41d332d9197ef7cfabb0c39aff96b1544e71437ffaf",
+  "scriptSHA256": "009bef7faa34ef8b02483a96bf4a8cfcdf0534a55c25af457f13c055e52d5ca9",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "xctest": {
+    "count": 24,
+    "groups": {
+      "AxiomAutomationTests.StatisticalChartRenderingTests": 5,
+      "AxiomAutomationTests.TableChartTests": 3,
+      "AxiomAutomationTests.StatisticalFenceRenderingTests": 2,
+      "AxiomNumericsTests.BoxPlotFencePrecisionTests": 6,
+      "AxiomNumericsTests.StatisticalPlotTests": 8
+    },
+    "failedOrSkipped": [
+      {
+        "classname": "AxiomAutomationTests.StatisticalFenceRenderingTests",
+        "name": "testSVGWhiskerEndsAtTheActualInlier",
+        "time": "0.034927991"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalFenceRenderingTests",
+        "name": "testSVGKeepsTheActualOutsideObservationAsOneDetachedMark",
+        "time": "0.036871154"
+      },
+      {
+        "classname": "AxiomNumericsTests.BoxPlotFencePrecisionTests",
+        "name": "testClassificationUsesUnroundedQuartilesOfEvenHalves",
+        "time": "0.028096322"
+      },
+      {
+        "classname": "AxiomNumericsTests.BoxPlotFencePrecisionTests",
+        "name": "testOrdinaryFencesDoNotRoundOntoAnOutsideObservation",
+        "time": "0.035441805"
+      },
+      {
+        "classname": "AxiomNumericsTests.BoxPlotFencePrecisionTests",
+        "name": "testIncludingOutliersChangesDrawingButNotClassification",
+        "time": "0.035841924"
+      },
+      {
+        "classname": "AxiomNumericsTests.BoxPlotFencePrecisionTests",
+        "name": "testSubnormalFencesAndHalfQuartilesRemainExactUntilComparison",
+        "time": "0.030592838"
+      }
+    ]
+  },
+  "rawReceiptTotals": {
+    "caseCount": 39,
+    "cliPassed": 13,
+    "mcpPassed": 13,
+    "passed": false
+  },
+  "interpretedResults": {
+    "statistics": {
+      "attemptedPerProtocol": 13,
+      "cliPassed": 6,
+      "mcpPassed": 6,
+      "classification": "actual product checks"
+    },
+    "table.chart": {
+      "attemptedPerProtocol": 13,
+      "cliPassed": 0,
+      "mcpPassed": 0,
+      "classification": "checker API name error"
+    },
+    "svg": {
+      "attemptedPerProtocol": 13,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "classification": "actual product checks"
+    }
+  },
+  "verificationIssues": [],
+  "receiptTransport": {
+    "base64LineCount": 5736,
+    "interleavedStderr": [
+      "Required statistical XCTest coverage failed, was skipped or did not execute"
+    ]
+  },
+  "logCharacterCount": 1123553,
+  "limitations": [
+    "The original 13 table.chart requests used an incorrect checker API name. They did not enter the statistics.chart implementation and are not mathematical product failures.",
+    "26 valid product requests executed per protocol: statistics and actual SVG export; their mathematical and SVG failures are retained unchanged.",
+    "Linux source and actual helpers only. Native SDK compilation, pixel execution, Swift Charts UI and complete requirement acceptance were not performed."
+  ]
+}

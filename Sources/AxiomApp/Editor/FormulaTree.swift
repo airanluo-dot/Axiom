@@ -35,17 +35,9 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
         switch kind {
         case .atom: return text
         case .row:
-            return children.reduce(into: "") { result, child in
-                let part = child.source
-                // Named structure serialization must not fuse with a preceding
-                // identifier: a followed by sqrt(...) is not the call asqrt(...).
-                // Plain atom fragments still concatenate when editing a name.
-                if child.beginsWithNamedStructure, let last = result.last,
-                   last.isLetter || last.isNumber || last == "_" || last == "'" {
-                    result += "*"
-                }
-                result += part
-            }
+            var output = ""
+            appendRow(to: &output)
+            return output
         case .fraction: return "((\(child(0)))/(\(child(1))))"
         case .root: return call(functionName ?? "sqrt", [child(0)])
         case .indexedRoot: return call(functionName ?? "root", [child(0), child(1)])
@@ -56,15 +48,31 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
         }
     }
 
-    private var beginsWithNamedStructure: Bool {
-        switch kind {
-        case .root, .indexedRoot, .matrix: return true
-        case .row:
-            // Empty caret slots and nested insertion rows do not hide the
-            // actual first mathematical structure from the outer boundary.
-            return children.first(where: { !$0.source.isEmpty })?.beginsWithNamedStructure ?? false
-        default: return false
+    /// A structural operand carries a token boundary that juxtaposed text
+    /// alone cannot express. Revisit it on each serialization: an empty
+    /// insertion edge can become a variable long after the template was made.
+    /// Flatten only layout rows, retaining the parser's delimiters inside
+    /// fractions, calls, matrix cells and piecewise branches.
+    private func appendRow(to output: inout String) {
+        if kind == .row {
+            for child in children { child.appendRow(to: &output) }
+            return
         }
+        if kind != .atom {
+            func namePart(_ value: Character) -> Bool {
+                value.isLetter || value.isNumber || value == "_" || value == "'"
+            }
+            let end = output.reversed().drop(while: { $0.isWhitespace })
+            if let last = end.first, namePart(last) {
+                let word = String(end.prefix(while: namePart).reversed())
+                if ["and", "or", "not", "for", "with"].contains(word) {
+                    if output.last?.isWhitespace == false { output.append(" ") }
+                } else {
+                    output.append("*")
+                }
+            }
+        }
+        output += source
     }
 
     private func child(_ index: Int) -> String { children.indices.contains(index) ? children[index].source : "" }

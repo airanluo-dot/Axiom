@@ -35,6 +35,7 @@ struct Plot2DView: View {
     var commitInteraction: (WorkspaceDocument, String, UUID) -> Bool
     @State private var snapshot = PlotSnapshot2D()
     @State private var isRendering = false
+    @FocusState private var canvasFocused: Bool
     @State private var trace: Point2D?
     @State private var traceLabel = ""
     @State private var audioEnabled = false
@@ -118,6 +119,7 @@ struct Plot2DView: View {
                 }
                 .gesture(DragGesture(minimumDistance: 0)
                     .onChanged { value in
+                        if !canvasFocused { canvasFocused = true }
                         guard hypot(value.translation.width, value.translation.height) >= 3 else { return }
                         guard gestureScale == 1 else { return }
                         guard pointDragToken != nil || snapshot.revision == workspace.revision else { return }
@@ -135,6 +137,7 @@ struct Plot2DView: View {
                         if value.translation.width.isFinite, value.translation.height.isFinite { dragOffset = value.translation }
                     }
                     .onEnded { value in
+                        canvasFocused = true
                         let wasPan = gestureIsPan
                         gestureIsPan = false
                         if let member = draggedMember, let token = pointDragToken {
@@ -160,7 +163,8 @@ struct Plot2DView: View {
                     .onEnded { value in gestureScale = 1; zoom(1 / Double(value.magnification)) })
                 .onAppear { graphSize = geometry.size }
                 .onChange(of: geometry.size) { _, value in graphSize = value }
-                .focusable()
+                .focusable(interactions: .edit)
+                .focused($canvasFocused)
                 .onKeyPress(.leftArrow, phases: [.down, .repeat]) { press in
                     if press.modifiers.contains(.option) { nudge(x: -1, y: 0) } else { moveTrace(-1) }
                     return .handled
@@ -181,17 +185,14 @@ struct Plot2DView: View {
                     guard let member = traceSelection ?? lastTracedMember else { return .ignored }
                     click(member); return .handled
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityIdentifier("workspace.plot2d.canvas")
-                .accessibilityLabel("二维数学图像，\(snapshot.curves.count) 个图形分量")
-                .accessibilityValue(traceDescription)
-                .accessibilityHint("在追踪图形菜单中选择分量，使用左右方向键或调整操作追踪。自动选择会沿最近追踪的图形移动。声音追踪可将高度映射为音调。")
-                .accessibilityAdjustableAction { direction in moveTrace(direction == .increment ? 1 : -1) }
-                .accessibilityAction(named: Text("执行所选图形点击动作")) { if let member = traceSelection ?? lastTracedMember { click(member) } }
-                .accessibilityAction(named: Text("向左移动所选点")) { nudge(x: -1, y: 0) }
-                .accessibilityAction(named: Text("向右移动所选点")) { nudge(x: 1, y: 0) }
-                .accessibilityAction(named: Text("向上移动所选点")) { nudge(x: 0, y: 1) }
-                .accessibilityAction(named: Text("向下移动所选点")) { nudge(x: 0, y: -1) }
+                .accessibilityHidden(true)
+                .overlay {
+                    NativePlotTraceAccessibility(
+                        label: "二维数学图像，\(snapshot.curves.count) 个图形分量",
+                        value: traceDescription, step: moveTrace, actions: traceActions
+                    )
+                    .allowsHitTesting(false)
+                }
             }
             if !snapshot.errors.isEmpty || interactionError != nil {
                 Divider()
@@ -248,6 +249,25 @@ struct Plot2DView: View {
         .frame(minWidth: 88, maxWidth: 160)
         .accessibilityLabel("追踪图形")
         .accessibilityHint("选择文档中的一个图形或列表分量，以便键盘、坐标与声音追踪。")
+    }
+
+    private var traceActions: [(String, () -> Void)] {
+        guard snapshot.revision == workspace.revision, pointDragToken == nil,
+              let member = traceSelection ?? lastTracedMember,
+              let interaction = snapshot.curves.first(where: { $0.id == member })?.interaction else { return [] }
+        var result: [(String, () -> Void)] = []
+        if interaction.canClick {
+            result.append(("执行所选图形点击动作", { click(member) }))
+        }
+        if interaction.dragAxes.contains("x") {
+            result.append(("向左移动所选点", { nudge(x: -1, y: 0) }))
+            result.append(("向右移动所选点", { nudge(x: 1, y: 0) }))
+        }
+        if interaction.dragAxes.contains("y") {
+            result.append(("向上移动所选点", { nudge(x: 0, y: 1) }))
+            result.append(("向下移动所选点", { nudge(x: 0, y: -1) }))
+        }
+        return result
     }
 
     private var traceDescription: String {
@@ -565,21 +585,32 @@ struct Plot2DView: View {
             trace = nearest.point; traceLabel = nearest.label
             traceIndex = nearest.index; lastTracedMember = nearest.id
             playTrace()
+        } else if trace != nil {
+            // Keep the chosen curve for the next arrow key, but never report
+            // a stale coordinate when the pointer has moved into empty space.
+            trace = nil; traceLabel = ""; traceIndex = 0
+            tone.stop()
         }
     }
 
-    private func moveTrace(_ step: Int) {
-        guard snapshot.bounds == bounds, snapshot.revision == workspace.revision else { return }
+    @discardableResult
+    private func moveTrace(_ step: Int) -> Bool {
+        guard snapshot.bounds == bounds, snapshot.revision == workspace.revision else { return false }
         let preferred = traceSelection ?? lastTracedMember
         let chosen = preferred.flatMap { identity in snapshot.curves.first { $0.id == identity } } ?? snapshot.curves.first
-        guard let curve = chosen else { return }
+        guard let curve = chosen else { return false }
         let points = curve.curve.segments.joined().filter(contains)
-        guard !points.isEmpty else { return }
-        traceIndex = max(0, min(points.count - 1, traceIndex + step))
+        guard !points.isEmpty else { return false }
+        if trace == nil || lastTracedMember != curve.id {
+            traceIndex = step < 0 ? points.count - 1 : 0
+        } else {
+            traceIndex = max(0, min(points.count - 1, traceIndex + step))
+        }
         trace = points[traceIndex]
         traceLabel = curve.label
         lastTracedMember = curve.id
         playTrace()
+        return true
     }
 
     private func playTrace() {
