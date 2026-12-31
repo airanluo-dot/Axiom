@@ -219,3 +219,31 @@ Linux 先在未修改的编辑器上独立生成了 18 条输入。原始 12 条
 [本地原始与修复后收据](Evidence/Cloud-NormalizedEdits66.json) 单独列出测试配置、计算与重开结果。
 
 最新合并保留上述两次编译诊断与实测记录。测试最终直接携带类型明确的 MathValue.exact 期望值，避免重复转换。
+
+### 最新 cloud 产品的真实尾部失败
+
+更正测试类型后的 `66a19da5ff9e95d6d07b7c827d89e2aa614cfa53` /
+[run 52946889229/job163926589966](https://github.com/airanluo-dot/Axiom/actions/runs/52946889229/job/163926589966)
+实际完成 23 个 XCTest，22 个通过，仅原四条规范化尾部样本所在方法失败。
+四条仍都生成拼接函数调用、返回 100，应为 6；独立 subscript、已有括号/分数/用户调用
+及外部追加的词运算符/operand 保护都通过。实际 helpers 为 Build 66，原 18 接口检查
+各 18/18、旧 10 上下文检查各 10/10；`worktreeChanges=[]`。
+产品 Sources tree 与 c49e3e1 完全相同，指纹 `6c0d844229eaab4003b6fbcc8d97df6bd437b4b88857e0c70bec4e79617a5c33`。
+完整四条输出、失败步骤、xunit、来源与接口原件在
+`Docs/Evidence/FormulaInsertion-CloudBefore/`，没有把准备失败算作数学失败。
+
+准备最小修复时再次检查最新 cloud，`ab55eba10caff9192146db7fb9794b39568b4af3`
+已修复这些尾部，并把实际生成/重新载入源串共 8 次接口调用接入原 `--exercise-editor`。
+后续直接复用该实现、Int64 测试类型修正和更强的 xunit/接口检查，不重复实现或覆盖。
+专项 workflow 的 phase 需由 baseline 改为 correction，随后验证真实组合；此处尚未声称该组合通过。
+
+## 当前专项候选：复用 ab55eba，待独立 CI
+
+此候选的产品 Sources 和测试源完整采用 cloud `ab55eba10caff9192146db7fb9794b39568b4af3`，
+没有再写另一份边界算法。四条原固定输入与对应方法的全部 AST/值/重开断言经逐字核对未变；
+原 18 条 JSON 夹具也未改变。专项 workflow 仅把已过时的 baseline phase 改为 correction，
+并调用现有 `--exercise-editor` 强化入口，实际检查 3 个指定方法以及四条生成/重开源串
+共 8 次每接口请求。原 23 项专项 XCTest、18 条接口固定样本和旧 10 项上下文检查继续运行。
+
+保留之前两轮真实数学失败及测试准备失败，来源和结果均独立标明。此候选尚未有自己的 CI
+结果；不以其他窗口的本地收据替代它。无额外 Mac/PR/main/版本/发行操作，358 项最终验收仍 pending。
