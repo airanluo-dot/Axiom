@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "kind": "native-student-evidence-transport-controls",
+  "sourceCommit": "820f5017f4d733ffaac30b8b8242f7b7f1a4ab10",
+  "implementationCommit": "57d8b6c6dd3114217536f9f22db40eb7165644ae",
+  "run": 52922162200,
+  "job": 163844622473,
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622473",
+  "environment": {
+    "system": "Linux",
+    "runner": "ubuntu-24.04",
+    "reportedOSVersion": "24.04.5"
+  },
+  "result": {
+    "kind": "synthetic-xctest-attachment-transport",
+    "testsRun": 10,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "nativeUIExecuted": false,
+    "scope": "Synthetic transport and binding controls only; no application, UI, image rendering or product calculation executed."
+  },
+  "executedTestMethods": [
+    "test_base64_byte_count_and_hash_corruption_are_rejected_before_copy",
+    "test_binding_rechecks_document_receipt_and_original_attachment",
+    "test_direct_original_path_remains_supported",
+    "test_exact_bytes_and_original_path_remain_bound",
+    "test_existing_evidence_is_never_replaced",
+    "test_missing_receipt_or_passed_document_is_rejected",
+    "test_original_path_application_and_saved_hash_must_match",
+    "test_running_or_failed_receipt_never_manufactures_a_document",
+    "test_unexpected_paths_duplicates_and_symlink_destinations_are_rejected",
+    "test_wrong_test_duplicate_archive_and_exported_path_are_rejected"
+  ],
+  "additionalChecks": {
+    "originalRequirementCount": 358,
+    "scopeStatusGateChecks": 16,
+    "uiProjectConfiguration": "structural-only; passed"
+  },
+  "nativeUIExecuted": false,
+  "actualUIAcceptance": "pending separate native job",
+  "artifacts": [
+    {
+      "id": 18311388705,
+      "bytes": 2179,
+      "publishedDigest": "sha256:69c21aacf1877d6f2c9ff68fbf53aa1c295099caafd1e30bacc91ae498a653ff",
+      "archiveIndependentlyDownloaded": false
+    }
+  ],
+  "originalLog": "Docs/Evidence/NativeUI-TransportControls-820f5017.log",
+  "scope": "Actual Linux execution of synthetic transport/binding controls. No native UI, screenshot rendering, product mathematics, physical acceptance or release is claimed."
+}
