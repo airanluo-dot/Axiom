@@ -295,8 +295,13 @@ final class StudentWorkflowUITests: XCTestCase {
         try wait(canvas, predicate: "value == %@", argument: "交互点，x 等于 1，y 等于 2",
                  message: "Pointer tracing did not report the actual original point")
         try require(canvas.isEnabled, "The accessible point readout is disabled")
-        try require(element("workspace.analysis.point", app).waitForExistence(timeout: 15),
+        let pointReadout = element("workspace.analysis.point", app)
+        try require(pointReadout.waitForExistence(timeout: 15),
                     "The workspace inspector did not expose the point coordinates")
+        try wait(pointReadout, predicate: "label == %@", argument: "平面点，x 等于 1，y 等于 2",
+                 message: "The actual point inspector lost its complete accessible coordinate label")
+        try wait(pointReadout, predicate: "value == %@", argument: "(1, 2)",
+                 message: "The actual point inspector lost its selectable coordinate value")
         try capture("09-point-before-drag", app: app, output: output)
         start.click(forDuration: 0.25, thenDragTo: destination)
         try wait(editor, predicate: "value != %@", argument: "(1,2)",

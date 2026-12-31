@@ -78,4 +78,48 @@ final class NativePlotTraceView: NSView {
         setAccessibilityCustomActions(nil)
     }
 }
+
+
+/// A selectable point readout whose label and value belong to AppKit itself.
+/// Keep accessibility modifiers off the representable: SwiftUI must not bridge
+/// its custom label back through the selectable field's own label provider.
+struct NativePointCoordinateReadout: NSViewRepresentable {
+    let name: String
+    let x: String
+    let y: String
+
+    func makeNSView(context: Context) -> NSTextField {
+        let field = NSTextField(wrappingLabelWithString: "")
+        field.isEditable = false
+        field.isSelectable = true
+        field.maximumNumberOfLines = 0
+        field.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
+        field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        field.setAccessibilityIdentifier("workspace.analysis.point")
+        publish(to: field)
+        return field
+    }
+
+    func updateNSView(_ field: NSTextField, context: Context) {
+        publish(to: field)
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView field: NSTextField,
+                      context: Context) -> CGSize? {
+        guard let width = proposal.width, width.isFinite, width > 0,
+              let cell = field.cell else { return nil }
+        let measured = cell.cellSize(forBounds: NSRect(x: 0, y: 0, width: width,
+                                                       height: CGFloat.greatestFiniteMagnitude))
+        return CGSize(width: width, height: max(measured.height, field.intrinsicContentSize.height))
+    }
+
+    private func publish(to field: NSTextField) {
+        let text = name + (name.isEmpty ? "" : "  ") + "(\(x), \(y))"
+        if field.stringValue != text { field.stringValue = text }
+        // Values are the already formatted source strings. Do not parse,
+        // round, or truncate coordinates a second time in the readout.
+        field.setAccessibilityLabel("平面点\(name)，x 等于 \(x)，y 等于 \(y)")
+        field.setAccessibilityValue(text)
+    }
+}
 #endif

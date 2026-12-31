@@ -212,10 +212,7 @@ struct WorkspaceInspector: View {
                     let name = member.path.map { "[\($0)]" }.joined()
                     let x = AxiomFormatting.number(point.x, digits: workspace.settings.precision)
                     let y = AxiomFormatting.number(point.y, digits: workspace.settings.precision)
-                    Text(verbatim: name + (name.isEmpty ? "" : "  ") + "(\(x), \(y))")
-                        .monospacedDigit().textSelection(.enabled)
-                        .accessibilityLabel("平面点\(name)，x 等于 \(x)，y 等于 \(y)")
-                        .accessibilityIdentifier("workspace.analysis.point")
+                    NativePointCoordinateReadout(name: name, x: x, y: y)
                     let horizontal = member.dragAxes.contains("x")
                     let vertical = member.dragAxes.contains("y")
                     Text(horizontal && vertical ? "可沿两个坐标轴移动" :
