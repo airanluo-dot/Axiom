@@ -144,35 +144,23 @@ public enum Statistics {
     public static func covariance(_ x: [Double], _ y: [Double], sample: Bool = true) throws -> Double {
         try validatePair(x, y)
         if sample && x.count < 2 { throw NumericsError.invalidArgument("Sample covariance requires two observations.") }
-        let xm = try summary(x).mean, ym = try summary(y).mean
-        let total = zip(x, y).reduce(0.0) { $0 + ($1.0 - xm) * ($1.1 - ym) }
-        let result = total / Double(x.count - (sample ? 1 : 0))
-        guard result.isFinite else { throw NumericsError.nonFiniteResult }
-        return result
+        let result = try ListStatistics.covariance(ListStatistics.exactValues(x), ListStatistics.exactValues(y), sample: sample)
+        return try MathValue.exact(result).requireReal()
     }
     public static func correlation(_ x: [Double], _ y: [Double]) throws -> Double {
-        try validatePair(x, y)
-        guard x.count >= 2 else { throw NumericsError.invalidArgument("Correlation requires at least two paired observations.") }
-        func scaledOffsets(_ values: [Double]) -> [Double] {
-            let scale = values.map(abs).max() ?? 0, origin = values[0]
-            if scale == 0 { return Array(repeating: 0, count: values.count) }
-            return values.map { value in
-                let difference = value - origin
-                return difference.isFinite ? difference / scale : value / scale - origin / scale
-            }
-        }
-        let a = scaledOffsets(x), b = scaledOffsets(y)
-        let am = a.reduce(0, +) / Double(a.count), bm = b.reduce(0, +) / Double(b.count)
-        var aa = 0.0, bb = 0.0, ab = 0.0
-        for (u, v) in zip(a, b) { let du = u - am, dv = v - bm; aa += du * du; bb += dv * dv; ab += du * dv }
-        guard aa > 0, bb > 0 else { throw NumericsError.invalidArgument("Correlation requires two nonconstant samples.") }
-        let result = ab / sqrt(aa) / sqrt(bb)
-        guard result.isFinite else { throw NumericsError.nonFiniteResult }
-        return min(1, max(-1, result))
+        try pairedCorrelation(x, y, ranks: false)
     }
     public static func spearmanCorrelation(_ x: [Double], _ y: [Double]) throws -> Double {
+        try pairedCorrelation(x, y, ranks: true)
+    }
+    private static func pairedCorrelation(_ x: [Double], _ y: [Double], ranks: Bool) throws -> Double {
         try validatePair(x, y)
-        return try correlation(ranks(x), ranks(y))
+        guard x.count >= 2 else { throw NumericsError.invalidArgument("Correlation requires at least two paired observations.") }
+        do {
+            return try ListStatistics.correlation(ListStatistics.exactValues(x), ListStatistics.exactValues(y), ranks: ranks)
+        } catch MathError.domain {
+            throw NumericsError.invalidArgument("Correlation requires two nonconstant samples.")
+        }
     }
 
     public static func linearRegression(x: [Double], y: [Double]) throws -> RegressionResult {
@@ -306,17 +294,6 @@ public enum Statistics {
         return ConfidenceInterval(lower: lower, upper: upper, confidence: confidence, method: "Wilson score interval")
     }
 
-    private static func ranks(_ data: [Double]) -> [Double] {
-        let order = data.indices.sorted { data[$0] < data[$1] }
-        var result = Array(repeating: 0.0, count: data.count), i = 0
-        while i < order.count {
-            var end = i + 1
-            while end < order.count && data[order[end]] == data[order[i]] { end += 1 }
-            let rank = (Double(i) + Double(end - 1)) / 2 + 1
-            for j in i..<end { result[order[j]] = rank }; i = end
-        }
-        return result
-    }
     private static func validate(_ data: [Double]) throws {
         guard !data.isEmpty, data.allSatisfy(\.isFinite) else { throw NumericsError.invalidArgument("A nonempty list of finite observations is required.") }
     }

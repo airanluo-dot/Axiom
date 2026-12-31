@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Descriptive on `codex/cloud-computation-20261231`, build 63
+
+Parent `bc229ea4a09d011e1a506d56675ac003c3b09d99`. The source fingerprint is
+`2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6`. [Results and commands](Evidence/Cloud-Descriptive.json)
+and [raw outputs](Evidence/Cloud-Descriptive.zip) are from Linux before the push.
+
+Paired covariance and correlations preserve exact offsets, midranks and representable tiny results. Mixed sums retain small terms. A five-number summary no longer evaluates unrelated moments. Both helpers passed 110/110 checks, up from 71/110 on a9f455e. The focused Linux run passed 156 XCTest and seven Swift Testing cases. Inference and lazy list control regressions passed.
+
+[Statistical conventions](DescriptiveStatistics.md) explain input types and
+limits. The earlier [Build 63 native job](https://github.com/airanluo-dot/Axiom/actions/runs/52910621638/job/163806929825)
+has passed debug launch and is packaging. The later integrated source still
+needs Mac and physical verification. Next run the planar geometry and matrix
+quadrature reference scripts with both rebuilt helpers.
+
 ## Inference on `codex/cloud-computation-20261231`, build 63
 
 Parent `74b30be44f80ebaf56abe1bee5eb233680245427`. The source fingerprint is

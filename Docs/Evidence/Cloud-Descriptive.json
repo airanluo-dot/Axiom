@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:56:23.982042+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 63,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "bc229ea4a09d011e1a506d56675ac003c3b09d99",
+  "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Descriptive|Statistics|Statistical|ArithmeticPrecision|Inference|Regression|ListSemantics|WorkspaceFeatureSelection|CollectionShape|LazyList' --xunit-output artifacts/descriptive.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_descriptive_reference.py",
+    "python3 script/test_inference_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_collection_control_shapes.py"
+  ],
+  "summary": "Paired covariance and correlations preserve exact offsets, midranks and representable tiny results. Mixed sums retain small terms. A five-number summary no longer evaluates unrelated moments. Both helpers passed 110/110 checks, up from 71/110 on a9f455e. The focused Linux run passed 156 XCTest and seven Swift Testing cases. Inference and lazy list control regressions passed.",
+  "details": {
+    "negativeBaseline": [
+      "a9f455ea7458ba9b36ae9195deb11126240af932",
+      "38a65fed4ed851a54a39ebb3f96c206cda4547510500fe52d2e88e1ad590ce6d"
+    ],
+    "byRequirement": {
+      "LIST-001": [
+        "fractional-mean",
+        "even-mean",
+        "shifted-mean",
+        "statistics-five",
+        "reject-empty-mean"
+      ],
+      "LIST-002": [
+        "fractional-median",
+        "even-median",
+        "shifted-median",
+        "statistics-five",
+        "reject-empty-median"
+      ],
+      "LIST-003": [
+        "fractional-min",
+        "even-min",
+        "shifted-min"
+      ],
+      "LIST-004": [
+        "fractional-max",
+        "even-max",
+        "shifted-max"
+      ],
+      "LIST-009": [
+        "fractional-var",
+        "fractional-varp",
+        "even-var",
+        "even-varp",
+        "shifted-var",
+        "shifted-varp",
+        "statistics-five",
+        "reject-invalid-degrees"
+      ],
+      "LIST-012": [
+        "fractional-mad",
+        "even-mad",
+        "shifted-mad"
+      ],
+      "LIST-016": [
+        "fractional-count",
+        "even-count",
+        "shifted-count",
+        "statistics-single"
+      ],
+      "LIST-017": [
+        "fractional-total",
+        "even-total",
+        "shifted-total",
+        "real-after-cancellation",
+        "mixed-total"
+      ],
+      "LIST-005": [
+        "fractional-q0",
+        "fractional-q1",
+        "fractional-q2",
+        "fractional-q3",
+        "fractional-q4",
+        "even-q0",
+        "even-q1",
+        "even-q2",
+        "even-q3",
+        "even-q4",
+        "shifted-q0",
+        "shifted-q1",
+        "shifted-q2",
+        "shifted-q3",
+        "shifted-q4",
+        "reject-too-high"
+      ],
+      "LIST-015": [
+        "fractional-summary",
+        "even-summary",
+        "shifted-summary",
+        "huge-summary-no-unrelated-sum",
+        "statistics-single",
+        "statistics-five"
+      ],
+      "LIST-010": [
+        "signed-cov",
+        "ties-cov",
+        "translation-cov",
+        "reciprocal-units-cov",
+        "balanced-cov",
+        "below-range-cov",
+        "structured-balanced-cov",
+        "structured-overflow-mean-cov",
+        "structured-adjacent-cov",
+        "structured-opposite-cov",
+        "structured-quantized-ties-cov",
+        "reject-pair-short"
+      ],
+      "LIST-011": [
+        "signed-covp",
+        "ties-covp",
+        "translation-covp",
+        "reciprocal-units-covp",
+        "balanced-covp",
+        "below-range-covp",
+        "structured-balanced-covp",
+        "structured-overflow-mean-covp",
+        "structured-adjacent-covp",
+        "structured-opposite-covp",
+        "structured-quantized-ties-covp",
+        "cov-one",
+        "reject-pair-mismatch"
+      ],
+      "LIST-013": [
+        "signed-corr",
+        "ties-corr",
+        "translation-corr",
+        "reciprocal-units-corr",
+        "balanced-corr",
+        "below-range-corr",
+        "structured-balanced-corr",
+        "structured-adjacent-corr",
+        "structured-opposite-corr",
+        "structured-quantized-ties-corr",
+        "reject-constant"
+      ],
+      "LIST-014": [
+        "signed-spearman",
+        "ties-spearman",
+        "translation-spearman",
+        "reciprocal-units-spearman",
+        "balanced-spearman",
+        "below-range-spearman",
+        "structured-balanced-spearman",
+        "structured-adjacent-spearman",
+        "structured-opposite-spearman",
+        "structured-quantized-ties-spearman"
+      ],
+      "LIST-007": [
+        "statistics-five"
+      ],
+      "LIST-008": [
+        "statistics-five"
+      ],
+      "SCI-015": [
+        "percent-0",
+        "percent-1",
+        "percent-2",
+        "percent-3",
+        "percent-4",
+        "percent-list",
+        "previous-percent"
+      ],
+      "SCI-012": [
+        "percent-list"
+      ],
+      "LIST-019": [
+        "join-values"
+      ],
+      "LIST-022": [
+        "ordered-unique"
+      ],
+      "SCI-016": [
+        "previous-fractions",
+        "previous-percent"
+      ]
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "LIST-001": "Both interfaces passed 5 checks including fractional-mean. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-002": "Both interfaces passed 5 checks including fractional-median. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-003": "Both interfaces passed 3 checks including fractional-min. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-004": "Both interfaces passed 3 checks including fractional-max. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-009": "Both interfaces passed 8 checks including fractional-var. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-012": "Both interfaces passed 3 checks including fractional-mad. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-016": "Both interfaces passed 4 checks including fractional-count. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-017": "Both interfaces passed 5 checks including fractional-total. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-005": "Both interfaces passed 16 checks including fractional-q0. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-015": "Both interfaces passed 6 checks including fractional-summary. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-010": "Both interfaces passed 12 checks including signed-cov. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-011": "Both interfaces passed 13 checks including signed-covp. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-013": "Both interfaces passed 11 checks including signed-corr. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-014": "Both interfaces passed 10 checks including signed-spearman. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-007": "Both interfaces passed 1 checks including statistics-five. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-008": "Both interfaces passed 1 checks including statistics-five. See the case list and original inputs in the archived descriptive reference results.",
+    "SCI-015": "Both interfaces passed 7 checks including percent-0. See the case list and original inputs in the archived descriptive reference results.",
+    "SCI-012": "Both interfaces passed 1 checks including percent-list. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-019": "Both interfaces passed 1 checks including join-values. See the case list and original inputs in the archived descriptive reference results.",
+    "LIST-022": "Both interfaces passed 1 checks including ordered-unique. See the case list and original inputs in the archived descriptive reference results.",
+    "SCI-016": "Both interfaces passed 2 checks including previous-fractions. See the case list and original inputs in the archived descriptive reference results."
+  },
+  "files": [
+    {
+      "path": "artifacts/descriptive/ReferenceResults.json",
+      "bytes": 239746,
+      "sha256": "53ca64a77c3c197078fc463f6e9273ad0d6893fa18ba7ebc5783c0886a8aca21"
+    },
+    {
+      "path": "artifacts/inference/ReferenceResults.json",
+      "bytes": 649348,
+      "sha256": "8b1ad4212360395f2d777a6e6c12370524b39ab3ac23e0a5e468c0e1da11afac"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 141926,
+      "sha256": "765dc93741634a2e9449f0efde43408ecf4f2a997605afac4aec0bf14661125c"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 467435,
+      "sha256": "305b56c0bc32bd3a7d61f8fa054b112a2ff5b25fda89307f87884adaf2addb22"
+    },
+    {
+      "path": "artifacts/descriptive.xml",
+      "bytes": 25447,
+      "sha256": "82c8c4f8f8494335555ec58df978ad995d3eaa50980dcdd39f100d6da944cfa8"
+    },
+    {
+      "path": "artifacts/descriptive-swift-testing.xml",
+      "bytes": 1094,
+      "sha256": "4e4db5522eff209c994a968d3b99947822ec292c9fcaa057f6004f32cce9c26d"
+    },
+    {
+      "path": "logs/descriptive-first.log",
+      "bytes": 30886,
+      "sha256": "43b9cb802c372144f45ea8578e64733b477fcae306150a33d902c65ab0e10b70"
+    },
+    {
+      "path": "logs/descriptive-before.json",
+      "bytes": 230816,
+      "sha256": "6734dd866b0584a61e2f9c6876fc6c6892488f877f633f228298f1f9c4a947cb"
+    },
+    {
+      "path": "logs/descriptive-baseline.json",
+      "bytes": 230866,
+      "sha256": "2edbf16408104dfae5314d049b4a661e79df723757dfc063e68c42fbe95e5eff"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-Descriptive.zip",
+    "sha256": "9fa00b4488828f569be195e15032c2c07d7150604d6993e4fea41c5cbe583790",
+    "bytes": 162676
+  }
+}

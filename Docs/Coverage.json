@@ -404,6 +404,12 @@
           "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
           "record": "Docs/Evidence/Cloud-CollectionShapes.json",
           "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 1 checks including percent-list. See the case list and original inputs in the archived descriptive reference results."
         }
       ]
     },
@@ -460,9 +466,16 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 7 checks including percent-0. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "SCI-016",
@@ -470,9 +483,16 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 2 checks including previous-fractions. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "FN-001",
@@ -1218,9 +1238,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 5 checks including fractional-mean. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-002",
@@ -1228,9 +1255,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 5 checks including fractional-median. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-003",
@@ -1238,9 +1272,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 3 checks including fractional-min. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-004",
@@ -1248,9 +1289,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 3 checks including fractional-max. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-005",
@@ -1258,9 +1306,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 16 checks including fractional-q0. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-006",
@@ -1307,6 +1362,12 @@
           "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
           "record": "Docs/Verification-2026-12-31.md",
           "scope": "Shared exact centered moments compute sample standard deviation before narrowing variance. Tiny/large representable deviations and explicit summary moment omissions passed actual CLI/MCP references. These bounded automated cases do not certify complete feature/native acceptance."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 1 checks including statistics-five. See the case list and original inputs in the archived descriptive reference results."
         }
       ]
     },
@@ -1331,6 +1392,12 @@
           "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5",
           "record": "Docs/Verification-2026-12-31.md",
           "scope": "Shared exact centered moments compute population standard deviation before narrowing variance. Tiny/large representable deviations and explicit summary moment omissions passed actual CLI/MCP references. These bounded automated cases do not certify complete feature/native acceptance."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 1 checks including statistics-five. See the case list and original inputs in the archived descriptive reference results."
         }
       ]
     },
@@ -1340,9 +1407,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 8 checks including fractional-var. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-010",
@@ -1350,9 +1424,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 12 checks including signed-cov. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-011",
@@ -1360,9 +1441,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 13 checks including signed-covp. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-012",
@@ -1370,9 +1458,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 3 checks including fractional-mad. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-013",
@@ -1380,9 +1475,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 11 checks including signed-corr. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-014",
@@ -1390,9 +1492,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 10 checks including signed-spearman. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-015",
@@ -1400,9 +1509,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 6 checks including fractional-summary. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-016",
@@ -1410,9 +1526,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 4 checks including fractional-count. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-017",
@@ -1420,9 +1543,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 5 checks including fractional-total. See the case list and original inputs in the archived descriptive reference results."
+        }
+      ]
     },
     {
       "id": "LIST-018",
@@ -1461,6 +1591,12 @@
           "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
           "record": "Docs/Evidence/Cloud-CollectionShapes.json",
           "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 1 checks including join-values. See the case list and original inputs in the archived descriptive reference results."
         }
       ]
     },
@@ -1512,6 +1648,12 @@
           "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
           "record": "Docs/Evidence/Cloud-CollectionShapes.json",
           "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
+          "record": "Docs/Evidence/Cloud-Descriptive.json",
+          "scope": "Both interfaces passed 1 checks including ordered-unique. See the case list and original inputs in the archived descriptive reference results."
         }
       ]
     },
@@ -6935,19 +7077,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Repaired precision loss in raw and summarized mean tests, Wilson endpoints, constrained proportion tests and Pearson statistics. Inference and diagrams retain the actual tails. Both interfaces passed 104/104 selected cases across all 19 inference requirements, up from 28/104 on earlier helpers. The Linux suite passed 1075 XCTest, 70 Swift Testing and 35 executable suites. Direct ABI checks passed 59 references, 11 boundaries and 59 concurrent calls.",
+    "validation": "Paired covariance and correlations preserve exact offsets, midranks and representable tiny results. Mixed sums retain small terms. A five-number summary no longer evaluates unrelated moments. Both helpers passed 110/110 checks, up from 71/110 on a9f455e. The focused Linux run passed 156 XCTest and seven Swift Testing cases. Inference and lazy list control regressions passed.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "74b30be44f80ebaf56abe1bee5eb233680245427",
+    "implementationParent": "bc229ea4a09d011e1a506d56675ac003c3b09d99",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52908944907",
     "previousCIResults": "Docs/Evidence/CloudPR52904469752-NativeReadback.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "c1b58fb2db233231049ec13496b20889d42abd0bd32d6f2a1c7d0383392520e6",
+    "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "lastCompleteSharedSourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-f126-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-Inference.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-Descriptive.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

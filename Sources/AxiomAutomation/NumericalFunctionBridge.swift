@@ -85,10 +85,20 @@ public enum NumericalFunctionBridge {
         engine.registerMatrixBackend { operation, matrix, tolerance in
             try perform(operation, matrix: matrix, tolerance: tolerance)
         }
-        engine.registerFunction(name: "spearman") { args in try arity(args, 2, "spearman"); return .real(try Statistics.spearmanCorrelation(list(args[0]), list(args[1]))) }
+        engine.registerFunction(name: "spearman") { args in
+            try arity(args, 2, "spearman")
+            let x = try ListStatistics.exactValues(args[0].requireList())
+            let y = try ListStatistics.exactValues(args[1].requireList())
+            return .real(try ListStatistics.correlation(x, y, ranks: true))
+        }
         engine.registerFunction(name: "stats") { args in
-            try arity(args, 1, "stats"); let s = try Statistics.summary(list(args[0]))
-            return .list([s.minimum, s.firstQuartile, s.median, s.thirdQuartile, s.maximum].map(MathValue.real))
+            // The five-number list has no dependence on whether the total,
+            // mean or variance can be represented as a Double.
+            try arity(args, 1, "stats")
+            let data = try ListStatistics.exactValues(args[0].requireList())
+            let summary = try ListStatistics.quantiles(data, probabilities: (0...4).map { try Rational(Int64($0)).divided(by: 4) })
+            if args[0].isExact { return .list(summary.map(MathValue.exact)) }
+            return .list(try summary.map { .real(try MathValue.exact($0).requireReal()) })
         }
         let distributions = ["normalpdf", "normalcdf", "normalquantile", "tpdf", "tcdf", "tquantile", "chisqpdf", "chisqcdf", "chisqquantile", "binomialpmf", "binomialpdf", "binomialcdf", "binomialquantile", "poissonpmf", "poissonpdf", "poissoncdf", "poissonquantile", "uniformpdf", "uniformcdf", "uniformquantile", "geometricpmf", "geometricpdf", "geometriccdf", "geometricquantile"]
         for name in distributions {

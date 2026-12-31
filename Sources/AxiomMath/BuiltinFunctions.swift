@@ -39,33 +39,6 @@ enum BuiltinFunctions {
     static func flattened(_ values: [MathValue]) -> [MathValue] {
         values.flatMap { if case .list(let list) = $0 { return list }; return [$0] }
     }
-    static func sum(_ values: [Double]) -> Double {
-        var result = 0.0, correction = 0.0
-        for value in values { let adjusted = value - correction; let next = result + adjusted; correction = (next - result) - adjusted; result = next }
-        return result
-    }
-    static func numericList(_ value: MathValue) throws -> [Double] { try value.requireList().map { try $0.requireReal() } }
-    /// Translation followed by independent scaling keeps the Pearson ratio
-    /// finite when the original squared values would overflow or underflow.
-    private static func correlation(_ x: [Double], _ y: [Double]) throws -> Double {
-        func normalizedOffsets(_ values: [Double]) -> [Double] {
-            let origin = values[0]
-            var offsets = values.map { $0 - origin }
-            if !offsets.allSatisfy(\.isFinite) {
-                let inputScale = values.map(abs).max() ?? 0
-                offsets = values.map { $0 / inputScale - origin / inputScale }
-            }
-            let scale = offsets.map(abs).max() ?? 0
-            return scale == 0 ? offsets : offsets.map { $0 / scale }
-        }
-        let a = normalizedOffsets(x), b = normalizedOffsets(y)
-        let am = sum(a) / Double(a.count), bm = sum(b) / Double(b.count)
-        let da = a.map { $0 - am }, db = b.map { $0 - bm }
-        let aa = sum(da.map { $0 * $0 }), bb = sum(db.map { $0 * $0 })
-        guard aa > 0, bb > 0 else { throw MathError.domain("Correlation is undefined for constant data") }
-        let cross = sum(zip(da, db).map { $0 * $1 })
-        return max(-1, min(1, cross / sqrt(aa) / sqrt(bb)))
-    }
     static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions, matrixBackend: MatrixBackend? = nil, geometryBackend: GeometryBackend? = nil) throws -> MathValue {
         try Task.checkCancellation()
         let name = originalName.lowercased()
@@ -96,6 +69,12 @@ enum BuiltinFunctions {
             if name == "count" || name == "length" { return .integer(Int64(list.count)) }
             if name == "sum" || name == "total" || name == "product" {
                 guard let first = list.first else { return .integer(name == "product" ? 1 : 0) }
+                if name != "product", list.count > 1,
+                   list.contains(where: { if case .real = $0 { return true }; return false }),
+                   list.allSatisfy({ if case .real = $0 { return true }; if case .exact = $0 { return true }; return false }) {
+                    let total = try ListStatistics.total(ListStatistics.exactValues(list))
+                    return .real(try MathValue.exact(total).requireReal())
+                }
                 return try list.dropFirst().reduce(first) { try arithmetic(name == "product" ? "*" : "+", $0, $1, matrixBackend: matrixBackend) }
             }
             guard !list.isEmpty else { throw MathError.domain("\(name) requires at least one value") }
@@ -136,12 +115,13 @@ enum BuiltinFunctions {
             if case .exact = values[1], list.allSatisfy({ if case .exact = $0 { return true }; return false }) { return .exact(value) }
             return .real(try StatisticalRounding.required(value, name: name))
         case "cov", "covp", "corr":
-            try arity(name, values, 2...2); let x = try numericList(values[0]), y = try numericList(values[1])
-            guard x.count == y.count, x.count >= (name == "covp" ? 1 : 2) else { throw MathError.dimensionMismatch("Paired data must have equal lengths and sufficient observations") }
-            if name == "corr" { return .real(try correlation(x, y)) }
-            let mx = sum(x) / Double(x.count), my = sum(y) / Double(y.count)
-            let cross = sum(zip(x, y).map { ($0 - mx) * ($1 - my) })
-            return .real(cross / Double(x.count - (name == "covp" ? 0 : 1)))
+            try arity(name, values, 2...2)
+            let first = try values[0].requireList(), second = try values[1].requireList()
+            let x = try ListStatistics.exactValues(first), y = try ListStatistics.exactValues(second)
+            if name == "corr" { return .real(try ListStatistics.correlation(x, y)) }
+            let value = try ListStatistics.covariance(x, y, sample: name == "cov")
+            if values.allSatisfy(\.isExact) { return .exact(value) }
+            return .real(try MathValue.exact(value).requireReal())
         case "join": return .list(flattened(values))
         case "sort", "reverse", "unique":
             try arity(name, values, name == "sort" ? 1...2 : 1...1)
