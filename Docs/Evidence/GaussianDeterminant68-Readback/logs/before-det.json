@@ -1,0 +1,1538 @@
+{
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sourceCommit": "95e092cd962ea1777644065ae6b757585a9f93f7",
+  "sourceFingerprint": "ec67957208c4b69d353107cf9dfbc976534df504fc50b09eea3f446f3deae209",
+  "caseCount": 27,
+  "verificationIssues": [],
+  "cases": [
+    {
+      "id": "imaginary-scalar",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(0,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "1"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "imaginary-scalar-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(0,1)]]))"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "1"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "symmetric",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[1,complex(0,1)],[complex(0,1),1]]))"
+        }
+      },
+      "expectedRationals": [
+        "2",
+        "0"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "odd-permutation",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[0,complex(0,1)],[1,0]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "-1"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "singular",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1,complex(0,1)],[complex(0,1),-1]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "0"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "preserved-real-fractions",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1/3,complex(0,1)],[complex(0,1),2/3]])"
+        }
+      },
+      "expectedRationals": [
+        "11/9",
+        "0"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "real-exact-control",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1/3,1],[1,2/3]])"
+        }
+      },
+      "expectedRationals": [
+        "-7/9",
+        "0"
+      ],
+      "inputExact": true
+    },
+    {
+      "id": "mixed-large-cancellation",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1000000000000000000000000000000000000000000001,complex(0,1)],[1000000000000000000000000000000000000000000000,complex(0,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "1"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "intermediate-overflow-cancels",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,complex(0,1)],[9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999993,complex(0,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "7"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-2-0",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(2,-3),complex(0,2)],[-1,complex(2,-2)]])"
+        }
+      },
+      "expectedRationals": [
+        "-2",
+        "-8"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-2-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(3,-2),complex(1,3)],[complex(0,1),complex(3,-1)]]))"
+        }
+      },
+      "expectedRationals": [
+        "10",
+        "-10"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-2-2",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(4,-1),complex(2,-3)],[complex(1,2),4]])"
+        }
+      },
+      "expectedRationals": [
+        "8",
+        "-5"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-3-0",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(2,-3),complex(0,2),2],[-1,complex(2,-2),complex(-2,3)],[complex(0,3),complex(2,1),complex(2,-1)]])"
+        }
+      },
+      "expectedRationals": [
+        "-14",
+        "-75"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-3-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(3,-2),complex(1,3),complex(-2,1)],[complex(0,1),complex(3,-1),complex(-1,-3)],[complex(1,-3),complex(-2,2),3]]))"
+        }
+      },
+      "expectedRationals": [
+        "-16",
+        "-74"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-3-2",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(4,-1),complex(2,-3),complex(-1,2)],[complex(1,2),4,complex(0,-2)],[complex(2,-2),complex(-1,3),complex(4,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "-12",
+        "-49"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-4-0",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2)],[-1,complex(2,-2),complex(-2,3),complex(0,1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3)],[complex(1,-1),complex(-2,-3),complex(0,2),2]])"
+        }
+      },
+      "expectedRationals": [
+        "-164",
+        "-185"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-4-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2)],[complex(1,-3),complex(-2,2),3,complex(2,-2)],[2,complex(-1,-2),complex(1,3),complex(3,1)]]))"
+        }
+      },
+      "expectedRationals": [
+        "-95",
+        "-81"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-4-2",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1],[complex(1,2),4,complex(0,-2),complex(2,3)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2)]])"
+        }
+      },
+      "expectedRationals": [
+        "-5",
+        "30"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-5-0",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2),complex(1,3)],[-1,complex(2,-2),complex(-2,3),complex(0,1),complex(2,-1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3),complex(-2,2)],[complex(1,-1),complex(-2,-3),complex(0,2),2,complex(-1,-2)],[complex(2,2),-1,complex(1,-2),complex(-2,3),complex(2,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "174",
+        "-523"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-5-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1),complex(2,-3)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2),-2],[complex(1,-3),complex(-2,2),3,complex(2,-2),complex(-1,3)],[2,complex(-1,-2),complex(1,3),complex(3,1),complex(0,-1)],[complex(-2,3),complex(0,1),complex(2,-1),complex(-1,-3),complex(3,2)]]))"
+        }
+      },
+      "expectedRationals": [
+        "1755",
+        "-246"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-5-2",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1,complex(-2,-2)],[complex(1,2),4,complex(0,-2),complex(2,3),complex(-1,1)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1),complex(0,-3)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2),1],[complex(-1,-3),complex(1,2),-2,complex(0,-2),complex(4,3)]])"
+        }
+      },
+      "expectedRationals": [
+        "1890",
+        "-389"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "equal-off-diagonal-6",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])"
+        }
+      },
+      "expectedRationals": [
+        "-24",
+        "-16"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "equal-off-diagonal-12",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])"
+        }
+      },
+      "expectedRationals": [
+        "320",
+        "-384"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "equal-off-diagonal-25",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])"
+        }
+      },
+      "expectedRationals": [
+        "4096",
+        "98304"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "not-square",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[i,1,2],[0,1,0]]))"
+        }
+      },
+      "expectedError": "dimension_mismatch"
+    },
+    {
+      "id": "overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(1e308,1),1],[1,2]]))"
+        }
+      },
+      "expectedError": "unsupported_operation"
+    },
+    {
+      "id": "tiny-real-part",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(1e-320,1),0],[0,1/1000000]]))"
+        }
+      },
+      "expectedError": "unsupported_operation"
+    }
+  ],
+  "scriptSHA256": "aecbf9cafe8c84a89dcdb9f5fb27d923bafea33a5e16b26ee60502babf1843c4",
+  "executions": {
+    "CLI": {
+      "command": [
+        "/workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--root",
+        "/workspace/scratch/tmp/axiom-det-opy84vxd",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(0,1)]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(0,1)]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[1,complex(0,1)],[complex(0,1),1]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[0,complex(0,1)],[1,0]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1)],[complex(0,1),-1]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1/3,complex(0,1)],[complex(0,1),2/3]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1/3,1],[1,2/3]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1000000000000000000000000000000000000000000001,complex(0,1)],[1000000000000000000000000000000000000000000000,complex(0,1)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,complex(0,1)],[9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999993,complex(0,1)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2)],[-1,complex(2,-2)]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3)],[complex(0,1),complex(3,-1)]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3)],[complex(1,2),4]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2],[-1,complex(2,-2),complex(-2,3)],[complex(0,3),complex(2,1),complex(2,-1)]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1)],[complex(0,1),complex(3,-1),complex(-1,-3)],[complex(1,-3),complex(-2,2),3]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2)],[complex(1,2),4,complex(0,-2)],[complex(2,-2),complex(-1,3),complex(4,1)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2)],[-1,complex(2,-2),complex(-2,3),complex(0,1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3)],[complex(1,-1),complex(-2,-3),complex(0,2),2]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2)],[complex(1,-3),complex(-2,2),3,complex(2,-2)],[2,complex(-1,-2),complex(1,3),complex(3,1)]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1],[complex(1,2),4,complex(0,-2),complex(2,3)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2),complex(1,3)],[-1,complex(2,-2),complex(-2,3),complex(0,1),complex(2,-1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3),complex(-2,2)],[complex(1,-1),complex(-2,-3),complex(0,2),2,complex(-1,-2)],[complex(2,2),-1,complex(1,-2),complex(-2,3),complex(2,1)]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1),complex(2,-3)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2),-2],[complex(1,-3),complex(-2,2),3,complex(2,-2),complex(-1,3)],[2,complex(-1,-2),complex(1,3),complex(3,1),complex(0,-1)],[complex(-2,3),complex(0,1),complex(2,-1),complex(-1,-3),complex(3,2)]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1,complex(-2,-2)],[complex(1,2),4,complex(0,-2),complex(2,3),complex(-1,1)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1),complex(0,-3)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2),1],[complex(-1,-3),complex(1,2),-2,complex(0,-2),complex(4,3)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[i,1,2],[0,1,0]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(1e308,1),1],[1,2]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(1e-320,1),0],[0,1/1000000]]))\"}}\n",
+      "startedAt": "2026-12-31T13:25:13.950842+00:00",
+      "exitCode": 0,
+      "stdout": "{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"-7/9\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"9\",\"numerator\":\"-7\"}}}}}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T13:25:14.088829+00:00",
+      "elapsedMilliseconds": 137.98625599883962
+    },
+    "MCP": {
+      "command": [
+        "/workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp",
+        "--root",
+        "/workspace/scratch/tmp/axiom-det-lwf5drfe"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-document-list-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"imaginary-scalar\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(0,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"imaginary-scalar-expression\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(0,1)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"symmetric\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[1,complex(0,1)],[complex(0,1),1]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"odd-permutation\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[0,complex(0,1)],[1,0]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"singular\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1)],[complex(0,1),-1]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"preserved-real-fractions\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1/3,complex(0,1)],[complex(0,1),2/3]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"real-exact-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1/3,1],[1,2/3]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"mixed-large-cancellation\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1000000000000000000000000000000000000000000001,complex(0,1)],[1000000000000000000000000000000000000000000000,complex(0,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"intermediate-overflow-cancels\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,complex(0,1)],[9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999993,complex(0,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-2-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2)],[-1,complex(2,-2)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-2-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3)],[complex(0,1),complex(3,-1)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-2-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3)],[complex(1,2),4]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-3-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2],[-1,complex(2,-2),complex(-2,3)],[complex(0,3),complex(2,1),complex(2,-1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-3-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1)],[complex(0,1),complex(3,-1),complex(-1,-3)],[complex(1,-3),complex(-2,2),3]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-3-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2)],[complex(1,2),4,complex(0,-2)],[complex(2,-2),complex(-1,3),complex(4,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-4-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2)],[-1,complex(2,-2),complex(-2,3),complex(0,1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3)],[complex(1,-1),complex(-2,-3),complex(0,2),2]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-4-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2)],[complex(1,-3),complex(-2,2),3,complex(2,-2)],[2,complex(-1,-2),complex(1,3),complex(3,1)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-4-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1],[complex(1,2),4,complex(0,-2),complex(2,3)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-5-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2),complex(1,3)],[-1,complex(2,-2),complex(-2,3),complex(0,1),complex(2,-1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3),complex(-2,2)],[complex(1,-1),complex(-2,-3),complex(0,2),2,complex(-1,-2)],[complex(2,2),-1,complex(1,-2),complex(-2,3),complex(2,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-5-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1),complex(2,-3)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2),-2],[complex(1,-3),complex(-2,2),3,complex(2,-2),complex(-1,3)],[2,complex(-1,-2),complex(1,3),complex(3,1),complex(0,-1)],[complex(-2,3),complex(0,1),complex(2,-1),complex(-1,-3),complex(3,2)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-5-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1,complex(-2,-2)],[complex(1,2),4,complex(0,-2),complex(2,3),complex(-1,1)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1),complex(0,-3)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2),1],[complex(-1,-3),complex(1,2),-2,complex(0,-2),complex(4,3)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-off-diagonal-6\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-off-diagonal-12\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-off-diagonal-25\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"not-square\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[i,1,2],[0,1,0]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"overflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(1e308,1),1],[1,2]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"tiny-real-part\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(1e-320,1),0],[0,1/1000000]]))\"}}}\n",
+      "startedAt": "2026-12-31T13:25:14.089621+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"singular\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"symmetric\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"imaginary-scalar\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"imaginary-scalar-expression\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"preserved-real-fractions\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"real-exact-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"exact-rational\\\",\\\"exact\\\":true,\\\"text\\\":\\\"-7/9\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"9\\\",\\\"numerator\\\":\\\"-7\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"-7/9\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"9\",\"numerator\":\"-7\"}}}}}}\n{\"id\":\"mixed-large-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-2-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"odd-permutation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-2-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-3-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-3-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-2-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-4-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"intermediate-overflow-cancels\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}}}}\n{\"id\":\"dense-4-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-5-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-4-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-3-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-5-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"equal-off-diagonal-6\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"not-square\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"dense-5-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"tiny-real-part\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"equal-off-diagonal-12\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"equal-off-diagonal-25\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T13:25:14.173255+00:00",
+      "elapsedMilliseconds": 83.63534299860476
+    }
+  },
+  "results": {
+    "CLI": [
+      {
+        "id": "imaginary-scalar",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "imaginary-scalar-expression",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "symmetric",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "odd-permutation",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "singular",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "preserved-real-fractions",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "real-exact-control",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "exact-rational",
+            "exact": true,
+            "text": "-7/9",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "9",
+                  "numerator": "-7"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "mixed-large-cancellation",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "intermediate-overflow-cancels",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'non_real_result', 'message': 'A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_real_result",
+            "message": "A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-2-0",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-2-1",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-2-2",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-3-0",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-3-1",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-3-2",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-4-0",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-4-1",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-4-2",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-5-0",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-5-1",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "dense-5-2",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "equal-off-diagonal-6",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "equal-off-diagonal-12",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "equal-off-diagonal-25",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "not-square",
+        "passed": false,
+        "issues": [
+          "Different error category"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "overflow",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "tiny-real-part",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      }
+    ],
+    "MCP": [
+      {
+        "id": "imaginary-scalar",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "imaginary-scalar",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "imaginary-scalar-expression",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "imaginary-scalar-expression",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "symmetric",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "symmetric",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "odd-permutation",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "odd-permutation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "singular",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "singular",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "preserved-real-fractions",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "preserved-real-fractions",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "real-exact-control",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "real-exact-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"-7/9\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"9\",\"numerator\":\"-7\"}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "exact-rational",
+              "exact": true,
+              "text": "-7/9",
+              "value": {
+                "exact": {
+                  "_0": {
+                    "denominator": "9",
+                    "numerator": "-7"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "mixed-large-cancellation",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "mixed-large-cancellation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "intermediate-overflow-cancels",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'non_real_result', 'message': 'A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'}"
+        ],
+        "reply": {
+          "id": "intermediate-overflow-cancels",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_real_result",
+                "message": "A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-0",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-2-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-1",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-2-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-2",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-2-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-0",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-3-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-1",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-3-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-2",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-3-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-0",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-4-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-1",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-4-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-2",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-4-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-0",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-5-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-1",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-5-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-2",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "dense-5-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-6",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "equal-off-diagonal-6",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-12",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "equal-off-diagonal-12",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-25",
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+        ],
+        "reply": {
+          "id": "equal-off-diagonal-25",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "not-square",
+        "passed": false,
+        "issues": [
+          "Different error category"
+        ],
+        "reply": {
+          "id": "not-square",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "overflow",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "overflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "tiny-real-part",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "tiny-real-part",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "binarySHA256": {
+    "axiom": "57d22be6ba6aa76860f48ba804039f7e5bfa6cd6e2753da810918fabbb39b5bc",
+    "axiom-mcp": "665b629bd1a658eb7ce79b72cc724494bcb77cfb52b8a79aa87b7df0c5367770"
+  },
+  "cliPassed": 3,
+  "mcpPassed": 3,
+  "passed": false
+}
