@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 #if canImport(Accelerate)
 import Accelerate
 #endif
@@ -102,10 +103,14 @@ public struct SingularValueDecomposition: Codable, Sendable {
 
 public extension Matrix {
     /// General real-matrix eigenpairs, including complex conjugates, using native Accelerate LAPACK on macOS.
-    /// Portable builds retain an analytic 1×1/2×2 path and the symmetric Jacobi path.
+    /// Both platforms use the same certified bounded 1×1/2×2 path. Larger
+    /// portable matrices retain the symmetric Jacobi path.
     func eigendecomposition(tolerance: Double = 1e-12) throws -> GeneralEigenDecomposition {
         try validateTolerance(tolerance)
         guard isSquare else { throw NumericsError.dimensionMismatch("Eigendecomposition requires a square matrix.") }
+        try Task.checkCancellation()
+        if rowCount == 1 { return try checkedEigenpairs([ComplexScalar(real: values[0][0])], [[ComplexScalar(real: 1)]], method: "Analytic scalar eigendecomposition") }
+        if rowCount == 2 { return try certifiedTwoByTwoEigen(tolerance: tolerance) }
         #if canImport(Accelerate)
         guard rowCount <= Int(Int32.max) else { throw NumericsError.invalidArgument("Matrix exceeds LAPACK index limits.") }
         var n = __CLPK_integer(rowCount), lda = __CLPK_integer(rowCount), ldvr = __CLPK_integer(rowCount), ldvl: __CLPK_integer = 1
@@ -129,26 +134,6 @@ public extension Matrix {
         }
         return try checkedEigenpairs(eigenvalues, eigenvectors, method: "Apple Accelerate LAPACK DGEEV")
         #else
-        if rowCount == 1 { return try checkedEigenpairs([ComplexScalar(real: values[0][0])], [[ComplexScalar(real: 1)]], method: "Analytic scalar eigendecomposition") }
-        if rowCount == 2 {
-            let scale = values.joined().map(abs).max() ?? 0
-            if scale == 0 { return try checkedEigenpairs([ComplexScalar(real: 0),ComplexScalar(real: 0)], [[ComplexScalar(real: 1),ComplexScalar(real: 0)],[ComplexScalar(real: 0),ComplexScalar(real: 1)]], method: "Analytic 2×2 eigendecomposition") }
-            let a = values[0][0] / scale, b = values[0][1] / scale, c = values[1][0] / scale, d = values[1][1] / scale
-            let center = (a + d) / 2, discriminant = pow((a - d) / 2, 2) + b * c
-            let delta = discriminant >= 0 ? ComplexScalar(real: sqrt(discriminant)) : ComplexScalar(real: 0, imaginary: sqrt(-discriminant))
-            let roots = [ComplexScalar(real: center) + delta, ComplexScalar(real: center) - delta]
-            var columns: [[ComplexScalar]] = []
-            for (index, root) in roots.enumerated() {
-                var v: [ComplexScalar]
-                if abs(b) >= abs(c), b != 0 { v = [ComplexScalar(real: b), root - ComplexScalar(real: a)] }
-                else if c != 0 { v = [root - ComplexScalar(real: d), ComplexScalar(real: c)] }
-                else if a == d { v = index == 0 ? [ComplexScalar(real: 1),ComplexScalar(real: 0)] : [ComplexScalar(real: 0),ComplexScalar(real: 1)] }
-                else { v = abs(root.real - a) < abs(root.real - d) ? [ComplexScalar(real: 1),ComplexScalar(real: 0)] : [ComplexScalar(real: 0),ComplexScalar(real: 1)] }
-                let norm = hypot(v[0].magnitude, v[1].magnitude)
-                v = v.map { $0 * (1 / norm) }; columns.append(v)
-            }
-            return try checkedEigenpairs(roots.map { $0 * scale }, (0..<2).map { row in columns.map { $0[row] } }, method: "Analytic real/complex 2×2 eigendecomposition")
-        }
         let symmetric = try eigendecompositionSymmetric(tolerance: tolerance)
         return try checkedEigenpairs(symmetric.eigenvalues.map { ComplexScalar(real: $0) }, symmetric.eigenvectors.values.map { $0.map { ComplexScalar(real: $0) } }, method: "Portable symmetric Jacobi rotations")
         #endif
@@ -205,5 +190,128 @@ public extension Matrix {
         }
         guard residual.isFinite, eigenvalues.allSatisfy({ $0.real.isFinite && $0.imaginary.isFinite }), vectors.joined().allSatisfy({ $0.real.isFinite && $0.imaginary.isFinite }) else { throw NumericsError.nonFiniteResult }
         return GeneralEigenDecomposition(eigenvalues: eigenvalues, eigenvectors: vectors, maximumResidual: residual, method: method, notes: ["Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."])
+    }
+
+    /// The two roots and vector directions depend on only four stored binary64
+    /// values. Reuse GMP for their exact rational coefficients and MPFR for the
+    /// final projections instead of rounding away a trace/discriminant term.
+    private func certifiedTwoByTwoEigen(tolerance: Double) throws -> GeneralEigenDecomposition {
+        let exact = try values.map { try $0.map { try Rational(exactBinary64: $0) } }
+        let a = exact[0][0], b = exact[0][1], c = exact[1][0], d = exact[1][1]
+        let center = try (a + d).divided(by: 2)
+        let difference = try (a - d).divided(by: 2)
+        let discriminant = difference * difference + b * c
+        var roots: [ComplexScalar] = [], columns: [[ComplexScalar]] = []
+
+        func project(_ value: Rational, squareRoot: Bool = false) throws -> Double {
+            let result = try value.roundedBinary64(squareRoot: squareRoot)
+            guard result.isFinite, result != 0 || value.isZero else {
+                throw NumericsError.unsupported("A nonzero 2×2 eigenvalue or eigenvector component is outside finite nonzero binary64 range.")
+            }
+            return result
+        }
+        func normalized(_ value: Rational, normSquared: Rational) throws -> Double {
+            if value.isZero { return 0 }
+            let magnitude = try project((value * value).divided(by: normSquared), squareRoot: true)
+            return value < 0 ? -magnitude : magnitude
+        }
+        // Source spellings contain only internally constructed exact rationals.
+        // The existing interval evaluator certifies cancellation before it
+        // returns one final binary64 value; its work/range limits remain intact.
+        func projectedExpression(_ source: String) throws -> Double {
+            try MathEngine().highPrecisionBinary64(source)
+        }
+
+        if b.isZero && c.isZero {
+            roots = [ComplexScalar(real: try project(a)), ComplexScalar(real: try project(d))]
+            columns = [[ComplexScalar(real: 1), ComplexScalar(real: 0)],
+                       [ComplexScalar(real: 0), ComplexScalar(real: 1)]]
+        } else {
+            let useTopRow = abs(values[0][1]) >= abs(values[1][0]) && !b.isZero
+            let fixed = useTopRow ? b : c
+            let shift = useTopRow ? -difference : difference
+            if discriminant < 0 {
+                let imaginarySquared = -discriminant
+                let realRoot = try project(center), imaginaryRoot = try project(imaginarySquared, squareRoot: true)
+                let normSquared = fixed * fixed + shift * shift + imaginarySquared
+                let fixedPart = ComplexScalar(real: try normalized(fixed, normSquared: normSquared))
+                let shiftedReal = try normalized(shift, normSquared: normSquared)
+                let shiftedImaginary = try project(imaginarySquared.divided(by: normSquared), squareRoot: true)
+                for sign in [1.0, -1.0] {
+                    roots.append(ComplexScalar(real: realRoot, imaginary: sign * imaginaryRoot))
+                    let changing = ComplexScalar(real: shiftedReal, imaginary: sign * shiftedImaginary)
+                    columns.append(useTopRow ? [fixedPart, changing] : [changing, fixedPart])
+                }
+            } else {
+                let numeratorRoot = try discriminant.numerator.squareRoot()
+                let denominatorRoot = try discriminant.denominator.squareRoot()
+                let exactRadical: Rational? = numeratorRoot.remainder.isZero && denominatorRoot.remainder.isZero
+                    ? try Rational(numeratorRoot.root, denominatorRoot.root) : nil
+                for sign in [1, -1] {
+                    try Task.checkCancellation()
+                    let realRoot: Double, fixedPart: Double, changingPart: Double
+                    if let exactRadical {
+                        let radical = Rational(Int64(sign)) * exactRadical
+                        realRoot = try project(center + radical)
+                        let changing = shift + radical
+                        let normSquared = fixed * fixed + changing * changing
+                        fixedPart = try normalized(fixed, normSquared: normSquared)
+                        changingPart = try normalized(changing, normSquared: normSquared)
+                    } else {
+                        let radical = "(\(sign)*sqrt(\(discriminant.description)))"
+                        realRoot = try projectedExpression("(\(center.description))+\(radical)")
+                        let changing = "((\(shift.description))+\(radical))"
+                        let norm = "sqrt((\(fixed.description))^2+\(changing)^2)"
+                        fixedPart = try projectedExpression("(\(fixed.description))/\(norm)")
+                        changingPart = try projectedExpression("\(changing)/\(norm)")
+                    }
+                    roots.append(ComplexScalar(real: realRoot))
+                    let fixedVector = ComplexScalar(real: fixedPart), changingVector = ComplexScalar(real: changingPart)
+                    columns.append(useTopRow ? [fixedVector, changingVector] : [changingVector, fixedVector])
+                }
+            }
+        }
+        let vectors = (0..<2).map { row in columns.map { $0[row] } }
+        let residual = try certifiedSmallResidual(roots, vectors: vectors, matrix: exact, tolerance: tolerance)
+        return GeneralEigenDecomposition(eigenvalues: roots, eigenvectors: vectors, maximumResidual: residual,
+            method: "GMP/MPFR certified real/complex 2×2 eigendecomposition",
+            notes: ["Coefficients retain the actual input binary64 values; roots and normalized vector components are rounded only after exact or outward-rounded evaluation.",
+                    "The reported residual is recomputed from the actual returned binary64 eigenpairs using exact rational arithmetic.",
+                    "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."])
+    }
+
+    /// Validate actual returned pairs without overflowing or erasing products
+    /// in AV−VΛ. The backward-error comparison uses exact squared magnitudes.
+    private func certifiedSmallResidual(_ eigenvalues: [ComplexScalar], vectors: [[ComplexScalar]],
+                                        matrix: [[Rational]], tolerance: Double) throws -> Double {
+        func absolute(_ value: Rational) -> Rational { value < 0 ? -value : value }
+        let bound = try Rational(exactBinary64: max(tolerance, 64 * Double.ulpOfOne) * 2)
+        let matrixNorm = matrix.map { $0.reduce(Rational(0)) { $0 + absolute($1) } }.max() ?? 0
+        var maximumSquared: Rational = 0
+        for column in 0..<2 {
+            try Task.checkCancellation()
+            let lambdaReal = try Rational(exactBinary64: eigenvalues[column].real)
+            let lambdaImaginary = try Rational(exactBinary64: eigenvalues[column].imaginary)
+            let real = try vectors.map { try Rational(exactBinary64: $0[column].real) }
+            let imaginary = try vectors.map { try Rational(exactBinary64: $0[column].imaginary) }
+            let vectorNorm = (0..<2).map { absolute(real[$0]) + absolute(imaginary[$0]) }.max() ?? 0
+            guard !vectorNorm.isZero else { throw NumericsError.notConverged("A returned eigenvector is zero.") }
+            let scale = (matrixNorm + absolute(lambdaReal) + absolute(lambdaImaginary)) * vectorNorm
+            let allowedSquared = bound * bound * scale * scale
+            for row in 0..<2 {
+                let first = matrix[row][0] * real[0] + matrix[row][1] * real[1]
+                    - (lambdaReal * real[row] - lambdaImaginary * imaginary[row])
+                let second = matrix[row][0] * imaginary[0] + matrix[row][1] * imaginary[1]
+                    - (lambdaReal * imaginary[row] + lambdaImaginary * real[row])
+                let squared = first * first + second * second
+                guard squared <= allowedSquared else {
+                    throw NumericsError.notConverged("Certified 2×2 eigenpairs exceed the requested scaled residual bound.")
+                }
+                maximumSquared = max(maximumSquared, squared)
+            }
+        }
+        let result = try maximumSquared.roundedBinary64(squareRoot: true)
+        guard result.isFinite else { throw NumericsError.nonFiniteResult }
+        return result
     }
 }

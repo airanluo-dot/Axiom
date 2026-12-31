@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "reference": "Python standard-library Fraction and Decimal; no Axiom output is used to generate expectations.",
+  "comparison": {
+    "eigenvalueMaximumULPs": 0,
+    "maximumVectorNormError": 2e-15,
+    "maximumRelativeResidual": 2e-12,
+    "residualMetadataMaximumULPs": 4
+  },
+  "cases": [
+    {
+      "id": "diagonal-small-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1e-20
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "1e-20",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "diagonal-extreme-range",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e+300,
+              0
+            ],
+            [
+              0,
+              1e-100
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1e+300",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "1e-100",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "upper-triangular-small-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1e-20
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "1e-20",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "lower-triangular-small-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e-20,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "1e-20",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "dense-small-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1e-20,
+              2e-20
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "1e-20",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "near-repeated-row",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1.0000000000000002
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "2.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "1.1102230246251565e-16",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "real-irrational-pair",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "5.372281323269014",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "-0.3722813232690143",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "complex-conjugate",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              0,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "0.0",
+          "imaginary": "1.0"
+        },
+        {
+          "real": "0.0",
+          "imaginary": "-1.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "shifted-complex-conjugate",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1.0",
+          "imaginary": "1.0"
+        },
+        {
+          "real": "1.0",
+          "imaginary": "-1.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "tiny-complex-conjugate",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e-300,
+              -1e-300
+            ],
+            [
+              1e-300,
+              1e-300
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1e-300",
+          "imaginary": "1e-300"
+        },
+        {
+          "real": "1e-300",
+          "imaginary": "-1e-300"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "large-complex-conjugate",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e+308,
+              -1e+308
+            ],
+            [
+              1e+308,
+              1e+308
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1e+308",
+          "imaginary": "1e+308"
+        },
+        {
+          "real": "1e+308",
+          "imaginary": "-1e+308"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "large-real-irrational-pair",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e+308,
+              1e+307
+            ],
+            [
+              1e+307,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1.004987562112089e+308",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "-1.004987562112089e+308",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "minimum-subnormal-pair",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              0,
+              5e-324
+            ],
+            [
+              5e-324,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "5e-324",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "-5e-324",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "defective-repeated-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "1.0",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "zero-matrix",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "0.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "0.0",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "repeated-diagonal-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "3.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "3.0",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "rank-one-exact-zero",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "5.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "0.0",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "near-defective-real",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1e-300,
+              1
+            ]
+          ]
+        }
+      },
+      "expectedEigenvalues": [
+        {
+          "real": "1.0",
+          "imaginary": "0.0"
+        },
+        {
+          "real": "1.0",
+          "imaginary": "0.0"
+        }
+      ],
+      "reference": "Exact Fraction characteristic coefficients of the supplied binary64 matrix; closed quadratic formula evaluated independently at Decimal2500 and Decimal5000 before final binary64 rounding."
+    },
+    {
+      "id": "true-eigenvalue-overflow",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1.7976931348623157e+308,
+              1.7976931348623157e+308
+            ],
+            [
+              1.7976931348623157e+308,
+              1.7976931348623157e+308
+            ]
+          ]
+        }
+      },
+      "expectedError": "operation_error",
+      "expectedMessageContains": "binary64 range",
+      "reference": "The exact eigenvalue or required nonzero normalized eigenvector component is outside finite nonzero binary64 representation; do not silently manufacture zero."
+    },
+    {
+      "id": "unrepresentable-normalized-component",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e+300,
+              1e-100
+            ],
+            [
+              0,
+              1e-100
+            ]
+          ]
+        }
+      },
+      "expectedError": "operation_error",
+      "expectedMessageContains": "binary64 range",
+      "reference": "The exact eigenvalue or required nonzero normalized eigenvector component is outside finite nonzero binary64 representation; do not silently manufacture zero."
+    }
+  ]
+}
