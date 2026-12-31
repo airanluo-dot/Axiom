@@ -60,6 +60,18 @@ SwiftUI/native pixels, statistical document settings/export and physical
 acceptance remain pending. PLOT2-017/018/019 have this limited automated evidence;
 none of the 358 original final acceptance states changes. No release/tag.
 
+## Reproduce statistical export and saved-options gaps before changing product source
+
+Branch `codex/statistical-persistence-20261231`, parent
+`e4f812839ca9a34f00fc790f8b9c47670eb5d920`. Product source is unchanged.
+The fixed 17 cases per actual helper require real SVG marks for all three chart
+types, complete JSON/Markdown/LaTeX/MathML option roundtrips, unambiguous block
+selection, and actual configuration diagnostics. Mathematical reference bins and
+quartiles use Python Fraction only in this independent verifier; no test runtime
+is a product dependency. Original 27 expression, 32 lazy-control and 39 fence
+cases remain unchanged. This narrow baseline does not claim XCTest or native
+execution; its actual failures will be retained before the implementation.
+
 ## Native statistical presentation candidate
 
 Branch `codex/native-statistical-presentation-20261231`; shared source parent
