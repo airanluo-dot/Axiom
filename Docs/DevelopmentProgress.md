@@ -1,5 +1,16 @@
 # Axiom development continuation
 
+## Focused Mac checks for the new point inspector and offline help bundle
+
+Parent `354fc16c4f179583bc543f3b3461134fceb9f70e`, `codex/cloud-student-20261231`, Build 66.
+Pre-push source fingerprint `6510640fd22964b22793ae51a934d19957f193c062b1cded983666832f3cee48`.
+
+Full typed curves, two windows, draggable point and system autosaves are unchanged checks. New assertions require an enabled AX readout, actual point information and compact decimal source. The guide must load all indexed pages from the packaged resources, with its two editable documents. Linux preflight passed nine guide packaging controls, target configuration, Swift syntax parsing and actionlint. Original products, tests and source-specific results are under 354fc16c4f179583bc543f3b3461134fceb9f70e.
+
+Linux checks cover syntax and the historical attachment controls only.
+Verify the packaged app with `python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on Apple Silicon. No new native or physical acceptance is inferred.
+
 ## PointCoordinates66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `c49e3e10305a6f07063ef75579e7ea7fa8917815`. The source fingerprint is
