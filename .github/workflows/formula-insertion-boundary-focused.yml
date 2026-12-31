@@ -61,8 +61,8 @@ jobs:
           source = git_metadata("rev-parse", "HEAD")
           if not source or source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
-          base = "e4c96458d692b2eab46fbf87054f5ddba0d09819"
-          phase = "correction"
+          base = "002d3c5392206914861e598356a61861b50f2d42"
+          phase = "baseline"
           actual_tree = git_metadata("rev-parse", "HEAD:Sources")
           base_tree = git_metadata("rev-parse", base + ":Sources")
           if phase == "baseline" and actual_tree != base_tree:
@@ -124,7 +124,7 @@ jobs:
               print("END_FORMULA_BOUNDARY_XUNIT")
           else:
               summary["missingXCTestResults"] = True
-          for name in ["SourceIdentity.json","GeneratedCases.json","ReferenceResults.json","FunctionContextReferenceResults.json"]:
+          for name in ["SourceIdentity.json","GeneratedCases.json","NormalizedIdentifierCases.json","ReferenceResults.json","FunctionContextReferenceResults.json"]:
               path = pathlib.Path("artifacts/formula-context")/name if name == "FunctionContextReferenceResults.json" else root/name
               if path.exists():
                   payload = json.loads(path.read_text())
