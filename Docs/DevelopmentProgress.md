@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## ElementaryGraphs on `codex/cloud-computation-20261231`, build 64
+
+Parent `d5449b742acfb1978ccf52115c8a36a862aa8496`. The source fingerprint is
+`682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b`. [Results and commands](Evidence/Cloud-ElementaryGraphs.json)
+and [raw outputs](Evidence/Cloud-ElementaryGraphs.zip) are from Linux before the push.
+
+Affine elementary graph reports retain exact quarter-turn locations, finite endpoints and oriented limits. The real helpers passed 77/77 new cases each. Earlier helpers had no elementary report field. A separate large-shift test initially failed. Constant powers now retain the scalar range without increasing the degree limit for variable powers. All 66 focused Linux XCTest passed with the original large shifts. Domain, radian, rational graph, scope and student cross-read regressions passed.
+
+[Method and constraints](GraphContacts.md) describe the real affine scope.
+Raster accuracy at extremely large phase offsets still needs verification.
+The [Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+has built its package and entered native tests on 3e569da. Next integrate the
+isolated raster evidence and scoped Git comparison fix. Retain the new radian
+propagation and discrete distribution cases from the parallel branches.
+The SwiftUI changes have passed syntax parsing but require a real build.
+
 ## NativeRasterGate on `codex/cloud-computation-20261231`, build 64
 
 Parent `0bcf788b2ad625e854feec8a1694d25b35445a31`. The source fingerprint is

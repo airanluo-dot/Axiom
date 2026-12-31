@@ -42,6 +42,7 @@ public struct FunctionFeatureAnalysis: Codable, Sendable, Equatable {
     public let domainConditionsComplete: Bool
     public let domain: ExpressionDomainAnalysis
     public let rational: RationalGraphAnalysis?
+    public internal(set) var elementary: ElementaryGraphAnalysis?
     public let zeros: EquationSolution?
     public let zerosDiagnostic: String?
     public let derivative: String?
@@ -69,6 +70,7 @@ public enum FunctionFeatureAnalyzer {
         let expression = try engine.parse(body)
         let domain = try engine.inspectRealDomain(body)
         let rational = try engine.analyzeRationalGraph(body, variable: variable, interval: interval)
+        let elementary = try engine.elementaryGraph(expression, variable: variable, interval: interval, maximumPoints: maximumPoints)
         var zeros: EquationSolution?, zerosDiagnostic: String?, derivative: MathExpression?, derivativeDiagnostic: String?
         var stationary: EquationSolution?, points: [FunctionFeaturePoint] = [], notes = domain.diagnostics
         func recoverable(_ error: Error) throws -> String {
@@ -81,35 +83,68 @@ public enum FunctionFeatureAnalyzer {
             points.append(point)
         }
         if rational?.domainIsEmpty != true {
-            do {
-                let solved = try engine.solve("(\(body))=0", variable: variable, interval: interval)
-                zeros = solved
-                let exact = try exactRootValues(solved, engine: engine)
-                var verifiedExactProjections = [Double: Int]()
-                for root in exact {
-                    let value = try engine.evaluate(expression, bindings: [variable: .exact(root)])
-                    guard case .exact(let result) = value, result.isZero else { continue }
-                    verifiedExactProjections[try root.binary64(), default: 0] += 1
-                    if let point = try exactPoint(root, value: result, kind: .zero,
-                        method: "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.") { try append(point) }
-                }
-                for x in solved.roots {
-                    // Match each exact result once. Distinct algebraic roots
-                    // can round onto the same coordinate as a rational root.
-                    if let count = verifiedExactProjections[x], count > 0 {
-                        verifiedExactProjections[x] = count - 1
-                        continue
+            func enumerated(_ locations: [ElementaryGraphAnalysis.Point], method: String) -> EquationSolution {
+                var result = EquationSolution(status: locations.isEmpty ? .none : .finite,
+                    roots: locations.map(\.x), exactRoots: locations.map(\.exactX),
+                    excludedPoints: elementary?.verticalAsymptotes.map(\.x) ?? [],
+                    method: method, notes: ["Enumeration is restricted to the requested closed interval."], isComplete: true)
+                result.exactExcludedPoints = elementary?.verticalAsymptotes.map(\.exactX)
+                return result
+            }
+            if let elementary {
+                for point in elementary.points {
+                    let kind: FunctionFeaturePoint.Kind
+                    switch point.kind {
+                    case .zero: kind = .zero
+                    case .minimum: kind = .localMinimum
+                    case .maximum: kind = .localMaximum
                     }
-                    try Task.checkCancellation()
-                    let y = try engine.evaluateReal(expression, variables: [variable: x])
-                    let isExact = try verifiedExactProjections[x] == nil && exactZero(expression, x: x, variable: variable, engine: engine)
-                    try append(.init(x: x, y: y, kind: .zero, isProven: isExact,
-                        method: isExact ? "Exact substitution verifies this real zero in the original expression." : "The shared solver verified this numeric root against the original expression; completeness is reported separately.",
-                        exactX: isExact ? try Rational(exactBinary64: x).description : nil, exactY: isExact ? "0" : nil,
-                        locationIsApproximate: !isExact))
+                    var result = FunctionFeaturePoint(x: point.x, y: point.y, kind: kind, isProven: true,
+                        method: point.method, exactX: point.exactX, exactY: point.exactY,
+                        locationIsApproximate: point.approximateLocation)
+                    if point.stationary { result.contactOrder = 2 }
+                    try append(result)
                 }
-            } catch { zerosDiagnostic = try recoverable(error) }
-            var locatedAllContacts = false
+                if elementary.zerosEnumerated {
+                    zeros = enumerated(elementary.points.filter { $0.kind == .zero },
+                        method: "Exact zero set of a standard function with an affine argument.")
+                }
+                if elementary.stationaryPointsEnumerated {
+                    stationary = enumerated(elementary.points.filter(\.stationary),
+                        method: "The affine argument has nonzero slope. The outer derivative determines all stationary points in this interval.")
+                }
+            }
+            if zeros == nil {
+                do {
+                    let solved = try engine.solve("(\(body))=0", variable: variable, interval: interval)
+                    zeros = solved
+                    let exact = try exactRootValues(solved, engine: engine)
+                    var verifiedExactProjections = [Double: Int]()
+                    for root in exact {
+                        let value = try engine.evaluate(expression, bindings: [variable: .exact(root)])
+                        guard case .exact(let result) = value, result.isZero else { continue }
+                        verifiedExactProjections[try root.binary64(), default: 0] += 1
+                        if let point = try exactPoint(root, value: result, kind: .zero,
+                            method: "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.") { try append(point) }
+                    }
+                    for x in solved.roots {
+                        // Match each exact result once. Distinct algebraic roots
+                        // can round onto the same coordinate as a rational root.
+                        if let count = verifiedExactProjections[x], count > 0 {
+                            verifiedExactProjections[x] = count - 1
+                            continue
+                        }
+                        try Task.checkCancellation()
+                        let y = try engine.evaluateReal(expression, variables: [variable: x])
+                        let isExact = try verifiedExactProjections[x] == nil && exactZero(expression, x: x, variable: variable, engine: engine)
+                        try append(.init(x: x, y: y, kind: .zero, isProven: isExact,
+                            method: isExact ? "Exact substitution verifies this real zero in the original expression." : "The shared solver verified this numeric root against the original expression; completeness is reported separately.",
+                            exactX: isExact ? try Rational(exactBinary64: x).description : nil, exactY: isExact ? "0" : nil,
+                            locationIsApproximate: !isExact))
+                    }
+                } catch { zerosDiagnostic = try recoverable(error) }
+            }
+            var locatedAllContacts = elementary?.stationaryPointsEnumerated == true
             var contactLocations = [Double: Int]()
             if rational != nil {
                 do {
@@ -132,7 +167,9 @@ public enum FunctionFeatureAnalyzer {
             do {
                 let derived = try engine.derivative(expression, variable: variable)
                 derivative = derived
-                stationary = try engine.solve("(\(derived))=0", variable: variable, interval: interval)
+                if stationary == nil {
+                    stationary = try engine.solve("(\(derived))=0", variable: variable, interval: interval)
+                }
                 if !locatedAllContacts {
                     for x in stationary?.roots ?? [] {
                         try Task.checkCancellation()
@@ -155,7 +192,7 @@ public enum FunctionFeatureAnalyzer {
             // A rational expression is smooth throughout its original domain.
             // Solving its denominators again and evaluating at rounded roots
             // would turn excluded points into fictitious finite extrema.
-            let boundaries = rational == nil ? (domain.boundaryCandidates ?? []) : []
+            let boundaries = rational == nil && elementary == nil ? (domain.boundaryCandidates ?? []) : []
             for boundary in boundaries.prefix(64) {
                 try Task.checkCancellation()
                 do {
@@ -226,7 +263,7 @@ public enum FunctionFeatureAnalyzer {
         let conditions = rational?.domainConditions ?? domain.conditions.map { item in item.when.map { "When \($0): \(item.condition)" } ?? item.condition }
         notes += ["Numerical searches use the displayed interval and do not prove global completeness.",
             "isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections."]
-        if rational == nil { notes.append("Real-elementary conditions retain branch guards; complex intermediates may extend the final real-valued domain. No complete domain proof is claimed.") }
+        if rational == nil && elementary == nil { notes.append("Real-elementary conditions retain branch guards; complex intermediates may extend the final real-valued domain. No complete domain proof is claimed.") }
         let freeSymbols = domain.freeSymbols ?? expression.symbols.sorted()
         let known = MathEngine.builtinConstantNames.union(engine.constants.keys.map(MathEngine.canonicalIdentifier))
         let missing = freeSymbols.filter { $0 != variable && !known.contains($0) }
@@ -234,10 +271,11 @@ public enum FunctionFeatureAnalyzer {
             ? (freeSymbols.contains(variable) ? "function" : "constant") : "unresolved"
         var report = FunctionFeatureAnalysis(expression: body, variable: variable, classification: classification,
             freeSymbols: freeSymbols, searchInterval: [interval.lowerBound, interval.upperBound], domainConditions: conditions,
-            domainConditionsComplete: rational != nil, domain: domain, rational: rational, zeros: zeros, zerosDiagnostic: zerosDiagnostic,
+            domainConditionsComplete: rational != nil || elementary != nil, domain: domain, rational: rational, zeros: zeros, zerosDiagnostic: zerosDiagnostic,
             derivative: derivative?.description, derivativeDiagnostic: derivativeDiagnostic, stationaryCandidates: stationary,
             keyPoints: points.sorted { $0.x == $1.x ? $0.kind.rawValue < $1.kind.rawValue : $0.x < $1.x },
-            excludedCandidates: rational?.excludedPoints?.roots ?? [], comparisons: intersections, notes: Array(Set(notes)).sorted())
+            excludedCandidates: rational?.excludedPoints?.roots ?? elementary?.verticalAsymptotes.map(\.x) ?? [], comparisons: intersections, notes: Array(Set(notes)).sorted())
+        report.elementary = elementary
         report.unboundSymbols = domain.freeSymbols == nil ? nil : missing
         return report
     }

@@ -142,7 +142,18 @@ extension MathEngine {
         case .unary("+", let child): return try rationalPolynomial(child, variable: variable, depth: depth + 1)
         case .binary(let op, let a, let b):
             guard let left = try rationalPolynomial(a, variable: variable, depth: depth + 1) else { return nil }
-            if op == "^", let value = try exactConstantRational(b, variable: variable), value.isInteger, let exponent = value.numerator.int64Value, exponent >= -64 && exponent <= 64 {
+            if op == "^", let value = try exactConstantRational(b, variable: variable), value.isInteger,
+               let exponent = value.numerator.int64Value, (-100_000...100_000).contains(exponent) {
+                if abs(exponent) > 64 {
+                    // The degree budget concerns powers of the variable.
+                    // A pure constant coefficient follows ordinary exact
+                    // arithmetic, including the existing 100000-digit limit.
+                    guard let constant = try exactConstantRational(a, variable: variable) else { return nil }
+                    if constant.isZero && exponent < 0 { return (.one, .zero) }
+                    let coefficient = try constant.power(Int(exponent))
+                    _ = try checked(.exact(coefficient))
+                    return (Polynomial([coefficient]), .one)
+                }
                 if exponent == 0 {
                     // The solver separately retains all original zero-base and
                     // denominator exclusions. An everywhere-zero/undefined base

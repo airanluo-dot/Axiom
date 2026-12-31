@@ -315,6 +315,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -338,6 +344,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "Real radians and explicit symbolic turns, domains, 138 native, CLI and MCP checks."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -2658,6 +2670,12 @@
           "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
           "record": "Docs/Evidence/Cloud-GraphContacts.json",
           "scope": "Exact one-sided pole limits, signs, orders and end behavior for the tested rational expressions."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -2675,6 +2693,12 @@
           "sourceFingerprint": "13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea",
           "record": "Docs/Evidence/Cloud-QuadraticProjection.json",
           "scope": "Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -2692,6 +2716,12 @@
           "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
           "record": "Docs/Evidence/Cloud-GraphContacts.json",
           "scope": "Proved local minima, maxima and flat inflections at rational and quadratic roots."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -5782,6 +5812,12 @@
           "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
           "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
           "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -5800,6 +5836,12 @@
           "result": "Docs/Evidence/Build46-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
           "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -5846,6 +5888,12 @@
           "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
           "record": "Docs/Evidence/Cloud-GraphContacts.json",
           "scope": "The analyzer returns the exact first nonzero derivative order and proof basis. Native display pending."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -7537,19 +7585,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Merged the native isolation change from a6e9daa after confirming both of its parents were already in this branch. The Linux checks passed 25/25 gate controls, verified the one actual archived Build 58 raster case, and matched the Build 63 window hierarchy byte for byte. All six matrix replay XCTest and 124/124 cases per helper passed. Current macOS execution of the isolated test product is pending.",
+    "validation": "Affine elementary graph reports retain exact quarter-turn locations, finite endpoints and oriented limits. The real helpers passed 77/77 new cases each. Earlier helpers had no elementary report field. A separate large-shift test initially failed. Constant powers now retain the scalar range without increasing the degree limit for variable powers. All 66 focused Linux XCTest passed with the original large shifts. Domain, radian, rational graph, scope and student cross-read regressions passed.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "0bcf788b2ad625e854feec8a1694d25b35445a31",
+    "implementationParent": "d5449b742acfb1978ccf52115c8a36a862aa8496",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "1bf3c1e8ceac5b0633bc83014018271c1d76e48f7b62bdedc083cc55e3f5228d",
+    "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-NativeRasterGate.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ElementaryGraphs.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

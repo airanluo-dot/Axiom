@@ -61,6 +61,7 @@ SUITES = (
     'test_radian_reference.py',
     'test_graph_contact_reference.py',
     'test_reciprocal_domain_reference.py',
+    'test_elementary_graph_reference.py',
     'test_student_workflow.py',
 )
 

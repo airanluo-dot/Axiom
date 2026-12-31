@@ -31,6 +31,7 @@ struct NativeFunctionFeatureView: View {
             }
             if let diagnostic = report.zerosDiagnostic { detail(diagnostic) }
             if let rational = report.rational { rationalDetails(rational) }
+            if let elementary = report.elementary { elementaryDetails(elementary) }
             if !report.keyPoints.isEmpty {
                 heading("关键点", english: "Key points")
                 ForEach(Array(report.keyPoints.enumerated()), id: \.offset) { _, point in pointRow(point) }
@@ -78,24 +79,41 @@ struct NativeFunctionFeatureView: View {
         }
     }
 
+    @ViewBuilder private func elementaryDetails(_ analysis: ElementaryGraphAnalysis) -> some View {
+        if !analysis.verticalAsymptotes.isEmpty {
+            heading("垂直渐近线", english: "Vertical asymptotes")
+            verticalLimits(analysis.verticalAsymptotes)
+        }
+        if !analysis.horizontalAsymptotes.isEmpty {
+            heading("水平渐近线", english: "Horizontal asymptotes")
+            ForEach(Array(analysis.horizontalAsymptotes.enumerated()), id: \.offset) { _, limit in
+                formula("\(report.variable) → \(side(limit.direction))，y → " + displayValue(limit.exactY))
+                    .accessibilityIdentifier("function.asymptote.horizontal")
+            }
+        }
+    }
+
+    private func verticalLimits(_ poles: [GraphVerticalAsymptote]) -> some View {
+        ForEach(Array(poles.enumerated()), id: \.offset) { _, pole in
+            VStack(alignment: .leading, spacing: 3) {
+                formula("\(report.variable) = " + displayValue(pole.exactX))
+                if let order = pole.poleOrder { detail("\(order) 阶极点") }
+                if let left = pole.leftLimit { detail("从左趋近 \(side(left))") }
+                if let right = pole.rightLimit { detail("从右趋近 \(side(right))") }
+            }
+            .help(pole.method)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("function.asymptote.vertical")
+        }
+    }
+
     @ViewBuilder private func rationalDetails(_ analysis: RationalGraphAnalysis) -> some View {
         if let equation = analysis.poleEquation, analysis.realPoleCount != 0 {
             heading("垂直渐近线", english: "Vertical asymptotes")
             if let count = analysis.realPoleCount {
                 detail("实轴上共有 \(count) 条，下面列出分析范围内已确定的极限。")
             }
-            if let poles = analysis.verticalAsymptotes {
-                ForEach(Array(poles.enumerated()), id: \.offset) { _, pole in
-                    VStack(alignment: .leading, spacing: 3) {
-                        formula("\(report.variable) = " + displayValue(pole.exactX))
-                        if let order = pole.poleOrder { detail("\(order) 阶极点") }
-                        detail("从左趋近 \(side(pole.leftLimit))，从右趋近 \(side(pole.rightLimit))")
-                    }
-                    .help(pole.method)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier("function.asymptote.vertical")
-                }
-            }
+            if let poles = analysis.verticalAsymptotes { verticalLimits(poles) }
             if analysis.verticalAsymptotes?.count != analysis.realPoleCount || analysis.realPoleCount == nil {
                 formula(equation)
                 if let result = analysis.poles { solution(result) }
@@ -201,7 +219,7 @@ struct NativeFunctionFeatureView: View {
     }
 
     private func displayValue(_ value: String) -> String {
-        value.replacingOccurrences(of: "builtin(sqrt,", with: "√(")
+        value.replacingOccurrences(of: "builtin(sqrt,", with: "√(").replacingOccurrences(of: "builtin(pi)", with: "π")
     }
 
     private func heading(_ chinese: String, english: String) -> some View {

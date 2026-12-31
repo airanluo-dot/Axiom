@@ -1,0 +1,3399 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "sin-0",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sin((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.921fb54442d18p+0",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.921fb54442d18p+0",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sin-1",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sin((-2)*x+(1))",
+          "angleMode": "radians",
+          "lower": -4,
+          "upper": 4
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.121fb54442d18p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.243f6a8885a31p-2",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.521fb54442d18p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.b6a7a2955385ep+1",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.db2f8fe6643a4p+0",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.090fdaa22168cp+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.490fdaa22168cp+0",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.6d97c7f3321d2p+1",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.d21fb54442d18p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sin-2",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sin((3/5)*x+(-1/7))",
+          "angleMode": "radians",
+          "lower": -10,
+          "upper": 10
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.30a084c5131c5p+1",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.3fdd789450102p+2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.e76aaec616921p+2",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.02f24b32483cep+3",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.5e576032c9f7cp+2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6d94540206eb9p+1",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.e79e79e79e79ep-3",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sin-3",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sin((1)*x+(0))",
+          "angleMode": "degrees",
+          "lower": -360,
+          "upper": 360
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.0e00000000000p+8",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.6800000000000p+6",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.6800000000000p+7",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.6800000000000p+8",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.0e00000000000p+8",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.6800000000000p+6",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.6800000000000p+7",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6800000000000p+8",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sin-4",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sin((-3)*x+(15))",
+          "angleMode": "degrees",
+          "lower": -100,
+          "upper": 115
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.5400000000000p+6",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.9000000000000p+4",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.b800000000000p+5",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.0400000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.1800000000000p+5",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.4000000000000p+2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.7c00000000000p+6",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sin-5",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sin((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -1.5707963267948966,
+          "upper": 1.5707963267948966
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sin-6",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sin((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": 1.5707963267948963,
+          "upper": 1.5707963267948968
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x1.921fb54442d18p+0",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cos-0",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cos((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.921fb54442d18p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.921fb54442d18p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cos-1",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cos((-2)*x+(1))",
+          "angleMode": "radians",
+          "lower": -4,
+          "upper": 4
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.121fb54442d18p+0",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.243f6a8885a31p-2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.521fb54442d18p+1",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.b6a7a2955385ep+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.db2f8fe6643a4p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.090fdaa22168cp+1",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.490fdaa22168cp+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6d97c7f3321d2p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.d21fb54442d18p+1",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cos-2",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cos((3/5)*x+(-1/7))",
+          "angleMode": "radians",
+          "lower": -10,
+          "upper": 10
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.30a084c5131c5p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.3fdd789450102p+2",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.e76aaec616921p+2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.02f24b32483cep+3",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.5e576032c9f7cp+2",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.6d94540206eb9p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.e79e79e79e79ep-3",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cos-3",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cos((1)*x+(0))",
+          "angleMode": "degrees",
+          "lower": -360,
+          "upper": 360
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.0e00000000000p+8",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.6800000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.6800000000000p+7",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.6800000000000p+8",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.0e00000000000p+8",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6800000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6800000000000p+7",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.6800000000000p+8",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cos-4",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cos((-3)*x+(15))",
+          "angleMode": "degrees",
+          "lower": -100,
+          "upper": 115
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.5400000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.9000000000000p+4",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.b800000000000p+5",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.0400000000000p+6",
+            "-0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.1800000000000p+5",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.4000000000000p+2",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.7c00000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cos-5",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cos((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -1.5707963267948966,
+          "upper": 1.5707963267948966
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cos-6",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cos((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": 1.5707963267948963,
+          "upper": 1.5707963267948968
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x1.921fb54442d18p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "tan-0",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "tan((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.921fb54442d18p+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.921fb54442d18p+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "tan-1",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "tan((-2)*x+(1))",
+          "angleMode": "radians",
+          "lower": -4,
+          "upper": 4
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.121fb54442d18p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.521fb54442d18p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.090fdaa22168cp+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.d21fb54442d18p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.243f6a8885a31p-2",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "-0x1.b6a7a2955385ep+1",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "-0x1.db2f8fe6643a4p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.490fdaa22168cp+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.6d97c7f3321d2p+1",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "tan-2",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "tan((3/5)*x+(-1/7))",
+          "angleMode": "radians",
+          "lower": -10,
+          "upper": 10
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.3fdd789450102p+2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.5e576032c9f7cp+2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.e79e79e79e79ep-3",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.30a084c5131c5p+1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "-0x1.e76aaec616921p+2",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.02f24b32483cep+3",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.6d94540206eb9p+1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "tan-3",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "tan((1)*x+(0))",
+          "angleMode": "degrees",
+          "lower": -360,
+          "upper": 360
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.6800000000000p+7",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.6800000000000p+8",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6800000000000p+7",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6800000000000p+8",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.0e00000000000p+8",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "-0x1.6800000000000p+6",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.0e00000000000p+8",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.6800000000000p+6",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "tan-4",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "tan((-3)*x+(15))",
+          "angleMode": "degrees",
+          "lower": -100,
+          "upper": 115
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.b800000000000p+5",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.0400000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.4000000000000p+2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.5400000000000p+6",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "-0x1.9000000000000p+4",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.1800000000000p+5",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.7c00000000000p+6",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "tan-5",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "tan((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -1.5707963267948966,
+          "upper": 1.5707963267948966
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "tan-6",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "tan((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": 1.5707963267948963,
+          "upper": 1.5707963267948968
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [],
+        "vertical": [
+          [
+            "0x1.921fb54442d18p+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cot-0",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cot((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.921fb54442d18p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.921fb54442d18p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "0x0.0p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cot-1",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cot((-2)*x+(1))",
+          "angleMode": "radians",
+          "lower": -4,
+          "upper": 4
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.243f6a8885a31p-2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.b6a7a2955385ep+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.db2f8fe6643a4p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.490fdaa22168cp+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6d97c7f3321d2p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.121fb54442d18p+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "-0x1.521fb54442d18p+1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.090fdaa22168cp+1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.d21fb54442d18p+1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cot-2",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cot((3/5)*x+(-1/7))",
+          "angleMode": "radians",
+          "lower": -10,
+          "upper": 10
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.30a084c5131c5p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.e76aaec616921p+2",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.02f24b32483cep+3",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6d94540206eb9p+1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.3fdd789450102p+2",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.5e576032c9f7cp+2",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.e79e79e79e79ep-3",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cot-3",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cot((1)*x+(0))",
+          "angleMode": "degrees",
+          "lower": -360,
+          "upper": 360
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.0e00000000000p+8",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.6800000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.0e00000000000p+8",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.6800000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.6800000000000p+7",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "-0x1.6800000000000p+8",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x0.0p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.6800000000000p+7",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.6800000000000p+8",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cot-4",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cot((-3)*x+(15))",
+          "angleMode": "degrees",
+          "lower": -100,
+          "upper": 115
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.5400000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "-0x1.9000000000000p+4",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.1800000000000p+5",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.7c00000000000p+6",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.b800000000000p+5",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.0400000000000p+6",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.4000000000000p+2",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cot-5",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cot((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -1.5707963267948966,
+          "upper": 1.5707963267948966
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [],
+        "vertical": [
+          [
+            "0x0.0p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "cot-6",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cot((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": 1.5707963267948963,
+          "upper": 1.5707963267948968
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x1.921fb54442d18p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "csc-0",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "csc((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.921fb54442d18p+0",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.921fb54442d18p+0",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "0x0.0p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "csc-1",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "csc((-2)*x+(1))",
+          "angleMode": "radians",
+          "lower": -4,
+          "upper": 4
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.243f6a8885a31p-2",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.b6a7a2955385ep+1",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.db2f8fe6643a4p+0",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.490fdaa22168cp+0",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.6d97c7f3321d2p+1",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.121fb54442d18p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "-0x1.521fb54442d18p+1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.090fdaa22168cp+1",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.d21fb54442d18p+1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "csc-2",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "csc((3/5)*x+(-1/7))",
+          "angleMode": "radians",
+          "lower": -10,
+          "upper": 10
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.30a084c5131c5p+1",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.e76aaec616921p+2",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.02f24b32483cep+3",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.6d94540206eb9p+1",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.3fdd789450102p+2",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.5e576032c9f7cp+2",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.e79e79e79e79ep-3",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "csc-3",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "csc((1)*x+(0))",
+          "angleMode": "degrees",
+          "lower": -360,
+          "upper": 360
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.0e00000000000p+8",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "-0x1.6800000000000p+6",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.0e00000000000p+8",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.6800000000000p+6",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.6800000000000p+7",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "-0x1.6800000000000p+8",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x0.0p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.6800000000000p+7",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.6800000000000p+8",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "csc-4",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "csc((-3)*x+(15))",
+          "angleMode": "degrees",
+          "lower": -100,
+          "upper": 115
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.5400000000000p+6",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.9000000000000p+4",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.1800000000000p+5",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.7c00000000000p+6",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.b800000000000p+5",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.0400000000000p+6",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.4000000000000p+2",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "csc-5",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "csc((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -1.5707963267948966,
+          "upper": 1.5707963267948966
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [],
+        "vertical": [
+          [
+            "0x0.0p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "csc-6",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "csc((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": 1.5707963267948963,
+          "upper": 1.5707963267948968
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x1.921fb54442d18p+0",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sec-0",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sec((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.921fb54442d18p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.921fb54442d18p+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sec-1",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sec((-2)*x+(1))",
+          "angleMode": "radians",
+          "lower": -4,
+          "upper": 4
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.121fb54442d18p+0",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.521fb54442d18p+1",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.090fdaa22168cp+1",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.d21fb54442d18p+1",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.243f6a8885a31p-2",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "-0x1.b6a7a2955385ep+1",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "-0x1.db2f8fe6643a4p+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.490fdaa22168cp+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.6d97c7f3321d2p+1",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sec-2",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sec((3/5)*x+(-1/7))",
+          "angleMode": "radians",
+          "lower": -10,
+          "upper": 10
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.3fdd789450102p+2",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.5e576032c9f7cp+2",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.e79e79e79e79ep-3",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.30a084c5131c5p+1",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "-0x1.e76aaec616921p+2",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.02f24b32483cep+3",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.6d94540206eb9p+1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sec-3",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sec((1)*x+(0))",
+          "angleMode": "degrees",
+          "lower": -360,
+          "upper": 360
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.6800000000000p+7",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "-0x1.6800000000000p+8",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ],
+          [
+            "0x1.6800000000000p+7",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.6800000000000p+8",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.0e00000000000p+8",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "-0x1.6800000000000p+6",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.0e00000000000p+8",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.6800000000000p+6",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sec-4",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sec((-3)*x+(15))",
+          "angleMode": "degrees",
+          "lower": -100,
+          "upper": 115
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "-0x1.b800000000000p+5",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.0400000000000p+6",
+            "-0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ],
+          [
+            "0x1.4000000000000p+2",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.5400000000000p+6",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "-0x1.9000000000000p+4",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ],
+          [
+            "0x1.1800000000000p+5",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ],
+          [
+            "0x1.7c00000000000p+6",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sec-5",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sec((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": -1.5707963267948966,
+          "upper": 1.5707963267948966
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "sec-6",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sec((1)*x+(0))",
+          "angleMode": "radians",
+          "lower": 1.5707963267948963,
+          "upper": 1.5707963267948968
+        }
+      },
+      "expected": {
+        "basis": "Quarter-turn grid with independent sign and magnitude probes at 130 and 240 decimal places.",
+        "points": [],
+        "vertical": [
+          [
+            "0x1.921fb54442d18p+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "log-positive",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "ln(2*x-1)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "log t goes to negative infinity from the positive side.",
+        "points": [
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "0x1.0000000000000p-1",
+            null,
+            "negativeInfinity",
+            null
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "log-negative",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "log10(3-2*x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "The decreasing affine argument is positive on the left.",
+        "points": [
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "0x1.8000000000000p+0",
+            "negativeInfinity",
+            null,
+            null
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "log-reversed",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "log(2*x+1,1/2)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "A base between zero and one reverses the limit.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.0000000000000p-1",
+            null,
+            "positiveInfinity",
+            null
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "log-two",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "log2(x+2)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Base 2 exceeds one.",
+        "points": [
+          [
+            "-0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.0000000000000p+1",
+            null,
+            "negativeInfinity",
+            null
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "exp-negative",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "exp(-x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "The exponent tends to negative infinity on the right.",
+        "points": [],
+        "vertical": [],
+        "horizontal": [
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": false
+      }
+    },
+    {
+      "id": "exp-positive",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "exp(2*x+1)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "The exponent tends to negative infinity on the left.",
+        "points": [],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": false
+      }
+    },
+    {
+      "id": "elementary-0",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sqrt(x-1)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-1",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "root(2-3*x,4)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x1.5555555555555p-1",
+            "0x0.0p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "0x1.5555555555555p-1",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-2",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "root(1-2*x,-4)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [
+          [
+            "0x1.0000000000000p-1",
+            "positiveInfinity",
+            null,
+            null
+          ]
+        ],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-3",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "root(x,-3)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [
+          [
+            "0x0.0p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            null
+          ]
+        ],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-4",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "root(x,-1)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [
+          [
+            "0x0.0p+0",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-5",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cbrt(x+1)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "-0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-6",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sinh(2*x-3)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x1.8000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-7",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "cosh(x+1)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "-0x1.0000000000000p+0",
+            "0x1.0000000000000p+0",
+            "localMinimum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-8",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "sech(1-2*x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x1.0000000000000p-1",
+            "0x1.0000000000000p+0",
+            "localMaximum",
+            true
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-9",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "tanh(-x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x1.0000000000000p+0"
+          ],
+          [
+            "positiveInfinity",
+            "-0x1.0000000000000p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-10",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "coth(2*x+1)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [
+          [
+            "-0x1.0000000000000p-1",
+            "negativeInfinity",
+            "positiveInfinity",
+            1
+          ]
+        ],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "-0x1.0000000000000p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x1.0000000000000p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-11",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "csch(1-2*x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [
+          [
+            "0x1.0000000000000p-1",
+            "positiveInfinity",
+            "negativeInfinity",
+            1
+          ]
+        ],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-12",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "asinh(x-1)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-13",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "acosh(x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-14",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "atanh(2*x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.0000000000000p-1",
+            null,
+            "negativeInfinity",
+            null
+          ],
+          [
+            "0x1.0000000000000p-1",
+            "positiveInfinity",
+            null,
+            null
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-15",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "arctanh(-x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "-0x1.0000000000000p+0",
+            null,
+            "positiveInfinity",
+            null
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "negativeInfinity",
+            null,
+            null
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-16",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "acoth(x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [
+          [
+            "-0x1.0000000000000p+0",
+            "negativeInfinity",
+            null,
+            null
+          ],
+          [
+            "0x1.0000000000000p+0",
+            null,
+            "positiveInfinity",
+            null
+          ]
+        ],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-17",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "asech(2-x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [
+          [
+            "0x1.0000000000000p+1",
+            "positiveInfinity",
+            null,
+            null
+          ]
+        ],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-18",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "acsch(-x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [
+          [
+            "0x0.0p+0",
+            "positiveInfinity",
+            "negativeInfinity",
+            null
+          ]
+        ],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-19",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "asin(x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "-0x1.0000000000000p+0",
+            "-0x1.921fb54442d18p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x1.921fb54442d18p+0",
+            "localMaximum",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-20",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "acos(-x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "-0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "-0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x1.921fb54442d18p+1",
+            "localMaximum",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-21",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "asec(x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "-0x1.0000000000000p+0",
+            "0x1.921fb54442d18p+1",
+            "localMaximum",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x1.921fb54442d18p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x1.921fb54442d18p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-22",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "acsc(x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "-0x1.0000000000000p+0",
+            "-0x1.921fb54442d18p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x1.921fb54442d18p+0",
+            "localMaximum",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x0.0p+0"
+          ],
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-23",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "atan(-x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x1.921fb54442d18p+0"
+          ],
+          [
+            "positiveInfinity",
+            "-0x1.921fb54442d18p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-24",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "acot(x)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x1.921fb54442d18p+1"
+          ],
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-25",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "ln(x-10)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [],
+        "horizontal": [],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "elementary-26",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "root(x-10,-2)",
+          "angleMode": "radians",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Standard real principal branch, monotonicity, endpoint values and one-sided limits in argument order.",
+        "points": [],
+        "vertical": [],
+        "horizontal": [
+          [
+            "positiveInfinity",
+            "0x0.0p+0"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "degrees-arcsec",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "arcsec(x)",
+          "angleMode": "degrees",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Principal degree branch, including both domain endpoints.",
+        "points": [
+          [
+            "-0x1.0000000000000p+0",
+            "0x1.6800000000000p+7",
+            "localMaximum",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "localMinimum",
+            false
+          ],
+          [
+            "0x1.0000000000000p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x1.6800000000000p+6"
+          ],
+          [
+            "positiveInfinity",
+            "0x1.6800000000000p+6"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    },
+    {
+      "id": "degrees-atan",
+      "request": {
+        "operation": "analyze",
+        "arguments": {
+          "expression": "arctan(-2*x)",
+          "angleMode": "degrees",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "basis": "Reverse finite end limits for decreasing input in degrees.",
+        "points": [
+          [
+            "0x0.0p+0",
+            "0x0.0p+0",
+            "zero",
+            false
+          ]
+        ],
+        "vertical": [],
+        "horizontal": [
+          [
+            "negativeInfinity",
+            "0x1.6800000000000p+6"
+          ],
+          [
+            "positiveInfinity",
+            "-0x1.6800000000000p+6"
+          ]
+        ],
+        "enumerateZeros": true
+      }
+    }
+  ]
+}
