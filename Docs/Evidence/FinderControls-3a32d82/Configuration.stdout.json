@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "originalStudentConfiguration": {
+    "passed": true,
+    "checks": [
+      "unique-PBX-object-identifiers",
+      "UI-product-and-source-group",
+      "shared-serial-active-scheme",
+      "Xcode-only-test-target",
+      "two-independent-UI-case-declarations"
+    ],
+    "xcodeProjectParse": "not-run",
+    "macOSCompile": "not-run",
+    "nativeUI": "not-run"
+  },
+  "checks": [
+    "unique-PBX-objects",
+    "independent-D-UI-target",
+    "explicit-app-build",
+    "serial-one-case-scheme",
+    "unchanged-original-two-case-target",
+    "no-workspace-or-pasteboard-injection"
+  ],
+  "xcodeProjectParse": "not-run",
+  "macOSCompile": "not-run",
+  "nativeUI": "not-run"
+}
