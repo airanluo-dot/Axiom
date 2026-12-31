@@ -1,0 +1,76 @@
+{
+  "caseCount" : 4,
+  "cases" : [
+    {
+      "actualAST" : "(a_1 * sqrt(9))",
+      "actualValue" : "6",
+      "astEqual" : true,
+      "binding" : "a_1",
+      "expectedAST" : "(a_1 * sqrt(9))",
+      "expectedSource" : "a_1*sqrt(9)",
+      "expectedValue" : "6",
+      "generatedSource" : "{a}_{1}*sqrt(9)",
+      "id" : "a_1",
+      "original" : "a_1",
+      "reopenedASTEqual" : true,
+      "reopenedRootPresent" : true,
+      "reopenedSource" : "{a}_{1}*sqrt(9)",
+      "valueEqual" : true
+    },
+    {
+      "actualAST" : "(a' * sqrt(9))",
+      "actualValue" : "6",
+      "astEqual" : true,
+      "binding" : "a'",
+      "expectedAST" : "(a' * sqrt(9))",
+      "expectedSource" : "a'*sqrt(9)",
+      "expectedValue" : "6",
+      "generatedSource" : "a′*sqrt(9)",
+      "id" : "a′",
+      "original" : "a′",
+      "reopenedASTEqual" : true,
+      "reopenedRootPresent" : true,
+      "reopenedSource" : "a′*sqrt(9)",
+      "valueEqual" : true
+    },
+    {
+      "actualAST" : "(a'' * sqrt(9))",
+      "actualValue" : "6",
+      "astEqual" : true,
+      "binding" : "a''",
+      "expectedAST" : "(a'' * sqrt(9))",
+      "expectedSource" : "a''*sqrt(9)",
+      "expectedValue" : "6",
+      "generatedSource" : "a″*sqrt(9)",
+      "id" : "a″",
+      "original" : "a″",
+      "reopenedASTEqual" : true,
+      "reopenedRootPresent" : true,
+      "reopenedSource" : "a″*sqrt(9)",
+      "valueEqual" : true
+    },
+    {
+      "actualAST" : "(a''' * sqrt(9))",
+      "actualValue" : "6",
+      "astEqual" : true,
+      "binding" : "a'''",
+      "expectedAST" : "(a''' * sqrt(9))",
+      "expectedSource" : "a'''*sqrt(9)",
+      "expectedValue" : "6",
+      "generatedSource" : "a‴*sqrt(9)",
+      "id" : "a‴",
+      "original" : "a‴",
+      "reopenedASTEqual" : true,
+      "reopenedRootPresent" : true,
+      "reopenedSource" : "a‴*sqrt(9)",
+      "valueEqual" : true
+    }
+  ],
+  "failedCases" : [
+
+  ],
+  "nativeUIExecuted" : false,
+  "schemaVersion" : 1,
+  "sourceCommit" : "1477341b943269d37f49e7c14d5dc86f0d56e37c",
+  "sourceFingerprint" : "1fc43b91d6827d82d94f7fcf480a4ae86137081cbc3344d9ada33e64c005a91d"
+}

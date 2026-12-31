@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "phase": "actual-current-cloud-normalized-correction",
+  "sourceCommit": "1477341b943269d37f49e7c14d5dc86f0d56e37c",
+  "sourceFingerprint": "1fc43b91d6827d82d94f7fcf480a4ae86137081cbc3344d9ada33e64c005a91d",
+  "adoptedProductCommit": "ab55eba10caff9192146db7fb9794b39568b4af3",
+  "productSourcesTree": "50f9a8365f1be51eb1dc2fab1dfc4294e5839845",
+  "adoptedProductSourcesTree": "50f9a8365f1be51eb1dc2fab1dfc4294e5839845",
+  "productSourcesMatchAdoptedCloud": true,
+  "baseCommit": "c49e3e10305a6f07063ef75579e7ea7fa8917815",
+  "worktreeChanges": [],
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52948148339",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52948148339/job/163930828136",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "version": {
+    "build": "66",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": {
+    "axiom": "59a40164480598fbdf413f57f6a9e768e5cba3932d6b77cf71ed864aebc2553e",
+    "axiom-mcp": "2fc8bd6c6ac2877238f5d11d9e5e0bf0648526517c8c33b04471d31f04d87ec6"
+  },
+  "fixtureSHA256": "cc2c8c5f6e2414812066472ab1067e79bc77a3b93b2584e2b444be931972f7b9",
+  "scriptSHA256": "054899a895c70481cf2c4b5d24c30da293dce2b3e5be54e37e4ba9f9100f75c4",
+  "original18FixtureUnchangedFromFailedBaseline": true,
+  "xctest": {
+    "executed": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+  },
+  "freshEditorReplay": {
+    "requiredMethods": 3,
+    "exitCode": 0,
+    "testsSHA256": "b957cbdd00789b9a55b8f37c176b5490078dafa42e44bfc70fa01cb6bca1c4ad",
+    "note": "The existing --exercise-editor gate verifies the exact three method identities and rejects any skip/failure/error. These repeat methods already in the 23-test suite; they are not three additional distinct feature cases."
+  },
+  "originalInterfaces": {
+    "caseCount": 18,
+    "cliPassed": 18,
+    "mcpPassed": 18,
+    "verificationIssues": []
+  },
+  "normalizedInterfaces": {
+    "distinctInputs": 4,
+    "serializationsPerInput": 2,
+    "caseCount": 8,
+    "cliPassed": 8,
+    "mcpPassed": 8,
+    "passed": true
+  },
+  "legacyContext": {
+    "caseCount": 10,
+    "cliPassed": 10,
+    "mcpPassed": 10,
+    "verificationErrors": []
+  },
+  "artifactMetadata": [
+    {
+      "id": 18321958712,
+      "name": "Formula-insertion-boundary-1477341b943269d37f49e7c14d5dc86f0d56e37c",
+      "size_in_bytes": 206782,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321958712",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321958712/zip",
+      "expired": false,
+      "created_at": "2026-12-31T10:31:42Z",
+      "expires_at": "2027-01-14T10:31:41Z",
+      "updated_at": "2026-12-31T10:31:42Z",
+      "digest": "sha256:d668ead7299d1ecdf29bcdff35aeefe511ca4d09da8091497b488daae1178d7f",
+      "workflow_run": {
+        "id": 52948148339,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/formula-insertion-boundary-20261231",
+        "head_sha": "1477341b943269d37f49e7c14d5dc86f0d56e37c"
+      }
+    }
+  ],
+  "artifactDigestIndependentlyRecomputed": false,
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "scope": "Actual shared editor model, parser/value identity, saved-source reparse, executable protocols and existing interchange. Native rendering, physical keyboard, IME and VoiceOver are not established by this Linux run."
+}

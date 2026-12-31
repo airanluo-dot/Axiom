@@ -1,5 +1,7 @@
 # 结构插入边界与用户函数语义
 
+当前专项结果：采用 cloud ab55eba 的实现，1477341 的独立 Linux CI 已通过 23 项专项 XCTest、原 18 项及尾部生成/重开 8 次每接口校验。原生界面与全部 358 项最终验收仍 pending。下文保留各次真实失败和准备纠正历史。
+
 ## 原始缺口与固定基线
 
 只读审查发现：在原子字段 `a` 末尾插入平方根、填入 `9` 后，
@@ -237,7 +239,7 @@ Linux 先在未修改的编辑器上独立生成了 18 条输入。原始 12 条
 后续直接复用该实现、Int64 测试类型修正和更强的 xunit/接口检查，不重复实现或覆盖。
 专项 workflow 的 phase 需由 baseline 改为 correction，随后验证真实组合；此处尚未声称该组合通过。
 
-## 当前专项候选：复用 ab55eba，待独立 CI
+## 最终采用的专项实现：复用 ab55eba
 
 此候选的产品 Sources 和测试源完整采用 cloud `ab55eba10caff9192146db7fb9794b39568b4af3`，
 没有再写另一份边界算法。四条原固定输入与对应方法的全部 AST/值/重开断言经逐字核对未变；
@@ -247,3 +249,28 @@ Linux 先在未修改的编辑器上独立生成了 18 条输入。原始 12 条
 
 保留之前两轮真实数学失败及测试准备失败，来源和结果均独立标明。此候选尚未有自己的 CI
 结果；不以其他窗口的本地收据替代它。无额外 Mac/PR/main/版本/发行操作，358 项最终验收仍 pending。
+
+## 独立 CI 已通过，原生验收仍待执行
+
+最终候选 `1477341b943269d37f49e7c14d5dc86f0d56e37c` 的
+[run 52948148339/job163930828136](https://github.com/airanluo-dot/Axiom/actions/runs/52948148339/job/163930828136)
+已成功。实际 Swift 6.2.4 / Linux x86_64，helpers 自报 Build 66，源码指纹
+`1fc43b91d6827d82d94f7fcf480a4ae86137081cbc3344d9ada33e64c005a91d`，`worktreeChanges=[]`。已单独核对实际 Sources tree
+`50f9a8365f1be51eb1dc2fab1dfc4294e5839845` 与 ab55eba 完全相同，没有用较旧实现替代。
+
+23 个专项 XCTest 全部通过、无跳过；四个下标/Unicode-prime 样本的 AST、值以及重新载入
+后的根式结构全部通过。`--exercise-editor` 在新目录另实际执行严格指定的三个方法，再读
+它们本次生成的源串：原 18 项 CLI/MCP 各 18/18；四条尾部输入各读取生成与重开源串，
+共 8 次每接口校验均通过。8 次不是 8 条不同原输入，三个重跑方法也不另算新的功能项。
+旧函数上下文及互操作仍各 10/10，全部 verificationIssues/verificationErrors 为空。
+
+原 18 条夹具哈希与最初数学失败基线保持 `cc2c8c5f6e2414812066472ab1067e79bc77a3b93b2584e2b444be931972f7b9`。
+随后采用的外部检查器增加了真实编辑重跑、源指纹、严格 xunit 和额外 8 次接口检查，
+没有降低原输入的数学期望。原始生成结果、完整 CLI/MCP JSON、xunit、来源及产物元数据已永久保存
+`Docs/Evidence/FormulaInsertion-NormalizedAfter/`。产物
+[18321958712](https://github.com/airanluo-dot/Axiom/actions/runs/52948148339/artifacts/18321958712)
+服务端 SHA/大小见收据；本离线环境未独立下载归档重算 SHA。
+
+现有 `script/run_reference_checks.py` 已登记 `--exercise-editor`，无需另加公共工作流入口。
+后续统一 Mac 应运行其现有原生宿主和完整套件，继续核对真实编辑界面、键盘/输入法、VoiceOver、
+排版、文档交互及全部 358 项。此次 Linux 通过只验证共享模型和接口，未声称原生 UI 或最终需求验收通过。
