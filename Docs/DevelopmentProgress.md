@@ -3,21 +3,55 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **52**, exclusively sourced from
+- Existing branch: `main`; numeric build: **53**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 52, shared verification passed**, based on
+- Current working implementation: **Build 53, shared verification passed**.
+  Parent on main: `aada3a11a8d4b3ab8a1e73c16d1982a1b11d318a` (Build52 CI handoff).
+  This checkpoint's own SHA/CI identifiers must be recorded after its push;
+  the verified source fingerprint is
+  `78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2`.
+  **833 XCTest +58 Swift Testing passed** with zero failures/errors. The actual
+  C99 bridge passed77 fixed mathematical references and11 ABI controls; rebuilt
+  CLI and MCP each passed74 complex hyperbolic expressions. The prior95 precision,
+  16matrix,30moment,10function-context,68scope+12guards+14imported-evaluation,
+  21exact-geometry and recognized-LaTeX/interface/coverage checks also passed.
+  `Evidence/Build53-ReferenceResults.json` indexes all original logs/XML,
+  before-fix transcripts, binary hashes and `Build53-Validation.zip`.
+  C99 platform calls now handle12 complex hyperbolic/inverse/reciprocal operations
+  plus existing aliases. A thin bounded adapter preserves subnormal reciprocals
+  and principal branches; ordinary real domains and MPFR contracts are unchanged.
+  Explicit C module headers make the Swift ABI visible in incremental builds.
+  Developer mpmath1.3.0 references have pinned archives/hashes and retained license;
+  they introduce no product Python/process/network dependency.
+  Initial compile and test-harness failures are retained: missing new C symbols,
+  then expected MathError throws recorded by XCTUnwrap. The module map and the
+  test's evaluation boundary were corrected; no mathematical expectation changed.
+  CI now retains both XCTest and Swift Testing XML plus actual native crash reports
+  if available, to diagnose the observed Build52 signal5 without guessing its cause.
+  **Build53 has no native/physical result yet and is not a release.** All358 original
+  requirements remain. Next: commit/push this checkpoint; then integrate and verify
+  the isolated resource-path, list-control and arc modules, preserve native outcomes,
+  and rerun the original recognition fixtures before any acceptance claim.
+- Previous implementation: **Build 52, shared verification passed**, based on
   committed Build51 below; implementation commit
   `a90901d7b712b1b3b7fb3938f50460946772ffd8` on `main`.
   [CI 52871509460](https://github.com/airanluo-dot/Axiom/actions/runs/52871509460)
   portable job `163677845935` passed 826 XCTest/58 Swift Testing and all references.
-  Its original 15-member archive is `Evidence/Build52-Portable-CI.zip`. Native job
-  `163677845487` is actually running on an assigned Mac and has completed
-  environment/library/model preparation and the actual distribution build; native
-  mathematical/document tests are in progress.
-  Additional [recognition CI 52871509485](https://github.com/airanluo-dot/Axiom/actions/runs/52871509485),
-  job `163677845895`, remains queued. `Evidence/Build52-CIResults.json` retains
-  exact metadata; final native outcomes must be recorded after completion.
+  Its original 15-member portable archive and 92-member native archive are retained.
+  Native job `163677845487` ran on ARM64/macOS27.0.1/Xcode27.1/Swift6.4:
+  **855 XCTest passed**, plus **66 App and 1 Document Swift Testing** cases.
+  Actual App distribution, strict ad-hoc signatures, relocated helpers, all
+  CLI/MCP references and process launch passed. Both original Vision image
+  fixtures and the previously failing runtime UTType conformance passed.
+  The original PencilKit fraction still failed (whole drawing/three groups nil).
+  The recognition test process terminated with signal5 before the six-image
+  and derived-handwriting inference results. Its cause is not established.
+  Packaged formula inference failed before prediction because its resource
+  inventory compared different legal /private/tmp and /tmp path spellings.
+  Original outputs/logs are indexed by `Evidence/Build52-CIResults.json`.
+  Focused recognition job163677845895 cancelled after15minutes without a
+  runner or steps; no recognition ran in that separate job, cause unknown.
   **826 XCTest +58 Swift Testing passed**, with zero failures/errors and stable
   source fingerprint `d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0`.
   Actual CLI/MCP passed 68 cross-module boundary cases, 12 executable domain
@@ -39,12 +73,12 @@
   A focused native recognition workflow now executes the same product modules
   and original fixtures independently of app packaging. It is additional
   diagnostic evidence, not a replacement for the full native/release gates.
-  **No new Mac or physical acceptance is established. All 358 requirements remain.**
-  Next: inspect full and focused native CI; resolve original Vision/PencilKit,
-  formula inference, installed resources/signing/relocation and actual App Intents
-  evidence. Explicit remaining shared gaps include arc intersections, list
-  Boolean/conditional semantics and complex hyperbolic functions. Their original
-  failure examples and scope remain documented, not deleted or accepted.
+  **Partial native evidence is now recorded; full native and physical acceptance remain blocked.**
+  Remaining: original PencilKit recognition, formula process trap and installed
+  model path handling; physical Shortcuts/interaction/accessibility/performance.
+  Arc intersections and list Boolean/conditional semantics remain in progress.
+  The following Build53 addresses complex hyperbolic functions without deleting
+  the original failures or claiming whole-complex-domain acceptance.
 - Previous committed implementation: **Build 51**,
   `0f16e659933d2e6166da05b06938b9e87391134c` on `main`.
   [CI 52867051457](https://github.com/airanluo-dot/Axiom/actions/runs/52867051457)

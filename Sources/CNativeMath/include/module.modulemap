@@ -1,0 +1,8 @@
+module CNativeMath {
+    header "AxiomNativeStatus.h"
+    header "AxiomBigInteger.h"
+    header "AxiomDecimal.h"
+    header "AxiomPolynomial.h"
+    header "AxiomComplex.h"
+    export *
+}

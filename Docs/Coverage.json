@@ -99,6 +99,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 53,
+          "sourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+          "record": "Docs/ComplexHyperbolic.md",
+          "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
+          "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
         }
       ]
     },
@@ -455,9 +463,18 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 53,
+          "sourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+          "record": "Docs/ComplexHyperbolic.md",
+          "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
+          "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "FN-014",
@@ -465,7 +482,7 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -473,6 +490,14 @@
           "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
           "record": "Docs/Evidence/Build51-Scope-Audit.json",
           "scope": "Actual cosh(i*pi) returned non_real_result instead of the independent complex value -1. Complex hyperbolic support remains incomplete. This failure is preserved and is not corrected by Build52."
+        },
+        {
+          "build": 53,
+          "sourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+          "record": "Docs/ComplexHyperbolic.md",
+          "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
+          "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
         }
       ]
     },
@@ -482,9 +507,18 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 53,
+          "sourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+          "record": "Docs/ComplexHyperbolic.md",
+          "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
+          "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "FN-016",
@@ -492,9 +526,18 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 53,
+          "sourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+          "record": "Docs/ComplexHyperbolic.md",
+          "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
+          "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "FN-017",
@@ -502,9 +545,18 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 53,
+          "sourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+          "record": "Docs/ComplexHyperbolic.md",
+          "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
+          "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "FN-018",
@@ -512,9 +564,18 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 53,
+          "sourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+          "record": "Docs/ComplexHyperbolic.md",
+          "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
+          "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
+          "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "FN-019",
@@ -3788,6 +3849,13 @@
           "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
           "record": "Docs/RecognitionVerification.md",
           "scope": "Independent fast Vision recovery now follows exhausted accurate attempts, preserves actual failures/quality/language configuration, and uses one completed request for text plus character evidence. Original image assertions retained and text assertion strengthened. Two portable capability-policy tests passed, but actual new Vision execution is pending; historical native failures remain."
+        },
+        {
+          "build": 52,
+          "sourceCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460/job/163677845487",
+          "result": "Docs/Evidence/Build52-CIResults.json",
+          "scope": "Both original Vision image tests now passed with their actual recovery provenance. Six-image formula inference test process terminated with signal5 before its final results; relocated formula load rejected a valid path alias. Full image recognition remains failed/incomplete."
         }
       ]
     },
@@ -3821,6 +3889,13 @@
           "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
           "record": "Docs/RecognitionVerification.md",
           "scope": "Explicit formula drawing now shares unchanged native PKDrawing conversion and actual in-process Core ML image inference. Original2885-byte drawing retained with provenance; native test adds a seventh derived image with real PNG/archive/tokens and post-inference exact2/3 checks. Portable contract and actual CLI guards passed. Native rendering/inference and original PencilKit failure remain unverified/unresolved."
+        },
+        {
+          "build": 52,
+          "sourceCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460/job/163677845487",
+          "result": "Docs/Evidence/Build52-CIResults.json",
+          "scope": "Original PencilKit whole drawing and all three subsets still returned nil, so the original fraction assertion failed. The separate formula-drawing path produced actual PKDrawing/PNG/hash evidence; recognition process signal5 prevented its inference result. No fixture or expected output was substituted."
         }
       ]
     },
@@ -4896,7 +4971,7 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -4924,6 +4999,13 @@
           "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
           "record": "Docs/RecognitionVerification.md",
           "scope": "Adds a formula-drawing App Intent over the same AutomationService, JSON drawing and validated model limits. Source/API and portable dispatcher tests passed; two native Intent guard tests and Xcode metadata extraction must execute on macOS."
+        },
+        {
+          "build": 52,
+          "sourceCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460/job/163677845487",
+          "result": "Docs/Evidence/Build52-CIResults.json",
+          "scope": "Actual Xcode App/metadata build, runtime exported-UTI conformance and both formula-drawing AppIntent dispatcher/error-boundary tests passed. Strict ad-hoc bundle verification, relocated helpers and process launch passed. Physical Shortcuts discovery/execution remains unperformed."
         }
       ]
     },
@@ -5439,31 +5521,24 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 52,
+    "build": 53,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build52 local shared build passed826 XCTest+58 SwiftTesting, zero failures/errors, source fingerprint stable. Actual CLI/MCP68scope+12guards+14imported evaluations+21exactgeometry/ordering passed, with all existing precision/matrix/moment/formula/interface references. Initial old Markdown code-span failure and original Build51 counterexamples preserved. No native/physical acceptance; list Boolean/conditional, arc and complex hyperbolic gaps remain explicit.",
+    "validation": "Build53 shared 833 XCTest+58 SwiftTesting passed with zero failures/errors, stable source fingerprint. Native C77+11 controls and actual CLI/MCP74 complex hyperbolic cases passed; all prior executable references passed. Build52 actual Mac855 XCTest and66App+1Document SwiftTesting, distribution/relocation/launch passed; original handwriting, recognition SIGTRAP and packaged model path still block full acceptance.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
-    "implementationParent": "0f16e659933d2e6166da05b06938b9e87391134c",
-    "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52867051457",
+    "previousImplementationCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+    "implementationParent": "aada3a11a8d4b3ab8a1e73c16d1982a1b11d318a",
+    "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
+    "sourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+    "previousReferenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460",
+    "previousPortableJob": 163677845935,
     "previousNativeJobs": [
-      163662832303
+      163677845487
     ],
-    "latestImplementationCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
-    "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460",
-    "portableJob": 163677845935,
-    "modelProbeCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52860377065",
-    "modelProbeJob": 163640077046,
-    "nativeJob": 163677845487,
-    "ciResults": "Docs/Evidence/Build52-CIResults.json",
-    "previousCIResults": "Docs/Evidence/Build51-CIResults.json",
-    "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
-    "previousPortableJob": 163662833066,
-    "previousReferenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
-    "focusedRecognitionCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509485",
-    "focusedRecognitionJob": 163677845895
+    "previousCIResults": "Docs/Evidence/Build52-CIResults.json",
+    "previousFocusedRecognitionCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509485",
+    "ciStatus": "Build53 must be committed before a source-specific CI run exists; record its returned SHA and run IDs after pushing."
   }
 }

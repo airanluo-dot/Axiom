@@ -16,11 +16,11 @@
       "head_sha": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
       "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163677845487",
       "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460/job/163677845487",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "created_at": "2026-12-31T00:34:34Z",
       "started_at": "2026-12-31T00:34:37Z",
-      "completed_at": null,
+      "completed_at": "2026-12-31T00:51:56Z",
       "name": "native",
       "steps": [
         {
@@ -97,59 +97,67 @@
         },
         {
           "name": "Mathematical and document correctness",
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "failure",
           "number": 10,
           "started_at": "2026-12-31T00:46:46Z",
-          "completed_at": null
+          "completed_at": "2026-12-31T00:51:04Z"
         },
         {
           "name": "CLI and MCP interoperability",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 11,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-31T00:51:04Z",
+          "completed_at": "2026-12-31T00:51:36Z"
         },
         {
           "name": "Verify relocated native helpers",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 12,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-31T00:51:36Z",
+          "completed_at": "2026-12-31T00:51:37Z"
         },
         {
           "name": "Launch app process",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 13,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-31T00:51:37Z",
+          "completed_at": "2026-12-31T00:51:42Z"
         },
         {
           "name": "Verify relocated offline formula recognition",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "failure",
           "number": 14,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-31T00:51:42Z",
+          "completed_at": "2026-12-31T00:51:45Z"
         },
         {
           "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 15,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-31T00:51:45Z",
+          "completed_at": "2026-12-31T00:51:48Z"
         },
         {
           "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 30,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-31T00:51:48Z",
+          "completed_at": "2026-12-31T00:51:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-31T00:51:49Z",
+          "completed_at": "2026-12-31T00:51:53Z"
         }
       ],
       "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163677845487",
@@ -338,7 +346,7 @@
       }
     }
   },
-  "nativeStatus": "In progress on assigned macOS runner; environment, native math and model preparation completed, actual App distribution build running at this snapshot. No final product acceptance inferred.",
+  "nativeStatus": "Completed with failure. Actual ARM64 App distribution, relocated helpers, CLI/MCP references and process launch passed; original PencilKit fraction failed, formula test process trapped with signal 5, and relocated formula loading rejected a valid path alias. No full native or physical acceptance.",
   "focusedRecognitionRun": 52871509485,
   "focusedRecognitionURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509485",
   "focusedRecognitionJobs": [
@@ -353,24 +361,113 @@
       "head_sha": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
       "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163677845895",
       "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509485/job/163677845895",
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "cancelled",
       "created_at": "2026-12-31T00:34:34Z",
       "started_at": "2026-12-31T00:34:34Z",
-      "completed_at": null,
+      "completed_at": "2026-12-31T00:49:34Z",
       "name": "native-recognition",
       "steps": [],
       "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163677845895",
       "labels": [
         "xcode-27"
       ],
-      "runner_id": null,
-      "runner_name": null,
-      "runner_group_id": null,
-      "runner_group_name": null
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
     }
   ],
   "physicalAcceptance": "not-performed",
   "release": "unreleased",
-  "observedAtUTC": "2026-12-31 00:48:47 UTC"
+  "observedAtUTC": "2026-12-31 00:59:24 UTC",
+  "native": {
+    "architecture": "arm64",
+    "osVersion": "27.0.1",
+    "xcode": "27.1",
+    "swift": "6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "XCTest": 855,
+    "XCTestFailures": 0,
+    "XCTestErrors": 0,
+    "SwiftTestingAppTests": {
+      "tests": 66,
+      "conclusion": "passed"
+    },
+    "SwiftTestingDocumentTests": {
+      "tests": 1,
+      "conclusion": "passed"
+    },
+    "SwiftTestingRecognitionTests": {
+      "conclusion": "incomplete-process-signal-5",
+      "observedFailedTest": "nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection",
+      "observedFailure": "No recognized fraction candidate; whole drawing and three group transcripts were nil.",
+      "incompleteInferenceTests": [
+        "nativeFormulaBackendRunsOriginalSixImagesAndPreservesReviewBoundaries",
+        "nativeFormulaDrawingUsesArchivedStrokesAndKeepsRawModelEvidence"
+      ],
+      "trapCause": "Not established: no crash stack in the Build52 artifact. Do not infer OOM, timeout or concurrency as the cause."
+    },
+    "distribution": "passed",
+    "relocatedHelpers": "passed",
+    "appProcessLaunch": "passed",
+    "signature": "ad-hoc; actual strict/deep codesign checks passed",
+    "notarization": "not-performed",
+    "formulaRelocation": "failed during formula.load-local-model before inference: Formula resource escaped its local directory.",
+    "originalVisionImages": "Both original native text and two-dimensional image tests passed after recorded accurate-to-fast recovery. This is not general OCR accuracy acceptance.",
+    "logExcerpts": [
+      "2026-12-31T00:49:48.7219290Z \u001b[0;36m11 |\u001b[0;0m @Test func nativeFormulaDrawingIntentUsesSharedBudgetValidation() async throws {",
+      "2026-12-31T00:49:48.7477070Z \u001b[0;36m27 |\u001b[0;0m @Test func nativeFormulaDrawingIntentPreservesStrokeValidationBeforeModelAccess() async throws {",
+      "2026-12-31T00:50:56.8280530Z error: Process '/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/AxiomRecognitionTests.xctest/Contents/MacOS/AxiomRecognitionTests --parallel --xunit-output /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/swiftpm-test-output-.PNt1rX/xunit-1-AxiomRecognitionTests.xml /Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/AxiomRecognitionTests.xctest/Contents/MacOS/AxiomRecognitionTests --testing-library swift-testing' exited with unexpected signal code 5",
+      "2026-12-31T00:50:59.4604030Z ◇ Test nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence() started.",
+      "2026-12-31T00:50:59.4608570Z ◇ Test nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection() started.",
+      "2026-12-31T00:50:59.4629350Z ◇ Test nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance() started.",
+      "2026-12-31T00:50:59.4660600Z ✘ Test nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection() recorded an issue at NativeStrokeRecognitionTests.swift:52:25: Expectation failed: result.layoutCandidates?.first { $0.kind == \"fraction\" }",
+      "2026-12-31T00:50:59.4663230Z ✘ Test nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection() failed after 0.834 seconds with 1 issue.",
+      "2026-12-31T00:50:59.4665330Z ✔ Test nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance() passed after 3.151 seconds.",
+      "2026-12-31T00:50:59.4666720Z ✔ Test nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence() passed after 3.195 seconds.",
+      "2026-12-31T00:50:59.4720200Z ◇ Test nativeFormulaDrawingIntentUsesSharedBudgetValidation() started.",
+      "2026-12-31T00:50:59.4737460Z ◇ Test nativeIntentDocumentTypeConformsToFrameworkJSONFilter() started.",
+      "2026-12-31T00:50:59.4748070Z ◇ Test nativeFormulaDrawingIntentPreservesStrokeValidationBeforeModelAccess() started.",
+      "2026-12-31T00:51:04.0451900Z ✔ Test nativeIntentDocumentTypeConformsToFrameworkJSONFilter() passed after 0.448 seconds.",
+      "2026-12-31T00:51:04.0529820Z ✔ Test nativeFormulaDrawingIntentUsesSharedBudgetValidation() passed after 4.868 seconds.",
+      "2026-12-31T00:51:04.0531840Z ✔ Test nativeFormulaDrawingIntentPreservesStrokeValidationBeforeModelAccess() passed after 4.870 seconds.",
+      "2026-12-31T00:51:37.9854040Z Native bundle relocation: passed; receipt: artifacts/native-bundle/RelocationResults.json",
+      "2026-12-31T00:51:45.8534320Z Packaged formula recognition verification failed: CLI recognition/math operation failed: {\"error\": {\"code\": \"operation_error\", \"message\": \"CoreML PP-FormulaNet_plus-L a994339cda5fe6ba90170981219395dfb025332b failed during formula.load-local-model: AxiomRecognition.FormulaRecognitionEngineError (1): Formula resource escaped its local directory. [AxiomRecognition.FormulaRecognitionEngineError(message: \\\"Formula resource escaped its local directory.\\\")]\"}, \"ok\": false}",
+      "2026-12-31T00:51:45.8561280Z Packaged formula recognition: failed; receipt: artifacts/formula-recognition-bundle/Results.json"
+    ]
+  },
+  "nativeArchive": {
+    "path": "Docs/Evidence/Build52-Native-CI.zip",
+    "bytes": 1494732,
+    "sha256": "9725066e11a83632db9dcff0eba01f749a21439db373b71a80b4314471f179c3",
+    "memberCount": 92,
+    "originalAPIArtifact": {
+      "id": 18292061476,
+      "node_id": "MDg6QXJ0aWZhY3QxODI5MjA2MTQ3Ng==",
+      "name": "Axiom-native-evidence-a90901d7b712b1b3b7fb3938f50460946772ffd8",
+      "size_in_bytes": 1494732,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18292061476",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18292061476/zip",
+      "expired": false,
+      "digest": "sha256:9725066e11a83632db9dcff0eba01f749a21439db373b71a80b4314471f179c3",
+      "created_at": "2026-12-31T00:51:48Z",
+      "updated_at": "2026-12-31T00:51:48Z",
+      "expires_at": "2027-01-14T00:51:46Z",
+      "workflow_run": {
+        "id": 52871509460,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "main",
+        "head_sha": "a90901d7b712b1b3b7fb3938f50460946772ffd8"
+      }
+    }
+  },
+  "nativeLogsArchive": {
+    "path": "Docs/Evidence/Build52-Native-Logs.zip",
+    "bytes": 122421,
+    "sha256": "72fc381f16d67340baf64b313aef320a9ab3cfeb628a2cac29ac0fc9da663f73",
+    "memberCount": 1,
+    "decodedLogSHA256": "f5c6fced3f1cb7091a270a310ac9958ab73d9eef890bacc17d8620e32a03281f"
+  },
+  "focusedRecognitionStatus": "Cancelled after 15 minutes with runner ID 0, no runner name and no steps. Cause not established. No product recognition executed by this separate job."
 }

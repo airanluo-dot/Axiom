@@ -46,6 +46,13 @@ unresolved enclosures at the work limit produce `non_convergence`, not a guessed
 branch, zero or domain error. This controls rounding for the represented input;
 it does not add information to measured or previously rounded input data.
 
+Explicit complex hyperbolic calls use the platform C99 math runtime through a
+small C ABI, with a bounded adapter for reciprocals and principal branch cuts.
+Ordinary real inputs and the MPFR real contract keep their existing paths.
+These binary64 complex operations do not claim arbitrary complex precision.
+Actual native symbols and CLI/MCP references are recorded in `ComplexHyperbolic.md`;
+no downloaded or external-process runtime is added.
+
 AxiomNumerics depends on AxiomMath for exact closed-form distribution moments.
 GMP retains the supplied binary64 parameters and intermediate rational values;
 MPFR narrows each final moment independently. Standard deviation is computed

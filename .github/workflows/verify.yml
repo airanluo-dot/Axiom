@@ -48,12 +48,14 @@ jobs:
           python3 script/test_recognized_latex_reference.py
           python3 script/test_scope_boundary_reference.py
           python3 script/test_exact_geometry_reference.py
+          python3 script/test_complex_hyperbolic_reference.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
           name: Axiom-core-evidence-${{ github.sha }}
           path: |
             artifacts/portable-tests.xml
+            artifacts/portable-tests-swift-testing.xml
             artifacts/coverage/CoverageGateResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/precision/BoundaryReferenceResults.json
@@ -64,6 +66,7 @@ jobs:
             artifacts/recognized-latex/ReferenceResults.json
             artifacts/scope-boundaries/ReferenceResults.json
             artifacts/exact-geometry/ReferenceResults.json
+            artifacts/complex/ComplexHyperbolicResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
@@ -83,6 +86,8 @@ jobs:
       - name: Confirm native SDK and version metadata
         id: native-environment
         run: |
+          mkdir -p artifacts/native-crashes
+          touch artifacts/native-crashes/job-start
           uname -m
           xcodebuild -version
           xcrun --sdk macosx --show-sdk-version
@@ -136,6 +141,9 @@ jobs:
         run: |
           mkdir -p artifacts
           swift test --parallel --xunit-output artifacts/native-tests.xml
+      - name: Preserve native process failure diagnostics
+        if: ${{ always() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
       - name: CLI and MCP interoperability
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: |
@@ -147,6 +155,7 @@ jobs:
           python3 script/test_recognized_latex_reference.py
           python3 script/test_scope_boundary_reference.py
           python3 script/test_exact_geometry_reference.py
+          python3 script/test_complex_hyperbolic_reference.py
       - name: Verify relocated native helpers
         id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
@@ -167,6 +176,8 @@ jobs:
           name: Axiom-native-evidence-${{ github.sha }}
           path: |
             artifacts/native-tests.xml
+            artifacts/native-tests-swift-testing.xml
+            artifacts/native-crashes/
             artifacts/recognition/
             artifacts/rendering/
             artifacts/native-bundle/
@@ -183,6 +194,7 @@ jobs:
             artifacts/recognized-latex/ReferenceResults.json
             artifacts/scope-boundaries/ReferenceResults.json
             artifacts/exact-geometry/ReferenceResults.json
+            artifacts/complex/ComplexHyperbolicResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/

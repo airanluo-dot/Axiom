@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
       - name: Record native environment and tested source
         run: |
+          mkdir -p artifacts/native-crashes
+          touch artifacts/native-crashes/job-start
           uname -m
           xcodebuild -version
           xcrun --sdk macosx --show-sdk-version
@@ -61,12 +63,16 @@ jobs:
         run: |
           set -o pipefail
           swift test --parallel --filter 'native(Formula|ImageRecognition|TwoDimensionalFixture|HandwrittenFraction)' --xunit-output artifacts/recognition-check/tests.xml 2>&1 | tee artifacts/recognition-check/swift-tests.log
+      - name: Preserve native process failure diagnostics
+        if: always()
+        run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
           name: Axiom-recognition-evidence-${{ github.sha }}
           path: |
             artifacts/recognition-check/
+            artifacts/native-crashes/
             artifacts/recognition/
             artifacts/formula-recognition/
             artifacts/formula-model-probe/preparation.json

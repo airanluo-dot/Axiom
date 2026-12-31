@@ -34,7 +34,9 @@ model discovery. Preserve the Vision/PencilKit failure records when adding the
 separate formula mode; never substitute expected fixture formulas into inference.
 Use `python3 script/test_precision_reference.py` and
 `python3 script/test_linear_algebra_reference.py` for the fixed independent
-mathematical cases through the actual CLI and MCP. After native packaging, run
+mathematical cases through the actual CLI and MCP. After building both helpers,
+`python3 script/test_complex_hyperbolic_reference.py` also verifies the actual
+platform C99 bridge and fixed complex cases through both machine interfaces. After native packaging, run
 `python3 script/test_native_bundle.py dist/Axiom.app` to verify relocated helpers
 and bundled library paths. Preserve its actual result; portable assertion checks
 are not a replacement for executing the relocated app on macOS.

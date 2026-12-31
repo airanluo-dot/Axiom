@@ -308,6 +308,13 @@ enum BuiltinFunctions {
         if name == "ln", let complex = value.complexValue {
             let result = try complex.logarithm(); return result.imaginary == 0 ? .real(result.real) : .complex(result)
         }
+        // An explicitly complex input retains its principal branch, including
+        // signed zero on a cut. Ordinary real inputs keep the real-domain path.
+        // Hyperbolic arguments/results do not use the trigonometric angle unit.
+        if case .complex(let complex) = value,
+           let result = try NativeComplexHyperbolic.applyIfSupported(name, to: complex) {
+            return .complex(result)
+        }
         if let complex = value.complexValue, complex.imaginary != 0, ["sin", "cos", "tan", "exp"].contains(name) {
             let adjusted = options.angleUnit == .degrees && name != "exp" ? complex * ComplexNumber(real: .pi / 180) : complex
             switch name {

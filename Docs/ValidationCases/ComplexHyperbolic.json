@@ -1,0 +1,1617 @@
+{
+  "schemaVersion": 1,
+  "arithmetic": "complex-binary64",
+  "reference": {
+    "library": "mpmath",
+    "version": "1.3.0",
+    "precisionDecimalDigits": [
+      500,
+      650
+    ],
+    "inputInterpretation": "Each decimal input is first rounded to binary64, then lifted exactly with mp.mpf(float), not reinterpreted as the decimal spelling.",
+    "zeroPolicy": "Expected nonzero components must remain nonzero; ULP tolerance never creates an absolute floor around zero. Components whose correctly rounded value is zero must be zero.",
+    "source": "https://mpmath.org/doc/1.3.0/functions/hyperbolic.html",
+    "runtimeDependency": false
+  },
+  "cases": [
+    {
+      "id": "sinh-one-plus-i",
+      "category": "ordinary",
+      "function": "sinh",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sinh(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.6349639147847361082550822029915097815170819514193794105",
+        "imaginary": "1.298457581415977294826042365807815620313436561635208073"
+      },
+      "expected": {
+        "real": "0.6349639147847361",
+        "imaginary": "1.2984575814159773"
+      },
+      "mathematicalBasis": "Independent mpmath principal sinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "cosh-one-plus-i",
+      "category": "ordinary",
+      "function": "cosh",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cosh(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.8337300251311490488838853943350944798098747852096293123",
+        "imaginary": "0.9888977057628650963821295408926861886421496950331476075"
+      },
+      "expected": {
+        "real": "0.833730025131149",
+        "imaginary": "0.9888977057628651"
+      },
+      "mathematicalBasis": "Independent mpmath principal cosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "tanh-one-plus-i",
+      "category": "ordinary",
+      "function": "tanh",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "tanh(complex(1,1))",
+      "referenceDecimal": {
+        "real": "1.083923327338694543475752061211971721344967527475389856",
+        "imaginary": "0.2717525853195117165288437224985889207094641114617794531"
+      },
+      "expected": {
+        "real": "1.0839233273386946",
+        "imaginary": "0.27175258531951174"
+      },
+      "mathematicalBasis": "Independent mpmath principal tanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "sech-one-plus-i",
+      "category": "ordinary",
+      "function": "sech",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sech(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.4983370305551867852138058917721695344328779324710939881",
+        "imaginary": "-0.5910838417210450480503916929743350715036586821258864642"
+      },
+      "expected": {
+        "real": "0.4983370305551868",
+        "imaginary": "-0.591083841721045"
+      },
+      "mathematicalBasis": "Independent mpmath principal sech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "csch-one-plus-i",
+      "category": "ordinary",
+      "function": "csch",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csch(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.3039310016284264503344856045097032734887298819014627517",
+        "imaginary": "-0.6215180171704284212349078058559201481675121418107426099"
+      },
+      "expected": {
+        "real": "0.30393100162842646",
+        "imaginary": "-0.6215180171704284"
+      },
+      "mathematicalBasis": "Independent mpmath principal csch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "coth-one-plus-i",
+      "category": "ordinary",
+      "function": "coth",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "coth(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.8680141428959249486358492089162738882734387499460932712",
+        "imaginary": "-0.2176215618544026813651342436052380735207543691678540409"
+      },
+      "expected": {
+        "real": "0.8680141428959249",
+        "imaginary": "-0.21762156185440268"
+      },
+      "mathematicalBasis": "Independent mpmath principal coth of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asinh-one-plus-i",
+      "category": "ordinary",
+      "function": "asinh",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asinh(complex(1,1))",
+      "referenceDecimal": {
+        "real": "1.061275061905035652033018916213573485806785498938633696",
+        "imaginary": "0.6662394324925152551040048959777927206674901387259478428"
+      },
+      "expected": {
+        "real": "1.0612750619050357",
+        "imaginary": "0.6662394324925153"
+      },
+      "mathematicalBasis": "Independent mpmath principal asinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acosh-one-plus-i",
+      "category": "ordinary",
+      "function": "acosh",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acosh(complex(1,1))",
+      "referenceDecimal": {
+        "real": "1.061275061905035652033018916213573485806785498938633696",
+        "imaginary": "0.9045568943023813641273167956619587214310945609616050677"
+      },
+      "expected": {
+        "real": "1.0612750619050357",
+        "imaginary": "0.9045568943023814"
+      },
+      "mathematicalBasis": "Independent mpmath principal acosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "atanh-one-plus-i",
+      "category": "ordinary",
+      "function": "atanh",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atanh(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.4023594781085250936501898333065469098814003385671294305",
+        "imaginary": "1.017221967897851367722788961550482922063560876986836587"
+      },
+      "expected": {
+        "real": "0.40235947810852507",
+        "imaginary": "1.0172219678978514"
+      },
+      "mathematicalBasis": "Independent mpmath principal atanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asech-one-plus-i",
+      "category": "ordinary",
+      "function": "asech",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asech(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.5306375309525178260165094581067867429033927494693168482",
+        "imaginary": "-1.118517879643705937167663293808772081383037419206750377"
+      },
+      "expected": {
+        "real": "0.5306375309525179",
+        "imaginary": "-1.1185178796437059"
+      },
+      "mathematicalBasis": "Independent mpmath principal asech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acsch-one-plus-i",
+      "category": "ordinary",
+      "function": "acsch",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsch(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.5306375309525178260165094581067867429033927494693168482",
+        "imaginary": "-0.4522784471511906820636583978309793607155472804808025338"
+      },
+      "expected": {
+        "real": "0.5306375309525179",
+        "imaginary": "-0.4522784471511907"
+      },
+      "mathematicalBasis": "Independent mpmath principal acsch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acoth-one-plus-i",
+      "category": "ordinary",
+      "function": "acoth",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.4023594781085250936501898333065469098814003385671294305",
+        "imaginary": "-0.5535743588970452515085327300892685200350238227007163233"
+      },
+      "expected": {
+        "real": "0.40235947810852507",
+        "imaginary": "-0.5535743588970452"
+      },
+      "mathematicalBasis": "Independent mpmath principal acoth of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asinh-negative-real-upper",
+      "category": "branch",
+      "function": "asinh",
+      "input": {
+        "real": "-2",
+        "imaginary": "1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "asinh(complex(-2,1e-20))",
+      "referenceDecimal": {
+        "real": "-1.443635475178810342493276740273105269405561947428891558",
+        "imaginary": "4.472135954999579147536320593731382887645980839304132883e-21"
+      },
+      "expected": {
+        "real": "-1.4436354751788103",
+        "imaginary": "4.472135954999579e-21"
+      },
+      "mathematicalBasis": "Independent mpmath principal asinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asinh-negative-real-lower",
+      "category": "branch",
+      "function": "asinh",
+      "input": {
+        "real": "-2",
+        "imaginary": "-1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "asinh(complex(-2,-1e-20))",
+      "referenceDecimal": {
+        "real": "-1.443635475178810342493276740273105269405561947428891558",
+        "imaginary": "-4.472135954999579147536320593731382887645980839304132883e-21"
+      },
+      "expected": {
+        "real": "-1.4436354751788103",
+        "imaginary": "-4.472135954999579e-21"
+      },
+      "mathematicalBasis": "Independent mpmath principal asinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acosh-negative-real-upper",
+      "category": "branch",
+      "function": "acosh",
+      "input": {
+        "real": "-2",
+        "imaginary": "1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "acosh(complex(-2,1e-20))",
+      "referenceDecimal": {
+        "real": "1.316957896924816708625046347307968444027001216476489467",
+        "imaginary": "3.141592653589793238456869880587606626868735646470910601"
+      },
+      "expected": {
+        "real": "1.3169578969248168",
+        "imaginary": "3.141592653589793"
+      },
+      "mathematicalBasis": "Independent mpmath principal acosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acosh-negative-real-lower",
+      "category": "branch",
+      "function": "acosh",
+      "input": {
+        "real": "-2",
+        "imaginary": "-1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "acosh(complex(-2,-1e-20))",
+      "referenceDecimal": {
+        "real": "1.316957896924816708625046347307968444027001216476489467",
+        "imaginary": "-3.141592653589793238456869880587606626868735646470910601"
+      },
+      "expected": {
+        "real": "1.3169578969248168",
+        "imaginary": "-3.141592653589793"
+      },
+      "mathematicalBasis": "Independent mpmath principal acosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "atanh-negative-real-upper",
+      "category": "branch",
+      "function": "atanh",
+      "input": {
+        "real": "-2",
+        "imaginary": "1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "atanh(complex(-2,1e-20))",
+      "referenceDecimal": {
+        "real": "-0.5493061443340548456976226184612628523237230566891525036",
+        "imaginary": "1.570796326794896619227988358306418108948073794840187672"
+      },
+      "expected": {
+        "real": "-0.5493061443340549",
+        "imaginary": "1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal atanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "atanh-negative-real-lower",
+      "category": "branch",
+      "function": "atanh",
+      "input": {
+        "real": "-2",
+        "imaginary": "-1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "atanh(complex(-2,-1e-20))",
+      "referenceDecimal": {
+        "real": "-0.5493061443340548456976226184612628523237230566891525036",
+        "imaginary": "-1.570796326794896619227988358306418108948073794840187672"
+      },
+      "expected": {
+        "real": "-0.5493061443340549",
+        "imaginary": "-1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal atanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asech-negative-real-upper",
+      "category": "branch",
+      "function": "asech",
+      "input": {
+        "real": "-2",
+        "imaginary": "1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "asech(complex(-2,1e-20))",
+      "referenceDecimal": {
+        "real": "2.886751345948128664216876452097609999135601337560286195e-21",
+        "imaginary": "-2.094395102393195492308428922186335256131429426867219183"
+      },
+      "expected": {
+        "real": "2.8867513459481287e-21",
+        "imaginary": "-2.0943951023931957"
+      },
+      "mathematicalBasis": "Independent mpmath principal asech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asech-negative-real-lower",
+      "category": "branch",
+      "function": "asech",
+      "input": {
+        "real": "-2",
+        "imaginary": "-1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "asech(complex(-2,-1e-20))",
+      "referenceDecimal": {
+        "real": "2.886751345948128664216876452097609999135601337560286195e-21",
+        "imaginary": "2.094395102393195492308428922186335256131429426867219183"
+      },
+      "expected": {
+        "real": "2.8867513459481287e-21",
+        "imaginary": "2.0943951023931957"
+      },
+      "mathematicalBasis": "Independent mpmath principal asech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acsch-negative-real-upper",
+      "category": "branch",
+      "function": "acsch",
+      "input": {
+        "real": "-2",
+        "imaginary": "1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsch(complex(-2,1e-20))",
+      "referenceDecimal": {
+        "real": "-0.4812118250596034474977589134243684231351742720797617706",
+        "imaginary": "-2.236067977499789573768160296865691443822956878632403945e-21"
+      },
+      "expected": {
+        "real": "-0.48121182505960347",
+        "imaginary": "-2.2360679774997895e-21"
+      },
+      "mathematicalBasis": "Independent mpmath principal acsch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acsch-negative-real-lower",
+      "category": "branch",
+      "function": "acsch",
+      "input": {
+        "real": "-2",
+        "imaginary": "-1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsch(complex(-2,-1e-20))",
+      "referenceDecimal": {
+        "real": "-0.4812118250596034474977589134243684231351742720797617706",
+        "imaginary": "2.236067977499789573768160296865691443822956878632403945e-21"
+      },
+      "expected": {
+        "real": "-0.48121182505960347",
+        "imaginary": "2.2360679774997895e-21"
+      },
+      "mathematicalBasis": "Independent mpmath principal acsch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acoth-negative-real-upper",
+      "category": "branch",
+      "function": "acoth",
+      "input": {
+        "real": "-2",
+        "imaginary": "1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(-2,1e-20))",
+      "referenceDecimal": {
+        "real": "-0.5493061443340548456976226184612628523237230566891525036",
+        "imaginary": "-3.33333333333333315051090484736523883909818518213081433e-21"
+      },
+      "expected": {
+        "real": "-0.5493061443340549",
+        "imaginary": "-3.3333333333333333e-21"
+      },
+      "mathematicalBasis": "Independent mpmath principal acoth of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acoth-negative-real-lower",
+      "category": "branch",
+      "function": "acoth",
+      "input": {
+        "real": "-2",
+        "imaginary": "-1e-20",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x1.79ca10c924223p-67"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(-2,-1e-20))",
+      "referenceDecimal": {
+        "real": "-0.5493061443340548456976226184612628523237230566891525036",
+        "imaginary": "3.33333333333333315051090484736523883909818518213081433e-21"
+      },
+      "expected": {
+        "real": "-0.5493061443340549",
+        "imaginary": "3.3333333333333333e-21"
+      },
+      "mathematicalBasis": "Independent mpmath principal acoth of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "cosh-imaginary-pi",
+      "category": "identity",
+      "function": "cosh",
+      "input": {
+        "real": "0",
+        "imaginary": "3.141592653589793",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x1.921fb54442d18p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "cosh(i*pi)",
+      "referenceDecimal": {
+        "real": "-0.9999999999999999999999999999999925012010866907120267676",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "-1.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath principal cosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "sinh-imaginary-half-pi",
+      "category": "identity",
+      "function": "sinh",
+      "input": {
+        "real": "0",
+        "imaginary": "1.5707963267948966",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x1.921fb54442d18p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sinh(complex(0,1.5707963267948966))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.9999999999999999999999999999999981253002716726780066919"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "1.0"
+      },
+      "mathematicalBasis": "Independent mpmath principal sinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "cosh-zero",
+      "category": "identity",
+      "function": "cosh",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cosh(complex(0,0))",
+      "referenceDecimal": {
+        "real": "1.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "1.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath principal cosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asinh-zero",
+      "category": "identity",
+      "function": "asinh",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asinh(complex(0,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath principal asinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acosh-one",
+      "category": "identity",
+      "function": "acosh",
+      "input": {
+        "real": "1",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acosh(complex(1,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath principal acosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asinh-branch-right",
+      "category": "branch",
+      "function": "asinh",
+      "input": {
+        "real": "0",
+        "imaginary": "2",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "asinh(complex(0,2))",
+      "sideLimit": "real-positive",
+      "referenceDecimal": {
+        "real": "1.31695789692481670862504634730796844402698197146751648",
+        "imaginary": "1.57079632679489661923132169163975144209858469968755291"
+      },
+      "expected": {
+        "real": "1.3169578969248168",
+        "imaginary": "1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal asinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding. Signed-zero branch selected by the stated 1e-450 one-sided limit, as specified by C99."
+    },
+    {
+      "id": "asinh-branch-left",
+      "category": "branch",
+      "function": "asinh",
+      "input": {
+        "real": "-0.0",
+        "imaginary": "2",
+        "realHex": "-0x0.0p+0",
+        "imaginaryHex": "0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "sideLimit": "real-negative",
+      "referenceDecimal": {
+        "real": "-1.31695789692481670862504634730796844402698197146751648",
+        "imaginary": "1.57079632679489661923132169163975144209858469968755291"
+      },
+      "expected": {
+        "real": "-1.3169578969248168",
+        "imaginary": "1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal asinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding. Signed-zero branch selected by the stated 1e-450 one-sided limit, as specified by C99."
+    },
+    {
+      "id": "acosh-cut-above",
+      "category": "branch",
+      "function": "acosh",
+      "input": {
+        "real": "-2",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acosh(complex(-2,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "1.31695789692481670862504634730796844402698197146751648",
+        "imaginary": "3.141592653589793238462643383279502884197169399375105821"
+      },
+      "expected": {
+        "real": "1.3169578969248168",
+        "imaginary": "3.141592653589793"
+      },
+      "mathematicalBasis": "Independent mpmath principal acosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding. Signed-zero branch selected by the stated 1e-450 one-sided limit, as specified by C99."
+    },
+    {
+      "id": "acosh-cut-below",
+      "category": "branch",
+      "function": "acosh",
+      "input": {
+        "real": "-2",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "1.31695789692481670862504634730796844402698197146751648",
+        "imaginary": "-3.141592653589793238462643383279502884197169399375105821"
+      },
+      "expected": {
+        "real": "1.3169578969248168",
+        "imaginary": "-3.141592653589793"
+      },
+      "mathematicalBasis": "Independent mpmath principal acosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding. Signed-zero branch selected by the stated 1e-450 one-sided limit, as specified by C99."
+    },
+    {
+      "id": "atanh-cut-above",
+      "category": "branch",
+      "function": "atanh",
+      "input": {
+        "real": "2",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atanh(complex(2,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "0.5493061443340548456976226184612628523237452789113747259",
+        "imaginary": "1.57079632679489661923132169163975144209858469968755291"
+      },
+      "expected": {
+        "real": "0.5493061443340549",
+        "imaginary": "1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal atanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding. Signed-zero branch selected by the stated 1e-450 one-sided limit, as specified by C99."
+    },
+    {
+      "id": "atanh-cut-below",
+      "category": "branch",
+      "function": "atanh",
+      "input": {
+        "real": "2",
+        "imaginary": "-0.0",
+        "realHex": "0x1.0000000000000p+1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "0.5493061443340548456976226184612628523237452789113747259",
+        "imaginary": "-1.57079632679489661923132169163975144209858469968755291"
+      },
+      "expected": {
+        "real": "0.5493061443340549",
+        "imaginary": "-1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal atanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding. Signed-zero branch selected by the stated 1e-450 one-sided limit, as specified by C99."
+    },
+    {
+      "id": "tanh-1000-plus-i",
+      "category": "range",
+      "function": "tanh",
+      "input": {
+        "real": "1000",
+        "imaginary": "1",
+        "realHex": "0x1.f400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "tanh(complex(1000,1))",
+      "referenceDecimal": {
+        "real": "1.0",
+        "imaginary": "4.685674878815269769145050433301098256129969489431774405e-869"
+      },
+      "expected": {
+        "real": "1.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath principal tanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "coth-1000-plus-i",
+      "category": "range",
+      "function": "coth",
+      "input": {
+        "real": "1000",
+        "imaginary": "1",
+        "realHex": "0x1.f400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "coth(complex(1000,1))",
+      "referenceDecimal": {
+        "real": "1.0",
+        "imaginary": "-4.685674878815269769145050433301098256129969489431774405e-869"
+      },
+      "expected": {
+        "real": "1.0",
+        "imaginary": "-0.0"
+      },
+      "mathematicalBasis": "Independent mpmath principal coth of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "tanh-small-imaginary-component",
+      "category": "range",
+      "function": "tanh",
+      "input": {
+        "real": "350",
+        "imaginary": "1",
+        "realHex": "0x1.5e00000000000p+8",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "tanh(complex(350,1))",
+      "referenceDecimal": {
+        "real": "1.0",
+        "imaginary": "1.79307570211485808941198950368371311866693780104734094e-304"
+      },
+      "expected": {
+        "real": "1.0",
+        "imaginary": "1.793075702114858e-304"
+      },
+      "mathematicalBasis": "Independent mpmath principal tanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "tanh-large-imaginary-argument",
+      "category": "range",
+      "function": "tanh",
+      "input": {
+        "real": "1",
+        "imaginary": "1e308",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "tanh(complex(1,1e308))",
+      "referenceDecimal": {
+        "real": "0.8335580973023862104731992716401497954092404003210424065",
+        "imaginary": "-0.1857553989752326689446160259753588187368112347109204072"
+      },
+      "expected": {
+        "real": "0.8335580973023862",
+        "imaginary": "-0.18575539897523266"
+      },
+      "mathematicalBasis": "Independent mpmath principal tanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "sinh-finite-components-above-real-overflow",
+      "category": "range",
+      "function": "sinh",
+      "input": {
+        "real": "710.5",
+        "imaginary": "1",
+        "realHex": "0x1.6340000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sinh(complex(710.5,1))",
+      "referenceDecimal": {
+        "real": "9.950300979231658653527778467723432496974156843475390125e+307",
+        "imaginary": "1.549667560769662307785015089608620078531120673312621507e+308"
+      },
+      "expected": {
+        "real": "9.950300979231658e+307",
+        "imaginary": "1.5496675607696623e+308"
+      },
+      "mathematicalBasis": "Independent mpmath principal sinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "cosh-finite-components-above-real-overflow",
+      "category": "range",
+      "function": "cosh",
+      "input": {
+        "real": "710.5",
+        "imaginary": "1",
+        "realHex": "0x1.6340000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cosh(complex(710.5,1))",
+      "referenceDecimal": {
+        "real": "9.950300979231658653527778467723432496974156843475390125e+307",
+        "imaginary": "1.549667560769662307785015089608620078531120673312621507e+308"
+      },
+      "expected": {
+        "real": "9.950300979231658e+307",
+        "imaginary": "1.5496675607696623e+308"
+      },
+      "mathematicalBasis": "Independent mpmath principal cosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "sech-710",
+      "category": "range",
+      "function": "sech",
+      "input": {
+        "real": "710",
+        "imaginary": "1",
+        "realHex": "0x1.6300000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sech(complex(710,1))",
+      "referenceDecimal": {
+        "real": "4.837095538916129510819185932823181522157472479106703455e-309",
+        "imaginary": "-7.53332995720174734594565231827495971944438343494720379e-309"
+      },
+      "expected": {
+        "real": "4.83709553891613e-309",
+        "imaginary": "-7.53332995720175e-309"
+      },
+      "mathematicalBasis": "Independent mpmath principal sech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "sech--710",
+      "category": "range",
+      "function": "sech",
+      "input": {
+        "real": "-710",
+        "imaginary": "-1",
+        "realHex": "-0x1.6300000000000p+9",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sech(complex(-710,-1))",
+      "referenceDecimal": {
+        "real": "4.837095538916129510819185932823181522157472479106703455e-309",
+        "imaginary": "-7.53332995720174734594565231827495971944438343494720379e-309"
+      },
+      "expected": {
+        "real": "4.83709553891613e-309",
+        "imaginary": "-7.53332995720175e-309"
+      },
+      "mathematicalBasis": "Independent mpmath principal sech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "sech-745",
+      "category": "range",
+      "function": "sech",
+      "input": {
+        "real": "745",
+        "imaginary": "1",
+        "realHex": "0x1.7480000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sech(complex(745,1))",
+      "referenceDecimal": {
+        "real": "3.049845215285232211453918255626395727765386294652127208e-324",
+        "imaginary": "-4.749852497287013943443256913523189403669346512615866174e-324"
+      },
+      "expected": {
+        "real": "5e-324",
+        "imaginary": "-5e-324"
+      },
+      "mathematicalBasis": "Independent mpmath principal sech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "csch-710",
+      "category": "range",
+      "function": "csch",
+      "input": {
+        "real": "710",
+        "imaginary": "1",
+        "realHex": "0x1.6300000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csch(complex(710,1))",
+      "referenceDecimal": {
+        "real": "4.837095538916129510819185932823181522157472479106703455e-309",
+        "imaginary": "-7.53332995720174734594565231827495971944438343494720379e-309"
+      },
+      "expected": {
+        "real": "4.83709553891613e-309",
+        "imaginary": "-7.53332995720175e-309"
+      },
+      "mathematicalBasis": "Independent mpmath principal csch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "csch--710",
+      "category": "range",
+      "function": "csch",
+      "input": {
+        "real": "-710",
+        "imaginary": "-1",
+        "realHex": "-0x1.6300000000000p+9",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csch(complex(-710,-1))",
+      "referenceDecimal": {
+        "real": "-4.837095538916129510819185932823181522157472479106703455e-309",
+        "imaginary": "7.53332995720174734594565231827495971944438343494720379e-309"
+      },
+      "expected": {
+        "real": "-4.83709553891613e-309",
+        "imaginary": "7.53332995720175e-309"
+      },
+      "mathematicalBasis": "Independent mpmath principal csch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "csch-745",
+      "category": "range",
+      "function": "csch",
+      "input": {
+        "real": "745",
+        "imaginary": "1",
+        "realHex": "0x1.7480000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csch(complex(745,1))",
+      "referenceDecimal": {
+        "real": "3.049845215285232211453918255626395727765386294652127208e-324",
+        "imaginary": "-4.749852497287013943443256913523189403669346512615866174e-324"
+      },
+      "expected": {
+        "real": "5e-324",
+        "imaginary": "-5e-324"
+      },
+      "mathematicalBasis": "Independent mpmath principal csch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asinh-large-finite",
+      "category": "range",
+      "function": "asinh",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "asinh(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "710.2359294130059886526462798544118961503875127063244655",
+        "imaginary": "0.7853981633974483096156608458198757210492923498437764552"
+      },
+      "expected": {
+        "real": "710.235929413006",
+        "imaginary": "0.7853981633974483"
+      },
+      "mathematicalBasis": "Independent mpmath principal asinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acosh-large-finite",
+      "category": "range",
+      "function": "acosh",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "acosh(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "710.2359294130059886526462798544118961503875127063244655",
+        "imaginary": "0.7853981633974483096156608458198757210492923498437764552"
+      },
+      "expected": {
+        "real": "710.235929413006",
+        "imaginary": "0.7853981633974483"
+      },
+      "mathematicalBasis": "Independent mpmath principal acosh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "atanh-large-finite",
+      "category": "range",
+      "function": "atanh",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "atanh(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "4.999999999999999945104681852797723515674575412645529806e-309",
+        "imaginary": "1.57079632679489661923132169163975144209858469968755291"
+      },
+      "expected": {
+        "real": "5e-309",
+        "imaginary": "1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal atanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "sinh-tiny-finite",
+      "category": "range",
+      "function": "sinh",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "sinh(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath principal sinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "tanh-tiny-finite",
+      "category": "range",
+      "function": "tanh",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "tanh(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath principal tanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asinh-tiny-finite",
+      "category": "range",
+      "function": "asinh",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "asinh(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath principal asinh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "atanh-tiny-finite",
+      "category": "range",
+      "function": "atanh",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "atanh(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath principal atanh of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asech-overflowing-reciprocal",
+      "category": "range",
+      "function": "asech",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "asech(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "737.1738144812538788056955217326608672746343067982356519",
+        "imaginary": "-0.7853981633974483096156608458198757210492923498437764552"
+      },
+      "expected": {
+        "real": "737.1738144812539",
+        "imaginary": "-0.7853981633974483"
+      },
+      "mathematicalBasis": "Independent mpmath principal asech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asech-negative-overflowing-reciprocal",
+      "category": "range",
+      "function": "asech",
+      "input": {
+        "real": "-1e-320",
+        "imaginary": "1e-320",
+        "realHex": "-0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "asech(complex(-1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "737.1738144812538788056955217326608672746343067982356519",
+        "imaginary": "-2.356194490192344928846982537459627163147877049531329366"
+      },
+      "expected": {
+        "real": "737.1738144812539",
+        "imaginary": "-2.356194490192345"
+      },
+      "mathematicalBasis": "Independent mpmath principal asech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "asech-large-finite-input",
+      "category": "range",
+      "function": "asech",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "asech(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "4.999999999999999945104681852797723515674575412645529806e-309",
+        "imaginary": "-1.57079632679489661923132169163975144209858469968755291"
+      },
+      "expected": {
+        "real": "5e-309",
+        "imaginary": "-1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal asech of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acsch-overflowing-reciprocal",
+      "category": "range",
+      "function": "acsch",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsch(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "737.1738144812538788056955217326608672746343067982356519",
+        "imaginary": "-0.7853981633974483096156608458198757210492923498437764552"
+      },
+      "expected": {
+        "real": "737.1738144812539",
+        "imaginary": "-0.7853981633974483"
+      },
+      "mathematicalBasis": "Independent mpmath principal acsch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acsch-negative-overflowing-reciprocal",
+      "category": "range",
+      "function": "acsch",
+      "input": {
+        "real": "-1e-320",
+        "imaginary": "1e-320",
+        "realHex": "-0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsch(complex(-1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "-737.1738144812538788056955217326608672746343067982356519",
+        "imaginary": "-0.7853981633974483096156608458198757210492923498437764552"
+      },
+      "expected": {
+        "real": "-737.1738144812539",
+        "imaginary": "-0.7853981633974483"
+      },
+      "mathematicalBasis": "Independent mpmath principal acsch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acsch-large-finite-input",
+      "category": "range",
+      "function": "acsch",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsch(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "4.999999999999999945104681852797723515674575412645529806e-309",
+        "imaginary": "-4.999999999999999945104681852797723515674575412645529806e-309"
+      },
+      "expected": {
+        "real": "5e-309",
+        "imaginary": "-5e-309"
+      },
+      "mathematicalBasis": "Independent mpmath principal acsch of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acoth-overflowing-reciprocal",
+      "category": "range",
+      "function": "acoth",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "-1.57079632679489661923132169163975144209858469968755291"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "-1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal acoth of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acoth-negative-overflowing-reciprocal",
+      "category": "range",
+      "function": "acoth",
+      "input": {
+        "real": "-1e-320",
+        "imaginary": "1e-320",
+        "realHex": "-0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(-1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "-9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "-1.57079632679489661923132169163975144209858469968755291"
+      },
+      "expected": {
+        "real": "-1e-320",
+        "imaginary": "-1.5707963267948966"
+      },
+      "mathematicalBasis": "Independent mpmath principal acoth of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "acoth-large-finite-input",
+      "category": "range",
+      "function": "acoth",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "4.999999999999999945104681852797723515674575412645529806e-309",
+        "imaginary": "-4.999999999999999945104681852797723515674575412645529806e-309"
+      },
+      "expected": {
+        "real": "5e-309",
+        "imaginary": "-5e-309"
+      },
+      "mathematicalBasis": "Independent mpmath principal acoth of the exact stored binary64 input; 500/650 decimal digit calculations agree after binary64 rounding."
+    },
+    {
+      "id": "csch-zero-pole",
+      "category": "diagnostic",
+      "function": "csch",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csch(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "coth-zero-pole",
+      "category": "diagnostic",
+      "function": "coth",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "coth(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "asech-zero-pole",
+      "category": "diagnostic",
+      "function": "asech",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asech(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "acsch-zero-pole",
+      "category": "diagnostic",
+      "function": "acsch",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsch(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "acoth-zero-pole",
+      "category": "diagnostic",
+      "function": "acoth",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "atanh-positive-pole",
+      "category": "diagnostic",
+      "function": "atanh",
+      "input": {
+        "real": "1",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atanh(complex(1,0))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "atanh-negative-pole",
+      "category": "diagnostic",
+      "function": "atanh",
+      "input": {
+        "real": "-1",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atanh(complex(-1,0))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "acoth-positive-pole",
+      "category": "diagnostic",
+      "function": "acoth",
+      "input": {
+        "real": "1",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(1,0))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "acoth-negative-pole",
+      "category": "diagnostic",
+      "function": "acoth",
+      "input": {
+        "real": "-1",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acoth(complex(-1,0))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "sinh-outside-range",
+      "category": "diagnostic",
+      "function": "sinh",
+      "input": {
+        "real": "1000",
+        "imaginary": "1",
+        "realHex": "0x1.f400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sinh(complex(1000,1))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "cosh-outside-range",
+      "category": "diagnostic",
+      "function": "cosh",
+      "input": {
+        "real": "1000",
+        "imaginary": "1",
+        "realHex": "0x1.f400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cosh(complex(1000,1))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "sech-nonzero-underflow",
+      "category": "diagnostic",
+      "function": "sech",
+      "input": {
+        "real": "1000",
+        "imaginary": "1",
+        "realHex": "0x1.f400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sech(complex(1000,1))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "csch-nonzero-underflow",
+      "category": "diagnostic",
+      "function": "csch",
+      "input": {
+        "real": "1000",
+        "imaginary": "1",
+        "realHex": "0x1.f400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csch(complex(1000,1))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    },
+    {
+      "id": "coth-reciprocal-outside-range",
+      "category": "diagnostic",
+      "function": "coth",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "coth(complex(1e-320,1e-320))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A reciprocal zero or inverse endpoint is a pole; finite-input overflow/complete nonzero reciprocal underflow is an explicit binary64 representation limit."
+    }
+  ]
+}

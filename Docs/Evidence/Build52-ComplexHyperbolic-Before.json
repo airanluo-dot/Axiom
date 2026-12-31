@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "status": "before-fix-observation",
+  "sourceCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+  "executableSHA256": "9997feb2ee8dccb414de171ea96b8075537b6fb6ae7d547ee4c8b1b851a96e20",
+  "version": {
+    "build": "52",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "command": [
+    ".build/debug/axiom",
+    "serve"
+  ],
+  "requestCount": 19,
+  "exitCode": 0,
+  "stderr": "",
+  "results": [
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cosh(i*pi)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 3.141592653589793i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sinh(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tanh(1000+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1000.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sech(710+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 710.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csch(710+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 710.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "coth(1000+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1000.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "asinh(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acosh(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "atanh(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "asech(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acsch(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acoth(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "arcsinh(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "arccosh(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "arctanh(1+i)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 1.0+1.0i"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cosh(1)"
+        }
+      },
+      "response": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1.54308063481524",
+          "value": {
+            "real": {
+              "_0": 1.5430806348152437
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acosh(0)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "domain_error",
+          "message": "Result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "atanh(1)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "domain_error",
+          "message": "Result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      }
+    },
+    {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csch(0)"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        },
+        "ok": false
+      }
+    }
+  ]
+}

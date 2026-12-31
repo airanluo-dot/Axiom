@@ -27,6 +27,7 @@ AXIOM_RENDER_FIXTURE_OUTPUT=artifacts/rendering \
 swift test --parallel
 python3 script/test_native_math.py
 python3 script/test_interfaces.py
+python3 script/test_complex_hyperbolic_reference.py
 ./script/build_and_run.sh
 ```
 
@@ -61,6 +62,7 @@ release metadata. No Desmos API, account requirement or embedded browser is used
 - [Shared architecture](Docs/Architecture.md)
 - [Latest development continuation](Docs/DevelopmentProgress.md)
 - [Native math dependencies and actual verification](Docs/NativeMathLibraries.md)
+- [Native complex hyperbolic functions and independent references](Docs/ComplexHyperbolic.md)
 - [Native formula typesetting and fixed sources](Docs/FormulaTechnology.md)
 - [Offline formula-image recognition and native verification](Docs/FormulaImageRecognition.md)
 - [File formats and preservation](Docs/FileFormats.md)

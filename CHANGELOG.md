@@ -1,5 +1,17 @@
 # Changelog
 
+## Internal Build 53 — same unreleased Beta 1 target
+
+- Added native C99 complex hyperbolic/inverse/reciprocal evaluation with branch,
+  signed-zero and representable-range handling; preserved ordinary real domains.
+- Verified833 XCTest/58 Swift Testing and real CLI/MCP74 complex references,
+  alongside all existing independent regression suites. Kept original failed runs.
+- Preserved Build52 actual native evidence: app distribution/relocation/launch,
+  855 XCTest and66App+1Document Swift Testing passed; original Vision images passed.
+  PencilKit fraction, recognition signal5 and packaged formula path still block acceptance.
+- Added source-bound developer-reference provenance and native crash report retention.
+  No release, tag, notarization or physical acceptance is claimed.
+
 ## Axiom 0.1.0 Beta 1 — UNRELEASED
 
 Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
