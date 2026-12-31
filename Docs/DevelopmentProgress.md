@@ -1,5 +1,22 @@
 # Axiom development continuation
 
+## 15dd39b 独立组件复测
+
+当前集成分支 `codex/cloud-computation-20261231`，父提交 `1c094c4911db7058372bc4cb56487be62d681683`。
+[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52966194388/job/163990760288) 的
+[首批原件](Evidence/Cloud-Early-15dd39b.zip) 已校验包摘要和全部成员。
+[核对结果](Evidence/Cloud-Early-15dd39b.json) 只对应 `15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a`。
+31 项文件测试通过，包括 NSFilePresenter 的移动回调。CLI 和 MCP 的文件操作分别由
+29/36 恢复到 36/36，原始目录检查各 14/14，两份临时文件经过系统废纸篓并恢复。
+6 项离线音频、7 项输入与外观检查通过。NSWorkspace 读出
+[256 像素图标](Evidence/Cloud-AppIcon-15dd39b-256.png) 和
+[32 像素图标](Evidence/Cloud-AppIcon-15dd39b-32.png)。
+
+仍有两项辅助功能遍历失败。实际代理对象出现时没有再次触发原来的数组崩溃，但 32 次
+窗口与宿主查询没有取得坐标节点。该提交早于按实际屏幕位置和辅助功能父节点查询的
+[后续专项](https://github.com/airanluo-dot/Axiom/actions/runs/52967414218)。
+本归档早于长界面流程结束，不推断后续项目的状态。
+
 ## RationalIntegrals67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `08cb81e7a2e731ac01e0ab3c81910221d7ffa2db`. The source fingerprint is

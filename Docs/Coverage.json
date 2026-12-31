@@ -7761,6 +7761,14 @@
           "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
           "record": "Docs/Evidence/Cloud-SourceInput67.json",
           "scope": "Long sources are typed through the visible editor. Every eight-character prefix is checked. A separate native method checks all individual commits and carets."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "build": 67,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
+          "scope": "Each character of all three statistical sources reached the native AppKit editor with correct caret. Distinct from the long UI test."
         }
       ]
     },
@@ -7895,6 +7903,14 @@
           "sourceFingerprint": "acc8ecd4aa10abd8f22fcce198dd55263b64d6221c7e273c09111838c6f82a71",
           "record": "Docs/Evidence/Cloud-Icon67.json",
           "scope": "The new artwork has distinct light and dark backgrounds. Only source-level appearance checks and a flat design review have run so far."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "build": 67,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
+          "scope": "The system rendered the new compiled Icon Composer package at two sizes. Individual dark mode and physical display checks remain separate."
         }
       ]
     },
@@ -7999,6 +8015,14 @@
           "sourceFingerprint": "3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e",
           "record": "Docs/Evidence/Cloud-CoordinateQueries67.json",
           "scope": "The real app-host result remains a failure. Probe queries, actual window targets and diagnostics were updated, with no physical VoiceOver claim."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "build": 67,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
+          "scope": "Two SwiftPM traversals failed with no matches, without the prior NSArray trap. Actual proxy nodes present. The advertised pasteboard test passed."
         }
       ]
     },
@@ -8016,6 +8040,14 @@
           "sourceFingerprint": "8481773da0af2438ef88ef2b1cb74d5889e8395d551fe2af021080e35f94ffc7",
           "record": "Docs/Evidence/Cloud-TraceCue67.json",
           "scope": "Actual numerical signal at 48 kHz measured at the edges, center and fractional horizontal positions. Invalid coordinates rejected. Native buffer and audible playback checks remain separate."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "build": 67,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
+          "scope": "Six native offline AVAudioEngine tests including the new three-position stereo cue and silent tail. Physical audibility remains unmeasured."
         }
       ]
     },
@@ -8146,6 +8178,14 @@
           "sourceFingerprint": "b37a0c02a6d0727ad4f90deb1de8e85293181afd3ab48c85a8771421ad658a7e",
           "record": "Docs/Evidence/Cloud-StartWithGraphs67.json",
           "scope": "An editable example in a pristine unsaved document preserves the installed original and guards against intervening edits."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "build": 67,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
+          "scope": "31 real native coordinated file and scope cases, including the independent NSFilePresenter move callback."
         }
       ]
     },
@@ -9402,7 +9442,7 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -9442,6 +9482,14 @@
           "sourceFingerprint": "20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06",
           "record": "Docs/Evidence/Cloud-CoordinatedPaths67.json",
           "scope": "The earlier Darwin listing passed, file operations reached 29/36 per executable. Linux is now 36/36 per helper. Await Darwin for the corrected receipts, error details, stderr and byte-preserving Trash round trip."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "build": 67,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
+          "scope": "Both packaged interfaces now pass 36/36 file operations, 14/14 original listings and selected-link controls. No stderr. Two real temporary Trash files restored without byte changes."
         }
       ]
     },
@@ -10240,11 +10288,11 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "08cb81e7a2e731ac01e0ab3c81910221d7ffa2db",
+    "implementationParent": "1c094c4911db7058372bc4cb56487be62d681683",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
     "validation": "The unchanged integration baseline failed seven methods with 4/20 cases passing per helper. The combined code now verifies a coefficient identity after native factorization and exact elimination, then integrates repeated linear and quadratic terms. Original singular inputs, including cancelled holes, remain excluded. Both actual helpers passed 20/20 at 303 requests apiece, including derivative and increment checks against a 110-digit independent reference. All 67 focused methods passed. The strict 41-method evidence collector rejected the larger XML by design and passed on a dedicated run of precisely those 41 methods. No thresholds, fixtures or original methods changed.",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
+    "ciStatus": "Early components verified at 15dd39b. Two point inspection methods failed. The separate host and final UI files must be reviewed independently.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10368,9 +10416,9 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "bdbad4b3e01019b9f65016f2a52e48480b7bbc71acbf31b5fc7c6f10d13eb8e5",
+    "sourceFingerprint": "ef50760dcc1dad62c49ba8be078aeea05c271d9c5e65c3f4ea3fbfd39d963150",
     "moduleReferenceResults": "Docs/Evidence/Cloud-RationalIntegrals67.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
       "branch": "codex/native-statistical-presentation-20261231",
@@ -10391,7 +10439,7 @@
         "physicalAcceptance": "pending"
       }
     },
-    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-798d558.json",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-Early-15dd39b.json",
     "cleanPortableVerification": "Docs/Evidence/Cloud-clean67-Results.json",
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",

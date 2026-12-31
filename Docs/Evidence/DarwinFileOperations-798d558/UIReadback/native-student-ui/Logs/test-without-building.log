@@ -1,0 +1,1885 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/AxiomStudentUI-Configured.xctestrun -destination platform=macOS,arch=arm64 -parallel-testing-enabled NO -resultBundlePath /Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:5028b5a53dbe6af4f41ed6ecdef379a6e0779387, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:5028b5a53dbe6af4f41ed6ecdef379a6e0779387, name:My Mac }
+{ platform:macOS, arch:arm64, variant:DriverKit, id:5028b5a53dbe6af4f41ed6ecdef379a6e0779387, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:5028b5a53dbe6af4f41ed6ecdef379a6e0779387, name:My Mac }
+2026-12-31 12:18:41.676523+0000 AxiomStudentUITests-Runner[27223:77765] [Default] Running tests...
+Test Suite 'All tests' started at 2026-12-31 12:18:42.572.
+Test Suite 'AxiomStudentUITests.xctest' started at 2026-12-31 12:18:42.573.
+Test Suite 'StudentWorkflowUITests' started at 2026-12-31 12:18:42.573.
+Test Case '-[AxiomStudentUITests.StudentWorkflowUITests testTypedCurvesIntersectionsSaveAndReopen]' started.
+    t =     0.00s Start Test at 2026-12-31 12:18:42.574
+    t =     1.50s Set Up
+    t =     1.56s Open io.github.airanluo-dot.Axiom
+    t =     1.61s     Launch io.github.airanluo-dot.Axiom
+    t =     2.18s         Wait for accessibility to load
+    t =     4.77s         Setting up automation session
+    t =     4.81s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =     4.82s Wait for io.github.airanluo-dot.Axiom to become Running Foreground
+    t =     4.82s Waiting 4.0s for "open-panel" Window to exist
+    t =     5.82s     Checking `Expect predicate `existsNoRetry == 1` for object "open-panel" Window`
+    t =     5.82s         Checking existence of `"open-panel" Window`
+    t =     5.85s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =     6.26s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =     6.48s Waiting 10.0s for "NewDocumentButton" Button to exist
+    t =     7.49s     Checking `Expect predicate `existsNoRetry == 1` for object "NewDocumentButton" Button`
+    t =     7.49s         Checking existence of `"NewDocumentButton" Button`
+    t =     7.55s Find the "NewDocumentButton" Button
+    t =     7.64s Click "NewDocumentButton" Button
+    t =     7.64s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =     7.64s     Find the "NewDocumentButton" Button
+    t =     7.69s     Check for interrupting elements affecting "NewDocumentButton" Button
+    t =     7.72s     Synthesize event
+    t =     8.16s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =     9.24s Checking `Expect predicate `exists == 0` for object "open-panel" Window`
+    t =     9.24s     Checking existence of `"open-panel" Window`
+    t =    11.16s Waiting 20.0s for "workspace.insert" Any to exist
+    t =    12.20s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.insert" Any`
+    t =    12.20s         Checking existence of `"workspace.insert" Any`
+    t =    12.50s Waiting 10.0s for "新建表达式" Button to exist
+    t =    13.55s     Checking `Expect predicate `existsNoRetry == 1` for object "新建表达式" Button`
+    t =    13.55s         Checking existence of `"新建表达式" Button`
+    t =    13.60s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:18:56.441525+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    13.92s Added attachment named '00-empty-workspace'
+    t =    13.93s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =    14.08s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =    14.20s Added attachment named '00-empty-workspace-accessibility'
+    t =    14.20s Click "workspace.insert" Any
+    t =    14.20s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    14.20s     Find the "workspace.insert" Any
+    t =    14.23s     Check for interrupting elements affecting "workspace.insert" MenuButton
+    t =    14.25s     Synthesize event
+    t =    14.74s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    14.75s Waiting 10.0s for "二维图像" MenuItem to exist
+    t =    15.78s     Checking `Expect predicate `existsNoRetry == 1` for object "二维图像" MenuItem`
+    t =    15.78s         Checking existence of `"二维图像" MenuItem`
+    t =    15.83s Click "二维图像" MenuItem
+    t =    15.83s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    15.84s     Find the "二维图像" MenuItem
+    t =    15.88s     Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    15.88s     Synthesize event
+    t =    15.90s         Checking existence of `"插入" MenuBarItem`
+    t =    16.07s         Click menu item '插入'
+    t =    16.07s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =    16.08s             Find the "插入" MenuBarItem
+    t =    16.16s             Check for interrupting elements affecting "插入" MenuBarItem
+    t =    16.16s             Synthesize event
+    t =    16.72s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =    16.83s         Checking existence of `"menuAction:" MenuItem`
+    t =    27.04s         Failed: open menu during menu traversal
+    t =    27.04s         Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =    28.30s     Retrying `Click "二维图像" MenuItem` (attempt #2)
+    t =    28.30s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =    28.31s         Find the "menuAction:" MenuItem
+    t =    28.35s         Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    28.35s         Synthesize event
+    t =    28.37s             Checking existence of `"插入" MenuBarItem`
+    t =    28.49s             Click menu item '插入'
+    t =    28.49s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    28.49s                 Find the "插入" MenuBarItem
+    t =    28.58s                 Check for interrupting elements affecting "插入" MenuBarItem
+    t =    28.58s                 Synthesize event
+    t =    29.04s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    29.04s             Checking existence of `"menuAction:" MenuItem`
+    t =    29.16s             Hover menu item '二维图像'
+    t =    29.16s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    29.16s                 Find the "menuAction:" MenuItem
+    t =    29.23s                 Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    29.23s                 Synthesize event
+    t =    29.47s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    29.47s             Find the "menuAction:" MenuItem
+    t =    30.42s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =    31.32s Waiting 10.0s for "workspace.block.title" TextField to exist
+    t =    32.32s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.block.title" TextField`
+    t =    32.33s         Checking existence of `"workspace.block.title" TextField`
+    t =    32.50s Click "workspace.block.title" TextField
+    t =    32.50s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    32.50s     Find the "workspace.block.title" TextField
+    t =    32.57s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    32.60s     Synthesize event
+    t =    33.27s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    33.33s Type 'a' key with modifiers '⌘' (0x10)
+    t =    33.33s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    33.40s     Find the "workspace.block.title" TextField
+    t =    33.67s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    33.70s     Synthesize event
+2026-12-31 12:19:16.280294+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (265.0, 104.0, 350.0, 18.0): [1]
+    t =    34.24s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    34.25s Type '学生抛物线' into "workspace.block.title" TextField
+    t =    34.25s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    34.40s     Find the "workspace.block.title" TextField
+    t =    34.59s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    34.76s     Synthesize event
+2026-12-31 12:19:17.383885+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (265.0, 104.0, 350.0, 18.0): [1]
+    t =    37.88s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    37.90s Checking existence of `"formula.source.input" TextView`
+    t =    38.07s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =    39.11s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =    39.11s         Checking existence of `"formula.source.toggle" Any`
+    t =    39.36s Click "formula.source.toggle" Any
+    t =    39.36s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    39.37s     Find the "formula.source.toggle" Any
+    t =    39.51s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =    39.54s     Synthesize event
+    t =    40.09s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    40.09s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =    41.12s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =    41.12s         Checking existence of `"formula.source.input" TextView`
+    t =    41.25s Find the "formula.source.input" TextView
+    t =    41.33s Click "formula.source.input" TextView
+    t =    41.33s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    41.34s     Find the "formula.source.input" TextView
+    t =    41.39s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    41.42s     Synthesize event
+    t =    42.06s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    42.09s Type 'a' key with modifiers '⌘' (0x10)
+    t =    42.09s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    42.09s     Find the "formula.source.input" TextView
+    t =    42.35s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    42.39s     Synthesize event
+2026-12-31 12:19:24.990860+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (245.0, 226.0, 432.0, 90.0): [1]
+    t =    42.46s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    42.47s Type 'y=(x²−4)/2' into "formula.source.input" TextView
+    t =    42.47s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    42.47s     Find the "formula.source.input" TextView
+    t =    42.59s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    42.69s     Synthesize event
+2026-12-31 12:19:25.297928+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (245.0, 226.0, 432.0, 90.0): [1]
+    t =    56.97s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    58.41s Checking `Expect predicate `value == "y=(x²−4)/2"` for object "formula.source.input" TextView`
+    t =    58.41s     Find the "formula.source.input" TextView
+    t =    58.63s Click "workspace.block.title" TextField
+    t =    58.63s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    58.63s     Find the "workspace.block.title" TextField
+    t =    58.69s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    58.71s     Synthesize event
+    t =    59.30s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    59.31s Click "workspace.insert" Any
+    t =    59.31s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    59.35s     Find the "workspace.insert" Any
+    t =    59.40s     Check for interrupting elements affecting "workspace.insert" MenuButton
+    t =    59.44s     Synthesize event
+    t =    59.93s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    59.93s Waiting 10.0s for "二维图像" MenuItem to exist
+    t =    60.94s     Checking `Expect predicate `existsNoRetry == 1` for object "二维图像" MenuItem`
+    t =    60.94s         Checking existence of `"二维图像" MenuItem`
+    t =    61.01s Click "二维图像" MenuItem
+    t =    61.01s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    61.01s     Find the "二维图像" MenuItem
+    t =    61.05s     Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    61.05s     Synthesize event
+    t =    61.18s         Checking existence of `"插入" MenuBarItem`
+    t =    61.37s         Click menu item '插入'
+    t =    61.37s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =    61.38s             Find the "插入" MenuBarItem
+    t =    61.50s             Check for interrupting elements affecting "插入" MenuBarItem
+    t =    61.50s             Synthesize event
+    t =    62.01s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =    62.02s         Checking existence of `"menuAction:" MenuItem`
+    t =    72.19s         Failed: open menu during menu traversal
+    t =    72.19s         Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =    73.59s     Retrying `Click "二维图像" MenuItem` (attempt #2)
+    t =    73.59s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =    73.62s         Find the "menuAction:" MenuItem
+    t =    73.66s         Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    73.66s         Synthesize event
+    t =    73.68s             Checking existence of `"插入" MenuBarItem`
+    t =    73.87s             Click menu item '插入'
+    t =    73.87s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    73.87s                 Find the "插入" MenuBarItem
+    t =    74.04s                 Check for interrupting elements affecting "插入" MenuBarItem
+    t =    74.04s                 Synthesize event
+    t =    74.46s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    74.46s             Checking existence of `"menuAction:" MenuItem`
+    t =    74.61s             Hover menu item '二维图像'
+    t =    74.61s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    74.63s                 Find the "menuAction:" MenuItem
+    t =    74.84s                 Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    74.84s                 Synthesize event
+    t =    75.08s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    75.12s             Find the "menuAction:" MenuItem
+    t =    76.17s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =    76.56s Waiting 10.0s for "workspace.block.title" TextField to exist
+    t =    77.56s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.block.title" TextField`
+    t =    77.56s         Checking existence of `"workspace.block.title" TextField`
+    t =    78.00s Click "workspace.block.title" TextField
+    t =    78.00s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    78.04s     Find the "workspace.block.title" TextField
+    t =    78.11s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    78.14s     Synthesize event
+    t =    78.75s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    78.78s Type 'a' key with modifiers '⌘' (0x10)
+    t =    78.78s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    78.79s     Find the "workspace.block.title" TextField
+    t =    78.87s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    78.94s     Synthesize event
+2026-12-31 12:20:01.540369+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (265.0, 104.0, 350.0, 18.0): [1]
+    t =    79.04s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    79.05s Type '学生直线' into "workspace.block.title" TextField
+    t =    79.05s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    79.06s     Find the "workspace.block.title" TextField
+    t =    79.20s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    79.24s     Synthesize event
+2026-12-31 12:20:01.826379+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (265.0, 104.0, 350.0, 18.0): [1]
+    t =    81.19s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    81.19s Checking existence of `"formula.source.input" TextView`
+    t =    81.39s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =    82.42s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =    82.43s         Checking existence of `"formula.source.toggle" Any`
+    t =    82.64s Click "formula.source.toggle" Any
+    t =    82.64s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    82.66s     Find the "formula.source.toggle" Any
+    t =    82.77s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =    82.80s     Synthesize event
+    t =    83.35s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    83.35s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =    84.38s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =    84.38s         Checking existence of `"formula.source.input" TextView`
+    t =    84.56s Find the "formula.source.input" TextView
+    t =    84.79s Click "formula.source.input" TextView
+    t =    84.79s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    84.79s     Find the "formula.source.input" TextView
+    t =    84.85s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    84.90s     Synthesize event
+    t =    85.43s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    85.45s Type 'a' key with modifiers '⌘' (0x10)
+    t =    85.46s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    85.46s     Find the "formula.source.input" TextView
+    t =    85.71s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    85.74s     Synthesize event
+2026-12-31 12:20:08.319264+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (245.0, 226.0, 432.0, 90.0): [1]
+    t =    85.80s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    85.80s Type 'y=x+2' into "formula.source.input" TextView
+    t =    85.80s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    85.81s     Find the "formula.source.input" TextView
+    t =    85.94s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    85.97s     Synthesize event
+2026-12-31 12:20:08.557781+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (245.0, 226.0, 432.0, 90.0): [1]
+    t =    92.51s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    93.63s Checking `Expect predicate `value == "y=x+2"` for object "formula.source.input" TextView`
+    t =    93.63s     Find the "formula.source.input" TextView
+    t =    93.87s Click "workspace.block.title" TextField
+    t =    93.87s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    93.88s     Find the "workspace.block.title" TextField
+    t =    93.98s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    94.05s     Synthesize event
+    t =    94.83s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    94.86s Waiting 10.0s for StaticText (First Match) to exist
+    t =    95.92s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    95.92s         Checking existence of `StaticText (First Match)`
+    t =    95.96s Click StaticText (First Match)
+    t =    95.96s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    95.96s     Find the StaticText (First Match)
+    t =    96.02s     Check for interrupting elements affecting "workspace.block.row.08A3165D-3744-4479-A39C-0AA143EFADFE" StaticText
+    t =    96.04s     Synthesize event
+    t =    97.12s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    97.31s Checking existence of `"formula.source.input" TextView`
+    t =    97.59s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =    98.61s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =    98.62s         Checking existence of `"formula.source.toggle" Any`
+    t =    98.81s Click "formula.source.toggle" Any
+    t =    98.81s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    98.81s     Find the "formula.source.toggle" Any
+    t =    98.92s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =    98.95s     Synthesize event
+    t =    99.42s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    99.43s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   100.47s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   100.47s         Checking existence of `"formula.source.input" TextView`
+    t =   100.63s Find the "formula.source.input" TextView
+    t =   101.76s Checking `Expect predicate `value == "y=(x²−4)/2"` for object "formula.source.input" TextView`
+    t =   101.76s     Find the "formula.source.input" TextView
+    t =   101.90s Waiting 45.0s for "workspace.analysis.report" Any to exist
+    t =   102.93s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.analysis.report" Any`
+    t =   102.93s         Checking existence of `"workspace.analysis.report" Any`
+    t =   104.17s Get number of matches for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   104.46s Get all elements bound by index for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   104.65s Find the "function.point.intersection" Any
+    t =   104.84s Find the "function.point.intersection" Any
+    t =   105.02s Checking existence of `"workspace.inspector" Any`
+    t =   105.10s Find the "function.point.intersection" Any
+    t =   106.10s Scroll "workspace.inspector" Any by dx: 0.00, dy: -260.00
+    t =   106.10s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   106.11s     Find the "workspace.inspector" Any
+    t =   106.24s     Check for interrupting elements affecting "workspace.inspector" ScrollView
+    t =   106.27s     Synthesize event
+    t =   106.64s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   106.68s Find the "function.point.intersection" Other
+    t =   107.09s Find the "function.point.intersection" Other
+    t =   107.31s Find the "function.point.intersection" Any
+    t =   107.61s Find the "function.point.intersection" Other
+    t =   107.79s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:20:30.568319+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   108.03s Added attachment named '01-entered-curves-and-intersections'
+    t =   108.03s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   108.33s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   108.58s Added attachment named '01-entered-curves-and-intersections-accessibility'
+    t =   108.58s Waiting 30.0s for "workspace.plot2d.canvas" Any to exist
+    t =   109.59s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.plot2d.canvas" Any`
+    t =   109.59s         Checking existence of `"workspace.plot2d.canvas" Any`
+    t =   110.80s Checking `Expect predicate `label == "二维数学图像，2 个图形分量"` for object "workspace.plot2d.canvas" Any`
+    t =   110.80s     Find the "workspace.plot2d.canvas" Any
+    t =   112.01s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   112.01s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   112.31s Get all elements bound by index for: Elements matching predicate '"workspace.plot2d.diagnostic" IN identifiers'
+    t =   112.48s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   112.66s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   112.84s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   113.02s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   113.20s Checking existence of `"workspace.plot2d.interaction-error" Any`
+    t =   113.71s Find the "workspace.plot2d.canvas" StaticText
+    t =   113.84s Find the "workspace.plot2d.canvas" StaticText
+    t =   113.94s Checking existence of `"workspace.plot2d.errors" Any`
+    t =   114.06s Find the "workspace.plot2d.canvas" StaticText
+    t =   114.16s Find the "workspace.plot2d.errors" Any
+    t =   114.25s Checking existence of `"workspace.plot2d.canvas" StaticText`
+    t =   114.43s Find the "workspace.plot2d.canvas" StaticText
+2026-12-31 12:20:37.090134+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (212.0, 315.0, 532.0, 354.0): [1]
+    t =   114.55s Added attachment named '02-canvas-before-save'
+    t =   114.58s Find the "workspace.plot2d.canvas" StaticText
+    t =   114.69s Find the Window (First Match)
+    t =   114.70s Find the "workspace.plot2d.canvas" StaticText
+    t =   114.80s Find the "workspace.plot2d.errors" ScrollView
+    t =   114.90s Get all elements bound by index for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   115.10s Find the "function.point.intersection" Any
+    t =   115.29s Find the "function.point.intersection" Any
+    t =   115.56s Type 's' key with modifiers '⌘' (0x10)
+    t =   115.56s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   115.56s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   115.67s     Check for interrupting elements affecting "Axiom" Application
+    t =   115.67s     Synthesize event
+2026-12-31 12:20:38.246608+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:20:38.248410+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   116.69s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   116.70s Waiting 15.0s for "save-panel" Sheet to exist
+    t =   117.76s     Checking `Expect predicate `existsNoRetry == 1` for object "save-panel" Sheet`
+    t =   117.76s         Checking existence of `"save-panel" Sheet`
+    t =   117.78s Waiting 10.0s for "saveAsNameTextField" TextField to exist
+    t =   118.84s     Checking `Expect predicate `existsNoRetry == 1` for object "saveAsNameTextField" TextField`
+    t =   118.84s         Checking existence of `"saveAsNameTextField" TextField`
+    t =   118.87s Find the "saveAsNameTextField" TextField
+    t =   118.90s Click "saveAsNameTextField" TextField
+    t =   118.90s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   118.90s     Find the "saveAsNameTextField" TextField
+    t =   118.92s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   118.94s     Synthesize event
+2026-12-31 12:20:41.508367+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   119.42s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   119.42s Type 'a' key with modifiers '⌘' (0x10)
+    t =   119.42s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   119.47s     Find the "saveAsNameTextField" TextField
+    t =   119.52s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   119.60s     Synthesize event
+2026-12-31 12:20:42.177483+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:20:42.179013+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (436.0, 279.0, 232.0, 26.0): [1]
+    t =   119.72s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   119.72s Type 'StudentWorkflow.ax...' into "saveAsNameTextField" TextField
+    t =   119.72s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   119.72s     Find the "saveAsNameTextField" TextField
+    t =   119.79s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   119.82s     Synthesize event
+2026-12-31 12:20:42.390679+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:20:42.395545+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (436.0, 279.0, 232.0, 26.0): [1]
+    t =   121.09s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   122.12s Checking `Expect predicate `value == "StudentWorkflow.axiom"` for object "saveAsNameTextField" TextField`
+    t =   122.13s     Find the "saveAsNameTextField" TextField
+    t =   122.15s Type 'g' key with modifiers '⌘⇧' (0x12)
+    t =   122.15s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   122.15s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   122.44s     Check for interrupting elements affecting "Axiom" Application
+    t =   122.44s     Synthesize event
+2026-12-31 12:20:45.019222+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:20:45.021651+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   122.79s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   123.08s Type 'a' key with modifiers '⌘' (0x10)
+    t =   123.08s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   123.09s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   123.36s     Check for interrupting elements affecting "Axiom" Application
+    t =   123.36s     Synthesize event
+2026-12-31 12:20:45.954128+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:20:45.956124+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   123.45s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   123.46s Type '/Users/runner/work...' into Target Application 'io.github.airanluo-dot.Axiom'
+    t =   123.46s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   123.49s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   123.77s     Check for interrupting elements affecting "Axiom" Application
+    t =   123.78s     Synthesize event
+2026-12-31 12:20:46.363165+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:20:46.367004+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   127.95s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   127.96s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:20:50.976371+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   128.46s Added attachment named '03-location'
+    t =   128.47s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   128.97s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   129.61s Added attachment named '03-location-accessibility'
+    t =   129.61s Checking existence of `"Go" Button`
+    t =   129.86s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =   129.86s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   129.87s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   130.07s     Check for interrupting elements affecting "Axiom" Application
+    t =   130.07s     Synthesize event
+2026-12-31 12:20:52.646906+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:20:52.648417+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   130.60s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   131.67s Checking `Expect predicate `exists == 0` for object "Go" Button`
+    t =   131.67s     Checking existence of `"Go" Button`
+    t =   132.00s Checking existence of `"saveAsNameTextField" TextField`
+    t =   132.01s Find the "saveAsNameTextField" TextField
+    t =   132.06s Find the "saveAsNameTextField" TextField
+    t =   132.08s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:20:54.782957+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   132.26s Added attachment named '03-system-save-panel'
+    t =   132.26s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   132.80s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   133.47s Added attachment named '03-system-save-panel-accessibility'
+    t =   133.47s Checking existence of `"OKButton" Button`
+    t =   133.50s Find the "OKButton" Button
+    t =   133.52s Find the "OKButton" Button
+    t =   133.58s Click "OKButton" Button
+    t =   133.58s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   133.59s     Find the "OKButton" Button
+    t =   133.61s     Check for interrupting elements affecting "OKButton" Button
+    t =   133.63s     Synthesize event
+    t =   134.13s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   136.51s Checking `Expect predicate `exists == 0` for object "OKButton" Button`
+    t =   136.51s     Checking existence of `"OKButton" Button`
+    t =   136.74s Type 'w' key with modifiers '⌘' (0x10)
+    t =   136.74s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   136.75s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   136.87s     Check for interrupting elements affecting "Axiom" Application
+    t =   136.87s     Synthesize event
+2026-12-31 12:20:59.450035+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:20:59.451183+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   137.50s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   138.53s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.canvas" Any`
+    t =   138.53s     Checking existence of `"workspace.plot2d.canvas" Any`
+    t =   138.66s Type 'o' key with modifiers '⌘' (0x10)
+    t =   138.66s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   138.66s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   138.69s     Check for interrupting elements affecting "Axiom" Application
+    t =   138.69s     Synthesize event
+2026-12-31 12:21:01.261302+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:21:01.262252+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   139.20s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   139.21s Waiting 15.0s for "OKButton" Button to exist
+    t =   140.24s     Checking `Expect predicate `existsNoRetry == 1` for object "OKButton" Button`
+    t =   140.24s         Checking existence of `"OKButton" Button`
+    t =   140.56s Type 'g' key with modifiers '⌘⇧' (0x12)
+    t =   140.56s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   140.57s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   140.79s     Check for interrupting elements affecting "Axiom" Application
+    t =   140.79s     Synthesize event
+2026-12-31 12:21:03.367608+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:21:03.372912+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   140.95s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   140.96s Type 'a' key with modifiers '⌘' (0x10)
+    t =   140.96s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   140.97s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   141.20s     Check for interrupting elements affecting "Axiom" Application
+    t =   141.20s     Synthesize event
+2026-12-31 12:21:03.779418+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:21:03.787242+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   146.33s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   146.33s Type '/Users/runner/work...' into Target Application 'io.github.airanluo-dot.Axiom'
+    t =   146.33s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   146.33s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   146.63s     Check for interrupting elements affecting "Axiom" Application
+    t =   146.63s     Synthesize event
+2026-12-31 12:21:09.205374+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:21:09.215263+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   150.00s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   150.00s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:21:12.857628+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   150.32s Added attachment named '04-location'
+    t =   150.32s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   150.59s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   150.87s Added attachment named '04-location-accessibility'
+    t =   150.87s Checking existence of `"Go" Button`
+    t =   151.27s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =   151.27s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   151.27s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   151.59s     Check for interrupting elements affecting "Axiom" Application
+    t =   151.59s     Synthesize event
+2026-12-31 12:21:14.168820+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:21:14.175353+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   151.95s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   153.02s Checking `Expect predicate `exists == 0` for object "Go" Button`
+    t =   153.02s     Checking existence of `"Go" Button`
+    t =   153.37s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:21:16.086710+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   153.57s Added attachment named '04-system-open-panel'
+    t =   153.57s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   153.87s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   154.25s Added attachment named '04-system-open-panel-accessibility'
+    t =   154.25s Checking existence of `"OKButton" Button`
+    t =   154.65s Find the "OKButton" Button
+    t =   154.88s Find the "OKButton" Button
+    t =   155.15s Click "OKButton" Button
+    t =   155.15s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   155.15s     Find the "OKButton" Button
+    t =   155.40s     Check for interrupting elements affecting "OKButton" Button
+    t =   155.42s     Synthesize event
+    t =   156.18s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   160.53s Checking `Expect predicate `exists == 0` for object "OKButton" Button`
+    t =   160.53s     Checking existence of `"OKButton" Button`
+    t =   161.03s Waiting 20.0s for "workspace.insert" Any to exist
+    t =   162.04s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.insert" Any`
+    t =   162.04s         Checking existence of `"workspace.insert" Any`
+    t =   162.08s Waiting 3.0s for "workspace.plot2d.canvas" Any to exist
+    t =   163.11s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.plot2d.canvas" Any`
+    t =   163.11s         Checking existence of `"workspace.plot2d.canvas" Any`
+    t =   163.28s Waiting 10.0s for StaticText (First Match) to exist
+    t =   164.31s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   164.31s         Checking existence of `StaticText (First Match)`
+    t =   164.35s Click StaticText (First Match)
+    t =   164.35s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   164.35s     Find the StaticText (First Match)
+    t =   164.38s     Check for interrupting elements affecting "workspace.block.row.91071E40-A561-4626-ADBB-52BC8C360DD1" StaticText
+    t =   164.41s     Synthesize event
+    t =   165.47s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   166.17s Checking existence of `"formula.source.input" TextView`
+    t =   166.38s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =   167.39s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =   167.39s         Checking existence of `"formula.source.toggle" Any`
+    t =   167.58s Click "formula.source.toggle" Any
+    t =   167.58s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   167.58s     Find the "formula.source.toggle" Any
+    t =   167.68s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =   167.71s     Synthesize event
+    t =   168.19s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   168.20s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   169.20s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   169.20s         Checking existence of `"formula.source.input" TextView`
+    t =   169.38s Find the "formula.source.input" TextView
+    t =   170.47s Checking `Expect predicate `value == "y=x+2"` for object "formula.source.input" TextView`
+    t =   170.47s     Find the "formula.source.input" TextView
+    t =   170.63s Waiting 10.0s for StaticText (First Match) to exist
+    t =   171.64s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   171.64s         Checking existence of `StaticText (First Match)`
+    t =   171.68s Click StaticText (First Match)
+    t =   171.68s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   171.68s     Find the StaticText (First Match)
+    t =   171.72s     Check for interrupting elements affecting "workspace.block.row.08A3165D-3744-4479-A39C-0AA143EFADFE" StaticText
+    t =   171.75s     Synthesize event
+    t =   173.06s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   174.17s Checking existence of `"formula.source.input" TextView`
+    t =   174.50s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =   175.53s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =   175.53s         Checking existence of `"formula.source.toggle" Any`
+    t =   175.74s Click "formula.source.toggle" Any
+    t =   175.74s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   175.75s     Find the "formula.source.toggle" Any
+    t =   175.85s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =   175.94s     Synthesize event
+    t =   176.49s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   176.49s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   177.50s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   177.50s         Checking existence of `"formula.source.input" TextView`
+    t =   177.67s Find the "formula.source.input" TextView
+    t =   178.83s Checking `Expect predicate `value == "y=(x²−4)/2"` for object "formula.source.input" TextView`
+    t =   178.83s     Find the "formula.source.input" TextView
+    t =   179.02s Waiting 45.0s for "workspace.analysis.report" Any to exist
+    t =   180.03s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.analysis.report" Any`
+    t =   180.03s         Checking existence of `"workspace.analysis.report" Any`
+    t =   181.27s Get number of matches for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   181.56s Get all elements bound by index for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   181.75s Find the "function.point.intersection" Any
+    t =   181.93s Find the "function.point.intersection" Any
+    t =   182.11s Checking existence of `"workspace.inspector" Any`
+    t =   182.20s Find the "function.point.intersection" Any
+    t =   183.31s Scroll "workspace.inspector" Any by dx: 0.00, dy: -260.00
+    t =   183.31s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   183.31s     Find the "workspace.inspector" Any
+    t =   183.41s     Check for interrupting elements affecting "workspace.inspector" ScrollView
+    t =   183.43s     Synthesize event
+    t =   183.77s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   183.81s Find the "function.point.intersection" Other
+    t =   184.22s Find the "function.point.intersection" Other
+    t =   184.50s Find the "function.point.intersection" Any
+    t =   184.81s Find the "function.point.intersection" Other
+    t =   184.99s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:21:47.782676+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   185.24s Added attachment named '05-reopened-curves-and-intersections'
+    t =   185.24s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   185.46s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   185.67s Added attachment named '05-reopened-curves-and-intersections-accessibility'
+    t =   185.67s Waiting 30.0s for "workspace.plot2d.canvas" Any to exist
+    t =   186.67s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.plot2d.canvas" Any`
+    t =   186.68s         Checking existence of `"workspace.plot2d.canvas" Any`
+    t =   187.86s Checking `Expect predicate `label == "二维数学图像，2 个图形分量"` for object "workspace.plot2d.canvas" Any`
+    t =   187.86s     Find the "workspace.plot2d.canvas" Any
+    t =   189.10s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   189.10s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   189.37s Get all elements bound by index for: Elements matching predicate '"workspace.plot2d.diagnostic" IN identifiers'
+    t =   189.55s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   189.72s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   189.90s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   190.07s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   190.26s Checking existence of `"workspace.plot2d.interaction-error" Any`
+    t =   190.58s Find the "workspace.plot2d.canvas" StaticText
+    t =   190.67s Find the "workspace.plot2d.canvas" StaticText
+    t =   190.79s Checking existence of `"workspace.plot2d.errors" Any`
+    t =   190.90s Find the "workspace.plot2d.canvas" StaticText
+    t =   191.02s Find the "workspace.plot2d.errors" Any
+    t =   191.11s Checking existence of `"workspace.plot2d.canvas" StaticText`
+    t =   191.20s Find the "workspace.plot2d.canvas" StaticText
+2026-12-31 12:21:53.877747+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (212.0, 315.0, 532.0, 354.0): [1]
+    t =   191.35s Added attachment named '06-canvas-after-reopen'
+    t =   191.36s Find the "workspace.plot2d.canvas" StaticText
+    t =   191.58s Find the Window (First Match)
+    t =   191.59s Find the "workspace.plot2d.canvas" StaticText
+    t =   191.70s Find the "workspace.plot2d.errors" ScrollView
+    t =   191.79s Get all elements bound by index for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   192.05s Find the "function.point.intersection" Any
+    t =   192.29s Find the "function.point.intersection" Any
+    t =   192.49s Type 's' key with modifiers '⌘' (0x10)
+    t =   192.49s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   192.49s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   192.72s     Check for interrupting elements affecting "Axiom" Application
+    t =   192.72s     Synthesize event
+2026-12-31 12:21:55.294572+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:21:55.295541+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   193.11s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   194.17s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =   194.51s Find the Window (First Match)
+    t =   194.55s Type 'n' key with modifiers '⌘' (0x10)
+    t =   194.55s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   194.58s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   194.71s     Check for interrupting elements affecting "Axiom" Application
+    t =   194.71s     Synthesize event
+2026-12-31 12:21:57.280359+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:21:57.281245+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   196.16s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   197.21s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =   197.75s Waiting 15.0s for Window (First Match) to exist
+    t =   198.77s     Checking `Expect predicate `existsNoRetry == 1` for object Window (First Match)`
+    t =   198.78s         Checking existence of `Window (First Match)`
+    t =   198.82s Find the Window (First Match)
+    t =   198.86s Checking existence of `Window (First Match)`
+    t =   198.86s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:22:01.799181+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   199.31s Added attachment named '07-new-window'
+    t =   199.31s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   199.85s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   200.57s Added attachment named '07-new-window-accessibility'
+    t =   200.57s Click "新建表达式" Button
+    t =   200.57s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   200.57s     Find the "新建表达式" Button
+    t =   200.60s     Check for interrupting elements affecting "新建表达式" Button
+    t =   200.63s     Synthesize event
+    t =   201.77s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   201.82s Checking existence of `"formula.source.input" TextView`
+    t =   201.95s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =   202.98s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =   202.98s         Checking existence of `"formula.source.toggle" Any`
+    t =   203.06s Click "formula.source.toggle" Any
+    t =   203.06s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   203.06s     Find the "formula.source.toggle" Any
+    t =   203.11s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =   203.14s     Synthesize event
+    t =   203.65s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   203.65s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   204.67s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   204.67s         Checking existence of `"formula.source.input" TextView`
+    t =   204.75s Find the "formula.source.input" TextView
+    t =   204.87s Click "formula.source.input" TextView
+    t =   204.87s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   204.87s     Find the "formula.source.input" TextView
+    t =   204.94s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =   204.96s     Synthesize event
+    t =   205.58s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   205.58s Type 'a' key with modifiers '⌘' (0x10)
+    t =   205.58s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   205.59s     Find the "formula.source.input" TextView
+    t =   205.73s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =   205.81s     Synthesize event
+2026-12-31 12:22:08.412432+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (255.0, 242.0, 429.0, 90.0): [1]
+    t =   206.02s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   206.02s Type '2+3' into "formula.source.input" TextView
+    t =   206.02s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   206.02s     Find the "formula.source.input" TextView
+    t =   206.09s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =   206.12s     Synthesize event
+2026-12-31 12:22:08.717091+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (255.0, 242.0, 429.0, 90.0): [1]
+    t =   207.49s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   208.57s Checking `Expect predicate `value == "2+3"` for object "formula.source.input" TextView`
+    t =   208.57s     Find the "formula.source.input" TextView
+    t =   209.69s Checking `Expect predicate `label == "5" OR value == "5"` for object "workspace.block.result" StaticText`
+    t =   209.69s     Find the "workspace.block.result" StaticText
+    t =   209.74s     Find the "workspace.block.result" StaticText
+    t =   210.83s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "workspace.block.row."'
+    t =   210.92s Click "workspace.insert" Any
+    t =   210.92s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   210.93s     Find the "workspace.insert" Any
+    t =   210.95s     Check for interrupting elements affecting "workspace.insert" MenuButton
+    t =   211.01s     Synthesize event
+    t =   211.49s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   211.51s Waiting 10.0s for "表达式" MenuItem to exist
+    t =   212.54s     Checking `Expect predicate `existsNoRetry == 1` for object "表达式" MenuItem`
+    t =   212.54s         Checking existence of `"表达式" MenuItem`
+    t =   212.64s Click "表达式" MenuItem
+    t =   212.65s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   212.69s     Find the "表达式" MenuItem
+    t =   212.79s     Check for interrupting elements affecting "menuAction:" MenuItem
+    t =   212.79s     Synthesize event
+    t =   212.82s         Checking existence of `"插入" MenuBarItem`
+    t =   213.15s         Click menu item '插入'
+    t =   213.15s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =   213.16s             Find the "插入" MenuBarItem
+    t =   213.38s             Check for interrupting elements affecting "插入" MenuBarItem
+    t =   213.38s             Synthesize event
+    t =   213.87s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =   213.87s         Checking existence of `"menuAction:" MenuItem`
+    t =   224.14s         Failed: open menu during menu traversal
+    t =   224.14s         Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   225.79s     Retrying `Click "表达式" MenuItem` (attempt #2)
+    t =   225.79s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =   225.82s         Find the "menuAction:" MenuItem
+    t =   225.88s         Check for interrupting elements affecting "menuAction:" MenuItem
+    t =   225.88s         Synthesize event
+    t =   225.92s             Checking existence of `"插入" MenuBarItem`
+    t =   226.17s             Click menu item '插入'
+    t =   226.17s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =   226.17s                 Find the "插入" MenuBarItem
+    t =   226.37s                 Check for interrupting elements affecting "插入" MenuBarItem
+    t =   226.37s                 Synthesize event
+    t =   227.09s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =   227.10s             Checking existence of `"menuAction:" MenuItem`
+    t =   227.42s             Hover menu item '表达式'
+    t =   227.42s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =   227.43s                 Find the "menuAction:" MenuItem
+    t =   227.63s                 Check for interrupting elements affecting "menuAction:" MenuItem
+    t =   227.63s                 Synthesize event
+    t =   227.89s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =   227.93s             Find the "menuAction:" MenuItem
+    t =   228.91s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =   230.25s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "workspace.block.row."'
+    t =   230.35s Type 'z' key with modifiers '⌘' (0x10)
+    t =   230.35s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   230.37s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   230.79s     Check for interrupting elements affecting "Axiom" Application
+    t =   230.80s     Synthesize event
+2026-12-31 12:22:33.381535+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:33.383375+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   231.40s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   232.76s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "workspace.block.row."'
+    t =   232.87s Type 'z' key with modifiers '⌘⇧' (0x12)
+    t =   232.88s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   232.90s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   233.26s     Check for interrupting elements affecting "Axiom" Application
+    t =   233.26s     Synthesize event
+2026-12-31 12:22:35.864831+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:35.867293+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   234.08s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   235.11s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "workspace.block.row."'
+    t =   235.22s Checking existence of `Window (First Match)`
+    t =   235.23s Get number of matches for: Elements matching predicate 'identifier BEGINSWITH "workspace.block.row."'
+    t =   235.33s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:22:38.210475+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   235.68s Added attachment named '07-independent-window-after-redo'
+    t =   235.69s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   236.15s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   236.59s Added attachment named '07-independent-window-after-redo-accessibility'
+    t =   236.59s Type 's' key with modifiers '⌘' (0x10)
+    t =   236.59s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   236.62s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   236.92s     Check for interrupting elements affecting "Axiom" Application
+    t =   236.92s     Synthesize event
+2026-12-31 12:22:39.498144+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:39.499262+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   237.86s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   237.93s Waiting 15.0s for "save-panel" Sheet to exist
+    t =   238.95s     Checking `Expect predicate `existsNoRetry == 1` for object "save-panel" Sheet`
+    t =   238.96s         Checking existence of `"save-panel" Sheet`
+    t =   238.97s Waiting 10.0s for "saveAsNameTextField" TextField to exist
+    t =   239.98s     Checking `Expect predicate `existsNoRetry == 1` for object "saveAsNameTextField" TextField`
+    t =   239.98s         Checking existence of `"saveAsNameTextField" TextField`
+    t =   239.99s Find the "saveAsNameTextField" TextField
+    t =   240.02s Click "saveAsNameTextField" TextField
+    t =   240.02s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   240.02s     Find the "saveAsNameTextField" TextField
+    t =   240.03s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   240.05s     Synthesize event
+2026-12-31 12:22:42.618317+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   240.48s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   240.49s Type 'a' key with modifiers '⌘' (0x10)
+    t =   240.49s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   240.49s     Find the "saveAsNameTextField" TextField
+    t =   240.52s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   240.55s     Synthesize event
+2026-12-31 12:22:43.127397+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:43.128663+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (436.0, 279.0, 232.0, 26.0): [1]
+    t =   240.65s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   240.66s Type 'IndependentWorkspa...' into "saveAsNameTextField" TextField
+    t =   240.66s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   240.66s     Find the "saveAsNameTextField" TextField
+    t =   240.69s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   240.72s     Synthesize event
+2026-12-31 12:22:43.295325+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:43.316306+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (436.0, 279.0, 232.0, 26.0): [1]
+    t =   241.76s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   242.78s Checking `Expect predicate `value == "IndependentWorkspace.axiom"` for object "saveAsNameTextField" TextField`
+    t =   242.78s     Find the "saveAsNameTextField" TextField
+    t =   242.84s Type 'g' key with modifiers '⌘⇧' (0x12)
+    t =   242.84s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   242.85s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   243.32s     Check for interrupting elements affecting "Axiom" Application
+    t =   243.32s     Synthesize event
+2026-12-31 12:22:45.923489+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:45.928800+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   243.67s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   244.12s Type 'a' key with modifiers '⌘' (0x10)
+    t =   244.12s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   244.15s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   245.29s     Check for interrupting elements affecting "Axiom" Application
+    t =   245.29s     Synthesize event
+2026-12-31 12:22:47.860195+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:47.862092+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   245.36s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   245.39s Type '/Users/runner/work...' into Target Application 'io.github.airanluo-dot.Axiom'
+    t =   245.39s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   245.39s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   245.76s     Check for interrupting elements affecting "Axiom" Application
+    t =   245.76s     Synthesize event
+2026-12-31 12:22:48.357165+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:48.359713+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   249.53s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   249.54s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:22:52.651473+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   250.14s Added attachment named '07-location'
+    t =   250.14s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   250.97s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   251.68s Added attachment named '07-location-accessibility'
+    t =   251.68s Checking existence of `"Go" Button`
+    t =   251.86s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =   251.86s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   251.86s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   252.05s     Check for interrupting elements affecting "Axiom" Application
+    t =   252.05s     Synthesize event
+2026-12-31 12:22:54.629837+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:22:54.631687+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   252.15s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   253.40s Checking `Expect predicate `exists == 0` for object "Go" Button`
+    t =   253.40s     Checking existence of `"Go" Button`
+    t =   253.67s Checking existence of `"saveAsNameTextField" TextField`
+    t =   253.71s Find the "saveAsNameTextField" TextField
+    t =   253.72s Find the "saveAsNameTextField" TextField
+    t =   253.74s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:22:56.467156+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   253.93s Added attachment named '07-system-save-panel'
+    t =   253.93s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   254.61s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   255.48s Added attachment named '07-system-save-panel-accessibility'
+    t =   255.48s Checking existence of `"OKButton" Button`
+    t =   255.52s Find the "OKButton" Button
+    t =   255.54s Find the "OKButton" Button
+    t =   255.56s Click "OKButton" Button
+    t =   255.56s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   255.56s     Find the "OKButton" Button
+    t =   255.59s     Check for interrupting elements affecting "OKButton" Button
+    t =   255.63s     Synthesize event
+    t =   256.13s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   258.77s Checking `Expect predicate `exists == 0` for object "OKButton" Button`
+    t =   258.77s     Checking existence of `"OKButton" Button`
+    t =   259.13s Type 'w' key with modifiers '⌘' (0x10)
+    t =   259.13s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   259.14s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   259.34s     Check for interrupting elements affecting "Axiom" Application
+    t =   259.34s     Synthesize event
+2026-12-31 12:23:01.915875+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:23:01.917830+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   260.15s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   261.16s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =   261.53s Checking existence of `Window (First Match)`
+    t =   261.54s Waiting 10.0s for StaticText (First Match) to exist
+    t =   262.57s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   262.58s         Checking existence of `StaticText (First Match)`
+    t =   262.62s Click StaticText (First Match)
+    t =   262.62s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   262.62s     Find the StaticText (First Match)
+    t =   262.65s     Check for interrupting elements affecting "workspace.block.row.91071E40-A561-4626-ADBB-52BC8C360DD1" StaticText
+    t =   262.67s     Synthesize event
+2026-12-31 12:23:05.241856+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   263.61s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   264.14s Checking existence of `"formula.source.input" TextView`
+    t =   264.33s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =   265.36s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =   265.36s         Checking existence of `"formula.source.toggle" Any`
+    t =   265.53s Click "formula.source.toggle" Any
+    t =   265.53s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   265.56s     Find the "formula.source.toggle" Any
+    t =   265.69s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =   265.72s     Synthesize event
+2026-12-31 12:23:08.293630+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   266.21s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   266.22s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   267.23s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   267.23s         Checking existence of `"formula.source.input" TextView`
+    t =   267.38s Find the "formula.source.input" TextView
+    t =   268.46s Checking `Expect predicate `value == "y=x+2"` for object "formula.source.input" TextView`
+    t =   268.46s     Find the "formula.source.input" TextView
+    t =   268.58s Waiting 10.0s for StaticText (First Match) to exist
+    t =   269.63s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   269.63s         Checking existence of `StaticText (First Match)`
+    t =   269.67s Click StaticText (First Match)
+    t =   269.67s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   269.68s     Find the StaticText (First Match)
+    t =   269.73s     Check for interrupting elements affecting "workspace.block.row.08A3165D-3744-4479-A39C-0AA143EFADFE" StaticText
+    t =   269.77s     Synthesize event
+2026-12-31 12:23:12.344587+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   270.95s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   271.68s Checking existence of `"formula.source.input" TextView`
+    t =   271.87s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =   272.89s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =   272.90s         Checking existence of `"formula.source.toggle" Any`
+    t =   273.05s Click "formula.source.toggle" Any
+    t =   273.05s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   273.06s     Find the "formula.source.toggle" Any
+    t =   273.15s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =   273.18s     Synthesize event
+2026-12-31 12:23:15.751604+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   273.68s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   273.69s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   274.70s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   274.70s         Checking existence of `"formula.source.input" TextView`
+    t =   274.88s Find the "formula.source.input" TextView
+    t =   275.99s Checking `Expect predicate `value == "y=(x²−4)/2"` for object "formula.source.input" TextView`
+    t =   275.99s     Find the "formula.source.input" TextView
+    t =   276.14s Waiting 45.0s for "workspace.analysis.report" Any to exist
+    t =   277.16s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.analysis.report" Any`
+    t =   277.16s         Checking existence of `"workspace.analysis.report" Any`
+    t =   278.39s Get number of matches for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   278.67s Get all elements bound by index for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   278.87s Find the "function.point.intersection" Any
+    t =   279.05s Find the "function.point.intersection" Any
+    t =   279.23s Checking existence of `"workspace.inspector" Any`
+    t =   279.33s Find the "function.point.intersection" Any
+    t =   279.50s Find the "function.point.intersection" Other
+    t =   279.74s Find the "function.point.intersection" Any
+    t =   279.89s Find the "function.point.intersection" Other
+    t =   280.06s Waiting 30.0s for "workspace.plot2d.canvas" Any to exist
+    t =   281.10s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.plot2d.canvas" Any`
+    t =   281.10s         Checking existence of `"workspace.plot2d.canvas" Any`
+    t =   282.32s Checking `Expect predicate `label == "二维数学图像，2 个图形分量"` for object "workspace.plot2d.canvas" Any`
+    t =   282.32s     Find the "workspace.plot2d.canvas" Any
+    t =   283.53s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   283.53s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   283.82s Get all elements bound by index for: Elements matching predicate '"workspace.plot2d.diagnostic" IN identifiers'
+    t =   283.97s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   284.11s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   284.25s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   284.40s Find the "workspace.plot2d.diagnostic" StaticText
+    t =   284.53s Checking existence of `"workspace.plot2d.interaction-error" Any`
+    t =   284.68s Find the "workspace.plot2d.canvas" StaticText
+    t =   284.83s Find the "workspace.plot2d.canvas" StaticText
+    t =   284.92s Checking existence of `"workspace.plot2d.errors" Any`
+    t =   285.00s Find the "workspace.plot2d.canvas" StaticText
+    t =   285.08s Find the "workspace.plot2d.errors" Any
+    t =   285.16s Checking existence of `"workspace.plot2d.canvas" StaticText`
+    t =   285.23s Find the "workspace.plot2d.canvas" StaticText
+2026-12-31 12:23:27.893458+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (212.0, 315.0, 532.0, 354.0): [1]
+    t =   285.35s Added attachment named '08-original-after-independent-window'
+    t =   285.35s Find the "workspace.plot2d.canvas" StaticText
+    t =   285.44s Find the Window (First Match)
+    t =   285.44s Find the "workspace.plot2d.canvas" StaticText
+    t =   285.52s Find the "workspace.plot2d.errors" ScrollView
+    t =   285.60s Type 's' key with modifiers '⌘' (0x10)
+    t =   285.60s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   285.60s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   285.69s     Check for interrupting elements affecting "Axiom" Application
+    t =   285.69s     Synthesize event
+2026-12-31 12:23:28.263015+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:23:28.264814+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   286.03s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   286.03s Get all elements bound by index for: Elements matching predicate '"function.point.intersection" IN identifiers'
+    t =   286.34s Find the "function.point.intersection" Any
+    t =   286.49s Find the "function.point.intersection" Any
+    t =   286.71s Type 'w' key with modifiers '⌘' (0x10)
+    t =   286.71s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   286.71s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   286.80s     Check for interrupting elements affecting "Axiom" Application
+    t =   286.80s     Synthesize event
+2026-12-31 12:23:29.375214+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:23:29.376261+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   287.24s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   288.25s Checking `Expect predicate `exists == 0` for object "workspace.insert" Any`
+    t =   288.25s     Checking existence of `"workspace.insert" Any`
+    t =   288.35s Type 'n' key with modifiers '⌘' (0x10)
+    t =   288.35s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   288.35s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   288.37s     Check for interrupting elements affecting "Axiom" Application
+    t =   288.37s     Synthesize event
+2026-12-31 12:23:30.946627+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:23:30.947683+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   289.12s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   289.13s Waiting 15.0s for "新建表达式" Button to exist
+    t =   290.19s     Checking `Expect predicate `existsNoRetry == 1` for object "新建表达式" Button`
+    t =   290.19s         Checking existence of `"新建表达式" Button`
+    t =   290.29s Click "workspace.insert" Any
+    t =   290.29s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   290.39s     Find the "workspace.insert" Any
+    t =   290.46s     Check for interrupting elements affecting "workspace.insert" MenuButton
+    t =   290.51s     Synthesize event
+2026-12-31 12:23:33.110717+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   291.05s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   291.05s Waiting 10.0s for "二维图像" MenuItem to exist
+    t =   292.05s     Checking `Expect predicate `existsNoRetry == 1` for object "二维图像" MenuItem`
+    t =   292.05s         Checking existence of `"二维图像" MenuItem`
+    t =   292.11s Click "二维图像" MenuItem
+    t =   292.11s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   292.11s     Find the "二维图像" MenuItem
+    t =   292.14s     Check for interrupting elements affecting "menuAction:" MenuItem
+    t =   292.14s     Synthesize event
+2026-12-31 12:23:34.712290+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   292.15s         Checking existence of `"插入" MenuBarItem`
+    t =   292.36s         Click menu item '插入'
+    t =   292.36s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =   292.40s             Find the "插入" MenuBarItem
+    t =   292.46s             Check for interrupting elements affecting "插入" MenuBarItem
+    t =   292.46s             Synthesize event
+2026-12-31 12:23:35.035886+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   292.96s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =   292.97s         Checking existence of `"menuAction:" MenuItem`
+    t =   303.11s         Failed: open menu during menu traversal
+    t =   303.11s         Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   304.38s     Retrying `Click "二维图像" MenuItem` (attempt #2)
+    t =   304.38s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =   304.41s         Find the "menuAction:" MenuItem
+    t =   304.48s         Check for interrupting elements affecting "menuAction:" MenuItem
+    t =   304.48s         Synthesize event
+2026-12-31 12:23:47.071398+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   304.51s             Checking existence of `"插入" MenuBarItem`
+    t =   304.74s             Click menu item '插入'
+    t =   304.74s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =   304.76s                 Find the "插入" MenuBarItem
+    t =   304.82s                 Check for interrupting elements affecting "插入" MenuBarItem
+    t =   304.83s                 Synthesize event
+2026-12-31 12:23:47.398592+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   305.31s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =   305.31s             Checking existence of `"menuAction:" MenuItem`
+    t =   305.44s             Hover menu item '二维图像'
+    t =   305.44s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =   305.45s                 Find the "menuAction:" MenuItem
+    t =   305.62s                 Check for interrupting elements affecting "menuAction:" MenuItem
+    t =   305.62s                 Synthesize event
+2026-12-31 12:23:48.194351+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   305.85s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =   305.88s             Find the "menuAction:" MenuItem
+    t =   306.85s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =   307.61s Waiting 10.0s for "workspace.block.title" TextField to exist
+    t =   308.67s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.block.title" TextField`
+    t =   308.68s         Checking existence of `"workspace.block.title" TextField`
+    t =   308.84s Click "workspace.block.title" TextField
+    t =   308.84s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   308.85s     Find the "workspace.block.title" TextField
+    t =   308.92s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =   308.95s     Synthesize event
+2026-12-31 12:23:51.519069+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   309.62s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   309.63s Type 'a' key with modifiers '⌘' (0x10)
+    t =   309.63s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   309.66s     Find the "workspace.block.title" TextField
+    t =   309.74s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =   309.79s     Synthesize event
+2026-12-31 12:23:52.360750+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:23:52.361675+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (265.0, 104.0, 350.0, 18.0): [1]
+    t =   309.85s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   309.86s Type '交互点' into "workspace.block.title" TextField
+    t =   309.86s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   309.86s     Find the "workspace.block.title" TextField
+    t =   309.98s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =   310.02s     Synthesize event
+2026-12-31 12:23:52.589653+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:23:52.592964+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (265.0, 104.0, 350.0, 18.0): [1]
+    t =   311.44s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   311.47s Checking existence of `"formula.source.input" TextView`
+    t =   311.65s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =   312.67s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =   312.67s         Checking existence of `"formula.source.toggle" Any`
+    t =   312.94s Click "formula.source.toggle" Any
+    t =   312.94s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   312.94s     Find the "formula.source.toggle" Any
+    t =   313.05s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =   313.12s     Synthesize event
+2026-12-31 12:23:55.694703+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   313.60s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   313.60s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   314.61s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   314.62s         Checking existence of `"formula.source.input" TextView`
+    t =   314.77s Find the "formula.source.input" TextView
+    t =   314.86s Click "formula.source.input" TextView
+    t =   314.86s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   314.86s     Find the "formula.source.input" TextView
+    t =   314.92s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =   314.95s     Synthesize event
+2026-12-31 12:23:57.521090+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   315.46s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   315.47s Type 'a' key with modifiers '⌘' (0x10)
+    t =   315.47s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   315.47s     Find the "formula.source.input" TextView
+    t =   315.55s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =   315.57s     Synthesize event
+2026-12-31 12:23:58.145574+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:23:58.165436+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (245.0, 226.0, 432.0, 90.0): [1]
+    t =   315.70s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   315.70s Type '(1,2)' into "formula.source.input" TextView
+    t =   315.70s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   315.70s     Find the "formula.source.input" TextView
+    t =   315.81s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =   315.85s     Synthesize event
+2026-12-31 12:23:58.419428+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:23:58.421571+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (245.0, 226.0, 432.0, 90.0): [1]
+    t =   319.92s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   320.95s Checking `Expect predicate `value == "(1,2)"` for object "formula.source.input" TextView`
+    t =   320.95s     Find the "formula.source.input" TextView
+    t =   321.10s Click "workspace.block.title" TextField
+    t =   321.10s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   321.10s     Find the "workspace.block.title" TextField
+    t =   321.15s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =   321.20s     Synthesize event
+2026-12-31 12:24:03.774180+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   321.65s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   322.70s Checking `Expect predicate `label == "二维数学图像，1 个图形分量"` for object "workspace.plot2d.canvas" Any`
+    t =   322.70s     Find the "workspace.plot2d.canvas" Any
+    t =   323.92s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   323.92s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   324.12s Checking existence of `"formula.source.input" TextView`
+    t =   324.16s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   325.18s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   325.18s         Checking existence of `"formula.source.input" TextView`
+    t =   325.32s Find the "formula.source.input" TextView
+    t =   325.38s Find the "workspace.plot2d.canvas" StaticText
+    t =   325.46s Hover over "workspace.plot2d.canvas" StaticText[0.55, 0.40]
+    t =   325.46s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   325.46s     Find the "workspace.plot2d.canvas" StaticText
+    t =   325.53s     Check for interrupting elements affecting "workspace.plot2d.canvas" StaticText
+    t =   325.56s     Synthesize event
+2026-12-31 12:24:08.137621+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   325.57s         Find the "workspace.plot2d.canvas" StaticText
+    t =   325.64s         Find the "workspace.plot2d.canvas" StaticText
+    t =   325.82s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   325.82s Find the "workspace.plot2d.canvas" StaticText
+    t =   325.92s Find the "workspace.plot2d.canvas" StaticText
+    t =   326.05s Find the "workspace.plot2d.canvas" StaticText
+Hover AX label=二维数学图像，1 个图形分量, value=Optional(交互点，x 等于 1，y 等于 2), frame=(212.0, 315.0, 532.0, 393.0)
+    t =   327.17s Checking `Expect predicate `value == "交互点，x 等于 1，y 等于 2"` for object "workspace.plot2d.canvas" StaticText`
+    t =   327.17s     Find the "workspace.plot2d.canvas" StaticText
+    t =   327.33s Find the "workspace.plot2d.canvas" StaticText
+    t =   327.42s Waiting 15.0s for "workspace.analysis.point" Any to exist
+    t =   328.45s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.analysis.point" Any`
+    t =   328.45s         Checking existence of `"workspace.analysis.point" Any`
+    t =   329.66s Checking `Expect predicate `label == "平面点，x 等于 1，y 等于 2"` for object "workspace.analysis.point" Any`
+    t =   329.66s     Find the "workspace.analysis.point" Any
+    t =   330.88s Checking `Expect predicate `value == "(1, 2)"` for object "workspace.analysis.point" StaticText`
+    t =   330.88s     Find the "workspace.analysis.point" StaticText
+    t =   331.06s Find the "workspace.analysis.point" StaticText
+    t =   331.17s Find the "workspace.analysis.point" StaticText
+    t =   331.26s Find the "workspace.analysis.point" StaticText
+    t =   331.35s Find the "workspace.analysis.point" StaticText
+    t =   331.44s Find the "workspace.analysis.point" StaticText
+    t =   331.53s Click "workspace.analysis.point" StaticText
+    t =   331.54s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   331.54s     Find the "workspace.analysis.point" StaticText
+    t =   331.63s     Check for interrupting elements affecting "workspace.analysis.point" StaticText
+    t =   331.65s     Synthesize event
+2026-12-31 12:24:14.224738+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   332.16s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   332.17s Click and drag from "workspace.analysis.point" StaticText[0.00, 0.00] -> (1.0, 9.0) to "workspace.analysis.point" StaticText[0.00, 0.00] -> (241.0, 9.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds
+    t =   332.17s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   332.17s     Find the "workspace.analysis.point" StaticText
+    t =   332.33s     Check for interrupting elements affecting "workspace.analysis.point" StaticText
+    t =   332.35s     Synthesize event
+2026-12-31 12:24:14.923184+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   332.35s         Find the "workspace.analysis.point" StaticText
+    t =   332.44s         Find the "workspace.analysis.point" StaticText
+    t =   332.54s         Find the "workspace.analysis.point" StaticText
+    t =   332.63s         Find the "workspace.analysis.point" StaticText
+    t =   333.75s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   333.77s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:24:16.616841+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   334.10s Added attachment named '09-point-coordinate-selection'
+    t =   334.10s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   334.41s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   334.68s Added attachment named '09-point-coordinate-selection-accessibility'
+    t =   334.69s Type 'c' key with modifiers '⌘' (0x10)
+    t =   334.69s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   334.69s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   334.84s     Check for interrupting elements affecting "Axiom" Application
+    t =   334.84s     Synthesize event
+2026-12-31 12:24:17.414257+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:17.415765+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   334.91s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   334.92s Find the "workspace.analysis.point" StaticText
+    t =   335.12s Find the "workspace.analysis.point" StaticText
+    t =   335.25s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:24:17.912782+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   335.37s Added attachment named '09-point-before-drag'
+    t =   335.37s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   335.58s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   335.79s Added attachment named '09-point-before-drag-accessibility'
+    t =   335.79s Click and drag from "workspace.plot2d.canvas" StaticText[0.55, 0.40] to "workspace.plot2d.canvas" StaticText[0.65, 0.30] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds
+    t =   335.79s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   335.79s     Find the "workspace.plot2d.canvas" StaticText
+    t =   335.94s     Check for interrupting elements affecting "workspace.plot2d.canvas" StaticText
+    t =   335.97s     Synthesize event
+    t =   335.99s         Find the "workspace.plot2d.canvas" StaticText
+    t =   336.26s         Find the "workspace.plot2d.canvas" StaticText
+    t =   336.37s         Find the "workspace.plot2d.canvas" StaticText
+    t =   336.50s         Find the "workspace.plot2d.canvas" StaticText
+    t =   337.36s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   339.58s Checking `Expect predicate `value != "(1,2)"` for object "formula.source.input" TextView`
+    t =   339.58s     Find the "formula.source.input" TextView
+    t =   340.82s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   340.83s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   341.04s Find the "formula.source.input" TextView
+    t =   342.09s Checking `Expect predicate `label == "二维数学图像，1 个图形分量"` for object "workspace.plot2d.canvas" StaticText`
+    t =   342.09s     Find the "workspace.plot2d.canvas" StaticText
+    t =   343.27s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   343.27s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   343.45s Click "workspace.plot2d.canvas" StaticText[0.05, 0.05]
+    t =   343.45s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   343.45s     Find the "workspace.plot2d.canvas" StaticText
+    t =   343.53s     Check for interrupting elements affecting "workspace.plot2d.canvas" StaticText
+    t =   343.55s     Synthesize event
+    t =   343.56s         Find the "workspace.plot2d.canvas" StaticText
+    t =   343.63s         Find the "workspace.plot2d.canvas" StaticText
+    t =   344.11s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   345.13s Checking `Expect predicate `value == "尚未选择追踪点"` for object "workspace.plot2d.canvas" StaticText`
+    t =   345.13s     Find the "workspace.plot2d.canvas" StaticText
+    t =   345.31s Type '→' key (XCUIKeyboardKeyRightArrow) with no modifiers
+    t =   345.31s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   345.32s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   345.38s     Check for interrupting elements affecting "Axiom" Application
+    t =   345.38s     Synthesize event
+2026-12-31 12:24:27.958796+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:27.959883+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   345.43s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   346.49s Checking `Expect predicate `value BEGINSWITH "交互点，x 等于 "` for object "workspace.plot2d.canvas" StaticText`
+    t =   346.49s     Find the "workspace.plot2d.canvas" StaticText
+    t =   346.63s Find the "workspace.plot2d.canvas" StaticText
+    t =   346.70s Checking existence of `"workspace.plot2d.interaction-error" Any`
+    t =   346.81s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:24:29.447667+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   346.90s Added attachment named '10-point-after-drag'
+    t =   346.90s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   347.03s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   347.16s Added attachment named '10-point-after-drag-accessibility'
+    t =   347.16s Type '→' key (XCUIKeyboardKeyRightArrow) with modifiers '⌥' (0x08)
+    t =   347.16s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   347.16s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   347.23s     Check for interrupting elements affecting "Axiom" Application
+    t =   347.23s     Synthesize event
+2026-12-31 12:24:29.804945+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:29.805944+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   347.72s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   349.11s Checking `Expect predicate `value != "(2.9999995410890516, 4.000000310611482)"` for object "formula.source.input" TextView`
+    t =   349.11s     Find the "formula.source.input" TextView
+    t =   350.30s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   350.30s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   350.52s Find the "formula.source.input" TextView
+    t =   351.64s Checking `Expect predicate `label == "二维数学图像，1 个图形分量"` for object "workspace.plot2d.canvas" StaticText`
+    t =   351.65s     Find the "workspace.plot2d.canvas" StaticText
+    t =   352.89s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   352.90s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   353.12s Click "workspace.plot2d.canvas" StaticText[0.05, 0.05]
+    t =   353.12s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   353.14s     Find the "workspace.plot2d.canvas" StaticText
+    t =   353.25s     Check for interrupting elements affecting "workspace.plot2d.canvas" StaticText
+    t =   353.28s     Synthesize event
+2026-12-31 12:24:35.848949+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   353.28s         Find the "workspace.plot2d.canvas" StaticText
+    t =   353.36s         Find the "workspace.plot2d.canvas" StaticText
+    t =   353.91s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   354.94s Checking `Expect predicate `value == "尚未选择追踪点"` for object "workspace.plot2d.canvas" StaticText`
+    t =   354.94s     Find the "workspace.plot2d.canvas" StaticText
+    t =   355.14s Type '→' key (XCUIKeyboardKeyRightArrow) with no modifiers
+    t =   355.14s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   355.14s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   355.21s     Check for interrupting elements affecting "Axiom" Application
+    t =   355.21s     Synthesize event
+2026-12-31 12:24:37.785602+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:37.786603+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   355.27s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   356.33s Checking `Expect predicate `value BEGINSWITH "交互点，x 等于 "` for object "workspace.plot2d.canvas" StaticText`
+    t =   356.33s     Find the "workspace.plot2d.canvas" StaticText
+    t =   356.51s Find the "workspace.plot2d.canvas" StaticText
+    t =   356.59s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:24:39.240254+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   356.70s Added attachment named '11-point-after-keyboard'
+    t =   356.70s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   356.84s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   357.00s Added attachment named '11-point-after-keyboard-accessibility'
+    t =   357.00s Type 'z' key with modifiers '⌘' (0x10)
+    t =   357.00s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   357.00s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   357.07s     Check for interrupting elements affecting "Axiom" Application
+    t =   357.07s     Synthesize event
+2026-12-31 12:24:39.643802+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:39.644998+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   358.04s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   359.05s Checking `Expect predicate `value == "(2.9999995410890516, 4.000000310611482)"` for object "formula.source.input" TextView`
+    t =   359.06s     Find the "formula.source.input" TextView
+    t =   359.21s Type 'z' key with modifiers '⌘' (0x10)
+    t =   359.21s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   359.22s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   359.30s     Check for interrupting elements affecting "Axiom" Application
+    t =   359.30s     Synthesize event
+2026-12-31 12:24:41.877061+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:41.878242+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   360.25s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   361.26s Checking `Expect predicate `value == "(1,2)"` for object "formula.source.input" TextView`
+    t =   361.26s     Find the "formula.source.input" TextView
+    t =   362.39s Checking `Expect predicate `label == "二维数学图像，1 个图形分量"` for object "workspace.plot2d.canvas" StaticText`
+    t =   362.39s     Find the "workspace.plot2d.canvas" StaticText
+    t =   363.57s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   363.57s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   363.90s Click "workspace.plot2d.canvas" StaticText[0.05, 0.05]
+    t =   363.90s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   363.93s     Find the "workspace.plot2d.canvas" StaticText
+    t =   364.05s     Check for interrupting elements affecting "workspace.plot2d.canvas" StaticText
+    t =   364.10s     Synthesize event
+2026-12-31 12:24:46.673984+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   364.10s         Find the "workspace.plot2d.canvas" StaticText
+    t =   364.20s         Find the "workspace.plot2d.canvas" StaticText
+    t =   364.73s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   365.79s Checking `Expect predicate `value == "尚未选择追踪点"` for object "workspace.plot2d.canvas" StaticText`
+    t =   365.79s     Find the "workspace.plot2d.canvas" StaticText
+    t =   365.96s Type '→' key (XCUIKeyboardKeyRightArrow) with no modifiers
+    t =   365.96s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   365.96s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   366.06s     Check for interrupting elements affecting "Axiom" Application
+    t =   366.06s     Synthesize event
+2026-12-31 12:24:48.631688+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:48.632992+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   366.12s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   367.19s Checking `Expect predicate `value BEGINSWITH "交互点，x 等于 "` for object "workspace.plot2d.canvas" StaticText`
+    t =   367.19s     Find the "workspace.plot2d.canvas" StaticText
+    t =   367.38s Find the "workspace.plot2d.canvas" StaticText
+    t =   367.47s Type 'z' key with modifiers '⌘⇧' (0x12)
+    t =   367.47s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   367.48s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   367.57s     Check for interrupting elements affecting "Axiom" Application
+    t =   367.58s     Synthesize event
+2026-12-31 12:24:50.149694+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:50.150741+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   368.77s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   369.78s Checking `Expect predicate `value == "(2.9999995410890516, 4.000000310611482)"` for object "formula.source.input" TextView`
+    t =   369.78s     Find the "formula.source.input" TextView
+    t =   369.98s Type 'z' key with modifiers '⌘⇧' (0x12)
+    t =   369.98s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   369.99s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   370.10s     Check for interrupting elements affecting "Axiom" Application
+    t =   370.10s     Synthesize event
+2026-12-31 12:24:52.673396+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:52.674444+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   371.10s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   372.11s Checking `Expect predicate `value == "(3.199999541089052, 4.000000310611482)"` for object "formula.source.input" TextView`
+    t =   372.11s     Find the "formula.source.input" TextView
+    t =   373.26s Checking `Expect predicate `label == "二维数学图像，1 个图形分量"` for object "workspace.plot2d.canvas" StaticText`
+    t =   373.27s     Find the "workspace.plot2d.canvas" StaticText
+    t =   374.44s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   374.45s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   374.66s Click "workspace.plot2d.canvas" StaticText[0.05, 0.05]
+    t =   374.66s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   374.66s     Find the "workspace.plot2d.canvas" StaticText
+    t =   374.74s     Check for interrupting elements affecting "workspace.plot2d.canvas" StaticText
+    t =   374.77s     Synthesize event
+2026-12-31 12:24:57.338413+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   374.77s         Find the "workspace.plot2d.canvas" StaticText
+    t =   374.85s         Find the "workspace.plot2d.canvas" StaticText
+    t =   375.42s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   376.43s Checking `Expect predicate `value == "尚未选择追踪点"` for object "workspace.plot2d.canvas" StaticText`
+    t =   376.43s     Find the "workspace.plot2d.canvas" StaticText
+    t =   376.60s Type '→' key (XCUIKeyboardKeyRightArrow) with no modifiers
+    t =   376.61s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   376.61s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   376.69s     Check for interrupting elements affecting "Axiom" Application
+    t =   376.69s     Synthesize event
+2026-12-31 12:24:59.260966+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:24:59.262148+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   376.73s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   377.75s Checking `Expect predicate `value BEGINSWITH "交互点，x 等于 "` for object "workspace.plot2d.canvas" StaticText`
+    t =   377.75s     Find the "workspace.plot2d.canvas" StaticText
+    t =   377.91s Find the "workspace.plot2d.canvas" StaticText
+    t =   377.99s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:25:00.633300+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   378.09s Added attachment named '12-point-after-redo'
+    t =   378.09s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   378.24s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   378.38s Added attachment named '12-point-after-redo-accessibility'
+    t =   378.38s Type 's' key with modifiers '⌘' (0x10)
+    t =   378.38s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   378.38s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   378.45s     Check for interrupting elements affecting "Axiom" Application
+    t =   378.45s     Synthesize event
+2026-12-31 12:25:01.028090+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:01.029171+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   379.10s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   379.10s Waiting 15.0s for "save-panel" Sheet to exist
+    t =   380.13s     Checking `Expect predicate `existsNoRetry == 1` for object "save-panel" Sheet`
+    t =   380.13s         Checking existence of `"save-panel" Sheet`
+    t =   380.15s Waiting 10.0s for "saveAsNameTextField" TextField to exist
+    t =   381.18s     Checking `Expect predicate `existsNoRetry == 1` for object "saveAsNameTextField" TextField`
+    t =   381.18s         Checking existence of `"saveAsNameTextField" TextField`
+    t =   381.21s Find the "saveAsNameTextField" TextField
+    t =   381.23s Click "saveAsNameTextField" TextField
+    t =   381.23s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   381.23s     Find the "saveAsNameTextField" TextField
+    t =   381.25s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   381.27s     Synthesize event
+2026-12-31 12:25:03.838197+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   381.70s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   381.70s Type 'a' key with modifiers '⌘' (0x10)
+    t =   381.70s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   381.71s     Find the "saveAsNameTextField" TextField
+    t =   381.76s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   381.79s     Synthesize event
+2026-12-31 12:25:04.362319+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:04.399015+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (436.0, 279.0, 232.0, 26.0): [1]
+    t =   381.92s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   381.93s Type 'DraggedPoint.axiom' into "saveAsNameTextField" TextField
+    t =   381.93s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   381.97s     Find the "saveAsNameTextField" TextField
+    t =   381.99s     Check for interrupting elements affecting "saveAsNameTextField" TextField
+    t =   382.06s     Synthesize event
+2026-12-31 12:25:04.654713+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:04.659172+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (436.0, 279.0, 232.0, 26.0): [1]
+    t =   382.93s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   383.96s Checking `Expect predicate `value == "DraggedPoint.axiom"` for object "saveAsNameTextField" TextField`
+    t =   383.96s     Find the "saveAsNameTextField" TextField
+    t =   384.00s Type 'g' key with modifiers '⌘⇧' (0x12)
+    t =   384.00s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   384.00s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   384.29s     Check for interrupting elements affecting "Axiom" Application
+    t =   384.29s     Synthesize event
+2026-12-31 12:25:06.866200+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:06.867683+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   384.52s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   384.78s Type 'a' key with modifiers '⌘' (0x10)
+    t =   384.78s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   384.83s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   385.03s     Check for interrupting elements affecting "Axiom" Application
+    t =   385.03s     Synthesize event
+2026-12-31 12:25:07.609814+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:07.612505+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   385.12s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   385.12s Type '/Users/runner/work...' into Target Application 'io.github.airanluo-dot.Axiom'
+    t =   385.12s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   385.16s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   385.37s     Check for interrupting elements affecting "Axiom" Application
+    t =   385.37s     Synthesize event
+2026-12-31 12:25:07.943661+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:07.945301+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   388.93s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   388.93s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:25:11.668260+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   389.12s Added attachment named '13-location'
+    t =   389.12s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   389.31s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   389.49s Added attachment named '13-location-accessibility'
+    t =   389.49s Checking existence of `"Go" Button`
+    t =   389.59s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =   389.59s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   389.60s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   389.69s     Check for interrupting elements affecting "Axiom" Application
+    t =   389.69s     Synthesize event
+2026-12-31 12:25:12.269127+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:12.270661+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   389.78s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   390.93s Checking `Expect predicate `exists == 0` for object "Go" Button`
+    t =   390.93s     Checking existence of `"Go" Button`
+    t =   391.17s Checking existence of `"saveAsNameTextField" TextField`
+    t =   391.19s Find the "saveAsNameTextField" TextField
+    t =   391.20s Find the "saveAsNameTextField" TextField
+    t =   391.21s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:25:13.861530+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   391.31s Added attachment named '13-system-save-panel'
+    t =   391.31s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   391.49s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   391.68s Added attachment named '13-system-save-panel-accessibility'
+    t =   391.68s Checking existence of `"OKButton" Button`
+    t =   391.69s Find the "OKButton" Button
+    t =   391.71s Find the "OKButton" Button
+    t =   391.74s Click "OKButton" Button
+    t =   391.74s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   391.75s     Find the "OKButton" Button
+    t =   391.76s     Check for interrupting elements affecting "OKButton" Button
+    t =   391.77s     Synthesize event
+    t =   392.28s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   394.63s Checking `Expect predicate `exists == 0` for object "OKButton" Button`
+    t =   394.63s     Checking existence of `"OKButton" Button`
+    t =   394.83s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =   394.94s Get number of matches for: Elements matching predicate 'label == "启用二维图像"'
+    t =   395.06s Find the Any (First Match)
+    t =   395.10s Find the "启用二维图像" CheckBox
+    t =   395.16s Find the "启用二维图像" CheckBox
+    t =   395.19s Find the "启用二维图像" CheckBox
+    t =   395.22s Find the "启用二维图像" CheckBox
+    t =   395.25s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:25:17.903599+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   395.36s Added attachment named '13-autosave-initial'
+    t =   395.36s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   395.52s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   395.68s Added attachment named '13-autosave-initial-accessibility'
+    t =   395.68s Click "启用二维图像" CheckBox
+    t =   395.68s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   395.69s     Find the "启用二维图像" CheckBox
+    t =   395.72s     Check for interrupting elements affecting "启用二维图像" CheckBox
+    t =   395.74s     Synthesize event
+    t =   396.65s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   407.70s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =   407.97s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:25:30.658496+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   408.15s Added attachment named '13-autosave-disabled'
+    t =   408.15s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   408.37s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   408.61s Added attachment named '13-autosave-disabled-accessibility'
+    t =   408.61s Type 'z' key with modifiers '⌘' (0x10)
+    t =   408.61s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   408.61s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   408.70s     Check for interrupting elements affecting "Axiom" Application
+    t =   408.70s     Synthesize event
+2026-12-31 12:25:31.276974+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:31.278274+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   409.43s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   424.68s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =   425.05s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:25:47.772964+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   425.26s Added attachment named '13-autosave-restored'
+    t =   425.26s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   425.51s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   425.69s Added attachment named '13-autosave-restored-accessibility'
+    t =   425.69s Type 'w' key with modifiers '⌘' (0x10)
+    t =   425.69s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   425.70s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   425.79s     Check for interrupting elements affecting "Axiom" Application
+    t =   425.79s     Synthesize event
+2026-12-31 12:25:48.367607+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:48.369552+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   426.13s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   427.14s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.canvas" StaticText`
+    t =   427.14s     Checking existence of `"workspace.plot2d.canvas" StaticText`
+    t =   427.32s Type 'o' key with modifiers '⌘' (0x10)
+    t =   427.32s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   427.32s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   427.37s     Check for interrupting elements affecting "Axiom" Application
+    t =   427.37s     Synthesize event
+2026-12-31 12:25:49.942904+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:49.945249+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   427.94s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   427.95s Waiting 15.0s for "OKButton" Button to exist
+    t =   428.97s     Checking `Expect predicate `existsNoRetry == 1` for object "OKButton" Button`
+    t =   428.98s         Checking existence of `"OKButton" Button`
+    t =   429.22s Type 'g' key with modifiers '⌘⇧' (0x12)
+    t =   429.22s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   429.24s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   429.39s     Check for interrupting elements affecting "Axiom" Application
+    t =   429.39s     Synthesize event
+2026-12-31 12:25:51.963057+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:51.975728+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   429.57s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   429.58s Type 'a' key with modifiers '⌘' (0x10)
+    t =   429.58s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   429.58s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   429.89s     Check for interrupting elements affecting "Axiom" Application
+    t =   429.89s     Synthesize event
+2026-12-31 12:25:52.474622+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:52.480569+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   429.97s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   429.98s Type '/Users/runner/work...' into Target Application 'io.github.airanluo-dot.Axiom'
+    t =   429.98s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   429.99s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   430.20s     Check for interrupting elements affecting "Axiom" Application
+    t =   430.20s     Synthesize event
+2026-12-31 12:25:52.775640+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:52.781108+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   433.36s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   433.37s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:25:56.207449+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   433.68s Added attachment named '14-location'
+    t =   433.68s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   433.95s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   434.22s Added attachment named '14-location-accessibility'
+    t =   434.22s Checking existence of `"Go" Button`
+    t =   434.46s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =   434.46s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   434.46s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   434.67s     Check for interrupting elements affecting "Axiom" Application
+    t =   434.67s     Synthesize event
+2026-12-31 12:25:57.241980+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:25:57.251302+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   435.00s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   436.05s Checking `Expect predicate `exists == 0` for object "Go" Button`
+    t =   436.05s     Checking existence of `"Go" Button`
+    t =   436.44s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:25:59.257302+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   436.72s Added attachment named '14-system-open-panel'
+    t =   436.73s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   437.01s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   437.26s Added attachment named '14-system-open-panel-accessibility'
+    t =   437.26s Checking existence of `"OKButton" Button`
+    t =   437.56s Find the "OKButton" Button
+    t =   437.81s Find the "OKButton" Button
+    t =   438.09s Click "OKButton" Button
+    t =   438.09s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   438.09s     Find the "OKButton" Button
+    t =   438.37s     Check for interrupting elements affecting "OKButton" Button
+    t =   438.39s     Synthesize event
+    t =   439.31s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   442.37s Checking `Expect predicate `exists == 0` for object "OKButton" Button`
+    t =   442.38s     Checking existence of `"OKButton" Button`
+    t =   442.76s Waiting 20.0s for "workspace.insert" Any to exist
+    t =   443.78s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.insert" Any`
+    t =   443.78s         Checking existence of `"workspace.insert" Any`
+    t =   443.82s Waiting 3.0s for "workspace.plot2d.canvas" Any to exist
+    t =   444.82s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.plot2d.canvas" Any`
+    t =   444.82s         Checking existence of `"workspace.plot2d.canvas" Any`
+    t =   445.04s Waiting 10.0s for StaticText (First Match) to exist
+    t =   446.06s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   446.06s         Checking existence of `StaticText (First Match)`
+    t =   446.11s Click StaticText (First Match)
+    t =   446.11s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   446.11s     Find the StaticText (First Match)
+    t =   446.13s     Check for interrupting elements affecting "workspace.block.row.72302BAB-83F7-48F1-A62B-D9B03C1DDCC8" StaticText
+    t =   446.15s     Synthesize event
+    t =   446.62s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   446.63s Checking existence of `"formula.source.input" TextView`
+    t =   446.80s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =   447.82s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =   447.82s         Checking existence of `"formula.source.toggle" Any`
+    t =   447.99s Click "formula.source.toggle" Any
+    t =   447.99s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   448.00s     Find the "formula.source.toggle" Any
+    t =   448.09s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =   448.11s     Synthesize event
+    t =   448.63s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   448.63s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =   449.68s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =   449.69s         Checking existence of `"formula.source.input" TextView`
+    t =   449.83s Find the "formula.source.input" TextView
+    t =   450.94s Checking `Expect predicate `value == "(3.199999541089052, 4.000000310611482)"` for object "formula.source.input" TextView`
+    t =   450.94s     Find the "formula.source.input" TextView
+    t =   452.17s Checking `Expect predicate `label == "二维数学图像，1 个图形分量"` for object "workspace.plot2d.canvas" Any`
+    t =   452.17s     Find the "workspace.plot2d.canvas" Any
+    t =   453.45s Checking `Expect predicate `exists == 0` for object "workspace.plot2d.rendering" Any`
+    t =   453.45s     Checking existence of `"workspace.plot2d.rendering" Any`
+    t =   453.69s Click "workspace.plot2d.canvas" StaticText[0.05, 0.05]
+    t =   453.69s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   453.70s     Find the "workspace.plot2d.canvas" StaticText
+    t =   453.85s     Check for interrupting elements affecting "workspace.plot2d.canvas" StaticText
+    t =   453.92s     Synthesize event
+    t =   453.94s         Find the "workspace.plot2d.canvas" StaticText
+    t =   454.06s         Find the "workspace.plot2d.canvas" StaticText
+    t =   454.92s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   455.96s Checking `Expect predicate `value == "尚未选择追踪点"` for object "workspace.plot2d.canvas" StaticText`
+    t =   455.96s     Find the "workspace.plot2d.canvas" StaticText
+    t =   456.19s Type '→' key (XCUIKeyboardKeyRightArrow) with no modifiers
+    t =   456.19s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   456.19s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   456.29s     Check for interrupting elements affecting "Axiom" Application
+    t =   456.29s     Synthesize event
+2026-12-31 12:26:18.867380+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:26:18.868577+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   456.42s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   457.47s Checking `Expect predicate `value BEGINSWITH "交互点，x 等于 "` for object "workspace.plot2d.canvas" StaticText`
+    t =   457.47s     Find the "workspace.plot2d.canvas" StaticText
+    t =   457.65s Find the "workspace.plot2d.canvas" StaticText
+    t =   457.73s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:26:20.396516+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   457.88s Added attachment named '15-point-after-reopen'
+    t =   457.88s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   458.10s Requesting snapshot of accessibility hierarchy for app with pid 27234
+    t =   458.25s Added attachment named '15-point-after-reopen-accessibility'
+    t =   458.26s Type 'w' key with modifiers '⌘' (0x10)
+    t =   458.26s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   458.26s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =   458.35s     Check for interrupting elements affecting "Axiom" Application
+    t =   458.35s     Synthesize event
+2026-12-31 12:26:20.934388+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 12:26:20.937069+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   458.57s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =   459.59s Checking `Expect predicate `exists == 0` for object "workspace.insert" Any`
+    t =   459.59s     Checking existence of `"workspace.insert" Any`
+    t =   459.74s Tear Down
+    t =   459.74s     Terminate io.github.airanluo-dot.Axiom:27234
+    t =   460.88s     Export student UI evidence
+Test Case '-[AxiomStudentUITests.StudentWorkflowUITests testTypedCurvesIntersectionsSaveAndReopen]' passed (461.033 seconds).
+Test Case '-[AxiomStudentUITests.StudentWorkflowUITests testTypedStatisticalPlotsSaveAndReopen]' started.
+    t =     0.00s Start Test at 2026-12-31 12:26:23.609
+    t =     0.10s Set Up
+    t =     0.11s Open io.github.airanluo-dot.Axiom
+    t =     0.11s     Launch io.github.airanluo-dot.Axiom
+    t =     0.27s         Wait for accessibility to load
+    t =     2.04s         Setting up automation session
+    t =     2.06s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =     2.06s Wait for io.github.airanluo-dot.Axiom to become Running Foreground
+    t =     2.06s Waiting 4.0s for "open-panel" Window to exist
+    t =     3.12s     Checking `Expect predicate `existsNoRetry == 1` for object "open-panel" Window`
+    t =     3.12s         Checking existence of `"open-panel" Window`
+    t =     3.15s Requesting snapshot of accessibility hierarchy for app with pid 45836
+    t =     3.60s Requesting snapshot of accessibility hierarchy for app with pid 45836
+    t =     3.80s Waiting 10.0s for "NewDocumentButton" Button to exist
+    t =     4.80s     Checking `Expect predicate `existsNoRetry == 1` for object "NewDocumentButton" Button`
+    t =     4.80s         Checking existence of `"NewDocumentButton" Button`
+    t =     5.01s Find the "NewDocumentButton" Button
+    t =     5.25s Click "NewDocumentButton" Button
+    t =     5.26s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =     5.26s     Find the "NewDocumentButton" Button
+    t =     5.42s     Check for interrupting elements affecting "NewDocumentButton" Button
+    t =     5.44s     Synthesize event
+    t =     5.91s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =     6.96s Checking `Expect predicate `exists == 0` for object "open-panel" Window`
+    t =     6.96s     Checking existence of `"open-panel" Window`
+    t =     8.03s Waiting 20.0s for "workspace.insert" Any to exist
+    t =     9.07s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.insert" Any`
+    t =     9.07s         Checking existence of `"workspace.insert" Any`
+    t =     9.11s Waiting 10.0s for "新建表达式" Button to exist
+    t =    10.12s     Checking `Expect predicate `existsNoRetry == 1` for object "新建表达式" Button`
+    t =    10.13s         Checking existence of `"新建表达式" Button`
+    t =    10.17s Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:26:33.917919+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    10.34s Added attachment named 'stat00-empty-workspace'
+    t =    10.34s Requesting snapshot of accessibility hierarchy for app with pid 45836
+    t =    10.47s Requesting snapshot of accessibility hierarchy for app with pid 45836
+    t =    10.58s Added attachment named 'stat00-empty-workspace-accessibility'
+    t =    10.58s Click "workspace.insert" Any
+    t =    10.58s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    10.58s     Find the "workspace.insert" Any
+    t =    10.60s     Check for interrupting elements affecting "workspace.insert" MenuButton
+    t =    10.62s     Synthesize event
+    t =    11.11s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    11.11s Waiting 10.0s for "二维图像" MenuItem to exist
+    t =    12.16s     Checking `Expect predicate `existsNoRetry == 1` for object "二维图像" MenuItem`
+    t =    12.16s         Checking existence of `"二维图像" MenuItem`
+    t =    12.21s Click "二维图像" MenuItem
+    t =    12.21s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    12.22s     Find the "二维图像" MenuItem
+    t =    12.24s     Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    12.25s     Synthesize event
+    t =    12.26s         Checking existence of `"插入" MenuBarItem`
+    t =    12.41s         Click menu item '插入'
+    t =    12.42s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =    12.42s             Find the "插入" MenuBarItem
+    t =    12.50s             Check for interrupting elements affecting "插入" MenuBarItem
+    t =    12.50s             Synthesize event
+    t =    13.00s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =    13.00s         Checking existence of `"menuAction:" MenuItem`
+    t =    23.09s         Failed: open menu during menu traversal
+    t =    23.09s         Requesting snapshot of accessibility hierarchy for app with pid 45836
+    t =    24.48s     Retrying `Click "二维图像" MenuItem` (attempt #2)
+    t =    24.48s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =    24.48s         Find the "menuAction:" MenuItem
+    t =    24.52s         Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    24.52s         Synthesize event
+    t =    24.54s             Checking existence of `"插入" MenuBarItem`
+    t =    24.68s             Click menu item '插入'
+    t =    24.68s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    24.69s                 Find the "插入" MenuBarItem
+    t =    24.77s                 Check for interrupting elements affecting "插入" MenuBarItem
+    t =    24.77s                 Synthesize event
+    t =    25.26s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    25.26s             Checking existence of `"menuAction:" MenuItem`
+    t =    25.34s             Hover menu item '二维图像'
+    t =    25.34s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    25.34s                 Find the "menuAction:" MenuItem
+    t =    25.41s                 Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    25.41s                 Synthesize event
+    t =    25.67s                 Wait for io.github.airanluo-dot.Axiom to idle
+    t =    25.71s             Find the "menuAction:" MenuItem
+    t =    26.74s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =    27.55s Waiting 10.0s for "workspace.block.title" TextField to exist
+    t =    28.56s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.block.title" TextField`
+    t =    28.56s         Checking existence of `"workspace.block.title" TextField`
+    t =    28.74s Click "workspace.block.title" TextField
+    t =    28.74s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    28.75s     Find the "workspace.block.title" TextField
+    t =    28.83s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    28.87s     Synthesize event
+    t =    29.46s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    29.49s Type 'a' key with modifiers '⌘' (0x10)
+    t =    29.49s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    29.53s     Find the "workspace.block.title" TextField
+    t =    29.64s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    29.73s     Synthesize event
+2026-12-31 12:26:53.352158+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (265.0, 104.0, 350.0, 18.0): [1]
+    t =    29.84s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    29.85s Type '统计直方图' into "workspace.block.title" TextField
+    t =    29.85s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    29.85s     Find the "workspace.block.title" TextField
+    t =    30.06s     Check for interrupting elements affecting "workspace.block.title" TextField
+    t =    30.10s     Synthesize event
+2026-12-31 12:26:53.724763+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (265.0, 104.0, 350.0, 18.0): [1]
+    t =    32.52s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    32.52s Checking existence of `"formula.source.input" TextView`
+    t =    32.71s Waiting 10.0s for "formula.source.toggle" Any to exist
+    t =    33.74s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.toggle" Any`
+    t =    33.74s         Checking existence of `"formula.source.toggle" Any`
+    t =    34.00s Click "formula.source.toggle" Any
+    t =    34.00s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    34.01s     Find the "formula.source.toggle" Any
+    t =    34.14s     Check for interrupting elements affecting "formula.source.toggle" CheckBox
+    t =    34.17s     Synthesize event
+    t =    34.70s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    34.74s Waiting 10.0s for "formula.source.input" TextView to exist
+    t =    35.76s     Checking `Expect predicate `existsNoRetry == 1` for object "formula.source.input" TextView`
+    t =    35.76s         Checking existence of `"formula.source.input" TextView`
+    t =    35.90s Find the "formula.source.input" TextView
+    t =    35.98s Click "formula.source.input" TextView
+    t =    35.99s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    35.99s     Find the "formula.source.input" TextView
+    t =    36.06s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    36.09s     Synthesize event
+    t =    36.77s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    36.80s Type 'a' key with modifiers '⌘' (0x10)
+    t =    36.80s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    36.81s     Find the "formula.source.input" TextView
+    t =    37.12s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    37.15s     Synthesize event
+2026-12-31 12:27:00.772953+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (245.0, 226.0, 432.0, 90.0): [1]
+    t =    37.21s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    37.22s Type 'histogram([-7,-7,-...' into "formula.source.input" TextView
+    t =    37.22s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    37.22s     Find the "formula.source.input" TextView
+    t =    37.34s     Check for interrupting elements affecting "formula.source.input" TextView
+    t =    37.38s     Synthesize event
+2026-12-31 12:27:00.997961+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Found 1 displays containing rect (245.0, 226.0, 432.0, 90.0): [1]
+    t =    74.89s         Failed: Timed out while synthesizing event.
+    t =    74.89s         Requesting snapshot of accessibility hierarchy for app with pid 45836
+    t =    76.30s     Wait for io.github.airanluo-dot.Axiom to idle
+/Users/runner/work/Axiom/Axiom/Tests/AxiomStudentUITests/StudentWorkflowUITests.swift:1729: error: -[AxiomStudentUITests.StudentWorkflowUITests testTypedStatisticalPlotsSaveAndReopen] : Failed to synthesize event: Timed out while synthesizing event.
+    t =   110.17s Tear Down
+    t =   110.17s         Get number of matches for: Descendants matching type Window
+    t =   110.63s         Find the Target Application 'io.github.airanluo-dot.Axiom'
+2026-12-31 12:28:14.411542+0000 AxiomStudentUITests-Runner[27223:77765] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =   110.90s         Requesting snapshot of accessibility hierarchy for app with pid 45836
+    t =   111.15s         Requesting snapshot of accessibility hierarchy for app with pid 45836
+    t =   111.35s         Terminate io.github.airanluo-dot.Axiom:45836
+    t =   112.42s     Export student UI evidence
+Test Case '-[AxiomStudentUITests.StudentWorkflowUITests testTypedStatisticalPlotsSaveAndReopen]' failed (112.531 seconds).
+Test Suite 'StudentWorkflowUITests' failed at 2026-12-31 12:28:16.140.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 573.565 (573.567) seconds
+Test Suite 'AxiomStudentUITests.xctest' failed at 2026-12-31 12:28:16.141.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 573.565 (573.568) seconds
+Test Suite 'All tests' failed at 2026-12-31 12:28:16.141.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 573.565 (573.569) seconds
+2026-12-31 12:28:20.521 xcodebuild[26833:76745] [MT] IDETestOperationsObserverDebug: 580.753 elapsed -- Testing started completed.
+2026-12-31 12:28:20.521 xcodebuild[26833:76745] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 12:28:20.521 xcodebuild[26833:76745] [MT] IDETestOperationsObserverDebug: 580.753 sec, +580.753 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult
+
+Failing tests:
+	StudentWorkflowUITests.testTypedStatisticalPlotsSaveAndReopen()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "run": 52961519887,
+  "job": 163975243256,
+  "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+  "implementationBase": "a50ff4eb43bde1a8863a969299beaee299ea9113",
+  "observedCloud": "4235344d2a7ce72bc4e7b17ddfd63cfcfacda278",
+  "assignedFiles": [
+    {
+      "path": "Sources/AxiomDocument/DocumentFileOperations.swift",
+      "testedBlob": "4e064cb8ce62f3c7f6643bbdd887362c1ed05149",
+      "strictBaseBlob": "4e064cb8ce62f3c7f6643bbdd887362c1ed05149",
+      "observedCloudBlob": "4e064cb8ce62f3c7f6643bbdd887362c1ed05149"
+    },
+    {
+      "path": "Sources/AxiomAutomation/FileOperations.swift",
+      "testedBlob": "c18be574a9970ca5422b01affd5645a70c65d11f",
+      "strictBaseBlob": "c18be574a9970ca5422b01affd5645a70c65d11f",
+      "observedCloudBlob": "c18be574a9970ca5422b01affd5645a70c65d11f"
+    },
+    {
+      "path": "script/test_document_file_reference.py",
+      "testedBlob": "030e5877e1cb7a3c0027f600ef53300a7ca11fc0",
+      "strictBaseBlob": "030e5877e1cb7a3c0027f600ef53300a7ca11fc0",
+      "observedCloudBlob": "030e5877e1cb7a3c0027f600ef53300a7ca11fc0"
+    }
+  ],
+  "fixture": {
+    "path": "Tests/Fixtures/document-file-reference.json",
+    "gitBlob": "d17fd13c32465a07317b17cfab94717a394a5630",
+    "SHA256": "71776a1c54bd896fcd3c3ae9ab73d79b00cf50ca62161ae84a090e5bafc7d887",
+    "caseCount": 36
+  },
+  "wholeSourceTreesCompared": false,
+  "scope": "The three assigned files are byte-identical in tested source, strict base and observed cloud. This does not assert whole source tree equality."
+}

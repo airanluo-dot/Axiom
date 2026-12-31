@@ -1,0 +1,2743 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-31T12:28:27.465562+00:00",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StudentWorkflow.axiom",
+  "documentSHA256Before": "61ab127437e8da549ed0ab1b4bc2fd8e4758d3d5e60b1baac3a26a76432be7f0",
+  "documentMutationOperations": [],
+  "commands": [
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50878,
+      "stdout": "{\"build\":\"67\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.10867054200002713
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StudentWorkflow.axiom\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50879,
+      "stdout": "{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"08A3165D-3744-4479-A39C-0AA143EFADFE\",\"kind\":\"plot2D\",\"source\":\"y=(x²−4)/2\",\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"学生抛物线\"},{\"column\":0,\"enabled\":true,\"id\":\"91071E40-A561-4626-ADBB-52BC8C360DD1\",\"kind\":\"plot2D\",\"source\":\"y=x+2\",\"style\":{\"color\":\"#FF9500\",\"lineWidth\":2,\"opacity\":1},\"title\":\"学生直线\"}],\"id\":\"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\",\"mode\":\"learning\",\"revision\":\"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.03622583299988946
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"analyze\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"08A3165D-3744-4479-A39C-0AA143EFADFE\", \"kind\": \"plot2D\", \"source\": \"y=(x²−4)/2\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生抛物线\"}, {\"column\": 0, \"enabled\": true, \"id\": \"91071E40-A561-4626-ADBB-52BC8C360DD1\", \"kind\": \"plot2D\", \"source\": \"y=x+2\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生直线\"}], \"id\": \"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\", \"mode\": \"learning\", \"revision\": \"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"expression\": \"y=(x²−4)/2\", \"compareExpressions\": [\"y=x+2\"], \"lower\": -10, \"upper\": 10}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50880,
+      "stdout": "{\"classification\":\"function\",\"comparisons\":[{\"expression\":\"y=x+2\",\"points\":[{\"exactX\":\"-2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"intersection\",\"locationIsApproximate\":false,\"method\":\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\",\"x\":-2,\"y\":0},{\"exactX\":\"4\",\"exactY\":\"6\",\"isProven\":true,\"kind\":\"intersection\",\"locationIsApproximate\":false,\"method\":\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\",\"x\":4,\"y\":6}],\"solution\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"-2\",\"4\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[-2,4],\"status\":\"finite\"}}],\"derivative\":\"(((2 * x) * 2) / 4)\",\"domain\":{\"boundaryCandidates\":[{\"expression\":\"2\",\"reason\":\"division\"}],\"boundaryExpressions\":[\"2\"],\"conditions\":[{\"condition\":\"(2 != 0)\",\"reason\":\"division\"}],\"convention\":\"real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain\",\"diagnostics\":[\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\"],\"freeSymbols\":[\"x\"]},\"domainConditions\":[\"(2) != 0\"],\"domainConditionsComplete\":true,\"excludedCandidates\":[],\"expression\":\"(x²−4)/2\",\"freeSymbols\":[\"x\"],\"keyPoints\":[{\"exactX\":\"-2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"zero\",\"locationIsApproximate\":false,\"method\":\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\",\"x\":-2,\"y\":0},{\"contactOrder\":2,\"exactX\":\"0\",\"exactY\":\"-2\",\"isProven\":true,\"kind\":\"localMinimum\",\"locationIsApproximate\":false,\"method\":\"The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.\",\"x\":0,\"y\":-2},{\"exactX\":\"0\",\"exactY\":\"-2\",\"isProven\":true,\"kind\":\"verticalIntercept\",\"locationIsApproximate\":false,\"method\":\"Evaluate the original expression at zero; no point is produced outside its domain.\",\"x\":0,\"y\":-2},{\"exactX\":\"2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"zero\",\"locationIsApproximate\":false,\"method\":\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\",\"x\":2,\"y\":0}],\"notes\":[\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\",\"Numerical searches use the displayed interval and do not prove global completeness.\",\"isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections.\"],\"rational\":{\"denominatorDegree\":0,\"diagnostics\":[\"Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.\",\"Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness.\"],\"domainConditions\":[\"(2) != 0\"],\"domainIsEmpty\":false,\"holes\":[],\"numeratorDegree\":2,\"realExclusionCount\":0,\"realPoleCount\":0,\"reducedExpression\":\"((((x) ^ 2) + -4) / 2)\",\"source\":\"(x²−4)/2\",\"variable\":\"x\",\"verticalAsymptotes\":[]},\"searchInterval\":[-10,10],\"stationaryCandidates\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"0\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[0],\"status\":\"finite\"},\"unboundSymbols\":[],\"variable\":\"x\",\"zeros\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"-2\",\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[-2,2],\"status\":\"finite\"}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.03589620799994009
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"analyze\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StudentWorkflow.axiom\", \"blockID\": \"08A3165D-3744-4479-A39C-0AA143EFADFE\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50882,
+      "stdout": "{\"classification\":\"function\",\"comparisons\":[{\"expression\":\"y=x+2\",\"points\":[{\"exactX\":\"-2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"intersection\",\"locationIsApproximate\":false,\"method\":\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\",\"x\":-2,\"y\":0},{\"exactX\":\"4\",\"exactY\":\"6\",\"isProven\":true,\"kind\":\"intersection\",\"locationIsApproximate\":false,\"method\":\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\",\"x\":4,\"y\":6}],\"solution\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"-2\",\"4\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[-2,4],\"status\":\"finite\"}}],\"derivative\":\"(((2 * x) * 2) / 4)\",\"domain\":{\"boundaryCandidates\":[{\"expression\":\"2\",\"reason\":\"division\"}],\"boundaryExpressions\":[\"2\"],\"conditions\":[{\"condition\":\"(2 != 0)\",\"reason\":\"division\"}],\"convention\":\"real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain\",\"diagnostics\":[\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\"],\"freeSymbols\":[\"x\"]},\"domainConditions\":[\"(2) != 0\"],\"domainConditionsComplete\":true,\"excludedCandidates\":[],\"expression\":\"(x²−4)/2\",\"freeSymbols\":[\"x\"],\"keyPoints\":[{\"exactX\":\"-2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"zero\",\"locationIsApproximate\":false,\"method\":\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\",\"x\":-2,\"y\":0},{\"contactOrder\":2,\"exactX\":\"0\",\"exactY\":\"-2\",\"isProven\":true,\"kind\":\"localMinimum\",\"locationIsApproximate\":false,\"method\":\"The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.\",\"x\":0,\"y\":-2},{\"exactX\":\"0\",\"exactY\":\"-2\",\"isProven\":true,\"kind\":\"verticalIntercept\",\"locationIsApproximate\":false,\"method\":\"Evaluate the original expression at zero; no point is produced outside its domain.\",\"x\":0,\"y\":-2},{\"exactX\":\"2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"zero\",\"locationIsApproximate\":false,\"method\":\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\",\"x\":2,\"y\":0}],\"notes\":[\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\",\"Numerical searches use the displayed interval and do not prove global completeness.\",\"isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections.\"],\"rational\":{\"denominatorDegree\":0,\"diagnostics\":[\"Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.\",\"Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness.\"],\"domainConditions\":[\"(2) != 0\"],\"domainIsEmpty\":false,\"holes\":[],\"numeratorDegree\":2,\"realExclusionCount\":0,\"realPoleCount\":0,\"reducedExpression\":\"((((x) ^ 2) + -4) / 2)\",\"source\":\"(x²−4)/2\",\"variable\":\"x\",\"verticalAsymptotes\":[]},\"searchInterval\":[-10,10],\"selection\":{\"blockID\":\"08A3165D-3744-4479-A39C-0AA143EFADFE\",\"comparisonIDs\":[\"91071E40-A561-4626-ADBB-52BC8C360DD1\"],\"omittedComparisonCount\":0,\"revision\":\"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\"},\"stationaryCandidates\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"0\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[0],\"status\":\"finite\"},\"unboundSymbols\":[],\"variable\":\"x\",\"zeros\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"-2\",\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[-2,2],\"status\":\"finite\"}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.032066625000197746
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"y=(x²−4)/2\", \"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"08A3165D-3744-4479-A39C-0AA143EFADFE\", \"kind\": \"plot2D\", \"source\": \"y=(x²−4)/2\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生抛物线\"}, {\"column\": 0, \"enabled\": true, \"id\": \"91071E40-A561-4626-ADBB-52BC8C360DD1\", \"kind\": \"plot2D\", \"source\": \"y=x+2\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生直线\"}], \"id\": \"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\", \"mode\": \"learning\", \"revision\": \"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"bounds\": {\"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10}, \"samples\": 64}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50883,
+      "stdout": "{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"curve\":{\"evaluationCount\":257,\"segments\":[[{\"x\":-10,\"y\":48},{\"x\":-9.6875,\"y\":44.923828125},{\"x\":-9.375,\"y\":41.9453125},{\"x\":-9.0625,\"y\":39.064453125},{\"x\":-8.75,\"y\":36.28125},{\"x\":-8.4375,\"y\":33.595703125},{\"x\":-8.125,\"y\":31.0078125},{\"x\":-7.8125,\"y\":28.517578125},{\"x\":-7.5,\"y\":26.125},{\"x\":-7.1875,\"y\":23.830078125},{\"x\":-6.875,\"y\":21.6328125},{\"x\":-6.5625,\"y\":19.533203125},{\"x\":-6.25,\"y\":17.53125},{\"x\":-5.9375,\"y\":15.626953125},{\"x\":-5.625,\"y\":13.8203125},{\"x\":-5.3125,\"y\":12.111328125},{\"x\":-5,\"y\":10.5},{\"x\":-4.6875,\"y\":8.986328125},{\"x\":-4.375,\"y\":7.5703125},{\"x\":-4.0625,\"y\":6.251953125},{\"x\":-3.75,\"y\":5.03125},{\"x\":-3.4375,\"y\":3.908203125},{\"x\":-3.125,\"y\":2.8828125},{\"x\":-2.8125,\"y\":1.955078125},{\"x\":-2.5,\"y\":1.125},{\"x\":-2.1875,\"y\":0.392578125},{\"x\":-1.875,\"y\":-0.2421875},{\"x\":-1.5625,\"y\":-0.779296875},{\"x\":-1.25,\"y\":-1.21875},{\"x\":-0.9375,\"y\":-1.560546875},{\"x\":-0.625,\"y\":-1.8046875},{\"x\":-0.3125,\"y\":-1.951171875},{\"x\":0,\"y\":-2},{\"x\":0.3125,\"y\":-1.951171875},{\"x\":0.625,\"y\":-1.8046875},{\"x\":0.9375,\"y\":-1.560546875},{\"x\":1.25,\"y\":-1.21875},{\"x\":1.5625,\"y\":-0.779296875},{\"x\":1.875,\"y\":-0.2421875},{\"x\":2.1875,\"y\":0.392578125},{\"x\":2.5,\"y\":1.125},{\"x\":2.8125,\"y\":1.955078125},{\"x\":3.125,\"y\":2.8828125},{\"x\":3.4375,\"y\":3.908203125},{\"x\":3.75,\"y\":5.03125},{\"x\":4.0625,\"y\":6.251953125},{\"x\":4.375,\"y\":7.5703125},{\"x\":4.6875,\"y\":8.986328125},{\"x\":5,\"y\":10.5},{\"x\":5.3125,\"y\":12.111328125},{\"x\":5.625,\"y\":13.8203125},{\"x\":5.9375,\"y\":15.626953125},{\"x\":6.25,\"y\":17.53125},{\"x\":6.5625,\"y\":19.533203125},{\"x\":6.875,\"y\":21.6328125},{\"x\":7.1875,\"y\":23.830078125},{\"x\":7.5,\"y\":26.125},{\"x\":7.8125,\"y\":28.517578125},{\"x\":8.125,\"y\":31.0078125},{\"x\":8.4375,\"y\":33.595703125},{\"x\":8.75,\"y\":36.28125},{\"x\":9.0625,\"y\":39.064453125},{\"x\":9.375,\"y\":41.9453125},{\"x\":9.6875,\"y\":44.923828125},{\"x\":10,\"y\":48}]],\"warnings\":[\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\"]},\"kind\":\"curve\"}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.030723749999879146
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"y=x+2\", \"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"08A3165D-3744-4479-A39C-0AA143EFADFE\", \"kind\": \"plot2D\", \"source\": \"y=(x²−4)/2\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生抛物线\"}, {\"column\": 0, \"enabled\": true, \"id\": \"91071E40-A561-4626-ADBB-52BC8C360DD1\", \"kind\": \"plot2D\", \"source\": \"y=x+2\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生直线\"}], \"id\": \"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\", \"mode\": \"learning\", \"revision\": \"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"bounds\": {\"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10}, \"samples\": 64}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50884,
+      "stdout": "{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"curve\":{\"evaluationCount\":257,\"segments\":[[{\"x\":-10,\"y\":-8},{\"x\":-9.6875,\"y\":-7.6875},{\"x\":-9.375,\"y\":-7.375},{\"x\":-9.0625,\"y\":-7.0625},{\"x\":-8.75,\"y\":-6.75},{\"x\":-8.4375,\"y\":-6.4375},{\"x\":-8.125,\"y\":-6.125},{\"x\":-7.8125,\"y\":-5.8125},{\"x\":-7.5,\"y\":-5.5},{\"x\":-7.1875,\"y\":-5.1875},{\"x\":-6.875,\"y\":-4.875},{\"x\":-6.5625,\"y\":-4.5625},{\"x\":-6.25,\"y\":-4.25},{\"x\":-5.9375,\"y\":-3.9375},{\"x\":-5.625,\"y\":-3.625},{\"x\":-5.3125,\"y\":-3.3125},{\"x\":-5,\"y\":-3},{\"x\":-4.6875,\"y\":-2.6875},{\"x\":-4.375,\"y\":-2.375},{\"x\":-4.0625,\"y\":-2.0625},{\"x\":-3.75,\"y\":-1.75},{\"x\":-3.4375,\"y\":-1.4375},{\"x\":-3.125,\"y\":-1.125},{\"x\":-2.8125,\"y\":-0.8125},{\"x\":-2.5,\"y\":-0.5},{\"x\":-2.1875,\"y\":-0.1875},{\"x\":-1.875,\"y\":0.125},{\"x\":-1.5625,\"y\":0.4375},{\"x\":-1.25,\"y\":0.75},{\"x\":-0.9375,\"y\":1.0625},{\"x\":-0.625,\"y\":1.375},{\"x\":-0.3125,\"y\":1.6875},{\"x\":0,\"y\":2},{\"x\":0.3125,\"y\":2.3125},{\"x\":0.625,\"y\":2.625},{\"x\":0.9375,\"y\":2.9375},{\"x\":1.25,\"y\":3.25},{\"x\":1.5625,\"y\":3.5625},{\"x\":1.875,\"y\":3.875},{\"x\":2.1875,\"y\":4.1875},{\"x\":2.5,\"y\":4.5},{\"x\":2.8125,\"y\":4.8125},{\"x\":3.125,\"y\":5.125},{\"x\":3.4375,\"y\":5.4375},{\"x\":3.75,\"y\":5.75},{\"x\":4.0625,\"y\":6.0625},{\"x\":4.375,\"y\":6.375},{\"x\":4.6875,\"y\":6.6875},{\"x\":5,\"y\":7},{\"x\":5.3125,\"y\":7.3125},{\"x\":5.625,\"y\":7.625},{\"x\":5.9375,\"y\":7.9375},{\"x\":6.25,\"y\":8.25},{\"x\":6.5625,\"y\":8.5625},{\"x\":6.875,\"y\":8.875},{\"x\":7.1875,\"y\":9.1875},{\"x\":7.5,\"y\":9.5},{\"x\":7.8125,\"y\":9.8125},{\"x\":8.125,\"y\":10.125},{\"x\":8.4375,\"y\":10.4375},{\"x\":8.75,\"y\":10.75},{\"x\":9.0625,\"y\":11.0625},{\"x\":9.375,\"y\":11.375},{\"x\":9.6875,\"y\":11.6875},{\"x\":10,\"y\":12}]],\"warnings\":[\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\"]},\"kind\":\"curve\"}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.028707542000120156
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/IndependentWorkspace.axiom\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50885,
+      "stdout": "{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"7A038448-47B7-4258-AD35-DF1E515B565D\",\"kind\":\"expression\",\"source\":\"2+3\",\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"\"},{\"column\":0,\"enabled\":true,\"id\":\"D4DF90B8-B584-4DC1-AFB5-7B9D3FEE8842\",\"kind\":\"expression\",\"source\":\"\",\"style\":{\"color\":\"#FF9500\",\"lineWidth\":2,\"opacity\":1},\"title\":\"\"}],\"id\":\"A49A8766-41FF-47EA-AEC8-4BC43772168C\",\"mode\":\"learning\",\"revision\":\"79B5A52E-EC9C-489A-9B35-19AFCF6F2A43\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.031764750000093045
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-ui-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StudentWorkflow.axiom\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50886,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"08A3165D-3744-4479-A39C-0AA143EFADFE\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"y=(x²−4)/2\\\",\\\"style\\\":{\\\"color\\\":\\\"#0A84FF\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"学生抛物线\\\"},{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"91071E40-A561-4626-ADBB-52BC8C360DD1\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"y=x+2\\\",\\\"style\\\":{\\\"color\\\":\\\"#FF9500\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"学生直线\\\"}],\\\"id\\\":\\\"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Untitled\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"08A3165D-3744-4479-A39C-0AA143EFADFE\",\"kind\":\"plot2D\",\"source\":\"y=(x²−4)/2\",\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"学生抛物线\"},{\"column\":0,\"enabled\":true,\"id\":\"91071E40-A561-4626-ADBB-52BC8C360DD1\",\"kind\":\"plot2D\",\"source\":\"y=x+2\",\"style\":{\"color\":\"#FF9500\",\"lineWidth\":2,\"opacity\":1},\"title\":\"学生直线\"}],\"id\":\"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\",\"mode\":\"learning\",\"revision\":\"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.04425525000010566
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-ui-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"analyze\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"08A3165D-3744-4479-A39C-0AA143EFADFE\", \"kind\": \"plot2D\", \"source\": \"y=(x²−4)/2\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生抛物线\"}, {\"column\": 0, \"enabled\": true, \"id\": \"91071E40-A561-4626-ADBB-52BC8C360DD1\", \"kind\": \"plot2D\", \"source\": \"y=x+2\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生直线\"}], \"id\": \"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\", \"mode\": \"learning\", \"revision\": \"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"expression\": \"y=(x²−4)/2\", \"compareExpressions\": [\"y=x+2\"], \"lower\": -10, \"upper\": 10}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50887,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"classification\\\":\\\"function\\\",\\\"comparisons\\\":[{\\\"expression\\\":\\\"y=x+2\\\",\\\"points\\\":[{\\\"exactX\\\":\\\"-2\\\",\\\"exactY\\\":\\\"0\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"intersection\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\\\",\\\"x\\\":-2,\\\"y\\\":0},{\\\"exactX\\\":\\\"4\\\",\\\"exactY\\\":\\\"6\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"intersection\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\\\",\\\"x\\\":4,\\\"y\\\":6}],\\\"solution\\\":{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"-2\\\",\\\"4\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [-10.0, 10.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[-2,4],\\\"status\\\":\\\"finite\\\"}}],\\\"derivative\\\":\\\"(((2 * x) * 2) / 4)\\\",\\\"domain\\\":{\\\"boundaryCandidates\\\":[{\\\"expression\\\":\\\"2\\\",\\\"reason\\\":\\\"division\\\"}],\\\"boundaryExpressions\\\":[\\\"2\\\"],\\\"conditions\\\":[{\\\"condition\\\":\\\"(2 != 0)\\\",\\\"reason\\\":\\\"division\\\"}],\\\"convention\\\":\\\"real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain\\\",\\\"diagnostics\\\":[\\\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\\\"],\\\"freeSymbols\\\":[\\\"x\\\"]},\\\"domainConditions\\\":[\\\"(2) != 0\\\"],\\\"domainConditionsComplete\\\":true,\\\"excludedCandidates\\\":[],\\\"expression\\\":\\\"(x²−4)/2\\\",\\\"freeSymbols\\\":[\\\"x\\\"],\\\"keyPoints\\\":[{\\\"exactX\\\":\\\"-2\\\",\\\"exactY\\\":\\\"0\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"zero\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\\\",\\\"x\\\":-2,\\\"y\\\":0},{\\\"contactOrder\\\":2,\\\"exactX\\\":\\\"0\\\",\\\"exactY\\\":\\\"-2\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"localMinimum\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.\\\",\\\"x\\\":0,\\\"y\\\":-2},{\\\"exactX\\\":\\\"0\\\",\\\"exactY\\\":\\\"-2\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"verticalIntercept\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Evaluate the original expression at zero; no point is produced outside its domain.\\\",\\\"x\\\":0,\\\"y\\\":-2},{\\\"exactX\\\":\\\"2\\\",\\\"exactY\\\":\\\"0\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"zero\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\\\",\\\"x\\\":2,\\\"y\\\":0}],\\\"notes\\\":[\\\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\\\",\\\"Numerical searches use the displayed interval and do not prove global completeness.\\\",\\\"isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections.\\\"],\\\"rational\\\":{\\\"denominatorDegree\\\":0,\\\"diagnostics\\\":[\\\"Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.\\\",\\\"Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness.\\\"],\\\"domainConditions\\\":[\\\"(2) != 0\\\"],\\\"domainIsEmpty\\\":false,\\\"holes\\\":[],\\\"numeratorDegree\\\":2,\\\"realExclusionCount\\\":0,\\\"realPoleCount\\\":0,\\\"reducedExpression\\\":\\\"((((x) ^ 2) + -4) / 2)\\\",\\\"source\\\":\\\"(x²−4)/2\\\",\\\"variable\\\":\\\"x\\\",\\\"verticalAsymptotes\\\":[]},\\\"searchInterval\\\":[-10,10],\\\"stationaryCandidates\\\":{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"0\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [-10.0, 10.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[0],\\\"status\\\":\\\"finite\\\"},\\\"unboundSymbols\\\":[],\\\"variable\\\":\\\"x\\\",\\\"zeros\\\":{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"-2\\\",\\\"2\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [-10.0, 10.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[-2,2],\\\"status\\\":\\\"finite\\\"}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"classification\":\"function\",\"comparisons\":[{\"expression\":\"y=x+2\",\"points\":[{\"exactX\":\"-2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"intersection\",\"locationIsApproximate\":false,\"method\":\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\",\"x\":-2,\"y\":0},{\"exactX\":\"4\",\"exactY\":\"6\",\"isProven\":true,\"kind\":\"intersection\",\"locationIsApproximate\":false,\"method\":\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\",\"x\":4,\"y\":6}],\"solution\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"-2\",\"4\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[-2,4],\"status\":\"finite\"}}],\"derivative\":\"(((2 * x) * 2) / 4)\",\"domain\":{\"boundaryCandidates\":[{\"expression\":\"2\",\"reason\":\"division\"}],\"boundaryExpressions\":[\"2\"],\"conditions\":[{\"condition\":\"(2 != 0)\",\"reason\":\"division\"}],\"convention\":\"real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain\",\"diagnostics\":[\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\"],\"freeSymbols\":[\"x\"]},\"domainConditions\":[\"(2) != 0\"],\"domainConditionsComplete\":true,\"excludedCandidates\":[],\"expression\":\"(x²−4)/2\",\"freeSymbols\":[\"x\"],\"keyPoints\":[{\"exactX\":\"-2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"zero\",\"locationIsApproximate\":false,\"method\":\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\",\"x\":-2,\"y\":0},{\"contactOrder\":2,\"exactX\":\"0\",\"exactY\":\"-2\",\"isProven\":true,\"kind\":\"localMinimum\",\"locationIsApproximate\":false,\"method\":\"The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.\",\"x\":0,\"y\":-2},{\"exactX\":\"0\",\"exactY\":\"-2\",\"isProven\":true,\"kind\":\"verticalIntercept\",\"locationIsApproximate\":false,\"method\":\"Evaluate the original expression at zero; no point is produced outside its domain.\",\"x\":0,\"y\":-2},{\"exactX\":\"2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"zero\",\"locationIsApproximate\":false,\"method\":\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\",\"x\":2,\"y\":0}],\"notes\":[\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\",\"Numerical searches use the displayed interval and do not prove global completeness.\",\"isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections.\"],\"rational\":{\"denominatorDegree\":0,\"diagnostics\":[\"Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.\",\"Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness.\"],\"domainConditions\":[\"(2) != 0\"],\"domainIsEmpty\":false,\"holes\":[],\"numeratorDegree\":2,\"realExclusionCount\":0,\"realPoleCount\":0,\"reducedExpression\":\"((((x) ^ 2) + -4) / 2)\",\"source\":\"(x²−4)/2\",\"variable\":\"x\",\"verticalAsymptotes\":[]},\"searchInterval\":[-10,10],\"stationaryCandidates\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"0\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[0],\"status\":\"finite\"},\"unboundSymbols\":[],\"variable\":\"x\",\"zeros\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"-2\",\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[-2,2],\"status\":\"finite\"}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.04072466699994948
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-ui-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"analyze\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StudentWorkflow.axiom\", \"blockID\": \"08A3165D-3744-4479-A39C-0AA143EFADFE\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50888,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"classification\\\":\\\"function\\\",\\\"comparisons\\\":[{\\\"expression\\\":\\\"y=x+2\\\",\\\"points\\\":[{\\\"exactX\\\":\\\"-2\\\",\\\"exactY\\\":\\\"0\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"intersection\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\\\",\\\"x\\\":-2,\\\"y\\\":0},{\\\"exactX\\\":\\\"4\\\",\\\"exactY\\\":\\\"6\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"intersection\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\\\",\\\"x\\\":4,\\\"y\\\":6}],\\\"solution\\\":{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"-2\\\",\\\"4\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [-10.0, 10.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[-2,4],\\\"status\\\":\\\"finite\\\"}}],\\\"derivative\\\":\\\"(((2 * x) * 2) / 4)\\\",\\\"domain\\\":{\\\"boundaryCandidates\\\":[{\\\"expression\\\":\\\"2\\\",\\\"reason\\\":\\\"division\\\"}],\\\"boundaryExpressions\\\":[\\\"2\\\"],\\\"conditions\\\":[{\\\"condition\\\":\\\"(2 != 0)\\\",\\\"reason\\\":\\\"division\\\"}],\\\"convention\\\":\\\"real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain\\\",\\\"diagnostics\\\":[\\\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\\\"],\\\"freeSymbols\\\":[\\\"x\\\"]},\\\"domainConditions\\\":[\\\"(2) != 0\\\"],\\\"domainConditionsComplete\\\":true,\\\"excludedCandidates\\\":[],\\\"expression\\\":\\\"(x²−4)/2\\\",\\\"freeSymbols\\\":[\\\"x\\\"],\\\"keyPoints\\\":[{\\\"exactX\\\":\\\"-2\\\",\\\"exactY\\\":\\\"0\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"zero\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\\\",\\\"x\\\":-2,\\\"y\\\":0},{\\\"contactOrder\\\":2,\\\"exactX\\\":\\\"0\\\",\\\"exactY\\\":\\\"-2\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"localMinimum\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.\\\",\\\"x\\\":0,\\\"y\\\":-2},{\\\"exactX\\\":\\\"0\\\",\\\"exactY\\\":\\\"-2\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"verticalIntercept\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Evaluate the original expression at zero; no point is produced outside its domain.\\\",\\\"x\\\":0,\\\"y\\\":-2},{\\\"exactX\\\":\\\"2\\\",\\\"exactY\\\":\\\"0\\\",\\\"isProven\\\":true,\\\"kind\\\":\\\"zero\\\",\\\"locationIsApproximate\\\":false,\\\"method\\\":\\\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\\\",\\\"x\\\":2,\\\"y\\\":0}],\\\"notes\\\":[\\\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\\\",\\\"Numerical searches use the displayed interval and do not prove global completeness.\\\",\\\"isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections.\\\"],\\\"rational\\\":{\\\"denominatorDegree\\\":0,\\\"diagnostics\\\":[\\\"Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.\\\",\\\"Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness.\\\"],\\\"domainConditions\\\":[\\\"(2) != 0\\\"],\\\"domainIsEmpty\\\":false,\\\"holes\\\":[],\\\"numeratorDegree\\\":2,\\\"realExclusionCount\\\":0,\\\"realPoleCount\\\":0,\\\"reducedExpression\\\":\\\"((((x) ^ 2) + -4) / 2)\\\",\\\"source\\\":\\\"(x²−4)/2\\\",\\\"variable\\\":\\\"x\\\",\\\"verticalAsymptotes\\\":[]},\\\"searchInterval\\\":[-10,10],\\\"selection\\\":{\\\"blockID\\\":\\\"08A3165D-3744-4479-A39C-0AA143EFADFE\\\",\\\"comparisonIDs\\\":[\\\"91071E40-A561-4626-ADBB-52BC8C360DD1\\\"],\\\"omittedComparisonCount\\\":0,\\\"revision\\\":\\\"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\\\"},\\\"stationaryCandidates\\\":{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"0\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [-10.0, 10.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[0],\\\"status\\\":\\\"finite\\\"},\\\"unboundSymbols\\\":[],\\\"variable\\\":\\\"x\\\",\\\"zeros\\\":{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"-2\\\",\\\"2\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [-10.0, 10.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[-2,2],\\\"status\\\":\\\"finite\\\"}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"classification\":\"function\",\"comparisons\":[{\"expression\":\"y=x+2\",\"points\":[{\"exactX\":\"-2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"intersection\",\"locationIsApproximate\":false,\"method\":\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\",\"x\":-2,\"y\":0},{\"exactX\":\"4\",\"exactY\":\"6\",\"isProven\":true,\"kind\":\"intersection\",\"locationIsApproximate\":false,\"method\":\"Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.\",\"x\":4,\"y\":6}],\"solution\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"-2\",\"4\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[-2,4],\"status\":\"finite\"}}],\"derivative\":\"(((2 * x) * 2) / 4)\",\"domain\":{\"boundaryCandidates\":[{\"expression\":\"2\",\"reason\":\"division\"}],\"boundaryExpressions\":[\"2\"],\"conditions\":[{\"condition\":\"(2 != 0)\",\"reason\":\"division\"}],\"convention\":\"real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain\",\"diagnostics\":[\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\"],\"freeSymbols\":[\"x\"]},\"domainConditions\":[\"(2) != 0\"],\"domainConditionsComplete\":true,\"excludedCandidates\":[],\"expression\":\"(x²−4)/2\",\"freeSymbols\":[\"x\"],\"keyPoints\":[{\"exactX\":\"-2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"zero\",\"locationIsApproximate\":false,\"method\":\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\",\"x\":-2,\"y\":0},{\"contactOrder\":2,\"exactX\":\"0\",\"exactY\":\"-2\",\"isProven\":true,\"kind\":\"localMinimum\",\"locationIsApproximate\":false,\"method\":\"The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.\",\"x\":0,\"y\":-2},{\"exactX\":\"0\",\"exactY\":\"-2\",\"isProven\":true,\"kind\":\"verticalIntercept\",\"locationIsApproximate\":false,\"method\":\"Evaluate the original expression at zero; no point is produced outside its domain.\",\"x\":0,\"y\":-2},{\"exactX\":\"2\",\"exactY\":\"0\",\"isProven\":true,\"kind\":\"zero\",\"locationIsApproximate\":false,\"method\":\"Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.\",\"x\":2,\"y\":0}],\"notes\":[\"Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.\",\"Numerical searches use the displayed interval and do not prove global completeness.\",\"isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections.\"],\"rational\":{\"denominatorDegree\":0,\"diagnostics\":[\"Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.\",\"Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness.\"],\"domainConditions\":[\"(2) != 0\"],\"domainIsEmpty\":false,\"holes\":[],\"numeratorDegree\":2,\"realExclusionCount\":0,\"realPoleCount\":0,\"reducedExpression\":\"((((x) ^ 2) + -4) / 2)\",\"source\":\"(x²−4)/2\",\"variable\":\"x\",\"verticalAsymptotes\":[]},\"searchInterval\":[-10,10],\"selection\":{\"blockID\":\"08A3165D-3744-4479-A39C-0AA143EFADFE\",\"comparisonIDs\":[\"91071E40-A561-4626-ADBB-52BC8C360DD1\"],\"omittedComparisonCount\":0,\"revision\":\"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\"},\"stationaryCandidates\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"0\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[0],\"status\":\"finite\"},\"unboundSymbols\":[],\"variable\":\"x\",\"zeros\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"-2\",\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [-10.0, 10.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[-2,2],\"status\":\"finite\"}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.04911170900004436
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-ui-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"y=(x²−4)/2\", \"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"08A3165D-3744-4479-A39C-0AA143EFADFE\", \"kind\": \"plot2D\", \"source\": \"y=(x²−4)/2\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生抛物线\"}, {\"column\": 0, \"enabled\": true, \"id\": \"91071E40-A561-4626-ADBB-52BC8C360DD1\", \"kind\": \"plot2D\", \"source\": \"y=x+2\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生直线\"}], \"id\": \"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\", \"mode\": \"learning\", \"revision\": \"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"bounds\": {\"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10}, \"samples\": 64}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50889,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10},\\\"curve\\\":{\\\"evaluationCount\\\":257,\\\"segments\\\":[[{\\\"x\\\":-10,\\\"y\\\":48},{\\\"x\\\":-9.6875,\\\"y\\\":44.923828125},{\\\"x\\\":-9.375,\\\"y\\\":41.9453125},{\\\"x\\\":-9.0625,\\\"y\\\":39.064453125},{\\\"x\\\":-8.75,\\\"y\\\":36.28125},{\\\"x\\\":-8.4375,\\\"y\\\":33.595703125},{\\\"x\\\":-8.125,\\\"y\\\":31.0078125},{\\\"x\\\":-7.8125,\\\"y\\\":28.517578125},{\\\"x\\\":-7.5,\\\"y\\\":26.125},{\\\"x\\\":-7.1875,\\\"y\\\":23.830078125},{\\\"x\\\":-6.875,\\\"y\\\":21.6328125},{\\\"x\\\":-6.5625,\\\"y\\\":19.533203125},{\\\"x\\\":-6.25,\\\"y\\\":17.53125},{\\\"x\\\":-5.9375,\\\"y\\\":15.626953125},{\\\"x\\\":-5.625,\\\"y\\\":13.8203125},{\\\"x\\\":-5.3125,\\\"y\\\":12.111328125},{\\\"x\\\":-5,\\\"y\\\":10.5},{\\\"x\\\":-4.6875,\\\"y\\\":8.986328125},{\\\"x\\\":-4.375,\\\"y\\\":7.5703125},{\\\"x\\\":-4.0625,\\\"y\\\":6.251953125},{\\\"x\\\":-3.75,\\\"y\\\":5.03125},{\\\"x\\\":-3.4375,\\\"y\\\":3.908203125},{\\\"x\\\":-3.125,\\\"y\\\":2.8828125},{\\\"x\\\":-2.8125,\\\"y\\\":1.955078125},{\\\"x\\\":-2.5,\\\"y\\\":1.125},{\\\"x\\\":-2.1875,\\\"y\\\":0.392578125},{\\\"x\\\":-1.875,\\\"y\\\":-0.2421875},{\\\"x\\\":-1.5625,\\\"y\\\":-0.779296875},{\\\"x\\\":-1.25,\\\"y\\\":-1.21875},{\\\"x\\\":-0.9375,\\\"y\\\":-1.560546875},{\\\"x\\\":-0.625,\\\"y\\\":-1.8046875},{\\\"x\\\":-0.3125,\\\"y\\\":-1.951171875},{\\\"x\\\":0,\\\"y\\\":-2},{\\\"x\\\":0.3125,\\\"y\\\":-1.951171875},{\\\"x\\\":0.625,\\\"y\\\":-1.8046875},{\\\"x\\\":0.9375,\\\"y\\\":-1.560546875},{\\\"x\\\":1.25,\\\"y\\\":-1.21875},{\\\"x\\\":1.5625,\\\"y\\\":-0.779296875},{\\\"x\\\":1.875,\\\"y\\\":-0.2421875},{\\\"x\\\":2.1875,\\\"y\\\":0.392578125},{\\\"x\\\":2.5,\\\"y\\\":1.125},{\\\"x\\\":2.8125,\\\"y\\\":1.955078125},{\\\"x\\\":3.125,\\\"y\\\":2.8828125},{\\\"x\\\":3.4375,\\\"y\\\":3.908203125},{\\\"x\\\":3.75,\\\"y\\\":5.03125},{\\\"x\\\":4.0625,\\\"y\\\":6.251953125},{\\\"x\\\":4.375,\\\"y\\\":7.5703125},{\\\"x\\\":4.6875,\\\"y\\\":8.986328125},{\\\"x\\\":5,\\\"y\\\":10.5},{\\\"x\\\":5.3125,\\\"y\\\":12.111328125},{\\\"x\\\":5.625,\\\"y\\\":13.8203125},{\\\"x\\\":5.9375,\\\"y\\\":15.626953125},{\\\"x\\\":6.25,\\\"y\\\":17.53125},{\\\"x\\\":6.5625,\\\"y\\\":19.533203125},{\\\"x\\\":6.875,\\\"y\\\":21.6328125},{\\\"x\\\":7.1875,\\\"y\\\":23.830078125},{\\\"x\\\":7.5,\\\"y\\\":26.125},{\\\"x\\\":7.8125,\\\"y\\\":28.517578125},{\\\"x\\\":8.125,\\\"y\\\":31.0078125},{\\\"x\\\":8.4375,\\\"y\\\":33.595703125},{\\\"x\\\":8.75,\\\"y\\\":36.28125},{\\\"x\\\":9.0625,\\\"y\\\":39.064453125},{\\\"x\\\":9.375,\\\"y\\\":41.9453125},{\\\"x\\\":9.6875,\\\"y\\\":44.923828125},{\\\"x\\\":10,\\\"y\\\":48}]],\\\"warnings\\\":[\\\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\\\"]},\\\"kind\\\":\\\"curve\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"curve\":{\"evaluationCount\":257,\"segments\":[[{\"x\":-10,\"y\":48},{\"x\":-9.6875,\"y\":44.923828125},{\"x\":-9.375,\"y\":41.9453125},{\"x\":-9.0625,\"y\":39.064453125},{\"x\":-8.75,\"y\":36.28125},{\"x\":-8.4375,\"y\":33.595703125},{\"x\":-8.125,\"y\":31.0078125},{\"x\":-7.8125,\"y\":28.517578125},{\"x\":-7.5,\"y\":26.125},{\"x\":-7.1875,\"y\":23.830078125},{\"x\":-6.875,\"y\":21.6328125},{\"x\":-6.5625,\"y\":19.533203125},{\"x\":-6.25,\"y\":17.53125},{\"x\":-5.9375,\"y\":15.626953125},{\"x\":-5.625,\"y\":13.8203125},{\"x\":-5.3125,\"y\":12.111328125},{\"x\":-5,\"y\":10.5},{\"x\":-4.6875,\"y\":8.986328125},{\"x\":-4.375,\"y\":7.5703125},{\"x\":-4.0625,\"y\":6.251953125},{\"x\":-3.75,\"y\":5.03125},{\"x\":-3.4375,\"y\":3.908203125},{\"x\":-3.125,\"y\":2.8828125},{\"x\":-2.8125,\"y\":1.955078125},{\"x\":-2.5,\"y\":1.125},{\"x\":-2.1875,\"y\":0.392578125},{\"x\":-1.875,\"y\":-0.2421875},{\"x\":-1.5625,\"y\":-0.779296875},{\"x\":-1.25,\"y\":-1.21875},{\"x\":-0.9375,\"y\":-1.560546875},{\"x\":-0.625,\"y\":-1.8046875},{\"x\":-0.3125,\"y\":-1.951171875},{\"x\":0,\"y\":-2},{\"x\":0.3125,\"y\":-1.951171875},{\"x\":0.625,\"y\":-1.8046875},{\"x\":0.9375,\"y\":-1.560546875},{\"x\":1.25,\"y\":-1.21875},{\"x\":1.5625,\"y\":-0.779296875},{\"x\":1.875,\"y\":-0.2421875},{\"x\":2.1875,\"y\":0.392578125},{\"x\":2.5,\"y\":1.125},{\"x\":2.8125,\"y\":1.955078125},{\"x\":3.125,\"y\":2.8828125},{\"x\":3.4375,\"y\":3.908203125},{\"x\":3.75,\"y\":5.03125},{\"x\":4.0625,\"y\":6.251953125},{\"x\":4.375,\"y\":7.5703125},{\"x\":4.6875,\"y\":8.986328125},{\"x\":5,\"y\":10.5},{\"x\":5.3125,\"y\":12.111328125},{\"x\":5.625,\"y\":13.8203125},{\"x\":5.9375,\"y\":15.626953125},{\"x\":6.25,\"y\":17.53125},{\"x\":6.5625,\"y\":19.533203125},{\"x\":6.875,\"y\":21.6328125},{\"x\":7.1875,\"y\":23.830078125},{\"x\":7.5,\"y\":26.125},{\"x\":7.8125,\"y\":28.517578125},{\"x\":8.125,\"y\":31.0078125},{\"x\":8.4375,\"y\":33.595703125},{\"x\":8.75,\"y\":36.28125},{\"x\":9.0625,\"y\":39.064453125},{\"x\":9.375,\"y\":41.9453125},{\"x\":9.6875,\"y\":44.923828125},{\"x\":10,\"y\":48}]],\"warnings\":[\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\"]},\"kind\":\"curve\"}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.04636070800006564
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-ui-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"y=x+2\", \"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"08A3165D-3744-4479-A39C-0AA143EFADFE\", \"kind\": \"plot2D\", \"source\": \"y=(x²−4)/2\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生抛物线\"}, {\"column\": 0, \"enabled\": true, \"id\": \"91071E40-A561-4626-ADBB-52BC8C360DD1\", \"kind\": \"plot2D\", \"source\": \"y=x+2\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"学生直线\"}], \"id\": \"0A09CD27-0CA1-4BEA-9AA4-3C217419143A\", \"mode\": \"learning\", \"revision\": \"7EF152E6-4559-4535-B4AE-DA58AFA53FDB\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"bounds\": {\"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10}, \"samples\": 64}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50890,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10},\\\"curve\\\":{\\\"evaluationCount\\\":257,\\\"segments\\\":[[{\\\"x\\\":-10,\\\"y\\\":-8},{\\\"x\\\":-9.6875,\\\"y\\\":-7.6875},{\\\"x\\\":-9.375,\\\"y\\\":-7.375},{\\\"x\\\":-9.0625,\\\"y\\\":-7.0625},{\\\"x\\\":-8.75,\\\"y\\\":-6.75},{\\\"x\\\":-8.4375,\\\"y\\\":-6.4375},{\\\"x\\\":-8.125,\\\"y\\\":-6.125},{\\\"x\\\":-7.8125,\\\"y\\\":-5.8125},{\\\"x\\\":-7.5,\\\"y\\\":-5.5},{\\\"x\\\":-7.1875,\\\"y\\\":-5.1875},{\\\"x\\\":-6.875,\\\"y\\\":-4.875},{\\\"x\\\":-6.5625,\\\"y\\\":-4.5625},{\\\"x\\\":-6.25,\\\"y\\\":-4.25},{\\\"x\\\":-5.9375,\\\"y\\\":-3.9375},{\\\"x\\\":-5.625,\\\"y\\\":-3.625},{\\\"x\\\":-5.3125,\\\"y\\\":-3.3125},{\\\"x\\\":-5,\\\"y\\\":-3},{\\\"x\\\":-4.6875,\\\"y\\\":-2.6875},{\\\"x\\\":-4.375,\\\"y\\\":-2.375},{\\\"x\\\":-4.0625,\\\"y\\\":-2.0625},{\\\"x\\\":-3.75,\\\"y\\\":-1.75},{\\\"x\\\":-3.4375,\\\"y\\\":-1.4375},{\\\"x\\\":-3.125,\\\"y\\\":-1.125},{\\\"x\\\":-2.8125,\\\"y\\\":-0.8125},{\\\"x\\\":-2.5,\\\"y\\\":-0.5},{\\\"x\\\":-2.1875,\\\"y\\\":-0.1875},{\\\"x\\\":-1.875,\\\"y\\\":0.125},{\\\"x\\\":-1.5625,\\\"y\\\":0.4375},{\\\"x\\\":-1.25,\\\"y\\\":0.75},{\\\"x\\\":-0.9375,\\\"y\\\":1.0625},{\\\"x\\\":-0.625,\\\"y\\\":1.375},{\\\"x\\\":-0.3125,\\\"y\\\":1.6875},{\\\"x\\\":0,\\\"y\\\":2},{\\\"x\\\":0.3125,\\\"y\\\":2.3125},{\\\"x\\\":0.625,\\\"y\\\":2.625},{\\\"x\\\":0.9375,\\\"y\\\":2.9375},{\\\"x\\\":1.25,\\\"y\\\":3.25},{\\\"x\\\":1.5625,\\\"y\\\":3.5625},{\\\"x\\\":1.875,\\\"y\\\":3.875},{\\\"x\\\":2.1875,\\\"y\\\":4.1875},{\\\"x\\\":2.5,\\\"y\\\":4.5},{\\\"x\\\":2.8125,\\\"y\\\":4.8125},{\\\"x\\\":3.125,\\\"y\\\":5.125},{\\\"x\\\":3.4375,\\\"y\\\":5.4375},{\\\"x\\\":3.75,\\\"y\\\":5.75},{\\\"x\\\":4.0625,\\\"y\\\":6.0625},{\\\"x\\\":4.375,\\\"y\\\":6.375},{\\\"x\\\":4.6875,\\\"y\\\":6.6875},{\\\"x\\\":5,\\\"y\\\":7},{\\\"x\\\":5.3125,\\\"y\\\":7.3125},{\\\"x\\\":5.625,\\\"y\\\":7.625},{\\\"x\\\":5.9375,\\\"y\\\":7.9375},{\\\"x\\\":6.25,\\\"y\\\":8.25},{\\\"x\\\":6.5625,\\\"y\\\":8.5625},{\\\"x\\\":6.875,\\\"y\\\":8.875},{\\\"x\\\":7.1875,\\\"y\\\":9.1875},{\\\"x\\\":7.5,\\\"y\\\":9.5},{\\\"x\\\":7.8125,\\\"y\\\":9.8125},{\\\"x\\\":8.125,\\\"y\\\":10.125},{\\\"x\\\":8.4375,\\\"y\\\":10.4375},{\\\"x\\\":8.75,\\\"y\\\":10.75},{\\\"x\\\":9.0625,\\\"y\\\":11.0625},{\\\"x\\\":9.375,\\\"y\\\":11.375},{\\\"x\\\":9.6875,\\\"y\\\":11.6875},{\\\"x\\\":10,\\\"y\\\":12}]],\\\"warnings\\\":[\\\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\\\"]},\\\"kind\\\":\\\"curve\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"curve\":{\"evaluationCount\":257,\"segments\":[[{\"x\":-10,\"y\":-8},{\"x\":-9.6875,\"y\":-7.6875},{\"x\":-9.375,\"y\":-7.375},{\"x\":-9.0625,\"y\":-7.0625},{\"x\":-8.75,\"y\":-6.75},{\"x\":-8.4375,\"y\":-6.4375},{\"x\":-8.125,\"y\":-6.125},{\"x\":-7.8125,\"y\":-5.8125},{\"x\":-7.5,\"y\":-5.5},{\"x\":-7.1875,\"y\":-5.1875},{\"x\":-6.875,\"y\":-4.875},{\"x\":-6.5625,\"y\":-4.5625},{\"x\":-6.25,\"y\":-4.25},{\"x\":-5.9375,\"y\":-3.9375},{\"x\":-5.625,\"y\":-3.625},{\"x\":-5.3125,\"y\":-3.3125},{\"x\":-5,\"y\":-3},{\"x\":-4.6875,\"y\":-2.6875},{\"x\":-4.375,\"y\":-2.375},{\"x\":-4.0625,\"y\":-2.0625},{\"x\":-3.75,\"y\":-1.75},{\"x\":-3.4375,\"y\":-1.4375},{\"x\":-3.125,\"y\":-1.125},{\"x\":-2.8125,\"y\":-0.8125},{\"x\":-2.5,\"y\":-0.5},{\"x\":-2.1875,\"y\":-0.1875},{\"x\":-1.875,\"y\":0.125},{\"x\":-1.5625,\"y\":0.4375},{\"x\":-1.25,\"y\":0.75},{\"x\":-0.9375,\"y\":1.0625},{\"x\":-0.625,\"y\":1.375},{\"x\":-0.3125,\"y\":1.6875},{\"x\":0,\"y\":2},{\"x\":0.3125,\"y\":2.3125},{\"x\":0.625,\"y\":2.625},{\"x\":0.9375,\"y\":2.9375},{\"x\":1.25,\"y\":3.25},{\"x\":1.5625,\"y\":3.5625},{\"x\":1.875,\"y\":3.875},{\"x\":2.1875,\"y\":4.1875},{\"x\":2.5,\"y\":4.5},{\"x\":2.8125,\"y\":4.8125},{\"x\":3.125,\"y\":5.125},{\"x\":3.4375,\"y\":5.4375},{\"x\":3.75,\"y\":5.75},{\"x\":4.0625,\"y\":6.0625},{\"x\":4.375,\"y\":6.375},{\"x\":4.6875,\"y\":6.6875},{\"x\":5,\"y\":7},{\"x\":5.3125,\"y\":7.3125},{\"x\":5.625,\"y\":7.625},{\"x\":5.9375,\"y\":7.9375},{\"x\":6.25,\"y\":8.25},{\"x\":6.5625,\"y\":8.5625},{\"x\":6.875,\"y\":8.875},{\"x\":7.1875,\"y\":9.1875},{\"x\":7.5,\"y\":9.5},{\"x\":7.8125,\"y\":9.8125},{\"x\":8.125,\"y\":10.125},{\"x\":8.4375,\"y\":10.4375},{\"x\":8.75,\"y\":10.75},{\"x\":9.0625,\"y\":11.0625},{\"x\":9.375,\"y\":11.375},{\"x\":9.6875,\"y\":11.6875},{\"x\":10,\"y\":12}]],\"warnings\":[\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\"]},\"kind\":\"curve\"}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.032299749999992855
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-ui-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/IndependentWorkspace.axiom\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50891,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"7A038448-47B7-4258-AD35-DF1E515B565D\\\",\\\"kind\\\":\\\"expression\\\",\\\"source\\\":\\\"2+3\\\",\\\"style\\\":{\\\"color\\\":\\\"#0A84FF\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"\\\"},{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"D4DF90B8-B584-4DC1-AFB5-7B9D3FEE8842\\\",\\\"kind\\\":\\\"expression\\\",\\\"source\\\":\\\"\\\",\\\"style\\\":{\\\"color\\\":\\\"#FF9500\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"\\\"}],\\\"id\\\":\\\"A49A8766-41FF-47EA-AEC8-4BC43772168C\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"79B5A52E-EC9C-489A-9B35-19AFCF6F2A43\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Untitled\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"7A038448-47B7-4258-AD35-DF1E515B565D\",\"kind\":\"expression\",\"source\":\"2+3\",\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"\"},{\"column\":0,\"enabled\":true,\"id\":\"D4DF90B8-B584-4DC1-AFB5-7B9D3FEE8842\",\"kind\":\"expression\",\"source\":\"\",\"style\":{\"color\":\"#FF9500\",\"lineWidth\":2,\"opacity\":1},\"title\":\"\"}],\"id\":\"A49A8766-41FF-47EA-AEC8-4BC43772168C\",\"mode\":\"learning\",\"revision\":\"79B5A52E-EC9C-489A-9B35-19AFCF6F2A43\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.035430165999969176
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50893,
+      "stdout": "{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"72302BAB-83F7-48F1-A62B-D9B03C1DDCC8\",\"kind\":\"plot2D\",\"source\":\"(3.199999541089052, 4.000000310611482)\",\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"交互点\"}],\"id\":\"3BF6F226-DB95-4058-A026-B1719BA88E0C\",\"mode\":\"learning\",\"revision\":\"37B132AE-3D8C-4466-9C01-4E6C7B151004\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.03513408300000265
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot.interaction\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom\", \"blockID\": \"72302BAB-83F7-48F1-A62B-D9B03C1DDCC8\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50895,
+      "stdout": "{\"blockID\":\"72302BAB-83F7-48F1-A62B-D9B03C1DDCC8\",\"members\":[{\"canClick\":false,\"dragAxes\":[\"x\",\"y\"],\"index\":1,\"literalAxes\":[\"x\",\"y\"],\"path\":[],\"point\":{\"x\":3.199999541089052,\"y\":4.000000310611482}}]}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.0274800839999898
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-ui-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50896,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"72302BAB-83F7-48F1-A62B-D9B03C1DDCC8\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"(3.199999541089052, 4.000000310611482)\\\",\\\"style\\\":{\\\"color\\\":\\\"#0A84FF\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"交互点\\\"}],\\\"id\\\":\\\"3BF6F226-DB95-4058-A026-B1719BA88E0C\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"37B132AE-3D8C-4466-9C01-4E6C7B151004\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Untitled\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"72302BAB-83F7-48F1-A62B-D9B03C1DDCC8\",\"kind\":\"plot2D\",\"source\":\"(3.199999541089052, 4.000000310611482)\",\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"交互点\"}],\"id\":\"3BF6F226-DB95-4058-A026-B1719BA88E0C\",\"mode\":\"learning\",\"revision\":\"37B132AE-3D8C-4466-9C01-4E6C7B151004\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.03292941599988808
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-ui-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot.interaction\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom\", \"blockID\": \"72302BAB-83F7-48F1-A62B-D9B03C1DDCC8\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 50897,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blockID\\\":\\\"72302BAB-83F7-48F1-A62B-D9B03C1DDCC8\\\",\\\"members\\\":[{\\\"canClick\\\":false,\\\"dragAxes\\\":[\\\"x\\\",\\\"y\\\"],\\\"index\\\":1,\\\"literalAxes\\\":[\\\"x\\\",\\\"y\\\"],\\\"path\\\":[],\\\"point\\\":{\\\"x\\\":3.199999541089052,\\\"y\\\":4.000000310611482}}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blockID\":\"72302BAB-83F7-48F1-A62B-D9B03C1DDCC8\",\"members\":[{\"canClick\":false,\"dragAxes\":[\"x\",\"y\"],\"index\":1,\"literalAxes\":[\"x\",\"y\"],\"path\":[],\"point\":{\"x\":3.199999541089052,\"y\":4.000000310611482}}]}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.036715915999820936
+    }
+  ],
+  "protocols": {
+    "CLI": {
+      "status": "passed",
+      "document": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "08A3165D-3744-4479-A39C-0AA143EFADFE",
+            "kind": "plot2D",
+            "source": "y=(x²−4)/2",
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "学生抛物线"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "91071E40-A561-4626-ADBB-52BC8C360DD1",
+            "kind": "plot2D",
+            "source": "y=x+2",
+            "style": {
+              "color": "#FF9500",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "学生直线"
+          }
+        ],
+        "id": "0A09CD27-0CA1-4BEA-9AA4-3C217419143A",
+        "mode": "learning",
+        "revision": "7EF152E6-4559-4535-B4AE-DA58AFA53FDB",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      },
+      "analysis": {
+        "classification": "function",
+        "comparisons": [
+          {
+            "expression": "y=x+2",
+            "points": [
+              {
+                "exactX": "-2",
+                "exactY": "0",
+                "isProven": true,
+                "kind": "intersection",
+                "locationIsApproximate": false,
+                "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+                "x": -2,
+                "y": 0
+              },
+              {
+                "exactX": "4",
+                "exactY": "6",
+                "isProven": true,
+                "kind": "intersection",
+                "locationIsApproximate": false,
+                "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+                "x": 4,
+                "y": 6
+              }
+            ],
+            "solution": {
+              "exactExcludedPoints": [],
+              "exactRoots": [
+                "-2",
+                "4"
+              ],
+              "excludedPoints": [],
+              "exclusionsAreComplete": true,
+              "isComplete": true,
+              "method": "rational polynomial isolation with original-domain validation",
+              "notes": [
+                "Real solutions within [-10.0, 10.0].",
+                "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+                "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+              ],
+              "roots": [
+                -2,
+                4
+              ],
+              "status": "finite"
+            }
+          }
+        ],
+        "derivative": "(((2 * x) * 2) / 4)",
+        "domain": {
+          "boundaryCandidates": [
+            {
+              "expression": "2",
+              "reason": "division"
+            }
+          ],
+          "boundaryExpressions": [
+            "2"
+          ],
+          "conditions": [
+            {
+              "condition": "(2 != 0)",
+              "reason": "division"
+            }
+          ],
+          "convention": "real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain",
+          "diagnostics": [
+            "Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood."
+          ],
+          "freeSymbols": [
+            "x"
+          ]
+        },
+        "domainConditions": [
+          "(2) != 0"
+        ],
+        "domainConditionsComplete": true,
+        "excludedCandidates": [],
+        "expression": "(x²−4)/2",
+        "freeSymbols": [
+          "x"
+        ],
+        "keyPoints": [
+          {
+            "exactX": "-2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "zero",
+            "locationIsApproximate": false,
+            "method": "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.",
+            "x": -2,
+            "y": 0
+          },
+          {
+            "contactOrder": 2,
+            "exactX": "0",
+            "exactY": "-2",
+            "isProven": true,
+            "kind": "localMinimum",
+            "locationIsApproximate": false,
+            "method": "The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.",
+            "x": 0,
+            "y": -2
+          },
+          {
+            "exactX": "0",
+            "exactY": "-2",
+            "isProven": true,
+            "kind": "verticalIntercept",
+            "locationIsApproximate": false,
+            "method": "Evaluate the original expression at zero; no point is produced outside its domain.",
+            "x": 0,
+            "y": -2
+          },
+          {
+            "exactX": "2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "zero",
+            "locationIsApproximate": false,
+            "method": "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.",
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "notes": [
+          "Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.",
+          "Numerical searches use the displayed interval and do not prove global completeness.",
+          "isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections."
+        ],
+        "rational": {
+          "denominatorDegree": 0,
+          "diagnostics": [
+            "Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.",
+            "Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness."
+          ],
+          "domainConditions": [
+            "(2) != 0"
+          ],
+          "domainIsEmpty": false,
+          "holes": [],
+          "numeratorDegree": 2,
+          "realExclusionCount": 0,
+          "realPoleCount": 0,
+          "reducedExpression": "((((x) ^ 2) + -4) / 2)",
+          "source": "(x²−4)/2",
+          "variable": "x",
+          "verticalAsymptotes": []
+        },
+        "searchInterval": [
+          -10,
+          10
+        ],
+        "stationaryCandidates": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "0"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            0
+          ],
+          "status": "finite"
+        },
+        "unboundSymbols": [],
+        "variable": "x",
+        "zeros": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "-2",
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            -2,
+            2
+          ],
+          "status": "finite"
+        }
+      },
+      "intersectionCheck": {
+        "points": [
+          {
+            "exactX": "-2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "intersection",
+            "locationIsApproximate": false,
+            "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+            "x": -2,
+            "y": 0
+          },
+          {
+            "exactX": "4",
+            "exactY": "6",
+            "isProven": true,
+            "kind": "intersection",
+            "locationIsApproximate": false,
+            "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "solution": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "-2",
+            "4"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            -2,
+            4
+          ],
+          "status": "finite"
+        },
+        "independentEquation": "x²−2x−8=(x+2)(x−4)=0",
+        "independentSubstitutionPassed": true
+      },
+      "automatic": {
+        "classification": "function",
+        "comparisons": [
+          {
+            "expression": "y=x+2",
+            "points": [
+              {
+                "exactX": "-2",
+                "exactY": "0",
+                "isProven": true,
+                "kind": "intersection",
+                "locationIsApproximate": false,
+                "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+                "x": -2,
+                "y": 0
+              },
+              {
+                "exactX": "4",
+                "exactY": "6",
+                "isProven": true,
+                "kind": "intersection",
+                "locationIsApproximate": false,
+                "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+                "x": 4,
+                "y": 6
+              }
+            ],
+            "solution": {
+              "exactExcludedPoints": [],
+              "exactRoots": [
+                "-2",
+                "4"
+              ],
+              "excludedPoints": [],
+              "exclusionsAreComplete": true,
+              "isComplete": true,
+              "method": "rational polynomial isolation with original-domain validation",
+              "notes": [
+                "Real solutions within [-10.0, 10.0].",
+                "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+                "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+              ],
+              "roots": [
+                -2,
+                4
+              ],
+              "status": "finite"
+            }
+          }
+        ],
+        "derivative": "(((2 * x) * 2) / 4)",
+        "domain": {
+          "boundaryCandidates": [
+            {
+              "expression": "2",
+              "reason": "division"
+            }
+          ],
+          "boundaryExpressions": [
+            "2"
+          ],
+          "conditions": [
+            {
+              "condition": "(2 != 0)",
+              "reason": "division"
+            }
+          ],
+          "convention": "real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain",
+          "diagnostics": [
+            "Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood."
+          ],
+          "freeSymbols": [
+            "x"
+          ]
+        },
+        "domainConditions": [
+          "(2) != 0"
+        ],
+        "domainConditionsComplete": true,
+        "excludedCandidates": [],
+        "expression": "(x²−4)/2",
+        "freeSymbols": [
+          "x"
+        ],
+        "keyPoints": [
+          {
+            "exactX": "-2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "zero",
+            "locationIsApproximate": false,
+            "method": "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.",
+            "x": -2,
+            "y": 0
+          },
+          {
+            "contactOrder": 2,
+            "exactX": "0",
+            "exactY": "-2",
+            "isProven": true,
+            "kind": "localMinimum",
+            "locationIsApproximate": false,
+            "method": "The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.",
+            "x": 0,
+            "y": -2
+          },
+          {
+            "exactX": "0",
+            "exactY": "-2",
+            "isProven": true,
+            "kind": "verticalIntercept",
+            "locationIsApproximate": false,
+            "method": "Evaluate the original expression at zero; no point is produced outside its domain.",
+            "x": 0,
+            "y": -2
+          },
+          {
+            "exactX": "2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "zero",
+            "locationIsApproximate": false,
+            "method": "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.",
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "notes": [
+          "Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.",
+          "Numerical searches use the displayed interval and do not prove global completeness.",
+          "isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections."
+        ],
+        "rational": {
+          "denominatorDegree": 0,
+          "diagnostics": [
+            "Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.",
+            "Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness."
+          ],
+          "domainConditions": [
+            "(2) != 0"
+          ],
+          "domainIsEmpty": false,
+          "holes": [],
+          "numeratorDegree": 2,
+          "realExclusionCount": 0,
+          "realPoleCount": 0,
+          "reducedExpression": "((((x) ^ 2) + -4) / 2)",
+          "source": "(x²−4)/2",
+          "variable": "x",
+          "verticalAsymptotes": []
+        },
+        "searchInterval": [
+          -10,
+          10
+        ],
+        "selection": {
+          "blockID": "08A3165D-3744-4479-A39C-0AA143EFADFE",
+          "comparisonIDs": [
+            "91071E40-A561-4626-ADBB-52BC8C360DD1"
+          ],
+          "omittedComparisonCount": 0,
+          "revision": "7EF152E6-4559-4535-B4AE-DA58AFA53FDB"
+        },
+        "stationaryCandidates": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "0"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            0
+          ],
+          "status": "finite"
+        },
+        "unboundSymbols": [],
+        "variable": "x",
+        "zeros": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "-2",
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            -2,
+            2
+          ],
+          "status": "finite"
+        }
+      },
+      "graphs": [
+        {
+          "blockID": "08A3165D-3744-4479-A39C-0AA143EFADFE",
+          "source": "y=(x²−4)/2",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "curve": {
+              "evaluationCount": 257,
+              "segments": [
+                [
+                  {
+                    "x": -10,
+                    "y": 48
+                  },
+                  {
+                    "x": -9.6875,
+                    "y": 44.923828125
+                  },
+                  {
+                    "x": -9.375,
+                    "y": 41.9453125
+                  },
+                  {
+                    "x": -9.0625,
+                    "y": 39.064453125
+                  },
+                  {
+                    "x": -8.75,
+                    "y": 36.28125
+                  },
+                  {
+                    "x": -8.4375,
+                    "y": 33.595703125
+                  },
+                  {
+                    "x": -8.125,
+                    "y": 31.0078125
+                  },
+                  {
+                    "x": -7.8125,
+                    "y": 28.517578125
+                  },
+                  {
+                    "x": -7.5,
+                    "y": 26.125
+                  },
+                  {
+                    "x": -7.1875,
+                    "y": 23.830078125
+                  },
+                  {
+                    "x": -6.875,
+                    "y": 21.6328125
+                  },
+                  {
+                    "x": -6.5625,
+                    "y": 19.533203125
+                  },
+                  {
+                    "x": -6.25,
+                    "y": 17.53125
+                  },
+                  {
+                    "x": -5.9375,
+                    "y": 15.626953125
+                  },
+                  {
+                    "x": -5.625,
+                    "y": 13.8203125
+                  },
+                  {
+                    "x": -5.3125,
+                    "y": 12.111328125
+                  },
+                  {
+                    "x": -5,
+                    "y": 10.5
+                  },
+                  {
+                    "x": -4.6875,
+                    "y": 8.986328125
+                  },
+                  {
+                    "x": -4.375,
+                    "y": 7.5703125
+                  },
+                  {
+                    "x": -4.0625,
+                    "y": 6.251953125
+                  },
+                  {
+                    "x": -3.75,
+                    "y": 5.03125
+                  },
+                  {
+                    "x": -3.4375,
+                    "y": 3.908203125
+                  },
+                  {
+                    "x": -3.125,
+                    "y": 2.8828125
+                  },
+                  {
+                    "x": -2.8125,
+                    "y": 1.955078125
+                  },
+                  {
+                    "x": -2.5,
+                    "y": 1.125
+                  },
+                  {
+                    "x": -2.1875,
+                    "y": 0.392578125
+                  },
+                  {
+                    "x": -1.875,
+                    "y": -0.2421875
+                  },
+                  {
+                    "x": -1.5625,
+                    "y": -0.779296875
+                  },
+                  {
+                    "x": -1.25,
+                    "y": -1.21875
+                  },
+                  {
+                    "x": -0.9375,
+                    "y": -1.560546875
+                  },
+                  {
+                    "x": -0.625,
+                    "y": -1.8046875
+                  },
+                  {
+                    "x": -0.3125,
+                    "y": -1.951171875
+                  },
+                  {
+                    "x": 0,
+                    "y": -2
+                  },
+                  {
+                    "x": 0.3125,
+                    "y": -1.951171875
+                  },
+                  {
+                    "x": 0.625,
+                    "y": -1.8046875
+                  },
+                  {
+                    "x": 0.9375,
+                    "y": -1.560546875
+                  },
+                  {
+                    "x": 1.25,
+                    "y": -1.21875
+                  },
+                  {
+                    "x": 1.5625,
+                    "y": -0.779296875
+                  },
+                  {
+                    "x": 1.875,
+                    "y": -0.2421875
+                  },
+                  {
+                    "x": 2.1875,
+                    "y": 0.392578125
+                  },
+                  {
+                    "x": 2.5,
+                    "y": 1.125
+                  },
+                  {
+                    "x": 2.8125,
+                    "y": 1.955078125
+                  },
+                  {
+                    "x": 3.125,
+                    "y": 2.8828125
+                  },
+                  {
+                    "x": 3.4375,
+                    "y": 3.908203125
+                  },
+                  {
+                    "x": 3.75,
+                    "y": 5.03125
+                  },
+                  {
+                    "x": 4.0625,
+                    "y": 6.251953125
+                  },
+                  {
+                    "x": 4.375,
+                    "y": 7.5703125
+                  },
+                  {
+                    "x": 4.6875,
+                    "y": 8.986328125
+                  },
+                  {
+                    "x": 5,
+                    "y": 10.5
+                  },
+                  {
+                    "x": 5.3125,
+                    "y": 12.111328125
+                  },
+                  {
+                    "x": 5.625,
+                    "y": 13.8203125
+                  },
+                  {
+                    "x": 5.9375,
+                    "y": 15.626953125
+                  },
+                  {
+                    "x": 6.25,
+                    "y": 17.53125
+                  },
+                  {
+                    "x": 6.5625,
+                    "y": 19.533203125
+                  },
+                  {
+                    "x": 6.875,
+                    "y": 21.6328125
+                  },
+                  {
+                    "x": 7.1875,
+                    "y": 23.830078125
+                  },
+                  {
+                    "x": 7.5,
+                    "y": 26.125
+                  },
+                  {
+                    "x": 7.8125,
+                    "y": 28.517578125
+                  },
+                  {
+                    "x": 8.125,
+                    "y": 31.0078125
+                  },
+                  {
+                    "x": 8.4375,
+                    "y": 33.595703125
+                  },
+                  {
+                    "x": 8.75,
+                    "y": 36.28125
+                  },
+                  {
+                    "x": 9.0625,
+                    "y": 39.064453125
+                  },
+                  {
+                    "x": 9.375,
+                    "y": 41.9453125
+                  },
+                  {
+                    "x": 9.6875,
+                    "y": 44.923828125
+                  },
+                  {
+                    "x": 10,
+                    "y": 48
+                  }
+                ]
+              ],
+              "warnings": [
+                "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+              ]
+            },
+            "kind": "curve"
+          },
+          "check": {
+            "pointCount": 65,
+            "segmentCount": 1,
+            "allReturnedSamplesMatchIndependentEquationExactly": true,
+            "preservedSamplingDisclaimer": "Finite adaptive samples cannot prove continuity or resolve all narrow features.",
+            "geometrySHA256": "b1d1e4a5ab8fda2111145e17dd633729dbe89b552a1166dd2d8f1bfa712b3337"
+          }
+        },
+        {
+          "blockID": "91071E40-A561-4626-ADBB-52BC8C360DD1",
+          "source": "y=x+2",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "curve": {
+              "evaluationCount": 257,
+              "segments": [
+                [
+                  {
+                    "x": -10,
+                    "y": -8
+                  },
+                  {
+                    "x": -9.6875,
+                    "y": -7.6875
+                  },
+                  {
+                    "x": -9.375,
+                    "y": -7.375
+                  },
+                  {
+                    "x": -9.0625,
+                    "y": -7.0625
+                  },
+                  {
+                    "x": -8.75,
+                    "y": -6.75
+                  },
+                  {
+                    "x": -8.4375,
+                    "y": -6.4375
+                  },
+                  {
+                    "x": -8.125,
+                    "y": -6.125
+                  },
+                  {
+                    "x": -7.8125,
+                    "y": -5.8125
+                  },
+                  {
+                    "x": -7.5,
+                    "y": -5.5
+                  },
+                  {
+                    "x": -7.1875,
+                    "y": -5.1875
+                  },
+                  {
+                    "x": -6.875,
+                    "y": -4.875
+                  },
+                  {
+                    "x": -6.5625,
+                    "y": -4.5625
+                  },
+                  {
+                    "x": -6.25,
+                    "y": -4.25
+                  },
+                  {
+                    "x": -5.9375,
+                    "y": -3.9375
+                  },
+                  {
+                    "x": -5.625,
+                    "y": -3.625
+                  },
+                  {
+                    "x": -5.3125,
+                    "y": -3.3125
+                  },
+                  {
+                    "x": -5,
+                    "y": -3
+                  },
+                  {
+                    "x": -4.6875,
+                    "y": -2.6875
+                  },
+                  {
+                    "x": -4.375,
+                    "y": -2.375
+                  },
+                  {
+                    "x": -4.0625,
+                    "y": -2.0625
+                  },
+                  {
+                    "x": -3.75,
+                    "y": -1.75
+                  },
+                  {
+                    "x": -3.4375,
+                    "y": -1.4375
+                  },
+                  {
+                    "x": -3.125,
+                    "y": -1.125
+                  },
+                  {
+                    "x": -2.8125,
+                    "y": -0.8125
+                  },
+                  {
+                    "x": -2.5,
+                    "y": -0.5
+                  },
+                  {
+                    "x": -2.1875,
+                    "y": -0.1875
+                  },
+                  {
+                    "x": -1.875,
+                    "y": 0.125
+                  },
+                  {
+                    "x": -1.5625,
+                    "y": 0.4375
+                  },
+                  {
+                    "x": -1.25,
+                    "y": 0.75
+                  },
+                  {
+                    "x": -0.9375,
+                    "y": 1.0625
+                  },
+                  {
+                    "x": -0.625,
+                    "y": 1.375
+                  },
+                  {
+                    "x": -0.3125,
+                    "y": 1.6875
+                  },
+                  {
+                    "x": 0,
+                    "y": 2
+                  },
+                  {
+                    "x": 0.3125,
+                    "y": 2.3125
+                  },
+                  {
+                    "x": 0.625,
+                    "y": 2.625
+                  },
+                  {
+                    "x": 0.9375,
+                    "y": 2.9375
+                  },
+                  {
+                    "x": 1.25,
+                    "y": 3.25
+                  },
+                  {
+                    "x": 1.5625,
+                    "y": 3.5625
+                  },
+                  {
+                    "x": 1.875,
+                    "y": 3.875
+                  },
+                  {
+                    "x": 2.1875,
+                    "y": 4.1875
+                  },
+                  {
+                    "x": 2.5,
+                    "y": 4.5
+                  },
+                  {
+                    "x": 2.8125,
+                    "y": 4.8125
+                  },
+                  {
+                    "x": 3.125,
+                    "y": 5.125
+                  },
+                  {
+                    "x": 3.4375,
+                    "y": 5.4375
+                  },
+                  {
+                    "x": 3.75,
+                    "y": 5.75
+                  },
+                  {
+                    "x": 4.0625,
+                    "y": 6.0625
+                  },
+                  {
+                    "x": 4.375,
+                    "y": 6.375
+                  },
+                  {
+                    "x": 4.6875,
+                    "y": 6.6875
+                  },
+                  {
+                    "x": 5,
+                    "y": 7
+                  },
+                  {
+                    "x": 5.3125,
+                    "y": 7.3125
+                  },
+                  {
+                    "x": 5.625,
+                    "y": 7.625
+                  },
+                  {
+                    "x": 5.9375,
+                    "y": 7.9375
+                  },
+                  {
+                    "x": 6.25,
+                    "y": 8.25
+                  },
+                  {
+                    "x": 6.5625,
+                    "y": 8.5625
+                  },
+                  {
+                    "x": 6.875,
+                    "y": 8.875
+                  },
+                  {
+                    "x": 7.1875,
+                    "y": 9.1875
+                  },
+                  {
+                    "x": 7.5,
+                    "y": 9.5
+                  },
+                  {
+                    "x": 7.8125,
+                    "y": 9.8125
+                  },
+                  {
+                    "x": 8.125,
+                    "y": 10.125
+                  },
+                  {
+                    "x": 8.4375,
+                    "y": 10.4375
+                  },
+                  {
+                    "x": 8.75,
+                    "y": 10.75
+                  },
+                  {
+                    "x": 9.0625,
+                    "y": 11.0625
+                  },
+                  {
+                    "x": 9.375,
+                    "y": 11.375
+                  },
+                  {
+                    "x": 9.6875,
+                    "y": 11.6875
+                  },
+                  {
+                    "x": 10,
+                    "y": 12
+                  }
+                ]
+              ],
+              "warnings": [
+                "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+              ]
+            },
+            "kind": "curve"
+          },
+          "check": {
+            "pointCount": 65,
+            "segmentCount": 1,
+            "allReturnedSamplesMatchIndependentEquationExactly": true,
+            "preservedSamplingDisclaimer": "Finite adaptive samples cannot prove continuity or resolve all narrow features.",
+            "geometrySHA256": "5898b8e9c7561e51b81653e0a91d7a054eeb8ccc14425fc35752f61dfc09f4f5"
+          }
+        }
+      ],
+      "independentDocument": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "7A038448-47B7-4258-AD35-DF1E515B565D",
+            "kind": "expression",
+            "source": "2+3",
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": ""
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "D4DF90B8-B584-4DC1-AFB5-7B9D3FEE8842",
+            "kind": "expression",
+            "source": "",
+            "style": {
+              "color": "#FF9500",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": ""
+          }
+        ],
+        "id": "A49A8766-41FF-47EA-AEC8-4BC43772168C",
+        "mode": "learning",
+        "revision": "79B5A52E-EC9C-489A-9B35-19AFCF6F2A43",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      },
+      "independentDocumentSHA256": "e0fe5de3105b91ef657a3c051c7a09590cecf0ca690dab4c17276b9d37690dc9"
+    },
+    "MCP": {
+      "status": "passed",
+      "document": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "08A3165D-3744-4479-A39C-0AA143EFADFE",
+            "kind": "plot2D",
+            "source": "y=(x²−4)/2",
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "学生抛物线"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "91071E40-A561-4626-ADBB-52BC8C360DD1",
+            "kind": "plot2D",
+            "source": "y=x+2",
+            "style": {
+              "color": "#FF9500",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "学生直线"
+          }
+        ],
+        "id": "0A09CD27-0CA1-4BEA-9AA4-3C217419143A",
+        "mode": "learning",
+        "revision": "7EF152E6-4559-4535-B4AE-DA58AFA53FDB",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      },
+      "analysis": {
+        "classification": "function",
+        "comparisons": [
+          {
+            "expression": "y=x+2",
+            "points": [
+              {
+                "exactX": "-2",
+                "exactY": "0",
+                "isProven": true,
+                "kind": "intersection",
+                "locationIsApproximate": false,
+                "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+                "x": -2,
+                "y": 0
+              },
+              {
+                "exactX": "4",
+                "exactY": "6",
+                "isProven": true,
+                "kind": "intersection",
+                "locationIsApproximate": false,
+                "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+                "x": 4,
+                "y": 6
+              }
+            ],
+            "solution": {
+              "exactExcludedPoints": [],
+              "exactRoots": [
+                "-2",
+                "4"
+              ],
+              "excludedPoints": [],
+              "exclusionsAreComplete": true,
+              "isComplete": true,
+              "method": "rational polynomial isolation with original-domain validation",
+              "notes": [
+                "Real solutions within [-10.0, 10.0].",
+                "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+                "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+              ],
+              "roots": [
+                -2,
+                4
+              ],
+              "status": "finite"
+            }
+          }
+        ],
+        "derivative": "(((2 * x) * 2) / 4)",
+        "domain": {
+          "boundaryCandidates": [
+            {
+              "expression": "2",
+              "reason": "division"
+            }
+          ],
+          "boundaryExpressions": [
+            "2"
+          ],
+          "conditions": [
+            {
+              "condition": "(2 != 0)",
+              "reason": "division"
+            }
+          ],
+          "convention": "real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain",
+          "diagnostics": [
+            "Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood."
+          ],
+          "freeSymbols": [
+            "x"
+          ]
+        },
+        "domainConditions": [
+          "(2) != 0"
+        ],
+        "domainConditionsComplete": true,
+        "excludedCandidates": [],
+        "expression": "(x²−4)/2",
+        "freeSymbols": [
+          "x"
+        ],
+        "keyPoints": [
+          {
+            "exactX": "-2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "zero",
+            "locationIsApproximate": false,
+            "method": "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.",
+            "x": -2,
+            "y": 0
+          },
+          {
+            "contactOrder": 2,
+            "exactX": "0",
+            "exactY": "-2",
+            "isProven": true,
+            "kind": "localMinimum",
+            "locationIsApproximate": false,
+            "method": "The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.",
+            "x": 0,
+            "y": -2
+          },
+          {
+            "exactX": "0",
+            "exactY": "-2",
+            "isProven": true,
+            "kind": "verticalIntercept",
+            "locationIsApproximate": false,
+            "method": "Evaluate the original expression at zero; no point is produced outside its domain.",
+            "x": 0,
+            "y": -2
+          },
+          {
+            "exactX": "2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "zero",
+            "locationIsApproximate": false,
+            "method": "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.",
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "notes": [
+          "Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.",
+          "Numerical searches use the displayed interval and do not prove global completeness.",
+          "isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections."
+        ],
+        "rational": {
+          "denominatorDegree": 0,
+          "diagnostics": [
+            "Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.",
+            "Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness."
+          ],
+          "domainConditions": [
+            "(2) != 0"
+          ],
+          "domainIsEmpty": false,
+          "holes": [],
+          "numeratorDegree": 2,
+          "realExclusionCount": 0,
+          "realPoleCount": 0,
+          "reducedExpression": "((((x) ^ 2) + -4) / 2)",
+          "source": "(x²−4)/2",
+          "variable": "x",
+          "verticalAsymptotes": []
+        },
+        "searchInterval": [
+          -10,
+          10
+        ],
+        "stationaryCandidates": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "0"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            0
+          ],
+          "status": "finite"
+        },
+        "unboundSymbols": [],
+        "variable": "x",
+        "zeros": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "-2",
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            -2,
+            2
+          ],
+          "status": "finite"
+        }
+      },
+      "intersectionCheck": {
+        "points": [
+          {
+            "exactX": "-2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "intersection",
+            "locationIsApproximate": false,
+            "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+            "x": -2,
+            "y": 0
+          },
+          {
+            "exactX": "4",
+            "exactY": "6",
+            "isProven": true,
+            "kind": "intersection",
+            "locationIsApproximate": false,
+            "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "solution": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "-2",
+            "4"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            -2,
+            4
+          ],
+          "status": "finite"
+        },
+        "independentEquation": "x²−2x−8=(x+2)(x−4)=0",
+        "independentSubstitutionPassed": true
+      },
+      "automatic": {
+        "classification": "function",
+        "comparisons": [
+          {
+            "expression": "y=x+2",
+            "points": [
+              {
+                "exactX": "-2",
+                "exactY": "0",
+                "isProven": true,
+                "kind": "intersection",
+                "locationIsApproximate": false,
+                "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+                "x": -2,
+                "y": 0
+              },
+              {
+                "exactX": "4",
+                "exactY": "6",
+                "isProven": true,
+                "kind": "intersection",
+                "locationIsApproximate": false,
+                "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+                "x": 4,
+                "y": 6
+              }
+            ],
+            "solution": {
+              "exactExcludedPoints": [],
+              "exactRoots": [
+                "-2",
+                "4"
+              ],
+              "excludedPoints": [],
+              "exclusionsAreComplete": true,
+              "isComplete": true,
+              "method": "rational polynomial isolation with original-domain validation",
+              "notes": [
+                "Real solutions within [-10.0, 10.0].",
+                "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+                "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+              ],
+              "roots": [
+                -2,
+                4
+              ],
+              "status": "finite"
+            }
+          }
+        ],
+        "derivative": "(((2 * x) * 2) / 4)",
+        "domain": {
+          "boundaryCandidates": [
+            {
+              "expression": "2",
+              "reason": "division"
+            }
+          ],
+          "boundaryExpressions": [
+            "2"
+          ],
+          "conditions": [
+            {
+              "condition": "(2 != 0)",
+              "reason": "division"
+            }
+          ],
+          "convention": "real elementary operations with actual lazy branch guards; complex intermediates may extend the final real-valued domain",
+          "diagnostics": [
+            "Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood."
+          ],
+          "freeSymbols": [
+            "x"
+          ]
+        },
+        "domainConditions": [
+          "(2) != 0"
+        ],
+        "domainConditionsComplete": true,
+        "excludedCandidates": [],
+        "expression": "(x²−4)/2",
+        "freeSymbols": [
+          "x"
+        ],
+        "keyPoints": [
+          {
+            "exactX": "-2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "zero",
+            "locationIsApproximate": false,
+            "method": "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.",
+            "x": -2,
+            "y": 0
+          },
+          {
+            "contactOrder": 2,
+            "exactX": "0",
+            "exactY": "-2",
+            "isProven": true,
+            "kind": "localMinimum",
+            "locationIsApproximate": false,
+            "method": "The original domain includes this exact coordinate. The derivative numerator vanishes to order 1. The first nonzero derivative has order 2 and is positive.",
+            "x": 0,
+            "y": -2
+          },
+          {
+            "exactX": "0",
+            "exactY": "-2",
+            "isProven": true,
+            "kind": "verticalIntercept",
+            "locationIsApproximate": false,
+            "method": "Evaluate the original expression at zero; no point is produced outside its domain.",
+            "x": 0,
+            "y": -2
+          },
+          {
+            "exactX": "2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "zero",
+            "locationIsApproximate": false,
+            "method": "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.",
+            "x": 2,
+            "y": 0
+          }
+        ],
+        "notes": [
+          "Boundary equations are candidates, not unconditional singularities; validate the original expression and the branch guard's one-sided neighborhood.",
+          "Numerical searches use the displayed interval and do not prove global completeness.",
+          "isProven describes the stated local point rule, not exhaustive enumeration of all critical points or intersections."
+        ],
+        "rational": {
+          "denominatorDegree": 0,
+          "diagnostics": [
+            "Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.",
+            "Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness."
+          ],
+          "domainConditions": [
+            "(2) != 0"
+          ],
+          "domainIsEmpty": false,
+          "holes": [],
+          "numeratorDegree": 2,
+          "realExclusionCount": 0,
+          "realPoleCount": 0,
+          "reducedExpression": "((((x) ^ 2) + -4) / 2)",
+          "source": "(x²−4)/2",
+          "variable": "x",
+          "verticalAsymptotes": []
+        },
+        "searchInterval": [
+          -10,
+          10
+        ],
+        "selection": {
+          "blockID": "08A3165D-3744-4479-A39C-0AA143EFADFE",
+          "comparisonIDs": [
+            "91071E40-A561-4626-ADBB-52BC8C360DD1"
+          ],
+          "omittedComparisonCount": 0,
+          "revision": "7EF152E6-4559-4535-B4AE-DA58AFA53FDB"
+        },
+        "stationaryCandidates": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "0"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            0
+          ],
+          "status": "finite"
+        },
+        "unboundSymbols": [],
+        "variable": "x",
+        "zeros": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "-2",
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            -2,
+            2
+          ],
+          "status": "finite"
+        }
+      },
+      "graphs": [
+        {
+          "blockID": "08A3165D-3744-4479-A39C-0AA143EFADFE",
+          "source": "y=(x²−4)/2",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "curve": {
+              "evaluationCount": 257,
+              "segments": [
+                [
+                  {
+                    "x": -10,
+                    "y": 48
+                  },
+                  {
+                    "x": -9.6875,
+                    "y": 44.923828125
+                  },
+                  {
+                    "x": -9.375,
+                    "y": 41.9453125
+                  },
+                  {
+                    "x": -9.0625,
+                    "y": 39.064453125
+                  },
+                  {
+                    "x": -8.75,
+                    "y": 36.28125
+                  },
+                  {
+                    "x": -8.4375,
+                    "y": 33.595703125
+                  },
+                  {
+                    "x": -8.125,
+                    "y": 31.0078125
+                  },
+                  {
+                    "x": -7.8125,
+                    "y": 28.517578125
+                  },
+                  {
+                    "x": -7.5,
+                    "y": 26.125
+                  },
+                  {
+                    "x": -7.1875,
+                    "y": 23.830078125
+                  },
+                  {
+                    "x": -6.875,
+                    "y": 21.6328125
+                  },
+                  {
+                    "x": -6.5625,
+                    "y": 19.533203125
+                  },
+                  {
+                    "x": -6.25,
+                    "y": 17.53125
+                  },
+                  {
+                    "x": -5.9375,
+                    "y": 15.626953125
+                  },
+                  {
+                    "x": -5.625,
+                    "y": 13.8203125
+                  },
+                  {
+                    "x": -5.3125,
+                    "y": 12.111328125
+                  },
+                  {
+                    "x": -5,
+                    "y": 10.5
+                  },
+                  {
+                    "x": -4.6875,
+                    "y": 8.986328125
+                  },
+                  {
+                    "x": -4.375,
+                    "y": 7.5703125
+                  },
+                  {
+                    "x": -4.0625,
+                    "y": 6.251953125
+                  },
+                  {
+                    "x": -3.75,
+                    "y": 5.03125
+                  },
+                  {
+                    "x": -3.4375,
+                    "y": 3.908203125
+                  },
+                  {
+                    "x": -3.125,
+                    "y": 2.8828125
+                  },
+                  {
+                    "x": -2.8125,
+                    "y": 1.955078125
+                  },
+                  {
+                    "x": -2.5,
+                    "y": 1.125
+                  },
+                  {
+                    "x": -2.1875,
+                    "y": 0.392578125
+                  },
+                  {
+                    "x": -1.875,
+                    "y": -0.2421875
+                  },
+                  {
+                    "x": -1.5625,
+                    "y": -0.779296875
+                  },
+                  {
+                    "x": -1.25,
+                    "y": -1.21875
+                  },
+                  {
+                    "x": -0.9375,
+                    "y": -1.560546875
+                  },
+                  {
+                    "x": -0.625,
+                    "y": -1.8046875
+                  },
+                  {
+                    "x": -0.3125,
+                    "y": -1.951171875
+                  },
+                  {
+                    "x": 0,
+                    "y": -2
+                  },
+                  {
+                    "x": 0.3125,
+                    "y": -1.951171875
+                  },
+                  {
+                    "x": 0.625,
+                    "y": -1.8046875
+                  },
+                  {
+                    "x": 0.9375,
+                    "y": -1.560546875
+                  },
+                  {
+                    "x": 1.25,
+                    "y": -1.21875
+                  },
+                  {
+                    "x": 1.5625,
+                    "y": -0.779296875
+                  },
+                  {
+                    "x": 1.875,
+                    "y": -0.2421875
+                  },
+                  {
+                    "x": 2.1875,
+                    "y": 0.392578125
+                  },
+                  {
+                    "x": 2.5,
+                    "y": 1.125
+                  },
+                  {
+                    "x": 2.8125,
+                    "y": 1.955078125
+                  },
+                  {
+                    "x": 3.125,
+                    "y": 2.8828125
+                  },
+                  {
+                    "x": 3.4375,
+                    "y": 3.908203125
+                  },
+                  {
+                    "x": 3.75,
+                    "y": 5.03125
+                  },
+                  {
+                    "x": 4.0625,
+                    "y": 6.251953125
+                  },
+                  {
+                    "x": 4.375,
+                    "y": 7.5703125
+                  },
+                  {
+                    "x": 4.6875,
+                    "y": 8.986328125
+                  },
+                  {
+                    "x": 5,
+                    "y": 10.5
+                  },
+                  {
+                    "x": 5.3125,
+                    "y": 12.111328125
+                  },
+                  {
+                    "x": 5.625,
+                    "y": 13.8203125
+                  },
+                  {
+                    "x": 5.9375,
+                    "y": 15.626953125
+                  },
+                  {
+                    "x": 6.25,
+                    "y": 17.53125
+                  },
+                  {
+                    "x": 6.5625,
+                    "y": 19.533203125
+                  },
+                  {
+                    "x": 6.875,
+                    "y": 21.6328125
+                  },
+                  {
+                    "x": 7.1875,
+                    "y": 23.830078125
+                  },
+                  {
+                    "x": 7.5,
+                    "y": 26.125
+                  },
+                  {
+                    "x": 7.8125,
+                    "y": 28.517578125
+                  },
+                  {
+                    "x": 8.125,
+                    "y": 31.0078125
+                  },
+                  {
+                    "x": 8.4375,
+                    "y": 33.595703125
+                  },
+                  {
+                    "x": 8.75,
+                    "y": 36.28125
+                  },
+                  {
+                    "x": 9.0625,
+                    "y": 39.064453125
+                  },
+                  {
+                    "x": 9.375,
+                    "y": 41.9453125
+                  },
+                  {
+                    "x": 9.6875,
+                    "y": 44.923828125
+                  },
+                  {
+                    "x": 10,
+                    "y": 48
+                  }
+                ]
+              ],
+              "warnings": [
+                "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+              ]
+            },
+            "kind": "curve"
+          },
+          "check": {
+            "pointCount": 65,
+            "segmentCount": 1,
+            "allReturnedSamplesMatchIndependentEquationExactly": true,
+            "preservedSamplingDisclaimer": "Finite adaptive samples cannot prove continuity or resolve all narrow features.",
+            "geometrySHA256": "b1d1e4a5ab8fda2111145e17dd633729dbe89b552a1166dd2d8f1bfa712b3337"
+          }
+        },
+        {
+          "blockID": "91071E40-A561-4626-ADBB-52BC8C360DD1",
+          "source": "y=x+2",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "curve": {
+              "evaluationCount": 257,
+              "segments": [
+                [
+                  {
+                    "x": -10,
+                    "y": -8
+                  },
+                  {
+                    "x": -9.6875,
+                    "y": -7.6875
+                  },
+                  {
+                    "x": -9.375,
+                    "y": -7.375
+                  },
+                  {
+                    "x": -9.0625,
+                    "y": -7.0625
+                  },
+                  {
+                    "x": -8.75,
+                    "y": -6.75
+                  },
+                  {
+                    "x": -8.4375,
+                    "y": -6.4375
+                  },
+                  {
+                    "x": -8.125,
+                    "y": -6.125
+                  },
+                  {
+                    "x": -7.8125,
+                    "y": -5.8125
+                  },
+                  {
+                    "x": -7.5,
+                    "y": -5.5
+                  },
+                  {
+                    "x": -7.1875,
+                    "y": -5.1875
+                  },
+                  {
+                    "x": -6.875,
+                    "y": -4.875
+                  },
+                  {
+                    "x": -6.5625,
+                    "y": -4.5625
+                  },
+                  {
+                    "x": -6.25,
+                    "y": -4.25
+                  },
+                  {
+                    "x": -5.9375,
+                    "y": -3.9375
+                  },
+                  {
+                    "x": -5.625,
+                    "y": -3.625
+                  },
+                  {
+                    "x": -5.3125,
+                    "y": -3.3125
+                  },
+                  {
+                    "x": -5,
+                    "y": -3
+                  },
+                  {
+                    "x": -4.6875,
+                    "y": -2.6875
+                  },
+                  {
+                    "x": -4.375,
+                    "y": -2.375
+                  },
+                  {
+                    "x": -4.0625,
+                    "y": -2.0625
+                  },
+                  {
+                    "x": -3.75,
+                    "y": -1.75
+                  },
+                  {
+                    "x": -3.4375,
+                    "y": -1.4375
+                  },
+                  {
+                    "x": -3.125,
+                    "y": -1.125
+                  },
+                  {
+                    "x": -2.8125,
+                    "y": -0.8125
+                  },
+                  {
+                    "x": -2.5,
+                    "y": -0.5
+                  },
+                  {
+                    "x": -2.1875,
+                    "y": -0.1875
+                  },
+                  {
+                    "x": -1.875,
+                    "y": 0.125
+                  },
+                  {
+                    "x": -1.5625,
+                    "y": 0.4375
+                  },
+                  {
+                    "x": -1.25,
+                    "y": 0.75
+                  },
+                  {
+                    "x": -0.9375,
+                    "y": 1.0625
+                  },
+                  {
+                    "x": -0.625,
+                    "y": 1.375
+                  },
+                  {
+                    "x": -0.3125,
+                    "y": 1.6875
+                  },
+                  {
+                    "x": 0,
+                    "y": 2
+                  },
+                  {
+                    "x": 0.3125,
+                    "y": 2.3125
+                  },
+                  {
+                    "x": 0.625,
+                    "y": 2.625
+                  },
+                  {
+                    "x": 0.9375,
+                    "y": 2.9375
+                  },
+                  {
+                    "x": 1.25,
+                    "y": 3.25
+                  },
+                  {
+                    "x": 1.5625,
+                    "y": 3.5625
+                  },
+                  {
+                    "x": 1.875,
+                    "y": 3.875
+                  },
+                  {
+                    "x": 2.1875,
+                    "y": 4.1875
+                  },
+                  {
+                    "x": 2.5,
+                    "y": 4.5
+                  },
+                  {
+                    "x": 2.8125,
+                    "y": 4.8125
+                  },
+                  {
+                    "x": 3.125,
+                    "y": 5.125
+                  },
+                  {
+                    "x": 3.4375,
+                    "y": 5.4375
+                  },
+                  {
+                    "x": 3.75,
+                    "y": 5.75
+                  },
+                  {
+                    "x": 4.0625,
+                    "y": 6.0625
+                  },
+                  {
+                    "x": 4.375,
+                    "y": 6.375
+                  },
+                  {
+                    "x": 4.6875,
+                    "y": 6.6875
+                  },
+                  {
+                    "x": 5,
+                    "y": 7
+                  },
+                  {
+                    "x": 5.3125,
+                    "y": 7.3125
+                  },
+                  {
+                    "x": 5.625,
+                    "y": 7.625
+                  },
+                  {
+                    "x": 5.9375,
+                    "y": 7.9375
+                  },
+                  {
+                    "x": 6.25,
+                    "y": 8.25
+                  },
+                  {
+                    "x": 6.5625,
+                    "y": 8.5625
+                  },
+                  {
+                    "x": 6.875,
+                    "y": 8.875
+                  },
+                  {
+                    "x": 7.1875,
+                    "y": 9.1875
+                  },
+                  {
+                    "x": 7.5,
+                    "y": 9.5
+                  },
+                  {
+                    "x": 7.8125,
+                    "y": 9.8125
+                  },
+                  {
+                    "x": 8.125,
+                    "y": 10.125
+                  },
+                  {
+                    "x": 8.4375,
+                    "y": 10.4375
+                  },
+                  {
+                    "x": 8.75,
+                    "y": 10.75
+                  },
+                  {
+                    "x": 9.0625,
+                    "y": 11.0625
+                  },
+                  {
+                    "x": 9.375,
+                    "y": 11.375
+                  },
+                  {
+                    "x": 9.6875,
+                    "y": 11.6875
+                  },
+                  {
+                    "x": 10,
+                    "y": 12
+                  }
+                ]
+              ],
+              "warnings": [
+                "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+              ]
+            },
+            "kind": "curve"
+          },
+          "check": {
+            "pointCount": 65,
+            "segmentCount": 1,
+            "allReturnedSamplesMatchIndependentEquationExactly": true,
+            "preservedSamplingDisclaimer": "Finite adaptive samples cannot prove continuity or resolve all narrow features.",
+            "geometrySHA256": "5898b8e9c7561e51b81653e0a91d7a054eeb8ccc14425fc35752f61dfc09f4f5"
+          }
+        }
+      ],
+      "independentDocument": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "7A038448-47B7-4258-AD35-DF1E515B565D",
+            "kind": "expression",
+            "source": "2+3",
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": ""
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "D4DF90B8-B584-4DC1-AFB5-7B9D3FEE8842",
+            "kind": "expression",
+            "source": "",
+            "style": {
+              "color": "#FF9500",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": ""
+          }
+        ],
+        "id": "A49A8766-41FF-47EA-AEC8-4BC43772168C",
+        "mode": "learning",
+        "revision": "79B5A52E-EC9C-489A-9B35-19AFCF6F2A43",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      },
+      "independentDocumentSHA256": "e0fe5de3105b91ef657a3c051c7a09590cecf0ca690dab4c17276b9d37690dc9"
+    }
+  },
+  "verificationIssues": [],
+  "nativeUIAcceptance": "reported-by-matching-ui-receipt; xcresult-required-by-runner",
+  "physicalMacAcceptance": "pending",
+  "sourceRoot": "/Users/runner/work/Axiom/Axiom",
+  "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+  "sourceWorktreeChanges": [],
+  "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+  "binaryDirectory": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers",
+  "binarySHA256": {
+    "axiom": "e8177fd2d1445fc3514afa2f419249f1f37b43c4029dc50cf5e3fbb9ebb3464b",
+    "axiom-mcp": "99541e51b094b0718114636103541ed4785d334b40c0caa8bd9f6f98de0bb177"
+  },
+  "actualVersion": {
+    "build": "67",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "configuredVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom"
+  },
+  "nativeUIReceipt": {
+    "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json",
+    "sha256": "eacb4331bce2cf1589b84de9f839926a767f50e63ddd29f3e975b1710c0a005e",
+    "status": "passed"
+  },
+  "nativeUIFileBinding": {
+    "mode": "original-ui-save-path",
+    "originalDocumentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StudentWorkflow.axiom"
+  },
+  "verifiedCanvases": [
+    {
+      "name": "02-canvas-before-save.png",
+      "width": 532,
+      "height": 354,
+      "sha256": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31"
+    },
+    {
+      "name": "06-canvas-after-reopen.png",
+      "width": 532,
+      "height": 354,
+      "sha256": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31"
+    },
+    {
+      "name": "08-original-after-independent-window.png",
+      "width": 532,
+      "height": 354,
+      "sha256": "64cac43c57948221d7ac6b0c0f37c4de81a506c9d64705ed8ffded00344b40f3"
+    }
+  ],
+  "pointCopyEvidence": {
+    "status": "passed",
+    "evidenceSHA256": "aee755bfcbe6034c693583bd557f07e8f2729d5b83e53704a0b037c77c67cbfc",
+    "copiedText": "(1, 2)",
+    "copiedSHA256": "cf4dabed2ce0f4fc293425d4063a8c54df5e1164a6d4a6d85712e0f491ea08c8",
+    "pasteboardChangeCountBefore": 0,
+    "pasteboardChangeCountAfter": 1,
+    "testWrotePasteboard": false
+  },
+  "autosaveFileEvidence": {
+    "status": "passed",
+    "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom",
+    "observationSHA256": {
+      "initial-save": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+      "disabled-autosave": "2c5e3aa45e0359e22d3d241e559313317670801177b04eaa618fbdc939dcf37e",
+      "restored-autosave": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+      "reopened": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363"
+    },
+    "disabledObservedAfterEventSeconds": 12.293685833333257,
+    "restoredObservedAfterEventSeconds": 16.44292054166681,
+    "finalDocumentSHA256": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+    "allOtherDocumentFieldsPreserved": true,
+    "physicalMacAcceptance": "pending",
+    "evidence": "AutosaveResults.json",
+    "evidenceSHA256": "32ea1eadc61b5de03aba8684a587ec4b669b881ee4ba3c9dcb40eea65d8bcce1"
+  },
+  "pointProtocols": {
+    "CLI": {
+      "status": "passed",
+      "document": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "72302BAB-83F7-48F1-A62B-D9B03C1DDCC8",
+            "kind": "plot2D",
+            "source": "(3.199999541089052, 4.000000310611482)",
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "交互点"
+          }
+        ],
+        "id": "3BF6F226-DB95-4058-A026-B1719BA88E0C",
+        "mode": "learning",
+        "revision": "37B132AE-3D8C-4466-9C01-4E6C7B151004",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      },
+      "interaction": {
+        "blockID": "72302BAB-83F7-48F1-A62B-D9B03C1DDCC8",
+        "members": [
+          {
+            "canClick": false,
+            "dragAxes": [
+              "x",
+              "y"
+            ],
+            "index": 1,
+            "literalAxes": [
+              "x",
+              "y"
+            ],
+            "path": [],
+            "point": {
+              "x": 3.199999541089052,
+              "y": 4.000000310611482
+            }
+          }
+        ]
+      },
+      "documentSHA256": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+      "autosaveFinalDocumentVerified": true
+    },
+    "MCP": {
+      "status": "passed",
+      "document": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "72302BAB-83F7-48F1-A62B-D9B03C1DDCC8",
+            "kind": "plot2D",
+            "source": "(3.199999541089052, 4.000000310611482)",
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "交互点"
+          }
+        ],
+        "id": "3BF6F226-DB95-4058-A026-B1719BA88E0C",
+        "mode": "learning",
+        "revision": "37B132AE-3D8C-4466-9C01-4E6C7B151004",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      },
+      "interaction": {
+        "blockID": "72302BAB-83F7-48F1-A62B-D9B03C1DDCC8",
+        "members": [
+          {
+            "canClick": false,
+            "dragAxes": [
+              "x",
+              "y"
+            ],
+            "index": 1,
+            "literalAxes": [
+              "x",
+              "y"
+            ],
+            "path": [],
+            "point": {
+              "x": 3.199999541089052,
+              "y": 4.000000310611482
+            }
+          }
+        ]
+      },
+      "documentSHA256": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+      "autosaveFinalDocumentVerified": true
+    }
+  },
+  "pointCrossProtocolResultsEqual": true,
+  "autosaveCrossProtocolResultsEqual": true,
+  "crossProtocolResultsEqual": true,
+  "documentSHA256After": "61ab127437e8da549ed0ab1b4bc2fd8e4758d3d5e60b1baac3a26a76432be7f0",
+  "passed": true
+}

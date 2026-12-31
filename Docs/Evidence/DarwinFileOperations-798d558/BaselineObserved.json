@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "run": 52961519887,
+  "job": 163975243256,
+  "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+  "jobConclusion": "failure",
+  "fileStep": {
+    "name": "Verify file moves and system Trash with temporary helper fixtures",
+    "caseCount": 36,
+    "cliPassed": 29,
+    "mcpPassed": 29,
+    "nativeTrashExecuted": false,
+    "passed": false,
+    "verificationIssues": [
+      "CLI: CLI wrote diagnostics to stderr",
+      "CLI: CLI wrote diagnostics to stderr",
+      "MCP: MCP wrote diagnostics to stderr",
+      "MCP: MCP wrote diagnostics to stderr"
+    ],
+    "originalReceiptPath": "artifacts/native-list/FileResults.json",
+    "receiptRetrieved": true,
+    "receiptSHA256": "6292035177930e637118c1ba540144937e022eb6b225e8adea154fd7fce5b6e4",
+    "receiptBytes": 915099,
+    "protocolFailures": [
+      {
+        "protocol": "CLI",
+        "passedCount": 29,
+        "caseCount": 36,
+        "originalNativeTrashExecuted": false,
+        "originalCleanup": [],
+        "failures": [
+          {
+            "id": "create-document-named-directory",
+            "issues": [
+              "Directory was not actually created at the reported path"
+            ],
+            "error": null,
+            "outputPaths": {
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/lessons.axiom"
+            }
+          },
+          {
+            "id": "copy-original-bytes",
+            "issues": [
+              "File operation reported the wrong actual paths"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/source.axiom",
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/copy.axiom"
+            }
+          },
+          {
+            "id": "copy-current-revision",
+            "issues": [
+              "File operation reported the wrong actual paths"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/source.axiom",
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/without-precondition.axiom"
+            }
+          },
+          {
+            "id": "rename-copy-on-disk",
+            "issues": [
+              "CLI wrote diagnostics to stderr",
+              "File operation reported the wrong actual paths"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/copy.axiom",
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/renamed.axiom"
+            }
+          },
+          {
+            "id": "move-into-directory",
+            "issues": [
+              "CLI wrote diagnostics to stderr",
+              "File operation reported the wrong actual paths"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/renamed.axiom",
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/lessons.axiom/moved.axiom"
+            }
+          },
+          {
+            "id": "trash-uses-native-system-service",
+            "issues": [
+              "Native Trash did not remove the original path"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/trash.axiom",
+              "path": "/Users/runner/.Trash/trash.axiom",
+              "trashed": true
+            }
+          },
+          {
+            "id": "directory-create-requires-existing-parent",
+            "issues": [
+              "Error did not identify the fixed failure condition: {'code': 'operation_error', 'message': 'The file “missing-parent” couldn’t be opened because there is no such file.'}"
+            ],
+            "error": {
+              "code": "operation_error",
+              "message": "The file “missing-parent” couldn’t be opened because there is no such file."
+            },
+            "outputPaths": null
+          }
+        ],
+        "originalStderr": [
+          {
+            "command": [
+              "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+              "--root",
+              "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace",
+              "serve"
+            ],
+            "exitCode": 0,
+            "stderr": "2026-12-31 12:14:14.276 axiom[16536:49865] NSFileSandboxingRequestRelatedItemExtension: Failed to issue extension for /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/renamed.axiom because: Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"\n"
+          },
+          {
+            "command": [
+              "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+              "--root",
+              "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace",
+              "serve"
+            ],
+            "exitCode": 0,
+            "stderr": "2026-12-31 12:14:14.305 axiom[16544:49884] NSFileSandboxingRequestRelatedItemExtension: Failed to issue extension for /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-tte_ee36/workspace/lessons.axiom/moved.axiom because: Error Domain=NSPOSIXErrorDomain Code=1 \"Operation not permitted\"\n"
+          }
+        ]
+      },
+      {
+        "protocol": "MCP",
+        "passedCount": 29,
+        "caseCount": 36,
+        "originalNativeTrashExecuted": false,
+        "originalCleanup": [],
+        "failures": [
+          {
+            "id": "create-document-named-directory",
+            "issues": [
+              "Directory was not actually created at the reported path"
+            ],
+            "error": null,
+            "outputPaths": {
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/lessons.axiom"
+            }
+          },
+          {
+            "id": "copy-original-bytes",
+            "issues": [
+              "File operation reported the wrong actual paths"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/source.axiom",
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/copy.axiom"
+            }
+          },
+          {
+            "id": "copy-current-revision",
+            "issues": [
+              "File operation reported the wrong actual paths"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/source.axiom",
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/without-precondition.axiom"
+            }
+          },
+          {
+            "id": "rename-copy-on-disk",
+            "issues": [
+              "MCP wrote diagnostics to stderr",
+              "File operation reported the wrong actual paths"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/copy.axiom",
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/renamed.axiom"
+            }
+          },
+          {
+            "id": "move-into-directory",
+            "issues": [
+              "MCP wrote diagnostics to stderr",
+              "File operation reported the wrong actual paths"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/renamed.axiom",
+              "path": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/lessons.axiom/moved.axiom"
+            }
+          },
+          {
+            "id": "trash-uses-native-system-service",
+            "issues": [
+              "Native Trash did not remove the original path"
+            ],
+            "error": null,
+            "outputPaths": {
+              "source": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/trash.axiom",
+              "path": "/Users/runner/.Trash/trash.axiom 12-14-15-959.axiom",
+              "trashed": true
+            }
+          },
+          {
+            "id": "directory-create-requires-existing-parent",
+            "issues": [
+              "Error did not identify the fixed failure condition: {'code': 'operation_error', 'message': 'The file “missing-parent” couldn’t be opened because there is no such file.'}"
+            ],
+            "error": {
+              "code": "operation_error",
+              "message": "The file “missing-parent” couldn’t be opened because there is no such file."
+            },
+            "outputPaths": null
+          }
+        ],
+        "originalStderr": [
+          {
+            "command": [
+              "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+              "--root",
+              "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace"
+            ],
+            "exitCode": 0,
+            "stderr": "2026-12-31 12:14:15.459 axiom-mcp[16613:50137] NSFileSandboxingRequestRelatedItemExtension: Failed to issue extension for /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/renamed.axiom because: Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"\n"
+          },
+          {
+            "command": [
+              "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+              "--root",
+              "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace"
+            ],
+            "exitCode": 0,
+            "stderr": "2026-12-31 12:14:15.496 axiom-mcp[16614:50142] NSFileSandboxingRequestRelatedItemExtension: Failed to issue extension for /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-r5hksk98/workspace/lessons.axiom/moved.axiom because: Error Domain=NSPOSIXErrorDomain Code=1 \"Operation not permitted\"\n"
+          }
+        ]
+      }
+    ]
+  },
+  "independentControls": {
+    "namedNativeMethods": 28,
+    "xmlSHA256FromActualGate": "27f0f6732a815bde26fdcfc8b027afdac26c91562b523155a06d0cb2a0fccb39",
+    "nativeGateStep": "success",
+    "documentListOriginalCases": 14,
+    "cliListPassed": 14,
+    "mcpListPassed": 14,
+    "selectedAliasStep": "success"
+  },
+  "rawJobLog": {
+    "characters": 819134,
+    "SHA256": "1591b83c345cd2be8d9f84f45bef8005feb42a0e4ac48cf26c1ed873251b7219"
+  },
+  "classification": "Original receipt confirms six cases per protocol rejected mismatched /private/var versus /var reported paths; two of those moves additionally emitted sandbox-extension stderr. The seventh case returned the expected operation_error but localized missing-parent wording did not satisfy the stable token assertion. Trash success replies precede the strict path assertion; both original cleanup arrays are empty and neither original checker reached destination-byte validation, so its nativeTrashExecuted:false must not be read as proof that system Trash was not called.",
+  "productFixApplied": false,
+  "newTestRun": false
+}

@@ -1,0 +1,110 @@
+{
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
+  "job": 163990760288,
+  "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+  "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+  "build": 67,
+  "artifact": {
+    "id": 18330729349,
+    "name": "Axiom-native-components-15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+    "bytes": 133250,
+    "sha256": "710f34195da1276f34efcae0997e0c59848f888311ffb98d996ae651c87c1c09"
+  },
+  "copy": "Docs/Evidence/Cloud-Early-15dd39b.zip",
+  "nativeFileTests": {
+    "path": "tests.xml",
+    "sha256": "7da101e9c45d5ef151d303956211f560aa01b12d3ea80b6ed6efb914045b247d",
+    "executed": 31,
+    "requiredMethods": {
+      "AxiomDocumentTests.CoordinatedPathTests": [
+        "testResultsKeepEquivalentParentSpellingsButFollowSourceFiles",
+        "testMissingParentHasAStableDomainErrorAndIsNotCreated",
+        "testCoordinatedMoveNotifiesTheRegisteredPresenterOfTheActualNewFile"
+      ],
+      "AxiomDocumentTests.DocumentListingTests": [
+        "testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics",
+        "testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks",
+        "testListingDoesNotDecodeAnInProgressRegularDocument",
+        "testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom",
+        "testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories"
+      ],
+      "AxiomAutomationTests.DocumentListScopeTests": [
+        "testOnlyUsableAliasesAreReturnedAndDepthIsExplicit"
+      ],
+      "AxiomAutomationTests.ListedPathSpellingTests": [
+        "testDirectReaderKeepsTheRequestedParentAndTheAliasName",
+        "testScopedReaderDoesNotRewriteAbsoluteOrRelativeDirectoryNames",
+        "testDirectoryEntriesKeepTheSelectedNameAndReportLinkTypes",
+        "testRetargetedRootDoesNotPublishPathsOutsideTheOriginalAuthorization"
+      ],
+      "AxiomDocumentTests.DocumentFileOperationsTests": [
+        "testTrashUsesNativeServiceOrExplicitUnsupportedError",
+        "testCopyPreservesOriginalBytesIdentityAndRevision",
+        "testTypedListingsPreserveHiddenAndLinkSemantics"
+      ]
+    }
+  },
+  "nativeAudioTests": {
+    "path": "tests.xml",
+    "sha256": "a3ca4a7322220ff71d0b1c45c1ac5df39cf31b0e95df87aa5f265acccbc6cf18",
+    "executed": 6,
+    "requiredMethods": {
+      "AxiomAppTests.NativeToneTests": [
+        "testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds",
+        "testActualRendererUpdatesControlsAndProducesZeroAfterMute",
+        "testActualMixerRetainsIndependentRelativeGains",
+        "testActualRendererLimitsHeadroomAndRejectsExcessVoices",
+        "testCoordinateCueRendersTheSelectedStereoSideOffline",
+        "testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats"
+      ]
+    }
+  },
+  "nativeEditorAndAppearance": {
+    "path": "tests-swift-testing.xml",
+    "sha256": "103df4d15d62bd91ac567de349d57092eb65f45702517f5da0370152a8c61f30",
+    "executed": 7,
+    "requiredMethods": {
+      "AxiomAppTests": [
+        "longStatisticalSourcePreservesEveryCommitDuringRapidInput()"
+      ]
+    }
+  },
+  "helpers": {
+    "fileCasesPerHelper": 36,
+    "listingCasesPerHelper": 14,
+    "noStderrFromActualCalls": true,
+    "nativeTrash": true,
+    "restoredTemporaryFixtures": 2
+  },
+  "appIcon": {
+    "source": {
+      "Parabola.svg": "5401644b9005032cdbbd98befe947e0e4cccb28271db5e612d7494ddb60c88f0",
+      "Secant.svg": "1ec5a0aecd9133f8763da09465f4cef03bcf457e25f5483cf51524c2fd10b42e",
+      "Intersection.svg": "0a917eafbced8c2db5741f6e5e2d1ec2e4ff88f5bd9b7806dd2685f59a4bb2e0"
+    },
+    "packaged": {
+      "name": "AppIcon",
+      "file": "AppIcon",
+      "resources": {
+        "Assets.car": "22d96a24f8eb41a9d1708b26cd7c6ebcca969d2b7f2bc3f4a6e236b945b4496c",
+        "AppIcon.icns": "f38c98b0419884160fadd0062ddad24f8d09d912f815928261e08f47441dfcd7"
+      }
+    }
+  },
+  "previews": {
+    "Docs/Evidence/Cloud-AppIcon-15dd39b-32.png": "84099532c8ce0b0d653838085d3369f1f308496a99128aa5d1ed26a2b9b25fe6",
+    "Docs/Evidence/Cloud-AppIcon-15dd39b-256.png": "718d26ba02561fac1ddb5afbac07357fc3fbe5cfb3bfd1b0c33cbeb15cde67c5"
+  },
+  "hostedReadout": {
+    "result": "failure",
+    "failedMethods": 2,
+    "passedMethods": 1,
+    "traversals": 32,
+    "matches": 0,
+    "arrayTrapReproduced": false,
+    "visitedCounts": [
+      8
+    ]
+  },
+  "scope": "Early active-run archive, excluding subsequent UI and format checks. These observations are from a macOS runner, with no physical or public installation claim."
+}
