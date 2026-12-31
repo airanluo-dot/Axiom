@@ -60,7 +60,8 @@ def absolute_path(value, label):
     return str(path)
 
 
-def read_attachment(attachments, name_prefix, maximum_bytes=MAX_ATTACHMENT_BYTES):
+def read_attachment(attachments, name_prefix, maximum_bytes=MAX_ATTACHMENT_BYTES, *,
+                    expected_test_identifier=TEST_IDENTIFIER):
     """Locate exactly one named attachment under the executing XCTest."""
     require(not Path(attachments).is_symlink(), 'Attachment directory is a symbolic link')
     attachments = Path(attachments).resolve()
@@ -89,7 +90,7 @@ def read_attachment(attachments, name_prefix, maximum_bytes=MAX_ATTACHMENT_BYTES
                 candidates.append((group, entry))
     require(len(candidates) == 1, 'Expected exactly one student evidence attachment')
     group, entry = candidates[0]
-    require(group.get('testIdentifier') == TEST_IDENTIFIER,
+    require(group.get('testIdentifier') == expected_test_identifier,
             'Student evidence belongs to a different XCTest')
     exported_name = entry.get('exportedFileName')
     require(isinstance(exported_name, str) and exported_name not in ('', '.', '..')

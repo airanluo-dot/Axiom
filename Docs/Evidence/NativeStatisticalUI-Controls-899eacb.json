@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "899eacb866f2d6fb8f5306ad279d2f3ef7cf39f5",
+  "sourceFingerprint": "bbc15fdea62ede8eb3e1ba5e014c710bac8974fa12fff344d7fd930e626bca9b",
+  "sourceWorktreeChanges": [],
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52954538300",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52954538300/job/163952100800",
+  "result": "success",
+  "scope": "Portable Python rejection controls and immutable historical archive replay only",
+  "actualControlResults": {
+    "sourceRoot": "/home/runner/work/Axiom/Axiom",
+    "sourceCommit": "899eacb866f2d6fb8f5306ad279d2f3ef7cf39f5",
+    "sourceWorktreeChanges": [],
+    "sourceFingerprint": "bbc15fdea62ede8eb3e1ba5e014c710bac8974fa12fff344d7fd930e626bca9b",
+    "testsRun": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "scope": "portable rejection controls using synthetic inputs only",
+    "nativeUIExecuted": false,
+    "swiftCompile": "not-run",
+    "helperProcesses": "not-run",
+    "physicalMacAcceptance": "pending"
+  },
+  "sourceChecks": {
+    "sourceRoot": "/home/runner/work/Axiom/Axiom",
+    "sourceCommit": "899eacb866f2d6fb8f5306ad279d2f3ef7cf39f5",
+    "sourceWorktreeChanges": [],
+    "sourceFingerprint": "bbc15fdea62ede8eb3e1ba5e014c710bac8974fa12fff344d7fd930e626bca9b",
+    "originalStudentMethodAndHelpersUnchanged": true,
+    "pythonSyntax": "parsed",
+    "swiftCompile": "not-run",
+    "nativeUIExecuted": false
+  },
+  "originalTransportControls": {
+    "passed": 16,
+    "total": 16
+  },
+  "originalEvidenceTests": {
+    "passed": 12,
+    "total": 12
+  },
+  "autosaveControls": {
+    "passed": 21,
+    "total": 21,
+    "result": {
+      "passed": true,
+      "syntheticControlsOnly": true,
+      "nativeUIExecuted": false,
+      "workspaceFilesWritten": 0,
+      "checks": [
+        {
+          "id": "valid-synthetic-record",
+          "passed": true
+        },
+        {
+          "id": "missing-disabled-observation",
+          "passed": true
+        },
+        {
+          "id": "duplicate-initial-state",
+          "passed": true
+        },
+        {
+          "id": "wrong-byte-hash",
+          "passed": true
+        },
+        {
+          "id": "invalid-base64",
+          "passed": true
+        },
+        {
+          "id": "wrong-byte-count-type",
+          "passed": true
+        },
+        {
+          "id": "missing-file-time",
+          "passed": true
+        },
+        {
+          "id": "nonfinite-observation-time",
+          "passed": true
+        },
+        {
+          "id": "observation-before-toggle",
+          "passed": true
+        },
+        {
+          "id": "extra-manual-save",
+          "passed": true
+        },
+        {
+          "id": "closed-before-autosave",
+          "passed": true
+        },
+        {
+          "id": "incomplete-native-test",
+          "passed": true
+        },
+        {
+          "id": "wrong-document-path",
+          "passed": true
+        },
+        {
+          "id": "wrong-test",
+          "passed": true
+        },
+        {
+          "id": "extra-event",
+          "passed": true
+        },
+        {
+          "id": "rewritten-source",
+          "passed": true
+        },
+        {
+          "id": "changed-viewport",
+          "passed": true
+        },
+        {
+          "id": "changed-block-identity",
+          "passed": true
+        },
+        {
+          "id": "final-file-is-still-disabled",
+          "passed": true
+        },
+        {
+          "id": "unrelated-final-bytes",
+          "passed": true
+        },
+        {
+          "id": "unbound-first-save",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "originalArchiveReplayTests": {
+    "passed": 2,
+    "total": 2
+  },
+  "artifact": {
+    "id": 18325109122,
+    "name": "Axiom-native-statistical-ui-controls-899eacb866f2d6fb8f5306ad279d2f3ef7cf39f5",
+    "sizeInBytes": 3184,
+    "publishedDigest": "sha256:499b4ecc99029f585e8f45185dbaed22d70c3404430e200e8a4c33c275da7090",
+    "independentlyDownloadedInThisAgent": false
+  },
+  "rawJobLog": "Docs/Evidence/NativeStatisticalUI-Controls-899eacb.log",
+  "nativeUIExecuted": false,
+  "swiftCompile": "not-run",
+  "helperProcesses": "not-run",
+  "newStatisticalMacAcceptance": "pending",
+  "physicalMacAcceptance": "pending",
+  "all358RequirementsAcceptance": "pending"
+}

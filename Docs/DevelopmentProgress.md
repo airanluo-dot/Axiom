@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## StatisticalUIControls67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `65036f35f1704e8c089574ddc1eeb394a22c832c`. The source fingerprint is
+`ac6c7329635d881944ca8daa8f817be85b0c13fa45e1f484fd865e641d011020`. [Results and commands](Evidence/Cloud-StatisticalUIControls67.json)
+and [raw outputs](Evidence/Cloud-StatisticalUIControls67.zip) are from Linux before the push.
+
+Added the independent three-graph XCUITest and its raw attachment, pixel and helper readback requirements to the packaged test target. Both real UI methods must execute without skips or expected failures. The earlier complete student method and helpers remain byte-identical. The focused Mac workflow also checks actual hosted point traversal and pasteboard selection. Five structural configuration controls, seven statistical evidence tests, 16 transport checks, 12 binding tests, two canvas archive checks and 21 autosave controls passed on Linux. These results establish only the verification tooling, not native UI execution.
+
+Next native run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui. Inspect StatisticalUIResults.json, StatisticalReadbackResults.json and both original Canvas PNGs. The active Build 67 PR records one student method only. The new test must not be inferred from its result.
+
 ## SpatialContext67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `11cb0669ff53c4c599ff170eab520a5701184211`. The source fingerprint is

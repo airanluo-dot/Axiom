@@ -11,6 +11,10 @@ on:
       - 'script/student_attachments.py'
       - 'script/extract_native_student_evidence.py'
       - 'script/verify_native_student_document.py'
+      - 'script/statistical_attachments.py'
+      - 'script/test_native_statistical_ui_controls.py'
+      - 'script/verify_native_statistical_document.py'
+      - 'Docs/ValidationCases/NativeStatisticalWorkflow.json'
 permissions:
   contents: read
 jobs:
@@ -44,6 +48,7 @@ jobs:
           python3 script/test_student_attachments.py
           python3 script/verify_native_student_document.py --self-test-autosave
           python3 script/test_native_student_evidence.py
+          python3 script/test_native_statistical_ui_controls.py
           python3 script/test_native_student_ui.py --check-configuration
       - name: Save the verified native dependency cache
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.math.outputs.cache-hit != 'true' }}
@@ -97,6 +102,22 @@ jobs:
           from check_native_methods import check_svg
           check_svg(Path('artifacts/rendering'))
           PY
+      - name: Exercise the hosted point field, assistive readout and actual text selection
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-readout
+          python3 script/native_swift_test.py --test-product AxiomAppTests --parallel --filter 'NativePointReadoutTests' --xunit-output artifacts/native-readout/tests.xml 2>&1 | tee artifacts/native-readout/readouts.log
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'script')
+          from check_native_methods import check_cases, XCTESTS
+          suite = 'AxiomAppTests.NativePointReadoutTests'
+          record = check_cases(Path('artifacts/native-readout/tests.xml'), {suite: XCTESTS[suite]})
+          if record['executed'] != len(XCTESTS[suite]):
+              raise ValueError('Unexpected number of point inspection methods')
+          PY
       - name: Measure signal rendering in the native audio engine without opening a speaker
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
@@ -145,6 +166,7 @@ jobs:
             artifacts/native-source/
             artifacts/rendering/
             artifacts/native-tone/
+            artifacts/native-readout/
             artifacts/native-format-roundtrip/NativeResults.json
             artifacts/native-test-host/
             .native-math/BuildReceipt.json
