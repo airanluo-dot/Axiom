@@ -76,6 +76,7 @@ def main():
         "originalStudentAttachmentLedgerChecked": True,
         "selectedCount": len(selected), "readerSucceeded": all(x["readerSucceeded"] for x in reports),
         "productExecuted": False, "nativeTestsExecuted": False})
+    original.emit = ordinary_emit
     ordinary_export({"artifact": "ui69-70", "path": "SelectedOriginals.zip",
                      "bytes": len(data), "SHA256": original.checksum(data),
                      "scope": "Selected original UI diagnostics plus reader metadata; not either whole official archive"}, data)
