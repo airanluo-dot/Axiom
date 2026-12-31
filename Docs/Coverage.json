@@ -7646,6 +7646,12 @@
           "sourceFingerprint": "3a62487ef5755d0b3b35d71178aa90b3bc2b60c24180d17b106ca21ab4057998",
           "record": "Docs/Evidence/Cloud-GuideReader66.json",
           "scope": "Real DocumentStore saves and reopens independent example copies with original Unicode and references. Guarded against overwriting modified copies."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a",
+          "record": "Docs/Evidence/Cloud-ScopedLists66.json",
+          "scope": "Directory enumeration checks regular types without decoding or modifying in-progress files. Cancellation and name preservation covered."
         }
       ]
     },
@@ -8812,6 +8818,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "script/test_interfaces.py",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a",
+          "record": "Docs/Evidence/Cloud-ScopedLists66.json",
+          "scope": "document.list supports recursive=false and checks alias destinations with the same workspace root as document.open. Read-only checks with synthetic links and real documents."
         }
       ]
     },
@@ -9498,10 +9510,10 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "ab55eba10caff9192146db7fb9794b39568b4af3",
+    "implementationParent": "831a9192c203300f115a75475d966f113960baaf",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Both regular and optimized Python passed 16 distribution metadata and byte controls, and blocked the real release with the identical 358 unaccepted IDs. Sixteen coverage and sixteen release history checks passed. Read-only GitHub history confirmed the initial channel baseline. Linux correctly refused to inspect Mac installers. No native package inspection, signing service or publication ran in this check.",
+    "validation": "The unmodified file list reported directories ending in .axiom as documents. The branch repair passed 14/14 per adapter but also returned an out-of-root alias and ignored recursive=false. The combined reader lists regular workspaces and permitted file aliases, skips broken and directory links, checks cancellation and retains existing sort order and hidden-file handling. All 50 XCTest, one Swift Testing, the original 14 and two new scoped listing checks per executable passed. Both inventory snapshots matched. The 68 scope cases, 12 domain guards, 14 imported evaluations and 11 guide checks per adapter passed.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9626,8 +9638,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-DistributionControls66.json",
+    "sourceFingerprint": "6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ScopedLists66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json"
   }

@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## ScopedLists66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `831a9192c203300f115a75475d966f113960baaf`. The source fingerprint is
+`6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a`. [Results and commands](Evidence/Cloud-ScopedLists66.json)
+and [raw outputs](Evidence/Cloud-ScopedLists66.zip) are from Linux before the push.
+
+The unmodified file list reported directories ending in .axiom as documents. The branch repair passed 14/14 per adapter but also returned an out-of-root alias and ignored recursive=false. The combined reader lists regular workspaces and permitted file aliases, skips broken and directory links, checks cancellation and retains existing sort order and hidden-file handling. All 50 XCTest, one Swift Testing, the original 14 and two new scoped listing checks per executable passed. Both inventory snapshots matched. The 68 scope cases, 12 domain guards, 14 imported evaluations and 11 guide checks per adapter passed.
+
+Rerun python3 script/test_document_list_reference.py after both executable builds. Finder integration and the native file browser remain separate checks. Test on the merged Mac build and preserve the existing 358 acceptance items.
+
 ## DistributionControls66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `ab55eba10caff9192146db7fb9794b39568b4af3`. The source fingerprint is

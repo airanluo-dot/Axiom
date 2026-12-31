@@ -77,6 +77,7 @@ SUITES = (
     'test_conic_transform_reference.py',
     'test_formula_insertion_boundary_reference.py',
     'test_drag_source_reference.py',
+    'test_document_list_reference.py',
     'test_student_workflow.py',
 )
 

@@ -84,7 +84,7 @@ final class SharedContextTests: XCTestCase {
         let evaluation = try service.execute(.init(operation: "document.evaluate", arguments: ["document": .from(doc)]))
         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
         XCTAssertEqual(block.value?.realValue, 9)
-        var connection = MCPConnection(service: service)
+        let connection = MCPConnection(service: service)
         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
         let listed = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(2), "method": .string("tools/list")]))
