@@ -1,5 +1,16 @@
 # Axiom development continuation
 
+## Two live Mac documents, undo and independent file readback
+
+Parent `08d9f4ada4fe9692a97ac1cad90f12597340bae6`, `codex/cloud-student-20261231`, Build 65.
+Pre-push source fingerprint `ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661`.
+
+Integrated the real 08d9f4a interactions. Use the native window title attribute observed in the earlier tree. The current validator requires an independent file, unique document and block identities, the four edit counts and all three original canvases. Both packaged helpers read the second document without writing it. The original one-window archive remains independently testable. Swift ARM64 parsing, actionlint, Xcode scheme checks, 28 transport controls and the saved 18-file evidence replay passed. The focused job also requires the source, motion and card rendering tests.
+
+Linux checks cover syntax and the historical attachment controls only.
+Verify the packaged app with `python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on Apple Silicon. No new native or physical acceptance is inferred.
+
 ## Two live native documents and Undo/Redo
 
 Branch `codex/native-multiwindow-20261231`, parent `bcd082f1361b8c2b38900d9121bef90331404c96`.

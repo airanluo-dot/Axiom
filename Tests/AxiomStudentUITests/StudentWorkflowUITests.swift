@@ -70,7 +70,7 @@ final class StudentWorkflowUITests: XCTestCase {
         }
         addTeardownBlock(retainFinalState)
         var receipt: [String: Any] = [
-            "schemaVersion": 1, "test": "testTypedCurvesIntersectionsSaveAndReopen",
+            "schemaVersion": 2, "test": "testTypedCurvesIntersectionsSaveAndReopen",
             "appPath": appURL.path, "documentPath": document.path,
             "inputMethod": "visible native formula source editor; synthesized keyboard events",
             "expressions": ["y=(x²−4)/2", "y=x+2"],
@@ -177,18 +177,19 @@ final class StudentWorkflowUITests: XCTestCase {
                                          app: XCUIApplication, output: EvidenceState) throws -> [String: Any] {
         let windows = app.windows.containing(.any, identifier: "workspace.insert")
         try wait(windows, predicate: "count == 1", message: "Expected one original document before opening the independent window")
-        let originalTitle = windows.firstMatch.label
+        let originalTitle = windows.firstMatch.title
         try require(!originalTitle.isEmpty, "The original native document has no accessible window title")
         app.typeKey("n", modifierFlags: .command)
         try wait(windows, predicate: "count == 2", message: "New did not create a second live document window")
         let empty = app.windows.containing(.button, identifier: "新建表达式").firstMatch
         try require(empty.waitForExistence(timeout: 15), "The second document did not start empty")
-        let independentTitle = empty.label
+        let independentTitle = empty.title
         try require(!independentTitle.isEmpty && independentTitle != originalTitle,
                     "The two native documents have indistinguishable window titles")
-        let originalWindow = app.windows.matching(NSPredicate(format: "label == %@", originalTitle)).firstMatch
-        let independent = app.windows.matching(NSPredicate(format: "label == %@", independentTitle)).firstMatch
+        let originalWindow = app.windows.matching(NSPredicate(format: "title == %@", originalTitle)).firstMatch
+        let independent = app.windows.matching(NSPredicate(format: "title == %@", independentTitle)).firstMatch
         try require(originalWindow.exists, "Opening the second document replaced the first window")
+        try capture("07-new-window", app: app, output: output)
         independent.buttons["新建表达式"].firstMatch.click()
 
         let toggle = independent.descendants(matching: .any).matching(identifier: "formula.source.toggle").firstMatch
@@ -254,6 +255,8 @@ final class StudentWorkflowUITests: XCTestCase {
                     "Working in another document changed the original file bytes")
         return ["status": "passed", "newWindowCommand": "command-n",
                 "simultaneousDocumentWindows": 2, "computedSource": "2+3", "computedResult": "5",
+                "originalTitle": originalTitle, "independentTitle": independentTitle,
+                "originalIntersectionLabelsAfter": intersectionLabels(app),
                 "sidebarCounts": [1, 2, 1, 2], "undoCommand": "command-z",
                 "redoCommand": "command-shift-z", "documentPath": second.path,
                 "documentSHA256": digest(secondBytes), "separateDocumentAndBlockIDs": true,

@@ -103,14 +103,21 @@ def check_completed_canvases(ui, directory, before_file):
             'The UI did not complete the original typed student inputs')
     steps = ['new', 'type-two-formulas', 'draw-two-curves', 'show-exact-intersections', 'system-save-panel',
              'close', 'system-open-panel', 'read-both-editors', 'recheck-intersections-and-canvas', 'preserve-file-bytes']
+    require(ui.get('schemaVersion') in (1, 2), 'Unknown student receipt schema')
+    if ui['schemaVersion'] == 2:
+        steps += ['independent-window', 'insert-undo-redo', 'save-second-document', 'preserve-original-window-and-file']
     require(ui['completedSteps'] == steps, 'Missing or reordered native student steps')
     labels = ['交点，横坐标 -2，纵坐标 0，已证明', '交点，横坐标 4，纵坐标 6，已证明']
     require(ui['intersectionLabelsBeforeSave'] == ui['intersectionLabelsAfterReopen'] == labels,
             'The two proved UI intersection labels changed')
     images = []
-    for key, name in [('beforeSaveCanvas', '02-canvas-before-save.png'),
-                      ('afterReopenCanvas', '06-canvas-after-reopen.png')]:
-        canvas = ui[key]
+    captures = [(ui['beforeSaveCanvas'], '02-canvas-before-save.png'),
+                (ui['afterReopenCanvas'], '06-canvas-after-reopen.png')]
+    if ui['schemaVersion'] == 2:
+        window = ui['independentWindow']
+        require(window['originalIntersectionLabelsAfter'] == labels, 'The original inspector changed after a second window')
+        captures.append((window['originalCanvasAfter'], '08-original-after-independent-window.png'))
+    for canvas, name in captures:
         path = directory / name
         require(canvas['png'] == name and path.is_file() and not path.is_symlink()
                 and digest(path) == canvas['pngSHA256'], 'Retained Canvas PNG differs from UI receipt')
@@ -137,11 +144,36 @@ def check_completed_canvases(ui, directory, before_file):
             require(probe['expectedBlueStroke'] is probe['observedBlueStroke'] is (probe['curve'] == 'parabola')
                     and probe['expectedOrangeStroke'] is probe['observedOrangeStroke'] is (probe['curve'] == 'line'),
                     'The two independent Canvas color observations disagree with the selected curve')
-    require(images[0]['width'] == images[1]['width'] and images[0]['height'] == images[1]['height'],
+    require(len({(image['width'], image['height']) for image in images}) == 1,
             'The saved and reopened canvas dimensions differ')
     require(ui['canvasPNGHashesEqual'] is (images[0]['sha256'] == images[1]['sha256']),
             'The reported image equality does not match the actual files')
     return images
+
+
+def check_independent_window(ui, original, directory, before_file):
+    window = ui['independentWindow']
+    require(ui['studentFlowStatus'] == window['status'] == 'passed', 'Incomplete independent window')
+    require(window['simultaneousDocumentWindows'] == 2 and window['originalTitle'] and window['independentTitle']
+            and window['originalTitle'] != window['independentTitle'], 'Distinct document windows were not retained')
+    require(window['computedSource'] == '2+3' and window['computedResult'] == '5'
+            and window['sidebarCounts'] == [1, 2, 1, 2], 'Missing independent evaluation or edit history')
+    require(window['newWindowCommand'] == 'command-n' and window['undoCommand'] == 'command-z'
+            and window['redoCommand'] == 'command-shift-z', 'Missing native keyboard commands')
+    require(window['originalDocumentSHA256After'] == before_file, 'Independent edits affected the original file')
+    second = directory / 'IndependentWorkspace.axiom'
+    require(str(second) == window['documentPath'] and second.is_file() and not second.is_symlink()
+            and digest(second) == window['documentSHA256'], 'The second UI-saved file is missing or changed')
+    data = json.loads(second.read_text())
+    require(data['id'] != original['id'] and data['revision'] != original['revision'],
+            'Two workspaces share an identity or revision')
+    blocks = data['blocks']
+    require([(b['kind'], b['source'], b['enabled']) for b in blocks] ==
+            [('expression', '2+3', True), ('expression', '', True)], 'Saved independent block data changed')
+    ids = {b['id'] for b in blocks}
+    require(len(ids) == 2 and ids.isdisjoint(b['id'] for b in original['blocks'])
+            and window['separateDocumentAndBlockIDs'] is True, 'Saved block identities overlap')
+    return second, data, window['documentSHA256']
 
 
 def main():
@@ -231,6 +263,7 @@ def main():
         require(actual_version['version'] == expected_version, 'Binary release version differs from source')
         on_disk = json.loads(document_path.read_text())
         check_document(on_disk)
+        independent = None
         if args.ui_receipt:
             ui_path = args.ui_receipt.resolve()
             ui = json.loads(ui_path.read_text())
@@ -238,6 +271,8 @@ def main():
             receipt['nativeUIFileBinding'] = verify_ui_document_binding(document_path, ui_path, ui)
             if ui.get('status') == 'passed':
                 receipt['verifiedCanvases'] = check_completed_canvases(ui, ui_path.parent, before_file)
+                if ui['schemaVersion'] == 2:
+                    independent = check_independent_window(ui, on_disk, document_path.parent, before_file)
                 receipt['nativeUIAcceptance'] = 'reported-by-matching-ui-receipt; xcresult-required-by-runner'
         for protocol in ('CLI', 'MCP'):
             current = {'status': 'running'}
@@ -266,6 +301,12 @@ def main():
                     graph['result'] = call(protocol, 'plot2d', {'expression': block['source'], 'document': reopened,
                                                              'bounds': BOUNDS, 'samples': 64})
                     graph['check'] = check_curve(graph['result'], index)
+                if independent:
+                    other, expected, checksum = independent
+                    second = call(protocol, 'document.open', {'path': str(other)})
+                    require(second == expected and digest(other) == checksum, protocol + ' changed the independent document')
+                    current['independentDocument'] = second
+                    current['independentDocumentSHA256'] = checksum
                 current['status'] = 'passed'
             except Exception as error:
                 current.update(status='failed', error=str(error))
