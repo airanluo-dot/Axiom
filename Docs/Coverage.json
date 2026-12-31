@@ -3107,6 +3107,12 @@
           "record": "Docs/Evidence/Cloud-Student-cea46e9.json",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
           "scope": "Both proved intersections and both independent sets of 19 screen probes appeared on the original and reopened canvas."
+        },
+        {
+          "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+          "sourceFingerprint": "6226647e7ea38a2665ef65827f60e515c7c420c927aef8be30fb600cc3bc3532",
+          "record": "Docs/Evidence/Cloud-Verification76/Cloud-Trial76.json",
+          "scope": "Both real live adapters and configurations replayed the trial sample, editing the line, checking both intersections, undo, redo, save and peer reopen. No physical UI automation here."
         }
       ]
     },
@@ -6787,6 +6793,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52971447946",
           "record": "Docs/Evidence/NativeStatisticalUI-a69bcfd/Readback.json",
           "scope": "Actual command-z reverted only the applied boxplot position/height while retaining the earlier outlier setting. The original disk snapshot and Canvas assertions passed; the earlier student point/drag undo checks also passed. The strict integration and physical acceptance remain pending; all prior failures are retained."
+        },
+        {
+          "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+          "sourceFingerprint": "6226647e7ea38a2665ef65827f60e515c7c420c927aef8be30fb600cc3bc3532",
+          "record": "Docs/Evidence/Cloud-Verification76/Cloud-Trial76.json",
+          "scope": "Both real live adapters and configurations replayed the trial sample, editing the line, checking both intersections, undo, redo, save and peer reopen. No physical UI automation here."
         }
       ]
     },
@@ -7918,6 +7930,12 @@
           "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
           "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
           "scope": "The inspector displayed the proved (-2,0) and (4,6) automatically."
+        },
+        {
+          "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+          "sourceFingerprint": "6226647e7ea38a2665ef65827f60e515c7c420c927aef8be30fb600cc3bc3532",
+          "record": "Docs/Evidence/Cloud-Verification76/Cloud-Trial76.json",
+          "scope": "Both real live adapters and configurations replayed the trial sample, editing the line, checking both intersections, undo, redo, save and peer reopen. No physical UI automation here."
         }
       ]
     },
@@ -9044,6 +9062,16 @@
           "sourceCommit": "3bb243b29ed136afb6765a593c193b0092afe809",
           "record": "Docs/Evidence/Cloud-UIReview69-71.json",
           "scope": "Finder selected the correct file. The independent double-click did not activate the packaged app on the initial hosted runs. Opening from the app was successful."
+        },
+        {
+          "sourceCommit": "a500c36399d3317f949e3eb70e35623646c2ba52",
+          "record": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
+          "scope": "The saved document was selected in Finder but a different Axiom copy was the registered default and became the foreground application. The expected target instance did not activate. The original test remains failed."
+        },
+        {
+          "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+          "record": "Docs/Evidence/Cloud-Verification74/PRLayoutAndRouting.json",
+          "scope": "The saved document was selected in Finder but a different Axiom copy was the registered default and became the foreground application. The expected target instance did not activate. The original test remains failed."
         }
       ]
     },
@@ -11090,10 +11118,10 @@
     "verificationRecord": "Docs/DevelopmentProgress.md",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
-    "validation": "Math integration checkpoint before combined tests. Earlier results remain tied to the exact source and runner.",
+    "validation": "The fd9e946 Student interval ABI had 36 numeric, 17 boundary and 36 concurrent checks. Exact merged-source runs are recorded separately.",
     "ciStatus": "Combined Build 77 has not yet run.",
     "sourceIdentity": "The fingerprint covers release sources. Check actual commit and tree from the matching workflow before use.",
-    "releaseStatus": "Unpublished at this checkpoint. The first trial does not require a completed feature ledger or physical Mac testing.",
+    "releaseStatus": "Build 77 trial candidate under review. No release at this checkpoint.",
     "precedingMain": {
       "build": 75,
       "commit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
@@ -11230,6 +11258,11 @@
       "currentBuild76Validated": false
     },
     "studentIntervalParent": "e73f389758efa830a141d106a7c824bb465fc5a2",
-    "conicContractParent": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432"
+    "conicContractParent": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+    "priorBuild76": "Docs/Evidence/Cloud-Verification76/Cloud-Portable-0547844.json",
+    "priorBuild76CI": "https://github.com/airanluo-dot/Axiom/actions/runs/53000090320",
+    "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
+    "evidenceParent": "fd434ca0919d97d047538827b05be3835f0adabb",
+    "featureAndPhysicalAcceptanceRequired": false
   }
 }
