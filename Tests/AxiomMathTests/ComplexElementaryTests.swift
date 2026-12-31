@@ -61,6 +61,25 @@ final class ComplexElementaryTests: XCTestCase {
     func testFiniteExtremesAndTinyComponents() throws { try assertCases(["range"]) }
     func testPolesAndEntireUnderflowAreExplicit() throws { try assertCases(["diagnostic"]) }
 
+    func testNearUnitLogarithmKeepsPhaseAndSubnormalRealPart() throws {
+        let small = Double(sign: .plus, exponent: -537, significand: 1)
+        for name in ["ln", "log10", "log2"] {
+            let zero = try XCTUnwrap(NativeComplexElementary.applyIfSupported(name,
+                to: .init(real: 1, imaginary: -0.0), angleMode: .radians))
+            XCTAssertEqual(zero.real, 0)
+            XCTAssertEqual(zero.imaginary.sign, .minus, name)
+        }
+        // |1+i*2^-537|^2 = 1+2^-1074. The natural-log real
+        // component rounds to zero, but division by log(2) before final
+        // narrowing makes the base-two component one minimum subnormal.
+        let baseTwo = try XCTUnwrap(NativeComplexElementary.applyIfSupported("log2",
+            to: .init(real: 1, imaginary: small), angleMode: .radians))
+        XCTAssertEqual(baseTwo.real, .leastNonzeroMagnitude)
+        let justAbove = try XCTUnwrap(NativeComplexElementary.applyIfSupported("ln",
+            to: .init(real: 1, imaginary: small.nextUp), angleMode: .radians))
+        XCTAssertEqual(justAbove.real, .leastNonzeroMagnitude)
+    }
+
     func testAliasesAnglesBroadcastAndFunctionOverrides() throws {
         let radians = MathEngine(), degrees = MathEngine(angleMode: .degrees)
         let input = ComplexNumber(real: 1, imaginary: 1)

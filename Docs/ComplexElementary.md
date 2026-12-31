@@ -112,3 +112,38 @@ arithmetic branch retention, integral powers and cancellation.
 The root integration build must still run those Swift tests and the actual
 CLI/MCP. Apple ARM64 execution must run the same reference script in native CI;
 Linux results are not native Mac or physical UI acceptance.
+
+## Build 56 Darwin near-unit logarithm correction
+
+The completed Build 56 ARM64 receipt (`cb6aa41dd78ba3aa6b6e76cfe67863780896952b`,
+job `163741802475`, macOS 27.0.1) passed 137/140 C, CLI and MCP cases. The three
+failures were `ln`, `log10` and `log2` at the exact binary64 components supplied
+as `0.6+0.8i`. Their small nonzero real parts were already zero at the C ABI;
+the original source simply called `clog`. The [unaltered failure rows](Evidence/ComplexLogNearUnit-Build56-Before.json)
+retain the original response and source/member hashes. No internal libSystem
+algorithm is inferred from that observation.
+
+For the bounded region `0.5 <= x²+y² <= 2`, the adapter now evaluates the real
+logarithm as `log1p(x²+y²-1)/2`. Native
+[FMA](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/fma.3.html)
+recovers the two squared-product errors; a fixed five-term TwoSum expansion
+retains them through cancellation with one. Native
+[log1p](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/log1p.3.html)
+then consumes that small residual without rounding the norm to one first.
+The original `clog` imaginary component supplies the same principal branch
+and signed zero. Outside this bounded region, the platform result is retained.
+For an axis component exactly one and a subnormal square of the other, scaling
+before multiplication avoids double-rounding a representable real component
+to zero; logarithm base conversion occurs before that final narrowing as well.
+
+All original 140 inputs, expected values and tolerances remain unchanged.
+The corrected C source passes those 140 cases and 11 ABI controls on Linux,
+and the original 98 hyperbolic references/11 controls still pass. An additional
+[48-case independent C check](Evidence/ComplexLogNearUnit-Linux.json) covers
+coordinate permutations, reflections, conjugates, adjacent binary64 values,
+both region boundaries and the final subnormal rounding boundary, with
+mpmath 1.3.0 references independently agreeing at 500/650 decimal digits.
+One additional Swift regression covers phase/signed-zero preservation and
+the minimum-subnormal real parts of `ln`/`log2`. Its execution and the new
+Darwin result belong to the root integration build and subsequent native CI;
+they have not been run in this Linux subagent worktree.

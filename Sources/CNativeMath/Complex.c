@@ -80,6 +80,61 @@ static double complex scaled_atanh(double complex value)
                         cimag(reduced) + copysign(half_pi, cimag(value)));
 }
 
+/* Error-free TwoSum (under the ordinary IEEE round-to-nearest contract).
+ * It retains the rounding error of a+b without requiring a wider C type. */
+static void two_sum(double a, double b, double *sum, double *error)
+{
+    *sum = a + b;
+    const double virtual_b = *sum - a;
+    *error = (a - (*sum - virtual_b)) + (b - virtual_b);
+}
+
+/* log(hypot(x,y)) can lose the entire small real part when the rounded norm
+ * is one. In the bounded near-unit region, use 1/2*log1p(x*x+y*y-1).
+ * FMA recovers each squared-product error; a fixed five-term expansion keeps
+ * those errors through cancellation with one. This is the same logarithmic
+ * identity for all inputs in the region, not an expected-value correction.
+ * The platform clog imaginary part retains its principal branch/signed zero.
+ */
+static double complex near_unit_logarithm(double complex value, double divisor)
+{
+    const double complex logarithm = clog(value);
+    const double complex ordinary = make_complex(creal(logarithm) / divisor,
+                                                 cimag(logarithm) / divisor);
+    const double x = fabs(creal(value)), y = fabs(cimag(value));
+    const double largest = fmax(x, y), smallest = fmin(x, y);
+    if (largest < 0.5 || largest > 2.0) return ordinary;
+    const double xx = x * x, yy = y * y, sum = xx + yy;
+    if (sum < 0.5 || sum > 2.0) return ordinary;
+
+    /* If an axis component is exactly one and the other square is subnormal,
+     * forming the square and then halving can round a nonzero result twice
+     * into zero. Here log1p(b*b)/2 rounds as b*b/2: higher terms are below
+     * binary64 range. Scale b first, before the one rounded multiplication. */
+    if (largest == 1.0 && smallest < 0x1p-511)
+        return make_complex(((0.5 / divisor) * smallest) * smallest,
+                            cimag(ordinary));
+
+    const double terms[5] = {fma(x, x, -xx), xx, fma(y, y, -yy), yy, -1.0};
+    double expansion[5] = {0};
+    int length = 0;
+    for (int term = 0; term < 5; ++term) {
+        double accumulator = terms[term];
+        int next = 0;
+        for (int index = 0; index < length; ++index) {
+            double high, low;
+            two_sum(accumulator, expansion[index], &high, &low);
+            if (low != 0) expansion[next++] = low;
+            accumulator = high;
+        }
+        expansion[next++] = accumulator;
+        length = next;
+    }
+    double residual = 0;
+    for (int index = 0; index < length; ++index) residual += expansion[index];
+    return make_complex((0.5 * log1p(residual)) / divisor, cimag(ordinary));
+}
+
 /* The standard library has no sech/csch entry points. Use its cosh/sinh and
  * complex division in the ordinary range. Beyond |Re z| > 20 factor out the
  * growing exponential, so even subnormal representable reciprocals survive.
@@ -292,14 +347,13 @@ AxiomNativeStatus axiom_complex_elementary(AxiomComplexElementaryFunction operat
     case AXIOM_COMPLEX_ELEMENTARY_EXP: result = cexp(value); break;
     case AXIOM_COMPLEX_ELEMENTARY_LOG:
     case AXIOM_COMPLEX_ELEMENTARY_LOG10:
-    case AXIOM_COMPLEX_ELEMENTARY_LOG2:
+    case AXIOM_COMPLEX_ELEMENTARY_LOG2: {
         if (zero_complex(value)) return AXIOM_NATIVE_DOMAIN;
-        result = clog(value);
-        if (operation != AXIOM_COMPLEX_ELEMENTARY_LOG) {
-            const double divisor = operation == AXIOM_COMPLEX_ELEMENTARY_LOG10 ? log(10.0) : log(2.0);
-            result = make_complex(creal(result) / divisor, cimag(result) / divisor);
-        }
+        const double divisor = operation == AXIOM_COMPLEX_ELEMENTARY_LOG ? 1.0
+                             : operation == AXIOM_COMPLEX_ELEMENTARY_LOG10 ? log(10.0) : log(2.0);
+        result = near_unit_logarithm(value, divisor);
         break;
+    }
     case AXIOM_COMPLEX_ELEMENTARY_SQRT: result = csqrt(value); break;
     default: return AXIOM_NATIVE_UNSUPPORTED;
     }

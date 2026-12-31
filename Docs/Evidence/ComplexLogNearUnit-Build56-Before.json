@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
+  "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "nativeBackend": "Darwin libSystem C99 complex",
+  "artifactMember": "artifacts/complex/ComplexElementaryResults.json",
+  "artifactMemberSHA256": "43f8884dc3aaadfcbdc5620addfa81da10c4ca67324d858eb7eb10db3f48f18c",
+  "counts": {
+    "nativePassed": 137,
+    "nativeCaseCount": 140,
+    "cliPassed": 137,
+    "mcpPassed": 137,
+    "machineCaseCount": 140
+  },
+  "nativeFailures": [
+    {
+      "id": "ln-near-unit-magnitude",
+      "input": {
+        "real": "0.6",
+        "imaginary": "0.8",
+        "realHex": "0x1.3333333333333p-1",
+        "imaginaryHex": "0x1.999999999999ap-1"
+      },
+      "status": 0,
+      "real": 0.0,
+      "imaginary": 0.9272952180016123,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.dac670561bb50p-1",
+      "passed": false
+    },
+    {
+      "id": "log10-near-unit-magnitude",
+      "input": {
+        "real": "0.6",
+        "imaginary": "0.8",
+        "realHex": "0x1.3333333333333p-1",
+        "imaginaryHex": "0x1.999999999999ap-1"
+      },
+      "status": 0,
+      "real": 0.0,
+      "imaginary": 0.40271919627337316,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.9c626bc5dcb74p-2",
+      "passed": false
+    },
+    {
+      "id": "log2-near-unit-magnitude",
+      "input": {
+        "real": "0.6",
+        "imaginary": "0.8",
+        "realHex": "0x1.3333333333333p-1",
+        "imaginaryHex": "0x1.999999999999ap-1"
+      },
+      "status": 0,
+      "real": 0.0,
+      "imaginary": 1.3378042124509764,
+      "realHex": "0x0.0p+0",
+      "imaginaryHex": "0x1.567a563ced901p+0",
+      "passed": false
+    }
+  ],
+  "machineFailures": [
+    {
+      "id": "ln-near-unit-magnitude",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.927295218001612i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0.9272952180016123,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "ln-near-unit-magnitude",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.927295218001612i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0.9272952180016123,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.927295218001612i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0.9272952180016123,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "log10-near-unit-magnitude",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.402719196273373i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0.40271919627337316,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "log10-near-unit-magnitude",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.402719196273373i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0.40271919627337316,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.402719196273373i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0.40271919627337316,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "log2-near-unit-magnitude",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1.33780421245098i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.3378042124509764,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "log2-near-unit-magnitude",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1.33780421245098i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.3378042124509764,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1.33780421245098i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.3378042124509764,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    }
+  ],
+  "jobID": 163741802475
+}
