@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+  "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+  "branch": "codex/rational-partial-fractions-20261231",
+  "productBase": "1947e0dc5538adb2fbfee28e7e272b1dc23a6edc",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52967515673",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52967515673/job/163995150970",
+  "phase": "after",
+  "result": "success",
+  "sourceIdentity": {
+    "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+    "baseSource": "1947e0dc5538adb2fbfee28e7e272b1dc23a6edc",
+    "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/ElementaryIntegration.swift",
+      "Sources/AxiomMath/RationalPartialFractionIntegration.swift",
+      "Sources/AxiomMath/Symbolic.swift"
+    ],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "nativeExecuted": false
+  },
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "container": "swift:6.2-noble"
+  },
+  "version": {
+    "build": "67",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "before": {
+    "sourceCommit": "bb17c35dc7367c69aa93f9bcf34b36310f23a95c",
+    "sourceFingerprint": "38613830aaccc03a8cd473ed59e4249f14c3706360282826a5cf24fddac54675",
+    "record": "Docs/Evidence/RationalPartialFractions-Before-Summary.json",
+    "xctest": {
+      "count": 39,
+      "passed": 32,
+      "failed": 7,
+      "skipped": 0
+    },
+    "caseCount": 20,
+    "cliPassed": 4,
+    "mcpPassed": 4,
+    "operationRequestsPerInterface": 55
+  },
+  "after": {
+    "xctest": {
+      "count": 41,
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "originalSelectedMethods": 39,
+      "additionalQuadraticMethods": 2,
+      "groups": {
+        "AxiomAutomationTests.IntegrationContextOperationTests": 2,
+        "AxiomMathTests.ElementaryIntegrationTests": 5,
+        "AxiomMathTests.IntegrationFunctionContextTests": 8,
+        "AxiomMathTests.NativePolynomialSolveTests": 8,
+        "AxiomMathTests.RationalPartialFractionIntegrationTests": 9,
+        "AxiomMathTests.RationalPartialFractionQuadraticTests": 2,
+        "AxiomMathTests.SturmZeroRootSolveTests": 7
+      },
+      "xmlSHA256": "6705908c08b0ea70787cd6f3eed5cdc834a718b7a62283b448fa5e8ee4d807cf"
+    },
+    "swiftTestingCount": 0,
+    "protocolObservations": {
+      "CLI": {
+        "mathematicalCases": 20,
+        "passedCases": 20,
+        "primitiveSamples": 104,
+        "derivativeSamples": 104,
+        "componentIncrements": 39,
+        "domainErrorChecks": 56,
+        "actualOperationRequests": 303
+      },
+      "MCP": {
+        "mathematicalCases": 20,
+        "passedCases": 20,
+        "primitiveSamples": 104,
+        "derivativeSamples": 104,
+        "componentIncrements": 39,
+        "domainErrorChecks": 56,
+        "actualOperationRequests": 303
+      }
+    }
+  },
+  "referenceChecks": [
+    {
+      "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+      "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+      "caseCount": 20,
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "ff6207ff0d9f1ea59b958087ec5b122be9949e7e17e25fdc366544c08d21679f",
+        "axiom-mcp": "af2909cd1aaf86979cd7123a7e8f239f958525ae0aac6e8d8df64b56d4171a1b"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+      },
+      "requestCounts": {
+        "CLI": 303,
+        "MCP": 303
+      },
+      "path": "artifacts/rational-partial-fractions/ReferenceResults.json",
+      "sha256": "f29983a097cd98fe3bae734e8aa3856fa7c56242f7e62ed30e2da46071aa8dd1"
+    },
+    {
+      "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+      "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+      "caseCount": 21,
+      "cliPassed": 21,
+      "mcpPassed": 21,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "ff6207ff0d9f1ea59b958087ec5b122be9949e7e17e25fdc366544c08d21679f",
+        "axiom-mcp": "af2909cd1aaf86979cd7123a7e8f239f958525ae0aac6e8d8df64b56d4171a1b"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+      },
+      "requestCounts": null,
+      "path": "artifacts/polynomial-factor/ReferenceResults.json",
+      "sha256": "45c70693fc9201f04574d598e1b4524fa0f823ef306a3ab4453b23c023e534ae"
+    },
+    {
+      "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+      "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+      "caseCount": 22,
+      "cliPassed": 22,
+      "mcpPassed": 22,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "ff6207ff0d9f1ea59b958087ec5b122be9949e7e17e25fdc366544c08d21679f",
+        "axiom-mcp": "af2909cd1aaf86979cd7123a7e8f239f958525ae0aac6e8d8df64b56d4171a1b"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+      },
+      "requestCounts": null,
+      "path": "artifacts/sturm-zero-root-solve/ReferenceResults.json",
+      "sha256": "a6065ca8dd1d170085bc36e38ef2088777acc57d2f6c65cd64f0e1b51c7fb85f"
+    },
+    {
+      "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+      "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "ff6207ff0d9f1ea59b958087ec5b122be9949e7e17e25fdc366544c08d21679f",
+        "axiom-mcp": "af2909cd1aaf86979cd7123a7e8f239f958525ae0aac6e8d8df64b56d4171a1b"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+      },
+      "requestCounts": null,
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "sha256": "6baf3ebeb338fd423b1d20b9c51ef9d64c1949d6389afbef021f04cf2898dcaa"
+    }
+  ],
+  "binarySHA256": {
+    "axiom": "ff6207ff0d9f1ea59b958087ec5b122be9949e7e17e25fdc366544c08d21679f",
+    "axiom-mcp": "af2909cd1aaf86979cd7123a7e8f239f958525ae0aac6e8d8df64b56d4171a1b"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+  },
+  "fixedSHA256": {
+    "Docs/ValidationCases/RationalPartialFractionIntegration.json": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+    "script/test_rational_partial_fractions_reference.py": "d7f252a2a23dd8ac4e2c35c07fa66f52c6f01ea9318f1f97d6f94e27f8e406aa",
+    "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift": "a855246a2d5e08d34500d4b6aa22ef7c63aae16774b78522b30de2171154ea16",
+    "Tests/AxiomMathTests/ElementaryIntegrationTests.swift": "0e1de468c365e055fc69b0410a868a8d54e18ddefd3c316c4735148bb54d5d9d",
+    "Tests/AxiomMathTests/IntegrationFunctionContextTests.swift": "e0aca858745615686970cf5c1f8fdf697b968111d44d29134cc0924fb235cde8",
+    "Tests/AxiomAutomationTests/IntegrationContextOperationTests.swift": "c885e923efa32fd57fb45c39ec3deef3deca508b2b7faf06d475288bb2850343",
+    "Docs/ValidationCases/SturmZeroRootSolve.json": "11f23b1b07ee94f03bb1c573595f4c0aae4d473dc6a0a0c27331240ec6ff6cd4",
+    "Tests/Fixtures/polynomial-factor-reference.json": "6a21288415decabae346bf07a812fce09edcf5143a388fb27a563e44a5cb6a53",
+    "Docs/ValidationCases/ListControl.json": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7"
+  },
+  "fixedFilesUnchanged": true,
+  "additionalTestSHA256": {
+    "Tests/AxiomMathTests/RationalPartialFractionQuadraticTests.swift": "5405ad1c1c1280988e1d278b35cbcf1d3e44dde168bf78734f3e2d85fe7bb1ec"
+  },
+  "artifact": {
+    "id": 18329364884,
+    "name": "RationalPartialFractions-e37e012f20ab30522e6207707535005c9cfc5e38",
+    "size_in_bytes": 652254,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18329364884",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18329364884/zip",
+    "expired": false,
+    "created_at": "2026-12-31T12:54:25Z",
+    "expires_at": "2027-01-14T12:54:23Z",
+    "updated_at": "2026-12-31T12:54:25Z",
+    "digest": "sha256:dbea52d4ac7297f1c0ecb8ca15414c134b10f3361a66357e21dc785e715de020",
+    "workflow_run": {
+      "id": 52967515673,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/rational-partial-fractions-20261231",
+      "head_sha": "e37e012f20ab30522e6207707535005c9cfc5e38"
+    }
+  },
+  "completeJobLogCharacters": 7773547,
+  "rawReferenceJSONCharacters": 4213821,
+  "consolidatedReceiptCharacters": 5635538,
+  "rawFiles": {
+    "jobLog": "Docs/Evidence/RationalPartialFractions-After.log",
+    "reference": "Docs/Evidence/RationalPartialFractions-After-Reference.json",
+    "validation": "Docs/Evidence/RationalPartialFractions-After-Validation.json",
+    "xctestXML": "Docs/Evidence/RationalPartialFractions-After-Tests.xml"
+  },
+  "verificationIssues": [],
+  "passed": true,
+  "nativeMacExecuted": false,
+  "fullFeatureAcceptance": false,
+  "integration": {
+    "productFiles": [
+      "Sources/AxiomMath/ElementaryIntegration.swift",
+      "Sources/AxiomMath/RationalPartialFractionIntegration.swift",
+      "Sources/AxiomMath/Symbolic.swift"
+    ],
+    "testFiles": [
+      "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift",
+      "Tests/AxiomMathTests/RationalPartialFractionQuadraticTests.swift"
+    ],
+    "fixture": "Docs/ValidationCases/RationalPartialFractionIntegration.json",
+    "referenceCommand": "python3 script/test_rational_partial_fractions_reference.py --binary-dir .build/debug",
+    "mathematicalCasesPerInterface": 20,
+    "registeredScriptCount": 69,
+    "existingRootScriptsPreserved": 68,
+    "rootReferenceListCheckedAt": "f126b0a0944ac5890d1b0664be2aa16ff6b10b69",
+    "artifactDirectory": "artifacts/rational-partial-fractions",
+    "workflowChangesFromBefore": [
+      "AXIOM_PARTIAL_FRACTIONS_PHASE: before -> after",
+      "Run existing script/test_coverage_gate.py after version generation",
+      "Append RationalPartialFractionQuadraticTests to the unchanged original class filter"
+    ],
+    "collectorChangesFromBefore": [
+      "Require 41 methods in after phase, preserving the original 39",
+      "Require both named additional quadratic methods and their source SHA256",
+      "Retain the original fixedSHA256 set, raw reference bytes, protocol counts and all original strict failure checks"
+    ]
+  },
+  "scope": "Verified finite rational decomposition with exact coefficient identity and original-domain checks. Only rational linear/quadratic factors are integrated by this fallback. Irreducible higher factors, broader CAS completeness, source-integrated Mac and physical acceptance remain pending. No release-policy exception is included.",
+  "coefficientControlClarification": "The preserved large-coefficient substitution input is exactly 2^5000 (5001 binary digits); it is not subjected to the separate native factor coefficient limit."
+}

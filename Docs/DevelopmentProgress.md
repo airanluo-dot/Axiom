@@ -1,5 +1,46 @@
 # Axiom development continuation
 
+## Rational partial fractions: actual portable repair verified
+
+Source `e37e012f20ab30522e6207707535005c9cfc5e38` on
+`codex/rational-partial-fractions-20261231` passed
+[run 52967515673](https://github.com/airanluo-dot/Axiom/actions/runs/52967515673),
+job 163995150970. Fingerprint:
+`fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312`.
+
+The actual XML has 41 passing XCTest methods, zero failures and zero skips:
+all original 39 selected methods plus two additional quadratic sign/translation
+controls. Each real helper passes all 20 original mathematical cases, using
+303 operation requests per interface. The raw observations contain 104 allowed
+primitive values, 104 differentiated values, 39 connected-component increments
+and 56 original singular-input rejections per helper. These are checks inside
+20 fixed cases, not 303 separate features. The original 21 factor, 22 Sturm
+and 32 lazy-control cases also pass in both interfaces. All nine frozen file
+hashes match the original failure; the additional test file is recorded separately.
+
+The actual source difference from the verified base is exactly the three
+integration files. They reuse existing FLINT factors and exact GMP matrix RREF,
+verify reconstructed coefficients, and keep the old integration rules ahead of
+the new bounded fallback. Generated builtin qualification and the original
+`onDomain`/exclusion wrappers remain in place. The old coefficient control is
+exactly `2^5000` (5001 binary digits); no new factor limit is applied to that
+already supported direct substitution.
+
+All original before files remain unchanged. Complete after log, original
+ReferenceResults JSON, consolidated source-bound receipt, actual XML and
+artifact identity are permanent in `Evidence/RationalPartialFractions-After-*`
+and `Evidence/RationalPartialFractions-After.log`.
+CAS-010 now records only this `partial_pass`; all 358 identities/requirements
+and pending final acceptance remain unchanged. No new source has been run
+on macOS by this branch and no release policy/version is changed.
+
+The full reference list was compared with root source
+`f126b0a0944ac5890d1b0664be2aa16ff6b10b69`: all existing 68 script names remain,
+and the partial-fraction checker is the only addition, for 69.
+Full Linux/Mac integration must execute that combined source and preserve
+`artifacts/rational-partial-fractions` in its evidence upload. Its source
+fingerprint will differ; this portable result belongs only to the source above.
+
 ## Rational partial fractions: actual failing unchanged-product baseline
 
 Source `bb17c35dc7367c69aa93f9bcf34b36310f23a95c` on
@@ -11,8 +52,8 @@ Fingerprint: `38613830aaccc03a8cd473ed59e4249f14c3706360282826a5cf24fddac54675`.
 
 The actual XML has 39 methods: 32 passed, seven failed, zero skipped.
 All 30 retained methods pass. Of the nine fixed new methods, the six new
-functional groups and native-budget control fail; the existing 5000-bit
-coefficient substitution and cancellation controls pass.
+functional groups and native-budget control fail; the existing coefficient-2^5000
+substitution and cancellation controls pass.
 The actual CLI and MCP each pass 4/20 fixed mathematical cases, performing
 55 operation requests each. The independent reference receipt has no
 transport/setup issue. The first original request `1/(x^3-x)` returns

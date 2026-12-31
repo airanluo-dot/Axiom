@@ -5283,7 +5283,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5305,6 +5305,14 @@
           "record": "Docs/Evidence/RationalPartialFractions-Before-Summary.json",
           "testSource": "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift",
           "scope": "Actual Linux unchanged-product integration baseline: new fixed CLI/MCP cases pass 4/20 each with no verifier or transport issue; 7 of 9 new XCTest methods fail, all 30 retained methods pass. Original 21 factor, 22 Sturm and 32 lazy-control cases pass in both helpers. The missing finite partial-fraction path and its native budget control remain failed until a source-bound repair; complete/native acceptance is pending."
+        },
+        {
+          "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+          "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52967515673",
+          "record": "Docs/Evidence/RationalPartialFractions-After-Summary.json",
+          "testSource": "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift; Tests/AxiomMathTests/RationalPartialFractionQuadraticTests.swift",
+          "scope": "Actual Linux repair: all 41 selected XCTest methods pass, including the unchanged original 39 and two additional quadratic controls. Both helpers pass the unchanged 20 rational integration cases (303 real operations each, 104 primitive values, 104 derivatives, 39 component increments, 56 original-domain rejections); original 21 factor, 22 Sturm and 32 lazy cases pass. Frozen input/checker/original-test hashes match the permanently retained failed baseline. The finite FLINT/exact-RREF path verifies its coefficient identity; higher unsupported factors, Mac and complete CAS acceptance remain pending."
         }
       ]
     },
