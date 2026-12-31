@@ -89,6 +89,179 @@ extension MathMatrix {
         return try MathMatrix(rows)
     }
 
+
+    /// Rank and row equivalence are exact over the original rational or stored
+    /// binary64 components. Only the returned components are approximated.
+    func complexReducedRowEchelon(tolerance: Double) throws -> MathMatrix {
+        try Task.checkCancellation()
+        let m = rowCount, n = columnCount
+        guard 8 * m * n * min(m, n) <= 5_000_000 else {
+            throw MathError.resourceLimit("Complex RREF exceeds its scalar work budget")
+        }
+        var work = MatrixWorkBudget()
+        var original: [[(Rational, Rational)]] = []
+        var text = "", byteCount = 0
+        for row in values {
+            try Task.checkCancellation()
+            let parts = try row.map(Self.gaussianComponents)
+            var common = BigInteger.one
+            for (x, y) in parts {
+                for component in [x, y] {
+                    _ = try work.check(component)
+                    if component.isInteger { continue }
+                    let divisor = BigInteger.gcd(common, component.denominator)
+                    common = try common.quotientAndRemainder(dividingBy: divisor).quotient * component.denominator
+                    guard common.decimalDigitCount <= 100_000 else {
+                        throw MathError.resourceLimit("Complex RREF row denominator exceeds 100000 digits")
+                    }
+                }
+            }
+            original.append(parts)
+            for (x, y) in parts {
+                for component in [x, y] {
+                    let cleared = try work.check(component * Rational(common))
+                    guard cleared.isInteger else {
+                        throw MathError.nonConvergence("Complex RREF denominator clearing was not exact")
+                    }
+                    let token = cleared.numerator.description
+                    byteCount += token.utf8.count + (text.isEmpty ? 0 : 1)
+                    guard byteCount <= 4_194_304 else {
+                        throw MathError.resourceLimit("Complex RREF input exceeds 4 MiB")
+                    }
+                    if !text.isEmpty { text.append(";") }
+                    text.append(token)
+                }
+            }
+        }
+
+        try Task.checkCancellation()
+        var output: UnsafeMutablePointer<CChar>?
+        var length = 0
+        let status = text.utf8CString.withUnsafeBufferPointer {
+            axiom_gaussian_integer_rref(m, n, $0.baseAddress, $0.count - 1, &output, &length)
+        }
+        defer { axiom_native_free(output) }
+        try Task.checkCancellation()
+        if status == AXIOM_NATIVE_RESOURCE_LIMIT || status == AXIOM_NATIVE_ALLOCATION_FAILURE {
+            throw MathError.resourceLimit("Native complex RREF exceeds its coefficient, memory or work budget")
+        }
+        guard status == AXIOM_NATIVE_SUCCESS, let output, (5...16_777_216).contains(length) else {
+            throw MathError.nonConvergence("Native complex RREF failed (status \(status.rawValue))")
+        }
+        let representation = String(cString: output)
+        let tokens = representation.split(separator: ";", omittingEmptySubsequences: false)
+        guard representation.utf8.count == length, tokens.count == 3 + 2 * m * n,
+              let rank = Int(tokens[0]), String(rank) == tokens[0], (0...min(m, n)).contains(rank) else {
+            throw MathError.nonConvergence("Invalid native complex RREF representation")
+        }
+        let components = try tokens.dropFirst().enumerated().map { index, token -> BigInteger in
+            if index & 63 == 0 { try Task.checkCancellation() }
+            let value = try BigInteger(String(token))
+            guard value.description == token else {
+                throw MathError.nonConvergence("Invalid native complex RREF component")
+            }
+            return value
+        }
+        let u = components[0], v = components[1]
+        let norm = u * u + v * v
+        guard !norm.isZero else { throw MathError.nonConvergence("Zero native complex RREF denominator") }
+        var exact: [[(Rational, Rational)]] = []
+        var rows: [[MathValue]] = []
+        var certified = true
+        for i in 0..<m {
+            try Task.checkCancellation()
+            var exactRow: [(Rational, Rational)] = []
+            var row: [MathValue] = []
+            for j in 0..<n {
+                let index = 2 + 2 * (i * n + j)
+                let a = components[index], b = components[index + 1]
+                let x = try work.check(Rational(a * u + b * v, norm))
+                let y = try work.check(Rational(b * u - a * v, norm))
+                let z = try Self.projectPair(x, y)
+                exactRow.append((x, y))
+                row.append(.complex(z))
+                if try !Self.projectionCertified(x, rounded: z.real, tolerance: tolerance)
+                    || !Self.projectionCertified(y, rounded: z.imaginary, tolerance: tolerance) {
+                    certified = false
+                }
+            }
+            exact.append(exactRow)
+            rows.append(row)
+        }
+        var pivots: [Int] = []
+        for i in 0..<m {
+            let first = exact[i].firstIndex { !$0.0.isZero || !$0.1.isZero }
+            if i >= rank {
+                guard first == nil else { throw MathError.nonConvergence("Nonzero trailing native RREF row") }
+                continue
+            }
+            guard let first, first > (pivots.last ?? -1),
+                  exact[i][first].0 == 1, exact[i][first].1.isZero else {
+                throw MathError.nonConvergence("Invalid native RREF pivot")
+            }
+            for other in 0..<m where other != i {
+                guard exact[other][first].0.isZero, exact[other][first].1.isZero else {
+                    throw MathError.nonConvergence("Noncanonical native RREF pivot column")
+                }
+            }
+            pivots.append(first)
+        }
+        let result = try MathMatrix(rows)
+        if !certified {
+            // An inconclusive sufficient entrywise bound is not a failure.
+            // Check the actual rounded reconstruction from ORIGINAL input bits
+            // and rationals, using the certified input pivot columns.
+            try verifyComplexRREFReconstruction(original: original, reduced: result,
+                                                pivots: pivots, tolerance: tolerance)
+        }
+        return result
+    }
+
+    private func verifyComplexRREFReconstruction(
+        original: [[(Rational, Rational)]], reduced: MathMatrix,
+        pivots: [Int], tolerance: Double
+    ) throws {
+        var work = MatrixWorkBudget()
+        let rounded = try reduced.values.prefix(pivots.count).map { row in
+            try row.map(Self.gaussianComponents)
+        }
+        var coefficientNorm: Rational = 0, reducedNorm: Rational = 0
+        for row in original {
+            var sum: Rational = 0
+            for pivot in pivots {
+                let (x, y) = row[pivot]
+                sum = try work.check(sum + Self.absolute(x) + Self.absolute(y))
+            }
+            coefficientNorm = max(coefficientNorm, sum)
+        }
+        for row in rounded {
+            var sum: Rational = 0
+            for (x, y) in row { sum = try work.check(sum + Self.absolute(x) + Self.absolute(y)) }
+            reducedNorm = max(reducedNorm, sum)
+        }
+        let scale = try work.check(coefficientNorm * reducedNorm)
+        let limit = try work.check(Rational(exactBinary64: tolerance) * max(1, scale))
+        for i in original.indices {
+            try Task.checkCancellation()
+            var rowResidual: Rational = 0
+            for j in 0..<columnCount {
+                var real: Rational = 0, imaginary: Rational = 0
+                for (k, pivot) in pivots.enumerated() {
+                    let (a, b) = original[i][pivot], (x, y) = rounded[k][j]
+                    let realProduct = try work.check(a * x - b * y)
+                    let imaginaryProduct = try work.check(a * y + b * x)
+                    real = try work.check(real + realProduct)
+                    imaginary = try work.check(imaginary + imaginaryProduct)
+                }
+                let (a, b) = original[i][j]
+                rowResidual = try work.check(rowResidual + Self.absolute(real - a) + Self.absolute(imaginary - b))
+            }
+            guard rowResidual <= limit else {
+                throw MathError.nonConvergence("The rounded complex RREF exceeds the requested relative reconstruction tolerance")
+            }
+        }
+    }
+
     private static func absolute(_ q: Rational) -> Rational { q.numerator.isNegative ? -q : q }
 
     /// For B the rounded inverse, |B - A⁻¹| ≤ t |B| entry by entry

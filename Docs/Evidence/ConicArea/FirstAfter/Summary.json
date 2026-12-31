@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-31T15:24:27.205702+00:00",
+  "sourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+  "baseCommit": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+  "productSourcesTree": "f8e2050429f8ecdd5a8f79397fa9a85d408cdca0",
+  "baseProductSourcesTree": "d4216f7ceb26dac6ed69b5547fb61afedd536bfe",
+  "sourceFingerprint": "bcdcf771033a7ed651b024cda07adae5dc474f0cf82efdcd3efa21b2efa15a4e",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52989990410",
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "runID": 52989990410,
+  "jobID": 164069877153,
+  "conclusion": "failure",
+  "xctest": {
+    "elements": 190,
+    "unique": 190,
+    "failedMethodCount": 1,
+    "failureElements": 1,
+    "errorElements": 0,
+    "skips": 0,
+    "failedMethods": [
+      {
+        "class": "AxiomAutomationTests.ConicAreaOperationTests",
+        "name": "testIndependentTransformCompositionsRetainAreaScaling",
+        "failure": true,
+        "error": false,
+        "skipped": false
+      }
+    ]
+  },
+  "results": {
+    "ReferenceResults.json": {
+      "sourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+      "caseCount": 35,
+      "verificationIssues": [],
+      "cliPassed": 34,
+      "mcpPassed": 33,
+      "passed": false
+    },
+    "ConicReferenceResults.json": {
+      "sourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+      "caseCount": 14,
+      "verificationIssues": [],
+      "cliPassed": 14,
+      "mcpPassed": 14,
+      "passed": true
+    },
+    "PlanarReferenceResults.json": {
+      "sourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+      "caseCount": 152,
+      "verificationIssues": [],
+      "cliPassed": 152,
+      "mcpPassed": 152,
+      "passed": true
+    },
+    "CenteredReferenceResults.json": {
+      "sourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+      "caseCount": 14,
+      "verificationIssues": [],
+      "cliPassed": 14,
+      "mcpPassed": 14,
+      "passed": true
+    },
+    "ArcReferenceResults.json": {
+      "sourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+      "verificationIssues": [],
+      "caseCount": 24,
+      "roundTripCount": 14,
+      "passed": true
+    },
+    "ReferenceControls.json": {
+      "passed": true,
+      "referenceControlCount": 27
+    },
+    "NativeResults.json": {
+      "sourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+      "verificationIssues": [],
+      "caseCount": 15,
+      "passedCount": 15,
+      "passed": true
+    }
+  },
+  "failedRequests": [
+    {
+      "id": "negative-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "area(dilate(ellipse((0,0),2,1),(0,0),-3))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-area",
+        "coefficients": [
+          "1/36",
+          "0",
+          "1/9",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-020",
+          "GEO-033"
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Independent real-value reference differs"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "56.5486677646163",
+            "value": {
+              "real": {
+                "_0": 56.54866776461628
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Independent real-value reference differs"
+        ],
+        "reply": {
+          "id": "negative-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"56.5486677646163\",\"value\":{\"real\":{\"_0\":56.54866776461628}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "56.5486677646163",
+              "value": {
+                "real": {
+                  "_0": 56.54866776461628
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stored-document-measure",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "measure",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "e",
+                "label": "e",
+                "construction": {
+                  "conic": {
+                    "_0": {
+                      "ellipse": {
+                        "center": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "semiMajor": 2,
+                        "semiMinor": 1,
+                        "rotation": 0
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "r",
+                "label": "r",
+                "construction": {
+                  "rotate": {
+                    "object": "e",
+                    "center": "o",
+                    "angle": 0
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "r",
+          "measurement": "area"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-area",
+        "coefficients": [
+          "1/4",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "outputKind": "number",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-020",
+          "GEO-033"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": 6.283185307179586
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "MCP text and structured response disagree",
+          "The measured area differs from the independent final binary64 projection",
+          "CLI/MCP results differ"
+        ],
+        "reply": {
+          "id": "stored-document-measure",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "6.283185307179586",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 6.283185307179586
+            }
+          }
+        }
+      }
+    }
+  ],
+  "diagnosis": {
+    "negativeDilation": {
+      "idealInput": "area(dilate(ellipse((0,0),2,1),(0,0),-3))",
+      "originalExpectedBinary64": "56.548667764616276",
+      "actualBinary64": "56.54866776461628",
+      "existingProjectionContract": "GeometryDocument.projectedImage retains ordinary binary64 coefficient scale and approximate types; MathGeometryObject has arcSource but no conicSource.",
+      "independentStoredCoefficientRatios": [
+        "2001599834386887/72057594037927936",
+        "0",
+        "2001599834386887/18014398509481984",
+        "0",
+        "0",
+        "-1"
+      ],
+      "independentStoredAreaPiCoefficient": "36028797018963968/2001599834386887",
+      "nextVerification": "Read the actual transformed coefficients through the same helper and assert each binary64 bit pattern before using the stored-coefficient area reference. Do not loosen ULP tolerance."
+    },
+    "scalarMCP": {
+      "id": "stored-document-measure",
+      "actualScalar": 6.283185307179586,
+      "actualStructuredContent": {
+        "result": 6.283185307179586
+      },
+      "cause": "The new fixture omitted the existing numericScalar opt-in used by unpack_mcp. The product's numeric tool-result envelope is declared by MCPConnection.toolResult.",
+      "nextVerification": "Keep original payloads and add the explicit fixture contract plus malformed-envelope/text disagreement controls; do not modify product MCP or shared unwrapping."
+    }
+  },
+  "nativeLibrary": {
+    "sha256": "29e40006dc8542d7c8c56fd2d68a7a8659222b1e76e823dbacce9a1a9dbff58f",
+    "sourceSHA256": "5dd37a2ac98d8fe38650f06e29a4109a4ce01121ab5feae3b87b1979fdd75eb1",
+    "loadedImages": {
+      "arb_sqrt": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "317415fa387d06563ab283983c6dd813e4ee65b758e6fa00ae0cb3152d310475"
+      },
+      "arb_const_pi": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "317415fa387d06563ab283983c6dd813e4ee65b758e6fa00ae0cb3152d310475"
+      },
+      "arb_get_interval_mpfr": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "317415fa387d06563ab283983c6dd813e4ee65b758e6fa00ae0cb3152d310475"
+      },
+      "mpfr_get_d": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+        "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+      },
+      "__gmpq_canonicalize": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0",
+        "sha256": "469ebf30a55a118e59b5f06a46b9cf3ef91fe216c8406eb7834fc00c8c0f405b"
+      }
+    }
+  },
+  "sourceArtifacts": [
+    {
+      "id": 18339373603,
+      "name": "Conic-area-728f81232f3ed701f654b72ec32451e9ea73b8c5",
+      "size_in_bytes": 207663,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18339373603",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18339373603/zip",
+      "expired": false,
+      "created_at": "2026-12-31T15:27:04Z",
+      "expires_at": "2027-01-14T15:27:04Z",
+      "updated_at": "2026-12-31T15:27:04Z",
+      "digest": "sha256:b3681dad880c24744a333cce4b1f52c5ddb72e07ae397888467e9526007f4f85",
+      "workflow_run": {
+        "id": 52989990410,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/conic-area-20261231",
+        "head_sha": "728f81232f3ed701f654b72ec32451e9ea73b8c5"
+      }
+    }
+  ],
+  "rawLog": {
+    "path": "job.log",
+    "bytes": 2777463,
+    "sha256": "1b9f1ab1682512e2e86d3d45cf4d6724bbcef8bad1a5324c5e7c2bcce68b8f82"
+  },
+  "files": [
+    {
+      "path": "tests.xml",
+      "status": "present",
+      "bytes": 30907,
+      "sha256": "1421d23491d00a477abbf3b44993bac1525a26a5086e1dd8840b427fc7f4faf0"
+    },
+    {
+      "path": "SourceIdentity.json",
+      "status": "present",
+      "bytes": 733,
+      "sha256": "2b9a5eb08e8bf580b86423d774371a752a155fb9f248545b7a04053d6f038de8"
+    },
+    {
+      "path": "ReferenceResults.json",
+      "status": "present",
+      "bytes": 94911,
+      "sha256": "6768ae399990c34a35287010626d43003112171d3993ccd7c366756c65afa901"
+    },
+    {
+      "path": "ConicReferenceResults.json",
+      "status": "present",
+      "bytes": 85148,
+      "sha256": "d207219c08af3a0dbc061d8c246993dfdf69cf60679b7734f338c9914219273a"
+    },
+    {
+      "path": "PlanarReferenceResults.json",
+      "status": "present",
+      "bytes": 622846,
+      "sha256": "ef00d757f84be1cb47588ee5d41857093f4bfd84ede1504e2849cece3c61e8b0"
+    },
+    {
+      "path": "ArcReferenceResults.json",
+      "status": "present",
+      "bytes": 308335,
+      "sha256": "0b42765e091f9ca1824281fe802a01c5e095d4174fc9cf95f745a7c2b7caed84"
+    },
+    {
+      "path": "ReferenceControls.json",
+      "status": "present",
+      "bytes": 1054,
+      "sha256": "90e53969327cd78dd9c8a748225541eb6552f98d3625c610e11692c56f80c141"
+    },
+    {
+      "path": "CenteredReferenceResults.json",
+      "status": "present",
+      "bytes": 77391,
+      "sha256": "d75af750e0885d068a8b5ee8a7ebb480844c51fb63f717cc6a5c029fe31d8641"
+    },
+    {
+      "path": "NativeResults.json",
+      "status": "present",
+      "bytes": 9170,
+      "sha256": "8c70d5ba285f52d239f577b91fc46f8b18f0b8dcbabcf03b8642b2f6a225dc6b"
+    }
+  ],
+  "limits": [
+    "Original 35 requests and expectations are unchanged in this run.",
+    "One ideal-source expectation and one missing scalar-envelope declaration remain unresolved at this checkpoint; the run is not described as passed.",
+    "Linux only; no new macOS, UI or physical acceptance."
+  ]
+}

@@ -431,6 +431,8 @@ public enum GeometryMeasurements {
         case .conic(.ellipse(let center, let a, let b, let angle)):
             try MathGeometryObject(kind: .ellipse, points: [center.mathPoint],
                                    parameters: [.real(a), .real(b), .real(angle)]).planarMeasurement("area")
+        case .conic(.quadratic(let a, let b, let c, let d, let e, let f)):
+            try MathGeometryObject(kind: .conic, parameters: [a, b, c, d, e, f].map { .real($0) }).planarMeasurement("area")
         default: throw GeometryError.unsupported("This object has no finite enclosed area supported by this operation.")
         }
     }

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T15:42:52.125734+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 73,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "16ba7eab0a96819260659a245bdc779b66be3de0",
+  "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'ConicAreaTests|ConicAreaDocumentTests|ConicAreaOperationTests|ScientificFunctionTests|CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|CenteredConicRangeTests|AffineZeroOrientationTests|AffineFinalProjectionTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests' --xunit-output <file>",
+    "python3 script/test_conic_area_reference.py --self-test",
+    "python3 script/test_conic_area_reference.py",
+    "python3 script/test_conic_area_native.py",
+    "python3 script/test_complex_matrix_rref_reference.py"
+  ],
+  "summary": "Verified the difference between a directly transformed ellipse and explicitly rounded input coefficients. The original 35 inputs and expectations remain unchanged. Three additional protocol cases inspect both forms and the area of the explicitly rounded equation. The expanded 38-case suite passes on each interface, as do 192 selected XCTest, 15 direct ABI checks and all 31 retained complex RREF cases per helper.",
+  "details": {
+    "originalFixtureCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+    "alternateFixtureCommit": "7e5d5de170e7d8e96d9f226b215a5476473f23cb",
+    "integratedSHA256": "052f1ce598462027edd579de94a2b7c4049ed7f238d53426b57c8a1ad95f2176",
+    "additionalInputs": [
+      "negative-dilation-returned-coefficients",
+      "explicitly-rounded-conic-coefficients",
+      "explicitly-rounded-conic-area"
+    ]
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-006": "The exactly scalable homogeneous image and the explicitly rounded polynomial are distinct inputs, separated by one ULP in area.",
+    "GEO-020": "Verified full conic area and the represented coefficients without loosening a numeric tolerance."
+  },
+  "files": [
+    {
+      "path": "logs/tests.xml",
+      "bytes": 31203,
+      "sha256": "c62dada7d54853ac41a1ee28af43627bd0e6b3a269706c4f6f7f2ebaccc8bb0a"
+    },
+    {
+      "path": "logs/after.log",
+      "bytes": 26927,
+      "sha256": "23ab501fff9a6e0070dbc979948506cdca3d679c77909c39e138a9e87bdc6697"
+    },
+    {
+      "path": "logs/oracle.log",
+      "bytes": 1515,
+      "sha256": "48dab728355cc06ed6ddca9ca4aa3fe2a1fb9dc6a1a6f2093e4e6b0879f18edc"
+    },
+    {
+      "path": "artifacts/conic-area/ReferenceResults.json",
+      "bytes": 111282,
+      "sha256": "0b4f9232ee66aca2d91178f79a935e439d89e51081806e5b54464026c9ab62f3"
+    },
+    {
+      "path": "artifacts/conic-area/ReferenceControls.json",
+      "bytes": 1699,
+      "sha256": "5912e6f594064e6000ba5ecf77999d228379db97d5a746bd3f2f1588fdac7cd0"
+    },
+    {
+      "path": "artifacts/conic-area/NativeResults.json",
+      "bytes": 9170,
+      "sha256": "e14d8820af42e9acc74d39a5bf7acf37508ca8527bf73691cf23009a4f4da09a"
+    },
+    {
+      "path": "artifacts/complex-matrix-rref/ReferenceResults.json",
+      "bytes": 238759,
+      "sha256": "9de9260ce48655b5f50c5329e3cc426ae0fcc86e1926ea18752fe0ca052cb3bf"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.zip",
+    "sha256": "6df27daf26c3864dccd0d00d02d0608bbf18ba118942629d75118b45c39cf106",
+    "bytes": 37500
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "run": 52983806686,
+  "job": 164049201833,
+  "conclusion": "failure",
+  "head": "e287452320df694fd15e0ed5bc8f60d59e1027d0",
+  "checkout": "3bb243b29ed136afb6765a593c193b0092afe809",
+  "headAndCheckoutTree": "33934040bbc8f6a408f3445ac07cebcb223c56ba",
+  "sourceFingerprint": "132f9b877ee90dbbfd6e4c724f07bd92d8d9b2f4022be3f25d19db764e783799",
+  "worktreeChanges": [],
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "originalXML": [
+    {
+      "path": "native-tests.xml",
+      "cases": 1578,
+      "unique": 1578,
+      "fail": 0,
+      "error": 0,
+      "skip": 0
+    },
+    {
+      "path": "native-tests-swift-testing.xml",
+      "cases": 137,
+      "unique": 137,
+      "fail": 0,
+      "error": 0,
+      "skip": 0
+    }
+  ],
+  "student": {
+    "testMethods": 2,
+    "passed": 2,
+    "failed": 0,
+    "uiTestExecution": "passed",
+    "verificationIssues": []
+  },
+  "sourceSpecificSuccessfulReceipts": [
+    "UIResults.json",
+    "StatisticalUIResults.json",
+    "StatisticalSettingsUIResults.json",
+    "PointCoordinateCopy.json",
+    "ReadbackResults.json",
+    "StatisticalReadbackResults.json",
+    "AutosaveResults.json"
+  ],
+  "failures": [
+    {
+      "step": "CLI and MCP interoperability",
+      "observed": "test_rational_partial_fractions_reference.py: exit 1",
+      "limitation": "The original outer receipt lacks the new per-phase transport observations. Separate c215 parser fix evidence must not be retroactively applied."
+    },
+    {
+      "step": "Check Finder selection and double-click the original student document",
+      "observed": "Finder double-click did not activate the configured Axiom application"
+    }
+  ],
+  "archive": {
+    "bytes": 725420,
+    "SHA256": "77e38c8dabc70c6d4ce921a71df368e366061e6bb8237f73f7c7e92aab4f34a1",
+    "kind": "Root-created selected original decoded evidence plus complete decoded job log; not an official artifact ZIP",
+    "members": [
+      {
+        "path": "native-tests.xml",
+        "bytes": 254075,
+        "SHA256": "2ddaaa258b0db6073be65a5f4de67d95fa5e5bafe48ed3547c7381903977a87e"
+      },
+      {
+        "path": "native-tests-swift-testing.xml",
+        "bytes": 19939,
+        "SHA256": "0b7eda675c420d2f1fad5f474b7ef9988b5346d436df7aa44db0ef265b067657"
+      },
+      {
+        "path": "NativeMethods.json",
+        "bytes": 5497,
+        "SHA256": "bbcf0e52868731f0ee11063b824ba739223f0650a293ed4bb9e68aeca5b84a4c"
+      },
+      {
+        "path": "NativeStudentUIResults.json",
+        "bytes": 23337,
+        "SHA256": "049dd64c64d78522f4a1c121d9a6d8e438a787c6cc85c66701ca4c2fab7c002e"
+      },
+      {
+        "path": "UIResults.json",
+        "bytes": 25669,
+        "SHA256": "98397adfbe0a41120b397fa22e5c5a51ce608360d1a5052e2cb35cda837e9cbd"
+      },
+      {
+        "path": "StatisticalUIResults.json",
+        "bytes": 33822,
+        "SHA256": "f91566193c16758381f28d6d718d4d81caa44776ca6cc8fadbdd4a33d168b7f2"
+      },
+      {
+        "path": "StatisticalSettingsUIResults.json",
+        "bytes": 83590,
+        "SHA256": "58cfc43ed216adac151e4386a488b7ab43551afe3847402cd46a2361af2b1bb7"
+      },
+      {
+        "path": "PointCoordinateCopy.json",
+        "bytes": 1127,
+        "SHA256": "c50e3b685c844800784ffb04a40ad52a21b8dd4e8341d88f29d0931f2454b145"
+      },
+      {
+        "path": "ReadbackResults.json",
+        "bytes": 160191,
+        "SHA256": "da863e32a15f6e2a99e5787e6933ad53c8dae0f6aa90d23f824b38096ef6a012"
+      },
+      {
+        "path": "StatisticalReadbackResults.json",
+        "bytes": 190286,
+        "SHA256": "e94eb470c80c78d40fd771380adff5d70876098577aa9103ef6e3aac047f2b41"
+      },
+      {
+        "path": "AutosaveResults.json",
+        "bytes": 7167,
+        "SHA256": "225097cb4a4397c54d194993a70b628225f5ed122b40aa71a8883129884e9666"
+      },
+      {
+        "path": "Logs/test-without-building.log",
+        "bytes": 405428,
+        "SHA256": "a8ad3a45fe17fb2df74f5eb897ce9800a1f541f26d3b63cc2c985102ade8eefd"
+      },
+      {
+        "path": "Logs/xcresult-summary.log",
+        "bytes": 1014,
+        "SHA256": "e7a6d060442dbd7ea1bab334aacb005328d6dc9c1ce25860788b3b55f9814bf7"
+      },
+      {
+        "path": "Logs/read-only-cli-mcp.log",
+        "bytes": 136,
+        "SHA256": "1933876206e82ec241078251d174339b69f143e361ca6730b19231cbdfc71b1b"
+      },
+      {
+        "path": "OriginalJob.log",
+        "bytes": 4230633,
+        "SHA256": "7dceb6052e010282712bc2ef1442fe880c488645546c7e5e33c32222e6d4dd4f"
+      }
+    ]
+  },
+  "rootReadback": "14 original envelope members verified for sequence, decoded bytes and SHA256; originals and full decoded job log retained.",
+  "physicalMacAcceptance": "pending",
+  "currentIntegratedSourceValidated": false
+}

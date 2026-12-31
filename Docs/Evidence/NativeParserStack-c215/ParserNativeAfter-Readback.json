@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "readerSourceCommit": "16f7edadecd72c7d88e3c5421698d3e06d3976c2",
+  "readerRunID": "52990494230",
+  "originalRunID": 52988233315,
+  "originalJobID": 164063982492,
+  "originalSourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+  "artifacts": [
+    {
+      "originalMetadata": {
+        "id": 18338837984,
+        "node_id": "MDg6QXJ0aWZhY3QxODMzODgzNzk4NA==",
+        "name": "Axiom-rational-debug-c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+        "size_in_bytes": 192615,
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18338837984",
+        "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18338837984/zip",
+        "expired": false,
+        "digest": "sha256:e29d529ab369a334f1c3de56ef9d7cb3f4d415aa7c2457be8f66be937eda9197",
+        "created_at": "2026-12-31T15:13:24Z",
+        "updated_at": "2026-12-31T15:13:24Z",
+        "expires_at": "2027-01-14T15:13:22Z",
+        "workflow_run": {
+          "id": 52988233315,
+          "repository_id": 1518101032,
+          "head_repository_id": 1518101032,
+          "head_branch": "codex/cloud-rational-native-20261231",
+          "head_sha": "c215854b9d8c836cfa8c5af4889bb52398f31cb8"
+        }
+      },
+      "filename": "c215-Darwin-Debug.zip",
+      "zipBytesVerified": 192615,
+      "zipSHA256Verified": "e29d529ab369a334f1c3de56ef9d7cb3f4d415aa7c2457be8f66be937eda9197",
+      "members": [
+        {
+          "path": "ReferenceResults.json",
+          "bytes": 4252914,
+          "sha256": "5cc666e8a5d6522bb751acb82b9c9150b1702014f29e39db6c4b6e3deb51d6ee",
+          "crc32": 1141314773
+        },
+        {
+          "path": "diagnostic/Stages.json",
+          "bytes": 1717,
+          "sha256": "fdeb0559857a9e5867f9f27b8e88647155f1bc176aed4b9949a2a94e39f91e9d",
+          "crc32": 4170763355
+        }
+      ],
+      "observations": {
+        "ReferenceResults.json": {
+          "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+          "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+          "sourceFingerprintAfter": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+          "worktreeChanges": [],
+          "system": "Darwin",
+          "architecture": "arm64",
+          "version": {
+            "build": "71",
+            "displayName": "Axiom 0.1.0 Beta 1",
+            "version": "0.1.0-beta.1"
+          },
+          "caseCount": 20,
+          "cliPassed": 20,
+          "mcpPassed": 20,
+          "requestCounts": {
+            "CLI": 303,
+            "MCP": 303
+          },
+          "passed": true,
+          "verificationIssues": [],
+          "binarySHA256": {
+            "axiom": "68a2fb9c7f4310aec26a1777b04cabe1954975b1580d2fce5c4bd6ae72c00222",
+            "axiom-mcp": "63c3e070a4aa31adb690a3ea2a30731f4f9731391a03862cece753c8f43be376"
+          },
+          "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+          "scriptSHA256": "8dbe0ba49cd7df606ba9bfcee0627f09da690a535d1d7963cf1747be0c927988"
+        }
+      }
+    },
+    {
+      "originalMetadata": {
+        "id": 18338159229,
+        "node_id": "MDg6QXJ0aWZhY3QxODMzODE1OTIyOQ==",
+        "name": "Axiom-rational-release-c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+        "size_in_bytes": 192052,
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18338159229",
+        "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18338159229/zip",
+        "expired": false,
+        "digest": "sha256:b52cd346d6755f3bddcd20a6a06ca8210e597a37cbea3792bd6fdb00fbda31d0",
+        "created_at": "2026-12-31T15:16:02Z",
+        "updated_at": "2026-12-31T15:16:02Z",
+        "expires_at": "2027-01-14T15:16:01Z",
+        "workflow_run": {
+          "id": 52988233315,
+          "repository_id": 1518101032,
+          "head_repository_id": 1518101032,
+          "head_branch": "codex/cloud-rational-native-20261231",
+          "head_sha": "c215854b9d8c836cfa8c5af4889bb52398f31cb8"
+        }
+      },
+      "filename": "c215-Darwin-Release.zip",
+      "zipBytesVerified": 192052,
+      "zipSHA256Verified": "b52cd346d6755f3bddcd20a6a06ca8210e597a37cbea3792bd6fdb00fbda31d0",
+      "members": [
+        {
+          "path": "ReferenceResults.json",
+          "bytes": 4251809,
+          "sha256": "f765328e978c71fbec0d64cb30a541cb98d536a46c17f524cc9ebe05a9b4c9a3",
+          "crc32": 3466688156
+        },
+        {
+          "path": "diagnostic/Stages.json",
+          "bytes": 1717,
+          "sha256": "a72c2bfda15046079a3c2b1754394e8760bd03749385b9e504d8d5d791d50759",
+          "crc32": 2972715311
+        }
+      ],
+      "observations": {
+        "ReferenceResults.json": {
+          "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+          "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+          "sourceFingerprintAfter": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+          "worktreeChanges": [],
+          "system": "Darwin",
+          "architecture": "arm64",
+          "version": {
+            "build": "71",
+            "displayName": "Axiom 0.1.0 Beta 1",
+            "version": "0.1.0-beta.1"
+          },
+          "caseCount": 20,
+          "cliPassed": 20,
+          "mcpPassed": 20,
+          "requestCounts": {
+            "CLI": 303,
+            "MCP": 303
+          },
+          "passed": true,
+          "verificationIssues": [],
+          "binarySHA256": {
+            "axiom": "37657b06368e6325c7c63d252f999cfc456696b35564b69705a9b065acbf7c86",
+            "axiom-mcp": "71a09502b43d953bd6f9eaaf875572f0a7365d1c6d5281d3237ffd0ea9c829b1"
+          },
+          "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+          "scriptSHA256": "8dbe0ba49cd7df606ba9bfcee0627f09da690a535d1d7963cf1747be0c927988"
+        }
+      }
+    },
+    {
+      "originalMetadata": {
+        "id": 18340210683,
+        "node_id": "MDg6QXJ0aWZhY3QxODM0MDIxMDY4Mw==",
+        "name": "Axiom-rational-tests-c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+        "size_in_bytes": 5717,
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18340210683",
+        "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18340210683/zip",
+        "expired": false,
+        "digest": "sha256:25c599ba93427b73aa1b72222a3e6b9cadd66ed475b09ca543795644bc170186",
+        "created_at": "2026-12-31T15:17:30Z",
+        "updated_at": "2026-12-31T15:17:30Z",
+        "expires_at": "2027-01-14T15:17:29Z",
+        "workflow_run": {
+          "id": 52988233315,
+          "repository_id": 1518101032,
+          "head_repository_id": 1518101032,
+          "head_branch": "codex/cloud-rational-native-20261231",
+          "head_sha": "c215854b9d8c836cfa8c5af4889bb52398f31cb8"
+        }
+      },
+      "filename": "c215-Darwin-Tests.zip",
+      "zipBytesVerified": 5717,
+      "zipSHA256Verified": "25c599ba93427b73aa1b72222a3e6b9cadd66ed475b09ca543795644bc170186",
+      "members": [
+        {
+          "path": "test.log",
+          "bytes": 28885,
+          "sha256": "ad44a6e5cadb909ac5290e68c7e90dbc71725283ae43127b6f59f1da08aa265d",
+          "crc32": 2722875286
+        },
+        {
+          "path": "tests-swift-testing.xml",
+          "bytes": 967,
+          "sha256": "446006f753cc257e8a32e213f569861f6ab403b5afb01d7c6854e8d96fdd24c6",
+          "crc32": 1972334559
+        },
+        {
+          "path": "tests.xml",
+          "bytes": 2649,
+          "sha256": "fe652cfcb7695cb0f1c1a9c0df52e8001ffb586604aa32e160624e28c18fbf42",
+          "crc32": 1807319937
+        }
+      ],
+      "observations": {
+        "tests-swift-testing.xml": {
+          "testcases": 0,
+          "uniqueIdentities": 0,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": []
+        },
+        "tests.xml": {
+          "testcases": 15,
+          "uniqueIdentities": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "classname": "AxiomMathTests.ParserStackTests",
+              "name": "testMaximumNestingIsLogicalAndNotAThreadStackLimit",
+              "time": "0.242497125"
+            },
+            {
+              "classname": "AxiomMathTests.ParserStackTests",
+              "name": "testOriginalMultibyteErrorOffsetsAndPowerAssociativity",
+              "time": "0.242353375"
+            },
+            {
+              "classname": "AxiomMathTests.ParserStackTests",
+              "name": "testReparseAndEvaluateReturnedDerivativeOnSmallStack",
+              "time": "0.24234025"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testCancellationRemainsCancellation",
+              "time": "0.185858"
+            },
+            {
+              "classname": "AxiomMathTests.ParserStackTests",
+              "name": "testShallowSiblingsAndNestedArgumentRulesRemainDistinct",
+              "time": "0.293892084"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testAuxiliaryNamesAndDegreeModeDoNotCaptureGeneratedBuiltins",
+              "time": "0.293829666"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testDistinctLinearFactorsOnEveryOriginalConnectedComponent",
+              "time": "0.246486875"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testExistingLargeCoefficientSubstitutionIsNotRestrictedByNewFactoringBudget",
+              "time": "0.226814041"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testNewPartialFractionNativeResourceLimitIsNotSilentlyDiscarded",
+              "time": "0.226919417"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testPolynomialPartAndCancelledHolesRetainOriginalDomains",
+              "time": "0.214706416"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testQuadraticFactorsAndRepeatedQuadraticsHaveIndependentIncrements",
+              "time": "0.227066833"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testRepeatedLinearFactorsAndNonmonicContent",
+              "time": "0.226948917"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+              "name": "testUserDefinitionAndAlternateVariablePreserveActualIntegrand",
+              "time": "0.184658875"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionQuadraticTests",
+              "name": "testShiftedNonmonicRepeatedQuadraticWithLinearNumerator",
+              "time": "0.133551583"
+            },
+            {
+              "classname": "AxiomMathTests.RationalPartialFractionQuadraticTests",
+              "name": "testRepeatedRealQuadraticsOnAllThreeComponents",
+              "time": "0.133572958"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "productExecuted": false,
+  "swiftExecuted": false,
+  "scope": "Original archived bytes and observed records only; no product or test rerun."
+}

@@ -126,9 +126,11 @@ def check(case, output, error):
     return issues, observed
 
 
-def invoke(binary, protocol, requests):
+def invoke(binary, protocol, requests, *, on_record=None):
     if protocol == 'CLI':
         record = run([binary / 'axiom', 'serve'], ''.join(json.dumps(item['request']) + '\n' for item in requests))
+        if on_record is not None:
+            on_record(record)
         replies, issues = decoded_lines(record, protocol)
         if len(replies) != len(requests): raise ValueError('Incomplete CLI factor verification replies')
         return {item['id']: (reply, *unpack_cli(reply)) for item, reply in zip(requests, replies)}, record, issues
@@ -138,6 +140,8 @@ def invoke(binary, protocol, requests):
     messages += [{'jsonrpc': '2.0', 'id': item['id'], 'method': 'tools/call',
                   'params': {'name': item['request']['operation'], 'arguments': item['request']['arguments']}} for item in requests]
     record = run([binary / 'axiom-mcp'], ''.join(json.dumps(item) + '\n' for item in messages))
+    if on_record is not None:
+        on_record(record)
     replies, issues = decoded_lines(record, protocol); by_id = {reply.get('id'): reply for reply in replies}
     if len(by_id) != len(requests) + 1 or len(replies) != len(by_id): raise ValueError('Incomplete or duplicate MCP replies')
     if by_id['initialize'].get('result', {}).get('protocolVersion') != PROTOCOL: raise ValueError('MCP protocol mismatch')

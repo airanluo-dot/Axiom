@@ -1,0 +1,2090 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T15:26:46.152228+00:00",
+  "sourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+  "sourceFingerprint": "bcdcf771033a7ed651b024cda07adae5dc474f0cf82efdcd3efa21b2efa15a4e",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/ConicTransformRange.json",
+  "entryPointSHA256": "d15100b53b68522d50caf7fd99f92843b523014862ac0c42efcce5e0f5c2aa17",
+  "fixtureSHA256": "cbfd945be73c94ee41c66d3bce0c7917520f808b395359e942ea6e382cab248e",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 14,
+  "binarySHA256": {
+    "axiom": "9b7a8ad329356f86495c6095bede0d0459ceee30d59e9874b880a2231eb7a1bd",
+    "axiom-mcp": "11aa08629c03501d5333c9232fbb71cc11cf963936c216d82697ee023ce7e32b"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "3eaf240c3f480b1ab7ad726cbfc85e26c556c823f3b3ff6a8442a6b881a2fdc8"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T15:26:46.373375+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"72\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T15:26:46.386459+00:00",
+      "elapsedMilliseconds": 13.085083000021314
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),-2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^(-520))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^(-540))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^1023)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"translate(ellipse((0,0),2^520,2^521),(0,0))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"translate(ellipse((2^520,0),1,2),(-2^520,0))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(hyperbola((0,0),1,2),(0,0),2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(parabola((0,0),1),(0,0),2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(1,0,1/4,0,0,-1),(0,0),2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"translate(rotate(dilate(ellipse((0,0),1,2),(0,0),2),(0,0),90),(3,4))\", \"angleMode\": \"degrees\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-1074),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-51),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-52),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}\n",
+      "startedAt": "2026-12-31T15:26:46.386885+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -7.62939453125e-06)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.247116418577895e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-7.62939453125e-06}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -6.938893903907228e-18)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.247116418577895e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-6.938893903907228e-18}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(1.1125369292536007e-308, 0.0, 2.781342323134e-309, 0.0, 0.0, -8.98846567431158e+307)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":1.1125369292536007e-308}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.781342323134e-309}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-8.98846567431158e+307}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(1.0, 0.0, 0.25, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, -2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(0.0, 0.0, 8.487983164e-314, -1.1653657392500323e-156, 0.0, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":-1.1653657392500323e-156}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0.0625}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":-0.375}},{\"real\":{\"_0\":-2}},{\"real\":{\"_0\":3.5625}}],\"points\":[],\"turns\":0}}}}}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"Transformed conic coefficient ratios exceed finite nonzero binary64 range.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(5e-324, 0.0, 1.1125369292536007e-308, 0.0, 0.0, -8.98846567431158e+307)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":5e-324}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1.1125369292536007e-308}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-8.98846567431158e+307}}],\"points\":[],\"turns\":0}}}}}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"Transformed conic coefficient ratios exceed finite nonzero binary64 range.\"},\"ok\":false}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T15:26:46.463783+00:00",
+      "elapsedMilliseconds": 76.90402299999732
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"original-large-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-large-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),-2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"subnormal-determinant\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^(-520))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"underflowing-determinant\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^(-540))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"wide-representable-homogeneous-range\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^1023)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-source-identity\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"translate(ellipse((0,0),2^520,2^521),(0,0))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"translated-large-center-cancellation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"translate(ellipse((2^520,0),1,2),(-2^520,0))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-hyperbola-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(hyperbola((0,0),1,2),(0,0),2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-parabola-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(parabola((0,0),1),(0,0),2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-general-quadratic-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(1,0,1/4,0,0,-1),(0,0),2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ordinary-combined-similarity-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"translate(rotate(dilate(ellipse((0,0),1,2),(0,0),2),(0,0),90),(3,4))\", \"angleMode\": \"degrees\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unrepresentable-coefficient-ratios\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-1074),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"full-power-range-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-51),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"beyond-full-power-range\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-52),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}}\n",
+      "startedAt": "2026-12-31T15:26:46.464056+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"original-large-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":8.487983164e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":2.121995791e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"underflowing-determinant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -6.938893903907228e-18)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":8.98846567431158e+307}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":2.247116418577895e+307}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-6.938893903907228e-18}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -6.938893903907228e-18)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.247116418577895e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-6.938893903907228e-18}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"negative-large-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":8.487983164e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":2.121995791e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"subnormal-determinant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -7.62939453125e-06)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":8.98846567431158e+307}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":2.247116418577895e+307}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-7.62939453125e-06}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -7.62939453125e-06)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.247116418577895e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-7.62939453125e-06}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"large-source-identity\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":8.487983164e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":2.121995791e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"wide-representable-homogeneous-range\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(1.1125369292536007e-308, 0.0, 2.781342323134e-309, 0.0, 0.0, -8.98846567431158e+307)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":1.1125369292536007e-308}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":2.781342323134e-309}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-8.98846567431158e+307}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(1.1125369292536007e-308, 0.0, 2.781342323134e-309, 0.0, 0.0, -8.98846567431158e+307)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":1.1125369292536007e-308}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.781342323134e-309}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-8.98846567431158e+307}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"large-hyperbola-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(8.487983164e-314, 0.0, -2.121995791e-314, 0.0, 0.0, -1.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":8.487983164e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-2.121995791e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, -2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"translated-large-center-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(1.0, 0.0, 0.25, 0.0, 0.0, -1.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0.25}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(1.0, 0.0, 0.25, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"large-parabola-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(0.0, 0.0, 8.487983164e-314, -1.1653657392500323e-156, 0.0, 0.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":8.487983164e-314}},{\\\"real\\\":{\\\"_0\\\":-1.1653657392500323e-156}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(0.0, 0.0, 8.487983164e-314, -1.1653657392500323e-156, 0.0, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":-1.1653657392500323e-156}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"large-general-quadratic-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":8.487983164e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":2.121995791e-314}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"unrepresentable-coefficient-ratios\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"Transformed conic coefficient ratios exceed finite nonzero binary64 range.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"Transformed conic coefficient ratios exceed finite nonzero binary64 range.\"}}}}\n{\"id\":\"ordinary-combined-similarity-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":0.0625}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0.25}},{\\\"real\\\":{\\\"_0\\\":-0.375}},{\\\"real\\\":{\\\"_0\\\":-2}},{\\\"real\\\":{\\\"_0\\\":3.5625}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0.0625}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":-0.375}},{\"real\":{\"_0\":-2}},{\"real\":{\"_0\":3.5625}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"full-power-range-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(5e-324, 0.0, 1.1125369292536007e-308, 0.0, 0.0, -8.98846567431158e+307)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":5e-324}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":1.1125369292536007e-308}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-8.98846567431158e+307}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(5e-324, 0.0, 1.1125369292536007e-308, 0.0, 0.0, -8.98846567431158e+307)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":5e-324}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1.1125369292536007e-308}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-8.98846567431158e+307}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"beyond-full-power-range\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"Transformed conic coefficient ratios exceed finite nonzero binary64 range.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"Transformed conic coefficient ratios exceed finite nonzero binary64 range.\"}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T15:26:46.517404+00:00",
+      "elapsedMilliseconds": 53.35748599998169
+    }
+  },
+  "results": [
+    {
+      "id": "original-large-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 8.487983164e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 2.121995791e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "original-large-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 8.487983164e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 2.121995791e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-large-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),-2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "-2^520",
+            "0"
+          ],
+          [
+            "0",
+            "-2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 8.487983164e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 2.121995791e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "negative-large-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 8.487983164e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 2.121995791e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "subnormal-determinant",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^(-520))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^-520",
+            "0"
+          ],
+          [
+            "0",
+            "2^-520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -7.62939453125e-06)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 8.98846567431158e+307
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 2.247116418577895e+307
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -7.62939453125e-06
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "subnormal-determinant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -7.62939453125e-06)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.247116418577895e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-7.62939453125e-06}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -7.62939453125e-06)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 8.98846567431158e+307
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 2.247116418577895e+307
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -7.62939453125e-06
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "underflowing-determinant",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^(-540))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^-540",
+            "0"
+          ],
+          [
+            "0",
+            "2^-540"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -6.938893903907228e-18)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 8.98846567431158e+307
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 2.247116418577895e+307
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -6.938893903907228e-18
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "underflowing-determinant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -6.938893903907228e-18)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.247116418577895e+307}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-6.938893903907228e-18}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(8.98846567431158e+307, 0.0, 2.247116418577895e+307, 0.0, 0.0, -6.938893903907228e-18)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 8.98846567431158e+307
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 2.247116418577895e+307
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -6.938893903907228e-18
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wide-representable-homogeneous-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(1.1125369292536007e-308, 0.0, 2.781342323134e-309, 0.0, 0.0, -8.98846567431158e+307)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 1.1125369292536007e-308
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 2.781342323134e-309
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -8.98846567431158e+307
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "wide-representable-homogeneous-range",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(1.1125369292536007e-308, 0.0, 2.781342323134e-309, 0.0, 0.0, -8.98846567431158e+307)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":1.1125369292536007e-308}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.781342323134e-309}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-8.98846567431158e+307}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(1.1125369292536007e-308, 0.0, 2.781342323134e-309, 0.0, 0.0, -8.98846567431158e+307)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 1.1125369292536007e-308
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 2.781342323134e-309
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -8.98846567431158e+307
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-source-identity",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(ellipse((0,0),2^520,2^521),(0,0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "2^-1040",
+          "0",
+          "2^-1042",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 8.487983164e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 2.121995791e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "large-source-identity",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 8.487983164e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 2.121995791e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "translated-large-center-cancellation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(ellipse((2^520,0),1,2),(-2^520,0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "-2^521",
+          "0",
+          "11781361728633673532894774498354952494238773929196300355071513798753168641589311119865182769801300280680127783231251635087526446289021607771691249214388576215221396663491984443067742263787264024212477244347842938066577043117995647400274369612403653814737339068225047641453182709824206687753689912418253153056587775"
+        ],
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "translation": [
+          "-2^520",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(1.0, 0.0, 0.25, 0.0, 0.0, -1.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 1
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0.25
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "translated-large-center-cancellation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(1.0, 0.0, 0.25, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(1.0, 0.0, 0.25, 0.0, 0.0, -1.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 1
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0.25
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-hyperbola-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(hyperbola((0,0),1,2),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "-1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(8.487983164e-314, 0.0, -2.121995791e-314, 0.0, 0.0, -1.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 8.487983164e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -2.121995791e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "large-hyperbola-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, -2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(8.487983164e-314, 0.0, -2.121995791e-314, 0.0, 0.0, -1.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 8.487983164e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -2.121995791e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-parabola-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(parabola((0,0),1),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "0",
+          "0",
+          "1",
+          "-4",
+          "0",
+          "0"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(0.0, 0.0, 8.487983164e-314, -1.1653657392500323e-156, 0.0, 0.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 8.487983164e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1.1653657392500323e-156
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "large-parabola-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(0.0, 0.0, 8.487983164e-314, -1.1653657392500323e-156, 0.0, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":-1.1653657392500323e-156}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(0.0, 0.0, 8.487983164e-314, -1.1653657392500323e-156, 0.0, 0.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 8.487983164e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1.1653657392500323e-156
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-general-quadratic-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(1,0,1/4,0,0,-1),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 8.487983164e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 2.121995791e-314
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "large-general-quadratic-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":8.487983164e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":2.121995791e-314}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(8.487983164e-314, 0.0, 2.121995791e-314, 0.0, 0.0, -1.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 8.487983164e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 2.121995791e-314
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ordinary-combined-similarity-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(rotate(dilate(ellipse((0,0),1,2),(0,0),2),(0,0),90),(3,4))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "0",
+            "-2"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ],
+        "translation": [
+          "3",
+          "4"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032",
+          "GEO-033",
+          "GEO-035"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 0.0625
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0.25
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -0.375
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -2
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 3.5625
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "ordinary-combined-similarity-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0.0625}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":-0.375}},{\"real\":{\"_0\":-2}},{\"real\":{\"_0\":3.5625}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 0.0625
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0.25
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -0.375
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -2
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 3.5625
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unrepresentable-coefficient-ratios",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-1074),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "coefficient-range-error",
+        "sourceCoefficients": [
+          "2^-1074",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references.",
+        "code": "resource_limit",
+        "messageContains": [
+          "conic",
+          "binary64"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "Transformed conic coefficient ratios exceed finite nonzero binary64 range."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "unrepresentable-coefficient-ratios",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"Transformed conic coefficient ratios exceed finite nonzero binary64 range.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "Transformed conic coefficient ratios exceed finite nonzero binary64 range."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "full-power-range-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-51),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "2^-51",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(5e-324, 0.0, 1.1125369292536007e-308, 0.0, 0.0, -8.98846567431158e+307)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 5e-324
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 1.1125369292536007e-308
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -8.98846567431158e+307
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "full-power-range-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(5e-324, 0.0, 1.1125369292536007e-308, 0.0, 0.0, -8.98846567431158e+307)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":5e-324}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1.1125369292536007e-308}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-8.98846567431158e+307}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(5e-324, 0.0, 1.1125369292536007e-308, 0.0, 0.0, -8.98846567431158e+307)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 5e-324
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 1.1125369292536007e-308
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -8.98846567431158e+307
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "beyond-full-power-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-52),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "coefficient-range-error",
+        "sourceCoefficients": [
+          "2^-52",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references.",
+        "code": "resource_limit",
+        "messageContains": [
+          "conic",
+          "binary64"
+        ]
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "Transformed conic coefficient ratios exceed finite nonzero binary64 range."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "beyond-full-power-range",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"Transformed conic coefficient ratios exceed finite nonzero binary64 range.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "Transformed conic coefficient ratios exceed finite nonzero binary64 range."
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Conic similarity ranges through actual CLI/MCP, with independent Fraction substitution. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "72",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "bcdcf771033a7ed651b024cda07adae5dc474f0cf82efdcd3efa21b2efa15a4e",
+  "cliPassed": 14,
+  "mcpPassed": 14,
+  "passed": true,
+  "finishedAt": "2026-12-31T15:26:46.731770+00:00"
+}

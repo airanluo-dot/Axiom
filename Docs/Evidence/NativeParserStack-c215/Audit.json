@@ -1,0 +1,1088 @@
+{
+  "schemaVersion": 1,
+  "scope": "只读核验真实归档并选择同一Parser源码；无本地运行、无新Mac after、非完整功能验收。",
+  "repository": "https://github.com/airanluo-dot/Axiom",
+  "strictBase": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+  "diagnosticSource": "8afa81fd7ce75a7e6f72168a9f76b1aefac0fa9f",
+  "diagnosticRun": {
+    "runID": 52988935905,
+    "jobID": 164066312556,
+    "sourceCommit": "8afa81fd7ce75a7e6f72168a9f76b1aefac0fa9f",
+    "previousObservation": "queued",
+    "status": "completed",
+    "workflowConclusion": "failure",
+    "jobConclusion": "cancelled",
+    "runnerID": 0,
+    "steps": [],
+    "scope": "未分配runner、无执行步骤；不称数学失败/复现或修复通过。未重试。"
+  },
+  "fixedInputs": {
+    "caseCount": 20,
+    "fixtureGitBlob": "05d97a249ae94905480858283fe18b5ea6b09861",
+    "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+    "plannedOperationsPerProtocol": 303,
+    "processTimeoutSeconds": 180,
+    "mathematicalChecksUnchangedInDiagnosticCommit": true
+  },
+  "externalBefore": {
+    "runID": 52986739076,
+    "jobID": 164059005776,
+    "debug": {
+      "sourceCommit": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
+      "sourceFingerprint": "a6206c37ff6bfc9e5a997e2bba57535b78d058705ca289b6772e46474e34cf0b",
+      "sourceFingerprintAfter": "a6206c37ff6bfc9e5a997e2bba57535b78d058705ca289b6772e46474e34cf0b",
+      "worktreeChanges": [],
+      "system": "Darwin",
+      "architecture": "arm64",
+      "version": {
+        "build": "71",
+        "displayName": "Axiom 0.1.0 Beta 1",
+        "version": "0.1.0-beta.1"
+      },
+      "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+      "scriptSHA256": "8dbe0ba49cd7df606ba9bfcee0627f09da690a535d1d7963cf1747be0c927988",
+      "binarySHA256": {
+        "axiom": "5cf91ba1aa2f26fac49b7c07a3cc4809a8fc75acb67f576e3550b599b2a25277",
+        "axiom-mcp": "4efdd84b4441fd630a4764e8775a49e17c126946ffefa26bfdafd209cc9d27c1"
+      },
+      "caseCount": 20,
+      "cliPassed": 0,
+      "mcpPassed": 0,
+      "requestCounts": {
+        "CLI": 303,
+        "MCP": 303
+      },
+      "passed": false,
+      "verificationIssues": [
+        "CLI evaluateReturnedExpressions exited -10: Incomplete CLI factor verification replies (89/264): ['CLI process failed, timed out, or could not start']",
+        "MCP evaluateReturnedExpressions exited -10: Incomplete or duplicate MCP replies"
+      ]
+    },
+    "release": {
+      "sourceCommit": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
+      "sourceFingerprint": "a6206c37ff6bfc9e5a997e2bba57535b78d058705ca289b6772e46474e34cf0b",
+      "sourceFingerprintAfter": "a6206c37ff6bfc9e5a997e2bba57535b78d058705ca289b6772e46474e34cf0b",
+      "worktreeChanges": [],
+      "system": "Darwin",
+      "architecture": "arm64",
+      "version": {
+        "build": "71",
+        "displayName": "Axiom 0.1.0 Beta 1",
+        "version": "0.1.0-beta.1"
+      },
+      "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+      "scriptSHA256": "8dbe0ba49cd7df606ba9bfcee0627f09da690a535d1d7963cf1747be0c927988",
+      "binarySHA256": {
+        "axiom": "7ed8202ba14b35721021ad9ebfb5558b106f8a84cb7ef8d139d19f34766bd55e",
+        "axiom-mcp": "09af751bcdfcd223a663867838483c369d6bf579f18067b16991ebb62d34f797"
+      },
+      "caseCount": 20,
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "requestCounts": {
+        "CLI": 303,
+        "MCP": 303
+      },
+      "passed": true,
+      "verificationIssues": []
+    },
+    "interpretation": "Debug后续evaluate批次未完成；raw cliPassed/mcpPassed=0不是20个数学断言均失败。Release为同一旧源的单独通过结果。",
+    "debugBatches": {
+      "CLI": {
+        "integrate": {
+          "expected": 20,
+          "received": 20,
+          "exitCode": 0
+        },
+        "differentiateReturnedPrimitive": {
+          "expected": 19,
+          "received": 19,
+          "exitCode": 0
+        },
+        "evaluateReturnedExpressions": {
+          "expected": 264,
+          "received": 89,
+          "exitCode": -10,
+          "stderrBytes": 0,
+          "firstUnanswered": "linear-numerator-squared-quadratic/derivative/0"
+        }
+      },
+      "MCP": {
+        "integrate": {
+          "expected": 21,
+          "received": 21,
+          "exitCode": 0
+        },
+        "differentiateReturnedPrimitive": {
+          "expected": 20,
+          "received": 20,
+          "exitCode": 0
+        },
+        "evaluateReturnedExpressions": {
+          "expected": 265,
+          "received": 60,
+          "exitCode": -10,
+          "stderrBytes": 0,
+          "replyOrderIsConcurrent": true
+        }
+      }
+    },
+    "originalFirstRequest": {
+      "bytes": 843,
+      "sha256": "ce9c376afb07ff2794937e32b04d8b4cedc8e767b074c1e7533a7c01a4519f33",
+      "text": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))) + ((1/2) * (((((0 * builtin(sqrt, 4)) - (2 * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)) * builtin(atan, ((2 * x) / builtin(sqrt, 4)))) + ((2 / builtin(sqrt, 4)) * ((1 / (1 + ((((2 * x) / builtin(sqrt, 4))) ^ 2))) * (((2 * builtin(sqrt, 4)) - ((2 * x) * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)))))))))))})),x,(-2))\"}}\n"
+    },
+    "stopEvidence": "原CLI与MCP LLDB均停于___chkstk_darwin/PrattParser.prefix/expression反复调用，EXC_BAD_ACCESS code=2；CLI原单条也退出-10，非超时推断。"
+  },
+  "linuxWorkingTreeAfter": {
+    "sourceCommit": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
+    "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+    "sourceFingerprintAfter": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+    "worktreeChanges": [
+      "M .github/workflows/rational-native.yml",
+      " M Sources/AxiomMath/Parser.swift",
+      "?? Tests/AxiomMathTests/ParserStackTests.swift"
+    ],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "version": {
+      "build": "71",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    },
+    "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+    "scriptSHA256": "8dbe0ba49cd7df606ba9bfcee0627f09da690a535d1d7963cf1747be0c927988",
+    "binarySHA256": {
+      "axiom": "94d05be40065968d908be92dd7bc8f76e295cb8bab1ca3a3ce11c6f81970fa4d",
+      "axiom-mcp": "0e3047ebda7677b9ee36708ded366c07e69c67388fd81d52ee6384841d4e4690"
+    },
+    "caseCount": 20,
+    "cliPassed": 20,
+    "mcpPassed": 20,
+    "requestCounts": {
+      "CLI": 303,
+      "MCP": 303
+    },
+    "passed": true,
+    "verificationIssues": [],
+    "scope": "8c HEAD带明确dirty Parser/Tests/workflow，FP fcfe；原始记录不是clean c215也不是Darwin。",
+    "focusedXML": {
+      "cases": [
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testAuxiliaryNamesAndDegreeModeDoNotCaptureGeneratedBuiltins",
+          "time": "0.071441656"
+        },
+        {
+          "classname": "AxiomMathTests.ParserStackTests",
+          "name": "testOriginalMultibyteErrorOffsetsAndPowerAssociativity",
+          "time": "0.100016536"
+        },
+        {
+          "classname": "AxiomMathTests.ParserStackTests",
+          "name": "testMaximumNestingIsLogicalAndNotAThreadStackLimit",
+          "time": "0.100196586"
+        },
+        {
+          "classname": "AxiomMathTests.ParserStackTests",
+          "name": "testShallowSiblingsAndNestedArgumentRulesRemainDistinct",
+          "time": "0.100398298"
+        },
+        {
+          "classname": "AxiomMathTests.ParserStackTests",
+          "name": "testReparseAndEvaluateReturnedDerivativeOnSmallStack",
+          "time": "0.100737859"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testExistingLargeCoefficientSubstitutionIsNotRestrictedByNewFactoringBudget",
+          "time": "0.039477486"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testPolynomialPartAndCancelledHolesRetainOriginalDomains",
+          "time": "0.04298077"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testNewPartialFractionNativeResourceLimitIsNotSilentlyDiscarded",
+          "time": "0.043340428"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testDistinctLinearFactorsOnEveryOriginalConnectedComponent",
+          "time": "0.0506028"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testCancellationRemainsCancellation",
+          "time": "0.136205144"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testRepeatedLinearFactorsAndNonmonicContent",
+          "time": "0.065432085"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionQuadraticTests",
+          "name": "testRepeatedRealQuadraticsOnAllThreeComponents",
+          "time": "0.058617239"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testUserDefinitionAndAlternateVariablePreserveActualIntegrand",
+          "time": "0.065543038"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionQuadraticTests",
+          "name": "testShiftedNonmonicRepeatedQuadraticWithLinearNumerator",
+          "time": "0.040972549"
+        },
+        {
+          "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+          "name": "testQuadraticFactorsAndRepeatedQuadraticsHaveIndependentIncrements",
+          "time": "0.115885457"
+        }
+      ],
+      "unique": 15,
+      "events": []
+    },
+    "recordedComparisonVerified": {
+      "count": 6736,
+      "valid": 3248,
+      "invalid": 3488,
+      "differences": [],
+      "batches": 53,
+      "originalBatchCounts": [
+        {
+          "offset": 0,
+          "count": 128
+        },
+        {
+          "offset": 128,
+          "count": 128
+        },
+        {
+          "offset": 256,
+          "count": 128
+        },
+        {
+          "offset": 384,
+          "count": 128
+        },
+        {
+          "offset": 512,
+          "count": 128
+        },
+        {
+          "offset": 640,
+          "count": 128
+        },
+        {
+          "offset": 768,
+          "count": 128
+        },
+        {
+          "offset": 896,
+          "count": 128
+        },
+        {
+          "offset": 1024,
+          "count": 128
+        },
+        {
+          "offset": 1152,
+          "count": 128
+        },
+        {
+          "offset": 1280,
+          "count": 128
+        },
+        {
+          "offset": 1408,
+          "count": 128
+        },
+        {
+          "offset": 1536,
+          "count": 128
+        },
+        {
+          "offset": 1664,
+          "count": 128
+        },
+        {
+          "offset": 1792,
+          "count": 128
+        },
+        {
+          "offset": 1920,
+          "count": 128
+        },
+        {
+          "offset": 2048,
+          "count": 128
+        },
+        {
+          "offset": 2176,
+          "count": 128
+        },
+        {
+          "offset": 2304,
+          "count": 128
+        },
+        {
+          "offset": 2432,
+          "count": 128
+        },
+        {
+          "offset": 2560,
+          "count": 128
+        },
+        {
+          "offset": 2688,
+          "count": 128
+        },
+        {
+          "offset": 2816,
+          "count": 128
+        },
+        {
+          "offset": 2944,
+          "count": 128
+        },
+        {
+          "offset": 3072,
+          "count": 128
+        },
+        {
+          "offset": 3200,
+          "count": 128
+        },
+        {
+          "offset": 3328,
+          "count": 128
+        },
+        {
+          "offset": 3456,
+          "count": 128
+        },
+        {
+          "offset": 3584,
+          "count": 128
+        },
+        {
+          "offset": 3712,
+          "count": 128
+        },
+        {
+          "offset": 3840,
+          "count": 128
+        },
+        {
+          "offset": 3968,
+          "count": 128
+        },
+        {
+          "offset": 4096,
+          "count": 128
+        },
+        {
+          "offset": 4224,
+          "count": 128
+        },
+        {
+          "offset": 4352,
+          "count": 128
+        },
+        {
+          "offset": 4480,
+          "count": 128
+        },
+        {
+          "offset": 4608,
+          "count": 128
+        },
+        {
+          "offset": 4736,
+          "count": 128
+        },
+        {
+          "offset": 4864,
+          "count": 128
+        },
+        {
+          "offset": 4992,
+          "count": 128
+        },
+        {
+          "offset": 5120,
+          "count": 128
+        },
+        {
+          "offset": 5248,
+          "count": 128
+        },
+        {
+          "offset": 5376,
+          "count": 128
+        },
+        {
+          "offset": 5504,
+          "count": 128
+        },
+        {
+          "offset": 5632,
+          "count": 128
+        },
+        {
+          "offset": 5760,
+          "count": 128
+        },
+        {
+          "offset": 5888,
+          "count": 128
+        },
+        {
+          "offset": 6016,
+          "count": 128
+        },
+        {
+          "offset": 6144,
+          "count": 128
+        },
+        {
+          "offset": 6272,
+          "count": 128
+        },
+        {
+          "offset": 6400,
+          "count": 128
+        },
+        {
+          "offset": 6528,
+          "count": 128
+        },
+        {
+          "offset": 6656,
+          "count": 80
+        }
+      ],
+      "scope": "Read the original recorded requests and both raw output sets; no product rerun."
+    }
+  },
+  "nativeAfter": {
+    "runID": 52988233315,
+    "jobID": 164063982492,
+    "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+    "sourceFiles": [
+      {
+        "path": "Docs/ValidationCases/RationalPartialFractionIntegration.json",
+        "gitBlob": "05d97a249ae94905480858283fe18b5ea6b09861",
+        "bytes": 11796
+      },
+      {
+        "path": "Sources/AxiomMath/Parser.swift",
+        "gitBlob": "1eea947efe439214701ec725163208a800890875",
+        "bytes": 45910
+      },
+      {
+        "path": "Sources/AxiomMath/RationalPartialFractionIntegration.swift",
+        "gitBlob": "18a5db51d3afb24ab33b5fbb57c7d17256b2a1bc",
+        "bytes": 9917
+      },
+      {
+        "path": "Tests/AxiomMathTests/ParserStackTests.swift",
+        "gitBlob": "f848b4a612da1b3f77e8dc6b719b46ea9456c587",
+        "bytes": 3100
+      },
+      {
+        "path": "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift",
+        "gitBlob": "daf30f62e8fd07e374690473841dfd46afba6b1f",
+        "bytes": 8711
+      },
+      {
+        "path": "Tests/AxiomMathTests/RationalPartialFractionQuadraticTests.swift",
+        "gitBlob": "796dacdb00556c5a152c24b716c329493e99754d",
+        "bytes": 2751
+      }
+    ],
+    "profiles": [
+      {
+        "profile": "Debug",
+        "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+        "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+        "worktreeChanges": [],
+        "version": {
+          "build": "71",
+          "displayName": "Axiom 0.1.0 Beta 1",
+          "version": "0.1.0-beta.1"
+        },
+        "caseCount": 20,
+        "cliPassed": 20,
+        "mcpPassed": 20,
+        "binarySHA256": {
+          "axiom": "68a2fb9c7f4310aec26a1777b04cabe1954975b1580d2fce5c4bd6ae72c00222",
+          "axiom-mcp": "63c3e070a4aa31adb690a3ea2a30731f4f9731391a03862cece753c8f43be376"
+        },
+        "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+        "scriptSHA256": "8dbe0ba49cd7df606ba9bfcee0627f09da690a535d1d7963cf1747be0c927988",
+        "allOriginalCasesAndMathExpectationsIdentical": true,
+        "allCasesAndDerivedRepliesHaveNoIssues": true,
+        "batches": [
+          {
+            "protocol": "CLI",
+            "stage": "integrate",
+            "operations": 20,
+            "decodedReplies": 20,
+            "exitCode": 0,
+            "elapsedMilliseconds": 85.98158400002376,
+            "stdinBytes": 2187,
+            "stdinSHA256": "a11c1192c080e30749bb2063fceeb8a9d3a2b5baddd54abc518eae7b67ba6c60",
+            "stdoutBytes": 50159,
+            "stdoutSHA256": "419e5b46a881ca40070fe9c660c525f1acab9f9fa06ecb4fcfdba250c1383198",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "CLI",
+            "stage": "differentiateReturnedPrimitive",
+            "operations": 19,
+            "decodedReplies": 19,
+            "exitCode": 0,
+            "elapsedMilliseconds": 119.37825000001112,
+            "stdinBytes": 5790,
+            "stdinSHA256": "bfe0c2706b592b53c4100cd674c76e8ea8ecf47f847677669b8fdb3bb5a16b91",
+            "stdoutBytes": 140411,
+            "stdoutSHA256": "fa54d1f9c05f4f75a036a04f2005590b65f9ef771a02763dcc975124da848b91",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "CLI",
+            "stage": "evaluateReturnedExpressions",
+            "operations": 264,
+            "decodedReplies": 264,
+            "exitCode": 0,
+            "elapsedMilliseconds": 492.2967500000084,
+            "stdinBytes": 115748,
+            "stdinSHA256": "6dddf40dd366717cd33c083a3ddedbfa47120c4c6344574d639563578d637fd4",
+            "stdoutBytes": 26361,
+            "stdoutSHA256": "167cf155e281eeeec96eff3254669444336d41e4c50cfc5bf37a7fbf14c492ee",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "MCP",
+            "stage": "integrate",
+            "operations": 20,
+            "decodedReplies": 21,
+            "exitCode": 0,
+            "elapsedMilliseconds": 48.423041000006606,
+            "stdinBytes": 4220,
+            "stdinSHA256": "9da100a0b4c14de0488650147fe9c09217a381e5ee80ab20173e1d837665ab07",
+            "stdoutBytes": 113526,
+            "stdoutSHA256": "b5556ad2320be92f0aaa6289ec58cd429674eb91dff8c3275eb2a2e0d1fe2d24",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "MCP",
+            "stage": "differentiateReturnedPrimitive",
+            "operations": 19,
+            "decodedReplies": 20,
+            "exitCode": 0,
+            "elapsedMilliseconds": 66.15370800000164,
+            "stdinBytes": 7994,
+            "stdinSHA256": "d02f55d041b8b56bb77e5941b32dc548b800e978b704dc2e424eb575bcf5de63",
+            "stdoutBytes": 313949,
+            "stdoutSHA256": "3e147308faeb7959f44ea82977184a704dbfd8b5541ef18e577249e0d8023a8b",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "MCP",
+            "stage": "evaluateReturnedExpressions",
+            "operations": 264,
+            "decodedReplies": 265,
+            "exitCode": 0,
+            "elapsedMilliseconds": 194.91983300000015,
+            "stdinBytes": 143110,
+            "stdinSHA256": "aaf81a0a56bb9f8dcb888e5fe71f47eeaf444884c11e54b977f0077184f05c05",
+            "stdoutBytes": 86396,
+            "stdoutSHA256": "3160955bdca281ce92e06b8b43d776226ac5973aedd671e1f5b01838420de544",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          }
+        ]
+      },
+      {
+        "profile": "Release",
+        "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+        "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+        "worktreeChanges": [],
+        "version": {
+          "build": "71",
+          "displayName": "Axiom 0.1.0 Beta 1",
+          "version": "0.1.0-beta.1"
+        },
+        "caseCount": 20,
+        "cliPassed": 20,
+        "mcpPassed": 20,
+        "binarySHA256": {
+          "axiom": "37657b06368e6325c7c63d252f999cfc456696b35564b69705a9b065acbf7c86",
+          "axiom-mcp": "71a09502b43d953bd6f9eaaf875572f0a7365d1c6d5281d3237ffd0ea9c829b1"
+        },
+        "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+        "scriptSHA256": "8dbe0ba49cd7df606ba9bfcee0627f09da690a535d1d7963cf1747be0c927988",
+        "allOriginalCasesAndMathExpectationsIdentical": true,
+        "allCasesAndDerivedRepliesHaveNoIssues": true,
+        "batches": [
+          {
+            "protocol": "CLI",
+            "stage": "integrate",
+            "operations": 20,
+            "decodedReplies": 20,
+            "exitCode": 0,
+            "elapsedMilliseconds": 70.27791699999852,
+            "stdinBytes": 2187,
+            "stdinSHA256": "a11c1192c080e30749bb2063fceeb8a9d3a2b5baddd54abc518eae7b67ba6c60",
+            "stdoutBytes": 50159,
+            "stdoutSHA256": "419e5b46a881ca40070fe9c660c525f1acab9f9fa06ecb4fcfdba250c1383198",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "CLI",
+            "stage": "differentiateReturnedPrimitive",
+            "operations": 19,
+            "decodedReplies": 19,
+            "exitCode": 0,
+            "elapsedMilliseconds": 114.33387499999981,
+            "stdinBytes": 5790,
+            "stdinSHA256": "bfe0c2706b592b53c4100cd674c76e8ea8ecf47f847677669b8fdb3bb5a16b91",
+            "stdoutBytes": 140411,
+            "stdoutSHA256": "fa54d1f9c05f4f75a036a04f2005590b65f9ef771a02763dcc975124da848b91",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "CLI",
+            "stage": "evaluateReturnedExpressions",
+            "operations": 264,
+            "decodedReplies": 264,
+            "exitCode": 0,
+            "elapsedMilliseconds": 266.29387500003077,
+            "stdinBytes": 115748,
+            "stdinSHA256": "6dddf40dd366717cd33c083a3ddedbfa47120c4c6344574d639563578d637fd4",
+            "stdoutBytes": 26361,
+            "stdoutSHA256": "167cf155e281eeeec96eff3254669444336d41e4c50cfc5bf37a7fbf14c492ee",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "MCP",
+            "stage": "integrate",
+            "operations": 20,
+            "decodedReplies": 21,
+            "exitCode": 0,
+            "elapsedMilliseconds": 38.40191699998741,
+            "stdinBytes": 4220,
+            "stdinSHA256": "9da100a0b4c14de0488650147fe9c09217a381e5ee80ab20173e1d837665ab07",
+            "stdoutBytes": 113526,
+            "stdoutSHA256": "00fc630364ae3a55daa23c5f5c259c1452ef6beb8428ce27ed9a30d514d9f0e9",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "MCP",
+            "stage": "differentiateReturnedPrimitive",
+            "operations": 19,
+            "decodedReplies": 20,
+            "exitCode": 0,
+            "elapsedMilliseconds": 56.99424999994562,
+            "stdinBytes": 7994,
+            "stdinSHA256": "d02f55d041b8b56bb77e5941b32dc548b800e978b704dc2e424eb575bcf5de63",
+            "stdoutBytes": 313949,
+            "stdoutSHA256": "22e749f168d610bb198d4a478f8334e250a7b583f2df034b685faf1c65ba5004",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          },
+          {
+            "protocol": "MCP",
+            "stage": "evaluateReturnedExpressions",
+            "operations": 264,
+            "decodedReplies": 265,
+            "exitCode": 0,
+            "elapsedMilliseconds": 109.36816599996746,
+            "stdinBytes": 143110,
+            "stdinSHA256": "aaf81a0a56bb9f8dcb888e5fe71f47eeaf444884c11e54b977f0077184f05c05",
+            "stdoutBytes": 86396,
+            "stdoutSHA256": "63d31bc0cf869756723e1760961466d7a4e3ac577241dcb81e04554dee1f7188",
+            "stderrBytes": 0,
+            "requestAndReplyRecordsMatch": true
+          }
+        ]
+      }
+    ],
+    "xml": [
+      {
+        "path": "tests.xml",
+        "cases": 15,
+        "uniqueIdentities": 15,
+        "issues": [],
+        "caseAttributes": [
+          {
+            "classname": "AxiomMathTests.ParserStackTests",
+            "name": "testMaximumNestingIsLogicalAndNotAThreadStackLimit",
+            "time": "0.242497125"
+          },
+          {
+            "classname": "AxiomMathTests.ParserStackTests",
+            "name": "testOriginalMultibyteErrorOffsetsAndPowerAssociativity",
+            "time": "0.242353375"
+          },
+          {
+            "classname": "AxiomMathTests.ParserStackTests",
+            "name": "testReparseAndEvaluateReturnedDerivativeOnSmallStack",
+            "time": "0.24234025"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testCancellationRemainsCancellation",
+            "time": "0.185858"
+          },
+          {
+            "classname": "AxiomMathTests.ParserStackTests",
+            "name": "testShallowSiblingsAndNestedArgumentRulesRemainDistinct",
+            "time": "0.293892084"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testAuxiliaryNamesAndDegreeModeDoNotCaptureGeneratedBuiltins",
+            "time": "0.293829666"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testDistinctLinearFactorsOnEveryOriginalConnectedComponent",
+            "time": "0.246486875"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testExistingLargeCoefficientSubstitutionIsNotRestrictedByNewFactoringBudget",
+            "time": "0.226814041"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testNewPartialFractionNativeResourceLimitIsNotSilentlyDiscarded",
+            "time": "0.226919417"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testPolynomialPartAndCancelledHolesRetainOriginalDomains",
+            "time": "0.214706416"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testQuadraticFactorsAndRepeatedQuadraticsHaveIndependentIncrements",
+            "time": "0.227066833"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testRepeatedLinearFactorsAndNonmonicContent",
+            "time": "0.226948917"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionIntegrationTests",
+            "name": "testUserDefinitionAndAlternateVariablePreserveActualIntegrand",
+            "time": "0.184658875"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionQuadraticTests",
+            "name": "testShiftedNonmonicRepeatedQuadraticWithLinearNumerator",
+            "time": "0.133551583"
+          },
+          {
+            "classname": "AxiomMathTests.RationalPartialFractionQuadraticTests",
+            "name": "testRepeatedRealQuadraticsOnAllThreeComponents",
+            "time": "0.133572958"
+          }
+        ]
+      },
+      {
+        "path": "tests-swift-testing.xml",
+        "cases": 0,
+        "uniqueIdentities": 0,
+        "issues": [],
+        "caseAttributes": []
+      }
+    ],
+    "actualEnvironment": {
+      "runnerLabel": "xcode-27",
+      "kernel": "Darwin 27.0.0 RELEASE_ARM64_VMAPPLE arm64",
+      "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+      "target": "arm64-apple-macosx27.0.0",
+      "nativeJobLogSHA256": "8ca810860c9e094b193aefc1f6f34196b8adc37ce50d8f12475627b8568fae60"
+    },
+    "legacyReceiptField": "原ReferenceResults.json的nativeExecuted仍为脚本固定false；保留原bytes。真实Darwin/arm64、Swift编译日志、官方run身份和逐协议进程记录另行核验，不改写该字段。"
+  },
+  "archiveVerification": {
+    "cloudArchive": {
+      "bytes": 1097499,
+      "sha256": "d82aadb5c33cd1856139df26142b067eeb7c93ac7dcd976099371e7fedfaf86d",
+      "members": [
+        {
+          "path": "logs/StackComparison.zip",
+          "bytes": 608379,
+          "sha256": "fdd9a9f94d10ad6f899ee70fdfb5b0b084a2b87dfccde6e629c090175807b90a",
+          "verified": true
+        },
+        {
+          "path": "logs/rationalDebug.zip",
+          "bytes": 103101,
+          "sha256": "0ff291d31d653e6c8b1252e32daad9e3ee24adddbbc73b518f24dce769cc96c6",
+          "verified": true
+        },
+        {
+          "path": "logs/rationalRelease.zip",
+          "bytes": 192390,
+          "sha256": "8d913182c66267669aea596a8d8ffee4747d0c4c334a2752911ddcf5d3a31845",
+          "verified": true
+        },
+        {
+          "path": "logs/fix-small.xml",
+          "bytes": 2650,
+          "sha256": "3ca7b9797b45f20a5837b8adb4ea4d695defa01e2bf13f6cfef5a096de240d10",
+          "verified": true
+        },
+        {
+          "path": "logs/fix-test.log",
+          "bytes": 120223,
+          "sha256": "c81f4ce0139db79bd104210da3790874a5eafeb7464b3082eb66fc3245aba407",
+          "verified": true
+        },
+        {
+          "path": "logs/ReferenceResults.json",
+          "bytes": 4248820,
+          "sha256": "469270c9eb3392fa130e36f720daab0a6b50cc3fa302a82eec204b45070d314a",
+          "verified": true
+        },
+        {
+          "path": "logs/FactorResults.json",
+          "bytes": 764584,
+          "sha256": "b82a56942432481686d91203589be2b96f76063a8d9ae3df11ba252249513b1d",
+          "verified": true
+        },
+        {
+          "path": "logs/Stages.json",
+          "bytes": 1717,
+          "sha256": "c2888d22c5019716e05957fc5b924b9d2e40cdee128a454aa16be57dd31da1d2",
+          "verified": true
+        }
+      ]
+    },
+    "readerSource": "16f7edadecd72c7d88e3c5421698d3e06d3976c2",
+    "readerRunID": 52990494230,
+    "readerJobID": 164071570251,
+    "readerExecutedProduct": false,
+    "officialAfterFrames": [
+      {
+        "path": "c215-Darwin-Debug.zip",
+        "bytes": 192615,
+        "sha256": "e29d529ab369a334f1c3de56ef9d7cb3f4d415aa7c2457be8f66be937eda9197",
+        "base64Characters": 256820,
+        "chunks": 63,
+        "members": [
+          "ReferenceResults.json",
+          "diagnostic/Stages.json"
+        ]
+      },
+      {
+        "path": "c215-Darwin-Release.zip",
+        "bytes": 192052,
+        "sha256": "b52cd346d6755f3bddcd20a6a06ca8210e597a37cbea3792bd6fdb00fbda31d0",
+        "base64Characters": 256072,
+        "chunks": 63,
+        "members": [
+          "ReferenceResults.json",
+          "diagnostic/Stages.json"
+        ]
+      },
+      {
+        "path": "c215-Darwin-Tests.zip",
+        "bytes": 5717,
+        "sha256": "25c599ba93427b73aa1b72222a3e6b9cadd66ed475b09ca543795644bc170186",
+        "base64Characters": 7624,
+        "chunks": 2,
+        "members": [
+          "test.log",
+          "tests-swift-testing.xml",
+          "tests.xml"
+        ]
+      },
+      {
+        "path": "ParserNativeAfter-Readback.json",
+        "bytes": 11719,
+        "sha256": "7e71125a36d3bd63b4aee92418210e6586fe54699c953230b1d55c94b7c46f26",
+        "base64Characters": 15628,
+        "chunks": 4
+      }
+    ],
+    "independentMemberChecks": [
+      {
+        "archive": "c215-Darwin-Debug.zip",
+        "path": "ReferenceResults.json",
+        "bytes": 4252914,
+        "sha256": "5cc666e8a5d6522bb751acb82b9c9150b1702014f29e39db6c4b6e3deb51d6ee",
+        "crc32": 1141314773,
+        "verified": true
+      },
+      {
+        "archive": "c215-Darwin-Debug.zip",
+        "path": "diagnostic/Stages.json",
+        "bytes": 1717,
+        "sha256": "fdeb0559857a9e5867f9f27b8e88647155f1bc176aed4b9949a2a94e39f91e9d",
+        "crc32": 4170763355,
+        "verified": true
+      },
+      {
+        "archive": "c215-Darwin-Release.zip",
+        "path": "ReferenceResults.json",
+        "bytes": 4251809,
+        "sha256": "f765328e978c71fbec0d64cb30a541cb98d536a46c17f524cc9ebe05a9b4c9a3",
+        "crc32": 3466688156,
+        "verified": true
+      },
+      {
+        "archive": "c215-Darwin-Release.zip",
+        "path": "diagnostic/Stages.json",
+        "bytes": 1717,
+        "sha256": "a72c2bfda15046079a3c2b1754394e8760bd03749385b9e504d8d5d791d50759",
+        "crc32": 2972715311,
+        "verified": true
+      },
+      {
+        "archive": "c215-Darwin-Tests.zip",
+        "path": "test.log",
+        "bytes": 28885,
+        "sha256": "ad44a6e5cadb909ac5290e68c7e90dbc71725283ae43127b6f59f1da08aa265d",
+        "crc32": 2722875286,
+        "verified": true
+      },
+      {
+        "archive": "c215-Darwin-Tests.zip",
+        "path": "tests-swift-testing.xml",
+        "bytes": 967,
+        "sha256": "446006f753cc257e8a32e213f569861f6ab403b5afb01d7c6854e8d96fdd24c6",
+        "crc32": 1972334559,
+        "verified": true
+      },
+      {
+        "archive": "c215-Darwin-Tests.zip",
+        "path": "tests.xml",
+        "bytes": 2649,
+        "sha256": "fe652cfcb7695cb0f1c1a9c0df52e8001ffb586604aa32e160624e28c18fbf42",
+        "crc32": 1807319937,
+        "verified": true
+      }
+    ],
+    "readerLogSHA256": "c6b4648b5eee878d586cafa44170efb87aeb4a054112551c7b12d3d8bff24337"
+  },
+  "sourceReview": [
+    {
+      "area": "Pratt execution",
+      "finding": "Child expressions suspend explicit Resume values on a bounded heap stack. The former recursive expression/prefix call chain is removed without widening the original logical nesting limit.",
+      "locations": [
+        "PrattParser.expression",
+        "PrattParser.Step",
+        "PrattParser.Context",
+        "PrattParser.Resume"
+      ]
+    },
+    {
+      "area": "Precedence and source semantics",
+      "finding": "Reviewed infix minimum binding powers, right-associative powers, unary operators, implicit products, comparison-chain operands and original source spans against the prior Parser blob."
+    },
+    {
+      "area": "Argument and collection frames",
+      "finding": "Reviewed function and method argument lists, point dimensions, list/matrix selectors, open-range allowance only where originally enabled, and sibling-frame pop/resume ordering."
+    },
+    {
+      "area": "Bindings and branches",
+      "finding": "Reviewed comprehensions, for/with, restrictions, piecewise conditions, absolute-value context and existing custom-function/builtin protection. Parser changes do not evaluate unselected branches."
+    },
+    {
+      "area": "Resources and cancellation",
+      "finding": "The root counts as one of the original 256 active logical expression levels; parents.count is bounded below 255 before suspension. Sibling argument/list elements release frames. Task.checkCancellation remains explicit; errors are not swallowed."
+    },
+    {
+      "area": "Regression evidence",
+      "finding": "Original ParserStackTests bytes retained: real 512 KiB Thread, actual primitive-to-derivative-to-parse/evaluate path, 255 nested parentheses accepted and one extra rejected, 4096 siblings, 145 nested calls, Unicode source span and power precedence."
+    }
+  ],
+  "integratedValidation": {
+    "status": "not_run",
+    "message": "严格分支仅选择同一Parser和原ParserStackTests并保留更完整诊断；组合源码由下一严格完整CI验证。未改Version/Coverage/政策/其他产品模块。"
+  },
+  "acceptance": {
+    "originalRequirements": 358,
+    "allFinalAcceptance": "pending",
+    "releaseAllowed": false
+  },
+  "savedOriginals": [
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/c215-Darwin-Debug.zip",
+      "bytes": 192615,
+      "sha256": "e29d529ab369a334f1c3de56ef9d7cb3f4d415aa7c2457be8f66be937eda9197"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/c215-Darwin-Release.zip",
+      "bytes": 192052,
+      "sha256": "b52cd346d6755f3bddcd20a6a06ca8210e597a37cbea3792bd6fdb00fbda31d0"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/c215-Darwin-Tests.zip",
+      "bytes": 5717,
+      "sha256": "25c599ba93427b73aa1b72222a3e6b9cadd66ed475b09ca543795644bc170186"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/ParserNativeAfter-Readback.json",
+      "bytes": 11719,
+      "sha256": "7e71125a36d3bd63b4aee92418210e6586fe54699c953230b1d55c94b7c46f26"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/NativeAfterJob.log",
+      "bytes": 112842,
+      "sha256": "8ca810860c9e094b193aefc1f6f34196b8adc37ce50d8f12475627b8568fae60"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/ReaderJob.log",
+      "bytes": 599138,
+      "sha256": "c6b4648b5eee878d586cafa44170efb87aeb4a054112551c7b12d3d8bff24337"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/Before-CLI-FirstRequest.jsonl",
+      "bytes": 843,
+      "sha256": "ce9c376afb07ff2794937e32b04d8b4cedc8e767b074c1e7533a7c01a4519f33"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/Before-CLI-LLDB.log",
+      "bytes": 83276,
+      "sha256": "0a44c92c9d21f18fbb393eae975c858db82ac9d0846da5ca9fa82a5f746d50a6"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/Before-MCP-LLDB.log",
+      "bytes": 92031,
+      "sha256": "22d2a731cae8b8845515059753ae5f22378caa116777ba131025384d6097ad07"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/After-tests.xml",
+      "bytes": 2649,
+      "sha256": "fe652cfcb7695cb0f1c1a9c0df52e8001ffb586604aa32e160624e28c18fbf42"
+    },
+    {
+      "path": "Docs/Evidence/NativeParserStack-c215/After-tests-swift-testing.xml",
+      "bytes": 967,
+      "sha256": "446006f753cc257e8a32e213f569861f6ab403b5afb01d7c6854e8d96fdd24c6"
+    }
+  ]
+}

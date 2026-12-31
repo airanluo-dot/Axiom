@@ -201,6 +201,148 @@ class FinderBindingControls(unittest.TestCase):
                 verifier.check_native_summary(bad)
 
 
+class FinderFileReferenceControls(unittest.TestCase):
+    """Synthetic validator controls, never native Finder execution."""
+
+    def setUp(self):
+        self.receipt, self.expected, self.files = fixture()
+        for selected in self.receipt['selections']:
+            self.reference(selected)
+
+    def reference(self, selected):
+        # This opaque string is a transport control, not a generated system URL.
+        self.set_raw(selected, 'file:///.file/id=7.2')
+        selected['nativeURLResolution'] = {
+            'method': 'CFURLCreateFilePathURL', 'isFileReference': True,
+            'resolvedFileURL': self.expected['fileURL'], 'file': deepcopy(self.expected['file']),
+            'roundTripMethod': 'CFURLCreateFileReferenceURL',
+            'roundTripFileReferenceURL': selected['fileURL'],
+        }
+
+    @staticmethod
+    def set_raw(selected, value):
+        selected['fileURL'] = value
+        selected['copiedURLStringBytes'] = len(value.encode('utf-8'))
+        selected['copiedURLStringSHA256'] = verifier.sha256(value.encode('utf-8'))
+
+    def reject(self):
+        with self.assertRaises(RuntimeError):
+            verifier.validate_success(self.receipt, self.expected, self.files)
+
+    def test_native_reference_round_trip_and_identity_accept_only_structural_binding(self):
+        result = verifier.validate_success(self.receipt, self.expected, self.files)
+        self.assertTrue(result['bindingValidated'])
+        self.assertTrue(result['nativeCaseCompletionRequiredSeparately'])
+        self.assertEqual(result['physicalMacAcceptance'], 'pending')
+
+    def test_exact_path_with_native_resolution_preserves_original_path_contract(self):
+        for selected in self.receipt['selections']:
+            self.set_raw(selected, self.expected['fileURL'])
+            selected['nativeURLResolution'] = {
+                'method': 'CFURLCreateFilePathURL', 'isFileReference': False,
+                'resolvedFileURL': self.expected['fileURL'], 'file': deepcopy(self.expected['file']),
+            }
+        self.assertTrue(verifier.validate_success(self.receipt, self.expected, self.files)['bindingValidated'])
+
+    def test_reference_without_native_resolution_is_rejected(self):
+        del self.receipt['selections'][1]['nativeURLResolution']
+        self.reject()
+
+    def test_changed_reference_id_even_with_matching_raw_hash_is_rejected(self):
+        self.set_raw(self.receipt['selections'][1], 'file:///.file/id=7.99')
+        self.reject()
+
+    def test_changed_native_round_trip_id_is_rejected(self):
+        self.receipt['selections'][1]['nativeURLResolution']['roundTripFileReferenceURL'] = 'file:///.file/id=7.99'
+        self.reject()
+
+    def test_missing_or_wrong_native_methods_and_reference_kind_are_rejected(self):
+        original = deepcopy(self.receipt)
+        for key, value in (('method', 'string-replacement'), ('roundTripMethod', 'string-replacement'),
+                           ('isFileReference', False), ('isFileReference', 1)):
+            with self.subTest(key=key, value=value):
+                self.receipt = deepcopy(original)
+                self.receipt['selections'][1]['nativeURLResolution'][key] = value
+                self.reject()
+
+    def test_reference_resolving_to_another_path_is_rejected(self):
+        self.receipt['selections'][1]['nativeURLResolution']['resolvedFileURL'] = 'file:///another/StudentWorkflow.axiom'
+        self.reject()
+
+    def test_reference_with_another_standardized_path_is_rejected(self):
+        self.receipt['selections'][1]['standardizedFileURL'] = 'file:///another/StudentWorkflow.axiom'
+        self.reject()
+
+    def test_same_reference_with_changed_native_file_identity_or_bytes_is_rejected(self):
+        original = deepcopy(self.receipt)
+        for key, value in (('path', '/another/StudentWorkflow.axiom'),
+                           ('resolvedPath', '/another/StudentWorkflow.axiom'),
+                           ('device', '99'), ('inode', '99'), ('sha256', 'b' * 64),
+                           ('bytes', self.expected['file']['bytes'] + 1),
+                           ('documentID', 'another-document'), ('revision', 'another-revision')):
+            with self.subTest(key=key):
+                self.receipt = deepcopy(original)
+                self.receipt['selections'][1]['nativeURLResolution']['file'][key] = value
+                self.reject()
+
+    def test_reference_with_changed_original_selected_file_is_rejected(self):
+        original = deepcopy(self.receipt)
+        for key, value in (('inode', '99'), ('sha256', 'b' * 64)):
+            with self.subTest(key=key):
+                self.receipt = deepcopy(original)
+                self.receipt['selections'][1]['file'][key] = value
+                self.reject()
+
+    def test_reference_without_exact_raw_uri_bytes_and_hash_is_rejected(self):
+        original = deepcopy(self.receipt)
+        for key, value in (('copiedURLStringBytes', 1), ('copiedURLStringSHA256', 'b' * 64)):
+            with self.subTest(key=key):
+                self.receipt = deepcopy(original)
+                self.receipt['selections'][1][key] = value
+                self.reject()
+
+    def test_reference_does_not_allow_multiple_or_boolean_item_counts(self):
+        original = deepcopy(self.receipt)
+        for key, value in (('itemCount', 2), ('fileURLCount', 2), ('itemCount', True), ('fileURLCount', True)):
+            with self.subTest(key=key, value=value):
+                self.receipt = deepcopy(original)
+                self.receipt['selections'][1][key] = value
+                self.reject()
+
+    def test_nonlocal_or_malformed_reference_is_rejected_even_with_matching_hash_and_round_trip(self):
+        original = deepcopy(self.receipt)
+        for raw in ('file://remote/.file/id=7.2', 'https://example.invalid/.file/id=7.2',
+                    'file:///.file/id=7.2?query', 'file:///.file/id=7.2#fragment',
+                    'file:///.file/id=7.2/extra', 'file:///.file/id=7.%32',
+                    ' file:///.file/id=7.2', 'file:///.file/id=7.2\n'):
+            with self.subTest(raw=raw):
+                self.receipt = deepcopy(original)
+                selected = self.receipt['selections'][1]
+                self.set_raw(selected, raw)
+                selected['nativeURLResolution']['roundTripFileReferenceURL'] = raw
+                self.reject()
+
+    def test_actual_build70_failed_receipt_stays_failed_and_retains_its_original_reference(self):
+        evidence = ROOT / 'Docs/Evidence/NativeUIFailures-69-70'
+        raw = (evidence / 'Build70-FinderUIResults.json').read_bytes()
+        original = json.loads(raw)
+        expected = json.loads((evidence / 'Build70-InputBinding.json').read_bytes())
+        self.assertEqual(original['status'], 'failed')
+        self.assertEqual(original['currentStep'], 'finder-double-click')
+        self.assertEqual(len(original['selections']), 2)
+        for selected in original['selections']:
+            self.assertEqual(selected['fileURL'], 'file:///.file/id=6571367.2445408')
+            self.assertNotEqual(selected['fileURL'], expected['fileURL'])
+            self.assertEqual(selected['standardizedFileURL'], expected['fileURL'])
+            self.assertEqual(selected['file'], expected['file'])
+            self.assertNotIn('nativeURLResolution', selected)
+            with self.assertRaises(RuntimeError):
+                verifier.validate_copied_file_url(selected, expected)
+        with self.assertRaises(RuntimeError):
+            verifier.validate_success(original, expected, self.files)
+        self.assertEqual((evidence / 'Build70-FinderUIResults.json').read_bytes(), raw)
+
+
 class OriginalStudentProvenanceControls(unittest.TestCase):
     def setUp(self):
         _, expected, _ = fixture()
@@ -321,8 +463,8 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/finder-evidence-controls/Results.json')
     args = parser.parse_args()
     suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case)
-                               for case in (FinderBindingControls, OriginalStudentProvenanceControls,
-                                            FinderEnvelopeControls))
+                               for case in (FinderBindingControls, FinderFileReferenceControls,
+                                            OriginalStudentProvenanceControls, FinderEnvelopeControls))
     result = unittest.TextTestRunner(verbosity=2, resultclass=RecordingResult).run(suite)
     receipt = {
         'schemaVersion': 1, **source_metadata(ROOT), 'platform': platform.platform(),

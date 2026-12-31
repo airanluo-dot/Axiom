@@ -22,6 +22,23 @@ AxiomNativeStatus axiom_gaussian_integer_determinant(size_t order, const char *i
 AxiomNativeStatus axiom_gaussian_integer_inverse(size_t order, const char *input,
     size_t length, char **output, size_t *output_length) AXIOM_NATIVE_NOEXCEPT;
 
+
+/* Rectangular exact RREF over Q(i). Input is row-major Gaussian integers,
+ * as above; any nonzero rational row scaling preserves RREF.
+ * Output: rank;den.real;den.imag;N[0,0].real;N[0,0].imag;...
+ * with N=den*RREF(A), nonzero den, canonical pivots, exact rank and
+ * A[:,pivots]*N[0:rank,:]=den*A checked before publishing output.
+ * Rank deficiency and the zero matrix are successful outcomes.
+ * Limits: each dimension <=1024; 8*rows*columns*min(rows,columns)<=5000000;
+ * 4 MiB input; 100000 decimal digits per integer, excluding a minus sign;
+ * cumulative row heights <=131072 bits, conservative 256 MiB work
+ * reservation and 16 MiB output. Failure clears output and length.
+ * The caller projects the Gaussian rational entries exactly once and
+ * applies its rounded-output residual contract; no floating tolerance
+ * changes rank in this ABI. Ownership is axiom_native_free. */
+AxiomNativeStatus axiom_gaussian_integer_rref(size_t rows, size_t columns,
+    const char *input, size_t length, char **output, size_t *output_length) AXIOM_NATIVE_NOEXCEPT;
+
 #ifdef __cplusplus
 }
 #endif

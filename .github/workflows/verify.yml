@@ -76,6 +76,12 @@ jobs:
       - name: Verify exact complex inverse and projected residuals
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_complex_matrix_inverse_native.py
+      - name: Verify exact complex row reduction through the installed ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_rref_native.py
+      - name: Verify conic area before final projection through the installed ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_conic_area_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -100,6 +106,9 @@ jobs:
           python3 script/app_icon.py
           python3 script/test_conic_transform_reference.py --self-test
           python3 script/test_centered_affine_reference.py --self-test
+          python3 script/test_conic_area_reference.py --self-test
+          python3 script/test_partial_fraction_transport.py
+          swiftc -frontend -parse Tests/AxiomStudentUITests/StudentWorkflowUITests.swift Tests/AxiomFinderUITests/FinderWorkflowUITests.swift Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Views/WorkspaceWindowSizing.swift
           python3 script/test_release_history.py
           python3 script/test_distribution.py
           python3 -O script/test_distribution.py
@@ -162,6 +171,21 @@ jobs:
         run: >-
           python3 script/test_collection_control_shapes.py --binary-dir .build/release
           --output artifacts/optimized/CollectionResults.json
+      - name: Verify optimized rational parser and integration through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_rational_partial_fractions_reference.py --binary-dir .build/release
+          --output artifacts/optimized/RationalIntegrationResults.json
+      - name: Verify optimized exact complex row reduction through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_complex_matrix_rref_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ComplexRREFResults.json
+      - name: Verify optimized complete conic areas through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_conic_area_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ConicAreaResults.json
       - name: Preserve original portable test XML and reference-suite receipts
         if: ${{ always() }}
         run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
@@ -179,6 +203,7 @@ jobs:
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
             artifacts/complex-matrix-inverse-native/
+            artifacts/complex-matrix-rref-native/
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
@@ -190,7 +215,7 @@ jobs:
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
-            artifacts/rational-partial-fractions/ReferenceResults.json
+            artifacts/rational-partial-fractions/
             artifacts/batch/ReferenceResults.json
             artifacts/file-management/ReferenceResults.json
             artifacts/document-compatibility/
@@ -202,6 +227,7 @@ jobs:
             artifacts/formula-insertion-boundary/
             artifacts/conic-transform/
             artifacts/centered-affine/
+            artifacts/conic-area/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json
@@ -235,6 +261,7 @@ jobs:
             artifacts/matrix-operations/ReferenceResults.json
             artifacts/complex-matrix-determinant/
             artifacts/complex-matrix-inverse/
+            artifacts/complex-matrix-rref/
             artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
@@ -311,6 +338,12 @@ jobs:
       - name: Verify exact complex inverse and projected residuals
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_complex_matrix_inverse_native.py
+      - name: Verify exact complex row reduction through the installed ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_rref_native.py
+      - name: Verify conic area before final projection through the installed ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_conic_area_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -558,6 +591,7 @@ jobs:
             artifacts/matrix-operations/ReferenceResults.json
             artifacts/complex-matrix-determinant/
             artifacts/complex-matrix-inverse/
+            artifacts/complex-matrix-rref/
             artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
@@ -584,6 +618,7 @@ jobs:
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
             artifacts/complex-matrix-inverse-native/
+            artifacts/complex-matrix-rref-native/
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
@@ -595,7 +630,7 @@ jobs:
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
-            artifacts/rational-partial-fractions/ReferenceResults.json
+            artifacts/rational-partial-fractions/
             artifacts/batch/ReferenceResults.json
             artifacts/file-management/ReferenceResults.json
             artifacts/document-compatibility/
@@ -607,6 +642,7 @@ jobs:
             artifacts/formula-insertion-boundary/
             artifacts/conic-transform/
             artifacts/centered-affine/
+            artifacts/conic-area/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json

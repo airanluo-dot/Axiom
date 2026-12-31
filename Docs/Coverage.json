@@ -1226,6 +1226,12 @@
           "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
           "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
           "scope": "Both helpers passed 67 finite integration checks including scaled-formula."
+        },
+        {
+          "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52988233315",
+          "record": "Docs/Evidence/NativeParserStack-c215/Audit.json",
+          "scope": "Native Darwin Debug and Release each complete 20 rational integration cases and 303 requests per CLI/MCP; 15 focused unique XCTest. Explicit parser continuations remove the observed cooperative-stack overflow. No entire integral scope or current combination pass is claimed."
         }
       ]
     },
@@ -4218,6 +4224,18 @@
           "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
           "record": "Docs/Evidence/Cloud-ConicRange66.json",
           "scope": "Exact dyadic homogeneous transformation and diagnostic when finite coefficient ratios cannot be retained."
+        },
+        {
+          "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52991532382",
+          "record": "Docs/Evidence/ConicArea/After/Summary.json",
+          "scope": "Original source-specific conic area run: 191 unique XCTest, 36 fixed cases per CLI/MCP, 15 native ABI and 40 independent controls. Later proportion-preserving transform behavior is a distinct source and retains this original result."
+        },
+        {
+          "parentCommit": "16ba7eab0a96819260659a245bdc779b66be3de0",
+          "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
+          "record": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
+          "scope": "Distinct Linux working-copy result: 192 unique XCTest and 38 fixed helper cases distinguish proportion-preserving images from explicitly rounded coefficients; 15 ABI and 42 reference controls. Exact original ZIP and XML read back. Not current integrated or native acceptance."
         }
       ]
     },
@@ -4671,6 +4689,18 @@
           "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
           "caseMapping": "Docs/Evidence/GeometryLinear-Passed/ScopeAudit.json",
           "scope": "Source-specific Linux result: 154 selected XCTest, measurement20/residual17/linear22/planar152 per actual CLI and MCP. The linked mapping distinguishes this requirement's checks. No complete requirement or current integrated/native acceptance is claimed."
+        },
+        {
+          "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52991532382",
+          "record": "Docs/Evidence/ConicArea/After/Summary.json",
+          "scope": "Original source-specific conic area run: 191 unique XCTest, 36 fixed cases per CLI/MCP, 15 native ABI and 40 independent controls. Later proportion-preserving transform behavior is a distinct source and retains this original result."
+        },
+        {
+          "parentCommit": "16ba7eab0a96819260659a245bdc779b66be3de0",
+          "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
+          "record": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
+          "scope": "Distinct Linux working-copy result: 192 unique XCTest and 38 fixed helper cases distinguish proportion-preserving images from explicitly rounded coefficients; 15 ABI and 42 reference controls. Exact original ZIP and XML read back. Not current integrated or native acceptance."
         }
       ]
     },
@@ -5904,6 +5934,12 @@
           "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
           "record": "Docs/Evidence/Cloud-MatrixRange.json",
           "scope": "30 exact reduced forms and pivot lists."
+        },
+        {
+          "sourceCommit": "88bc23c40908e6e3b7d797db02e2517d6140d964",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52990236413",
+          "record": "Docs/Evidence/ComplexMatrixRREF-After-88bc23.json",
+          "scope": "Source-specific Linux exact nonreal RREF: 62 unique XCTest, 31 fixed cases per real CLI/MCP, 26 native ABI controls. This is not current integrated/native/final acceptance."
         }
       ]
     },
@@ -8399,7 +8435,7 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -8416,6 +8452,18 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52975186707",
           "record": "Docs/Evidence/FinderControls-3a32d82/Metadata.json",
           "scope": "Independent Finder target and window/file selection binding implemented. Linux configuration, 37 verifier controls and 16 unchanged full-scope metadata checks passed. Earlier configuration failure retained. No Xcode build or Finder UI execution occurred; final/native/physical acceptance remains pending."
+        },
+        {
+          "sourceCommit": "3bb243b29ed136afb6765a593c193b0092afe809",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52983806686",
+          "record": "Docs/Evidence/NativeBuild71-3bb243/Readback.json",
+          "scope": "Actual native Finder double-click still failed to activate the specified app. Earlier Build 69/70 failures retained separately; this requirement is failed automation, pending final acceptance."
+        },
+        {
+          "sourceCommit": "499e36de4355a079f710c8f3e81b35d8222a8c30",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52994634571",
+          "record": "Docs/Evidence/NativeFinderURL-499e36/Readback.json",
+          "scope": "51 actual Linux evidence-verifier controls, unchanged 37 previous methods and 16 strict scope controls. Real file-reference resolution and handler observations still require native execution; no Finder pass is inferred."
         }
       ]
     },
@@ -10371,16 +10419,16 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 72,
+    "build": 75,
     "branch": "codex/full-scope-continuation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7",
+    "implementationParent": "2806df84f4e310ca1812f36e0b350550067ad2f0",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/Strict-Build72-Integration.md",
-    "validation": "The actual strict Build 72 portable job completed successfully: original 1531 XCTest and 75 Swift Testing identities, all 73 exact registered suites; actual source and raw files retained. Native and full acceptance remain pending.",
-    "ciStatus": "Run 52986161482 portable job 164057117575 succeeded. Native job 164057117809 remains in progress at this checkpoint; no native pass is inferred.",
-    "sourceIdentity": "Actual portable checkout a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb; fingerprint 7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d; worktreeChanges [].",
-    "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
+    "verificationRecord": "Docs/Strict-Build75-Integration.md",
+    "validation": "This exact combined source has not run. Source-specific native Parser, Linux RREF/area and evidence controls are retained separately. The window and Finder Swift changes require actual native compilation and UI execution.",
+    "ciStatus": "Not started at source checkpoint; the existing PR will be fast-forwarded once after source-tree verification.",
+    "sourceIdentity": "New strict combined checkout and fingerprint will be recorded by the actual workflow. No earlier run is attributed to this source.",
+    "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance; Finder has an actual unresolved native automation failure.",
     "latestActualNativeMultiwindow": {
       "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
       "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
@@ -10526,19 +10574,16 @@
     },
     "previousNativeCIResults": "Docs/Evidence/Cloud-Native-167527a.json",
     "cleanPortableVerification": "Docs/Evidence/Cloud-clean67-Results.json",
-    "prHead": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
-    "mergeCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/1",
-    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
     "mergedSource": "771db9866e4c41db475335d48fbfef42f3684460",
     "strictIntegration": {
-      "selectedParallelSource": "e287452320df694fd15e0ed5bc8f60d59e1027d0",
+      "selectedParallelSource": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
       "excludedPublicationChange": "2ef05a8c94181fc124da6bea6a1576fa123762a3",
       "policy": "Docs/ContinuationAuthority-2026-12-31.md",
       "nativeComponentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52966177405",
       "expandedStudentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
       "latestFullRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
-      "fullIntegrationVerification": "Portable successful on original source; native still in progress; all original final acceptance pending.",
+      "fullIntegrationVerification": "not_run",
       "physicalAcceptance": "pending",
       "nativeEvidenceCommit": "04ccf7988004d423674f92ac451dc153912b1aa0",
       "nativeComponentCandidate": "d34a1a86bf88fabc0b30913a3029b14193e53d0e",
@@ -10816,7 +10861,8 @@
         },
         "actualCheckout": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
         "actualSourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d"
-      }
+      },
+      "excludedParallelPublicationPolicy": "Retain the strict original full-scope rules and signed-zero provenance; do not adopt the parallel trial-publication policy or old ComponentPlanner/GeometryDocument regressions."
     },
     "parallelPRHead": "e287452320df694fd15e0ed5bc8f60d59e1027d0",
     "parallelFullRun": {
@@ -10854,6 +10900,34 @@
       },
       "finder": "failed on both original runs; activation target not yet diagnosed",
       "physicalMacAcceptance": "pending"
+    },
+    "previousPR": {
+      "head": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+      "mergeCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
+      "sourceIdentity": "Actual portable checkout a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb; fingerprint 7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d; worktreeChanges [].",
+      "validation": "The actual strict Build 72 portable job completed successfully: original 1531 XCTest and 75 Swift Testing identities, all 73 exact registered suites; actual source and raw files retained. Native and full acceptance remain pending."
+    },
+    "latestCompletedNative": {
+      "record": "Docs/Evidence/NativeBuild71-3bb243/Readback.json",
+      "run": 52983806686,
+      "checkout": "3bb243b29ed136afb6765a593c193b0092afe809",
+      "passedXCTest": 1578,
+      "passedSwiftTesting": 137,
+      "studentMethods": 2,
+      "conclusion": "failure",
+      "physicalAcceptance": "pending",
+      "currentSourceValidated": false
+    },
+    "nextIntegration": {
+      "record": "Docs/Evidence/StrictNextIntegration/SourceSelection.json",
+      "independentReferenceSuites": 75,
+      "parser": "512ae8072b46cc3a9dc118d56d9711512e627b3b",
+      "rref": "8f95e2a11662d4fe896e1cf02ca85c9e9dd54c8e",
+      "area": "7e5d5de170e7d8e96d9f226b215a5476473f23cb",
+      "finder": "8ff9373cfcf466329f71a4a6dd03a1996572d3e1",
+      "inspector": "a26700745dc343e45c50dba2e67613e882e22c2b",
+      "combinedVerification": "not_run"
     }
   }
 }

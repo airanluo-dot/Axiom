@@ -2,6 +2,15 @@
 
 ## Axiom 0.1.0 Beta 1 development (unreleased)
 
+- Continue as Build 75 with explicit parser continuations, FLINT Gaussian RREF,
+  and conic area evaluated before final projection. Preserve exactly scalable
+  transformed conics separately from explicitly rounded coefficient inputs.
+- Keep restored document inspectors on screen and let plot hints yield width.
+  Retain original native UI assertions and record actual display bounds.
+- Validate Finder file-reference URLs through native path/reference identity,
+  and retain the actual default-handler and process observations after double-click.
+  Native activation and full acceptance remain pending.
+
 - Keep inserted radicals distinct from custom function names, including
   subscripts and Unicode primes. Preserve exact coordinates across graph edits.
 - Support statistical graph expressions, saved display options, SVG export,

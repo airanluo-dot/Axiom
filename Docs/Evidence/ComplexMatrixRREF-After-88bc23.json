@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "88bc23c40908e6e3b7d797db02e2517d6140d964",
+  "sourceFingerprint": "5a682f526444e766ea663374f3680da3438c8b8200fe51d73a4493a95fad7b36",
+  "runID": 52990236413,
+  "jobID": 164071345138,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52990236413",
+  "environment": {
+    "sourceCommit": "88bc23c40908e6e3b7d797db02e2517d6140d964",
+    "baseSource": "fe34a1235084d2561246bd92a8b2df8abe010177",
+    "sourceFingerprint": "5a682f526444e766ea663374f3680da3438c8b8200fe51d73a4493a95fad7b36",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/GaussianMatrix.swift",
+      "Sources/AxiomMath/MathMatrix.swift",
+      "Sources/CNativeMath/GaussianMatrix.cpp",
+      "Sources/CNativeMath/include/AxiomGaussianMatrix.h"
+    ],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeExecuted": false
+  },
+  "before": {
+    "sourceCommit": "9f8a99cf56fd16b4dece46f3fde4cbdb876b91b3",
+    "runID": 52987589635,
+    "manifest": "ComplexMatrixRREF-Before-9f8a99.json"
+  },
+  "initialAfter": {
+    "sourceCommit": "61bb89a4d7b3d8595e354f68e8e2ea33fa4ad9d4",
+    "runID": 52989938693,
+    "manifest": "ComplexMatrixRREF-InitialAfter-61bb89.json",
+    "retainedFailed": true,
+    "productSourcesUnchangedInCorrection": true
+  },
+  "xctest": {
+    "count": 62,
+    "passedMethodCount": 62,
+    "failedMethodCount": 0,
+    "skipped": 0,
+    "retainedCount": 47,
+    "newCount": 15
+  },
+  "referenceChecks": [
+    {
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/ReferenceResults.json",
+      "caseCount": 7,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "caseCount": 27,
+      "cliPassed": 27,
+      "mcpPassed": 27,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "caseCount": 97,
+      "cliPassed": 97,
+      "mcpPassed": 97,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "caseCount": 124,
+      "cliPassed": 124,
+      "mcpPassed": 124,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "caseCount": 20,
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/complex-matrix-rref/ReferenceResults.json",
+      "caseCount": 31,
+      "cliPassed": 31,
+      "mcpPassed": 31,
+      "passed": true,
+      "verificationIssues": []
+    }
+  ],
+  "nativeABI": {
+    "caseCount": 26,
+    "passedCount": 26,
+    "backendVersion": "3.6.0",
+    "symbol": "gr_mat_rref_den_fflu",
+    "loadedNativeSymbols": {
+      "gr_mat_rref_den_fflu": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "935cfc954b3f5df4420618bc6aa0ee9241aa83f18bd1c5d66473e7f72859c775"
+      },
+      "gr_mat_rank_fflu": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "935cfc954b3f5df4420618bc6aa0ee9241aa83f18bd1c5d66473e7f72859c775"
+      },
+      "gr_mat_mul": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "935cfc954b3f5df4420618bc6aa0ee9241aa83f18bd1c5d66473e7f72859c775"
+      },
+      "__gmpz_set_str": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0",
+        "sha256": "41fb1c9b2d9521f9b2a4ae4ff503e099e4a45d0eb6176d73a500004308c9010d"
+      },
+      "mpfr_get_version": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+        "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+      }
+    },
+    "verificationIssues": []
+  },
+  "retainedABI": {
+    "rationalInverse": 42,
+    "gaussianDeterminant": 20,
+    "gaussianInverse": 10
+  },
+  "fixedInputs": {
+    "sourceCommit": "9f8a99cf56fd16b4dece46f3fde4cbdb876b91b3",
+    "fileCount": 22,
+    "allUnchanged": true,
+    "sha256": {
+      "Docs/ValidationCases/ComplexMatrixRREF.json": "5eacc64fc1fd98ac929291e13a37173655b8492fcecc3196c636f274cf0cd3e5",
+      "script/test_complex_matrix_rref_reference.py": "f6f90acbf149b57dd3c7438a1f5b69fee24824f1eba5ce5e61105b6c41230786",
+      "Tests/AxiomAutomationTests/ComplexMatrixRREFTests.swift": "5b25b8696a4e1b11c8ffe16e11c2df5149a41d7836a2893ec2d3af67962f9472",
+      "Docs/ValidationCases/ComplexMatrixInverse.json": "c03baf03ef50b0ef695ab6aecabce3ba0d488fed9db435d50a87b2bdf4719504",
+      "script/test_complex_matrix_inverse_reference.py": "5207e4e934f6a6df79dc30153a8035cc536113d63e76e51c4ef73031227a26c4",
+      "Docs/ValidationCases/ComplexMatrixInverseUnified.json": "4511b47298eb997aa93a59ee1efb12ca84a7f8d53091ee061ac6196c810c7cb1",
+      "script/test_complex_matrix_inverse_unified_reference.py": "646b7197a4ea6a9dcbc90e77437251e7be21aad4e9fa2eeb9f27a9ca7f7f90a8",
+      "script/test_complex_determinant_reference.py": "aecbf9cafe8c84a89dcdb9f5fb27d923bafea33a5e16b26ee60502babf1843c4",
+      "Docs/ValidationCases/MatrixOperations.json": "3b30977e7cf48b5aa71fb1da31d690daea6cd62bac3b03575c79cacea38f8f4a",
+      "Docs/ValidationCases/MatrixRange.json": "149a7cfb4057f608691ee7a91be7dde8024eea6413e4d43460214c8abb1f834c",
+      "Docs/ValidationCases/SmallEigen.json": "23a255fd4bda320e10651ffdaa226807ecdcc43e70de12ee95fc9e05e5403b64",
+      "Docs/ValidationCases/ListControl.json": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7",
+      "Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift": "ad66d52c5ebc6c1d75182f51e85c89356ae312185ac183224592e0c9fc9402be",
+      "Tests/AxiomAutomationTests/ComplexMatrixInverseBoundaryTests.swift": "7d441803bd75ee58037d68d6289c9b345993cbbaaf8a115631233a69ada4533d",
+      "Tests/AxiomAutomationTests/MatrixBridgeTests.swift": "cb5642629b0c29b1b56cfc2ffee93ade0b05e60d7b9022643d2d8a81043e8947",
+      "Tests/AxiomAutomationTests/MatrixExpressionTests.swift": "74cf6abc99d5b44b1644afc44b33ba9b41fdbb397e37184974bd995468bea239",
+      "Tests/AxiomAutomationTests/UnifiedComplexMatrixInverseTests.swift": "6521319532175c3c7a9da703ee556369f5867008928ad7b07c53b5b2a141ee83",
+      "Tests/AxiomNumericsTests/MatrixRangeReplayTests.swift": "231ff36cc97d170d2595803853775ca3d3ffe35628b14effcc63bdbe1609ec5b",
+      "Tests/AxiomNumericsTests/SmallEigenTests.swift": "9c32b35c2233b6864dbf5a25dac6c10aaa9fbc467b8ee2d1921dd92a0922c568",
+      "Tests/AxiomMathTests/GaussianInverseScalingTests.swift": "90cd745f54e0ea0040c205d2b72420cf6bc051bd1700f53d5480eb7f64fe3ba1",
+      "Tests/AxiomMathTests/GaussianDeterminantTests.swift": "e9bf02395b4ee24b55c87c8a0d46ddf00a08fbe9ff365f803647b1c902324489",
+      "Tests/AxiomMathTests/ComplexInverseToleranceTests.swift": "e4f10f8b327c7588758ed7d353ae2f19580d9abc3d4dcb1af14d800069c3d826"
+    }
+  },
+  "artifact": {
+    "id": 18340692243,
+    "name": "ComplexMatrixRREF-88bc23c40908e6e3b7d797db02e2517d6140d964",
+    "size_in_bytes": 1679564,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18340692243",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18340692243/zip",
+    "expired": false,
+    "created_at": "2026-12-31T15:30:05Z",
+    "expires_at": "2027-01-14T15:30:04Z",
+    "updated_at": "2026-12-31T15:30:05Z",
+    "digest": "sha256:f5d52c92d88d6184670121aae1026ebae997e0331d544836f5f922e87e5dceb4",
+    "workflow_run": {
+      "id": 52990236413,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-rref-20261231",
+      "head_sha": "88bc23c40908e6e3b7d797db02e2517d6140d964"
+    }
+  },
+  "savedFiles": {
+    "Docs/Evidence/ComplexMatrixRREF-After-88bc23-Job.log": {
+      "sha256": "0cd89fbc49eb6c1d552d68ee6df72b255556570a2739bf0114f3142b324c644a",
+      "utf8Bytes": 1328635
+    },
+    "Docs/Evidence/ComplexMatrixRREF-After-88bc23-Validation.json": {
+      "sha256": "56a6733d2aa8c0610a49fbce6e45c676d8e7f50410a47543a619640618aca381",
+      "utf8Bytes": 752274
+    },
+    "Docs/Evidence/ComplexMatrixRREF-After-88bc23-Reference.json": {
+      "sha256": "52732ec53a298ff18d8ac82f48101654803ec2ef9597232f73012e4a1df45161",
+      "utf8Bytes": 236916
+    },
+    "Docs/Evidence/ComplexMatrixRREF-After-88bc23-Tests.xml": {
+      "sha256": "7afd5045758aabe21ac4073498e0353020a8a8da975a8e377e6a0c4927872944",
+      "utf8Bytes": 10027
+    },
+    "Docs/Evidence/ComplexMatrixRREF-After-88bc23-Native.json": {
+      "sha256": "019a06a09b8579ffe11a58b9128861ae56cdad9cbdd2ac1227bfa7c0095de432",
+      "utf8Bytes": 216779
+    }
+  },
+  "integration": {
+    "referenceScript": "python3 script/test_complex_matrix_rref_reference.py --binary-dir .build/debug",
+    "fixedCaseCount": 31,
+    "protocolArtifact": "artifacts/complex-matrix-rref/ReferenceResults.json",
+    "nativeABI": "python3 script/test_complex_matrix_rref_native.py --native-prefix .native-math --output artifacts/complex-matrix-rref-native",
+    "nativeArtifact": "artifacts/complex-matrix-rref-native/Results.json",
+    "focusedCollector": "script/collect_complex_matrix_rref_evidence.py",
+    "note": "The collector expects the focused 62-method XML and source identity. Do not point it at unrelated all-module XML."
+  },
+  "evidenceValid": true,
+  "passed": true,
+  "verificationIssues": [],
+  "nativeExecuted": false,
+  "fullFeatureAcceptance": false,
+  "pending": [
+    "Darwin/Apple Silicon build and native C ABI execution",
+    "Full integrated Linux/Mac run on the final source",
+    "Remaining complex matrix operations and full MAT-010 acceptance",
+    "Original complete 358-item acceptance and release gate"
+  ]
+}

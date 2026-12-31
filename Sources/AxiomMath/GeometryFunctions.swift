@@ -206,6 +206,7 @@ enum GeometryFunctions {
                 let b = try object.kind == .circle ? a : SpatialMath.rational(object.parameters[1])
                 return try GeometryMath.piMultiple(a * b)
             }
+            if let object, object.kind == .conic { return try GeometryMath.conicArea(object) }
             let polygon = try GeometryMath.polygon(value)
             if name == "area" { try GeometryMath.validateSimplePolygon(polygon) }
             let area = try GeometryMath.signedArea(polygon)
