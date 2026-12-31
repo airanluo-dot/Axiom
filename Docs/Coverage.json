@@ -142,6 +142,14 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Build56 Darwin hyperbolic C98/98 and CLI/MCP94/94 passed; elementary137/140 still failed in three near-unit logarithms. Build57 compensated log1p/fma repair passes C/CLI/MCP140/140 on Linux; arithmetic36/36 each also passes. State remains failed until actual new Darwin verification."
+        },
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 Darwin independently passes98/98 complex-hyperbolic native references+11 ABI controls and CLI/MCP94/94; elementary functions140/140+11 controls and CLI/MCP140/140; basic complex arithmetic36/36 per protocol. Original Mac lost-component and near-unit-log failures are preserved. Separate reproduced exact-rational projection gaps remain under repair; this does not establish complete complex-number acceptance."
         }
       ]
     },
@@ -4041,7 +4049,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -4116,6 +4124,14 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Build56 completed printed-image protocol and mathematical evidence remains archived separately from failed stroke recognition. Build57 adds real CLI/MCP executable identities and an identified unchanged Swift Testing host; no new native model or broad OCR pass is claimed."
+        },
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 actual ARM64/macOS27.0.1 nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance and nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence both pass. Six actual printed image fixtures produce12/12 relocated protocol checks; four single-formula fixtures produce20/20 mathematical checks. Original Vision failures are retained. This is selected automated image evidence, not general OCR/native UI acceptance."
         }
       ]
     },
@@ -4176,6 +4192,14 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Build56 isolated Swift raster and four independent packaged stroke calls trap in PencilKit preference initialization before PNG/model inference, with actual CFEqual(NULL) stacks. Build57 generated executable/test-host identities and explicit stage diagnostics await Darwin validation; original fraction nil and pixel orientation remain independently unaccepted."
+        },
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 identified native hosts and relocated helpers complete without the previous signal trap. One original3-stroke/27-point drawing has2/2 relocated formula-recognition checks and4/4 structure/evaluation checks; independent raster retains27/27 original coordinates. However recognizeStrokes still returns nil text for the whole drawing and3 subsets, so the unchanged fraction-candidate assertion fails. This requirement remains failed/pending."
         }
       ]
     },
@@ -4364,9 +4388,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 actually builds and runs on macOS27.0.1 with Xcode27.1/SDK27.0; the app, identified native test host and relocated helpers execute. This establishes only selected platform compatibility evidence, not HIG, all UI or physical acceptance."
+        }
+      ]
     },
     {
       "id": "NATIVE-002",
@@ -4374,9 +4407,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 58,
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+          "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
+          "scope": "Build58 package and moved-bundle checks verify actual arm64-only app/helpers/native libraries and runtime library load paths. Native math/20 executable suites execute on Apple Silicon. Full workload and physical acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "NATIVE-003",
@@ -5832,9 +5874,9 @@
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
     "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
-    "ciStatus": "Previous main Build58 native tests have one preserved original handwriting fraction-candidate assertion failure. Build61 has no shared/native/physical result yet.",
+    "ciStatus": "Actual main Build58 completed failure: portable Git metadata rejection and native original handwriting fraction-candidate assertion. Native967 XCTest pass; Swift Testing108/109,20 executable suites pass; original printed and drawing formula fixtures pass within their recorded scope. Build61 integration has no complete shared/native/physical result yet.",
     "sourceFingerprint": "4c833a63ef0c9bcba5524bc9857d69109e687c66737c353ac7347ed98abeb9b8",
-    "previousNativeCIResults": "Docs/Evidence/Build57-FocusedAttempt2Results.json",
+    "previousNativeCIResults": "Docs/Evidence/Build58-NativeCIResults.json",
     "lastCompleteSharedSourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "moduleReferenceResults": "Docs/Evidence/NativeFactor-GitOwnership-Results.json",

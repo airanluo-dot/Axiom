@@ -229,3 +229,8 @@ of the large real cut. The 500/650-digit mpmath generator remains development
 only. Linux verification of this repair passed 98/98 C cases and 11/11 ABI
 controls; it does not establish that the Darwin failure has been repaired.
 The next source-bound Mac CI must run these same checks and the actual helpers.
+
+
+## Actual Build58 Darwin verification
+
+The authorized native job for main `1d0745ae81c70933db1561661dfa92bdc8ed5745` on ARM64/macOS27.0.1 passed98/98 native complex-hyperbolic references and11/11 ABI controls; real CLI/MCP each passed94/94, retaining the original lost-component cases. Complex elementary references passed140/140 natively and through each interface, with11/11 controls; basic complex arithmetic passed36/36 per interface. `Evidence/Build58-NativeCIResults.json` indexes the original unchanged artifact and raw logs. This verifies those source-specific regressions on Darwin. Exact-rational input projection and complete complex-number/physical acceptance remain separate work.
