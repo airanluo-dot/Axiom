@@ -208,9 +208,8 @@ private final class NativePointReadoutProbe {
             }
             pending.append(contentsOf: element.accessibilityChildren() ?? [])
         }
-        let bytes = try JSONSerialization.data(withJSONObject: ["stage": stage, "visited": visited.count,
-                                                                "readouts": matches], options: [.sortedKeys])
-        print("AXIOM_NATIVE_POINT_READOUT_AX " + String(decoding: bytes, as: UTF8.self))
+        record(["stage": stage, "visited": visited.count, "readouts": matches],
+               marker: "AXIOM_NATIVE_POINT_READOUT_AX")
         return matches
     }
 
