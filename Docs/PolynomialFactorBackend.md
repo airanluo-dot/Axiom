@@ -130,6 +130,39 @@ candidate directory; overlap with `.native-math` is rejected. No build products
 are installed globally. HTTPS verification remains enabled; environments with
 an authorized custom CA can set the standard `CURL_CA_BUNDLE` variable.
 
+### Verification against the unified installed dependencies
+
+After the root integration has completed `build_native_math.py --check`, run:
+
+```bash
+python3 script/test_polynomial_factor_candidate.py --installed
+```
+
+This mode compiles the actual product C sources against the unified
+`.native-math/include` and `.native-math/lib`, and runs the same 18 fixed
+factorizations, 12 ABI boundaries and 54 concurrent calls. It writes its test
+library and `NativeResults.json` under `artifacts/polynomial-factor-native/`;
+neither the test binary nor the receipt is written to the dependency cache.
+`--output` may select another artifact directory, but a path inside the native
+dependency prefix is rejected. `--native-prefix` selects a different complete
+unified installation; `--prefix` is reserved for the original isolated mode.
+
+Installed mode requires the ordinary `BuildReceipt.json`, not the isolated
+candidate receipt. It checks the unified lock and build-script hashes, platform,
+prefix, exact source entries, source-archive hashes and all recorded artifact
+hashes, and requires `upstreamTests.flint`, `.gmp` and `.mpfr` to be `passed`.
+It records those inputs before and after verification. Runtime version queries
+and `dladdr` additionally identify the actual files supplying the FLINT, GMP and
+MPFR calls; they must resolve to the verified installation's libraries. Merely
+passing another installation's same-version library does not satisfy that check.
+
+Results identify `mode: installed` or `mode: candidate` and carry the current
+source, dependency and build-receipt hashes. The earlier isolated candidate
+results remain separate evidence. An installed-mode C ABI pass does not itself
+prove the Swift adapter, CLI/MCP app binaries or native bundle acceptance. The
+new mode must be executed by the root after its unified builder finishes; no
+success for that pending installed run is asserted here.
+
 For native validation, use an authorized Apple Silicon Mac running macOS 27 and
 Xcode 27. The script supplies `-arch arm64 -mmacosx-version-min=27.0`; it must be
 executed there, followed by actual loaded-library, packaging and relocation
