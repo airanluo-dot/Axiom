@@ -1,0 +1,73 @@
+name: Check native statistical UI evidence controls
+on:
+  push:
+    branches: [codex/native-statistical-ui-20261231]
+    paths:
+      - '.github/workflows/native-statistical-ui-controls.yml'
+      - 'Tests/AxiomStudentUITests/StudentWorkflowUITests.swift'
+      - 'script/test_native_student_ui.py'
+      - 'script/extract_native_student_evidence.py'
+      - 'script/statistical_attachments.py'
+      - 'script/verify_native_statistical_document.py'
+      - 'script/test_native_statistical_ui_controls.py'
+      - 'Docs/ValidationCases/NativeStatisticalWorkflow.json'
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Check the actual source and unchanged original student assertions
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-statistical-ui-controls
+          python3 - <<'PY'
+          import ast, json, os, pathlib, subprocess, sys
+          root = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          sys.path.insert(0, str(root/'script'))
+          from verify_native_student_document import source_metadata
+          meta = source_metadata(root)
+          if not meta['sourceCommit'] or meta['sourceCommit'] != os.environ['GITHUB_SHA']:
+              raise RuntimeError('The actual checkout does not match the requested source commit')
+          (root/'artifacts/native-statistical-ui-controls/Source.json').write_text(json.dumps(meta, indent=2)+'\n')
+          path = 'Tests/AxiomStudentUITests/StudentWorkflowUITests.swift'
+          old = subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),'show',
+              '7eb6bee628b1bf4382f511b72743296cc3e4f353:'+path], text=True)
+          current = (root/path).read_text()
+          start = '    @MainActor\n    func testTypedCurves'
+          helpers = '    /// Exercise two live document windows through their visible controls.\n'
+          body = old[old.index(start):old.index(helpers)]
+          if body not in current or not current.endswith(old[old.index(helpers):]):
+              raise RuntimeError('An original student assertion or helper changed')
+          for name in ['test_native_student_ui.py','extract_native_student_evidence.py',
+                       'statistical_attachments.py','verify_native_statistical_document.py',
+                       'test_native_statistical_ui_controls.py']:
+              ast.parse((root/'script'/name).read_text(), filename=name)
+          print(json.dumps(dict(meta, originalStudentMethodAndHelpersUnchanged=True, pythonSyntax='parsed',
+                                swiftCompile='not-run', nativeUIExecuted=False), ensure_ascii=False))
+          PY
+      - name: Run existing transport and autosave controls plus the independent statistical controls
+        run: |
+          set -euo pipefail
+          python3 script/test_student_attachments.py 2>&1 | tee artifacts/native-statistical-ui-controls/student-attachments.log
+          python3 script/test_native_student_evidence.py 2>&1 | tee artifacts/native-statistical-ui-controls/student-evidence.log
+          python3 script/verify_native_student_document.py --self-test-autosave 2>&1 | tee artifacts/native-statistical-ui-controls/autosave.log
+          python3 script/test_native_statistical_ui_controls.py --output artifacts/native-statistical-ui-controls/Results.json 2>&1 | tee artifacts/native-statistical-ui-controls/statistical-controls.log
+      - name: Replay the original student artifact without running the product
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 script/test_student_canvas_archive.py 2>&1 | tee artifacts/native-statistical-ui-controls/original-canvas-archive.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-native-statistical-ui-controls-${{ github.sha }}
+          path: artifacts/native-statistical-ui-controls/
+          if-no-files-found: error
+          retention-days: 14

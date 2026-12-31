@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "test": "testTypedStatisticalPlotsSaveAndReopen",
+  "testIdentifier": "StudentWorkflowUITests/testTypedStatisticalPlotsSaveAndReopen()",
+  "documentName": "StatisticalWorkflow.axiom",
+  "scope": "native statistical graph input, inspector, Canvas probes, system save/reopen and read-only helper verification",
+  "viewport": {
+    "xMin": -10,
+    "xMax": 10,
+    "yMin": -10,
+    "yMax": 10
+  },
+  "graphs": [
+    {
+      "kind": "histogram",
+      "title": "统计直方图",
+      "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+      "color": "#0A84FF",
+      "colorName": "blue",
+      "data": [
+        "-7",
+        "-7",
+        "-7",
+        "-6",
+        "-6",
+        "-5"
+      ],
+      "width": "1/2",
+      "inspector": {
+        "kind": "直方图 / Histogram",
+        "count": "6",
+        "binCount": "5",
+        "binWidth": "0.5",
+        "scale": "频数"
+      }
+    },
+    {
+      "kind": "dotplot",
+      "title": "统计点图",
+      "source": "dotplot([0,0,1,1,1,2],1/2)",
+      "color": "#FF9500",
+      "colorName": "orange",
+      "data": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "width": "1/2",
+      "inspector": {
+        "kind": "点图 / Dot plot",
+        "count": "6",
+        "binWidth": "0.5",
+        "position": "原始观测值"
+      }
+    },
+    {
+      "kind": "boxplot",
+      "title": "统计箱线图",
+      "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+      "color": "#AF52DE",
+      "colorName": "purple",
+      "data": [
+        "7/2",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "13/2",
+        "19/2"
+      ],
+      "width": "1",
+      "inspector": {
+        "kind": "箱线图 / Box plot",
+        "count": "11",
+        "q1": "4",
+        "median": "5",
+        "q3": "6",
+        "lowerWhisker": "3.5",
+        "upperWhisker": "6.5",
+        "outlierCount": "1"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "histogram-interior-1",
+      "x": -7,
+      "y": 0.5,
+      "expectedColor": "blue"
+    },
+    {
+      "id": "histogram-interior-2",
+      "x": -7,
+      "y": 1.5,
+      "expectedColor": "blue"
+    },
+    {
+      "id": "histogram-interior-3",
+      "x": -7,
+      "y": 2.5,
+      "expectedColor": "blue"
+    },
+    {
+      "id": "histogram-interior-4",
+      "x": -6,
+      "y": 0.5,
+      "expectedColor": "blue"
+    },
+    {
+      "id": "histogram-interior-5",
+      "x": -6,
+      "y": 1.5,
+      "expectedColor": "blue"
+    },
+    {
+      "id": "histogram-interior-6",
+      "x": -5,
+      "y": 0.5,
+      "expectedColor": "blue"
+    },
+    {
+      "id": "histogram-height-control-1",
+      "x": -7,
+      "y": 3.5,
+      "expectedColor": "none"
+    },
+    {
+      "id": "histogram-height-control-2",
+      "x": -6,
+      "y": 2.5,
+      "expectedColor": "none"
+    },
+    {
+      "id": "histogram-height-control-3",
+      "x": -5,
+      "y": 1.5,
+      "expectedColor": "none"
+    },
+    {
+      "id": "histogram-gap-control-1",
+      "x": -7.5,
+      "y": 1,
+      "expectedColor": "none"
+    },
+    {
+      "id": "histogram-gap-control-2",
+      "x": -6.5,
+      "y": 1,
+      "expectedColor": "none"
+    },
+    {
+      "id": "histogram-gap-control-3",
+      "x": -5.5,
+      "y": 0.5,
+      "expectedColor": "none"
+    },
+    {
+      "id": "histogram-gap-control-4",
+      "x": -4.5,
+      "y": 0.5,
+      "expectedColor": "none"
+    },
+    {
+      "id": "histogram-gap-control-5",
+      "x": -7,
+      "y": -0.5,
+      "expectedColor": "none"
+    },
+    {
+      "id": "dot-stack-1",
+      "x": 0,
+      "y": 1,
+      "expectedColor": "orange"
+    },
+    {
+      "id": "dot-stack-2",
+      "x": 0,
+      "y": 2,
+      "expectedColor": "orange"
+    },
+    {
+      "id": "dot-stack-3",
+      "x": 1,
+      "y": 1,
+      "expectedColor": "orange"
+    },
+    {
+      "id": "dot-stack-4",
+      "x": 1,
+      "y": 2,
+      "expectedColor": "orange"
+    },
+    {
+      "id": "dot-stack-5",
+      "x": 1,
+      "y": 3,
+      "expectedColor": "orange"
+    },
+    {
+      "id": "dot-stack-6",
+      "x": 2,
+      "y": 1,
+      "expectedColor": "orange"
+    },
+    {
+      "id": "dot-gap-control-1",
+      "x": 0,
+      "y": 3,
+      "expectedColor": "none"
+    },
+    {
+      "id": "dot-gap-control-2",
+      "x": 1,
+      "y": 4,
+      "expectedColor": "none"
+    },
+    {
+      "id": "dot-gap-control-3",
+      "x": 2,
+      "y": 2,
+      "expectedColor": "none"
+    },
+    {
+      "id": "dot-gap-control-4",
+      "x": 0.5,
+      "y": 1,
+      "expectedColor": "none"
+    },
+    {
+      "id": "dot-gap-control-5",
+      "x": 1,
+      "y": 1.5,
+      "expectedColor": "none"
+    },
+    {
+      "id": "dot-gap-control-6",
+      "x": 1,
+      "y": -1,
+      "expectedColor": "none"
+    },
+    {
+      "id": "box-mark-1",
+      "x": 4.5,
+      "y": 1,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-mark-2",
+      "x": 5.5,
+      "y": 1,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-mark-3",
+      "x": 4,
+      "y": 0.5,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-mark-4",
+      "x": 6,
+      "y": 1.5,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-mark-5",
+      "x": 3.75,
+      "y": 1,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-mark-6",
+      "x": 6.25,
+      "y": 1,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-mark-7",
+      "x": 3.5,
+      "y": 0.8,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-mark-8",
+      "x": 6.5,
+      "y": 1.2,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-mark-9",
+      "x": 9.5,
+      "y": 1,
+      "expectedColor": "purple"
+    },
+    {
+      "id": "box-gap-control-1",
+      "x": 3,
+      "y": 1,
+      "expectedColor": "none"
+    },
+    {
+      "id": "box-gap-control-2",
+      "x": 7.5,
+      "y": 1,
+      "expectedColor": "none"
+    },
+    {
+      "id": "box-gap-control-3",
+      "x": 9.5,
+      "y": 2,
+      "expectedColor": "none"
+    },
+    {
+      "id": "box-gap-control-4",
+      "x": 5,
+      "y": 2,
+      "expectedColor": "none"
+    },
+    {
+      "id": "box-gap-control-5",
+      "x": 5,
+      "y": 0,
+      "expectedColor": "none"
+    },
+    {
+      "id": "box-gap-control-6",
+      "x": 9,
+      "y": 1,
+      "expectedColor": "none"
+    }
+  ],
+  "reference": {
+    "histogram": "Exact half-open center grid: width 1/2; centers -7,-13/2,-6,-11/2,-5; counts 3,0,2,0,1; empty bins have no area.",
+    "dotplot": "Original values form stacks at x=0 (1,2), x=1 (1,2,3), x=2 (1), stable original indices retained.",
+    "boxplot": "Median of the two halves excluding the odd central observation: Q1=4, median=5, Q3=6, IQR=2, fences [1,9], whiskers [7/2,13/2], only 19/2 is an outlier; offset=1, height=1.",
+    "pixelScope": "41 fixed positive and negative probes per real Canvas, not a complete visual or accessibility acceptance. Original student probes are unchanged."
+  },
+  "physicalMacAcceptance": "pending"
+}

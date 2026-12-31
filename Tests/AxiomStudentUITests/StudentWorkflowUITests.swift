@@ -14,6 +14,12 @@ final class StudentWorkflowUITests: XCTestCase {
     @MainActor private final class EvidenceState {
         var testDocumentIsOpen = false
         var files: [String: Data] = [:]
+        let format: String
+        let attachmentName: String
+
+        init(format: String = "io.github.airanluo-dot.Axiom.student-evidence", attachmentName: String = "AxiomStudentEvidence") {
+            self.format = format; self.attachmentName = attachmentName
+        }
 
         // The runner can attach evidence to its own Xcode result. It does
         // not need write permission for the checkout or artifact folder.
@@ -23,12 +29,12 @@ final class StudentWorkflowUITests: XCTestCase {
                 return ["name": name, "base64": data.base64EncodedString(),
                         "sha256": SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()]
             }
-            let envelope: [String: Any] = ["format": "io.github.airanluo-dot.Axiom.student-evidence",
+            let envelope: [String: Any] = ["format": format,
                                             "version": 1, "files": contents]
             let bytes = try JSONSerialization.data(withJSONObject: envelope, options: [.sortedKeys])
             XCTContext.runActivity(named: "Export student UI evidence") { activity in
                 let payload = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
-                payload.name = "AxiomStudentEvidence"
+                payload.name = attachmentName
                 payload.lifetime = .keepAlways
                 activity.add(payload)
             }
@@ -173,6 +179,292 @@ final class StudentWorkflowUITests: XCTestCase {
             try? write(receipt, to: output)
             throw error
         }
+    }
+
+
+    /// A second, independent native UI case. Its input, diagnostics, saved file
+    /// and helper readback are separate from the original student workflow.
+    @MainActor
+    func testTypedStatisticalPlotsSaveAndReopen() throws {
+        continueAfterFailure = false
+        let environment = ProcessInfo.processInfo.environment
+        let outputURL = try directory(environment["AXIOM_UI_OUTPUT_PATH"], name: "AXIOM_UI_OUTPUT_PATH")
+        let appURL = try directory(environment["AXIOM_UI_APP_PATH"], name: "AXIOM_UI_APP_PATH")
+        let document = outputURL.appendingPathComponent("Documents/StatisticalWorkflow.axiom")
+        try require(!FileManager.default.fileExists(atPath: document.path), "Refusing to replace a statistical test document")
+        try require(FileManager.default.fileExists(atPath: document.deletingLastPathComponent().path),
+                    "The runner must prepare the Documents directory")
+        let app = XCUIApplication(url: appURL)
+        let output = EvidenceState(format: "io.github.airanluo-dot.Axiom.statistical-evidence",
+                                   attachmentName: "AxiomStatisticalEvidence")
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                               "-appearance", "light", "-localAIEnabled", "NO", "-showBilingualTerms", "YES"]
+        let retainFinalState: @Sendable () async throws -> Void = { @MainActor [app, output] in
+            if app.state != .notRunning {
+                if output.testDocumentIsOpen && app.windows.count > 0 {
+                    output.files["stat99-final-ui-state.png"] = app.screenshot().pngRepresentation
+                    output.files["stat99-final-ui-state-accessibility.txt"] = Data(app.debugDescription.utf8)
+                }
+                app.terminate()
+            }
+            try output.export()
+        }
+        addTeardownBlock(retainFinalState)
+        let references: [(title: String, source: String, summary: [String: String])] = [
+            ("统计直方图", "histogram([-7,-7,-7,-6,-6,-5],1/2)", ["kind": "直方图 / Histogram", "count": "6", "binCount": "5", "binWidth": "0.5", "scale": "频数"]),
+            ("统计点图", "dotplot([0,0,1,1,1,2],1/2)", ["kind": "点图 / Dot plot", "count": "6", "binWidth": "0.5", "position": "原始观测值"]),
+            ("统计箱线图", "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])", ["kind": "箱线图 / Box plot", "count": "11", "q1": "4", "median": "5", "q3": "6", "lowerWhisker": "3.5", "upperWhisker": "6.5", "outlierCount": "1"])
+        ]
+        var receipt: [String: Any] = [
+            "schemaVersion": 1, "test": "testTypedStatisticalPlotsSaveAndReopen",
+            "appPath": appURL.path, "documentPath": document.path,
+            "inputMethod": "visible native formula source editor; synthesized keyboard events",
+            "inputs": references.map { ["title": $0.title, "source": $0.source] },
+            "nativeUIExecuted": false, "status": "running",
+            "physicalMacAcceptance": "pending", "fullVisualReview": "pending",
+            "finderSelectionVerification": "not-run"
+        ]
+        do {
+            receipt["currentStep"] = "launch"
+            try writeStatistical(receipt, to: output)
+            app.launch()
+            try require(app.wait(for: .runningForeground, timeout: 30), "Packaged app did not become foreground")
+            receipt["nativeUIExecuted"] = true
+            receipt["currentStep"] = "new"
+            try writeStatistical(receipt, to: output)
+            let panel = app.windows["open-panel"].firstMatch
+            let workspace = element("workspace.insert", app)
+            if panel.waitForExistence(timeout: 4) {
+                output.files["stat00-open-panel-accessibility.txt"] = Data(app.debugDescription.utf8)
+                let newDocument = panel.buttons["NewDocumentButton"].firstMatch
+                try require(newDocument.waitForExistence(timeout: 10) && newDocument.isHittable,
+                            "The opening NSOpenPanel has no visible New Document control")
+                newDocument.click()
+                try wait(panel, predicate: "exists == false", message: "New Document did not dismiss the Open panel")
+                receipt["newDocumentCommand"] = "NSOpenPanel.NewDocumentButton"
+            } else if workspace.exists {
+                try require(app.windows.buttons["新建表达式"].firstMatch.exists,
+                            "The statistical test requires a new, empty workspace")
+                receipt["newDocumentCommand"] = "empty-application-window"
+            } else {
+                app.typeKey("n", modifierFlags: .command)
+                receipt["newDocumentCommand"] = "command-n"
+            }
+            try require(workspace.waitForExistence(timeout: 20)
+                        && app.windows.buttons["新建表达式"].firstMatch.waitForExistence(timeout: 10),
+                        "The native New command did not produce an empty statistical workspace")
+            output.testDocumentIsOpen = true
+            try capture("stat00-empty-workspace", app: app, output: output)
+            var beforeSummaries: [[String: Any]] = []
+            for (index, reference) in references.enumerated() {
+                receipt["currentStep"] = "input-\(index + 1)"
+                try writeStatistical(receipt, to: output)
+                try addPlot(title: reference.title, source: reference.source, app: app)
+                beforeSummaries.append(try inspectStatisticalSummary(reference.summary, app: app))
+                receipt["inspectorBeforeSave"] = beforeSummaries
+                try capture("stat01-input-\(index + 1)", app: app, output: output)
+                try writeStatistical(receipt, to: output)
+            }
+            receipt["currentStep"] = "canvas-before-save"
+            try writeStatistical(receipt, to: output)
+            let before = try inspectStatisticalCanvas("stat02-canvas-before-save", app: app, output: output)
+            receipt["beforeSaveCanvas"] = before
+            try writeStatistical(receipt, to: output)
+            try require(before["passed"] as? Bool == true, "Statistical Canvas probes failed before save; inspect retained PNG and coordinates")
+            receipt["currentStep"] = "save"
+            try writeStatistical(receipt, to: output)
+            try save(document, app: app, output: output, evidencePrefix: "stat03")
+            let saved = try Data(contentsOf: document)
+            receipt["savedDocumentSHA256"] = digest(saved)
+            receipt["savedDocumentBytes"] = saved.count
+            try writeStatistical(receipt, to: output)
+            app.typeKey("w", modifierFlags: .command)
+            try wait(element("workspace.plot2d.canvas", app), predicate: "exists == false",
+                     message: "Close did not dismiss the saved statistical workspace")
+            output.testDocumentIsOpen = false
+            receipt["currentStep"] = "reopen"
+            try writeStatistical(receipt, to: output)
+            try open(document, app: app, output: output, evidencePrefix: "stat04")
+            output.testDocumentIsOpen = true
+            try show2D(app)
+            var afterSummaries: [[String: Any]] = []
+            for (index, reference) in references.enumerated() {
+                receipt["currentStep"] = "reopened-summary-\(index + 1)"
+                try writeStatistical(receipt, to: output)
+                try selectBlock(reference.title, source: reference.source, app: app)
+                afterSummaries.append(try inspectStatisticalSummary(reference.summary, app: app))
+                receipt["inspectorAfterReopen"] = afterSummaries
+                try capture("stat05-reopened-\(index + 1)", app: app, output: output)
+                try writeStatistical(receipt, to: output)
+            }
+            receipt["currentStep"] = "canvas-after-reopen"
+            try writeStatistical(receipt, to: output)
+            let after = try inspectStatisticalCanvas("stat06-canvas-after-reopen", app: app, output: output)
+            receipt["afterReopenCanvas"] = after
+            let reopened = try Data(contentsOf: document)
+            receipt["reopenedDocumentSHA256"] = digest(reopened)
+            receipt["reopenedDocumentBytes"] = reopened.count
+            try writeStatistical(receipt, to: output)
+            try require(after["passed"] as? Bool == true, "Statistical Canvas probes failed after reopen; inspect retained PNG and coordinates")
+            try require(reopened == saved, "Native reopening or selection changed the saved statistical workspace bytes")
+            receipt["currentStep"] = "complete"
+            receipt["completedSteps"] = ["new", "type-three-statistical-expressions", "inspect-three-summaries",
+                "probe-three-native-graphs", "system-save-panel", "close", "system-open-panel",
+                "read-three-editors-and-summaries", "reprobe-three-native-graphs", "preserve-file-bytes"]
+            receipt["status"] = "passed"
+            try writeStatistical(receipt, to: output)
+            app.typeKey("w", modifierFlags: .command)
+            try wait(element("workspace.plot2d.canvas", app), predicate: "exists == false",
+                     message: "The final statistical window did not close")
+            output.testDocumentIsOpen = false
+        } catch {
+            receipt["status"] = "failed"
+            receipt["error"] = error.localizedDescription
+            try? writeStatistical(receipt, to: output)
+            if app.state != .notRunning && output.testDocumentIsOpen {
+                try? capture("stat-failure", app: app, output: output)
+            }
+            throw error
+        }
+    }
+
+    @MainActor
+    private func inspectStatisticalSummary(_ expected: [String: String], app: XCUIApplication) throws -> [String: Any] {
+        let summaries = app.descendants(matching: .any).matching(identifier: "workspace.analysis.statistical")
+        let single = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 1"), object: summaries)
+        try require(XCTWaiter.wait(for: [single], timeout: 45) == .completed,
+                    "The selected graph did not produce exactly one statistical summary")
+        let inspector = element("workspace.inspector", app)
+        try require(inspector.exists, "The visible statistical inspector is missing")
+        var fields: [String: Any] = [:]
+        for key in expected.keys.sorted() {
+            let identifier = "workspace.analysis.statistical." + key
+            let value = app.staticTexts.matching(identifier: identifier).firstMatch
+            try require(value.waitForExistence(timeout: 15), "Missing actual statistical summary value: \(identifier)")
+            for _ in 0..<24 {
+                if value.isHittable { break }
+                inspector.scroll(byDeltaX: 0, deltaY: value.frame.midY < inspector.frame.midY ? 260 : -260)
+            }
+            try require(value.isHittable, "Statistical value cannot be brought into view: \(identifier)")
+            try wait(value, predicate: "label == %@", argument: expected[key]!,
+                     message: "The visible statistical summary differs at \(key)")
+            fields[key] = ["identifier": identifier, "label": value.label,
+                           "value": value.value as? String ?? "", "hittable": value.isHittable]
+        }
+        return ["status": "passed", "fields": fields]
+    }
+
+    @MainActor
+    private func inspectStatisticalCanvas(_ name: String, app: XCUIApplication, output: EvidenceState) throws -> [String: Any] {
+        let canvas = element("workspace.plot2d.canvas", app)
+        try require(canvas.waitForExistence(timeout: 30), "The actual statistical Canvas is absent")
+        try wait(canvas, predicate: "label == %@", argument: "二维数学图像，3 个图形分量",
+                 message: "The Canvas did not retain all three statistical components")
+        try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false", message: "Statistical rendering did not finish")
+        let diagnostics = app.staticTexts.matching(identifier: "workspace.plot2d.diagnostic").allElementsBoundByIndex.map(\.label)
+        try require(diagnostics.isEmpty && !element("workspace.plot2d.interaction-error", app).exists,
+                    "The statistical renderer reported a diagnostic instead of the complete marks")
+        try require(canvas.frame.width >= 320 && canvas.frame.height >= 300,
+                    "The actual Canvas is too small for the fixed bin and stack probes")
+        let shot = canvas.screenshot()
+        let bytes = shot.pngRepresentation
+        output.files[name + ".png"] = bytes
+        let attachment = XCTAttachment(screenshot: shot)
+        attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
+        guard let bitmap = NSBitmapImageRep(data: bytes) else { throw WorkflowFailure(message: "Statistical Canvas PNG cannot be decoded") }
+        let scale = Double(bitmap.pixelsWide) / Double(canvas.frame.width)
+        try require(scale.isFinite && scale > 0 && bitmap.pixelsWide >= 320 && bitmap.pixelsHigh >= 300,
+                    "The statistical Canvas has no valid pixel scale")
+        let radius = max(1, Int(ceil(1.5 * scale)))
+        let colors: [(name: String, red: Double, green: Double, blue: Double)] = [
+            ("blue", 10.0 / 255, 132.0 / 255, 1),
+            ("orange", 1, 149.0 / 255, 0),
+            ("purple", 175.0 / 255, 82.0 / 255, 222.0 / 255)
+        ]
+        // These are independent world-coordinate expectations, never input to
+        // the product. Empty-bin, extra-dot, flipped and extra-whisker controls
+        // accompany the positive marks. The real document retains the viewport.
+        let references: [(id: String, x: Double, y: Double, expected: String)] = [
+            ("histogram-interior-1", -7.00, 0.50, "blue"),
+            ("histogram-interior-2", -7.00, 1.50, "blue"),
+            ("histogram-interior-3", -7.00, 2.50, "blue"),
+            ("histogram-interior-4", -6.00, 0.50, "blue"),
+            ("histogram-interior-5", -6.00, 1.50, "blue"),
+            ("histogram-interior-6", -5.00, 0.50, "blue"),
+            ("histogram-height-control-1", -7.00, 3.50, "none"),
+            ("histogram-height-control-2", -6.00, 2.50, "none"),
+            ("histogram-height-control-3", -5.00, 1.50, "none"),
+            ("histogram-gap-control-1", -7.50, 1.00, "none"),
+            ("histogram-gap-control-2", -6.50, 1.00, "none"),
+            ("histogram-gap-control-3", -5.50, 0.50, "none"),
+            ("histogram-gap-control-4", -4.50, 0.50, "none"),
+            ("histogram-gap-control-5", -7.00, -0.50, "none"),
+            ("dot-stack-1", 0.00, 1.00, "orange"),
+            ("dot-stack-2", 0.00, 2.00, "orange"),
+            ("dot-stack-3", 1.00, 1.00, "orange"),
+            ("dot-stack-4", 1.00, 2.00, "orange"),
+            ("dot-stack-5", 1.00, 3.00, "orange"),
+            ("dot-stack-6", 2.00, 1.00, "orange"),
+            ("dot-gap-control-1", 0.00, 3.00, "none"),
+            ("dot-gap-control-2", 1.00, 4.00, "none"),
+            ("dot-gap-control-3", 2.00, 2.00, "none"),
+            ("dot-gap-control-4", 0.50, 1.00, "none"),
+            ("dot-gap-control-5", 1.00, 1.50, "none"),
+            ("dot-gap-control-6", 1.00, -1.00, "none"),
+            ("box-mark-1", 4.50, 1.00, "purple"),
+            ("box-mark-2", 5.50, 1.00, "purple"),
+            ("box-mark-3", 4.00, 0.50, "purple"),
+            ("box-mark-4", 6.00, 1.50, "purple"),
+            ("box-mark-5", 3.75, 1.00, "purple"),
+            ("box-mark-6", 6.25, 1.00, "purple"),
+            ("box-mark-7", 3.50, 0.80, "purple"),
+            ("box-mark-8", 6.50, 1.20, "purple"),
+            ("box-mark-9", 9.50, 1.00, "purple"),
+            ("box-gap-control-1", 3.00, 1.00, "none"),
+            ("box-gap-control-2", 7.50, 1.00, "none"),
+            ("box-gap-control-3", 9.50, 2.00, "none"),
+            ("box-gap-control-4", 5.00, 2.00, "none"),
+            ("box-gap-control-5", 5.00, 0.00, "none"),
+            ("box-gap-control-6", 9.00, 1.00, "none")
+        ]
+        var probes: [[String: Any]] = []
+        var passed = true
+        for probe in references {
+            let px = Int(((probe.x + 10) / 20 * Double(bitmap.pixelsWide)).rounded())
+            let py = Int(((10 - probe.y) / 20 * Double(bitmap.pixelsHigh)).rounded())
+            var observed: Set<String> = []
+            for ix in max(0, px - radius)...min(bitmap.pixelsWide - 1, px + radius) {
+                for iy in max(0, py - radius)...min(bitmap.pixelsHigh - 1, py + radius) {
+                    guard let color = bitmap.colorAt(x: ix, y: iy)?.usingColorSpace(.sRGB),
+                          color.alphaComponent >= 0.95 else { continue }
+                    for target in colors where abs(Double(color.redComponent) - target.red) <= 0.12
+                        && abs(Double(color.greenComponent) - target.green) <= 0.12
+                        && abs(Double(color.blueComponent) - target.blue) <= 0.12 {
+                        observed.insert(target.name)
+                    }
+                }
+            }
+            let actual = observed.sorted()
+            let matches = actual == (probe.expected == "none" ? [] : [probe.expected])
+            passed = passed && matches
+            probes.append(["id": probe.id, "x": probe.x, "y": probe.y, "pixelX": px, "pixelY": py,
+                           "radiusPixels": radius, "expectedColor": probe.expected,
+                           "observedColors": actual, "passed": matches])
+        }
+        func frame(_ value: CGRect) -> [Double] {
+            [Double(value.minX), Double(value.minY), Double(value.width), Double(value.height)]
+        }
+        return ["passed": passed, "png": name + ".png", "pngSHA256": digest(bytes),
+                "pixelWidth": bitmap.pixelsWide, "pixelHeight": bitmap.pixelsHigh,
+                "canvasFrame": frame(canvas.frame), "windowFrame": frame(app.windows.firstMatch.frame),
+                "viewport": [-10, 10, -10, 10], "diagnostics": diagnostics, "probes": probes,
+                "pixelColorRule": "sRGB component distance <= 0.12, alpha >= 0.95; radius ceil(1.5 * scale)",
+                "reference": "Docs/ValidationCases/NativeStatisticalWorkflow.json; 41 fixed world-coordinate probes"]
+    }
+
+    @MainActor
+    private func writeStatistical(_ receipt: [String: Any], to output: EvidenceState) throws {
+        output.files["StatisticalUIResults.json"] = try JSONSerialization.data(withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys])
     }
 
     /// Exercise two live document windows through their visible controls.

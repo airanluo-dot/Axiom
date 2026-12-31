@@ -18,11 +18,25 @@ import time
 import xml.etree.ElementTree as ET
 
 from student_attachments import export_evidence
+from statistical_attachments import export_evidence as export_statistical_evidence, TEST_IDENTIFIER as STATISTICAL_TEST_IDENTIFIER
+from extract_native_student_evidence import TEST_IDENTIFIER as STUDENT_TEST_IDENTIFIER
 from verify_native_student_document import digest, require, source_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = 'AxiomStudentUITests'
 TARGET_ID = 'B70000000000000000000001'
+EXPECTED_UI_TESTS = (STUDENT_TEST_IDENTIFIER, STATISTICAL_TEST_IDENTIFIER)
+
+
+def check_native_summary(summary):
+    """Accept exactly both real UI cases, with no skips or expected failures."""
+    require(isinstance(summary, dict) and summary.get('result') == 'Passed', 'The native UI result did not pass')
+    expected = {'totalTestCount': 2, 'passedTests': 2, 'failedTests': 0,
+                'skippedTests': 0, 'expectedFailures': 0}
+    require(all(type(summary.get(key)) is int and summary[key] == count for key, count in expected.items()),
+            'Expected exactly two completed native UI tests without skips or expected failures')
+    require(summary.get('testFailures', []) == [], 'Native UI summary retains test failures')
+    return expected
 
 
 def check_configuration():
@@ -42,8 +56,12 @@ def check_configuration():
             'Shared test scheme points to another target')
     require('AxiomStudentUITests' not in (ROOT/'Package.swift').read_text(),
             'The Xcode UI test must not masquerade as a portable SwiftPM unit test')
+    source = (ROOT/'Tests/AxiomStudentUITests/StudentWorkflowUITests.swift').read_text()
+    declared = re.findall(r'\bfunc (test[A-Za-z0-9_]+)\(\) throws', source)
+    require(len(declared) == 2 and {'StudentWorkflowUITests/' + name + '()' for name in declared} == set(EXPECTED_UI_TESTS),
+            'The configured UI target must declare both independent native cases')
     return {'passed': True, 'checks': ['unique-PBX-object-identifiers', 'UI-product-and-source-group',
-            'shared-serial-active-scheme', 'Xcode-only-test-target'],
+            'shared-serial-active-scheme', 'Xcode-only-test-target', 'two-independent-UI-case-declarations'],
             'xcodeProjectParse': 'not-run', 'macOSCompile': 'not-run', 'nativeUI': 'not-run'}
 
 
@@ -94,7 +112,8 @@ def main():
     (output/'Logs').mkdir()
     result_path = output/'NativeStudentUIResults.json'
     receipt = {'schemaVersion': 1, 'startedUTC': datetime.now(timezone.utc).isoformat(),
-               'scope': 'native typed student workflow; not full 358-requirement acceptance',
+               'scope': 'native typed student and statistical workflows; not full 358-requirement acceptance',
+               'expectedXCTestIdentifiers': list(EXPECTED_UI_TESTS),
                'appPath': str(app), 'environment': {'system': platform.system(), 'machine': platform.machine(),
                     'platform': platform.platform()}, 'commands': [], 'verificationIssues': [],
                'uiTestExecution': 'not-run', 'physicalMacAcceptance': 'pending',
@@ -171,7 +190,7 @@ def main():
         test_result = output/'StudentUI.xcresult'
         code, _ = run('test-without-building', ['xcodebuild', 'test-without-building', '-xctestrun', prepared,
             '-destination', 'platform=macOS,arch=arm64', '-parallel-testing-enabled', 'NO',
-            '-resultBundlePath', test_result], timeout=1200, required=False)
+            '-resultBundlePath', test_result], timeout=1800, required=False)
         receipt['uiTestExecution'] = 'passed' if code == 0 else 'failed'
         if code != 0:
             receipt['verificationIssues'].append('Actual XCUITest execution failed')
@@ -180,14 +199,17 @@ def main():
         summary_code, summary = run('xcresult-summary', ['xcrun', 'xcresulttool', 'get', 'test-results',
             'summary', '--path', test_result], required=False)
         if summary_code == 0:
-            receipt['xcresultSummary'] = json.loads(summary)
-            details = receipt['xcresultSummary']
-            if (details.get('result') != 'Passed' or details.get('totalTestCount') != 1 or
-                details.get('passedTests') != 1 or details.get('failedTests') != 0 or
-                details.get('skippedTests') != 0 or details.get('expectedFailures') != 0):
-                receipt['verificationIssues'].append('Expected exactly one completed student UI test without skips or expected failures')
-            for failure in details.get('testFailures', []):
-                print('XCUITest failure:', failure.get('failureText', '')[:1400], flush=True)
+            try:
+                receipt['xcresultSummary'] = json.loads(summary)
+                details = receipt['xcresultSummary']
+                receipt['nativeCaseCounts'] = check_native_summary(details)
+            except (ValueError, KeyError, TypeError, RuntimeError) as exc:
+                receipt['verificationIssues'].append('Native UI result gate: ' + str(exc))
+            details = receipt.get('xcresultSummary', {})
+            if isinstance(details, dict) and isinstance(details.get('testFailures', []), list):
+                for failure in details.get('testFailures', []):
+                    if isinstance(failure, dict):
+                        print('XCUITest failure:', str(failure.get('failureText', ''))[:1400], flush=True)
         else:
             receipt['verificationIssues'].append('Unable to read the native xcresult summary')
         attachment_code, _ = run('xcresult-attachments', ['xcrun', 'xcresulttool', 'export', 'attachments',
@@ -199,6 +221,14 @@ def main():
                 receipt['attachmentLedger'] = export_evidence(output, expected_app=app)
             except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
                 receipt['verificationIssues'].append('Unable to verify the student test attachment: '+str(exc))
+            try:
+                receipt['statisticalAttachmentLedger'] = export_statistical_evidence(output, expected_app=app)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
+                receipt['verificationIssues'].append('Unable to verify the statistical test attachment: '+str(exc))
+            if 'attachmentLedger' in receipt and 'statisticalAttachmentLedger' in receipt:
+                # Each exporter reads the genuine xcresult manifest and requires
+                # exactly one envelope under its distinct actual testIdentifier.
+                receipt['verifiedXCTestIdentifiers'] = list(EXPECTED_UI_TESTS)
         ui_path = output/'UIResults.json'
         if ui_path.is_file():
             ui = json.loads(ui_path.read_text())
@@ -228,6 +258,31 @@ def main():
             receipt['readbackPath'] = 'ReadbackResults.json'
         else:
             receipt['verificationIssues'].append('No UI-saved document; helpers were not allowed to create one')
+        # A failed original case/attachment/readback must not suppress the
+        # independent statistical diagnostic. It still contributes to failure.
+        statistical_ui = output/'StatisticalUIResults.json'
+        if statistical_ui.is_file():
+            ui = json.loads(statistical_ui.read_text())
+            receipt['statisticalUIReceipt'] = {'path': statistical_ui.name, 'sha256': digest(statistical_ui), 'status': ui.get('status')}
+            if ui.get('status') != 'passed' or ui.get('nativeUIExecuted') is not True:
+                receipt['verificationIssues'].append('The actual statistical input/Canvas/inspector/save/reopen workflow did not complete')
+        else:
+            receipt['verificationIssues'].append('No independent statistical UI receipt; an absent case is not a pass')
+        statistical_document = output/'Documents/StatisticalWorkflow.axiom'
+        if statistical_document.is_file():
+            command = [sys.executable, ROOT/'script/verify_native_statistical_document.py', statistical_document,
+                '--binary-dir', app/'Contents/Helpers', '--source-root', ROOT,
+                '--output', output/'StatisticalReadbackResults.json']
+            if statistical_ui.is_file():
+                command.extend(['--ui-receipt', statistical_ui])
+            code, _ = run('read-only-statistical-cli-mcp', command, timeout=600, required=False)
+            if code != 0:
+                receipt['verificationIssues'].append('CLI/MCP readback of the UI-saved statistical document failed')
+            receipt['statisticalReadbackPath'] = 'StatisticalReadbackResults.json'
+        else:
+            receipt['verificationIssues'].append('No UI-saved statistical document; helpers were not allowed to create one')
+        if receipt.get('verifiedXCTestIdentifiers') != list(EXPECTED_UI_TESTS):
+            receipt['verificationIssues'].append('Both exact native XCTest identities were not present in the genuine attachments')
         receipt['passed'] = not receipt['verificationIssues'] and receipt['uiTestExecution'] == 'passed'
     except Exception as error:
         receipt['verificationIssues'].append(str(error))
