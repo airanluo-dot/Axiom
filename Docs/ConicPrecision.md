@@ -8,10 +8,14 @@ does not establish full conic, native interaction, or physical acceptance.
 `Evidence/ConicPrecision-Build55-Before.json` records actual Build 55 executables
 from source `632438bce975256b9b384708d597e38802d0c3c0`, including requests, raw
 CLI/MCP responses, executable/resource hashes and version responses. Both
-interfaces pass **3/26** fixed checks, with no harness/transport verification
+interfaces pass **3/26** original fixed checks, with no harness/transport verification
 issues. Failed checks include several different problems: wrong topology,
 unsupported arc pairing, loss of exact result types, and unpreserved irrational
-rounding. The count is not a product completion measure.
+rounding. The later `Evidence/ConicPrecision-Expanded-Build55-Before.json`
+retains all 26 inputs and adds three direct `geometry.conicIntersections` calls;
+Build 55 passes **4/29** through each interface, again with no verification
+issues. Both original receipts are retained. The count is not a product
+completion measure.
 
 The original request
 
@@ -69,9 +73,21 @@ Swift initializer-overload correction. The initial compile failure at
 `conic-targeted.log`; it did not execute product tests. No assertion or expected
 mathematical result was weakened by that correction.
 
+The first executable targeted run had 57 passes and one failure. The direct
+conic API returned y = ±0.7071067811865676 instead of the independently rounded
+±0.7071067811865476 for two nearly proportional binary64 quadratics. Its raw
+request and response are in
+`Evidence/ConicPrecision-Candidate-Numerical-Before.json`, distinctly labeled as
+candidate-source evidence rather than the Build 55 baseline. Commit `d7a30a7`
+routes this direct API through the same exact quadratic reduction already used
+by typed evaluation. The original 1e-14 assertion remains unchanged. The
+coordinating Linux run then passed **all 58 Conic/Elementary/Arc XCTest methods**
+(`conic-targeted-final.log`).
+
 The coordinating worktree performs the actual Swift build and current-binary
-checks. At this document's creation, that validation is pending. The independent
-fixture is `ValidationCases/ConicPrecision.json`; its 26 expectations come from
+checks. Its first 26 typed CLI/MCP references passed; the expanded 29-case
+fixture requires its own run after integration. The independent fixture is
+`ValidationCases/ConicPrecision.json`; its expectations come from
 elementary elimination, exact rational inequalities and fixed 100-digit Python
 `Decimal` square roots. Expected results never enter the product request.
 

@@ -1,0 +1,2729 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T03:10:35.405912+00:00",
+  "sourceCommit": "d7a30a75eebf63d74917115ed13019eb8d1e9ff8",
+  "sourceFingerprint": "c0b524a5695487e2d0453b3facd549582707d236b561f6972c7c6bc6b8da9910",
+  "worktreeChanges": [
+    "M Docs/ValidationCases/ConicPrecision.json",
+    " M script/test_conic_precision_reference.py"
+  ],
+  "baselineOnly": true,
+  "declaredBinarySourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+  "sourceVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 55,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "system": "Linux",
+  "architecture": "x86_64",
+  "fixture": "Docs/ValidationCases/ConicPrecision.json",
+  "fixtureSHA256": "c9ff84c449ab80fd08f721289d95c79f78e13771592f531b1770ac612edffb46",
+  "binaryDirectory": "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "binarySHA256": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "24a46f77eff9825c3a059752f1150b91537efdfe3a9318b466a76fd84db00dde"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T03:10:35.586731+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"55\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:10:35.599440+00:00",
+      "elapsedMilliseconds": 12.726691995339934
+    },
+    "conic-incidence": {
+      "cli": {
+        "command": [
+          "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+          "serve"
+        ],
+        "stdin": "{\"operation\": \"version\", \"arguments\": {}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,1,0,0,-(1)*(1+1e-30)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(-3,0,-3,0,0,-(-3)*(1+1e-30)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1e-200,0,1e-200,0,0,-(1e-200)*(1+1e-30)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1e200,0,1e200,0,0,-(1e200)*(1+1e-30)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,-(1-1e-30)),circle((0,0),1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,0,1,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,1+1e-30,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,0,1-1e-30,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,0,1,0,0,-(1+1e-30/4)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,-2e100,0,1e200+1),circle((0,0),1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,-2e100,0,1e200),line((0,0),(1,0)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(line((1,0),(1,1)),conic(1,0,4,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(line((1+1e-30,0),(1+1e-30,1)),conic(1,0,4,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(segment((-1,0),(0,0)),conic(1,0,4,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(ray((0,0),(-1,0)),conic(1,0,4,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(line((1,0),(1,1)),parabola((0,0),1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(0,1),true),conic(1,0,4,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(4,0,1,0,0,-1),arcCenter((0,0),(1,0),(0,1),true))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(0,1),true),ellipse((0,0),2,1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,-1,0),conic(1,0,0,0,1,-2))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,1),conic(3,0,3,0,0,3))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,0),conic(-3,0,-3,0,0,0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,1,1,0,0,-1),conic(3,3,3,0,0,-3))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,-1,1,3,-2),conic(2,5,3,-1,-2,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(line((0,0),(1,0)),conic(1,0,1,0,0,-2))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,1e-30,1,0,0,-1))\"}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 3, \"b\": 0, \"c\": 2, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 0.6666666666666666, \"d\": 0, \"e\": 0, \"f\": -0.3333333333333333}}, \"tolerance\": 1e-10}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": 0}}, \"second\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1e-30}}, \"tolerance\": 0.1}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1.0000000000000002, \"b\": 2, \"c\": 0.9999999999999998, \"d\": 0, \"e\": 0, \"f\": 1}}, \"second\": {\"quadratic\": {\"a\": 1.0000000000000002, \"b\": 2, \"c\": 0.9999999999999998, \"d\": 0, \"e\": 0, \"f\": 1}}, \"tolerance\": 1e-10}}\n",
+        "startedAt": "2026-12-31T03:10:35.599737+00:00",
+        "exitCode": 0,
+        "stdout": "{\"ok\":true,\"result\":{\"build\":55,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(1, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-0}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(1, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-0}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(1, -2), (1, 2)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-2}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":2}}]}}}]}}}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1, 1), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(0, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}}]}}}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The conics nearly share a line component; their finite intersections cannot be separated reliably at binary64 precision.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1.4142135623731, 0), (1.4142135623731, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.4142135623730951}},{\"real\":{\"_0\":-0}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1, 0), (0, -1), (0, 1), (1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}}]}}}]}}}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[],\"tolerance\":0.1}}\n{\"ok\":true,\"result\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[],\"tolerance\":1e-10}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T03:10:35.688814+00:00",
+        "elapsedMilliseconds": 89.09109200612875
+      },
+      "mcp": {
+        "command": [
+          "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+        ],
+        "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"version\", \"method\": \"tools/call\", \"params\": {\"name\": \"version\", \"arguments\": {}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distinct-concentric-scaled-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,1,0,0,-(1)*(1+1e-30)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distinct-concentric-scaled-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(-3,0,-3,0,0,-(-3)*(1+1e-30)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distinct-concentric-scaled-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1e-200,0,1e-200,0,0,-(1e-200)*(1+1e-30)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distinct-concentric-scaled-3\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1e200,0,1e200,0,0,-(1e200)*(1+1e-30)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distinct-concentric-reversed\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,-(1-1e-30)),circle((0,0),1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"anisotropy-x-two-points\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,0,1,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"anisotropy-y-two-points\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,1+1e-30,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"anisotropy-four-points\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,0,1-1e-30,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"anisotropy-four-mixed-coordinates\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,0,1,0,0,-(1+1e-30/4)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"imaginary-conic-after-large-translation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,-2e100,0,1e200+1),circle((0,0),1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"singleton-after-large-translation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,-2e100,0,1e200),line((0,0),(1,0)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"line-conic-tangent\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(line((1,0),(1,1)),conic(1,0,4,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"line-conic-just-outside\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(line((1+1e-30,0),(1+1e-30,1)),conic(1,0,4,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"closed-segment-conic-endpoint\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(segment((-1,0),(0,0)),conic(1,0,4,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ray-conic-membership\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(ray((0,0),(-1,0)),conic(1,0,4,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"parabola-line-two-points\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(line((1,0),(1,1)),parabola((0,0),1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"arc-conic-closed-start\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(0,1),true),conic(1,0,4,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"arc-conic-closed-end\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(4,0,1,0,0,-1),arcCenter((0,0),(1,0),(0,1),true))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"arc-parametric-ellipse-end\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(0,1),true),ellipse((0,0),2,1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quadratic-part-elimination\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,-1,0),conic(1,0,0,0,1,-2))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"imaginary-proportional-loci\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,1),conic(3,0,3,0,0,3))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"singleton-proportional-loci\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,0),conic(-3,0,-3,0,0,0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"true-general-conic-coincidence\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,1,1,0,0,-1),conic(3,3,3,0,0,-3))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"true-common-oblique-line\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,-1,1,3,-2),conic(2,5,3,-1,-2,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"irrational-radius-general-circle\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(line((0,0),(1,0)),conic(1,0,1,0,0,-2))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unresolved-general-coefficient-projection\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,1e-30,1,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"direct-rounded-proportionality\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 3, \"b\": 0, \"c\": 2, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 0.6666666666666666, \"d\": 0, \"e\": 0, \"f\": -0.3333333333333333}}, \"tolerance\": 1e-10}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"direct-singleton-excludes-near-circle\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": 0}}, \"second\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1e-30}}, \"tolerance\": 0.1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"direct-indefinite-not-empty-rank-one\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1.0000000000000002, \"b\": 2, \"c\": 0.9999999999999998, \"d\": 0, \"e\": 0, \"f\": 1}}, \"second\": {\"quadratic\": {\"a\": 1.0000000000000002, \"b\": 2, \"c\": 0.9999999999999998, \"d\": 0, \"e\": 0, \"f\": 1}}, \"tolerance\": 1e-10}}}\n",
+        "startedAt": "2026-12-31T03:10:35.689135+00:00",
+        "exitCode": 0,
+        "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"version\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"build\\\":55,\\\"major\\\":0,\\\"minor\\\":1,\\\"patch\\\":0,\\\"prerelease\\\":[\\\"beta\\\",\\\"1\\\"],\\\"product\\\":\\\"Axiom\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"build\":55,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}}\n{\"id\":\"distinct-concentric-scaled-3\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"distinct-concentric-scaled-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"distinct-concentric-scaled-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"anisotropy-y-two-points\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"anisotropy-four-points\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"distinct-concentric-reversed\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"anisotropy-four-mixed-coordinates\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"anisotropy-x-two-points\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"distinct-concentric-scaled-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"singleton-after-large-translation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"[]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}}\n{\"id\":\"imaginary-conic-after-large-translation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"[]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}}\n{\"id\":\"closed-segment-conic-endpoint\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1, 0)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1}},{\\\"real\\\":{\\\"_0\\\":0}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}}]}}}}}\n{\"id\":\"line-conic-just-outside\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(1, -0)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":-0}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(1, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-0}}]}}}]}}}}}\n{\"id\":\"line-conic-tangent\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(1, -0)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":-0}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(1, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-0}}]}}}]}}}}}\n{\"id\":\"arc-conic-closed-end\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Intersection supports points, lines, segments, rays, circles, and conics.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}}}}\n{\"id\":\"parabola-line-two-points\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(1, -2), (1, 2)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":-2}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":2}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(1, -2), (1, 2)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-2}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":2}}]}}}]}}}}}\n{\"id\":\"ray-conic-membership\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1, 0)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1}},{\\\"real\\\":{\\\"_0\\\":0}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}}]}}}}}\n{\"id\":\"arc-parametric-ellipse-end\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Intersection supports points, lines, segments, rays, circles, and conics.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}}}}\n{\"id\":\"arc-conic-closed-start\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Intersection supports points, lines, segments, rays, circles, and conics.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}}}}\n{\"id\":\"direct-rounded-proportionality\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"direct-indefinite-not-empty-rank-one\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"maximumNormalizedResidual\\\":0,\\\"method\\\":\\\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\\\",\\\"notes\\\":[\\\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\\\"],\\\"points\\\":[],\\\"tolerance\\\":1e-10}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[],\"tolerance\":1e-10}}}\n{\"id\":\"quadratic-part-elimination\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1, 1), (1, 1)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1}},{\\\"real\\\":{\\\"_0\\\":1}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":1}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1, 1), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}}}\n{\"id\":\"direct-singleton-excludes-near-circle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"maximumNormalizedResidual\\\":0,\\\"method\\\":\\\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\\\",\\\"notes\\\":[\\\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\\\"],\\\"points\\\":[],\\\"tolerance\\\":0.1}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[],\"tolerance\":0.1}}}\n{\"id\":\"singleton-proportional-loci\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(0, 0)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(0, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}}]}}}}}\n{\"id\":\"true-general-conic-coincidence\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"true-common-oblique-line\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The conics nearly share a line component; their finite intersections cannot be separated reliably at binary64 precision.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The conics nearly share a line component; their finite intersections cannot be separated reliably at binary64 precision.\"}}}}\n{\"id\":\"imaginary-proportional-loci\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"[]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}}\n{\"id\":\"irrational-radius-general-circle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1.4142135623731, 0), (1.4142135623731, -0)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.4142135623730951}},{\\\"real\\\":{\\\"_0\\\":-0}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1.4142135623731, 0), (1.4142135623731, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.4142135623730951}},{\"real\":{\"_0\":-0}}]}}}]}}}}}\n{\"id\":\"unresolved-general-coefficient-projection\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1, 0), (0, -1), (0, 1), (1, 0)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":1}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":0}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1, 0), (0, -1), (0, 1), (1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}}]}}}]}}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T03:10:35.721848+00:00",
+        "elapsedMilliseconds": 32.72172099968884
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "distinct-concentric-scaled-0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,1,0,0,-(1)*(1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Clearing the nonzero scale leaves squared radii 1 and 1+10^-30 at the same center. Their loci are disjoint.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "distinct-concentric-scaled-0",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "distinct-concentric-scaled-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(-3,0,-3,0,0,-(-3)*(1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Clearing the nonzero scale leaves squared radii 1 and 1+10^-30 at the same center. Their loci are disjoint.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "distinct-concentric-scaled-1",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "distinct-concentric-scaled-2",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1e-200,0,1e-200,0,0,-(1e-200)*(1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Clearing the nonzero scale leaves squared radii 1 and 1+10^-30 at the same center. Their loci are disjoint.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "distinct-concentric-scaled-2",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "distinct-concentric-scaled-3",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1e200,0,1e200,0,0,-(1e200)*(1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Clearing the nonzero scale leaves squared radii 1 and 1+10^-30 at the same center. Their loci are disjoint.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "distinct-concentric-scaled-3",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "distinct-concentric-reversed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,0,0,-(1-1e-30)),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "The squared radii are exactly 1-10^-30 and 1, with the same center.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "distinct-concentric-reversed",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "anisotropy-x-two-points",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,0,1,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract the unit circle equation. 10^-30*x^2=0, so x=0 and y=+-1.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "anisotropy-x-two-points",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "anisotropy-y-two-points",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,1+1e-30,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract the unit circle equation. 10^-30*y^2=0, so y=0 and x=+-1.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "anisotropy-y-two-points",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "anisotropy-four-points",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,0,1-1e-30,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Subtract the equations: 10^-30*(x^2-y^2)=0; hence x^2=y^2=1/2. The stored binary64 references are rounded from independent 100-digit Decimal square roots.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "anisotropy-four-points",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "anisotropy-four-mixed-coordinates",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,0,1,0,0,-(1+1e-30/4)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1/2"
+                },
+                {
+                  "numeric": "-0.8660254037844386",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "-1/2"
+                },
+                {
+                  "numeric": "0.8660254037844386",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1/2"
+                },
+                {
+                  "numeric": "-0.8660254037844386",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1/2"
+                },
+                {
+                  "numeric": "0.8660254037844386",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Subtract to obtain x^2=1/4, then y^2=3/4. The x coordinates remain exact rationals; y uses an independent 100-digit Decimal square root.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "anisotropy-four-mixed-coordinates",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "imaginary-conic-after-large-translation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,-2e100,0,1e200+1),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Complete the square: (x-10^100)^2+y^2+1=0 has no real points. The +1 must survive the coefficient comparison.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "[]",
+          "value": {
+            "list": {
+              "_0": []
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "imaginary-conic-after-large-translation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "[]",
+            "value": {
+              "list": {
+                "_0": []
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "singleton-after-large-translation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,-2e100,0,1e200),line((0,0),(1,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Complete the square: (x-10^100)^2+y^2=0 is exactly the singleton (10^100,0), on the x axis.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "[]",
+          "value": {
+            "list": {
+              "_0": []
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "singleton-after-large-translation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "[]",
+            "value": {
+              "list": {
+                "_0": []
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "List cardinality differs"
+      ],
+      "mcpIssues": [
+        "List cardinality differs"
+      ]
+    },
+    {
+      "id": "line-conic-tangent",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(line((1,0),(1,1)),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "At x=1 the ellipse equation reduces to 4*y^2=0.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(1, -0)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "line-conic-tangent",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(1, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-0}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(1, -0)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Expected the exact rational 1",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Expected the exact rational 1",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "line-conic-just-outside",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(line((1+1e-30,0),(1+1e-30,1)),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "At x=1+10^-30, 4*y^2=1-(1+10^-30)^2 is negative.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(1, -0)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "line-conic-just-outside",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(1, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-0}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(1, -0)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "List cardinality differs",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "List cardinality differs",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "closed-segment-conic-endpoint",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(segment((-1,0),(0,0)),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The supporting line meets the ellipse at +-1. Only -1 belongs to the closed segment [-1,0].",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1, 0)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "closed-segment-conic-endpoint",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1, 0)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Expected the exact rational -1",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Expected the exact rational -1",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "ray-conic-membership",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(ray((0,0),(-1,0)),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The ray contains only the negative x-axis intersection.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1, 0)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "ray-conic-membership",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1, 0)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Expected the exact rational -1",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Expected the exact rational -1",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "parabola-line-two-points",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(line((1,0),(1,1)),parabola((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "-2"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "2"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The native parabola convention is y^2=4*p*x. At p=x=1 its two y coordinates are exactly +-2.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(1, -2), (1, 2)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 2
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "parabola-line-two-points",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(1, -2), (1, 2)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-2}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":2}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(1, -2), (1, 2)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -2
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 2
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Expected the exact rational 1",
+        "list[0]: point[1]: Expected the exact rational -2",
+        "list[1]: point[0]: Expected the exact rational 1",
+        "list[1]: point[1]: Expected the exact rational 2",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Expected the exact rational 1",
+        "list[0]: point[1]: Expected the exact rational -2",
+        "list[1]: point[0]: Expected the exact rational 1",
+        "list[1]: point[1]: Expected the exact rational 2",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "arc-conic-closed-start",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract from the unit circle: 3*y^2=0. Of (-1,0),(1,0), the closed first-quadrant arc contains only its start (1,0).",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "arc-conic-closed-start",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ]
+    },
+    {
+      "id": "arc-conic-closed-end",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(4,0,1,0,0,-1),arcCenter((0,0),(1,0),(0,1),true))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract from the unit circle: 3*x^2=0. Of (0,-1),(0,1), the closed first-quadrant arc contains only its end (0,1).",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "arc-conic-closed-end",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ]
+    },
+    {
+      "id": "arc-parametric-ellipse-end",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),ellipse((0,0),2,1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The ellipse x^2/4+y^2=1 and unit circle give x=0,y=+-1. Only the positive endpoint belongs to the original arc.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "arc-parametric-ellipse-end",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ]
+    },
+    {
+      "id": "quadratic-part-elimination",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,0,0,-1,0),conic(1,0,0,0,1,-2))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract x^2-y=0 from x^2+y-2=0 to obtain y=1, hence x=+-1.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1, 1), (1, 1)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "quadratic-part-elimination",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1, 1), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1, 1), (1, 1)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Expected the exact rational -1",
+        "list[0]: point[1]: Expected the exact rational 1",
+        "list[1]: point[0]: Expected the exact rational 1",
+        "list[1]: point[1]: Expected the exact rational 1",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Expected the exact rational -1",
+        "list[0]: point[1]: Expected the exact rational 1",
+        "list[1]: point[0]: Expected the exact rational 1",
+        "list[1]: point[1]: Expected the exact rational 1",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "imaginary-proportional-loci",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,0,0,1),conic(3,0,3,0,0,3))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Both real loci are empty even though the quadratic coefficient vectors are proportional.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "[]",
+          "value": {
+            "list": {
+              "_0": []
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "imaginary-proportional-loci",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "[]",
+            "value": {
+              "list": {
+                "_0": []
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "singleton-proportional-loci",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,0,0,0),conic(-3,0,-3,0,0,0))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Both real loci are the same singleton, not infinitely many points.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(0, 0)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "singleton-proportional-loci",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(0, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(0, 0)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Expected the exact rational 0",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Expected the exact rational 0",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "true-general-conic-coincidence",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,1,1,0,0,-1),conic(3,3,3,0,0,-3))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "The second polynomial is exactly three times the first, whose positive-definite quadratic equation equals one and has an ellipse as its real locus.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "true-general-conic-coincidence",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "true-common-oblique-line",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,-1,1,3,-2),conic(2,5,3,-1,-2,-1))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "The polynomials factor as (x+y-1)*(x-y+2) and (x+y-1)*(2x+3y+1). They share the entire real line x+y-1=0.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "The conics nearly share a line component; their finite intersections cannot be separated reliably at binary64 precision."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "true-common-oblique-line",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"The conics nearly share a line component; their finite intersections cannot be separated reliably at binary64 precision.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "The conics nearly share a line component; their finite intersections cannot be separated reliably at binary64 precision."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Missing diagnostic distinction: infinitely many"
+      ],
+      "mcpIssues": [
+        "Missing diagnostic distinction: infinitely many"
+      ]
+    },
+    {
+      "id": "irrational-radius-general-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(line((0,0),(1,0)),conic(1,0,1,0,0,-2))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-1.4142135623730951",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "1.4142135623730951",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "At y=0, x^2=2. The irrational x coordinates are independently rounded with 100-digit Decimal; the y coordinates stay exact zeros.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1.4142135623731, 0), (1.4142135623731, -0)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1.4142135623730951
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "irrational-radius-general-circle",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1.4142135623731, 0), (1.4142135623731, -0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.4142135623730951}},{\"real\":{\"_0\":-0}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1.4142135623731, 0), (1.4142135623731, -0)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.4142135623730951
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Independent real-value reference differs",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "list[1]: point[1]: Expected the exact rational 0"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Independent real-value reference differs",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "list[1]: point[1]: Expected the exact rational 0"
+      ]
+    },
+    {
+      "id": "unresolved-general-coefficient-projection",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,1e-30,1,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "messageContains": [
+          "coefficient ratios"
+        ]
+      },
+      "analyticReference": "This non-axis-aligned quadratic cannot retain all exact coefficient ratios in the general binary64 solver. The product must report unresolved precision rather than infer coincidence or a point set from altered coefficients.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1, 0), (0, -1), (0, 1), (1, 0)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "unresolved-general-coefficient-projection",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1, 0), (0, -1), (0, 1), (1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1, 0), (0, -1), (0, 1), (1, 0)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected the explicit error non_convergence"
+      ],
+      "mcpIssues": [
+        "Expected the explicit error non_convergence"
+      ]
+    },
+    {
+      "id": "direct-rounded-proportionality",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 3,
+              "b": 0,
+              "c": 2,
+              "d": 0,
+              "e": 0,
+              "f": -1
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 0.6666666666666666,
+              "d": 0,
+              "e": 0,
+              "f": -0.3333333333333333
+            }
+          },
+          "tolerance": 1e-10
+        }
+      },
+      "expected": {
+        "kind": "conic-result",
+        "points": [
+          {
+            "x": 0.0,
+            "y": -0.7071067811865476
+          },
+          {
+            "x": 0.0,
+            "y": 0.7071067811865476
+          }
+        ],
+        "maxULPs": 0,
+        "tolerance": 1e-10,
+        "maximumResidual": 1e-14
+      },
+      "analyticReference": "Let d be the exact binary64 value parsed from 0.3333333333333333. Q=d*P+(1-3*d)*x^2, with 1-3*d nonzero; hence x=0 and y=+-sqrt(1/2). The direct geometry API must share the exact reduction.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "direct-rounded-proportionality",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected a direct conic result: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ],
+      "mcpIssues": [
+        "Expected a direct conic result: {'code': 'operation_error', 'message': 'These objects have infinitely many intersection points.'}"
+      ]
+    },
+    {
+      "id": "direct-singleton-excludes-near-circle",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0,
+              "e": 0,
+              "f": 0
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0,
+              "e": 0,
+              "f": -1e-30
+            }
+          },
+          "tolerance": 0.1
+        }
+      },
+      "expected": {
+        "kind": "conic-result",
+        "points": [],
+        "maxULPs": 0,
+        "tolerance": 0.1,
+        "maximumResidual": 0
+      },
+      "analyticReference": "The first locus is the origin. The second is a circle of strictly positive squared radius; no residual tolerance can put the origin on that circle.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "maximumNormalizedResidual": 0,
+          "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+          "notes": [
+            "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+          ],
+          "points": [],
+          "tolerance": 0.1
+        }
+      },
+      "mcp": {
+        "id": "direct-singleton-excludes-near-circle",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[],\"tolerance\":0.1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "maximumNormalizedResidual": 0,
+            "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+            "notes": [
+              "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+            ],
+            "points": [],
+            "tolerance": 0.1
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "direct-indefinite-not-empty-rank-one",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 1.0000000000000002,
+              "b": 2,
+              "c": 0.9999999999999998,
+              "d": 0,
+              "e": 0,
+              "f": 1
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 1.0000000000000002,
+              "b": 2,
+              "c": 0.9999999999999998,
+              "d": 0,
+              "e": 0,
+              "f": 1
+            }
+          },
+          "tolerance": 1e-10
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "The exact determinant 4*A*C-B^2 equals -4*2^-104, so this is an indefinite quadratic with a nonempty hyperbola. A rounded zero determinant must not classify its real locus as empty.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "maximumNormalizedResidual": 0,
+          "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+          "notes": [
+            "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+          ],
+          "points": [],
+          "tolerance": 1e-10
+        }
+      },
+      "mcp": {
+        "id": "direct-indefinite-not-empty-rank-one",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[],\"tolerance\":1e-10}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "maximumNormalizedResidual": 0,
+            "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+            "notes": [
+              "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+            ],
+            "points": [],
+            "tolerance": 1e-10
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected the explicit error operation_error"
+      ],
+      "mcpIssues": [
+        "Expected the explicit error operation_error"
+      ]
+    }
+  ],
+  "verificationIssues": [],
+  "swiftWasRun": false,
+  "scope": "Fixed conic incidence, exact topology and declared numerical limits. No general quartic completeness, native UI, physical acceptance or Beta completion is inferred.",
+  "caseCount": 29,
+  "version": {
+    "build": "55",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "versionResponses": {
+    "cli": {
+      "ok": true,
+      "result": {
+        "build": 55,
+        "major": 0,
+        "minor": 1,
+        "patch": 0,
+        "prerelease": [
+          "beta",
+          "1"
+        ],
+        "product": "Axiom"
+      }
+    },
+    "mcp": {
+      "id": "version",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"build\":55,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "build": 55,
+          "major": 0,
+          "minor": 1,
+          "patch": 0,
+          "prerelease": [
+            "beta",
+            "1"
+          ],
+          "product": "Axiom"
+        }
+      }
+    }
+  },
+  "sourceFingerprintAfter": "c0b524a5695487e2d0453b3facd549582707d236b561f6972c7c6bc6b8da9910",
+  "fixtureSHA256After": "c9ff84c449ab80fd08f721289d95c79f78e13771592f531b1770ac612edffb46",
+  "binarySHA256After": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "adjacentResourceSHA256After": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "24a46f77eff9825c3a059752f1150b91537efdfe3a9318b466a76fd84db00dde"
+  },
+  "cliPassed": 4,
+  "mcpPassed": 4,
+  "failedCases": [
+    "distinct-concentric-scaled-0",
+    "distinct-concentric-scaled-1",
+    "distinct-concentric-scaled-2",
+    "distinct-concentric-scaled-3",
+    "distinct-concentric-reversed",
+    "anisotropy-x-two-points",
+    "anisotropy-y-two-points",
+    "anisotropy-four-points",
+    "anisotropy-four-mixed-coordinates",
+    "singleton-after-large-translation",
+    "line-conic-tangent",
+    "line-conic-just-outside",
+    "closed-segment-conic-endpoint",
+    "ray-conic-membership",
+    "parabola-line-two-points",
+    "arc-conic-closed-start",
+    "arc-conic-closed-end",
+    "arc-parametric-ellipse-end",
+    "quadratic-part-elimination",
+    "singleton-proportional-loci",
+    "true-common-oblique-line",
+    "irrational-radius-general-circle",
+    "unresolved-general-coefficient-projection",
+    "direct-rounded-proportionality",
+    "direct-indefinite-not-empty-rank-one"
+  ],
+  "passed": false,
+  "finishedAt": "2026-12-31T03:10:35.805196+00:00"
+}

@@ -852,6 +852,141 @@
         ]
       },
       "analyticReference": "This non-axis-aligned quadratic cannot retain all exact coefficient ratios in the general binary64 solver. The product must report unresolved precision rather than infer coincidence or a point set from altered coefficients."
+    },
+    {
+      "id": "direct-rounded-proportionality",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 3,
+              "b": 0,
+              "c": 2,
+              "d": 0,
+              "e": 0,
+              "f": -1
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 0.6666666666666666,
+              "d": 0,
+              "e": 0,
+              "f": -0.3333333333333333
+            }
+          },
+          "tolerance": 1e-10
+        }
+      },
+      "expected": {
+        "kind": "conic-result",
+        "points": [
+          {
+            "x": 0.0,
+            "y": -0.7071067811865476
+          },
+          {
+            "x": 0.0,
+            "y": 0.7071067811865476
+          }
+        ],
+        "maxULPs": 0,
+        "tolerance": 1e-10,
+        "maximumResidual": 1e-14
+      },
+      "analyticReference": "Let d be the exact binary64 value parsed from 0.3333333333333333. Q=d*P+(1-3*d)*x^2, with 1-3*d nonzero; hence x=0 and y=+-sqrt(1/2). The direct geometry API must share the exact reduction."
+    },
+    {
+      "id": "direct-singleton-excludes-near-circle",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0,
+              "e": 0,
+              "f": 0
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0,
+              "e": 0,
+              "f": -1e-30
+            }
+          },
+          "tolerance": 0.1
+        }
+      },
+      "expected": {
+        "kind": "conic-result",
+        "points": [],
+        "maxULPs": 0,
+        "tolerance": 0.1,
+        "maximumResidual": 0
+      },
+      "analyticReference": "The first locus is the origin. The second is a circle of strictly positive squared radius; no residual tolerance can put the origin on that circle."
+    },
+    {
+      "id": "direct-indefinite-not-empty-rank-one",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 1.0000000000000002,
+              "b": 2,
+              "c": 0.9999999999999998,
+              "d": 0,
+              "e": 0,
+              "f": 1
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 1.0000000000000002,
+              "b": 2,
+              "c": 0.9999999999999998,
+              "d": 0,
+              "e": 0,
+              "f": 1
+            }
+          },
+          "tolerance": 1e-10
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "The exact determinant 4*A*C-B^2 equals -4*2^-104, so this is an indefinite quadratic with a nonempty hyperbola. A rounded zero determinant must not classify its real locus as empty."
     }
   ]
 }

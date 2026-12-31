@@ -7,6 +7,7 @@ product; the independent expected values remain in the development checker.
 import argparse
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import platform
 import sys
@@ -20,6 +21,41 @@ from version import ROOT, version
 
 FIXTURE = ROOT/'Docs/ValidationCases/ConicPrecision.json'
 OUTPUT = ROOT/'artifacts/conic-precision/ReferenceResults.json'
+
+
+def record_direct_case(case, replies):
+    def inspect(output, error):
+        expected = case['expected']
+        if error is not None or not isinstance(output,dict):
+            return ['Expected a direct conic result: '+str(error)]
+        issues = []
+        points = output.get('points')
+        if not isinstance(points,list) or len(points) != len(expected['points']):
+            return ['Direct conic point cardinality differs']
+        for index,(actual,reference) in enumerate(zip(points,expected['points'])):
+            for axis in ['x','y']:
+                value = actual.get(axis) if isinstance(actual,dict) else None
+                target = reference[axis]
+                if isinstance(value,bool) or not isinstance(value,(float,int)) or not math.isfinite(value) or abs(value-target) > expected['maxULPs']*math.ulp(target):
+                    issues.append(f'Direct point {index} {axis} differs from the independent value')
+        if output.get('tolerance') != expected['tolerance']:
+            issues.append('The requested direct conic tolerance changed')
+        residual = output.get('maximumNormalizedResidual')
+        if isinstance(residual,bool) or not isinstance(residual,(float,int)) or not 0 <= residual <= expected['maximumResidual']:
+            issues.append('The reported conic residual is absent or exceeds the fixed bound')
+        if not isinstance(output.get('method'),str) or not output['method'] or not isinstance(output.get('notes'),list):
+            issues.append('Missing numerical method/limit metadata')
+        return issues
+    cli, cli_error, cli_issues = unpack_cli(replies[0])
+    mcp, mcp_error, mcp_issues = unpack_mcp(replies[1])
+    cli_issues += inspect(cli,cli_error)
+    mcp_issues += inspect(mcp,mcp_error)
+    if cli != mcp or cli_error != mcp_error:
+        mcp_issues.append('CLI and MCP direct geometry results differ')
+    return {'id':case['id'],'request':case['request'],'expected':case['expected'],
+            'analyticReference':case['analyticReference'],'cli':replies[0],'mcp':replies[1],
+            'cliPassed':not cli_issues,'mcpPassed':not mcp_issues,
+            'cliIssues':cli_issues,'mcpIssues':mcp_issues}
 
 
 def main():
@@ -47,7 +83,7 @@ def main():
         cases = fixture['cases']
         if fixture['schemaVersion'] != 1 or not cases or len({c['id'] for c in cases}) != len(cases):
             raise ValueError('Invalid fixed conic fixture')
-        if any(c['request']['operation'] != 'evaluate' or not c.get('analyticReference') for c in cases):
+        if any(c['request']['operation'] not in ['evaluate','geometry'] or not c.get('analyticReference') for c in cases):
             raise ValueError('Each conic case needs an evaluation request and an independent reference')
         receipt['caseCount'] = len(cases)
         receipt['binarySHA256'] = {name: digest(binary/name) for name in ['axiom','axiom-mcp']}
@@ -71,7 +107,10 @@ def main():
             if error is not None or shared_semver(output) != actual['version'] or str(output['build']) != actual['build']:
                 receipt['verificationIssues'].append(name+' shared version differs from actual CLI version')
         for case in cases:
-            result, _, _ = record_case(case,responses[case['id']])
+            if case['expected']['kind'] == 'conic-result':
+                result = record_direct_case(case,responses[case['id']])
+            else:
+                result, _, _ = record_case(case,responses[case['id']])
             receipt['results'].append(result)
     except Exception as error:
         receipt['verificationIssues'].append(type(error).__name__+': '+str(error))
