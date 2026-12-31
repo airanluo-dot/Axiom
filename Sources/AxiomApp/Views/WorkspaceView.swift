@@ -68,7 +68,10 @@ struct WorkspaceView: View {
         .focusedSceneValue(\.workspaceActions, WorkspaceActions(
             insert: insertBlock, evaluate: { evaluationToken = UUID() },
             recognize: { recognitionVisible = true }, toggleInspector: { inspectorVisible.toggle() },
-            showTools: { toolsVisible = true }, importFiles: chooseImportFiles, exportFile: { exportVisible = true }))
+            showTools: { toolsVisible = true }, importFiles: chooseImportFiles, exportFile: { exportVisible = true },
+            revealFile: document.configuration.fileURL.map { url in
+                { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+            }))
         .sheet(isPresented: $toolsVisible) {
             MathToolsView(workspace: workspace, initialExpression: selectedBlock?.source ?? "",
                           insertExpression: insertExpression, insertBlocks: insertODEResult)

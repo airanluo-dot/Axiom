@@ -1,5 +1,43 @@
 # Axiom development continuation
 
+## Native statistical presentation candidate
+
+Branch `codex/native-statistical-presentation-20261231`; shared source parent
+`c3e869fbb89e352a970df1769db75d69f0cd6642`. This preserves the current cloud
+`ab55eba10caff9192146db7fb9794b39568b4af3` formula changes and Finder
+`23f97743be129aa96e415de6e0b5f92edb7e402d` actions; no concurrent code is reset.
+
+The native canvas, statistical inspector and recognition/typing preview now use
+the actual shared statistical descriptors and geometry. Original observations,
+member paths, exact outlier classifications, dot topology and color-before-clip
+ordering are retained. Point coordinates and scalar function analysis keep their
+existing routes. See [implementation and validation](NativeStatisticalPresentation.md).
+
+These changes are saved before execution. The root execution service is
+unavailable; focused CI results and the combined native run are pending for this
+candidate. The earlier shared `c3e869f` run is
+[52947390962](https://github.com/airanluo-dot/Axiom/actions/runs/52947390962);
+its result does not establish native visual acceptance for this new code.
+All 358 original requirements remain pending final acceptance. No release/tag.
+
+## Native Finder entry beside the existing system file commands
+
+Parent `249de2437174d084ec6766c1e60cd931d921baac`, branch `codex/native-file-actions-20261231`, target remains 0.1.0 Beta 1 / Build 66.
+
+The original 506b355 AX tree actually contains Duplicate, Rename, Move To and Revert To with their system selectors. These commands remain managed by DocumentGroup. Added “在 Finder 中显示” after the save group; it selects the current saved URL through NSWorkspace. An unsaved document has no callback and the command stays disabled. Focused scene values follow the current window and the observable configuration URL after a native rename or move.
+
+The root execution service is unavailable. This small candidate is saved before the next combined native compile; no local execution or Finder interaction is claimed. No redundant unit test was added for this direct system action. Verify its enabled state, correct selected file and window routing in the next authorized Mac UI run. Original 358 requirements and acceptance states are unchanged.
+
+## NormalizedEdits66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `249de2437174d084ec6766c1e60cd931d921baac`. The source fingerprint is
+`77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3`. [Results and commands](Evidence/Cloud-NormalizedEdits66.json)
+and [raw outputs](Evidence/Cloud-NormalizedEdits66.zip) are from Linux before the push.
+
+A separate test initialization error in the incoming branch was corrected by passing Int64 to Rational. The unchanged editor then reproduced all four normalized-identifier problems. CLI and MCP each went from eight incorrect results of 100 to eight exact results of 6 for the actual generated and reopened expressions. All 23 selected XCTest methods, the original 18 evaluations per helper, 10 binding contexts and the existing recognized LaTeX checks passed.
+
+Run python3 script/test_formula_insertion_boundary_reference.py --exercise-editor against freshly built helpers. Check IME composition and navigation on Mac separately. The compilation failure and subsequent mathematical failures are preserved individually.
+
 ## PR 2 original Mac readback from codex/cloud-computation-20261231
 
 Parent `0b8c18459b12e37c28440a25a05f319bf01ce05e`. The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415/job/163905473966)

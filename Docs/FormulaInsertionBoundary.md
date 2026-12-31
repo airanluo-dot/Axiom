@@ -168,3 +168,38 @@ Linux 先在未修改的编辑器上独立生成了 18 条输入。原始 12 条
 由仓库的原生测试宿主执行。21 项本地编辑回归、18 条编辑求值、10 项上下文及四个
 既有识别结果的解析均已复测。后者没有重新运行模型。详见
 [本地结果](Evidence/Cloud-FormulaEdits66.json)。
+
+## 规范化尾部的独立失败与最新并行实现整合
+
+追加四输入的真实基线 `797b228f0f90b444dc72c00aec760e86621d8693` /
+[52944841052](https://github.com/airanluo-dot/Axiom/actions/runs/52944841052) 已结束失败。
+产品 Sources tree 与 002d3c5 相同，19 个 XCTest 中原 18 个通过，新方法 1 个失败；
+`a_1`、`a′`、`a″`、`a‴` 后插入 root(9) 均实际调用拼接名称、返回 100，应为 6。
+四个 AST/值/重新载入断言原件及失败 Swift step 已保存
+`Docs/Evidence/FormulaInsertion-NormalizedBefore/`（提交 53041b1）。原 18 个接口样本及旧
+10 个上下文样本在该运行仍分别全部通过。
+
+最终修改前发现 cloud `c49e3e10305a6f07063ef75579e7ea7fa8917815` 已包含
+55f4551 的 `appendRow` 实现与三个 `FormulaOperandBoundaryTests`，以及实际指纹校验和
+`--exercise-editor` 入口。本分支保留完整 cloud 源码、这些新增保护及原 18 条夹具，
+不覆盖成较窄的旧实现。本次仅合入四条尾部控制，并增加独立 subscript 不变和
+括号/分数/已注册调用后的根式控制；产品仍与 c49e3e1 的 Sources tree 完全一致。
+
+补充控制移到独立 `FormulaNormalizedBoundaryTests`，保留原
+`FormulaInsertionBoundaryTests` 的唯一方法，因而不弱化或破坏现有 `--exercise-editor`
+严格 xunit 发现检查。所有原四条失败断言与输入不变。专项 workflow 纳入原新增 operand
+类及 normalized 类，校验两项新增方法实际执行，同时保留原 helper/旧上下文诊断。
+合并源码的这次运行尚未执行完；不能把旧 002 的通过结果称作本次 cloud 源码结果。
+
+## 合并后的下标和撇号复测
+
+新传入的控制在 Swift 6.2 上把 Int 传给了只接收 Int64 或 BigInteger 的 Rational。
+先把这个测试实参正确转换为 Int64，未改数学期望。随后在当前产品上重现四条错误，
+生成和重开各一次，经 CLI、MCP 每接口得到 8 个错误值 100。发生于下标结束的右花括号
+和 Unicode 单、双、三撇号被输入规范化器转为标识符的一部分时。
+
+在原行序列化器中保留这些结构边界后，重开时的根式和语法树均保留，两个接口
+各 8/8 次给出正确值 6。原 18 个固定输入、10 项函数上下文均保留。
+执行 `python3 script/test_formula_insertion_boundary_reference.py --exercise-editor`
+会在新目录生成两种源文，并要求三个指定的 XCTest 方法全部实际执行、没有跳过。
+[本地原始与修复后收据](Evidence/Cloud-NormalizedEdits66.json) 单独列出测试配置、计算与重开结果。
