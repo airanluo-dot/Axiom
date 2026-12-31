@@ -1,4 +1,4 @@
-# Native motion preferences
+# Native motion and transparency preferences
 
 ## Source correction, pending native execution
 
@@ -38,3 +38,20 @@ The offline local workspace cannot execute this test. No native or physical
 pass is claimed by this source commit. NATIVE-013 remains pending final
 acceptance, and its automated verification remains not_run until actual
 execution supplies an appropriate record.
+
+## Reduced Transparency for notebook cards
+
+WorkspaceBlockCard previously always used a 0.65-opacity text background.
+It now reads the live SwiftUI `accessibilityReduceTransparency` environment
+and uses the native text background at full opacity when the preference is on.
+The ordinary appearance remains unchanged when the preference is off.
+
+This is a surrounding editor surface, not a mathematical style. Saved plot
+opacity, area fills, highlights, and point/line color expressions are untouched.
+The existing system materials remain system-owned.
+
+Native verification must switch Reduce Transparency while the document is open
+and inspect notebook cards in both light and dark appearances. Card text and
+controls must remain legible, the card background must be opaque with the
+preference enabled, and saved document styles must not change. This source
+change does not yet establish NATIVE-014 runtime or physical acceptance.

@@ -7,6 +7,7 @@ import AxiomMath
 
 struct WorkspaceBlockCard: View {
     @Binding var block: MathBlock
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     var workspace: WorkspaceDocument
     var result: BlockEvaluation?
     var showGraph: (String) -> Void
@@ -88,7 +89,7 @@ struct WorkspaceBlockCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .textBackgroundColor).opacity(0.65), in: RoundedRectangle(cornerRadius: 10))
+        .background(Color(nsColor: .textBackgroundColor).opacity(reduceTransparency ? 1 : 0.65), in: RoundedRectangle(cornerRadius: 10))
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(nsColor: .separatorColor).opacity(0.45)))
         .onChange(of: block.source) { _, _ in cancelExplanation(); explanation = nil }
         .onChange(of: result?.text) { _, _ in cancelExplanation(); explanation = nil }
