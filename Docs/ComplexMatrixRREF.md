@@ -8,7 +8,7 @@ are unchanged.
 
 ## Original limitation and independent fixed checks
 
-The current shared matrix dispatcher routes nonreal determinant and inverse
+At the unchanged fe34 product base, the shared matrix dispatcher routes nonreal determinant and inverse
 operations to the Gaussian bridge. RREF still enters the real-only numerical
 bridge, so a matrix such as [[i,1,0],[-1,i,0]] has no implemented row reduction.
 Its second row is i times its first. Its exact canonical RREF is
@@ -104,5 +104,25 @@ start a Mac job. It pins the actual official Swift image used by the verified
 ffdd inverse run:
 swift:6.2-noble@sha256:0c3cb5ee1d26d362bed002529027e9eda5389bd67319a2bb0734ede78be6e122,
 whose recorded compiler is Swift 6.2.4. The workflow verifies swift --version.
-This checkpoint has not yet executed. Actual source-bound before/after
-receipts will be appended without replacing the fixed inputs or old results.
+The actual before run is complete: source
+9f8a99cf56fd16b4dece46f3fde4cbdb876b91b3, fingerprint
+e8c821b65b3416fab4b89759ac7c46cf67ca1a80f3395d53648e0b58660f0f0f,
+[run 52987589635](https://github.com/airanluo-dot/Axiom/actions/runs/52987589635),
+job 164061830281. Product Sources were byte-identical to fe34.
+
+The real 62-method XCTest XML contains 50 passed methods, 12 failed methods
+and no skipped methods. All original 47 methods passed; the new set contains
+three passed and 12 failed methods. Both the bare and installed engine
+original failures are present. CLI and MCP each passed 6/31. All original
+32+7 inverse, 27 determinant, 97+124 real/mixed matrix, 20 small-eigen and
+32 lazy controls passed per helper. The 42 rational inverse and 20+10
+Gaussian determinant/inverse ABI controls passed.
+
+The collector reports evidenceValid=true and passed=false: the run is
+correctly failed for the actual missing product capability. Original replies
+show unsupported_operation for nonreal RREF; they are not preparation errors.
+[The before manifest](Evidence/ComplexMatrixRREF-Before-9f8a99.json)
+links permanent full logs, exact XML, original requests/replies and the
+collector receipt, with hashes. The future implementation must retain these
+31 inputs and 15 methods unchanged. No new RREF implementation or Mac
+verification has run at this checkpoint.

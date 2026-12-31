@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9f8a99cf56fd16b4dece46f3fde4cbdb876b91b3",
+  "sourceFingerprint": "e8c821b65b3416fab4b89759ac7c46cf67ca1a80f3395d53648e0b58660f0f0f",
+  "productBase": "fe34a1235084d2561246bd92a8b2df8abe010177",
+  "productDifferencesFromBase": [],
+  "runID": 52987589635,
+  "jobID": 164061830281,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52987589635",
+  "environment": {
+    "sourceCommit": "9f8a99cf56fd16b4dece46f3fde4cbdb876b91b3",
+    "baseSource": "fe34a1235084d2561246bd92a8b2df8abe010177",
+    "sourceFingerprint": "e8c821b65b3416fab4b89759ac7c46cf67ca1a80f3395d53648e0b58660f0f0f",
+    "phase": "before",
+    "productDifferencesFromBase": [],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeExecuted": false
+  },
+  "xctest": {
+    "count": 62,
+    "passedMethodCount": 50,
+    "failedMethodCount": 12,
+    "skipped": 0,
+    "retainedPassed": 47,
+    "newPassed": 3,
+    "newFailed": 12
+  },
+  "newReference": {
+    "caseCount": 31,
+    "cliPassed": 6,
+    "mcpPassed": 6,
+    "verificationIssues": []
+  },
+  "oldReference": [
+    {
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/ReferenceResults.json",
+      "caseCount": 7,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "passed": true
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "caseCount": 27,
+      "cliPassed": 27,
+      "mcpPassed": 27,
+      "passed": true
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "caseCount": 97,
+      "cliPassed": 97,
+      "mcpPassed": 97,
+      "passed": true
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "caseCount": 124,
+      "cliPassed": 124,
+      "mcpPassed": 124,
+      "passed": true
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "caseCount": 20,
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "passed": true
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true
+    }
+  ],
+  "artifact": {
+    "id": 18339318870,
+    "name": "ComplexMatrixRREF-9f8a99cf56fd16b4dece46f3fde4cbdb876b91b3",
+    "size_in_bytes": 1641477,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18339318870",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18339318870/zip",
+    "expired": false,
+    "created_at": "2026-12-31T15:14:24Z",
+    "expires_at": "2027-01-14T15:14:23Z",
+    "updated_at": "2026-12-31T15:14:24Z",
+    "digest": "sha256:3afff963a9aaf0e95d68fe71d3e5c101318f36f029d84373a578068d08f00068",
+    "workflow_run": {
+      "id": 52987589635,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-rref-20261231",
+      "head_sha": "9f8a99cf56fd16b4dece46f3fde4cbdb876b91b3"
+    }
+  },
+  "savedFiles": {
+    "Docs/Evidence/ComplexMatrixRREF-Before-9f8a99-Job.log": {
+      "sha256": "289f0a05fe8626c1d263e824bd7e43a94d64c6ba12382ce310dc48577abeae37",
+      "utf8Bytes": 931231
+    },
+    "Docs/Evidence/ComplexMatrixRREF-Before-9f8a99-Validation.json": {
+      "sha256": "f94e75ff4c721e33ab77aae9c15324ffa00d5258b24a8dbf8895bb7bea2dd9ae",
+      "utf8Bytes": 444185
+    },
+    "Docs/Evidence/ComplexMatrixRREF-Before-9f8a99-Reference.json": {
+      "sha256": "1f66bf404808b957bd2269db1edfa6ed6fff05322555cbddf992eee05210e43f",
+      "utf8Bytes": 167128
+    },
+    "Docs/Evidence/ComplexMatrixRREF-Before-9f8a99-Tests.xml": {
+      "sha256": "d8e25051cd1510b62bd9f364fd2daa863dbc74fda78c899adfefbd6028aca2aa",
+      "utf8Bytes": 10479
+    }
+  },
+  "evidenceValid": true,
+  "passed": false,
+  "nativeExecuted": false,
+  "fullFeatureAcceptance": false,
+  "scope": "Actual Linux before failure. Original 31 requests/replies, 62-method XML, native ABI receipts and full job log are retained. This is not a Mac/UI or complete feature acceptance result."
+}
