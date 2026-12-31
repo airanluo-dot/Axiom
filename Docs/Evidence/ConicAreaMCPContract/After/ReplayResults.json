@@ -1,0 +1,1853 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+  "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+  "recordedAtUTC": "2026-12-31T16:41:04.852604+00:00",
+  "originalSource": {
+    "schemaVersion": 1,
+    "failedSourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+    "failedSourceFingerprint": "634e0a2202a2fe318f267da4aa9f03e1806b17efc7c315fb2ae481cd81509893",
+    "implementationBase": "bc94dd2013424ae94f8200f064adf064f7ef2458",
+    "fixtureBlob": "58dbadcc400d8b86927f1e6096393b540435fd25",
+    "fixtureSHA256": "052f1ce598462027edd579de94a2b7c4049ed7f238d53426b57c8a1ad95f2176",
+    "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52997986447",
+    "officialArtifact": {
+      "id": 18344216394,
+      "bytes": 4264399,
+      "sha256": "039e86c3defe959a8fc8f2d71134b01cbfd452e9f7ff7043e5da8e8faa5531c8"
+    },
+    "receipts": [
+      {
+        "configuration": "Debug",
+        "path": "Docs/Evidence/PortableBuild75-8b6f409/ConicAreaDebugOriginal.json",
+        "bytes": 109625,
+        "sha256": "bf7023c27f82ffe2aeb97780fc7323a675ace8bac26cf3683090c8e093a63c3e"
+      },
+      {
+        "configuration": "Release",
+        "path": "Docs/Evidence/PortableBuild75-8b6f409/ConicAreaReleaseOriginal.json",
+        "bytes": 109631,
+        "sha256": "9fc0c4a212b2bcb20224b84259922f5302f76d29b0e7e7b25ce7eb426ae8030b"
+      }
+    ],
+    "actualFailures": {
+      "caseCount": 38,
+      "cliPassed": 38,
+      "mcpPassed": 37,
+      "onlyFailedCase": "stored-document-measure",
+      "sameDebugAndRelease": true
+    },
+    "scope": "Original official helper receipt bytes, not the reader's incorrectly flattened failure metadata. This snapshot preserves the missing declaration for negative replay. No mathematical expectation is changed.",
+    "checkerBlob": "cc73c52affd4fb4f3ec0ef0a699bfe1bf5b77363",
+    "checkerSHA256": "a42596dbb529f169535e28346e5f5442e817eccc55c6d79befc1f4e881f3f832"
+  },
+  "beforeFixtureSHA256": "052f1ce598462027edd579de94a2b7c4049ed7f238d53426b57c8a1ad95f2176",
+  "repairedFixtureSHA256": "5b86a928e2439116376b6d2ca68f803af0ad399384c582ffc791260b6dfa948f",
+  "beforeCheckerSHA256": "a42596dbb529f169535e28346e5f5442e817eccc55c6d79befc1f4e881f3f832",
+  "afterCheckerSHA256": "8a8d664f91160058da255969f2d9796016b7de551bf4cc8cc343b887789d1b99",
+  "caseCount": 38,
+  "configurations": [
+    {
+      "configuration": "Debug",
+      "path": "Docs/Evidence/PortableBuild75-8b6f409/ConicAreaDebugOriginal.json",
+      "bytes": 109625,
+      "sha256": "bf7023c27f82ffe2aeb97780fc7323a675ace8bac26cf3683090c8e093a63c3e",
+      "before": {
+        "cliPassed": 38,
+        "mcpPassed": 37,
+        "failedCases": [
+          "stored-document-measure"
+        ]
+      },
+      "after": {
+        "cliPassed": 38,
+        "mcpPassed": 38
+      },
+      "results": [
+        {
+          "id": "direct-ellipse-control",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "original-zero-rotation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "quarter-turn-rotation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "translated-ellipse",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "negative-dilation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "reflected-ellipse",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "member-area-after-rotation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "general-axis-aligned",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "translated-cross-term",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "irrational-determinant",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "negative-equation-scale",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "signedarea-elliptic-locus",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "large-common-scale",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "tiny-common-scale",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "anisotropic-unprojectable-axes",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "near-rank-one-exact-determinant",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "translated-large-cancellation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "stored-double-coefficients",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "stored-double-anisotropy",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "subnormal-area",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "rescued-final-subnormal-area",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "finite-large-area",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "nonzero-area-underflow",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "final-area-overflow",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "empty-real-locus",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "point-degeneracy",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "hyperbola-is-unbounded",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "parabola-is-unbounded",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "parallel-lines",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "double-line",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "direct-circle-control",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "zero-radius-circle-control",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "exact-polygon-control",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "stored-document-property",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "stored-document-measure",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": false,
+              "issues": [
+                "MCP text and structured response disagree",
+                "The measured area differs from the independent final binary64 projection",
+                "CLI/MCP results differ"
+              ]
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "negative-dilation-returned-coefficients",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "explicitly-rounded-conic-coefficients",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "explicitly-rounded-conic-area",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        }
+      ],
+      "originalMissingDeclarationStillRejected": true
+    },
+    {
+      "configuration": "Release",
+      "path": "Docs/Evidence/PortableBuild75-8b6f409/ConicAreaReleaseOriginal.json",
+      "bytes": 109631,
+      "sha256": "9fc0c4a212b2bcb20224b84259922f5302f76d29b0e7e7b25ce7eb426ae8030b",
+      "before": {
+        "cliPassed": 38,
+        "mcpPassed": 37,
+        "failedCases": [
+          "stored-document-measure"
+        ]
+      },
+      "after": {
+        "cliPassed": 38,
+        "mcpPassed": 38
+      },
+      "results": [
+        {
+          "id": "direct-ellipse-control",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "original-zero-rotation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "quarter-turn-rotation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "translated-ellipse",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "negative-dilation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "reflected-ellipse",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "member-area-after-rotation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "general-axis-aligned",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "translated-cross-term",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "irrational-determinant",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "negative-equation-scale",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "signedarea-elliptic-locus",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "large-common-scale",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "tiny-common-scale",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "anisotropic-unprojectable-axes",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "near-rank-one-exact-determinant",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "translated-large-cancellation",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "stored-double-coefficients",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "stored-double-anisotropy",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "subnormal-area",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "rescued-final-subnormal-area",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "finite-large-area",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "nonzero-area-underflow",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "final-area-overflow",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "empty-real-locus",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "point-degeneracy",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "hyperbola-is-unbounded",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "parabola-is-unbounded",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "parallel-lines",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "double-line",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "direct-circle-control",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "zero-radius-circle-control",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "exact-polygon-control",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "stored-document-property",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "stored-document-measure",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": false,
+              "issues": [
+                "MCP text and structured response disagree",
+                "The measured area differs from the independent final binary64 projection",
+                "CLI/MCP results differ"
+              ]
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "negative-dilation-returned-coefficients",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "explicitly-rounded-conic-coefficients",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        },
+        {
+          "id": "explicitly-rounded-conic-area",
+          "before": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          },
+          "after": {
+            "CLI": {
+              "passed": true,
+              "issues": []
+            },
+            "MCP": {
+              "passed": true,
+              "issues": []
+            }
+          }
+        }
+      ],
+      "originalMissingDeclarationStillRejected": true
+    }
+  ],
+  "verificationIssues": [],
+  "productExecution": false,
+  "nativeExecution": false,
+  "scope": "Original Debug/Release replies, byte-verified against the official archive readback, evaluated through original and repaired fixture metadata. Fresh helpers are a separate workflow step.",
+  "passed": true,
+  "finishedAt": "2026-12-31T16:41:04.968739+00:00"
+}
