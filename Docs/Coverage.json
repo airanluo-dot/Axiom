@@ -5465,6 +5465,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
           "testSource": "Tests/AxiomAutomationTests/ODEDocumentOperationsTests.swift",
           "scope": "Actual ODE sample/state/status/event tables through shared builder; native table interaction remains pending"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Header, row, quote and combining-mark boundaries preserved exactly."
         }
       ]
     },
@@ -5474,9 +5480,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Original SVG, PDF, PNG attachment bytes stored in an image block and reopened. Native rendering pending."
+        }
+      ]
     },
     {
       "id": "WORK-008",
@@ -5484,9 +5497,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete mixed documents include math, notes and opaque assets through each editable adapter. Native editing pending."
+        }
+      ]
     },
     {
       "id": "WORK-009",
@@ -6727,9 +6747,16 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Cross-protocol local files reopened with original metadata and attachments."
+        }
+      ]
     },
     {
       "id": "FILES-002",
@@ -6930,6 +6957,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete editable documents with and without expression blocks, crossed between both executable interfaces."
         }
       ]
     },
@@ -6948,6 +6981,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete editable documents with and without expression blocks, crossed between both executable interfaces."
         }
       ]
     },
@@ -6973,6 +7012,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete editable documents with and without expression blocks, crossed between both executable interfaces."
         }
       ]
     },
@@ -7003,6 +7048,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete editable documents with and without expression blocks, crossed between both executable interfaces."
         }
       ]
     },
@@ -7028,6 +7079,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete editable documents with and without expression blocks, crossed between both executable interfaces."
         }
       ]
     },
@@ -7053,6 +7110,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete editable documents with and without expression blocks, crossed between both executable interfaces."
         }
       ]
     },
@@ -7077,6 +7140,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete editable documents with and without expression blocks, crossed between both executable interfaces."
         }
       ]
     },
@@ -7101,6 +7170,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Complete editable documents with and without expression blocks, crossed between both executable interfaces."
         }
       ]
     },
@@ -7118,6 +7193,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Fixed tables, external source and additional generated Unicode cells checked with independent CSV/TSV reads and writes."
         }
       ]
     },
@@ -7135,6 +7216,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Fixed tables, external source and additional generated Unicode cells checked with independent CSV/TSV reads and writes."
         }
       ]
     },
@@ -7152,6 +7239,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Fixed tables, external source and additional generated Unicode cells checked with independent CSV/TSV reads and writes."
         }
       ]
     },
@@ -7169,6 +7262,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Fixed tables, external source and additional generated Unicode cells checked with independent CSV/TSV reads and writes."
         }
       ]
     },
@@ -7178,9 +7277,16 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "SVG original bytes, format, name, and image block after JSON persistence. Native display pending."
+        }
+      ]
     },
     {
       "id": "FILES-025",
@@ -7208,6 +7314,12 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "Actual rendered SVG sampled coordinates checked against the parabola over the complete requested horizontal viewport."
         }
       ]
     },
@@ -7217,9 +7329,16 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "PDF original bytes, format, name, and image block after JSON persistence. Native display pending."
+        }
+      ]
     },
     {
       "id": "FILES-027",
@@ -7251,9 +7370,16 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "PNG original bytes, format, name, and image block after JSON persistence. Native display pending."
+        }
+      ]
     },
     {
       "id": "FILES-029",
@@ -7279,6 +7405,12 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+          "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
+          "scope": "File responses identify the complete editable document, single editable table, opaque assets and rendered graph separately."
         }
       ]
     },
@@ -8132,19 +8264,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated d53ae33 and reproduced 27 assertion failures in 6 of its 8 workspace tests. Ordinary and component evaluation, document definitions, ans, scoped arguments and partial list writes now retain the executed angle source. A saved action preserves both the binary64 projection and its exact affine form, including the case whose projection is 4 but whose sine is zero. Linux passed all 1204 XCTest and 70 Swift Testing tests. The two cross-protocol document directions improved from 6/14 to 14/14 mathematical reads each, with unchanged bytes after a rejected action.",
+    "validation": "Corrected delimited text roundtrips at Unicode scalar boundaries, quoted content and single empty cells. The original 60 cases now all pass, up from 38. Twelve additional CSV/TSV exchanges compared 15,400 cells including both directions and repeated records. Linux passed 82 focused XCTest and 1 Swift Testing case, both interface checks and 10 independent formula-context cases.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+    "implementationParent": "e53f40a42eebb4645a1a18911da0af4018b7fa2b",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+    "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-FileRoundtrips.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "d6e714eaa8f24fd885739676983462035d8bfae5",

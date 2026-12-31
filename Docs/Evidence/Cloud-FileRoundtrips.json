@@ -1,0 +1,1034 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:04:09.886302+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "e53f40a42eebb4645a1a18911da0af4018b7fa2b",
+  "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Delimited|RoundTrip|Roundtrip|DocumentTests|Format|Import|Export|Table|Interchange' --xunit-output artifacts/format-final.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_format_roundtrip_reference.py",
+    "python3 script/test_formula_context_reference.py",
+    "python3 script/test_interfaces.py",
+    "python3 /workspace/scratch/format_grid.py"
+  ],
+  "summary": "Corrected delimited text roundtrips at Unicode scalar boundaries, quoted content and single empty cells. The original 60 cases now all pass, up from 38. Twelve additional CSV/TSV exchanges compared 15,400 cells including both directions and repeated records. Linux passed 82 focused XCTest and 1 Swift Testing case, both interface checks and 10 independent formula-context cases.",
+  "details": {
+    "incoming": "a81101d41722b642d7f1f874b2c8c8cd87dab5db",
+    "fixedFixtureSHA256": "f3a124fa3d4f6b8159cf5f4be2a637e7a2e01647be4f17ea866f84b035ee7095",
+    "categories": {
+      "complete-editable": 16,
+      "table-roundtrip": 28,
+      "foreign-table": 8,
+      "opaque-original-asset": 6,
+      "rendered-svg": 2
+    },
+    "priorFailedCases": [
+      "cli-to-mcp-bom-header-csv",
+      "cli-to-mcp-bom-header-tsv",
+      "cli-to-mcp-combining-leading-row-cell-csv",
+      "cli-to-mcp-combining-leading-header-csv",
+      "cli-to-mcp-quote-combining-mark-csv",
+      "cli-to-mcp-quote-combining-mark-tsv",
+      "cli-to-mcp-empty-single-column-csv",
+      "cli-to-mcp-empty-single-column-tsv",
+      "cli-to-mcp-foreign-csv-quoted-leading-combining",
+      "cli-to-mcp-foreign-tsv-quoted-leading-combining",
+      "cli-to-mcp-foreign-csv-quoted-content-bom",
+      "mcp-to-cli-bom-header-csv",
+      "mcp-to-cli-bom-header-tsv",
+      "mcp-to-cli-combining-leading-row-cell-csv",
+      "mcp-to-cli-combining-leading-header-csv",
+      "mcp-to-cli-quote-combining-mark-csv",
+      "mcp-to-cli-quote-combining-mark-tsv",
+      "mcp-to-cli-empty-single-column-csv",
+      "mcp-to-cli-empty-single-column-tsv",
+      "mcp-to-cli-foreign-csv-quoted-leading-combining",
+      "mcp-to-cli-foreign-tsv-quoted-leading-combining",
+      "mcp-to-cli-foreign-csv-quoted-content-bom"
+    ],
+    "generatedCheckCount": 12,
+    "cellComparisonsIncludingRepetitions": 15400
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FILES-001": "Cross-protocol local files reopened with original metadata and attachments.",
+    "WORK-006": "Header, row, quote and combining-mark boundaries preserved exactly.",
+    "WORK-007": "Original SVG, PDF, PNG attachment bytes stored in an image block and reopened. Native rendering pending.",
+    "FILES-030": "File responses identify the complete editable document, single editable table, opaque assets and rendered graph separately.",
+    "WORK-008": "Complete mixed documents include math, notes and opaque assets through each editable adapter. Native editing pending.",
+    "FILES-012": "Complete editable documents with and without expression blocks, crossed between both executable interfaces.",
+    "FILES-013": "Complete editable documents with and without expression blocks, crossed between both executable interfaces.",
+    "FILES-014": "Complete editable documents with and without expression blocks, crossed between both executable interfaces.",
+    "FILES-015": "Complete editable documents with and without expression blocks, crossed between both executable interfaces.",
+    "FILES-016": "Complete editable documents with and without expression blocks, crossed between both executable interfaces.",
+    "FILES-017": "Complete editable documents with and without expression blocks, crossed between both executable interfaces.",
+    "FILES-018": "Complete editable documents with and without expression blocks, crossed between both executable interfaces.",
+    "FILES-019": "Complete editable documents with and without expression blocks, crossed between both executable interfaces.",
+    "FILES-020": "Fixed tables, external source and additional generated Unicode cells checked with independent CSV/TSV reads and writes.",
+    "FILES-021": "Fixed tables, external source and additional generated Unicode cells checked with independent CSV/TSV reads and writes.",
+    "FILES-022": "Fixed tables, external source and additional generated Unicode cells checked with independent CSV/TSV reads and writes.",
+    "FILES-023": "Fixed tables, external source and additional generated Unicode cells checked with independent CSV/TSV reads and writes.",
+    "FILES-024": "SVG original bytes, format, name, and image block after JSON persistence. Native display pending.",
+    "FILES-026": "PDF original bytes, format, name, and image block after JSON persistence. Native display pending.",
+    "FILES-028": "PNG original bytes, format, name, and image block after JSON persistence. Native display pending.",
+    "FILES-025": "Actual rendered SVG sampled coordinates checked against the parabola over the complete requested horizontal viewport."
+  },
+  "files": [
+    {
+      "path": "logs/format-original.json",
+      "bytes": 2376255,
+      "sha256": "6e111c2bec2643977d9edc917f3f8388b58ea494ac48c56c6a7cc8d9d2f60904"
+    },
+    {
+      "path": "artifacts/format-roundtrip/ReferenceResults.json",
+      "bytes": 2426395,
+      "sha256": "5ab73a081341fdcf27b0deb9d097ba02b3c4e2c8da91696843189e36709a8f28"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1946337,
+      "sha256": "191afb2fae80071babee705926506c9e07d783dacf131c8a929b444b16e736ff"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "1e2476b83e849b11c431800d731a7eb3e7d2ec8a3621746d974d05adab8697e4"
+    },
+    {
+      "path": "artifacts/format-final.xml",
+      "bytes": 13175,
+      "sha256": "d892d31ea4c068b0d4953a03218d20dd6a2941686d082e4e0eb1572542d4c3e4"
+    },
+    {
+      "path": "artifacts/format-final-swift-testing.xml",
+      "bytes": 311,
+      "sha256": "7adb3c1d94205967b8b242c99165a8bd23c972f4e95e1786f8ff060cc97c0be4"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-bom-header-csv/cells.csv",
+      "bytes": 20,
+      "sha256": "0f53e799916bcef7a53e3d020c5d9d834f922a1a6800c9e947431d608ad4f103"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-bom-header-tsv/cells.tsv",
+      "bytes": 20,
+      "sha256": "350c01dea6868e83b62fb36315b73d11542b530d6e7c4ccb016d5cf879e1a03f"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-combining-leading-header-csv/cells.csv",
+      "bytes": 19,
+      "sha256": "1102d0c2fce8881128c3b9f9b6185511943546f4aa404e89644537a5cfd0ac82"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-combining-leading-header-tsv/cells.tsv",
+      "bytes": 19,
+      "sha256": "938b48a57724963fd2e9adb0e1d3c2c5f239e7f84a879574f64b568685639cf2"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-combining-leading-row-cell-csv/cells.csv",
+      "bytes": 19,
+      "sha256": "b34bc290a9c17bd6d00bca061bd3a9c9e94a09f8a404aeed4bc4ddd6058f1103"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-combining-leading-row-cell-tsv/cells.tsv",
+      "bytes": 19,
+      "sha256": "e1df2830965de6682e9f1612b5ab48b7af993fbf5f2474f37891cad4e07a852a"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-empty-single-column-csv/cells.csv",
+      "bytes": 6,
+      "sha256": "aea52d27230b89ca1b732866afbe137a98e65100049a56b3293def8d5fe7dda0"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-empty-single-column-tsv/cells.tsv",
+      "bytes": 6,
+      "sha256": "aea52d27230b89ca1b732866afbe137a98e65100049a56b3293def8d5fe7dda0"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-foreign-csv-file-bom/foreign-restored.csv",
+      "bytes": 17,
+      "sha256": "3e0229d10db286a4ba7dd2e6e69a41a1a03128c563649b40db307d3634a7bc11"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-foreign-csv-file-bom/foreign.csv",
+      "bytes": 20,
+      "sha256": "5737baf2035931406e7bfac63a317dcd2293b90a8f305b24e8a2cd30aac03e0a"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-foreign-csv-quoted-content-bom/foreign-restored.csv",
+      "bytes": 20,
+      "sha256": "0f53e799916bcef7a53e3d020c5d9d834f922a1a6800c9e947431d608ad4f103"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-foreign-csv-quoted-content-bom/foreign.csv",
+      "bytes": 22,
+      "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-foreign-csv-quoted-leading-combining/foreign.csv",
+      "bytes": 17,
+      "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-foreign-tsv-quoted-leading-combining/foreign.tsv",
+      "bytes": 17,
+      "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-mixed-json/complete.json",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-mixed-json/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-mixed-latex/complete.latex",
+      "bytes": 7269,
+      "sha256": "5cf7ca1f58970c14f068b88e43d801d8a50268521b39a976de2f22afbfe71db4"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-mixed-latex/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-mixed-markdown/complete.markdown",
+      "bytes": 6416,
+      "sha256": "42f05bfd6381e0a0c937f775670223008dcf83779003c547f31b1d9498a62948"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-mixed-markdown/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-mixed-mathml/complete.mathml",
+      "bytes": 7967,
+      "sha256": "77b61957995c591ed061db8d0bad10749261ff357c57a16e44bab75e2b6502fc"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-mixed-mathml/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-original-pdf/embedded.axiom",
+      "bytes": 2075,
+      "sha256": "8d6284e393ae49f36018fb16dfb58ce44988fd7205be01da8a1dc13cad59187d"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-original-pdf/原始 附件.pdf",
+      "bytes": 942,
+      "sha256": "731fd8eb960b23b31e2a1d76d7eb4978e5428240186902dfa6ea3d7b816ceba0"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-original-png/embedded.axiom",
+      "bytes": 933,
+      "sha256": "d03389f47f99dd565ecbef18e03d4a1064f8d5288710e90bf946103095d727ef"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-original-png/原始 附件.png",
+      "bytes": 90,
+      "sha256": "3b7ee1a6d3e39f45e9bcc74c9ca9c7979af8bdbdd16dbcf5896333e8e820767e"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-original-svg/embedded.axiom",
+      "bytes": 1337,
+      "sha256": "3a0c37d74198bf0cdf06c67025485b0f0a0ce5550c9c6f72ecbbc6ad8a8f0ba3"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-original-svg/原始 附件.svg",
+      "bytes": 390,
+      "sha256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-quote-combining-mark-csv/cells.csv",
+      "bytes": 25,
+      "sha256": "ae6011361b9bf9194baa8c276485a03b2a5e9b345ade135c67a9a11caed6c3ec"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-quote-combining-mark-tsv/cells.tsv",
+      "bytes": 25,
+      "sha256": "cc8ff44282a23dc4aac9e438cc8e4bdb4e8d6ae95e1fc4c0d1823b040666bcad"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-rendered-svg/graph.svg",
+      "bytes": 29514,
+      "sha256": "4be8aca0dbc57facaf76560622212843a2a9c38992d429ffe0cc8222ccff3f8f"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-standard-quoted-controls-csv/cells.csv",
+      "bytes": 87,
+      "sha256": "513e99de6237e93f8a3728c3df523c952bf32a9ba49978e13b3ba848c5796437"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-standard-quoted-controls-tsv/cells.tsv",
+      "bytes": 87,
+      "sha256": "412150264d1a9faf3c23925518138bc7aaf2b1242ae52d701db0fe2330ce0535"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-unicode-scalar-preservation-csv/cells.csv",
+      "bytes": 43,
+      "sha256": "aaf173bf10ee4f1c802be3d23490dcfef033b29f7d98ccb47b14c5bf520467e5"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-unicode-scalar-preservation-tsv/cells.tsv",
+      "bytes": 43,
+      "sha256": "fe6cacedab3b471656e0e76a5a037758a72fe56b583027b59ea1a53d06c007f0"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-without-expressions-json/complete.json",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-without-expressions-json/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-without-expressions-latex/complete.latex",
+      "bytes": 6312,
+      "sha256": "7d77d0bfd6cb576e9d66eba8b9d52c065291ae225eae730006ec45a4edf70636"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-without-expressions-latex/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-without-expressions-markdown/complete.markdown",
+      "bytes": 5663,
+      "sha256": "587c57a785de81ef3ccf64e1431718a2fec700ba378b5f87664a2a236f05b5dd"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-without-expressions-markdown/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-without-expressions-mathml/complete.mathml",
+      "bytes": 6628,
+      "sha256": "abf6ed4f85d65a58cbc8c1b696567d38ca4d69a73df1a243383aaa915e5f3efb"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/cli-to-mcp-without-expressions-mathml/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-bom-header-csv/cells.csv",
+      "bytes": 20,
+      "sha256": "0f53e799916bcef7a53e3d020c5d9d834f922a1a6800c9e947431d608ad4f103"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-bom-header-tsv/cells.tsv",
+      "bytes": 20,
+      "sha256": "350c01dea6868e83b62fb36315b73d11542b530d6e7c4ccb016d5cf879e1a03f"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-combining-leading-header-csv/cells.csv",
+      "bytes": 19,
+      "sha256": "1102d0c2fce8881128c3b9f9b6185511943546f4aa404e89644537a5cfd0ac82"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-combining-leading-header-tsv/cells.tsv",
+      "bytes": 19,
+      "sha256": "938b48a57724963fd2e9adb0e1d3c2c5f239e7f84a879574f64b568685639cf2"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-combining-leading-row-cell-csv/cells.csv",
+      "bytes": 19,
+      "sha256": "b34bc290a9c17bd6d00bca061bd3a9c9e94a09f8a404aeed4bc4ddd6058f1103"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-combining-leading-row-cell-tsv/cells.tsv",
+      "bytes": 19,
+      "sha256": "e1df2830965de6682e9f1612b5ab48b7af993fbf5f2474f37891cad4e07a852a"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-empty-single-column-csv/cells.csv",
+      "bytes": 6,
+      "sha256": "aea52d27230b89ca1b732866afbe137a98e65100049a56b3293def8d5fe7dda0"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-empty-single-column-tsv/cells.tsv",
+      "bytes": 6,
+      "sha256": "aea52d27230b89ca1b732866afbe137a98e65100049a56b3293def8d5fe7dda0"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-foreign-csv-file-bom/foreign-restored.csv",
+      "bytes": 17,
+      "sha256": "3e0229d10db286a4ba7dd2e6e69a41a1a03128c563649b40db307d3634a7bc11"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-foreign-csv-file-bom/foreign.csv",
+      "bytes": 20,
+      "sha256": "5737baf2035931406e7bfac63a317dcd2293b90a8f305b24e8a2cd30aac03e0a"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-foreign-csv-quoted-content-bom/foreign-restored.csv",
+      "bytes": 20,
+      "sha256": "0f53e799916bcef7a53e3d020c5d9d834f922a1a6800c9e947431d608ad4f103"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-foreign-csv-quoted-content-bom/foreign.csv",
+      "bytes": 22,
+      "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-foreign-csv-quoted-leading-combining/foreign.csv",
+      "bytes": 17,
+      "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-foreign-tsv-quoted-leading-combining/foreign.tsv",
+      "bytes": 17,
+      "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-mixed-json/complete.json",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-mixed-json/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-mixed-latex/complete.latex",
+      "bytes": 7269,
+      "sha256": "5cf7ca1f58970c14f068b88e43d801d8a50268521b39a976de2f22afbfe71db4"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-mixed-latex/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-mixed-markdown/complete.markdown",
+      "bytes": 6416,
+      "sha256": "42f05bfd6381e0a0c937f775670223008dcf83779003c547f31b1d9498a62948"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-mixed-markdown/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-mixed-mathml/complete.mathml",
+      "bytes": 7967,
+      "sha256": "77b61957995c591ed061db8d0bad10749261ff357c57a16e44bab75e2b6502fc"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-mixed-mathml/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-original-pdf/embedded.axiom",
+      "bytes": 2075,
+      "sha256": "2e5d326442f834a295e15f2c363dfebaa482e563694adaabc464e977668a5b1e"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-original-pdf/原始 附件.pdf",
+      "bytes": 942,
+      "sha256": "731fd8eb960b23b31e2a1d76d7eb4978e5428240186902dfa6ea3d7b816ceba0"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-original-png/embedded.axiom",
+      "bytes": 933,
+      "sha256": "d8128c5ac1867a79da7ba7e250bd41979962eee8cee7dc212d053caccc2966ec"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-original-png/原始 附件.png",
+      "bytes": 90,
+      "sha256": "3b7ee1a6d3e39f45e9bcc74c9ca9c7979af8bdbdd16dbcf5896333e8e820767e"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-original-svg/embedded.axiom",
+      "bytes": 1337,
+      "sha256": "4e2a13b6b5d3d8dc603f038765c7aad29fe9873fbea9e0385b3fa61e61db3970"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-original-svg/原始 附件.svg",
+      "bytes": 390,
+      "sha256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-quote-combining-mark-csv/cells.csv",
+      "bytes": 25,
+      "sha256": "ae6011361b9bf9194baa8c276485a03b2a5e9b345ade135c67a9a11caed6c3ec"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-quote-combining-mark-tsv/cells.tsv",
+      "bytes": 25,
+      "sha256": "cc8ff44282a23dc4aac9e438cc8e4bdb4e8d6ae95e1fc4c0d1823b040666bcad"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-rendered-svg/graph.svg",
+      "bytes": 29514,
+      "sha256": "4be8aca0dbc57facaf76560622212843a2a9c38992d429ffe0cc8222ccff3f8f"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-standard-quoted-controls-csv/cells.csv",
+      "bytes": 87,
+      "sha256": "513e99de6237e93f8a3728c3df523c952bf32a9ba49978e13b3ba848c5796437"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-standard-quoted-controls-tsv/cells.tsv",
+      "bytes": 87,
+      "sha256": "412150264d1a9faf3c23925518138bc7aaf2b1242ae52d701db0fe2330ce0535"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-unicode-scalar-preservation-csv/cells.csv",
+      "bytes": 43,
+      "sha256": "aaf173bf10ee4f1c802be3d23490dcfef033b29f7d98ccb47b14c5bf520467e5"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-unicode-scalar-preservation-tsv/cells.tsv",
+      "bytes": 43,
+      "sha256": "fe6cacedab3b471656e0e76a5a037758a72fe56b583027b59ea1a53d06c007f0"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-without-expressions-json/complete.json",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-without-expressions-json/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-without-expressions-latex/complete.latex",
+      "bytes": 6312,
+      "sha256": "7d77d0bfd6cb576e9d66eba8b9d52c065291ae225eae730006ec45a4edf70636"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-without-expressions-latex/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-without-expressions-markdown/complete.markdown",
+      "bytes": 5663,
+      "sha256": "587c57a785de81ef3ccf64e1431718a2fec700ba378b5f87664a2a236f05b5dd"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-without-expressions-markdown/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-without-expressions-mathml/complete.mathml",
+      "bytes": 6628,
+      "sha256": "abf6ed4f85d65a58cbc8c1b696567d38ca4d69a73df1a243383aaa915e5f3efb"
+    },
+    {
+      "path": "artifacts/format-before/runs/ad475e483806422e9755d5fe0c720472/mcp-to-cli-without-expressions-mathml/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-bom-header-csv/cells.csv",
+      "bytes": 22,
+      "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-bom-header-tsv/cells.tsv",
+      "bytes": 22,
+      "sha256": "363cb0e1e92dd902adc3a166d48ec39f5994f9db7ade75872d699a3b97bf0705"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-combining-leading-header-csv/cells.csv",
+      "bytes": 19,
+      "sha256": "1102d0c2fce8881128c3b9f9b6185511943546f4aa404e89644537a5cfd0ac82"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-combining-leading-header-tsv/cells.tsv",
+      "bytes": 19,
+      "sha256": "938b48a57724963fd2e9adb0e1d3c2c5f239e7f84a879574f64b568685639cf2"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-combining-leading-row-cell-csv/cells.csv",
+      "bytes": 19,
+      "sha256": "b34bc290a9c17bd6d00bca061bd3a9c9e94a09f8a404aeed4bc4ddd6058f1103"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-combining-leading-row-cell-tsv/cells.tsv",
+      "bytes": 19,
+      "sha256": "e1df2830965de6682e9f1612b5ab48b7af993fbf5f2474f37891cad4e07a852a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-empty-single-column-csv/cells.csv",
+      "bytes": 12,
+      "sha256": "a4ac417d5aea856b02ffcc1e240cfe3c55ef44073e5d893673dbb9fe6e741bc4"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-empty-single-column-tsv/cells.tsv",
+      "bytes": 12,
+      "sha256": "a4ac417d5aea856b02ffcc1e240cfe3c55ef44073e5d893673dbb9fe6e741bc4"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-foreign-csv-file-bom/foreign-restored.csv",
+      "bytes": 17,
+      "sha256": "3e0229d10db286a4ba7dd2e6e69a41a1a03128c563649b40db307d3634a7bc11"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-foreign-csv-file-bom/foreign.csv",
+      "bytes": 20,
+      "sha256": "5737baf2035931406e7bfac63a317dcd2293b90a8f305b24e8a2cd30aac03e0a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-foreign-csv-quoted-content-bom/foreign-restored.csv",
+      "bytes": 22,
+      "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-foreign-csv-quoted-content-bom/foreign.csv",
+      "bytes": 22,
+      "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-foreign-csv-quoted-leading-combining/foreign-restored.csv",
+      "bytes": 15,
+      "sha256": "e2660e96319f922dd5cac4e1332674eaa72f3dccd817c691bc7ae299efceb1c6"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-foreign-csv-quoted-leading-combining/foreign.csv",
+      "bytes": 17,
+      "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-foreign-tsv-quoted-leading-combining/foreign-restored.tsv",
+      "bytes": 15,
+      "sha256": "e2660e96319f922dd5cac4e1332674eaa72f3dccd817c691bc7ae299efceb1c6"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-foreign-tsv-quoted-leading-combining/foreign.tsv",
+      "bytes": 17,
+      "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-mixed-json/complete.json",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-mixed-json/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-mixed-latex/complete.latex",
+      "bytes": 7269,
+      "sha256": "5cf7ca1f58970c14f068b88e43d801d8a50268521b39a976de2f22afbfe71db4"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-mixed-latex/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-mixed-markdown/complete.markdown",
+      "bytes": 6416,
+      "sha256": "42f05bfd6381e0a0c937f775670223008dcf83779003c547f31b1d9498a62948"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-mixed-markdown/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-mixed-mathml/complete.mathml",
+      "bytes": 7967,
+      "sha256": "77b61957995c591ed061db8d0bad10749261ff357c57a16e44bab75e2b6502fc"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-mixed-mathml/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-original-pdf/embedded.axiom",
+      "bytes": 2075,
+      "sha256": "6e6f5c19acea01f5ca73b777f15118be7456b6f57bb191c04487b8c880942c41"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-original-pdf/原始 附件.pdf",
+      "bytes": 942,
+      "sha256": "731fd8eb960b23b31e2a1d76d7eb4978e5428240186902dfa6ea3d7b816ceba0"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-original-png/embedded.axiom",
+      "bytes": 933,
+      "sha256": "fceb39264b1da957f50e488b34ecb48de121727ada4723ba37e62fd6833aa2be"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-original-png/原始 附件.png",
+      "bytes": 90,
+      "sha256": "3b7ee1a6d3e39f45e9bcc74c9ca9c7979af8bdbdd16dbcf5896333e8e820767e"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-original-svg/embedded.axiom",
+      "bytes": 1337,
+      "sha256": "cfb620c80ebde58c8e8885346f766dae068e96bd240accc2bf1d93fbf1e041ad"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-original-svg/原始 附件.svg",
+      "bytes": 390,
+      "sha256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-quote-combining-mark-csv/cells.csv",
+      "bytes": 28,
+      "sha256": "e16ca437387c6b2aa5b3d82d8ecbb2f0e1ae9b442382980b140cfea09d5759e0"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-quote-combining-mark-tsv/cells.tsv",
+      "bytes": 28,
+      "sha256": "96f6a0aa1123a85032a9aa264095a23f2b7a573398f73714b9b759a61cc72807"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-rendered-svg/graph.svg",
+      "bytes": 29514,
+      "sha256": "4be8aca0dbc57facaf76560622212843a2a9c38992d429ffe0cc8222ccff3f8f"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-standard-quoted-controls-csv/cells.csv",
+      "bytes": 87,
+      "sha256": "513e99de6237e93f8a3728c3df523c952bf32a9ba49978e13b3ba848c5796437"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-standard-quoted-controls-tsv/cells.tsv",
+      "bytes": 87,
+      "sha256": "412150264d1a9faf3c23925518138bc7aaf2b1242ae52d701db0fe2330ce0535"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-unicode-scalar-preservation-csv/cells.csv",
+      "bytes": 43,
+      "sha256": "aaf173bf10ee4f1c802be3d23490dcfef033b29f7d98ccb47b14c5bf520467e5"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-unicode-scalar-preservation-tsv/cells.tsv",
+      "bytes": 43,
+      "sha256": "fe6cacedab3b471656e0e76a5a037758a72fe56b583027b59ea1a53d06c007f0"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-without-expressions-json/complete.json",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-without-expressions-json/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-without-expressions-latex/complete.latex",
+      "bytes": 6312,
+      "sha256": "7d77d0bfd6cb576e9d66eba8b9d52c065291ae225eae730006ec45a4edf70636"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-without-expressions-latex/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-without-expressions-markdown/complete.markdown",
+      "bytes": 5663,
+      "sha256": "587c57a785de81ef3ccf64e1431718a2fec700ba378b5f87664a2a236f05b5dd"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-without-expressions-markdown/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-without-expressions-mathml/complete.mathml",
+      "bytes": 6628,
+      "sha256": "abf6ed4f85d65a58cbc8c1b696567d38ca4d69a73df1a243383aaa915e5f3efb"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/cli-to-mcp-without-expressions-mathml/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-bom-header-csv/cells.csv",
+      "bytes": 22,
+      "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-bom-header-tsv/cells.tsv",
+      "bytes": 22,
+      "sha256": "363cb0e1e92dd902adc3a166d48ec39f5994f9db7ade75872d699a3b97bf0705"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-combining-leading-header-csv/cells.csv",
+      "bytes": 19,
+      "sha256": "1102d0c2fce8881128c3b9f9b6185511943546f4aa404e89644537a5cfd0ac82"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-combining-leading-header-tsv/cells.tsv",
+      "bytes": 19,
+      "sha256": "938b48a57724963fd2e9adb0e1d3c2c5f239e7f84a879574f64b568685639cf2"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-combining-leading-row-cell-csv/cells.csv",
+      "bytes": 19,
+      "sha256": "b34bc290a9c17bd6d00bca061bd3a9c9e94a09f8a404aeed4bc4ddd6058f1103"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-combining-leading-row-cell-tsv/cells.tsv",
+      "bytes": 19,
+      "sha256": "e1df2830965de6682e9f1612b5ab48b7af993fbf5f2474f37891cad4e07a852a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-empty-single-column-csv/cells.csv",
+      "bytes": 12,
+      "sha256": "a4ac417d5aea856b02ffcc1e240cfe3c55ef44073e5d893673dbb9fe6e741bc4"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-empty-single-column-tsv/cells.tsv",
+      "bytes": 12,
+      "sha256": "a4ac417d5aea856b02ffcc1e240cfe3c55ef44073e5d893673dbb9fe6e741bc4"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-foreign-csv-file-bom/foreign-restored.csv",
+      "bytes": 17,
+      "sha256": "3e0229d10db286a4ba7dd2e6e69a41a1a03128c563649b40db307d3634a7bc11"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-foreign-csv-file-bom/foreign.csv",
+      "bytes": 20,
+      "sha256": "5737baf2035931406e7bfac63a317dcd2293b90a8f305b24e8a2cd30aac03e0a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-foreign-csv-quoted-content-bom/foreign-restored.csv",
+      "bytes": 22,
+      "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-foreign-csv-quoted-content-bom/foreign.csv",
+      "bytes": 22,
+      "sha256": "fb169ad820bdf41ff9fd3ecf12c519a31e94ff2f69d257cc992dbb711b61ca2a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-foreign-csv-quoted-leading-combining/foreign-restored.csv",
+      "bytes": 15,
+      "sha256": "e2660e96319f922dd5cac4e1332674eaa72f3dccd817c691bc7ae299efceb1c6"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-foreign-csv-quoted-leading-combining/foreign.csv",
+      "bytes": 17,
+      "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-foreign-tsv-quoted-leading-combining/foreign-restored.tsv",
+      "bytes": 15,
+      "sha256": "e2660e96319f922dd5cac4e1332674eaa72f3dccd817c691bc7ae299efceb1c6"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-foreign-tsv-quoted-leading-combining/foreign.tsv",
+      "bytes": 17,
+      "sha256": "4942e7032a36ccf61d0dad84be3aefc2cc43b9e0f58cd850b19ffe92f80dc16f"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-mixed-json/complete.json",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-mixed-json/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-mixed-latex/complete.latex",
+      "bytes": 7269,
+      "sha256": "5cf7ca1f58970c14f068b88e43d801d8a50268521b39a976de2f22afbfe71db4"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-mixed-latex/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-mixed-markdown/complete.markdown",
+      "bytes": 6416,
+      "sha256": "42f05bfd6381e0a0c937f775670223008dcf83779003c547f31b1d9498a62948"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-mixed-markdown/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-mixed-mathml/complete.mathml",
+      "bytes": 7967,
+      "sha256": "77b61957995c591ed061db8d0bad10749261ff357c57a16e44bab75e2b6502fc"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-mixed-mathml/restored.axiom",
+      "bytes": 5726,
+      "sha256": "0ced54827dedf59cb6e553715788c4e7781faf4c6fd954e3de234f41b6233ec1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-original-pdf/embedded.axiom",
+      "bytes": 2075,
+      "sha256": "b6abf2a31a0d4df2fbd05cd184c8c6bcb2d0ec95738f746d841039aba3138644"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-original-pdf/原始 附件.pdf",
+      "bytes": 942,
+      "sha256": "731fd8eb960b23b31e2a1d76d7eb4978e5428240186902dfa6ea3d7b816ceba0"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-original-png/embedded.axiom",
+      "bytes": 933,
+      "sha256": "48c4087c19928a77965ef32633a324e5d82f66d4cc8ce7c9bd419d96b6d10feb"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-original-png/原始 附件.png",
+      "bytes": 90,
+      "sha256": "3b7ee1a6d3e39f45e9bcc74c9ca9c7979af8bdbdd16dbcf5896333e8e820767e"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-original-svg/embedded.axiom",
+      "bytes": 1337,
+      "sha256": "b7a98247953bc7fc630ccb2247d3a819ec4d9da32dbcb5a2cae3df631569bf6a"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-original-svg/原始 附件.svg",
+      "bytes": 390,
+      "sha256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-quote-combining-mark-csv/cells.csv",
+      "bytes": 28,
+      "sha256": "e16ca437387c6b2aa5b3d82d8ecbb2f0e1ae9b442382980b140cfea09d5759e0"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-quote-combining-mark-tsv/cells.tsv",
+      "bytes": 28,
+      "sha256": "96f6a0aa1123a85032a9aa264095a23f2b7a573398f73714b9b759a61cc72807"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-rendered-svg/graph.svg",
+      "bytes": 29514,
+      "sha256": "4be8aca0dbc57facaf76560622212843a2a9c38992d429ffe0cc8222ccff3f8f"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-standard-quoted-controls-csv/cells.csv",
+      "bytes": 87,
+      "sha256": "513e99de6237e93f8a3728c3df523c952bf32a9ba49978e13b3ba848c5796437"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-standard-quoted-controls-tsv/cells.tsv",
+      "bytes": 87,
+      "sha256": "412150264d1a9faf3c23925518138bc7aaf2b1242ae52d701db0fe2330ce0535"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-unicode-scalar-preservation-csv/cells.csv",
+      "bytes": 43,
+      "sha256": "aaf173bf10ee4f1c802be3d23490dcfef033b29f7d98ccb47b14c5bf520467e5"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-unicode-scalar-preservation-tsv/cells.tsv",
+      "bytes": 43,
+      "sha256": "fe6cacedab3b471656e0e76a5a037758a72fe56b583027b59ea1a53d06c007f0"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-without-expressions-json/complete.json",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-without-expressions-json/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-without-expressions-latex/complete.latex",
+      "bytes": 6312,
+      "sha256": "7d77d0bfd6cb576e9d66eba8b9d52c065291ae225eae730006ec45a4edf70636"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-without-expressions-latex/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-without-expressions-markdown/complete.markdown",
+      "bytes": 5663,
+      "sha256": "587c57a785de81ef3ccf64e1431718a2fec700ba378b5f87664a2a236f05b5dd"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-without-expressions-markdown/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-without-expressions-mathml/complete.mathml",
+      "bytes": 6628,
+      "sha256": "abf6ed4f85d65a58cbc8c1b696567d38ca4d69a73df1a243383aaa915e5f3efb"
+    },
+    {
+      "path": "artifacts/format-roundtrip/runs/1cf8a5572e9a4a36a907d0d24536e182/mcp-to-cli-without-expressions-mathml/restored.axiom",
+      "bytes": 4972,
+      "sha256": "d447859d2a3c894d4cee94c87a01bac2c676505ea833ba429ee11ae7436cefa1"
+    },
+    {
+      "path": "logs/format-final-first.log",
+      "bytes": 10314,
+      "sha256": "13c7d9dd4d20938cf01d969a63aef026e95deec4dc29b851f3f2feba0805167a"
+    },
+    {
+      "path": "logs/delimited-before.log",
+      "bytes": 4347,
+      "sha256": "bef70734bc4eeb8be734e757b2c6118c039e3a096cd01a07b4d8e009fd0e6962"
+    },
+    {
+      "path": "logs/format-grid.json",
+      "bytes": 4645,
+      "sha256": "2bcaa473f4a141fb95db7bda47caf962d0e8a867f2f54e739abb5bf98d714775"
+    },
+    {
+      "path": "logs/format_grid.py",
+      "bytes": 2547,
+      "sha256": "58d9c8f9d358e37fb5b015254b242186322a0404e327b7d8920b57a5d47b3b72"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-FileRoundtrips.zip",
+    "sha256": "4cefe77bb3350c33e470b011ba95d18db5b19c137f67c7aa351f4b6f00768708",
+    "bytes": 773227
+  }
+}

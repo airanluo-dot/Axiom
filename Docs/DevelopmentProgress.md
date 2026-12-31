@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## FileRoundtrips on `codex/cloud-computation-20261231`, build 64
+
+Parent `e53f40a42eebb4645a1a18911da0af4018b7fa2b`. The source fingerprint is
+`b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc`. [Results and commands](Evidence/Cloud-FileRoundtrips.json)
+and [raw outputs](Evidence/Cloud-FileRoundtrips.zip) are from Linux before the push.
+
+Corrected delimited text roundtrips at Unicode scalar boundaries, quoted content and single empty cells. The original 60 cases now all pass, up from 38. Twelve additional CSV/TSV exchanges compared 15,400 cells including both directions and repeated records. Linux passed 82 focused XCTest and 1 Swift Testing case, both interface checks and 10 independent formula-context cases.
+
+See [file interchange](FormatRoundtripValidation.md), the incoming
+[Linux baseline](https://github.com/airanluo-dot/Axiom/actions/runs/52925129824)
+and `python3 script/test_format_roundtrip_reference.py` for reproduction.
+Next combine the actual student editor, attachment and system file-panel checks.
+Native rendering and physical acceptance remain open.
+
 ## WorkspaceAngles on `codex/cloud-computation-20261231`, build 64
 
 Parent `f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc`. The source fingerprint is
