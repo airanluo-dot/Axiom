@@ -1,39 +1,27 @@
 # Exact zero-real-root factor proofs in equation solving
 
-## Scope and current checkpoint
+## Integrated result
 
-This work remains part of the complete Axiom 0.1.0 Beta 1 target.
-CAS-001 and CAS-015 are not fully accepted. No version, release policy, native
-runtime or Mac workflow is changed.
+[Solver change 66e45c9](https://github.com/airanluo-dot/Axiom/commit/66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef)
+used the same fixture and seven new tests as the retained failure below.
+The [Linux results](Evidence/Cloud-Sturm67.json) include 70 focused methods
+and 22/22 checks through each helper after the change. They do not establish
+a Darwin result. See also the [before and after archive](Evidence/Cloud-Sturm67.zip).
 
-The isolated branch is `codex/sturm-zero-root-solve-20261231`.
-The initial product source is `db1851c0ef4a4b7776a695a1b85d880fada6e07c`.
-The initial checkpoint adds seven XCTest methods, 22 fixed CLI/MCP cases,
-a test-only independent checker and a branch-limited Linux workflow.
-It does not change product source. No execution result is claimed at this
-checkpoint; the actual before run and complete original failures will be saved
-before any product repair.
+The exact factorization bridge verifies the coefficient product before
+returning square-free integer factors. Linear and quadratic factors use
+existing exact formulas. Every odd-degree polynomial has a real zero.
+For a quartic factor, `RationalPolynomialFactorization.Factor.realRootCount()`
+calls FLINT's Sturm count. A result of zero discharges this branch over
+the entire real line. A positive count supplies no root coordinates.
+The original interval and domain tests still apply to all candidates,
+and unlocated branches continue to prevent a completeness claim.
+The original degree limit, arithmetic budgets and cancellation checks apply.
 
-## Defect and existing implementation boundary
-
-`NumericalCalculus.swift` currently marks every factor above degree two as
-unresolved, even when no real root exists. Numerical sampling appropriately
-cannot prove absence. The existing verified FLINT factorization already supplies
-integer, squarefree irreducible factors, and the existing
-`RationalPolynomialFactorization.Factor.realRootCount()` adapter calls FLINT's
-Sturm real-root count for degree at most four. It is not currently used by
-equation solving.
-
-The intended repair will discard only a factor whose actual exact count is zero.
-A positive count does not isolate roots and must not promote numerical candidates
-to exact or complete results. Factors outside the narrow existing ABI retain the
-existing unresolved branch. Cancellation, native coefficient/working budgets,
-original exclusions, exact interval checks and every other factor branch remain
-part of the solve.
-
-The same execution will record a zero-real-root observation for learning output.
-The explanation will report the verified count, not invent FLINT's internal
-Sturm sequence or run a second independent solve.
+The event stream includes the proof alongside the corresponding factor.
+The bilingual `native-sturm-no-real-roots` step uses that observation from
+the same solve and preserves earlier candidates and pending branches.
+No individual Sturm sequence terms are inferred by the UI.
 
 ## Fixed independent references
 
@@ -77,3 +65,27 @@ The dedicated receipt retains actual source/fingerprint, raw requests and
 responses, binary/resource SHA256, XCTest XML and fixed-file hashes. All
 independent failures remain failures. Linux evidence does not establish Darwin,
 native UI, all algebraic completeness or complete feature acceptance.
+
+
+## Actual before result
+
+The original product was executed in
+[run 52961776745](https://github.com/airanluo-dot/Axiom/actions/runs/52961776745),
+job 163976097863, source `24ad5d493bf14480c0a7e850ffb7939fd6371743`.
+The actual source identity records no product difference from db1851c0 and no
+worktree changes. Fingerprint:
+`ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799`.
+
+The run failed: actual XML records 51 XCTest methods, 47 passed, four failed,
+zero skipped. The new seven account for three passes and four failures.
+CLI/MCP each pass 5/22, with no transport/verifier issue. The original 17/39/27
+references and all 44 selected old XCTest methods pass. In particular, the
+original positive quartic returns `undetermined`, `isComplete=false`;
+the actual higher-degree and positive-real-root controls retain their intended
+incomplete semantics.
+
+Permanent evidence: `Evidence/SturmZeroRootSolve-Before-Reference.json`,
+`Evidence/SturmZeroRootSolve-Before-Validation.json`,
+`Evidence/SturmZeroRootSolve-Before-Tests.xml`,
+`Evidence/SturmZeroRootSolve-Before-Summary.json` and the complete `SturmZeroRootSolve-Before.log`.
+This is a failing baseline, not a product repair or native result.

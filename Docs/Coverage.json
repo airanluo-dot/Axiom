@@ -5089,6 +5089,14 @@
           "scope": "Darwin 17 native polynomial solves per helper including both original exact-root cases."
         },
         {
+          "sourceCommit": "24ad5d493bf14480c0a7e850ffb7939fd6371743",
+          "sourceFingerprint": "ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961776745",
+          "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
+          "record": "Docs/Evidence/SturmZeroRootSolve-Before-Summary.json",
+          "scope": "Actual Linux unchanged-product baseline: 17 of the 22 new fixed cases fail through both helpers (5/22 pass); 4 of the 7 new XCTest methods fail. Original 44 selected XCTest and 17/39/27 CLI/MCP references pass. The existing solver cannot establish the newly tested zero-real-root factor proofs. This failed baseline is retained; native/full acceptance remains pending."
+        },
+        {
           "build": 67,
           "sourceFingerprint": "0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504",
           "record": "Docs/Evidence/Cloud-Sturm67.json",
@@ -5466,6 +5474,14 @@
           "sourceFingerprint": "8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7",
           "record": "Docs/Evidence/Cloud-PolynomialExclusions.json",
           "scope": "Close or identically displayed roots are now separated algebraically. Original rational bounds, exact quadratic exclusions, scoped variables, unselected branches and incomplete higher-degree branches have distinct checks. A clean rebuild passed all 87 focused XCTest methods and both real helpers passed 39 exclusion cases and all 17 earlier native solver cases."
+        },
+        {
+          "sourceCommit": "24ad5d493bf14480c0a7e850ffb7939fd6371743",
+          "sourceFingerprint": "ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961776745",
+          "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
+          "record": "Docs/Evidence/SturmZeroRootSolve-Before-Summary.json",
+          "scope": "Actual Linux unchanged-product baseline: 17 of the 22 new fixed cases fail through both helpers (5/22 pass); 4 of the 7 new XCTest methods fail. Original 44 selected XCTest and 17/39/27 CLI/MCP references pass. The existing solver cannot establish the newly tested zero-real-root factor proofs. This failed baseline is retained; native/full acceptance remains pending."
         },
         {
           "build": 67,
@@ -10076,7 +10092,7 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "df9475f478869c481cb89f1c9eb2ca742095c975",
+    "implementationParent": "66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
     "validation": "Reproduced four failing methods and 5/22 cases per helper on the original inputs. The shared solver now calls the existing FLINT Sturm adapter on verified irreducible quartic factors. A zero count discharges only that factor. A positive count supplies no root coordinates, and an unsupported higher degree still has no completeness claim. A new bilingual derivation step reports only the proof obtained in the same solve. All 70 focused XCTest and all 22 fixed cases per helper passed. The original 17 solver, 39 exclusion, 27 quadratic projection and 21 factor checks passed in both interfaces. The native root count ABI passed 28 checks on Linux.",
@@ -10233,7 +10249,7 @@
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/1",
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
-    "mergedSource": "771db9866e4c41db475335d48fbfef42f3684460",
+    "mergedSource": "5c0451fff70f0d0f31215655588405b26c191fa5",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false
   }

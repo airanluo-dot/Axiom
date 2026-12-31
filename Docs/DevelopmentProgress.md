@@ -96,6 +96,37 @@ The owner revised the publication criteria on 2026-12-31. Keep the original prod
 
 The prior Linux run stopped at incomplete acceptance. With the new policy the same tree without native output reaches the missing BuildManifest.json error. All 18 distribution controls passed in both Python modes, 16 history cases, 16 metadata cases and 9 installed guide cases passed. These are packaging controls only. The [focused native run](https://github.com/airanluo-dot/Axiom/actions/runs/52960488643) tests db1851c before this policy change. Keep the full PR and main regression workflows. The main-only release workflow checks actual DMG and ZIP contents, packaged helpers, calculation, save and reopen, network-denied relocation and formula recognition, immutable history and accurate notes. Check the anonymous downloads after publication. No tag or release has been created at this checkpoint.
 
+## Exact zero-root solver: actual failing portable baseline
+
+Source `24ad5d493bf14480c0a7e850ffb7939fd6371743` on
+`codex/sturm-zero-root-solve-20261231` retains product source exactly from
+`db1851c0ef4a4b7776a695a1b85d880fada6e07c`.
+[Run 52961776745](https://github.com/airanluo-dot/Axiom/actions/runs/52961776745)
+actually failed on Linux x86_64. Its source fingerprint is
+`ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799`.
+
+Actual XCTest XML contains 51 methods: 47 pass, four fail, zero skipped.
+All 44 pre-existing selected methods pass; the seven new methods have three
+passes and four failures. Actual CLI and MCP each pass 5/22 new fixed cases.
+The original 17 factor-solver, 39 original-domain and 27 quadratic-projection
+cases all pass through each helper. Native dependencies, SwiftMath and version
+checks passed before the actual helper builds. These are source-bound Linux
+observations, not Mac or complete feature acceptance.
+
+The original requests/responses, executable/resource hashes, XML, complete job
+log and artifact identity are retained in `Evidence/SturmZeroRootSolve-Before-*`
+and `Evidence/SturmZeroRootSolve-Before.log`. CAS-001/CAS-015 retain the
+known new failed verification until the targeted repair is actually tested.
+All 358 original identities and requirements remain unchanged.
+
+Next: call the already installed exact degree<=4 FLINT Sturm adapter after
+verified factorization; only zero real-root counts resolve an empty factor.
+Keep positive counts, unsupported degrees, original exclusions, prior candidates,
+budgets, cancellation and real-domain explanations. The fixed 22 cases, seven
+methods and all original reference cases will be rerun without changed assertions.
+See `SturmZeroRootSolve.md`.
+
+
 ## ReadoutRelaunch67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `dda7a8c05a17fc76a855a89bc2685fe6d30338a4`. The source fingerprint is
