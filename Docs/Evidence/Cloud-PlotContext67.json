@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:12:20.590350+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "22f48ba84ba10f4dc51bd02aedd435954f4b8ae7",
+  "sourceFingerprint": "1b882e139ed02ad9801a7624161674c1ac5a034f327021fa1f836dc4ee4e914b",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'StatisticalPlotPersistenceContractTests|StatisticalPlotConfigurationTests|NativeStatisticalSettingsTests|StatisticalPlotPersistenceTests|NativePrimitivePlotTests|NativePlotSeriesTests|PlotColorTests|PlotParameterColorTests|StatisticalPlotWorkspaceTests|StatisticalFenceRenderingTests|PointInspectionTests' --xunit-output artifacts/plotContext67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_statistical_plot_persistence_reference.py",
+    "python3 script/test_statistical_plot_expressions_reference.py",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_format_roundtrip_reference.py"
+  ],
+  "summary": "A real callback ran twice per statistical drawing and produced a different color than the geometry data. Four assertions failed in one method. The shared SVG path and native 2D data adapters now use the same prepared engine for sample and object colors, preserving the original component order. All 65 XCTest and five Swift Testing methods passed. Verified 17 chart interchange, 27 expression, 11 guide and 32 list checks per adapter plus the 60-case format round trip.",
+  "details": {
+    "original": "ee707d2",
+    "repair": "260cbb6",
+    "priorCalls": 2,
+    "observedCalls": 1,
+    "scope": "SwiftUI syntax and actual shared drawing model. Physical SVG and macOS views remain separate."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "COLOR-001": "RGB from actual observed values instead of a second evaluation, checked across sample and object palettes.",
+    "PLOT2-016": "Shared native drawing model and SVG paths reuse computed definitions, including curves, regions and primitives.",
+    "PLOT2-017": "Counting callback detects changes between histogram heights and colors. Lazy data branch remains uncalled."
+  },
+  "files": [
+    {
+      "path": "logs/plotContext67-before.log",
+      "bytes": 27370,
+      "sha256": "10f60655556f48d444a2f11f858f2f35a670a8c838e94c848cb995004598b577"
+    },
+    {
+      "path": "logs/plotContext67-before.xml.orig",
+      "bytes": 3360,
+      "sha256": "4f208de30fa43bfd9833257542c4a8216ef3013276ce57c227ccbaaa4cec4efa"
+    },
+    {
+      "path": "logs/plotContext67-first.log",
+      "bytes": 13445,
+      "sha256": "1f8233e61310c40213f2c59320696f9c386a60fca1236cb452793be66786f55c"
+    },
+    {
+      "path": "artifacts/plotContext67.xml",
+      "bytes": 11121,
+      "sha256": "778c9f111a45a3c7606e40fc55a9d1c571c882257f74f6b33afcafe874aad3a0"
+    },
+    {
+      "path": "artifacts/plotContext67-swift-testing.xml",
+      "bytes": 866,
+      "sha256": "8239bc72439a98d423f202e0053818bb7a1381f33886b7d5de5a1da96a59f510"
+    },
+    {
+      "path": "artifacts/statistical-persistence/ReferenceResults.json",
+      "bytes": 491292,
+      "sha256": "337fe1c67cbc40dd18a882e8cf1970b96c1d6329e08927935db5729146841c63"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ReferenceResults.json",
+      "bytes": 397056,
+      "sha256": "32ca9b9c3d655aca22faa8523584498651091d108efe3d217102364d30ae7d01"
+    },
+    {
+      "path": "artifacts/format-roundtrip/ReferenceResults.json",
+      "bytes": 2426567,
+      "sha256": "0ac7db3d67246ae30fd8ff72ad8c5141d0206a2f30fe02ada48466a8472f885d"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 950896,
+      "sha256": "d882ebe61baf3f7b82ba76365b33b6e7a085dded98452a51a90f1bd2d3b0b996"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142024,
+      "sha256": "cef98994fd08a8b23954168ac6e8b093a68f89a91d7d4afa9ec6ba098a3bee63"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-PlotContext67.zip",
+    "sha256": "c0bf698b479b29cacf3f1c8585c3f3da2f272bd7fd91718a411b827ad2ef3cba",
+    "bytes": 366056
+  }
+}

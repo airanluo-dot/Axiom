@@ -22,5 +22,5 @@ cannot become a misleading missing-current-field error. Lower unsupported
 numbers have a separate message. A malformed header is distinct from an
 unknown version. All 18 original cases now pass on both real helpers under
 each of two temporary roots. The original Git blob and the bytes of every
-rejected input were checked. Historical compatibility with the first shipped
+rejected input were checked. Historical compatibility with the first recorded
 schema is the demonstrated scope. Cross-version conversion is untested.

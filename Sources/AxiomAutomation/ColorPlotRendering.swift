@@ -59,7 +59,7 @@ enum ColorPlotRendering {
         if let plan = preparation.statisticalPlan {
             let options = try StatisticalPlotOptions(configuration: statisticalConfiguration)
             let family = WorkspaceStatisticalPlotter.regionSeries(try WorkspaceStatisticalPlotter.series2D(plan: plan, options: options))
-            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules)
+            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules, preparedEngine: preparation.engine)
             diagnostics += family.diagnostics + mapping.diagnostics
             for (member, palette) in zip(family.members, mapping.members) {
                 diagnostics += member.diagnostics + palette.diagnostics
@@ -71,7 +71,7 @@ enum ColorPlotRendering {
             }
         } else if primitive {
             let result = try WorkspacePrimitivePlotter.evaluate(source: expression, document: document, dimension: 2, bounds2D: bounds, mathModules: mathModules, preparedEngine: preparation.engine)
-            let mapping = try PlotSeriesColorResolver.resolve(series: result.series, style: style, document: document, mathModules: mathModules)
+            let mapping = try PlotSeriesColorResolver.resolve(series: result.series, style: style, document: document, mathModules: mathModules, preparedEngine: preparation.engine)
             diagnostics += result.series.diagnostics + mapping.diagnostics
             for (member, palette) in zip(result.series.members, mapping.members) {
                 diagnostics += member.diagnostics + palette.diagnostics
@@ -84,7 +84,7 @@ enum ColorPlotRendering {
             }
         } else if inequality {
             let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules, preparedEngine: preparation.engine)
-            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules)
+            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules, preparedEngine: preparation.engine)
             diagnostics += family.diagnostics + mapping.diagnostics
             for (member, palette) in zip(family.members, mapping.members) {
                 diagnostics += member.diagnostics + palette.diagnostics
@@ -96,7 +96,7 @@ enum ColorPlotRendering {
             }
         } else {
             let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 256, mathModules: mathModules, preparedEngine: preparation.engine)
-            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules)
+            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules, preparedEngine: preparation.engine)
             diagnostics += family.diagnostics + mapping.diagnostics
             for (member, palette) in zip(family.members, mapping.members) {
                 diagnostics += member.diagnostics + palette.diagnostics

@@ -301,7 +301,7 @@ struct Plot2DView: View {
                         let options = try StatisticalPlotOptions(configuration: block.statisticalPlot)
                         let series = try WorkspaceStatisticalPlotter.series2D(plan: plan, options: options)
                         let regions = WorkspaceStatisticalPlotter.regionSeries(series)
-                        let presentation = try NativePlotSeriesColors.region2D(regions, style: block.style, document: document)
+                        let presentation = try NativePlotSeriesColors.region2D(regions, style: block.style, document: document, preparedEngine: prepared.engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let region = member.geometry
@@ -318,7 +318,7 @@ struct Plot2DView: View {
                         warnings = presentation.diagnostics
                     } else if isPrimitive {
                         let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 2, bounds2D: bounds, preparedEngine: prepared.engine)
-                        let presentation = try NativePrimitivePlotColors.twoDimensional(primitives.series, style: block.style, document: document)
+                        let presentation = try NativePrimitivePlotColors.twoDimensional(primitives.series, style: block.style, document: document, preparedEngine: prepared.engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let region = member.geometry
@@ -336,7 +336,7 @@ struct Plot2DView: View {
                         warnings = presentation.diagnostics
                     } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
                         let series = try WorkspacePlotter.regionSeries2D(source: block.source, document: document, bounds: bounds, preparedEngine: prepared.engine)
-                        let presentation = try NativePlotSeriesColors.region2D(series, style: block.style, document: document)
+                        let presentation = try NativePlotSeriesColors.region2D(series, style: block.style, document: document, preparedEngine: prepared.engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let region = member.geometry
@@ -352,7 +352,7 @@ struct Plot2DView: View {
                         warnings = presentation.diagnostics
                     } else {
                         let series = try WorkspacePlotter.curveSeries2D(source: block.source, document: document, bounds: bounds, preparedEngine: prepared.engine)
-                        let presentation = try NativePlotSeriesColors.curve2D(series, style: block.style, document: document)
+                        let presentation = try NativePlotSeriesColors.curve2D(series, style: block.style, document: document, preparedEngine: prepared.engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let drawing = try NativePlotColors.drawing2D(member.geometry, colors: member.colors, bounds: bounds)

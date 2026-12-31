@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## PlotContext67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `22f48ba84ba10f4dc51bd02aedd435954f4b8ae7`. The source fingerprint is
+`1b882e139ed02ad9801a7624161674c1ac5a034f327021fa1f836dc4ee4e914b`. [Results and commands](Evidence/Cloud-PlotContext67.json)
+and [raw outputs](Evidence/Cloud-PlotContext67.zip) are from Linux before the push.
+
+A real callback ran twice per statistical drawing and produced a different color than the geometry data. Four assertions failed in one method. The shared SVG path and native 2D data adapters now use the same prepared engine for sample and object colors, preserving the original component order. All 65 XCTest and five Swift Testing methods passed. Verified 17 chart interchange, 27 expression, 11 guide and 32 list checks per adapter plus the 60-case format round trip.
+
+Probe the equivalent 3D routing and both palette scopes next. Run python3 script/test_statistical_plot_persistence_reference.py on a combined Mac build. The current PR 1 run predates this change.
+
 ## DocumentHeaders67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `7b756bb29c7280e554385dcab06efaf63e38dab8`. The source fingerprint is
