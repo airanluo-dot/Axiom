@@ -307,3 +307,7 @@ documentation, not a request to fetch or upgrade a floating latest version.
 `test_native_bundle.py` now runs the existing50-case normal-tail/quantile and25-case factored-conic reference suites against the actual copied app helpers, after their version, signature, architecture and library load checks. The subprocess inherits the verifier's cleaned loader environment. Both suite results are retained even if one fails; they write dedicated relocated receipts rather than replacing the ordinary source-checkout results. This specifically exercises the new Arb and Sturm product paths after moving the application. The Python verifier is a development tool; it does not add a Python dependency to the app.
 
 The Python source compiles and repository checks pass on Linux. The relocated ARM64 application check cannot run here and remains pending the next authorized native job. The earlier Build58 relocation pass predates these added calls and is not evidence for them.
+
+## Circular functions, exact inputs and tails
+
+[Scientific functions](ScientificFunctions.md) describes the additional FLINT/Arb calls, exact argument handling, directed binary64 bounds and executable references. Run `python3 script/test_scientific_native.py` after `python3 script/test_native_math.py` against the actual shared verification library.

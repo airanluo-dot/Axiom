@@ -1,0 +1,2135 @@
+{
+  "schemaVersion": 1,
+  "reference": "mpmath 1.3.0 at 750 and 1000 digits on exact rational inputs. Binary variables use Fraction.from_float. Exact cases use Fraction, integer identities, elementary calculus, permutation/combination counts, roots checked by raising back and real-domain predicates.",
+  "cases": [
+    {
+      "id": "FN-001-ordinary",
+      "requirement": "FN-001",
+      "arguments": {
+        "expression": "sin(3/7)"
+      },
+      "expected": {
+        "realHex": "0x1.a98bab195535bp-2",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sin",
+        "input": "3/7"
+      }
+    },
+    {
+      "id": "FN-001-degrees",
+      "requirement": "FN-001",
+      "arguments": {
+        "expression": "sin(-37)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.342119455beb6p-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sin",
+        "input": "-37"
+      }
+    },
+    {
+      "id": "FN-002-ordinary",
+      "requirement": "FN-002",
+      "arguments": {
+        "expression": "cos(3/7)"
+      },
+      "expected": {
+        "realHex": "0x1.d1b1e4f85b8c5p-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cos",
+        "input": "3/7"
+      }
+    },
+    {
+      "id": "FN-002-degrees",
+      "requirement": "FN-002",
+      "arguments": {
+        "expression": "cos(-37)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.98e6c0ea27a14p-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cos",
+        "input": "-37"
+      }
+    },
+    {
+      "id": "FN-003-ordinary",
+      "requirement": "FN-003",
+      "arguments": {
+        "expression": "tan(3/7)"
+      },
+      "expected": {
+        "realHex": "0x1.d3dbc95fae593p-2",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "tan",
+        "input": "3/7"
+      }
+    },
+    {
+      "id": "FN-003-degrees",
+      "requirement": "FN-003",
+      "arguments": {
+        "expression": "tan(-37)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.81d1d621eb710p-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "tan",
+        "input": "-37"
+      }
+    },
+    {
+      "id": "FN-004-ordinary",
+      "requirement": "FN-004",
+      "arguments": {
+        "expression": "csc(3/7)"
+      },
+      "expected": {
+        "realHex": "0x1.340262174abd1p+1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "csc",
+        "input": "3/7"
+      }
+    },
+    {
+      "id": "FN-004-degrees",
+      "requirement": "FN-004",
+      "arguments": {
+        "expression": "csc(-37)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.a9613f8fd7862p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "csc",
+        "input": "-37"
+      }
+    },
+    {
+      "id": "FN-005-ordinary",
+      "requirement": "FN-005",
+      "arguments": {
+        "expression": "sec(3/7)"
+      },
+      "expected": {
+        "realHex": "0x1.197464a1b277cp+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sec",
+        "input": "3/7"
+      }
+    },
+    {
+      "id": "FN-005-degrees",
+      "requirement": "FN-005",
+      "arguments": {
+        "expression": "sec(-37)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.408bf665efb99p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sec",
+        "input": "-37"
+      }
+    },
+    {
+      "id": "FN-006-ordinary",
+      "requirement": "FN-006",
+      "arguments": {
+        "expression": "cot(3/7)"
+      },
+      "expected": {
+        "realHex": "0x1.18272ea78856cp+1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cot",
+        "input": "3/7"
+      }
+    },
+    {
+      "id": "FN-006-degrees",
+      "requirement": "FN-006",
+      "arguments": {
+        "expression": "cot(-37)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.53b9359d2f919p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cot",
+        "input": "-37"
+      }
+    },
+    {
+      "id": "FN-001-degree-boundary",
+      "requirement": "FN-001",
+      "arguments": {
+        "expression": "sin(180)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sin",
+        "input": "180"
+      }
+    },
+    {
+      "id": "FN-002-degree-boundary",
+      "requirement": "FN-002",
+      "arguments": {
+        "expression": "cos(90)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cos",
+        "input": "90"
+      }
+    },
+    {
+      "id": "FN-003-degree-boundary",
+      "requirement": "FN-003",
+      "arguments": {
+        "expression": "tan(45)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.0000000000000p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "tan",
+        "input": "45"
+      }
+    },
+    {
+      "id": "FN-004-degree-boundary",
+      "requirement": "FN-004",
+      "arguments": {
+        "expression": "csc(-90)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.0000000000000p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "csc",
+        "input": "-90"
+      }
+    },
+    {
+      "id": "FN-005-degree-boundary",
+      "requirement": "FN-005",
+      "arguments": {
+        "expression": "sec(180)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.0000000000000p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sec",
+        "input": "180"
+      }
+    },
+    {
+      "id": "FN-006-degree-boundary",
+      "requirement": "FN-006",
+      "arguments": {
+        "expression": "cot(90)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cot",
+        "input": "90"
+      }
+    },
+    {
+      "id": "FN-003-degree-pole",
+      "requirement": "FN-003",
+      "arguments": {
+        "expression": "tan(90)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "tan",
+        "input": "90"
+      }
+    },
+    {
+      "id": "FN-004-degree-pole",
+      "requirement": "FN-004",
+      "arguments": {
+        "expression": "csc(0)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      },
+      "native": {
+        "operation": "csc",
+        "input": "0"
+      }
+    },
+    {
+      "id": "FN-005-degree-pole",
+      "requirement": "FN-005",
+      "arguments": {
+        "expression": "sec(-90)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      },
+      "native": {
+        "operation": "sec",
+        "input": "-90"
+      }
+    },
+    {
+      "id": "FN-006-degree-pole",
+      "requirement": "FN-006",
+      "arguments": {
+        "expression": "cot(180)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      },
+      "native": {
+        "operation": "cot",
+        "input": "180"
+      }
+    },
+    {
+      "id": "FN-003-radian-pole",
+      "requirement": "FN-003",
+      "arguments": {
+        "expression": "tan(pi/2)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-004-radian-pole",
+      "requirement": "FN-004",
+      "arguments": {
+        "expression": "csc(pi)"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      }
+    },
+    {
+      "id": "FN-005-radian-pole",
+      "requirement": "FN-005",
+      "arguments": {
+        "expression": "sec(-pi/2)"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      }
+    },
+    {
+      "id": "FN-006-radian-pole",
+      "requirement": "FN-006",
+      "arguments": {
+        "expression": "cot(0)"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      }
+    },
+    {
+      "id": "FN-001-huge-degrees",
+      "requirement": "FN-001",
+      "arguments": {
+        "expression": "sin(-360*10^400-30)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.0000000000000p-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sin",
+        "input": "-3600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030"
+      }
+    },
+    {
+      "id": "FN-002-huge-radians",
+      "requirement": "FN-002",
+      "arguments": {
+        "expression": "cos(10^40)"
+      },
+      "expected": {
+        "realHex": "-0x1.a4cfee7ab7f71p-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cos",
+        "input": "10000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-003-distant-pole",
+      "requirement": "FN-003",
+      "arguments": {
+        "expression": "tan(123456*180+90)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "tan",
+        "input": "22222170"
+      }
+    },
+    {
+      "id": "FN-003-degree-near-pole",
+      "requirement": "FN-003",
+      "arguments": {
+        "expression": "tan(90+1e-30)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.699652ff465b9p+105",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "tan",
+        "input": "90000000000000000000000000000001/1000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-003-rational-near-pole",
+      "requirement": "FN-003",
+      "arguments": {
+        "expression": "tan(1.5707963267948966192313216916398)"
+      },
+      "expected": {
+        "realHex": "-0x1.03eeb550c8569p+104",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "tan",
+        "input": "7853981633974483096156608458199/5000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-004-tiny",
+      "requirement": "FN-004",
+      "arguments": {
+        "expression": "csc(1e-40)"
+      },
+      "expected": {
+        "realHex": "0x1.d6329f1c35ca5p+132",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "csc",
+        "input": "1/10000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-005-degree-near-pole",
+      "requirement": "FN-005",
+      "arguments": {
+        "expression": "sec(90+1e-24)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.7b26d372ed521p+85",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sec",
+        "input": "90000000000000000000000001/1000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-006-tiny",
+      "requirement": "FN-006",
+      "arguments": {
+        "expression": "cot(-1e-40)"
+      },
+      "expected": {
+        "realHex": "-0x1.d6329f1c35ca5p+132",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cot",
+        "input": "-1/10000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-004-binary-tiny",
+      "requirement": "FN-004",
+      "arguments": {
+        "expression": "csc(x)",
+        "variables": {
+          "x": 1e-40
+        }
+      },
+      "expected": {
+        "realHex": "0x1.d6329f1c35ca5p+132",
+        "maxULPs": 2
+      }
+    },
+    {
+      "id": "FN-005-binary-near-pole",
+      "requirement": "FN-005",
+      "arguments": {
+        "expression": "sec(x)",
+        "variables": {
+          "x": 1.5707963267948968
+        }
+      },
+      "expected": {
+        "realHex": "-0x1.617a15494767ap+52",
+        "maxULPs": 3
+      }
+    },
+    {
+      "id": "FN-006-binary-degrees",
+      "requirement": "FN-006",
+      "arguments": {
+        "expression": "cot(x)",
+        "variables": {
+          "x": 90.0
+        },
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x0.0p+0",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-002-binary-near-pole-degrees",
+      "requirement": "FN-002",
+      "arguments": {
+        "expression": "cos(x)",
+        "variables": {
+          "x": 90.00000000000001
+        },
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.1df46a2529d39p-52",
+        "maxULPs": 2
+      }
+    },
+    {
+      "id": "FN-007-radians",
+      "requirement": "FN-007",
+      "arguments": {
+        "expression": "asin(1/3)"
+      },
+      "expected": {
+        "realHex": "0x1.5bfe34f051112p-2",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "asin",
+        "input": "1/3"
+      }
+    },
+    {
+      "id": "FN-007-degrees-alias",
+      "requirement": "FN-007",
+      "arguments": {
+        "expression": "arcsin(1/3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.378a1ea5e5680p+4",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "asin",
+        "input": "1/3"
+      }
+    },
+    {
+      "id": "FN-008-radians",
+      "requirement": "FN-008",
+      "arguments": {
+        "expression": "acos(-1/3)"
+      },
+      "expected": {
+        "realHex": "0x1.e91f42805715dp+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "acos",
+        "input": "-1/3"
+      }
+    },
+    {
+      "id": "FN-008-degrees-alias",
+      "requirement": "FN-008",
+      "arguments": {
+        "expression": "arccos(-1/3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.b5e287a9795a0p+6",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "acos",
+        "input": "-1/3"
+      }
+    },
+    {
+      "id": "FN-009-radians",
+      "requirement": "FN-009",
+      "arguments": {
+        "expression": "atan(-2/7)"
+      },
+      "expected": {
+        "realHex": "-0x1.1cfa95f7a8dcep-2",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "atan",
+        "input": "-2/7"
+      }
+    },
+    {
+      "id": "FN-009-degrees-alias",
+      "requirement": "FN-009",
+      "arguments": {
+        "expression": "arctan(-2/7)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.fe40aee7878e4p+3",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "atan",
+        "input": "-2/7"
+      }
+    },
+    {
+      "id": "FN-010-radians",
+      "requirement": "FN-010",
+      "arguments": {
+        "expression": "acsc(-3)"
+      },
+      "expected": {
+        "realHex": "-0x1.5bfe34f051112p-2",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "acsc",
+        "input": "-3"
+      }
+    },
+    {
+      "id": "FN-010-degrees-alias",
+      "requirement": "FN-010",
+      "arguments": {
+        "expression": "arccsc(-3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.378a1ea5e5680p+4",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "acsc",
+        "input": "-3"
+      }
+    },
+    {
+      "id": "FN-011-radians",
+      "requirement": "FN-011",
+      "arguments": {
+        "expression": "asec(3)"
+      },
+      "expected": {
+        "realHex": "0x1.3b2028082e8d4p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "asec",
+        "input": "3"
+      }
+    },
+    {
+      "id": "FN-011-degrees-alias",
+      "requirement": "FN-011",
+      "arguments": {
+        "expression": "arcsec(3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.1a1d785686a60p+6",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "asec",
+        "input": "3"
+      }
+    },
+    {
+      "id": "FN-012-radians",
+      "requirement": "FN-012",
+      "arguments": {
+        "expression": "acot(-3)"
+      },
+      "expected": {
+        "realHex": "0x1.68f095fdf593cp+1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "acot",
+        "input": "-3"
+      }
+    },
+    {
+      "id": "FN-012-degrees-alias",
+      "requirement": "FN-012",
+      "arguments": {
+        "expression": "arccot(-3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.43214e634c3b8p+7",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "acot",
+        "input": "-3"
+      }
+    },
+    {
+      "id": "FN-007-outside",
+      "requirement": "FN-007",
+      "arguments": {
+        "expression": "asin(1+1e-50)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "asin",
+        "input": "100000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-008-outside",
+      "requirement": "FN-008",
+      "arguments": {
+        "expression": "acos(1+1e-50)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "acos",
+        "input": "100000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-010-outside",
+      "requirement": "FN-010",
+      "arguments": {
+        "expression": "acsc(1-1e-50)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "acsc",
+        "input": "99999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-011-outside",
+      "requirement": "FN-011",
+      "arguments": {
+        "expression": "asec(1-1e-50)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "asec",
+        "input": "99999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-008-inside",
+      "requirement": "FN-008",
+      "arguments": {
+        "expression": "acos(1-1e-40)"
+      },
+      "expected": {
+        "realHex": "0x1.0b232bedfb9ecp-66",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "acos",
+        "input": "9999999999999999999999999999999999999999/10000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-009-huge",
+      "requirement": "FN-009",
+      "arguments": {
+        "expression": "atan(1e400)"
+      },
+      "expected": {
+        "realHex": "0x1.921fb54442d18p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "atan",
+        "input": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-011-inside",
+      "requirement": "FN-011",
+      "arguments": {
+        "expression": "asec(1+1e-40)"
+      },
+      "expected": {
+        "realHex": "0x1.0b232bedfb9ecp-66",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "asec",
+        "input": "10000000000000000000000000000000000000001/10000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-012-zero",
+      "requirement": "FN-012",
+      "arguments": {
+        "expression": "acot(0)"
+      },
+      "expected": {
+        "realHex": "0x1.921fb54442d18p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "acot",
+        "input": "0"
+      }
+    },
+    {
+      "id": "FN-013-angle-independent",
+      "requirement": "FN-013",
+      "arguments": {
+        "expression": "sinh(-2/3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.6f2f64d02f29ep-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sinh",
+        "input": "-2/3"
+      }
+    },
+    {
+      "id": "FN-014-angle-independent",
+      "requirement": "FN-014",
+      "arguments": {
+        "expression": "cosh(-2/3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.3b07004f8b2bep+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "cosh",
+        "input": "-2/3"
+      }
+    },
+    {
+      "id": "FN-015-angle-independent",
+      "requirement": "FN-015",
+      "arguments": {
+        "expression": "tanh(-2/3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.2a6286b5df250p-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "tanh",
+        "input": "-2/3"
+      }
+    },
+    {
+      "id": "FN-016-angle-independent",
+      "requirement": "FN-016",
+      "arguments": {
+        "expression": "csch(-2/3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.64f6df497044dp+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "csch",
+        "input": "-2/3"
+      }
+    },
+    {
+      "id": "FN-017-angle-independent",
+      "requirement": "FN-017",
+      "arguments": {
+        "expression": "sech(-2/3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "0x1.a010c243c9600p-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sech",
+        "input": "-2/3"
+      }
+    },
+    {
+      "id": "FN-018-angle-independent",
+      "requirement": "FN-018",
+      "arguments": {
+        "expression": "coth(-2/3)",
+        "angleMode": "degrees"
+      },
+      "expected": {
+        "realHex": "-0x1.b74587ee6264dp+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "coth",
+        "input": "-2/3"
+      }
+    },
+    {
+      "id": "FN-016-tail-720",
+      "requirement": "FN-016",
+      "arguments": {
+        "expression": "csch(-720)"
+      },
+      "expected": {
+        "realHex": "-0x0.000132769b92ap-1022",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "csch",
+        "input": "-720"
+      }
+    },
+    {
+      "id": "FN-016-binary-tail-720",
+      "requirement": "FN-016",
+      "arguments": {
+        "expression": "csch(x)",
+        "variables": {
+          "x": -720
+        }
+      },
+      "expected": {
+        "realHex": "-0x0.000132769b92ap-1022",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-017-tail-711",
+      "requirement": "FN-017",
+      "arguments": {
+        "expression": "sech(711)"
+      },
+      "expected": {
+        "realHex": "0x0.25e461eebfc7ep-1022",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sech",
+        "input": "711"
+      }
+    },
+    {
+      "id": "FN-017-binary-tail-711",
+      "requirement": "FN-017",
+      "arguments": {
+        "expression": "sech(x)",
+        "variables": {
+          "x": 711
+        }
+      },
+      "expected": {
+        "realHex": "0x0.25e461eebfc7ep-1022",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-017-tail-745",
+      "requirement": "FN-017",
+      "arguments": {
+        "expression": "sech(745)"
+      },
+      "expected": {
+        "realHex": "0x0.0000000000001p-1022",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "sech",
+        "input": "745"
+      }
+    },
+    {
+      "id": "FN-017-binary-tail-745",
+      "requirement": "FN-017",
+      "arguments": {
+        "expression": "sech(x)",
+        "variables": {
+          "x": 745
+        }
+      },
+      "expected": {
+        "realHex": "0x0.0000000000001p-1022",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-016-pole",
+      "requirement": "FN-016",
+      "arguments": {
+        "expression": "csch(0)"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      },
+      "native": {
+        "operation": "csch",
+        "input": "0"
+      }
+    },
+    {
+      "id": "FN-018-pole",
+      "requirement": "FN-018",
+      "arguments": {
+        "expression": "coth(0)"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      },
+      "native": {
+        "operation": "coth",
+        "input": "0"
+      }
+    },
+    {
+      "id": "FN-019-rational",
+      "requirement": "FN-019",
+      "arguments": {
+        "expression": "exp(3/7)"
+      },
+      "expected": {
+        "realHex": "0x1.88f9e3ae0cebcp+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "exp",
+        "input": "3/7"
+      }
+    },
+    {
+      "id": "FN-019-large",
+      "requirement": "FN-019",
+      "arguments": {
+        "expression": "exp(700.1)"
+      },
+      "expected": {
+        "realHex": "0x1.058614179b23cp+1010",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "exp",
+        "input": "7001/10"
+      }
+    },
+    {
+      "id": "FN-019-subnormal",
+      "requirement": "FN-019",
+      "arguments": {
+        "expression": "exp(-745.11)"
+      },
+      "expected": {
+        "realHex": "0x0.0000000000001p-1022",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "exp",
+        "input": "-74511/100"
+      }
+    },
+    {
+      "id": "FN-020-ln-above-one",
+      "requirement": "FN-020",
+      "arguments": {
+        "expression": "ln(1+1e-50)"
+      },
+      "expected": {
+        "realHex": "0x1.dee7a4ad4b81fp-167",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "ln",
+        "input": "100000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-020-ln-below-one",
+      "requirement": "FN-020",
+      "arguments": {
+        "expression": "ln(1-1e-50)"
+      },
+      "expected": {
+        "realHex": "-0x1.dee7a4ad4b81fp-167",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "ln",
+        "input": "99999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-021-log-above-one",
+      "requirement": "FN-021",
+      "arguments": {
+        "expression": "log(1+1e-50)"
+      },
+      "expected": {
+        "realHex": "0x1.9ff8b275d221ep-168",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "100000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000",
+        "parameter": "10"
+      }
+    },
+    {
+      "id": "FN-021-log-below-one",
+      "requirement": "FN-021",
+      "arguments": {
+        "expression": "log(1-1e-50)"
+      },
+      "expected": {
+        "realHex": "-0x1.9ff8b275d221ep-168",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "99999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000",
+        "parameter": "10"
+      }
+    },
+    {
+      "id": "FN-021-log10-above-one",
+      "requirement": "FN-021",
+      "arguments": {
+        "expression": "log10(1+1e-50)"
+      },
+      "expected": {
+        "realHex": "0x1.9ff8b275d221ep-168",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "100000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000",
+        "parameter": "10"
+      }
+    },
+    {
+      "id": "FN-021-log10-below-one",
+      "requirement": "FN-021",
+      "arguments": {
+        "expression": "log10(1-1e-50)"
+      },
+      "expected": {
+        "realHex": "-0x1.9ff8b275d221ep-168",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "99999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000",
+        "parameter": "10"
+      }
+    },
+    {
+      "id": "FN-022-log2-above-one",
+      "requirement": "FN-022",
+      "arguments": {
+        "expression": "log2(1+1e-50)"
+      },
+      "expected": {
+        "realHex": "0x1.5974f2dcabaeep-166",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "100000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000",
+        "parameter": "2"
+      }
+    },
+    {
+      "id": "FN-022-log2-below-one",
+      "requirement": "FN-022",
+      "arguments": {
+        "expression": "log2(1-1e-50)"
+      },
+      "expected": {
+        "realHex": "-0x1.5974f2dcabaeep-166",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "99999999999999999999999999999999999999999999999999/100000000000000000000000000000000000000000000000000",
+        "parameter": "2"
+      }
+    },
+    {
+      "id": "FN-020-tiny",
+      "requirement": "FN-020",
+      "arguments": {
+        "expression": "ln(1e-400)"
+      },
+      "expected": {
+        "realHex": "-0x1.cc845b54b54f2p+9",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "ln",
+        "input": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-020-zero",
+      "requirement": "FN-020",
+      "arguments": {
+        "expression": "ln(0)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "ln",
+        "input": "0"
+      }
+    },
+    {
+      "id": "FN-021-common",
+      "requirement": "FN-021",
+      "arguments": {
+        "expression": "log(1000)"
+      },
+      "expected": {
+        "realHex": "0x1.8000000000000p+1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "1000",
+        "parameter": "10"
+      }
+    },
+    {
+      "id": "FN-022-tex-base",
+      "requirement": "FN-022",
+      "arguments": {
+        "expression": "\\log_{2}(8)"
+      },
+      "expected": {
+        "realHex": "0x1.8000000000000p+1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "8",
+        "parameter": "2"
+      }
+    },
+    {
+      "id": "FN-022-tiny-base",
+      "requirement": "FN-022",
+      "arguments": {
+        "expression": "log(1e400,1e-400)"
+      },
+      "expected": {
+        "realHex": "-0x1.0000000000000p+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "parameter": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-022-unit-base",
+      "requirement": "FN-022",
+      "arguments": {
+        "expression": "log(4,1)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "log",
+        "input": "4",
+        "parameter": "1"
+      }
+    },
+    {
+      "id": "FN-022-negative-base",
+      "requirement": "FN-022",
+      "arguments": {
+        "expression": "log(4,-2)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "log",
+        "input": "4",
+        "parameter": "-2"
+      }
+    },
+    {
+      "id": "FN-022-near-one-base",
+      "requirement": "FN-022",
+      "arguments": {
+        "expression": "log(4,1+1e-50)"
+      },
+      "expected": {
+        "realHex": "0x1.7b6a9ba3b9394p+166",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "4",
+        "parameter": "100000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-022-joint-underflow",
+      "requirement": "FN-022",
+      "arguments": {
+        "expression": "log(1+2e-500,1+1e-500)"
+      },
+      "expected": {
+        "realHex": "0x1.0000000000000p+1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "log",
+        "input": "50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "parameter": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-023-power",
+      "requirement": "FN-023",
+      "arguments": {
+        "expression": "derivative(x^3,x,2)"
+      },
+      "expected": {
+        "exact": "12"
+      }
+    },
+    {
+      "id": "FN-023-trig",
+      "requirement": "FN-023",
+      "arguments": {
+        "expression": "derivative(sin(x),x,0)"
+      },
+      "expected": {
+        "realHex": "0x1.0000000000000p+0",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-024-user-prime",
+      "requirement": "FN-024",
+      "arguments": {
+        "expression": "f'(3)",
+        "functions": [
+          {
+            "name": "f",
+            "parameters": [
+              "x"
+            ],
+            "expression": "x^3-2*x+1"
+          }
+        ]
+      },
+      "expected": {
+        "exact": "25"
+      }
+    },
+    {
+      "id": "FN-025-quadratic",
+      "requirement": "FN-025",
+      "arguments": {
+        "expression": "integral(x^2,x,0,1)"
+      },
+      "expected": {
+        "realHex": "0x1.5555555555555p-2",
+        "maxULPs": 3
+      }
+    },
+    {
+      "id": "FN-025-reversed",
+      "requirement": "FN-025",
+      "arguments": {
+        "expression": "integral(2*x,x,3,0)"
+      },
+      "expected": {
+        "realHex": "-0x1.2000000000000p+3",
+        "maxULPs": 3
+      }
+    },
+    {
+      "id": "FN-026-squares",
+      "requirement": "FN-026",
+      "arguments": {
+        "expression": "sum(k^2,k,1,100)"
+      },
+      "expected": {
+        "exact": "338350"
+      }
+    },
+    {
+      "id": "FN-026-reversed-step",
+      "requirement": "FN-026",
+      "arguments": {
+        "expression": "sum(k,k,5,-3,-2)"
+      },
+      "expected": {
+        "exact": "5"
+      }
+    },
+    {
+      "id": "FN-027-factorial",
+      "requirement": "FN-027",
+      "arguments": {
+        "expression": "product(k,k,1,30)"
+      },
+      "expected": {
+        "exact": "265252859812191058636308480000000"
+      }
+    },
+    {
+      "id": "FN-027-empty",
+      "requirement": "FN-027",
+      "arguments": {
+        "expression": "product(k,k,3,2)"
+      },
+      "expected": {
+        "exact": "1"
+      }
+    },
+    {
+      "id": "FN-028-large",
+      "requirement": "FN-028",
+      "arguments": {
+        "expression": "lcm(12*10^100,-18*10^100)"
+      },
+      "expected": {
+        "exact": "360000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-028-zero",
+      "requirement": "FN-028",
+      "arguments": {
+        "expression": "lcm(9,0,4)"
+      },
+      "expected": {
+        "exact": "0"
+      }
+    },
+    {
+      "id": "FN-029-large",
+      "requirement": "FN-029",
+      "arguments": {
+        "expression": "gcd(12*10^100,-18*10^100)"
+      },
+      "expected": {
+        "exact": "60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-029-all-zero",
+      "requirement": "FN-029",
+      "arguments": {
+        "expression": "gcd(0,0)"
+      },
+      "expected": {
+        "exact": "0"
+      }
+    },
+    {
+      "id": "FN-030-negative",
+      "requirement": "FN-030",
+      "arguments": {
+        "expression": "mod(-7/3,2/3)"
+      },
+      "expected": {
+        "exact": "1/3"
+      }
+    },
+    {
+      "id": "FN-030-negative-divisor",
+      "requirement": "FN-030",
+      "arguments": {
+        "expression": "mod(10^400,-3)"
+      },
+      "expected": {
+        "exact": "-2"
+      }
+    },
+    {
+      "id": "FN-030-zero-divisor",
+      "requirement": "FN-030",
+      "arguments": {
+        "expression": "mod(1,0)"
+      },
+      "expected": {
+        "error": "division_by_zero"
+      }
+    },
+    {
+      "id": "FN-031-near-integer",
+      "requirement": "FN-031",
+      "arguments": {
+        "expression": "ceil(1+1e-100)"
+      },
+      "expected": {
+        "exact": "2"
+      }
+    },
+    {
+      "id": "FN-031-negative",
+      "requirement": "FN-031",
+      "arguments": {
+        "expression": "ceil(-7/3)"
+      },
+      "expected": {
+        "exact": "-2"
+      }
+    },
+    {
+      "id": "FN-032-near-integer",
+      "requirement": "FN-032",
+      "arguments": {
+        "expression": "floor(-1-1e-100)"
+      },
+      "expected": {
+        "exact": "-2"
+      }
+    },
+    {
+      "id": "FN-032-negative",
+      "requirement": "FN-032",
+      "arguments": {
+        "expression": "floor(-7/3)"
+      },
+      "expected": {
+        "exact": "-3"
+      }
+    },
+    {
+      "id": "FN-033-exact-tie",
+      "requirement": "FN-033",
+      "arguments": {
+        "expression": "round(2.675,2)"
+      },
+      "expected": {
+        "exact": "67/25"
+      }
+    },
+    {
+      "id": "FN-033-negative-places",
+      "requirement": "FN-033",
+      "arguments": {
+        "expression": "round(-1250,-2)"
+      },
+      "expected": {
+        "exact": "-1300"
+      }
+    },
+    {
+      "id": "FN-033-binary-0",
+      "requirement": "FN-033",
+      "arguments": {
+        "expression": "round(x,2)",
+        "variables": {
+          "x": 2.675
+        }
+      },
+      "expected": {
+        "realHex": "0x1.55c28f5c28f5cp+1",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-033-binary-1",
+      "requirement": "FN-033",
+      "arguments": {
+        "expression": "round(x,2)",
+        "variables": {
+          "x": -2.675
+        }
+      },
+      "expected": {
+        "realHex": "-0x1.55c28f5c28f5cp+1",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-033-binary-2",
+      "requirement": "FN-033",
+      "arguments": {
+        "expression": "round(x,2)",
+        "variables": {
+          "x": 2.685
+        }
+      },
+      "expected": {
+        "realHex": "0x1.5851eb851eb85p+1",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-033-binary-3",
+      "requirement": "FN-033",
+      "arguments": {
+        "expression": "round(x,2)",
+        "variables": {
+          "x": 1.225
+        }
+      },
+      "expected": {
+        "realHex": "0x1.3ae147ae147aep+0",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-034-negative-underflow",
+      "requirement": "FN-034",
+      "arguments": {
+        "expression": "sign(-1e-400)"
+      },
+      "expected": {
+        "exact": "-1"
+      }
+    },
+    {
+      "id": "FN-034-zero",
+      "requirement": "FN-034",
+      "arguments": {
+        "expression": "sign(0)"
+      },
+      "expected": {
+        "exact": "0"
+      }
+    },
+    {
+      "id": "FN-035-small",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "nthroot(1e-600,3)"
+      },
+      "expected": {
+        "exact": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-035-large",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "nthroot(1e600,3)"
+      },
+      "expected": {
+        "exact": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-035-negative",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "nthroot(-8,3)"
+      },
+      "expected": {
+        "realHex": "-0x1.0000000000000p+1",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-035-inverse",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "nthroot(-1/8,-3)"
+      },
+      "expected": {
+        "realHex": "-0x1.0000000000000p+1",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-035-fraction",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "nthroot(81/625,4)"
+      },
+      "expected": {
+        "exact": "3/5"
+      }
+    },
+    {
+      "id": "FN-035-unit",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "nthroot(1/3,1)"
+      },
+      "expected": {
+        "exact": "1/3"
+      }
+    },
+    {
+      "id": "FN-035-irrational-2e-600-deg3",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "root(2e-600,3)"
+      },
+      "expected": {
+        "realHex": "0x1.edc6c87695eefp-665",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "root",
+        "input": "1/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "parameter": "3"
+      }
+    },
+    {
+      "id": "FN-035-irrational-2e600-deg3",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "root(2e600,3)"
+      },
+      "expected": {
+        "realHex": "0x1.a55f5b5c99b99p+664",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "root",
+        "input": "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "parameter": "3"
+      }
+    },
+    {
+      "id": "FN-035-irrational--2-deg3",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "root(-2,3)"
+      },
+      "expected": {
+        "realHex": "-0x1.428a2f98d728bp+0",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "root",
+        "input": "-2",
+        "parameter": "3"
+      }
+    },
+    {
+      "id": "FN-035-irrational-2-deg-3",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "root(2,-3)"
+      },
+      "expected": {
+        "realHex": "0x1.965fea53d6e3dp-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "root",
+        "input": "2",
+        "parameter": "-3"
+      }
+    },
+    {
+      "id": "FN-035-irrational-2e600-deg-3",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "root(2e600,-3)"
+      },
+      "expected": {
+        "realHex": "0x1.370f488dc22c5p-665",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "root",
+        "input": "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "parameter": "-3"
+      }
+    },
+    {
+      "id": "FN-035-zero-degree",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "nthroot(8,0)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "root",
+        "input": "8",
+        "parameter": "0"
+      }
+    },
+    {
+      "id": "FN-035-zero-inverse",
+      "requirement": "FN-035",
+      "arguments": {
+        "expression": "root(0,-3)"
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "native": {
+        "operation": "root",
+        "input": "0",
+        "parameter": "-3"
+      }
+    },
+    {
+      "id": "FN-036-permutation",
+      "requirement": "FN-036",
+      "arguments": {
+        "expression": "nPr(50,7)"
+      },
+      "expected": {
+        "exact": "503417376000"
+      }
+    },
+    {
+      "id": "FN-036-empty",
+      "requirement": "FN-036",
+      "arguments": {
+        "expression": "nPr(1,2)"
+      },
+      "expected": {
+        "exact": "0"
+      }
+    },
+    {
+      "id": "FN-037-combination",
+      "requirement": "FN-037",
+      "arguments": {
+        "expression": "nCr(100,50)"
+      },
+      "expected": {
+        "exact": "100891344545564193334812497256"
+      }
+    },
+    {
+      "id": "FN-037-zero-choice",
+      "requirement": "FN-037",
+      "arguments": {
+        "expression": "nCr(20,0)"
+      },
+      "expected": {
+        "exact": "1"
+      }
+    },
+    {
+      "id": "FN-026-noninteger",
+      "requirement": "FN-026",
+      "arguments": {
+        "expression": "sum(k,k,1-1e-100,2)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-027-noninteger",
+      "requirement": "FN-027",
+      "arguments": {
+        "expression": "product(k,k,-1+1e-80,2)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-028-noninteger",
+      "requirement": "FN-028",
+      "arguments": {
+        "expression": "lcm(3-1e-80,6)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-029-noninteger",
+      "requirement": "FN-029",
+      "arguments": {
+        "expression": "gcd(5+1e-80,15)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-033-noninteger",
+      "requirement": "FN-033",
+      "arguments": {
+        "expression": "round(1.234,2-1e-40)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-036-noninteger",
+      "requirement": "FN-036",
+      "arguments": {
+        "expression": "nPr(8,2+1e-70)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-037-noninteger",
+      "requirement": "FN-037",
+      "arguments": {
+        "expression": "nCr(8+1e-70,2)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-038-large",
+      "requirement": "FN-038",
+      "arguments": {
+        "expression": "100!"
+      },
+      "expected": {
+        "exact": "93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-038-zero",
+      "requirement": "FN-038",
+      "arguments": {
+        "expression": "factorial(0)"
+      },
+      "expected": {
+        "exact": "1"
+      }
+    },
+    {
+      "id": "FN-038-pole",
+      "requirement": "FN-038",
+      "arguments": {
+        "expression": "factorial(-2)"
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "FN-038-half",
+      "requirement": "FN-038",
+      "arguments": {
+        "expression": "factorial(1/2)"
+      },
+      "expected": {
+        "realHex": "0x1.c5bf891b4ef6bp-1",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "gamma",
+        "input": "3/2"
+      }
+    },
+    {
+      "id": "FN-038-near-positive",
+      "requirement": "FN-038",
+      "arguments": {
+        "expression": "factorial(8+1e-40)"
+      },
+      "expected": {
+        "realHex": "0x1.3b00000000000p+15",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "gamma",
+        "input": "90000000000000000000000000000000000000001/10000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-038-near-pole",
+      "requirement": "FN-038",
+      "arguments": {
+        "expression": "factorial(-1+1e-30)"
+      },
+      "expected": {
+        "realHex": "0x1.93e5939a08ceap+99",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "gamma",
+        "input": "1/1000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-038-near-negative",
+      "requirement": "FN-038",
+      "arguments": {
+        "expression": "factorial(-2-1e-40)"
+      },
+      "expected": {
+        "realHex": "0x1.d6329f1c35ca5p+132",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "gamma",
+        "input": "-10000000000000000000000000000000000000001/10000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-039-exact",
+      "requirement": "FN-039",
+      "arguments": {
+        "expression": "abs(-1e-400)"
+      },
+      "expected": {
+        "exact": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "FN-039-complex",
+      "requirement": "FN-039",
+      "arguments": {
+        "expression": "abs(complex(3,4))"
+      },
+      "expected": {
+        "realHex": "0x1.4000000000000p+2",
+        "maxULPs": 0
+      }
+    },
+    {
+      "id": "FN-040-perfect",
+      "requirement": "FN-040",
+      "arguments": {
+        "expression": "sqrt(81/100)"
+      },
+      "expected": {
+        "exact": "9/10"
+      }
+    },
+    {
+      "id": "FN-040-tiny",
+      "requirement": "FN-040",
+      "arguments": {
+        "expression": "sqrt(2e-600)"
+      },
+      "expected": {
+        "realHex": "0x1.e4e8d12762225p-997",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "root",
+        "input": "1/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "parameter": "2"
+      }
+    },
+    {
+      "id": "FN-040-large",
+      "requirement": "FN-040",
+      "arguments": {
+        "expression": "sqrt(2e600)"
+      },
+      "expected": {
+        "realHex": "0x1.0e4d50f99b211p+997",
+        "maxULPs": 0
+      },
+      "native": {
+        "operation": "root",
+        "input": "2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "parameter": "2"
+      }
+    }
+  ]
+}

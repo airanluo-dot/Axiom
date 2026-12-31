@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## ScientificFunctions on `codex/cloud-computation-20261231`, build 62
+
+Parent `7e947ee76a4c3438fe83a342f73c906e24399b3c`. The source fingerprint is
+`ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661`. [Results and commands](Evidence/Cloud-ScientificFunctions.json)
+and [raw outputs](Evidence/Cloud-ScientificFunctions.zip) are from Linux before the push.
+
+Both real interfaces passed 156/156 fixed scientific cases across FN-001 through FN-040, up from 113/156 on the immediately preceding helper bytes. Direct C checks passed 94 references, 14 boundaries and 94 concurrent calls. A full Linux run passed 1017 XCTest, 69 Swift Testing cases and 29 executable suites.
+
+[Scientific functions](ScientificFunctions.md) describes the additional
+GMP, MPFR and FLINT/Arb calls. Existing exact-source and complex tests remain.
+These are targeted reference results, with no final acceptance granted.
+The earlier PR 1 Mac job reached application packaging but its FLINT,
+native tests and isolated drawing steps failed. Read the final raw artifacts
+before diagnosing. Next integrate matrix and list operation fixes and rerun
+the complete native workflow on the combined tree.
+
 ## StudentUIIntegration on `codex/cloud-computation-20261231`, build 62
 
 Parent `8e197686feac64e9fc3d74523163e97cfe5902cf`. The source fingerprint is

@@ -36,6 +36,9 @@ jobs:
       - name: Verify native arithmetic ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_math.py
+      - name: Verify scalar functions with the same native ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_scientific_native.py
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
@@ -80,6 +83,7 @@ jobs:
             artifacts/normal-tail-native/
             artifacts/rational-projection-native/
             artifacts/rational-projection/ReferenceResults.json
+            artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
             artifacts/factored-conic-intersections/ReferenceResults.json
@@ -142,6 +146,9 @@ jobs:
       - name: Verify native arithmetic ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_math.py
+      - name: Verify scalar functions with the same native ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_scientific_native.py
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
@@ -298,6 +305,7 @@ jobs:
             artifacts/normal-tail-native/
             artifacts/rational-projection-native/
             artifacts/rational-projection/ReferenceResults.json
+            artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
             artifacts/factored-conic-intersections/ReferenceResults.json

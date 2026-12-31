@@ -2,6 +2,8 @@
 
 ## 0.1.0 Beta 1 development — cloud integration (unreleased)
 
+- Preserve the domain of exact inputs near trigonometric poles, integer arguments
+  and logarithm bases. Evaluate roots and small hyperbolic tails with native libraries.
 - Plot typed or corrected equations together. Inspect their intersections using
   the selected block in the native inspector, App Intent, CLI or MCP.
 - Use MPFR enclosures to subtract normal probabilities before rounding. Preserve

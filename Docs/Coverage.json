@@ -89,9 +89,16 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Selected scalar exponential range, underflow and exact-input controls passed via CLI/MCP. See FN-019."
+        }
+      ]
     },
     {
       "id": "SCI-005",
@@ -461,9 +468,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 4 fixed FN-001 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-002",
@@ -471,9 +485,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 5 fixed FN-002 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-003",
@@ -481,9 +502,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 8 fixed FN-003 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-004",
@@ -491,9 +519,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 7 fixed FN-004 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-005",
@@ -501,9 +536,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 7 fixed FN-005 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-006",
@@ -511,9 +553,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 7 fixed FN-006 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-007",
@@ -521,9 +570,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-007 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-008",
@@ -531,9 +587,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 4 fixed FN-008 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-009",
@@ -541,9 +604,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-009 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-010",
@@ -551,9 +621,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-010 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-011",
@@ -561,9 +638,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 4 fixed FN-011 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-012",
@@ -571,9 +655,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-012 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-013",
@@ -591,6 +682,12 @@
           "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
           "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 1 fixed FN-013 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
         }
       ]
     },
@@ -616,6 +713,12 @@
           "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
           "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 1 fixed FN-014 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
         }
       ]
     },
@@ -635,6 +738,12 @@
           "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
           "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 1 fixed FN-015 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
         }
       ]
     },
@@ -654,6 +763,12 @@
           "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
           "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 4 fixed FN-016 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
         }
       ]
     },
@@ -673,6 +788,12 @@
           "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
           "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 5 fixed FN-017 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
         }
       ]
     },
@@ -692,6 +813,12 @@
           "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
           "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 2 fixed FN-018 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
         }
       ]
     },
@@ -701,9 +828,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-019 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-020",
@@ -711,9 +845,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 4 fixed FN-020 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-021",
@@ -721,9 +862,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 5 fixed FN-021 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-022",
@@ -731,9 +879,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 8 fixed FN-022 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-023",
@@ -741,9 +896,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 2 fixed FN-023 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-024",
@@ -756,7 +918,13 @@
       "evidence": [
         "Sources/AxiomMath/FunctionDerivatives.swift",
         "Tests/AxiomMathTests/PrimeDerivativeTests.swift",
-        "https://github.com/airanluo-dot/Axiom/actions/runs/52784536852"
+        "https://github.com/airanluo-dot/Axiom/actions/runs/52784536852",
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 1 fixed FN-024 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
       ],
       "verificationScope": "Portable prime derivative domain, override and higher-order regression cases passed in build 21; native editing and full acceptance remain pending."
     },
@@ -766,9 +934,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 2 fixed FN-025 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-026",
@@ -776,9 +951,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-026 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-027",
@@ -786,9 +968,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-027 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-028",
@@ -796,9 +985,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-028 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-029",
@@ -806,9 +1002,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-029 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-030",
@@ -816,9 +1019,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-030 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-031",
@@ -826,9 +1036,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 2 fixed FN-031 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-032",
@@ -836,9 +1053,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 2 fixed FN-032 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-033",
@@ -846,9 +1070,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 7 fixed FN-033 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-034",
@@ -856,9 +1087,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 2 fixed FN-034 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-035",
@@ -866,9 +1104,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 13 fixed FN-035 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-036",
@@ -876,9 +1121,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-036 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-037",
@@ -886,9 +1138,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-037 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-038",
@@ -896,9 +1155,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 7 fixed FN-038 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-039",
@@ -906,9 +1172,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 2 fixed FN-039 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "FN-040",
@@ -916,9 +1189,16 @@
       "module": "AxiomMath",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+          "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
+          "scope": "Each real CLI and MCP passed all 3 fixed FN-040 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        }
+      ]
     },
     {
       "id": "LIST-001",
@@ -6169,19 +6449,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases.",
+    "validation": "Both real interfaces passed 156/156 fixed scientific cases across FN-001 through FN-040, up from 113/156 on the immediately preceding helper bytes. Direct C checks passed 94 references, 14 boundaries and 94 concurrent calls. A full Linux run passed 1017 XCTest, 69 Swift Testing cases and 29 executable suites.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "8e197686feac64e9fc3d74523163e97cfe5902cf",
+    "implementationParent": "7e947ee76a4c3438fe83a342f73c906e24399b3c",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752",
     "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
+    "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
     "previousNativeCIResults": "Docs/Evidence/Build58-NativeCIResults.json",
     "lastCompleteSharedSourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-handwriting61-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-StudentUIIntegration.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ScientificFunctions.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "521791a560ea8a755100ef4d803242a7c73d5253",

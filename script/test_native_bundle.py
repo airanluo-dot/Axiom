@@ -261,6 +261,7 @@ def main():
                 ('normal-interval', 'test_normal_interval_reference.py', 35),
                 ('factored-conic', 'test_factored_conic_reference.py', 25),
                 ('rational-projection', 'test_rational_projection_reference.py', 45),
+                ('scientific-functions', 'test_scientific_functions_reference.py', 156),
             ):
                 result_path = args.output.resolve().parent / (name + '-RelocatedResults.json')
                 result_path.parent.mkdir(parents=True, exist_ok=True)
