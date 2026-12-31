@@ -1,0 +1,70 @@
+name: Read fixed discrete baseline artifact
+on:
+  push:
+    branches: [codex/discrete-evidence-20261231]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify and read the original baseline archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, urllib.error, urllib.parse, urllib.request, zipfile
+          repository = 'airanluo-dot/Axiom'
+          identifier = 18310078432
+          expected_source = '3749dfc5af6fde2a1f584f8d8adb72a0ffcc3a29'
+          expected_sha = '6b745671bd4f54aa3eed7a790373b056b72d41c122c8aa36e1e86a6ea7d41aee'
+          expected_size = 28361
+          headers = {'Authorization': 'Bearer '+os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          api = f'https://api.github.com/repos/{repository}/actions/artifacts/{identifier}'
+          metadata = json.load(urllib.request.urlopen(urllib.request.Request(api, headers=headers), timeout=30))
+          if (metadata['id'] != identifier or metadata['size_in_bytes'] != expected_size
+                  or metadata['digest'] != 'sha256:'+expected_sha
+                  or metadata['workflow_run']['head_sha'] != expected_source or metadata['expired']):
+              raise SystemExit('Artifact metadata differs from the original baseline')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, response_headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect)
+          try:
+              opener.open(urllib.request.Request(api+'/zip', headers=headers), timeout=30)
+              raise SystemExit('Expected a signed artifact download redirect')
+          except urllib.error.HTTPError as error:
+              if error.code not in (301, 302, 303, 307, 308):
+                  raise
+              location = error.headers['Location']
+          target = urllib.parse.urlsplit(location)
+          if target.scheme != 'https' or not any(target.hostname.endswith(suffix) for suffix in
+                  ('.blob.core.windows.net', '.githubusercontent.com', '.actions.githubusercontent.com')):
+              raise SystemExit('Unexpected artifact storage origin')
+          with urllib.request.urlopen(location, timeout=30) as response:
+              archive = response.read(expected_size + 1)
+          if len(archive) != expected_size or hashlib.sha256(archive).hexdigest() != expected_sha:
+              raise SystemExit('Original artifact bytes or SHA256 differ')
+          print('AXIOM_ARCHIVE '+json.dumps({'id': identifier, 'sourceCommit': expected_source,
+                                           'bytes': len(archive), 'sha256': expected_sha}))
+          with zipfile.ZipFile(io.BytesIO(archive)) as source:
+              path = 'artifacts/discrete-distribution/ReferenceResults.json'
+              raw = source.read(path)
+              receipt = json.loads(raw)
+              if receipt['sourceCommit'] != expected_source or receipt['caseCount'] != 46:
+                  raise SystemExit('Receipt source/count differs from the baseline')
+              print('AXIOM_RECEIPT_METADATA '+json.dumps({
+                  'path': path, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                  **{key: receipt[key] for key in ('sourceCommit', 'sourceFingerprint', 'version',
+                      'binarySHA256', 'caseCount', 'cliPassed', 'mcpPassed', 'verificationIssues', 'passed')}}))
+              for result in receipt['results']:
+                  if not result['CLI']['passed'] or not result['MCP']['passed']:
+                      print('AXIOM_FAILED_CASE '+json.dumps(result, separators=(',', ':')))
+          encoded = base64.b64encode(archive).decode('ascii')
+          pieces = [encoded[index:index+4096] for index in range(0, len(encoded), 4096)]
+          for index, piece in enumerate(pieces):
+              print(f'AXIOM_ZIP_BASE64 {index}/{len(pieces)} {piece}')
+          PY
