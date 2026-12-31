@@ -40,6 +40,26 @@ Both regular and optimized Python passed 16 distribution metadata and byte contr
 
 The next complete Mac workflow runs python3 script/verify_distribution.py after ./script/make_distribution.sh. Compare the mounted read-only DMG and extracted ZIP with the signed source app through artifacts/distribution/Inspection.json. The focused 0b8c184 job predates this change. Actual physical review and all feature acceptances remain pending.
 
+## Native statistical presentation: actual source-specific Linux result
+
+Source `e4f812839ca9a34f00fc790f8b9c47670eb5d920`,
+fingerprint `cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539`.
+[Run 52948206794](https://github.com/airanluo-dot/Axiom/actions/runs/52948206794)
+completed successfully on Linux x86_64 with an unchanged worktree:
+66 XCTest executed, no failures or skips; this includes all six new actual
+native-adapter regressions. CLI/MCP each passed the unchanged 27 expression
+references, and the 32 list-control plus 39 exact-fence checks passed.
+[Summary](Evidence/NativeStatistical-e4f8128-Summary.json),
+[original 27-case receipt](Evidence/NativeStatistical-e4f8128.json) and
+[complete job log](Evidence/NativeStatistical-e4f8128.log) retain source identity
+and original responses. The original XML remains in artifact 18322198926.
+
+The selected macOS branches also parsed, using the Linux Swift frontend with an
+arm64-apple-macosx27.0 target. That is not native compilation or execution.
+SwiftUI/native pixels, statistical document settings/export and physical
+acceptance remain pending. PLOT2-017/018/019 have this limited automated evidence;
+none of the 358 original final acceptance states changes. No release/tag.
+
 ## Native statistical presentation candidate
 
 Branch `codex/native-statistical-presentation-20261231`; shared source parent

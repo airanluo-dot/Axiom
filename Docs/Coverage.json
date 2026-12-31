@@ -3168,6 +3168,14 @@
           "sourceFingerprint": "64cce841578714929d10e1f533326fc7ca338dc026a2f7aa04ff66c3c34e70cc",
           "record": "Docs/Evidence/Cloud-BinEdges66.json",
           "scope": "True half-open binary64 boundary, exact and real width distinctions, density and projected center checks."
+        },
+        {
+          "build": 66,
+          "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+          "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+          "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
+          "scope": "66 actual portable XCTest include six native presentation adapters. CLI/MCP 27 descriptor/geometry cases plus retained 32 list controls and 39 exact fences passed. Native SwiftUI rendering, statistical option persistence/export and physical acceptance remain pending."
         }
       ]
     },
@@ -3191,6 +3199,14 @@
           "sourceFingerprint": "64cce841578714929d10e1f533326fc7ca338dc026a2f7aa04ff66c3c34e70cc",
           "record": "Docs/Evidence/Cloud-BinEdges66.json",
           "scope": "Original indices, equal-value ordering, dot stacks and projected positions across adjacent binary64 samples."
+        },
+        {
+          "build": 66,
+          "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+          "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+          "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
+          "scope": "66 actual portable XCTest include six native presentation adapters. CLI/MCP 27 descriptor/geometry cases plus retained 32 list controls and 39 exact fences passed. Native SwiftUI rendering, statistical option persistence/export and physical acceptance remain pending."
         }
       ]
     },
@@ -3214,6 +3230,14 @@
           "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
           "record": "Docs/Evidence/Cloud-StatisticalExpressions66.json",
           "scope": "Box plot expression and exact fences, separated outlier point and plot styling."
+        },
+        {
+          "build": 66,
+          "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+          "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+          "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
+          "scope": "66 actual portable XCTest include six native presentation adapters. CLI/MCP 27 descriptor/geometry cases plus retained 32 list controls and 39 exact fences passed. Native SwiftUI rendering, statistical option persistence/export and physical acceptance remain pending."
         }
       ]
     },
@@ -9542,10 +9566,10 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "b825cce4474fd9bc76b4e5e6d26b5653f04aaf3e",
+    "implementationParent": "016a33a5b71317aa28164c41b10bc862611753a9",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The direct and table routes first passed 28/36 across the original grid cases. Independent projection and density checks passed 22/48 per adapter. Three numerical methods failed. Combined exact grid and fused residual checks now pass 36/36 and 48/48. Each executable also passed 27 statistical expression, 39 fence and 32 lazy list cases. All 59 selected XCTest methods passed.",
+    "validation": "Integrated source. See source-specific module receipts in the continuation. Awaiting full verification of this exact tree.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9679,9 +9703,21 @@
       "sharedParent": "c3e869fbb89e352a970df1769db75d69f0cd6642",
       "cloudParent": "ab55eba10caff9192146db7fb9794b39568b4af3",
       "record": "Docs/NativeStatisticalPresentation.md",
-      "automatedVerification": "pending for this candidate; actual source identity will be recorded by CI",
+      "automatedVerification": "Source-specific portable checks passed; actual evidence linked. No native acceptance.",
       "nativeAcceptance": "pending",
-      "physicalAcceptance": "pending"
-    }
+      "physicalAcceptance": "pending",
+      "actualVerification": {
+        "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+        "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+        "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
+        "xctestCount": 66,
+        "failedOrSkipped": 0,
+        "nativeVisualExecution": "pending",
+        "physicalAcceptance": "pending"
+      }
+    },
+    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
+    "mergedSource": "6955cc73d2ec8609871088e819955afbf622fe58"
   }
 }
