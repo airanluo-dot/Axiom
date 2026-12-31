@@ -131,3 +131,19 @@ enum 对象而判失败。原始收据保持 0/39，不改写旧结果。
 设置 isSilence；存储属性初始化显式限定 NativeToneSignal.maximumVoices。
 这是静态接口边界修正，未推断 Apple 的默认标记值，也没有声称旧渲染已被实测为静音。
 下一次统一 macOS 27 / Xcode 27 构建仍需编译并运行 NativeToneTests 的五个真实离线测试。
+
+## 整合会话规则后的独立验证
+
+产品源码 661275de3ef6ece1191a26e026b3924207ac4727 的
+[run 52935606103](https://github.com/airanluo-dot/Axiom/actions/runs/52935606103)
+实际通过 64 个 XCTest、4 个验证器控制和 CLI/MCP 各 39/39。该次包含 cloud 增加的
+两个授权回归，WorkspaceTonePlaybackTests 共 10 项；所有选定测试组均由实际 xUnit
+清单核对，无失败或跳过。原 39 个 fixture 的输入与期望没有改变。
+源指纹为 fef85cefccfd47be66a73252228f50588d0dd91f3c6d14c22d2b314616a0c0bb，
+收据记录工作区干净、运行前后源指纹一致和两个实际助手的 SHA256。
+
+[本轮索引](Evidence/Tone-Shared-661275d-Summary.json)、
+[原始请求响应](Evidence/Tone-Shared-661275d.json)和
+[完整日志](Evidence/Tone-Shared-661275d.log)按各自真实源码保存。
+这仍是 Linux 共享层结果；原生文件仅解析语法，不能替代 SDK 编译或五个实际离线渲染测试，
+也不代表设备听觉、窗口交互或完整 AUDIO-001 验收。后续只保存这份运行记录，不为文档再触发构建。
