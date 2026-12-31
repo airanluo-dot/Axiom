@@ -208,9 +208,11 @@ struct WorkspaceInspector: View {
                     let name = member.path.map { "[\($0)]" }.joined()
                     let x = AxiomFormatting.number(point.x, digits: workspace.settings.precision)
                     let y = AxiomFormatting.number(point.y, digits: workspace.settings.precision)
-                    Text(verbatim: name + (name.isEmpty ? "" : "  ") + "(\(x), \(y))")
+                    // Keep the axis names in the text itself. A second label
+                    // on selectable text can re-enter AppKit's AX attribute
+                    // query on macOS 27. The visible value stays selectable.
+                    Text(verbatim: name + (name.isEmpty ? "" : "  ") + "x = \(x)，y = \(y)")
                         .monospacedDigit().textSelection(.enabled)
-                        .accessibilityLabel("平面点\(name)，x 等于 \(x)，y 等于 \(y)")
                         .accessibilityIdentifier("workspace.analysis.point")
                     let horizontal = member.dragAxes.contains("x")
                     let vertical = member.dragAxes.contains("y")

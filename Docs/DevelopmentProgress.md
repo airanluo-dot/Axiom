@@ -1,5 +1,27 @@
 # Axiom development continuation
 
+## Isolate the native point inspector accessibility recursion on `codex/cloud-student-20261231`
+
+Parent `0b8c18459b12e37c28440a25a05f319bf01ce05e`. Pre-push fingerprint `684d2516fb6c178abcb191a2dc8c9d6a2922107ac702c632beddfdb3f605cbcb`.
+[Mac run for 0b8c184](https://github.com/airanluo-dot/Axiom/actions/runs/52945996033) and [original evidence](Evidence/Cloud-Student-0b8c184.zip)
+have archive SHA256 `4956f1b57334471bb515a0121375542a04daefc3dab89c87a789dbdea7399c18`.
+
+On 0b8c184 the packaged help and six source/display checks, five audio and typesetting methods and 12 native format exchanges passed. Student curve entry, save/reopen, intersections and independent window passed. After the point (1,2) appeared, XCTest lost the editor. The app report shows SIGSEGV while querying accessibility labels, with recursion depth 5,611. No point drag or autosave completion is credited. This is distinct from the missing value on 92d1709.
+
+The [original report and attachment manifest](Evidence/Cloud-AXCrash-0b8c184.zip)
+were extracted from the 162,427,669-byte Xcode artifact using the
+[read-only verifier](https://github.com/airanluo-dot/Axiom/actions/runs/52949752267).
+Both published digests and the separately acquired manifest matched.
+[Verified frames and report identity](Evidence/Cloud-AXCrash-0b8c184.json)
+retain the framework call sequence. The stack does not identify one specific SwiftUI view.
+
+The product change is limited to the point inspector. Axis names and values are now part of the selectable text without a second custom label on the same platform view. Canvas accessibility and actual gestures remain unchanged. Check the actual point text, accessibility enabled state, foreground status and original keyboard/mouse assertions. Retain .ips files and independent process reports even if the app has already exited. This is a candidate until the real Mac run finishes.
+
+Linux syntax parsing for the affected macOS Swift sources, metadata checks, actionlint, four UI target checks, 16 transport controls, 12 binding controls, two canvas archive tests and 21 autosave controls passed. These did not exercise the Apple framework.
+Run `./script/package_app.sh debug`, then
+`python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on an authorized Apple Silicon Mac. Full physical and release acceptance remain pending.
+
 ## Focused Mac checks for the new point inspector and offline help bundle
 
 Parent `354fc16c4f179583bc543f3b3461134fceb9f70e`, `codex/cloud-student-20261231`, Build 66.
