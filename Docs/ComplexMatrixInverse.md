@@ -8,7 +8,7 @@ native macOS execution and final product acceptance remain separate.
 The isolated branch starts at strict source
 0b2982df582207385ac7de4a5a5e7892cd1fbda2.
 The before checkpoint adds only fixed tests, independent reference tooling and
-this record. It does not change the shared matrix engine. Actual after execution is still pending. The permanent before run below is
+this record. It does not change the shared matrix engine. The permanent before run below is
 bound to its exact source, binary and adjacent-resource hashes.
 
 The existing matrix value accepts complex scalars, but
@@ -50,6 +50,67 @@ complex eigenvalues remains in the same regression, now also checking
 eigenvectors. All eleven independent inverse methods, 32 inputs, sign
 requirements, original error categories and zero-ULP comparisons remain.
 
+
+## Coefficient and projection boundaries
+
+The default path proves the rounding bound before returning. In the real
+block representation, if every rounded component B satisfies
+`|B − A⁻¹| ≤ t |B|` entrywise, submultiplicativity gives both residual bounds.
+For a normal component, correctly rounded binary64 has relative error at most
+2⁻⁵³ with respect to its rounded value. For tighter tolerances or subnormals,
+the check uses the actual exact difference. Signed diagonal and permuted
+reciprocals use independent two-dimensional scalar residuals.
+
+If the sufficient bound is inconclusive, a second bounded FLINT solve checks
+the actual residuals. A row whose cleared integers exceed the first path's
+coefficient limits also uses this rational path. Neither route retries a
+singular matrix or drops a nonzero component.
+
+The pinned dependency remains FLINT 3.6.0, with the existing repository lock,
+license, shared linkage and reproducible build. Its public
+`fmpq_mat_inv` directly inverts exact rational matrices and returns zero on
+singularity. The new bridge uses the standard real representation of a complex matrix:
+
+`R(A) = [[Re(A), -Im(A)], [Im(A), Re(A)]]`.
+
+It calls `fmpq_mat_inv` and verifies both full exact products and the resulting
+complex-block identities before using the existing MPFR projection. It does
+not implement LU or change the real-matrix algorithms.
+
+The original input dimension limit remains 1024. Exact diagonal matrices are
+a direct sum of 2x2 real blocks; each block calls the same FLINT inverse and
+verification path. A general matrix uses one 2n block. The explicit work
+reservation is the input component count plus six times each real block's
+cubic dimension, limited to the established five-million scalar-work scale.
+The generic calculation rejects the dense 96-dimensional boundary case as a
+resource limit; there is no case-specific or 96-dimensional product branch.
+
+Exact denominator LCMs and a conservative Hadamard bit bound reserve at most
+256 MiB of expanded exact work. Input text is bounded by 64 MiB, individual
+integers retain 100000 decimal digits plus a numerator sign, and aggregate
+canonical input bit lengths are bounded by 2^24. These explicit work/memory
+limits do not relabel a valid matrix as singular. Existing cancellation is
+checked before and after the bounded in-process native call.
+
+Exact rank does not use a floating threshold. The requested tolerance instead
+checks both products of the actual returned binary64 inverse against identity,
+using exact-bit rational infinity norms and the scale
+`max(1, ||R(A)||infinity * ||R(B)||infinity)`. A failed rounded residual is a
+non-convergence error. Each nonzero projected component must remain finite and
+nonzero, so genuine output overflow or underflow is an explicit range error.
+
+C rational zeros are canonical +0. The Swift adapter retains the established
+scalar reciprocal zero orientation for diagonal entries that originated as
+complex values, including Re(-0+i) -> Re(-i)=-0 and an explicit +0 imaginary
+source -> -0 reciprocal imaginary component. Other exact algebraic zeros have
+no signed rational orientation. All new complex output remains approximate in
+the existing public metadata; exact real inputs stay on their original path.
+
+Primary library contract checked at its pinned source:
+- https://github.com/flintlib/flint/blob/v3.6.0/src/fmpq_mat.h
+- https://github.com/flintlib/flint/blob/v3.6.0/doc/source/fmpq_mat.rst
+- https://github.com/flintlib/flint/blob/v3.6.0/src/fmpq_mat/inv.c
+
 ## Commands
 
 ```sh
@@ -59,8 +120,10 @@ python3 script/version.py
 python3 script/test_complex_matrix_inverse_reference.py --check-reference
 swift build --jobs 2 --product axiom
 swift build --jobs 2 --product axiom-mcp
-swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests' --xunit-output artifacts/complex-matrix-inverse/Tests.xml
+swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|ComplexMatrixInverseBoundaryTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests' --xunit-output artifacts/complex-matrix-inverse/Tests.xml
+python3 script/test_complex_matrix_inverse_native.py
 python3 script/test_complex_matrix_inverse_reference.py --binary-dir .build/debug
+python3 script/test_complex_matrix_inverse_native.py
 python3 script/test_matrix_operations_reference.py
 python3 script/test_matrix_range_reference.py
 python3 script/test_small_eigen_reference.py
@@ -89,3 +152,23 @@ The before collector correctly failed on the new mathematical case set.
 Complete original logs, requests/responses, XML and source-bound receipts are
 retained under `Evidence/ComplexMatrixInverse-Before*`; the summary indexes
 the original artifact and all byte hashes. No Mac or final acceptance is claimed.
+
+## After candidate scope
+
+The frozen 32-case protocol fixture/checker and eleven before XCTest methods
+are byte-for-byte unchanged. Two separate after controls cover a 5001-digit
+exact ratio and requested residual tolerance. The original MatrixBridgeTests
+inverse input `inverse(matrix([[i,0],[0,1]]))` is retained and now requires the
+actual inverse `diag(-i,1)`; its former unsupported expectation is obsolete for
+this newly implemented capability. The same original complex-eigen rejection
+and invalid-tolerance controls remain. This is a documented capability change,
+not a removed imaginary-part assertion.
+
+The C ABI checker compiles these actual product translation units, verifies
+42 mathematical/negative controls and records the loaded `fmpq_mat_inv`,
+`fmpq_mat_mul`, GMP and MPFR symbol origins against the installed locked
+libraries. Its expected inverse comes from the independent fixed Laplace
+reference. Both the portable and Mac lanes run this ABI checker independently
+of the CLI and MCP reference suite. The original failure and separate
+pre-integration boundary failures remain archived with the source-specific
+reports. Results from different sources are not interchangeable.

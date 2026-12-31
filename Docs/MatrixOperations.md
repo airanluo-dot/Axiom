@@ -134,7 +134,7 @@ Use `inverse(matrix([[1/3,i],[i,1/7]]))` or the corresponding structured
 the same inversion operation. Ordinary list operations and a user function
 named `inverse` retain their respective meanings.
 
-A nonreal entry selects the Gaussian-integer backend. If A is the input,
+A nonreal entry normally selects the Gaussian-integer backend. If A is the input,
 the engine builds M = D A with the individual denominators cleared. FLINT
 solves M X = d I by fraction-free elimination. The bridge verifies M X and
 X M separately against d I, with nonzero d. Returning X D / d recovers the
@@ -146,6 +146,10 @@ rounded matrix product must be exactly the identity.
 Matrices with a single nonzero in each row and column use transposed
 reciprocals through order 1024, including diagonal and permutation matrices.
 Dense inverses are bounded by 8 n³ ≤ 5,000,000 for the two Gaussian products,
-the above integer input bounds and a 16 MiB native return limit. Exact real
+the above integer input bounds and a 16 MiB native return limit.
+An exact rational FLINT block solve covers long ratios and verifies tight
+residuals when the entrywise bound is inconclusive. It has separate
+[work and memory limits](ComplexMatrixInverse.md). Tolerance controls
+rounding residuals. It never determines the rank of the complex input. Exact real
 matrix inversion and approximate real tolerances retain their existing paths.
 Complex eigendecomposition is still unsupported.

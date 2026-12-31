@@ -72,6 +72,9 @@ jobs:
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
+      - name: Verify exact complex inverse and projected residuals
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_inverse_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -135,6 +138,7 @@ jobs:
             artifacts/coverage/CoverageGateResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/complex-matrix-inverse-native/Results.json
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
@@ -258,6 +262,9 @@ jobs:
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
+      - name: Verify exact complex inverse and projected residuals
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_inverse_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -483,6 +490,7 @@ jobs:
             artifacts/list-control-reference/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/complex-matrix-inverse-native/Results.json
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/

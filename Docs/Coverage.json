@@ -5773,6 +5773,12 @@
           "sourceFingerprint": "9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63",
           "record": "Docs/Evidence/Cloud-GaussianInverse68.json",
           "scope": "Retained 27 determinant cases and exact two-sided product checks in the shared native matrix bridge."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7",
+          "record": "Docs/Evidence/Cloud-InverseResidual68.json",
+          "scope": "27 determinant cases per helper and five Gaussian determinant tests retained with the shared component conversion."
         }
       ]
     },
@@ -5814,6 +5820,12 @@
           "sourceFingerprint": "9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63",
           "record": "Docs/Evidence/Cloud-GaussianInverse68.json",
           "scope": "Passed 32/32 per interface and 30 retained and new methods. Added distinct row denominators, differences lost by early projection, permuted scalar signed zero and direct ABI controls."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7",
+          "record": "Docs/Evidence/Cloud-InverseResidual68.json",
+          "scope": "Exact two-sided residual verification when the entrywise projection bound is inconclusive. Checked 5001 digits, a nearest adjacent tolerance on either side of 2^-54, a nonzero subnormal with minimal tolerance and an attainable norm bound that a component-only test would reject."
         }
       ]
     },
@@ -10406,10 +10418,10 @@
     "build": 68,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "38412fcf023bfb35cf943b929434e71703730f37",
+    "implementationParent": "3de04eb9b17ba9759d8042be435d6e48b6cb3c4c",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Evidence/Cloud-clean68-Results.json",
-    "validation": "The complex inverse uses FLINT fraction-free solves on the original matrix order with exact row scales and two exact products. Both CLI and MCP improved from 7/32 to 32/32 at zero ULP. Passed 30/30 retained and inverse XCTest plus eight additional Gaussian tests, ten inverse and twenty determinant direct ABI checks. Verified per helper 27 determinant, 97 matrix operation, 124 range, 20 small eigen, 32 list control and 36 complex arithmetic cases.",
+    "validation": "Both new boundary tests from 9306d64 failed on 3de04eb. A row containing a 5001-digit ratio exceeded the cleared coefficient budget and the solver ignored an unattainable 1e-20 residual. Both now pass. Normal projection is certified from the rounding bound. A bounded second FLINT route handles long ratios and inconclusive dense rounding bounds. Independent scalar blocks retain signed zeros and exact-bit residual checks. Passed 32 original and boundary methods, 11 Gaussian and tolerance methods, 42 rational ABI controls, 30 Gaussian ABI controls, and all 32 zero-ULP CLI and MCP cases.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10534,8 +10546,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-GaussianInverse68.json",
+    "sourceFingerprint": "562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-InverseResidual68.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

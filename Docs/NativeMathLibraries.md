@@ -324,3 +324,9 @@ symbols to that installation, checks malformed data and limits, compares
 determinants with closed forms and multiplies both inverse products with
 independent integer arithmetic. See [matrix operations](MatrixOperations.md)
 for denominator clearing and the binary64 interface contract.
+
+For exceptional coefficient sizes and residual checks, the same FLINT
+library supplies `fmpq_mat_inv` and `fmpq_mat_mul`. See the
+[block representation](ComplexMatrixInverse.md). The direct checker
+`python3 script/test_complex_matrix_inverse_native.py` compares 42
+numeric and failure controls and verifies loaded library paths and hashes.

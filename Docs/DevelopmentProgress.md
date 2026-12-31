@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## InverseResidual68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `3de04eb9b17ba9759d8042be435d6e48b6cb3c4c`. The source fingerprint is
+`562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7`. [Results and commands](Evidence/Cloud-InverseResidual68.json)
+and [raw outputs](Evidence/Cloud-InverseResidual68.zip) are from Linux before the push.
+
+Both new boundary tests from 9306d64 failed on 3de04eb. A row containing a 5001-digit ratio exceeded the cleared coefficient budget and the solver ignored an unattainable 1e-20 residual. Both now pass. Normal projection is certified from the rounding bound. A bounded second FLINT route handles long ratios and inconclusive dense rounding bounds. Independent scalar blocks retain signed zeros and exact-bit residual checks. Passed 32 original and boundary methods, 11 Gaussian and tolerance methods, 42 rational ABI controls, 30 Gaussian ABI controls, and all 32 zero-ULP CLI and MCP cases.
+
+Matrix inversion remains in the shared AxiomMath engine with or without the Automation bridge installed. There is no additional runtime library. The fallback has its own expanded-memory and work limits. The two direct ABI checks are now included in both verification lanes. Rebuild and test the integrated source on Apple Silicon.
+
 ## GaussianInverse68 on `codex/cloud-computation-20261231`, build 68
 
 Parent `38412fcf023bfb35cf943b929434e71703730f37`. The source fingerprint is

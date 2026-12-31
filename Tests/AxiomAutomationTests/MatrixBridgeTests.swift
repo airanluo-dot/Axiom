@@ -119,6 +119,7 @@ final class MatrixBridgeTests: XCTestCase {
     func testComplexBackendInputIsRejectedWithoutDroppingImaginaryParts() throws {
         let engine = engine()
         let inverted = try engine.evaluate("inverse(matrix([[i,0],[0,1]]))").requireMatrix()
+        XCTAssertFalse(inverted.isExact)
         XCTAssertEqual(inverted[0, 0].complexValue, ComplexNumber(real: 0, imaginary: -1))
         XCTAssertEqual(inverted[1, 1].complexValue, ComplexNumber(real: 1))
         XCTAssertEqual(inverted[0, 1].complexValue, ComplexNumber(real: 0))
