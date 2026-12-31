@@ -55,6 +55,35 @@ SHA256 and source artifact. This selected-evidence ZIP is 170,441 bytes, SHA256
 `49acded23de7b61c27f87eaec95bffdc31e897b198696de363c136ca01a45b0d`.
 A debugger's zero exit is not a recognition pass.
 
+## Build 57 host compilation blocker
+
+For source `fd2805d2b010f13cc7d7849fccb18acd0f93b6fc`, the first native
+attempts ended before a hosted runner acquired either job. The actual GitHub
+annotations and completed/cancelled job metadata are preserved in
+`Docs/Evidence/Build57-NativeQueueResults.json`; that scheduling result does not
+establish any native test outcome.
+
+The focused [attempt 2, job 163763021092](https://github.com/airanluo-dot/Axiom/actions/runs/52895040774/job/163763021092)
+did run on ARM64, macOS 27 and Xcode 27.1. Both wrapper invocations failed while
+compiling the development host, before any Swift test bundle was launched.
+The original compiler receipts show the resolved Xcode Clang was called
+without an SDK root and reported `CoreFoundation/CoreFoundation.h` missing,
+with its framework search falling back to `/System/Library/Frameworks`.
+`Docs/Evidence/Build57-FocusedAttempt2Results.json` indexes the unchanged
+artifact and complete job log. No host identity, raster PNG or recognition
+result was produced; the Build 56 PencilKit failures remain unverified.
+
+The wrapper now obtains both Clang and the SDK from `xcrun --sdk macosx`,
+records `--show-sdk-path` and `--show-sdk-version`, and passes that path as
+`-isysroot` for the C host compilation and linking. It keeps the same ARM64
+target, deployment minimum, embedded Info.plist, warning checks and test
+arguments. This uses the documented [Clang system-root option](https://clang.llvm.org/docs/ClangCommandLineReference.html#cmdoption-clang-isysroot)
+and the macOS SDK-selection mechanism described in the official
+[CMake SDK documentation](https://cmake.org/cmake/help/latest/variable/CMAKE_OSX_SYSROOT.html).
+No SDK files or installed tools are changed. Python syntax validation can run
+locally; actual host linking and subsequent recognition still require a new
+native CI run of the corrected source.
+
 ## Repair and explicit checks
 
 Apple's documented [single-file tool Info.plist mechanism](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html#//apple_ref/doc/uid/TP40005929-CH4-SW6)

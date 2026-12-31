@@ -60,10 +60,15 @@ def main():
         binaries = directory/'bin'
         binaries.mkdir(parents=True, exist_ok=True)
         executable = binaries/'swiftpm-testing-helper'
-        compiler = captured(['/usr/bin/xcrun', '--find', 'clang']).strip()
+        compiler = captured(['/usr/bin/xcrun', '--sdk', 'macosx', '--find', 'clang']).strip()
+        sdk_path = captured(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-path']).strip()
+        receipt['sdk'] = {'name': 'macosx', 'path': sdk_path,
+                          'version': captured(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-version']).strip()}
         receipt['compilerVersion'] = captured([compiler, '--version'])
+        # The resolved compiler path bypasses xcrun's SDK environment setup.
+        # Select its matching macOS SDK explicitly for headers and linking.
         captured([compiler, '-std=c11', '-Wall', '-Wextra', '-Werror', '-arch', 'arm64',
-                  '-mmacosx-version-min=27.0', '-framework', 'CoreFoundation',
+                  '-isysroot', sdk_path, '-mmacosx-version-min=27.0', '-framework', 'CoreFoundation',
                   '-Xlinker', '-sectcreate', '-Xlinker', '__TEXT', '-Xlinker', '__info_plist',
                   '-Xlinker', info, source, '-o', executable])
         observed = json.loads(captured([executable, '--identity']))

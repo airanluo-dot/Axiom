@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
+  "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+  "build": 57,
+  "status": "failed-before-test-execution",
+  "workflow": {
+    "id": 52895040774,
+    "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52895040774",
+    "run_attempt": 2,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T03:36:10Z",
+    "updated_at": "2026-12-31T03:55:30Z",
+    "head_sha": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc"
+  },
+  "job": {
+    "id": 163763021092,
+    "name": "native-recognition",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 52895040774,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Record native environment and tested source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare the same verified native product dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Exercise actual product recognition and retain original failures",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 7
+      },
+      {
+        "name": "Preserve independent raster result after other recognition failures",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 8
+      },
+      {
+        "name": "Preserve native process failure diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52895040774/job/163763021092",
+  "environment": {
+    "operatingSystem": "macOS 27.0.1",
+    "architecture": "arm64",
+    "xcode": "27.1",
+    "xcodeBuild": "27A9275",
+    "image": "xcode-27-arm64",
+    "swift": "6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)"
+  },
+  "firstFailure": {
+    "stage": "Development native test host C compilation",
+    "source": "script/NativeTestHost.c:9:10",
+    "compiler": "/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "verbatimError": "fatal error: 'CoreFoundation/CoreFoundation.h' file not found",
+    "verbatimSearchNote": "did not find header 'CoreFoundation.h' in framework 'CoreFoundation' (loaded from '/System/Library/Frameworks')",
+    "exitCode": 1,
+    "reproducedInBothWrapperInvocations": true,
+    "observedCommandOmission": "Both recorded resolved-Clang commands lack an explicit -isysroot. The same actual host source compilation failed before swift test was invoked."
+  },
+  "hostPreparationReceipts": [
+    {
+      "path": "artifacts/native-test-host/20261231T035521.647314Z/Results.json",
+      "sha256": "7e7702cf469d1e33b61eabb9d9f287eacadd1a8162610f42124080ac9d362b4f",
+      "testArguments": [
+        "--parallel",
+        "--filter",
+        "native(Formula|ImageRecognition|TwoDimensionalFixture|HandwrittenFraction|HandwritingRasterization)",
+        "--xunit-output",
+        "artifacts/recognition-check/tests.xml"
+      ],
+      "exitCode": 1
+    },
+    {
+      "path": "artifacts/native-test-host/20261231T035522.526553Z/Results.json",
+      "sha256": "a9e6ef12d9915cfd234cdeb0d49dbf7c41522c6f9daa29af4722b3c4bf4f9a66",
+      "testArguments": [
+        "--skip-build",
+        "--filter",
+        "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation",
+        "--xunit-output",
+        "artifacts/recognition-check/raster-tests.xml"
+      ],
+      "exitCode": 1
+    }
+  ],
+  "nativeExecution": {
+    "swiftTestsStarted": false,
+    "hostIdentityValidated": false,
+    "pencilKitEntered": false,
+    "rasterPNGProduced": false,
+    "recognitionResultProduced": false,
+    "printedImageChecksExecuted": false,
+    "packagedHelperChecksExecuted": false,
+    "originalPencilKitTrapAndFractionStatus": "Not re-tested by this attempt. No claim of repair or persistence follows from the compiler failure.",
+    "crashCollection": {
+      "schemaVersion": 1,
+      "jobStartUnix": 1798689296.3510885,
+      "collectedAtUTC": "2026-12-31T03:55:22.876362+00:00",
+      "status": "no-matching-report-available",
+      "reports": [],
+      "collectionErrors": [],
+      "scope": "Actual crash diagnostics only. Does not change test outcomes or establish acceptance."
+    }
+  },
+  "artifact": {
+    "id": 18302675829,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52895040774/artifacts/18302675829",
+    "path": "Docs/Evidence/Build57-Focused-Attempt2-CI.zip",
+    "bytes": 19096,
+    "sha256": "49c6bc208c3c2adead9e5693fdcf553f67c9ea4d3257c86fb57bff0cc5edf07b",
+    "members": [
+      {
+        "path": "artifacts/recognition-check/raster-tests.log",
+        "bytes": 471,
+        "sha256": "a3f4c7404014881e8a2c26099f8b4f72ec9039b09cfea4ae25ae6af7307c2d7b"
+      },
+      {
+        "path": "artifacts/recognition-check/source-commit.txt",
+        "bytes": 41,
+        "sha256": "2935ab22e9ee85164c5471af42408da6b1e55f0fcf0772f12adc038e32ff79b2"
+      },
+      {
+        "path": "artifacts/recognition-check/source-fingerprint.txt",
+        "bytes": 65,
+        "sha256": "1728d52e462d945640da0057ce61a68099758feb0fbc6ff0d9137446ab3ca898"
+      },
+      {
+        "path": "artifacts/recognition-check/swift-tests.log",
+        "bytes": 471,
+        "sha256": "a3f4c7404014881e8a2c26099f8b4f72ec9039b09cfea4ae25ae6af7307c2d7b"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T035521.647314Z/Results.json",
+        "bytes": 3542,
+        "sha256": "7e7702cf469d1e33b61eabb9d9f287eacadd1a8162610f42124080ac9d362b4f"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T035522.526553Z/Results.json",
+        "bytes": 3516,
+        "sha256": "a9e6ef12d9915cfd234cdeb0d49dbf7c41522c6f9daa29af4722b3c4bf4f9a66"
+      },
+      {
+        "path": "artifacts/native-crashes/ReportManifest.json",
+        "bytes": 306,
+        "sha256": "10fd88c062c51973e0e8d6a8ac67032f8a1ff9638a417f8d705af3182c924987"
+      },
+      {
+        "path": "artifacts/native-crashes/job-start",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/formula-model-probe/preparation.json",
+        "bytes": 9237,
+        "sha256": "2c59a41cd7cbe188b1bcb3fc4efd5ea5492522bcf9fbf87e629509012b2dadd4"
+      },
+      {
+        "path": "artifacts/formula-model-probe/fixtures/handwriting-source-preparation.json",
+        "bytes": 929,
+        "sha256": "f2b36ae6b0485b4d1fb8231a2185f839cc09f606d4eeeda5ee3439411b156b36"
+      },
+      {
+        "path": "artifacts/formula-model/compiled/Manifest.json",
+        "bytes": 6616,
+        "sha256": "712fb23f1ae69ec1c6492ee57a4f920b9b2900bdbbb160b51194bc146873862e"
+      },
+      {
+        "path": ".native-math/BuildReceipt.json",
+        "bytes": 28782,
+        "sha256": "90f9206357f97a2ade558913900c16b7ee89c567d34bfb7fce31f47ececc4b4d"
+      }
+    ]
+  },
+  "jobLogsAndMetadata": {
+    "path": "Docs/Evidence/Build57-Focused-Attempt2-CI-Logs.zip",
+    "bytes": 9931,
+    "sha256": "d15940b54bbaba19145ec14a914e97dd5fbcb376a053f193b3c5a78f2cd5ce83",
+    "members": [
+      {
+        "path": "Build57-Focused-Attempt2-Job-163763021092.log",
+        "bytes": 26724,
+        "sha256": "1998ecbd5c735ed8b018e0b2c8dcdc639075a430719688c53e77026d6b93ab77"
+      },
+      {
+        "path": "Build57-Focused-Attempt2-Run.json",
+        "bytes": 12388,
+        "sha256": "9616328d9095f967e46df567286cfb0057a5f619e0370af6616c05048d5efec3"
+      },
+      {
+        "path": "Build57-Focused-Attempt2-Jobs.json",
+        "bytes": 2449,
+        "sha256": "04a72ba07cec0004198eeadda46bb38ab46c4318a57f0f682cb3bcda734788d9"
+      },
+      {
+        "path": "Build57-Focused-Attempt2-Artifacts.json",
+        "bytes": 762,
+        "sha256": "818095c5b9cc1052f5ad847b531e8aaaf0d8a9e98f15a35e4a04ba27895840b3"
+      }
+    ]
+  },
+  "correction": {
+    "file": "script/native_swift_test.py",
+    "change": "Resolve Clang, SDK path and SDK version through xcrun --sdk macosx; pass the recorded SDK path explicitly as -isysroot when compiling/linking the same development host.",
+    "localValidation": "Python AST syntax validation passed on Linux. No Darwin compile, identity, raster or recognition execution is claimed.",
+    "nativeVerification": "Pending a new CI run of the corrected source. This failed attempt tested fd2805d only."
+  },
+  "priorAttempt": "Docs/Evidence/Build57-NativeQueueResults.json records attempt 1, which never acquired a runner. The compilation failure here belongs only to attempt 2.",
+  "releaseStatus": "Not released; original native blockers and full acceptance remain open."
+}
