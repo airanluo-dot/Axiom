@@ -2,6 +2,7 @@ import Foundation
 import AxiomAutomation
 import AxiomDocument
 import AxiomMath
+import AxiomPlot
 
 /// The user chooses the role. Editing, reviewing or loading an equation never
 /// changes the role of an existing document block implicitly.
@@ -21,6 +22,32 @@ enum NativeFormulaDestination: String, Codable, Sendable {
 }
 
 enum NativePlotWorkflow {
+    enum Inspection: Sendable {
+        case function(FunctionFeatureAnalysis)
+        case points(PlotInteractionDescription)
+    }
+
+    /// A fixed point is a location, not a scalar function. Ask the same
+    /// document-aware interaction service used by the visible graph and
+    /// helpers, preserving list paths, inferred targets and locked axes.
+    static func inspect(_ block: MathBlock, in document: WorkspaceDocument) throws -> Inspection {
+        if block.kind == .plot2D, WorkspacePlotter.relation(block.source) == nil {
+            let details = try? WorkspacePlotInteractions.describe(blockID: block.id, in: document)
+            try Task.checkCancellation()
+            if let details, !details.members.isEmpty, details.members.allSatisfy({ $0.point != nil }) {
+                return .points(details)
+            }
+        }
+        return .function(try analysis(for: block.id, in: document))
+    }
+
+    /// A one-axis keyboard gesture must not reproject either coordinate
+    /// through screen pixels. In particular, the other axis can be exact.
+    static func keyboardDestination(_ point: Point2D, x: Double, y: Double, bounds: PlotBounds2D) -> Point2D {
+        Point2D(x: x == 0 ? point.x : point.x + x * (bounds.xMax - bounds.xMin) / 100,
+                y: y == 0 ? point.y : point.y + y * (bounds.yMax - bounds.yMin) / 100)
+    }
+
     /// Offer an explicit transfer to the shared plotter without consuming a
     /// variable definition, a function declaration or a Boolean equality.
     /// The plotter reports syntax, domain and sampling errors itself.

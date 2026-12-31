@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T10:18:34.954333+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "249de2437174d084ec6766c1e60cd931d921baac",
+  "sourceFingerprint": "77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'FormulaNormalizedBoundaryTests|FormulaOperandBoundaryTests|FormulaInsertionBoundaryTests|FormulaStructuralEditingTests|FormulaFunctionContextTests|MatrixShortcutEditingTests|UnicodeIdentifierTests' --xunit-output artifacts/normalized66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_formula_insertion_boundary_reference.py --exercise-editor",
+    "python3 script/test_formula_context_reference.py --skip-build",
+    "python3 script/test_recognized_latex_reference.py"
+  ],
+  "summary": "A separate test initialization error in the incoming branch was corrected by passing Int64 to Rational. The unchanged editor then reproduced all four normalized-identifier problems. CLI and MCP each went from eight incorrect results of 100 to eight exact results of 6 for the actual generated and reopened expressions. All 23 selected XCTest methods, the original 18 evaluations per helper, 10 binding contexts and the existing recognized LaTeX checks passed.",
+  "details": {
+    "branches": [
+      "2e3f095",
+      "0b8c184"
+    ],
+    "originalInputs": 18,
+    "normalizedRows": 4,
+    "normalizedStages": [
+      "generatedSource",
+      "reopenedSource"
+    ],
+    "originalExpectationsPreserved": true
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INPUT-004": "Grouped subscript followed by a root preserves the original binding and editable root across reopening.",
+    "INPUT-010": "Ordinary Unicode single, double and triple primes no longer fuse with the neighboring root call.",
+    "INPUT-003": "Original and reopened root identities and exact products checked after subscript and prime inputs."
+  },
+  "files": [
+    {
+      "path": "logs/normalized66-incoming-compile.log",
+      "bytes": 1814,
+      "sha256": "98c26aef31bba83b3b782e9e333c9a2243e02898674ff5910b8c015f4ddd0ea1"
+    },
+    {
+      "path": "logs/normalized66-before.log",
+      "bytes": 8030,
+      "sha256": "8b6aed8b9db372b5f01701ef5a47c0fb6530ddbc2fcbe65f4cc217aa1a058043"
+    },
+    {
+      "path": "logs/normalized66-before.xml.orig",
+      "bytes": 1204,
+      "sha256": "41ad992120ded20d58944ecc2575cd9bbcbdf5f2f51f7944a516286b7dd70f69"
+    },
+    {
+      "path": "logs/normalized66-sources-before.json",
+      "bytes": 2178,
+      "sha256": "804c47521e235d4321b4d24a6c29626dca5b796933938f33b7903c6debc3a3d0"
+    },
+    {
+      "path": "logs/normalized66-packets-before.json",
+      "bytes": 93868,
+      "sha256": "525f852657bd777b93102858847e43ff47659d580a878cb9d343605b56e096d9"
+    },
+    {
+      "path": "logs/normalized66-first.log",
+      "bytes": 3302,
+      "sha256": "90a7f6dd759cfb6c3249cbf3a9a3f497f418a2c6e423a4e0b5da722617119d7b"
+    },
+    {
+      "path": "artifacts/normalized66.xml",
+      "bytes": 3950,
+      "sha256": "8b4f8da3c6e65f47bd5b287b06b3ccc14d6fc48e213273ba990cb8d96b92e1a8"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/runs/cffc0e25f7dd417eb9919a339bfdc459/GeneratedCases.json",
+      "bytes": 7423,
+      "sha256": "ecf09050c3d4d916ab9ced8aab0681ffb4cdee265dcfa33c371aa93a8fc67840"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/runs/cffc0e25f7dd417eb9919a339bfdc459/NormalizedIdentifierCases.json",
+      "bytes": 2137,
+      "sha256": "98448f523fedc5cc8b9576c9b6bbd7c0a3d89bdf72e637e0e2ee322e36148aab"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/runs/cffc0e25f7dd417eb9919a339bfdc459/tests.xml",
+      "bytes": 679,
+      "sha256": "6f9b5e23673b2a781a730f94e69bf089ac887352f84ceef070862fbae71d9076"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/runs/cffc0e25f7dd417eb9919a339bfdc459/editor.log",
+      "bytes": 678,
+      "sha256": "a1720fa5c742ca24abe5f140526766bd73574452660dbd1ed168fc051d0eccdd"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/ReferenceResults.json",
+      "bytes": 560725,
+      "sha256": "80b213e88a4e4ab14e50b6e722932f1ffa133a0e072126064b79f2ea4fa7cec6"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1946698,
+      "sha256": "3b88785b657b8edebcfe9ea1cf9c31929207c8c02f4cb2903f13a69e134e786c"
+    },
+    {
+      "path": "artifacts/recognized-latex/ReferenceResults.json",
+      "bytes": 30006,
+      "sha256": "bb431e2cd2413419195d5bc7f4f19384279aca6eb4cdc70e0cf0a8e07d9ac93a"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-NormalizedEdits66.zip",
+    "sha256": "540308fdd6f64e911a32f28cc526bbec22c0c385083164cd8bd3398fd004ea9b",
+    "bytes": 146733
+  }
+}

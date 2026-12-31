@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-readback-of-original-source-bound-artifacts",
+  "reader": {
+    "sourceCommit": "6d2fb471264b23eccd24b2f4f703fcd9cbb1363e",
+    "run": 52945302821,
+    "job": 163921284350,
+    "conclusion": "success",
+    "productTestsExecuted": false
+  },
+  "archives": [
+    {
+      "path": "Docs/Evidence/Cloud-Student-506b355.zip",
+      "bytes": 15041729,
+      "SHA256": "71bff283ddcbc75508e4bbde3e4eb0198f97ec432bff28b347366156ea5c2790"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-NativeFormat-506b355.zip",
+      "bytes": 7474452,
+      "SHA256": "0c5566a44930a034fd922844548eb404868604d7e4938fce7a88e6c389e0fce9"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-Core-d47f6f6.zip",
+      "bytes": 3063824,
+      "SHA256": "a7e9a2868d59f07a8cb0f9768ccec241e64a340c9580ee53c3244b8a9f28a3a1"
+    }
+  ],
+  "native": {
+    "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+    "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+    "run": 52941743467,
+    "job": 163909401405,
+    "environment": {
+      "system": "Darwin",
+      "machine": "arm64",
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "macos": "27.0.1",
+      "xcode": "Xcode 27.1\nBuild version 27A9275",
+      "sdk": "27.0",
+      "hw.model": "VirtualMac2,1",
+      "hw.memsize": "7516192768"
+    },
+    "passed": true,
+    "verificationIssues": [],
+    "xcuittest": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "1a745be8baa891acc9d8cf8176399b68b48f049e",
+            "deviceName": "My Mac",
+            "modelName": "Virtual Machine",
+            "osBuildNumber": "26A434",
+            "osVersion": "27.0.1",
+            "platform": "macOS"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "AxiomStudentUITests · Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1798711254.649,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1798710788.299,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - AxiomStudentUITests",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    "actualUIReceipt": {
+      "path": "artifacts/native-student-ui/UIResults.json",
+      "SHA256": "f87a9159634016e0ab64ddad46a1a7faf61902be234756517717bf9946b73f71",
+      "status": "passed",
+      "studentFlowStatus": "passed",
+      "completedSteps": [
+        "new",
+        "type-two-formulas",
+        "draw-two-curves",
+        "show-exact-intersections",
+        "system-save-panel",
+        "close",
+        "system-open-panel",
+        "read-both-editors",
+        "recheck-intersections-and-canvas",
+        "preserve-file-bytes",
+        "independent-window",
+        "insert-undo-redo",
+        "save-second-document",
+        "preserve-original-window-and-file"
+      ],
+      "expressions": [
+        "y=(x²−4)/2",
+        "y=x+2"
+      ],
+      "intersections": [
+        "交点，横坐标 -2，纵坐标 0，已证明",
+        "交点，横坐标 4，纵坐标 6，已证明"
+      ],
+      "canvasPNGHashesEqual": false,
+      "savedDocumentSHA256": "082f039c4e2e1389a38ec38225cfc83a0126b5a62ed59f30ddf19dea1662e026",
+      "reopenedDocumentSHA256": "082f039c4e2e1389a38ec38225cfc83a0126b5a62ed59f30ddf19dea1662e026",
+      "pointInteraction": {
+        "afterKeyboardMove": [
+          3.199999541,
+          4.000000311
+        ],
+        "afterMouseDrag": [
+          2.999999541,
+          4.000000311
+        ],
+        "afterRedo": [
+          3.199999541,
+          4.000000311
+        ],
+        "afterReopen": [
+          3.199999541,
+          4.000000311
+        ],
+        "afterUndo": [
+          1,
+          2
+        ],
+        "autosave": {
+          "evidence": "AutosaveResults.json",
+          "evidenceSHA256": "cd67f9d64678c37a31670b6901685c97cca3acb86299d7e4c0c98e224e31c0ab",
+          "status": "passed"
+        },
+        "canvasFrame": [
+          212,
+          315,
+          532,
+          393
+        ],
+        "commands": [
+          "mouse-hover",
+          "mouse-drag",
+          "right-arrow-trace",
+          "option-right-arrow",
+          "command-z",
+          "command-z",
+          "command-shift-z",
+          "command-shift-z",
+          "system-save-panel",
+          "system-open-panel"
+        ],
+        "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom",
+        "documentSHA256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+        "firstSavedDocumentSHA256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+        "input": "(1,2)",
+        "mouseTarget": [
+          3,
+          4
+        ],
+        "originalDocumentSHA256After": "082f039c4e2e1389a38ec38225cfc83a0126b5a62ed59f30ddf19dea1662e026",
+        "physicalTrackpadAcceptance": "pending",
+        "reopenedDocumentSHA256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+        "screenPointTolerance": [
+          0.03761398496240601,
+          0.050910585241730276
+        ],
+        "sources": {
+          "dragged": "((7499998852722629/2500000000000000), (2000000155305741/500000000000000))",
+          "initial": "(1,2)",
+          "nudged": "((31999995410890527/10000000000000000), (2000000155305741/500000000000000))"
+        },
+        "status": "passed",
+        "title": "交互点",
+        "viewport": [
+          -10,
+          10,
+          -10,
+          10
+        ]
+      }
+    },
+    "readback": {
+      "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+      "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+      "passed": true,
+      "verificationIssues": [],
+      "crossProtocolResultsEqual": true,
+      "pointCrossProtocolResultsEqual": true,
+      "autosaveCrossProtocolResultsEqual": true,
+      "verifiedCanvases": [
+        {
+          "name": "02-canvas-before-save.png",
+          "width": 532,
+          "height": 354,
+          "sha256": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31"
+        },
+        {
+          "name": "06-canvas-after-reopen.png",
+          "width": 532,
+          "height": 354,
+          "sha256": "9d172ec9faedcaf58a91de6c490072646988f95bc5b44cd0dbdc7d3a1ec37f24"
+        },
+        {
+          "name": "08-original-after-independent-window.png",
+          "width": 532,
+          "height": 354,
+          "sha256": "64cac43c57948221d7ac6b0c0f37c4de81a506c9d64705ed8ffded00344b40f3"
+        }
+      ],
+      "autosaveFileEvidence": {
+        "status": "passed",
+        "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom",
+        "observationSHA256": {
+          "initial-save": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+          "disabled-autosave": "00e27db1dac96e3f1ccbd589cd8255d9c6948b740d048d2fd9bb221f02a72671",
+          "restored-autosave": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+          "reopened": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb"
+        },
+        "disabledObservedAfterEventSeconds": 12.219869000000017,
+        "restoredObservedAfterEventSeconds": 15.808884999999918,
+        "finalDocumentSHA256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+        "allOtherDocumentFieldsPreserved": true,
+        "physicalMacAcceptance": "pending",
+        "evidence": "AutosaveResults.json",
+        "evidenceSHA256": "cd67f9d64678c37a31670b6901685c97cca3acb86299d7e4c0c98e224e31c0ab"
+      }
+    },
+    "autosave": {
+      "originalReceiptSHA256": "cd67f9d64678c37a31670b6901685c97cca3acb86299d7e4c0c98e224e31c0ab",
+      "status": "passed",
+      "manualSaveAfterInitial": false,
+      "windowClosedBeforeRestored": false,
+      "events": [
+        {
+          "issuedUnixTime": 1798711194.827497,
+          "issuedUptime": 1113.6440220833333,
+          "kind": "click-enabled-toggle",
+          "targetEnabled": false
+        },
+        {
+          "issuedUnixTime": 1798711207.459594,
+          "issuedUptime": 1126.2761184583335,
+          "kind": "command-z",
+          "targetEnabled": true
+        }
+      ],
+      "observations": [
+        {
+          "blockID": "E549B475-FD6A-4440-AC77-09B47E6ED6C3",
+          "byteCount": 781,
+          "documentID": "F90171B2-2224-44F1-A2F5-C8AA63F49139",
+          "enabled": true,
+          "fileModificationUnixTime": 1798711191.6985269,
+          "observedUnixTime": 1798711193.895222,
+          "observedUptime": 1112.7117471666668,
+          "revision": "F5CE763D-D4B5-47B8-BA77-C4218F1A7AB9",
+          "sha256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+          "source": "((31999995410890527/10000000000000000), (2000000155305741/500000000000000))",
+          "stage": "initial-save"
+        },
+        {
+          "blockID": "E549B475-FD6A-4440-AC77-09B47E6ED6C3",
+          "byteCount": 782,
+          "documentID": "F90171B2-2224-44F1-A2F5-C8AA63F49139",
+          "enabled": false,
+          "fileModificationUnixTime": 1798711206.142836,
+          "observedUnixTime": 1798711207.0473661,
+          "observedUptime": 1125.8638910833333,
+          "revision": "DAC4A890-527C-4FA1-8FA5-F0C4C49E08E3",
+          "sha256": "00e27db1dac96e3f1ccbd589cd8255d9c6948b740d048d2fd9bb221f02a72671",
+          "source": "((31999995410890527/10000000000000000), (2000000155305741/500000000000000))",
+          "stage": "disabled-autosave"
+        },
+        {
+          "blockID": "E549B475-FD6A-4440-AC77-09B47E6ED6C3",
+          "byteCount": 781,
+          "documentID": "F90171B2-2224-44F1-A2F5-C8AA63F49139",
+          "enabled": true,
+          "fileModificationUnixTime": 1798711222.888196,
+          "observedUnixTime": 1798711223.2684789,
+          "observedUptime": 1142.0850034583334,
+          "revision": "F5CE763D-D4B5-47B8-BA77-C4218F1A7AB9",
+          "sha256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+          "source": "((31999995410890527/10000000000000000), (2000000155305741/500000000000000))",
+          "stage": "restored-autosave"
+        },
+        {
+          "blockID": "E549B475-FD6A-4440-AC77-09B47E6ED6C3",
+          "byteCount": 781,
+          "documentID": "F90171B2-2224-44F1-A2F5-C8AA63F49139",
+          "enabled": true,
+          "fileModificationUnixTime": 1798711222.888196,
+          "observedUnixTime": 1798711252.648079,
+          "observedUptime": 1171.4646037500002,
+          "revision": "F5CE763D-D4B5-47B8-BA77-C4218F1A7AB9",
+          "sha256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+          "source": "((31999995410890527/10000000000000000), (2000000155305741/500000000000000))",
+          "stage": "reopened"
+        }
+      ]
+    },
+    "format": {
+      "path": "NativeResults.json",
+      "SHA256": "f4a25d5c7920c673ae36852a0628c34acba6bb1e89713c3d964644ee57114552",
+      "rawAggregateBytes": 61646484,
+      "parsed": true,
+      "summary": {
+        "schemaVersion": 1,
+        "startedAt": "2026-12-31T09:49:23.241861+00:00",
+        "system": "Darwin",
+        "architecture": "arm64",
+        "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+        "passed": true,
+        "nativeRenderingExecuted": true,
+        "scope": "Actual PNG/PDF helpers, native decoded pixels/pages and explicit document saves. Native UI autosave, accessibility and full product acceptance are not established.",
+        "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+        "binaryDirectory": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers",
+        "app": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+        "resourceDirectory": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Resources",
+        "inspectorSHA256": "2a31db9a305b6a1442986bde2ab2a6343cddcbde0d8eab2338817921520b8b55",
+        "nativeRenderAttempts": 16,
+        "caseCount": 12,
+        "passedCases": 12,
+        "finishedAt": "2026-12-31T09:50:00.910946+00:00",
+        "verificationIssues": [],
+        "failedCases": [],
+        "version": {
+          "build": "66",
+          "displayName": "Axiom 0.1.0 Beta 1",
+          "version": "0.1.0-beta.1"
+        }
+      },
+      "collections": {
+        "verificationIssues": {
+          "type": "list",
+          "count": 0
+        },
+        "results": {
+          "type": "list",
+          "count": 12
+        },
+        "worktreeChanges": {
+          "type": "list",
+          "count": 0
+        },
+        "nativeEnvironment": {
+          "type": "dict",
+          "count": 8
+        },
+        "binarySHA256": {
+          "type": "dict",
+          "count": 2
+        },
+        "adjacentResourceSHA256": {
+          "type": "dict",
+          "count": 8
+        },
+        "scriptSHA256": {
+          "type": "dict",
+          "count": 8
+        },
+        "versionTranscript": {
+          "type": "dict",
+          "count": 3
+        },
+        "version": {
+          "type": "dict",
+          "count": 3
+        },
+        "inspectorCompilation": {
+          "type": "dict",
+          "count": 4
+        },
+        "rawTranscripts": {
+          "type": "dict",
+          "count": 2
+        },
+        "files": {
+          "type": "list",
+          "count": 105
+        },
+        "failedCases": {
+          "type": "list",
+          "count": 0
+        }
+      }
+    },
+    "screenshots": [
+      {
+        "path": "artifacts/native-student-ui/01-entered-curves-and-intersections.png",
+        "sha": "cc5d9c6105482fe3e979e61cce791489b663a863",
+        "SHA256": "4b122b7f77ff5e5a2b8952c56af4f14d178a5d743fed7d5e4463403d9d45238f",
+        "bytes": 201900,
+        "visuallyReviewed": true
+      },
+      {
+        "path": "artifacts/native-student-ui/15-point-after-reopen.png",
+        "sha": "5fcc9b246a1fb12e05559fc40946d4fff1ae04f1",
+        "SHA256": "163843e98600a0a9deb5a7d63d688edd174bb314fdc099b81397317f1e63207f",
+        "bytes": 181508,
+        "visuallyReviewed": true
+      }
+    ],
+    "outstanding": [
+      "The native Canvas AX value is present, but its actual AX node is Disabled.",
+      "Mouse-derived coordinates expand into long rational source strings in the editor.",
+      "The point inspector shows an inapplicable symbolic derivative warning.",
+      "Physical trackpad, VoiceOver operation, listening and complete product acceptance remain pending."
+    ],
+    "canvasProbeReview": {
+      "count": 57,
+      "passed": true,
+      "scope": "Actual serialized pixel probes and reference equations; the original PNGs are retained separately."
+    }
+  },
+  "xunit": [
+    {
+      "archive": "Docs/Evidence/Cloud-Student-506b355.zip",
+      "path": "artifacts/native-source/tests-swift-testing.xml",
+      "SHA256": "26f38d9fc4cf68328d9467870b9656d55df0c0177575eb45a94feee58a610fab",
+      "caseCount": 5,
+      "failures": [],
+      "skipped": 0,
+      "printedCasesTruncated": false
+    },
+    {
+      "archive": "Docs/Evidence/Cloud-Student-506b355.zip",
+      "path": "artifacts/native-tone/tests-swift-testing.xml",
+      "SHA256": "4d4b9029bfabdfe9269ac87722a80b8fed14a98e9ac3445dcf4d8926882081af",
+      "caseCount": 0,
+      "failures": [],
+      "skipped": 0,
+      "printedCasesTruncated": false
+    },
+    {
+      "archive": "Docs/Evidence/Cloud-Student-506b355.zip",
+      "path": "artifacts/native-tone/tests.xml",
+      "SHA256": "2b277d7f7e58df68b9ce644b8ce7d10c02d470a7c99e1df58fcbaf0f1da7b3b5",
+      "caseCount": 5,
+      "failures": [],
+      "skipped": 0,
+      "printedCasesTruncated": false
+    },
+    {
+      "archive": "Docs/Evidence/Cloud-Core-d47f6f6.zip",
+      "path": "artifacts/portable-tests-swift-testing.xml",
+      "SHA256": "4b22c6c380fb61bdfdf8604f88d71583c9ffbb69893be8298a4f6a39cd4d9d83",
+      "caseCount": 73,
+      "failures": [],
+      "skipped": 0,
+      "printedCasesTruncated": false
+    },
+    {
+      "archive": "Docs/Evidence/Cloud-Core-d47f6f6.zip",
+      "path": "artifacts/portable-tests.xml",
+      "SHA256": "8d9e2f545f1229b3a8b035e0599bce9ea430bfd1c23c62e6daada0275a8eeab2",
+      "caseCount": 1286,
+      "failures": [],
+      "skipped": 0,
+      "printedCasesTruncated": true
+    }
+  ],
+  "portable": {
+    "sourceCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+    "sourceFingerprint": "520176416ab826161e9737fa0fb86bb7f324efde5bfc489ef4d5ffb1cf6a057d",
+    "run": 52940573415,
+    "job": 163905474610,
+    "passed": true,
+    "actualExecutableSuites": 54,
+    "xctest": 1286,
+    "swiftTesting": 73,
+    "xmlFailures": 0,
+    "xmlSkipped": 0
+  },
+  "exclusions": [
+    "Old native-student-artifact-replay files contained in the portable archive are transport controls; they are not native UI executions for d47f6f6 or 506b355.",
+    "This reader does not rerun native tests or constitute physical acceptance."
+  ],
+  "fullTargetAcceptance": "pending for all original 358 requirements"
+}

@@ -63,7 +63,12 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
                 value.isLetter || value.isNumber || value == "_" || value == "'"
             }
             let end = output.reversed().drop(while: { $0.isWhitespace })
-            if let last = end.first, namePart(last) {
+            // Grouped subscripts end in a brace before normalization.
+            // The same lexer maps prime glyphs and infinity to identifier
+            // characters. Preserve the boundary before that conversion.
+            if let last = end.first, "}′″‴∞".contains(last) {
+                output.append("*")
+            } else if let last = end.first, namePart(last) {
                 let word = String(end.prefix(while: namePart).reversed())
                 if ["and", "or", "not", "for", "with"].contains(word) {
                     if output.last?.isWhitespace == false { output.append(" ") }
