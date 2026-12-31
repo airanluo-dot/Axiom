@@ -1,5 +1,38 @@
 # Axiom development continuation
 
+## Verified original Mac point workflow and independent Build 66 portable run
+
+Branch `codex/cloud-computation-20261231` at `a60b69cb858e6746556f6011207fae4815be1aac`. Results here are bound to
+their original trees. The [Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52941743467) used `506b355e1633a115a0a245347672065078fb8020`, an
+Apple Silicon VirtualMac2,1 with macOS 27.0.1 and Xcode 27.1. All five source,
+appearance, AX and SVG tests and five native audio/layout methods passed.
+[Archive comparison](Evidence/Cloud-NativeRun-506b355.json) checked the [52 UI attachments](Evidence/Cloud-Student-506b355.zip)
+against the actual xcresult envelope and the [104 format files](Evidence/Cloud-NativeFormat-506b355.zip)
+against their hashes. Twelve exchanges completed with eighteen inspections.
+The original SVG matched all 36 samples at each scale. All three downloaded
+archives matched GitHub SHA-256. The full xcresult stays on GitHub.
+
+The typed curves showed (−2,0) and (4,6). All 57 Canvas probes passed. Of the
+532 × 354 pixels, 67 changed after reopening and 66 after returning from a second
+window, both in small pointer regions. Original and reopened JSON bytes matched.
+The third document recorded (2.999999541, 4.000000311) after drag and
+(3.199999541, 4.000000311) after the keypress. Undo restored (1,2), redo and
+reopen restored the nudged location. The still-open document autosaved disable
+and undo after 12.22 s and 15.81 s. Both actual adapters read the files.
+
+The hover value is now correct, but AX marks it Disabled. Mouse-derived
+decimal coordinates also expand into long fractions and a point should not
+show symbolic derivative errors. Fix Plot2DView, WorkspacePlotInteractions
+and WorkspaceInspector. Retest with python3 script/test_native_student_ui.py
+--app dist/Axiom.app --output artifacts/native-student-ui on Apple Silicon.
+Manual VoiceOver, physical trackpad, listening and release acceptance are open.
+
+The separate [PR 2 Linux result](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415/job/163905474610)
+was `d47f6f677b335a8c57b00918d9ad853a11a9e798`, the same tree as `2348378`. Rechecked
+[the original archive](Evidence/Cloud-Core-d47f6f6.zip), SHA-256 `a7e9a2868d59f07a8cb0f9768ccec241e64a340c9580ee53c3244b8a9f28a3a1`,
+1,286 XCTest, 73 Swift Testing and 54 executable suites, with no skipped tests.
+That source predates the AX fix, native help and later mathematics.
+
 ## FormulaEdits66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `55f455123d8760f66a220b8bb313ef86b0145005`. The source fingerprint is

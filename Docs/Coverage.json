@@ -3027,7 +3027,7 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3038,6 +3038,14 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "The original point rendered. No mouse drag ran after the preceding trace failure."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Real point hover and mouse drag from (1,2), keyboard nudge, two undo/redo operations, open window autosave and helper readbacks."
         }
       ]
     },
@@ -3047,7 +3055,7 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3058,6 +3066,14 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "92d1709 displayed the correct trace on hover, but the Canvas had no accessible value. The end-to-end point assertion failed."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "The original hover assertion now saw x=1 and y=2. Keyboard arrow tracing, reopen and helper agreement passed. The observed AX enabled state still requires correction."
         }
       ]
     },
@@ -5913,6 +5929,14 @@
           "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "scope": "Real Command-Z reduced the second document to one block and preserved the original file."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Single undo per drag and nudge. Disabled state reverted by Undo on disk."
         }
       ]
     },
@@ -5965,6 +5989,14 @@
           "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "scope": "Real Command-Shift-Z restored the second block. Subsequent native save and helper reads preserved both documents."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Two native Redo operations restored the dragged and then nudged sources."
         }
       ]
     },
@@ -7271,6 +7303,14 @@
           "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "scope": "Native source field and input composition passed along with system Open, Save and ordered undo and redo."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Real keyboard trace, Option-Right, undo and redo through XCUITest."
         }
       ]
     },
@@ -7343,6 +7383,14 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "Two actual open windows with disjoint block and document IDs, native undo and redo."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Original graph and second document have independent window state, identifiers and persisted content."
         }
       ]
     },
@@ -7396,6 +7444,14 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "XCUITest did not receive the Canvas string value after a real hover. Manual VoiceOver testing remains pending."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "The readout now contains the correct string but the actual AX dump marks it Disabled. VoiceOver and enabled actions require further testing."
         }
       ]
     },
@@ -7678,13 +7734,21 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
           "sourceCommit": "ae1f2d95051b0f639657b0f9b7ccbf1aef41d0df",
           "record": "Docs/NativeAutosaveValidation.md",
           "scope": "Open-document edit and Undo autosave path implemented and checker controls separately recorded. Actual native autosave remains unexecuted; final pending and not_run are unchanged."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Four SHA-256 checked file observations, an open window disable and undo without manual save. Reopened and both adapters agreed."
         }
       ]
     },
@@ -8064,6 +8128,14 @@
           "sourceFingerprint": "da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517",
           "record": "Docs/Evidence/Cloud-SVGDiscovery65.json",
           "scope": "Both portable SVG byte-preservation flows passed. Actual AppKit raster and scale checks require the combined Mac run."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "AppKit decoded the original SVG, 36 interior probes at each of 1x and 2x had zero maximum channel error against a separate PNG input. No UI import inferred."
         }
       ]
     },
@@ -8156,6 +8228,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
           "record": "Docs/Evidence/Cloud-NativeRun-92d1709.json",
           "scope": "PNG-to-PDF, multipage PDF, graph PDF and pagination through CLI and MCP."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "12 native format exchanges across PNG and PDF inputs, graphs and pagination."
         }
       ]
     },
@@ -8200,6 +8280,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
           "record": "Docs/Evidence/Cloud-NativeRun-92d1709.json",
           "scope": "Original asset PNG and graph PNG exports, native output pixels in both helper orders."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Image and graph outputs read back on Mac in both helper orders."
         }
       ]
     },
@@ -9276,6 +9364,14 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "Five native offline AVAudioEngine and CoreText tests passed. Physical listening was not attempted."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "All five AVAudioEngine offline and layout methods executed. No speaker or listening acceptance."
         }
       ]
     }
@@ -9284,11 +9380,11 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "55f455123d8760f66a220b8bb313ef86b0145005",
+    "implementationParent": "a60b69cb858e6746556f6011207fae4815be1aac",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The local baseline matched all 18 recorded editor rows. Twelve generated expressions failed, including the incorrect value 100 instead of 6 for a variable followed by a root. With the merged fix all 21 selected editor tests passed and either adapter returned 18/18 correct values. The 10 context cases and 10 parse/value checks on four retained recognition outputs also passed. The latter did not run OCR.",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
+    "validation": "Independent archive and document readback for 506b355 and separate original PR 2 portable XML and all 54 helper suites for d47f6f6.",
+    "ciStatus": "Verified source-specific movable point, native rendering and autosave results at 506b355. AX still reports Disabled. The combined source has no final Mac or physical acceptance.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -9412,9 +9508,9 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+    "sourceFingerprint": "e02c3fc6544327a8452a62af40e302a84d3c0f784ed91a5c47e5f9143131495f",
     "moduleReferenceResults": "Docs/Evidence/Cloud-FormulaEdits66.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
-    "previousCIResults": "Docs/Evidence/Cloud-Student-92d1709.zip"
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+    "previousCIResults": "Docs/Evidence/Cloud-NativeRun-506b355.json"
   }
 }
