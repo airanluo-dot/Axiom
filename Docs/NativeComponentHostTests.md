@@ -77,3 +77,10 @@ python3 script/test_native_component_host.py --self-test
 只读 Ubuntu [run 52963843828 / job 163982977478](https://github.com/airanluo-dot/Axiom/actions/runs/52963843828/job/163982977478) 以 reader 源码 `443504ca3f48099d7cd78b5f52643758e0db4356` 实际下载原 ZIP，并核对其 172375 字节及上述 SHA256 完全一致。归档已永久保存为 [NativeComponentHost-Mac-1da3cf9.zip](Evidence/NativeComponentHost-Mac-1da3cf9.zip)，逐文件原字节清单见 [NativeComponentHost-ArtifactReadback-1da3cf9.json](Evidence/NativeComponentHost-ArtifactReadback-1da3cf9.json)，完整 reader 日志为 [NativeComponentHost-ArtifactReadback-1da3cf9.log](Evidence/NativeComponentHost-ArtifactReadback-1da3cf9.log)。该读取没有运行 App 或任何测试。
 
 原 [actual-build-settings.stderr.log](Evidence/NativeComponentHost-SettingsFailure-1da3cf9.log) 为 491 字节、SHA256 `969795b679de93dc2f2244a713cbbe9e10380e598a659006d7a17d10be3911f0`，与原 Results 记录一致。它报告当前 scheme 的 buildables supported platforms 为空，并且 show-build-settings 请求找不到 `{ platform:macOS, arch:arm64 }`。同 destination 的明确 `build-for-testing` 已成功；此测试专用 scheme 只有 `buildForTesting=YES`、`buildForRunning=NO`。下一修复应令查询明确选择测试构建动作，不能据此修改原点坐标组件或降低平台要求。
+
+
+### 针对首次真实阻塞的 runner 候选
+
+设置查询改为显式 `build-for-testing -showBuildSettings -json`，保留相同 scheme、Debug、独立 DerivedData、Mac ARM64 destination 和原严格设置核对。该测试专用 scheme、当前产品和三条组件方法不变；首次编译成功也不能代替后续三方法执行。
+
+构建成功即复制原生成的 xctestrun，避免后续设置诊断失败时丢失这一原件。每个非零命令在原 stdout/stderr 文件不变的同时，将各自最后最多 65536 字节按完整原文件字节数/SHA256、明确起止字节和 4096 字符 Base64 分帧写入实际 CI 日志，并另外打印转义后的可读文本。小日志完整保留，超限时明确标为后缀，`required` 的失败检查和非零返回不变。新增一个便携控制方法实际检查空日志、非法 UTF-8 和超限后缀的无损帧还原；此前五个门禁保持原样。保存候选时该新增控制和修复后的真实 App 执行仍待下一次同源 CI，不能写成已通过。
