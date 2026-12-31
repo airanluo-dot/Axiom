@@ -30,7 +30,8 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
         with:
           path: .native-math
           key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
@@ -43,6 +44,12 @@ jobs:
           python3 script/verify_swiftmath.py 2>&1 | tee artifacts/statistical-plot-fences/swiftmath-check.log
           python3 script/version.py
           python3 -m py_compile script/test_statistical_plot_fences_reference.py
+      - name: Preserve verified dependencies even if a mathematical assertion fails
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
       - name: Identify the actual checkout
         id: identity
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
