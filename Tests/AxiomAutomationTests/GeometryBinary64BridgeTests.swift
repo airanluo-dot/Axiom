@@ -148,4 +148,50 @@ final class GeometryBinary64BridgeTests: XCTestCase {
         XCTAssertEqual(actual.c, -3 * tiny)
         XCTAssertEqual(actual, try GeometryLine(through: first, and: last))
     }
+
+    func testSharedSegmentInterpolationPreservesRealZeroBitsWithoutChangingExactness() throws {
+        let source = try MathSegment(start: MathPoint([.real(-0.0), .real(-0.0)]),
+                                     end: MathPoint([.real(1), .real(-0.0)]))
+        for parameter: Double in [0, 0.25, 1, 2] {
+            let point = try source.interpolated(at: .real(parameter))
+            XCTAssertFalse(point.isExact)
+            XCTAssertEqual(try point.y.requireReal().bitPattern, (-0.0).bitPattern)
+            if parameter == 0 { XCTAssertEqual(try point.x.requireReal().bitPattern, (-0.0).bitPattern) }
+            else { XCTAssertEqual(try point.x.requireReal(), parameter) }
+        }
+        let mixed = try MathSegment(start: MathPoint([.real(0), .real(-0.0)]),
+                                    end: MathPoint([.real(1), .real(0.0)]))
+        XCTAssertEqual(try mixed.interpolated(at: .real(0)).y.requireReal().bitPattern, (-0.0).bitPattern)
+        XCTAssertEqual(try mixed.interpolated(at: .real(1)).y.requireReal().bitPattern, 0.0.bitPattern)
+        XCTAssertEqual(try mixed.interpolated(at: .real(0.25)).y.requireReal().bitPattern, 0.0.bitPattern)
+        let exact = try MathSegment(start: MathPoint([.integer(0), .integer(0)]),
+                                    end: MathPoint([.integer(1), .integer(0)]))
+        XCTAssertEqual(try exact.interpolated(at: .exact(Rational(1, 4))).y, .integer(0))
+        XCTAssertTrue(try exact.interpolated(at: .exact(Rational(1, 4))).isExact)
+        XCTAssertFalse(try exact.interpolated(at: .real(0)).isExact)
+    }
+
+    func testDerivedSegmentGliderKeepsNegativeZeroAfterDocumentReopening() throws {
+        for parameter: Double in [0, 0.25, 1] {
+            let geometry = GeometryDocument(nodes: [
+                GeometryNode(id: "a", construction: .freePoint(.init(x: -0.0, y: -0.0))),
+                GeometryNode(id: "b", construction: .freePoint(.init(x: 1, y: -0.0))),
+                GeometryNode(id: "s", construction: .segment(from: "a", to: "b")),
+                GeometryNode(id: "g", construction: .pointOnSegment(segment: "s", parameter: parameter))
+            ])
+            let (document, id) = try reopened(geometry)
+            let snapshot = try WorkspaceGeometryEvaluator.evaluate(blockID: id, in: document)
+            let point = try XCTUnwrap(snapshot.values["g"]?.pointValue)
+            XCTAssertEqual(try point.y.requireReal().bitPattern, (-0.0).bitPattern)
+            if parameter == 0 { XCTAssertEqual(try point.x.requireReal().bitPattern, (-0.0).bitPattern) }
+            guard case .point(let rendered)? = snapshot.renderValues["g"] else {
+                XCTFail("Missing dependent glider"); continue
+            }
+            XCTAssertEqual(rendered.y.bitPattern, (-0.0).bitPattern)
+            let native = try GeometrySegment(start: .init(x: -0.0, y: -0.0), end: .init(x: 1, y: -0.0))
+                .interpolated(at: parameter)
+            XCTAssertEqual(rendered.x.bitPattern, native.x.bitPattern)
+            XCTAssertEqual(rendered.y.bitPattern, native.y.bitPattern)
+        }
+    }
 }

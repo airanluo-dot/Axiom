@@ -1235,6 +1235,114 @@
         ],
         "basis": "The original stored binary64 points define a line with representable normalized coefficients. Exact source differences and determinant are normalized before final projection; intermediate homogeneous coefficient range is not the line's final range."
       }
+    },
+    {
+      "id": "glider-negative-zero-start-y",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "arg(complex(-1,glider(segment((z,z),(1,z)),0).y))",
+          "variables": {
+            "z": -0.0
+          },
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-3.1415926535897932384626433832795028841971693993751",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ],
+        "basis": "A retained binary64 negative-zero component selects the negative real-axis argument -pi. This tests the actual mathematical branch, independently of JSON formatting of zero."
+      }
+    },
+    {
+      "id": "glider-negative-zero-interior-y",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "arg(complex(-1,glider(segment((z,z),(1,z)),0.25).y))",
+          "variables": {
+            "z": -0.0
+          },
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-3.1415926535897932384626433832795028841971693993751",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ],
+        "basis": "A retained binary64 negative-zero component selects the negative real-axis argument -pi. This tests the actual mathematical branch, independently of JSON formatting of zero."
+      }
+    },
+    {
+      "id": "glider-negative-zero-end-y",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "arg(complex(-1,glider(segment((z,z),(1,z)),1).y))",
+          "variables": {
+            "z": -0.0
+          },
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-3.1415926535897932384626433832795028841971693993751",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ],
+        "basis": "A retained binary64 negative-zero component selects the negative real-axis argument -pi. This tests the actual mathematical branch, independently of JSON formatting of zero."
+      }
+    },
+    {
+      "id": "glider-negative-zero-start-x",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "arg(complex(-1,glider(segment((z,z),(1,z)),0).x))",
+          "variables": {
+            "z": -0.0
+          },
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-3.1415926535897932384626433832795028841971693993751",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-004",
+          "GEO-016"
+        ],
+        "basis": "A retained binary64 negative-zero component selects the negative real-axis argument -pi. This tests the actual mathematical branch, independently of JSON formatting of zero."
+      }
     }
   ]
 }

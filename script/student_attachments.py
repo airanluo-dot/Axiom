@@ -16,9 +16,10 @@ STEPS = {'00-empty-workspace', '01-entered-curves-and-intersections', '02-canvas
          '07-location', '07-system-save-panel', '08-original-after-independent-window',
          '09-point-before-drag', '10-point-after-drag', '11-point-after-keyboard',
          '12-point-after-redo', '13-location', '13-system-save-panel',
+         '13-autosave-initial', '13-autosave-disabled', '13-autosave-restored',
          '14-location', '14-system-open-panel', '15-point-after-reopen',
          '99-final-ui-state', 'failure'}
-ALLOWED = {'UIResults.json', '00-open-panel-accessibility.txt'} | {
+ALLOWED = {'UIResults.json', 'AutosaveResults.json', '00-open-panel-accessibility.txt'} | {
     name+suffix for name in STEPS for suffix in ('.png', '-accessibility.txt')}
 MAX_BYTES = 128 * 1024 * 1024
 
@@ -90,6 +91,23 @@ def export_evidence(output, expected_app=None):
                       and canvas['png'].endswith('.png')
                       and ledger['files'][canvas['png']] == canvas.get('pngSHA256'),
                       'Canvas bytes differ from ' + key)
+        point = ui.get('pointInteraction', {})
+        binding = point.get('autosave') if isinstance(point, dict) else None
+        if binding is not None:
+            check(isinstance(binding, dict) and binding.get('status') == 'passed'
+                  and binding.get('evidence') == 'AutosaveResults.json'
+                  and 'AutosaveResults.json' in files
+                  and ledger['files']['AutosaveResults.json'] == binding.get('evidenceSHA256'),
+                  'Autosave receipt differs from the retained XCTest attachment')
+        # Older native receipts did not claim autosave. Transport remains
+        # backward compatible; the current runner separately requires it.
+        if 'AutosaveResults.json' in files:
+            autosave = parse_json(files['AutosaveResults.json'])
+            check(autosave.get('kind') == 'axiom-native-autosave'
+                  and type(autosave.get('schemaVersion')) is int and autosave['schemaVersion'] == 1
+                  and autosave.get('status') in ('running', 'awaiting-reopen', 'failed', 'passed')
+                  and autosave.get('documentPath') == str(output.resolve()/'Documents/DraggedPoint.axiom'),
+                  'Malformed or unrelated autosave diagnostic attachment')
     for name in files:
         target = output/name
         check(not target.exists() and not target.is_symlink(), 'Prior evidence must be preserved')

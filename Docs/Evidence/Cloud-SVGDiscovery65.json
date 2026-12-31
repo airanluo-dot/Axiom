@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:21:58.256090+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "7914bf959dab7f47057fd94c874189aa47ca3859",
+  "sourceFingerprint": "da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomAppTests/NativeSVGImageTests.swift",
+    "python3 script/test_format_roundtrip_reference.py"
+  ],
+  "summary": "Integrated 72c5636 and required named native test execution alongside actual AppKit SVG raster evidence. Linux parsed the Apple source and passed the 60 shared exchanges. The XML checker recognized the original three appearance/source cases and the historical recognition case. It rejected an older report without the required SVG test. No Linux raster result is asserted.",
+  "details": {
+    "incomingSource": "72c56362adf17ffd8d22200ba08e4e2ab3b2123a",
+    "nativeAppKitTestExecuted": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FILES-024": "Both portable SVG byte-preservation flows passed. Actual AppKit raster and scale checks require the combined Mac run."
+  },
+  "files": [
+    {
+      "path": "artifacts/format-roundtrip/ReferenceResults.json",
+      "bytes": 2426261,
+      "sha256": "1e36d0cb29bf2031af9c53d829f043c80b543321f54f8e9377928b85569f1f3c"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SVGDiscovery65.zip",
+    "sha256": "3b1b408a3538be6b67370cfaf627e9f79f9099f5f661f21bd83dab3553c82e50",
+    "bytes": 210174
+  }
+}

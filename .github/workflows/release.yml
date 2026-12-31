@@ -22,12 +22,15 @@ jobs:
       - run: python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
       - run: python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
       - run: ./script/make_distribution.sh
-      - run: python3 script/native_swift_test.py --parallel
+      - run: python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml
         env:
           AXIOM_NATIVE_APP_BUNDLE: dist/Axiom.app
           AXIOM_FORMULA_MODEL_DIRECTORY: artifacts/formula-model/compiled
           AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/formula-model-probe/fixtures
           AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
+          AXIOM_RENDER_FIXTURE_OUTPUT: artifacts/rendering
+          AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
+      - run: python3 script/check_native_methods.py
       - run: python3 script/run_reference_checks.py
       - run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
       - run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json

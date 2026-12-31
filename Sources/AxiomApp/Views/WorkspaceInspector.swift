@@ -173,13 +173,7 @@ struct WorkspaceInspector: View {
                 }
             }
             if workspace.mode == .learning {
-                Section(bilingual ? "术语 / Concepts" : "术语") {
-                    Text("定义域：表达式有意义的输入集合。")
-                    Text("零点：函数值为 0 的位置。")
-                    Text("驻点：可导函数的导数为 0 的候选点；不一定是极值。")
-                    Text("交点：两条关系同时成立的坐标。")
-                }
-                .font(.caption).foregroundStyle(.secondary)
+                LearningConceptSection(bilingual: bilingual)
             }
         }
         .formStyle(.grouped)
@@ -279,6 +273,44 @@ struct WorkspaceInspector: View {
         case .failure(let error): analysis = nil; analysisError = error.localizedDescription
         }
         analyzing = false
+    }
+}
+private struct LearningConceptSection: View {
+    let bilingual: Bool
+    @State private var query = ""
+    @State private var showAll = false
+
+    var body: some View {
+        Section(bilingual ? "术语 / Concepts" : "术语") {
+            TextField("搜索中文或英文术语", text: $query)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("workspace.concepts.search")
+            let matches = LearningReference.search(query)
+            let limited = query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            if matches.isEmpty {
+                Text("未找到匹配的术语").foregroundStyle(.secondary)
+            }
+            ForEach(limited && !showAll ? Array(matches.prefix(4)) : matches) { item in
+                DisclosureGroup {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(item.explanationChinese)
+                        if bilingual { Text(item.explanationEnglish).foregroundStyle(.secondary) }
+                        Text(item.example).font(.system(.body, design: .serif))
+                    }
+                    .textSelection(.enabled)
+                    .padding(.vertical, 4)
+                } label: {
+                    Text(item.title(bilingual: bilingual))
+                }
+                .accessibilityIdentifier("workspace.concepts." + item.id)
+            }
+            if limited {
+                Button(showAll ? "只显示常用术语" : "查看全部 \(matches.count) 个术语") { showAll.toggle() }
+                    .buttonStyle(.link)
+                    .accessibilityIdentifier("workspace.concepts.all")
+            }
+        }
+        .font(.callout)
     }
 }
 #endif

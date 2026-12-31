@@ -192,3 +192,17 @@ Original tolerances and original 17 requests remain unchanged.
 See [linear projection evidence](GeometryLinearProjectionRange.md) for the
 remaining failure and correction. All original coverage IDs remain partial
 and pending full native acceptance.
+
+## Latest source-specific verification
+
+The final geometry-focused [run 52938364155](https://github.com/airanluo-dot/Axiom/actions/runs/52938364155)
+tested `b5c2bdc2a3fac19e43369ba02bb654921e04076f`: 154 selected XCTest, 20/20 range,
+17/17 residual, 22/22 linear and 152/152 planar checks passed through both
+actual helpers. The four independent Fraction-numerator controls passed.
+All earlier failures and the later derived-glider signed-zero counterexamples
+remain preserved. Full raw results and the six original-ID audit are in
+`Docs/Evidence/GeometryLinear-Passed/`; the
+[linear projection record](GeometryLinearProjectionRange.md) identifies
+the preserved cloud changes and final shared-zero correction. These are
+Linux results. macOS UI and full original requirement acceptance remain
+pending separately.

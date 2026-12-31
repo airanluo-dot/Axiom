@@ -202,6 +202,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "Darwin elementary 140/140 for ABI, CLI and MCP. Hyperbolic 98 ABI and 94 per helper. Arithmetic 36 per helper."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
+          "record": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
+          "scope": "Negative-axis argument after real glider interpolation, alongside hyperbolic, elementary and arithmetic regressions."
         }
       ]
     },
@@ -386,6 +392,12 @@
           "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
           "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
           "scope": "Affine angle origins retained in workspace and component evaluation. Explicit raw rebindings stay numeric."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "0941b011819b7ad3c05f457add18ff1d259c39fe920e454402f432792978801f",
+          "record": "Docs/Evidence/Cloud-HistoricalReadback65.json",
+          "scope": "Replayed the original large integer sine with both real and exact inputs and an independent libm reference."
         }
       ]
     },
@@ -3753,6 +3765,20 @@
           "sourceFingerprint": "e0ee1c9e2e9190b7356bcccbb148160eee66c7e934ad414178256b2d4da8b8e5",
           "record": "Docs/Evidence/Cloud-StoredLineInputs65.json",
           "scope": "Unrepresentable glider still requires the original resource_limit, with additional diagnostic checks."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
+          "record": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
+          "scope": "Signed zero, mixed endpoints, extrapolation, three-dimensional coordinates, exact types and underflow."
+        },
+        {
+          "build": 65,
+          "sourceCommit": "b5c2bdc2a3fac19e43369ba02bb654921e04076f",
+          "sourceFingerprint": "15ac4a0493f38e94e3877874f633756d685071275b0fa39a306fe48f064afc11",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
+          "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
+          "scope": "Independent Linux CI at b5c2bdc. Verified source tree, 154 actual cases and all four original protocol suites."
         }
       ]
     },
@@ -4144,6 +4170,26 @@
           "sourceFingerprint": "bd6655673357e72868b1541699a73749e60db07729d78c265a234a100a40351b",
           "record": "Docs/Evidence/Cloud-LinearSupport65.json",
           "scope": "Stable failing node and the original resource_limit value survive independent request UUIDs."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
+          "record": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
+          "scope": "Native, typed and saved/reopened segment gliders agree on original live input signs."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "5c8b73eff28dd9940fe0b57b498e0aa3471e5c3bbebf97d758c0e2de3bba95b9",
+          "record": "Docs/Evidence/Cloud-GliderIntegration65.json",
+          "scope": "Direct and typed segment endpoints, signed constant axes, extrapolation, workspace reopening and negative-axis arguments remain aligned."
+        },
+        {
+          "build": 65,
+          "sourceCommit": "b5c2bdc2a3fac19e43369ba02bb654921e04076f",
+          "sourceFingerprint": "15ac4a0493f38e94e3877874f633756d685071275b0fa39a306fe48f064afc11",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
+          "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
+          "scope": "Independent Linux CI at b5c2bdc. Verified source tree, 154 actual cases and all four original protocol suites."
         }
       ]
     },
@@ -4598,6 +4644,14 @@
           "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
           "record": "Docs/Evidence/Cloud-LinearRange65.json",
           "scope": "The true linear residual decides the tolerance tie. Original length and planar controls still pass."
+        },
+        {
+          "build": 65,
+          "sourceCommit": "b5c2bdc2a3fac19e43369ba02bb654921e04076f",
+          "sourceFingerprint": "15ac4a0493f38e94e3877874f633756d685071275b0fa39a306fe48f064afc11",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
+          "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
+          "scope": "Independent Linux CI at b5c2bdc. Verified source tree, 154 actual cases and all four original protocol suites."
         }
       ]
     },
@@ -6247,6 +6301,12 @@
           "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
           "record": "Docs/Evidence/Cloud-NaturalContext65.json",
           "scope": "Bilingual previews and execution, explicit variables and document functions. No unrestricted language understanding claim."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "d34029136562764619e714be79cb6f01b3fc95bc964791df4061380c9fd3d2c8",
+          "record": "Docs/Evidence/Cloud-NaturalHistory65.json",
+          "scope": "Both CLI and MCP and two independent source snapshots, with unchanged fixture hash."
         }
       ]
     },
@@ -6775,9 +6835,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
+          "record": "Docs/Evidence/Cloud-LearningTerms65.json",
+          "scope": "Shared Chinese and English names and explanations, search, dynamic rule titles and fallback. Layout and VoiceOver review remain open."
+        }
+      ]
     },
     {
       "id": "LEARN-009",
@@ -6803,9 +6870,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
+          "record": "Docs/Evidence/Cloud-LearningTerms65.json",
+          "scope": "32 concepts with examples, including stationary points, removable discontinuities and extraneous roots."
+        }
+      ]
     },
     {
       "id": "LEARN-011",
@@ -7801,6 +7875,12 @@
           "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
           "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
           "scope": "SVG original bytes, format, name, and image block after JSON persistence. Native display pending."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517",
+          "record": "Docs/Evidence/Cloud-SVGDiscovery65.json",
+          "scope": "Both portable SVG byte-preservation flows passed. Actual AppKit raster and scale checks require the combined Mac run."
         }
       ]
     },
@@ -8459,9 +8539,16 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
+          "record": "Docs/Evidence/Cloud-LearningTerms65.json",
+          "scope": "The learning.terms tool has a read-only description, schema and working example in the Agent guide."
+        }
+      ]
     },
     {
       "id": "AGENT-019",
@@ -8502,6 +8589,12 @@
           "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
           "record": "Docs/Evidence/Cloud-NaturalContext65.json",
           "scope": "Preview, direct dispatch and natural execution use the same definition and bound inputs."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "0941b011819b7ad3c05f457add18ff1d259c39fe920e454402f432792978801f",
+          "record": "Docs/Evidence/Cloud-HistoricalReadback65.json",
+          "scope": "Current executable replies match for the four original numerical risks."
         }
       ]
     },
@@ -8949,19 +9042,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The nonmusical sine renderer is now shared between the actual source node and direct numerical tests. Silent output is flagged explicitly. An unrepresentable nonzero Float32 amplitude is rejected before changing the active controls. Linux passed 23 XCTest, three real sample-generation tests, 39 references per interface and four checker controls. The tested buffers stayed continuous across size changes and returned to zero after a fade.",
+    "validation": "Integrated the open-document autosave and undo flow from ae1f2d9. The new controls verified 21 acceptance and refusal paths without writing a workspace. Both previous Mac archives and the old two-window file remain readable. The added negative execution confirmed that ordinary readback cannot satisfy an autosave requirement.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "a55b817be366173d1cd0142e34194a39ce79c3e1",
+    "implementationParent": "03fdcbb7e0c453e182ba29b0a0a492b395276bf8",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "0daac2f99705edd7d5255a8fdb20cb490320570cb1a0be1cb9ce02320985043f",
+    "sourceFingerprint": "e88314f9476284a922bb336065de620c90099fc731f28a57ecaab1f7ba986b80",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ToneSamples65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-AutosaveControls65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",
@@ -9038,6 +9131,8 @@
       "nativeUITests": 1,
       "physicalAcceptance": "pending",
       "currentCandidateNativeExecution": "pending"
-    }
+    },
+    "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
+    "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
   }
 }

@@ -6,6 +6,8 @@ operations are document.open, analyze, plot2d and plot.interaction. Without a ge
 UIResults.json this is solely a shared readback check, not native UI evidence.
 """
 import argparse
+import base64
+import copy
 from datetime import datetime, timezone
 from fractions import Fraction
 import hashlib
@@ -19,7 +21,7 @@ import sys
 import time
 
 from test_student_workflow import EXPRESSIONS, check_intersections
-from extract_native_student_evidence import verify_ui_document_binding
+from extract_native_student_evidence import TEST_NAME, parse_json, verify_ui_document_binding
 
 ROOT = Path(__file__).resolve().parents[1]
 BOUNDS = {'xMin': -10, 'xMax': 10, 'yMin': -10, 'yMax': 10}
@@ -228,6 +230,194 @@ def check_point_interaction(ui, original, directory, before_file):
     return path, data, checksum, moved
 
 
+def check_autosave_record(record, expected_path, final_bytes, first_hash, expected_source):
+    """Validate retained bytes; never create a workspace from an attachment."""
+    require(isinstance(record, dict) and type(record.get('schemaVersion')) is int
+            and record['schemaVersion'] == 1 and record.get('kind') == 'axiom-native-autosave'
+            and record.get('test') == TEST_NAME and record.get('status') == 'passed',
+            'Missing completed native autosave evidence')
+    require(record.get('documentPath') == str(expected_path)
+            and record.get('currentStep') == 'reopened-without-manual-save'
+            and record.get('manualSaveAfterInitial') is False
+            and record.get('windowClosedBeforeRestored') is False
+            and type(record.get('waitTimeoutSeconds')) is int and record['waitTimeoutSeconds'] == 90,
+            'Autosave did not preserve the open-document/no-manual-save contract')
+    control = record.get('control')
+    require(isinstance(control, dict) and control.get('label') == '启用二维图像'
+            and type(control.get('elementType')) is int and control['elementType'] >= 0,
+            'Autosave did not operate the actual visible enablement control')
+    events, observations = record.get('events'), record.get('observations')
+    require(isinstance(events, list) and len(events) == 2 and
+            all(isinstance(item, dict) for item in events), 'Missing or extra autosave UI events')
+    for event, kind, enabled in zip(events, ('click-enabled-toggle', 'command-z'), (False, True)):
+        require(event.get('kind') == kind and event.get('targetEnabled') is enabled,
+                'Autosave edit/Undo events differ')
+        for key in ('issuedUnixTime', 'issuedUptime'):
+            value = event.get(key)
+            require(type(value) in (int, float) and math.isfinite(value) and value > 0,
+                    'Invalid actual autosave event time')
+    require(isinstance(observations, list) and len(observations) == 4 and
+            all(isinstance(item, dict) for item in observations),
+            'Autosave requires initial, disabled, restored and reopened disk observations')
+    contents, hashes, times, normalized = [], [], [], []
+    stages = ('initial-save', 'disabled-autosave', 'restored-autosave', 'reopened')
+    for item, stage, enabled in zip(observations, stages, (True, False, True, True)):
+        require(item.get('stage') == stage and item.get('enabled') is enabled,
+                'A native autosave disk state is missing or out of order')
+        for key in ('observedUnixTime', 'observedUptime', 'fileModificationUnixTime'):
+            value = item.get(key)
+            require(type(value) in (int, float) and math.isfinite(value) and value > 0,
+                    'Missing or invalid actual file/observation time')
+        encoded = item.get('base64')
+        require(isinstance(encoded, str) and 0 < len(encoded) <= ((1_048_576 + 2)//3)*4,
+                'Missing or oversized raw autosave bytes')
+        raw = base64.b64decode(encoded, validate=True)
+        require(0 < len(raw) <= 1_048_576 and type(item.get('byteCount')) is int
+                and len(raw) == item['byteCount'], 'Autosave byte count differs')
+        checksum = hashlib.sha256(raw).hexdigest()
+        require(checksum == item.get('sha256'), 'Autosave raw-byte digest differs')
+        value = parse_json(raw)
+        require(isinstance(value, dict), 'Autosaved document is not an object')
+        blocks = value.get('blocks')
+        require(isinstance(blocks, list) and len(blocks) == 1 and isinstance(blocks[0], dict)
+                and blocks[0].get('enabled') is enabled and blocks[0].get('source') == expected_source
+                and blocks[0].get('kind') == 'plot2D' and blocks[0].get('title') == '交互点',
+                'Autosave changed the actual point source, role or enablement')
+        for key, actual in (('documentID', value.get('id')), ('revision', value.get('revision')),
+                            ('blockID', blocks[0].get('id')), ('source', blocks[0].get('source'))):
+            require(isinstance(actual, str) and actual and item.get(key) == actual,
+                    'Autosave metadata differs from its retained raw bytes: '+key)
+        semantic = copy.deepcopy(value)
+        del semantic['revision']
+        semantic['blocks'][0]['enabled'] = True
+        normalized.append(json.dumps(semantic, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False))
+        contents.append(raw)
+        hashes.append(checksum)
+        times.append(item['observedUptime'])
+    require(all(value == normalized[0] for value in normalized),
+            'Autosave changed another document field, identity, source or viewport')
+    require(hashes[0] == first_hash and hashes[0] != hashes[1] and hashes[1] != hashes[2],
+            'Enablement edit and native Undo were not separate actual disk changes')
+    require(contents[2] == contents[3] == final_bytes,
+            'Reopened/final file differs from the actual restored autosave bytes')
+    require(times[0] <= events[0]['issuedUptime'] <= times[1] <= events[1]['issuedUptime']
+            <= times[2] <= times[3], 'Autosave evidence predates the actual edit or Undo')
+    return {'status': 'passed', 'documentPath': str(expected_path),
+            'observationSHA256': dict(zip(stages, hashes)),
+            'disabledObservedAfterEventSeconds': times[1]-events[0]['issuedUptime'],
+            'restoredObservedAfterEventSeconds': times[2]-events[1]['issuedUptime'],
+            'finalDocumentSHA256': hashes[3], 'allOtherDocumentFieldsPreserved': True,
+            'physicalMacAcceptance': 'pending'}
+
+
+def check_autosave(ui, directory, point_document):
+    point = ui['pointInteraction']
+    binding = point.get('autosave')
+    require(isinstance(binding, dict) and binding.get('status') == 'passed'
+            and binding.get('evidence') == 'AutosaveResults.json', 'Missing autosave evidence binding')
+    path = directory/'AutosaveResults.json'
+    require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= 8*1_048_576,
+            'Missing or oversized autosave evidence attachment')
+    raw = path.read_bytes()
+    checksum = hashlib.sha256(raw).hexdigest()
+    require(binding.get('evidenceSHA256') == checksum, 'Autosave attachment digest differs')
+    point_path, _, point_hash, _ = point_document
+    final_bytes = point_path.read_bytes()
+    require(hashlib.sha256(final_bytes).hexdigest() == point_hash, 'The UI point file changed before autosave validation')
+    result = check_autosave_record(parse_json(raw), point_path, final_bytes,
+                                  point.get('firstSavedDocumentSHA256'), point['sources']['nudged'])
+    result.update(evidence=path.name, evidenceSHA256=checksum)
+    return result
+
+
+def self_test_autosave():
+    """Synthetic corruption controls only; no UI, helpers or workspace writes."""
+    path, source = Path('/synthetic-autosave-controls/DraggedPoint.axiom'), '(3.2,4)'
+    value = {'schemaVersion': 1, 'id': 'document-control', 'revision': 'initial-control',
+             'mode': 'learning', 'settings': dict(BOUNDS), 'variables': {},
+             'blocks': [{'id': 'block-control', 'kind': 'plot2D', 'title': '交互点',
+                         'source': source, 'enabled': True}]}
+    observations = []
+    for index, (stage, enabled) in enumerate(zip(
+            ('initial-save', 'disabled-autosave', 'restored-autosave', 'reopened'), (True, False, True, True))):
+        document = copy.deepcopy(value)
+        document['blocks'][0]['enabled'] = enabled
+        if not enabled:
+            document['revision'] = 'disabled-control'
+        raw = json.dumps(document, ensure_ascii=False, sort_keys=True).encode()
+        observations.append({'stage': stage, 'enabled': enabled, 'base64': base64.b64encode(raw).decode(),
+            'sha256': hashlib.sha256(raw).hexdigest(), 'byteCount': len(raw),
+            'documentID': document['id'], 'revision': document['revision'],
+            'blockID': document['blocks'][0]['id'], 'source': source,
+            'observedUnixTime': 2000+index*10, 'observedUptime': 100+index*10,
+            'fileModificationUnixTime': 1900+index*10})
+    record = {'schemaVersion': 1, 'kind': 'axiom-native-autosave', 'test': TEST_NAME,
+        'status': 'passed', 'currentStep': 'reopened-without-manual-save', 'documentPath': str(path),
+        'waitTimeoutSeconds': 90, 'manualSaveAfterInitial': False, 'windowClosedBeforeRestored': False,
+        'control': {'label': '启用二维图像', 'elementType': 40}, 'observations': observations,
+        'events': [{'kind': 'click-enabled-toggle', 'targetEnabled': False, 'issuedUnixTime': 2005, 'issuedUptime': 105},
+                   {'kind': 'command-z', 'targetEnabled': True, 'issuedUnixTime': 2015, 'issuedUptime': 115}]}
+    final_bytes = base64.b64decode(observations[-1]['base64'])
+    first_hash = observations[0]['sha256']
+    check_autosave_record(record, path, final_bytes, first_hash, source)
+    controls = [{'id': 'valid-synthetic-record', 'passed': True}]
+    mutations = [
+        ('missing-disabled-observation', lambda r: r['observations'].pop(1)),
+        ('duplicate-initial-state', lambda r: r['observations'].__setitem__(1, copy.deepcopy(r['observations'][0]))),
+        ('wrong-byte-hash', lambda r: r['observations'][1].update(sha256='0'*64)),
+        ('invalid-base64', lambda r: r['observations'][1].update(base64='%%%')),
+        ('wrong-byte-count-type', lambda r: r['observations'][1].update(byteCount=True)),
+        ('missing-file-time', lambda r: r['observations'][1].pop('fileModificationUnixTime')),
+        ('nonfinite-observation-time', lambda r: r['observations'][1].update(observedUptime=float('inf'))),
+        ('observation-before-toggle', lambda r: r['observations'][1].update(observedUptime=104)),
+        ('extra-manual-save', lambda r: r.update(manualSaveAfterInitial=True)),
+        ('closed-before-autosave', lambda r: r.update(windowClosedBeforeRestored=True)),
+        ('incomplete-native-test', lambda r: r.update(status='awaiting-reopen')),
+        ('wrong-document-path', lambda r: r.update(documentPath='/other/DraggedPoint.axiom')),
+        ('wrong-test', lambda r: r.update(test='another-test')),
+        ('extra-event', lambda r: r['events'].append(copy.deepcopy(r['events'][-1]))),
+    ]
+    for name, change in mutations:
+        altered = copy.deepcopy(record)
+        change(altered)
+        try:
+            check_autosave_record(altered, path, final_bytes, first_hash, source)
+        except (RuntimeError, ValueError, TypeError):
+            controls.append({'id': name, 'passed': True})
+        else:
+            raise RuntimeError('Invalid synthetic autosave evidence was accepted: '+name)
+    for name, change in (
+            ('rewritten-source', lambda d: d['blocks'][0].update(source='(9,9)')),
+            ('changed-viewport', lambda d: d['settings'].update(xMax=20)),
+            ('changed-block-identity', lambda d: d['blocks'][0].update(id='other-block'))):
+        altered = copy.deepcopy(record)
+        item = altered['observations'][1]
+        document = parse_json(base64.b64decode(item['base64']))
+        change(document)
+        raw = json.dumps(document, ensure_ascii=False, sort_keys=True).encode()
+        item.update(base64=base64.b64encode(raw).decode(), sha256=hashlib.sha256(raw).hexdigest(),
+                    byteCount=len(raw), source=document['blocks'][0]['source'], blockID=document['blocks'][0]['id'])
+        try:
+            check_autosave_record(altered, path, final_bytes, first_hash, source)
+        except RuntimeError:
+            controls.append({'id': name, 'passed': True})
+        else:
+            raise RuntimeError('Altered document was accepted: '+name)
+    for name, actual, initial_hash in (
+            ('final-file-is-still-disabled', base64.b64decode(observations[1]['base64']), first_hash),
+            ('unrelated-final-bytes', b'{}', first_hash),
+            ('unbound-first-save', final_bytes, '0'*64)):
+        try:
+            check_autosave_record(record, path, actual, initial_hash, source)
+        except RuntimeError:
+            controls.append({'id': name, 'passed': True})
+        else:
+            raise RuntimeError('Unbound autosave file was accepted: '+name)
+    print(json.dumps({'passed': True, 'syntheticControlsOnly': True, 'nativeUIExecuted': False,
+                      'workspaceFilesWritten': 0, 'checks': controls}, ensure_ascii=False))
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('document', type=Path)
@@ -235,6 +425,8 @@ def main():
     parser.add_argument('--source-root', type=Path, default=ROOT)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--ui-receipt', type=Path)
+    parser.add_argument('--require-autosave', action='store_true',
+                        help='Require the new actual open-document edit/Undo autosave evidence')
     args = parser.parse_args()
     document_path, binaries = args.document.resolve(), args.binary_dir.resolve()
     source_root, output = args.source_root.resolve(), args.output.resolve()
@@ -299,6 +491,7 @@ def main():
     initial_source = None
     hashes = {}
     point_document = None
+    autosave_verified = False
     try:
         initial_source = source_metadata(source_root)
         receipt.update(initial_source)
@@ -328,6 +521,12 @@ def main():
                     independent = check_independent_window(ui, on_disk, document_path.parent, before_file)
                 if 'pointInteraction' in ui:
                     point_document = check_point_interaction(ui, on_disk, document_path.parent, before_file)
+                    if 'autosave' in ui['pointInteraction'] or args.require_autosave:
+                        try:
+                            receipt['autosaveFileEvidence'] = check_autosave(ui, ui_path.parent, point_document)
+                            autosave_verified = True
+                        except Exception as error:
+                            receipt['verificationIssues'].append('Autosave: '+str(error))
                 receipt['nativeUIAcceptance'] = 'reported-by-matching-ui-receipt; xcresult-required-by-runner'
         for protocol in ('CLI', 'MCP'):
             current = {'status': 'running'}
@@ -379,6 +578,8 @@ def main():
                     description = call(protocol, 'plot.interaction',
                                        {'path': str(point_path), 'blockID': opened['blocks'][0]['id']})
                     current.update(document=opened, interaction=description, documentSHA256=point_hash)
+                    if autosave_verified:
+                        current['autosaveFinalDocumentVerified'] = True
                     members = description['members']
                     require(description['blockID'] == opened['blocks'][0]['id'] and len(members) == 1
                             and members[0]['path'] == [] and members[0]['index'] == 1,
@@ -401,6 +602,8 @@ def main():
                 require(receipt['pointProtocols']['CLI'] == receipt['pointProtocols']['MCP'],
                         'CLI and MCP disagree on the UI-edited point')
                 receipt['pointCrossProtocolResultsEqual'] = True
+                if autosave_verified:
+                    receipt['autosaveCrossProtocolResultsEqual'] = True
         if all(receipt['protocols'].get(name, {}).get('status') == 'passed' for name in ('CLI', 'MCP')):
             cli, mcp = (receipt['protocols'][name] for name in ('CLI', 'MCP'))
             require(cli['analysis'] == mcp['analysis'] and cli['graphs'] == mcp['graphs'],
@@ -420,6 +623,8 @@ def main():
                 require(final_source == initial_source, 'The identified source checkout changed during readback')
         except Exception as error:
             receipt['verificationIssues'].append(str(error))
+        if args.require_autosave and not autosave_verified:
+            receipt['verificationIssues'].append('The required native autosave evidence did not pass')
         receipt['passed'] = not receipt['verificationIssues'] and all(
             receipt['protocols'].get(name, {}).get('status') == 'passed' for name in ('CLI', 'MCP'))
         output.write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n')
@@ -429,4 +634,4 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(self_test_autosave() if sys.argv[1:] == ['--self-test-autosave'] else main())

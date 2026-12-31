@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:18:23.432755+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "6f48bda038c554bf85d50863301400a28de3a7c6",
+  "sourceFingerprint": "d34029136562764619e714be79cb6f01b3fc95bc964791df4061380c9fd3d2c8",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_natural_precision_reference.py --output artifacts/natural-precision/AfterHistoryResults.json"
+  ],
+  "summary": "Verified identical fixed natural inputs on both independent CI sources. The original two failures in 78cabcc reached 9/9 on ecc0a4c and this combined Linux checkout, per interface. The retained CI reports are separate from local evidence.",
+  "details": {
+    "merged": "e81948ca05f2cf1f5df641d9500445296e358102"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INPUT-011": "Both CLI and MCP and two independent source snapshots, with unchanged fixture hash."
+  },
+  "files": [
+    {
+      "path": "artifacts/natural-precision/AfterHistoryResults.json",
+      "bytes": 164857,
+      "sha256": "983112cd37941d76cc1c569ab7f6887558ff25cfea86a458e948f23d485c581c"
+    },
+    {
+      "path": "Docs/Evidence/NaturalPrecision-After/SourceIdentity.json",
+      "bytes": 3950,
+      "sha256": "21b1ae550b2808c6b5cee0bb984a4c311d6119ab153b761748e6c8b47d415a04"
+    },
+    {
+      "path": "Docs/Evidence/NaturalPrecision-Before/SourceIdentity.json",
+      "bytes": 2479,
+      "sha256": "ddf74dbec6f4f13eab7cd4816c8dae34d6f96a1a127e749749971bd4477709ee"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-NaturalHistory65.zip",
+    "sha256": "fadb900dc704d5c4c13facad7f34ccc2ac336020b573022f4921cf70945c795f",
+    "bytes": 12702
+  }
+}

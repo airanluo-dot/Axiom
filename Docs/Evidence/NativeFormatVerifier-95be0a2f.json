@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "95be0a2fc0620e6c933ea8b158150368a86a1375",
+  "branch": "codex/native-format-reference-20261231",
+  "platform": "GitHub Actions Ubuntu 24.04",
+  "runID": 52932982645,
+  "jobID": 163880102323,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52932982645",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52932982645/job/163880102323",
+  "conclusion": "success",
+  "reportSource": "These two objects are parsed from actual job stdout; its complete original log is retained beside this file.",
+  "log": "NativeFormatVerifier-95be0a2f.log",
+  "verifier": {
+    "sourceCommit": "95be0a2fc0620e6c933ea8b158150368a86a1375",
+    "passed": true,
+    "selfTest": {
+      "selfTestCases": 15,
+      "passed": true,
+      "nativeRenderingExecuted": false,
+      "scope": "Synthetic verifier rejection controls only; no product rendering or native API was executed."
+    },
+    "expectedNonMacFailureExitCode": 1,
+    "nativeRenderingExecuted": false,
+    "scope": "Verifier controls only; no product helper or native API was executed."
+  },
+  "savedEvidenceReadback": {
+    "passed": true,
+    "readerSourceCommit": "95be0a2fc0620e6c933ea8b158150368a86a1375",
+    "archiveSHA256": "4cefe77bb3350c33e470b011ba95d18db5b19c137f67c7aa351f4b6f00768708",
+    "archiveBytes": 773227,
+    "manifestEntriesChecked": 186,
+    "recordedSourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
+    "recordedParentCommit": "e53f40a42eebb4645a1a18911da0af4018b7fa2b",
+    "recordedBaselinePassed": 38,
+    "recordedFixedPassed": 60,
+    "recordedCaseCount": 60,
+    "recordedXUnitCases": {
+      "artifacts/format-final.xml": 82,
+      "artifacts/format-final-swift-testing.xml": 1
+    },
+    "unchangedInputAndVerifierSHA256": {
+      "Docs/ValidationCases/FormatRoundtrip.json": "f3a124fa3d4f6b8159cf5f4be2a637e7a2e01647be4f17ea866f84b035ee7095",
+      "script/test_format_roundtrip_reference.py": "e329d46cac61d3d98af246e356a48644686a09e668dcfee0b8fe412b495cbc07"
+    },
+    "nativeRenderingExecuted": false,
+    "swiftTestsExecuted": false,
+    "scope": "Verified saved historical Linux evidence; no current-source product tests were executed."
+  },
+  "artifact": {
+    "id": 18316661040,
+    "name": "Axiom-native-format-verifier-95be0a2fc0620e6c933ea8b158150368a86a1375",
+    "size_in_bytes": 2678,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18316661040",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18316661040/zip",
+    "expired": false,
+    "created_at": "2026-12-31T08:39:33Z",
+    "expires_at": "2027-01-14T08:39:33Z",
+    "updated_at": "2026-12-31T08:39:33Z",
+    "digest": "sha256:5a2dd3b019175389440308f3f41afb29cb7816bebd04f9f854c8f40483ab4c7d",
+    "workflow_run": {
+      "id": 52932982645,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/native-format-reference-20261231",
+      "head_sha": "95be0a2fc0620e6c933ea8b158150368a86a1375"
+    }
+  },
+  "targetEnvironment": "The code now requires arm64 macOS 27 and records actual Xcode 27/macOS 27 SDK/Swift versions on Mac. This Linux job stops at the required Darwin rejection, so it has not executed those native probes.",
+  "nativeRenderingExecuted": false,
+  "swiftTestsExecuted": false,
+  "acceptance": "pending"
+}

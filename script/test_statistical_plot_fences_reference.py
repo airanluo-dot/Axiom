@@ -199,7 +199,7 @@ def main():
                 paths[key] = path
                 requests[key + '::statistics'] = dict(operation='statistics', arguments=dict(
                     op='boxplot', data=item['data'], excludeOutliers=case['excludeOutliers']))
-                requests[key + '::table.chart'] = dict(operation='table.chart', arguments=dict(table=item['table']))
+                requests[key + '::table.chart'] = dict(operation='statistics.chart', arguments=dict(table=item['table']))
                 requests[key + '::svg'] = dict(operation='export', arguments=dict(document=item['document'],
                     format='svg', destination=str(path), blockID=item['document']['blocks'][0]['id'], overwrite=True))
             records = {}

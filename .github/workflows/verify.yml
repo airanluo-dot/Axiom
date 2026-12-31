@@ -70,6 +70,7 @@ jobs:
           python3 script/test_tone_reference_checker.py
           python3 script/check_native_raster_xunit.py --self-test
           python3 script/test_student_attachments.py
+          python3 script/verify_native_student_document.py --self-test-autosave
           python3 script/test_native_student_evidence.py
           python3 script/test_native_student_artifact_replay.py
           python3 script/test_student_canvas_archive.py
@@ -274,6 +275,7 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml 2>&1 | tee artifacts/native-swift-tests.log
+          python3 script/check_native_methods.py
       - name: Isolate native pen conversion and rasterization
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         env:
@@ -344,6 +346,7 @@ jobs:
             artifacts/native-student-ui/Documents/
             artifacts/native-student-ui/Attachments/*.json
             artifacts/native-student-ui/Attachments/*.txt
+            artifacts/NativeMethods.json
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/native-crashes/

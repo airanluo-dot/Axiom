@@ -49,6 +49,7 @@ public enum ToolRegistry {
         tool("version", "Read the single-source Axiom release and build metadata."),
         tool("licenses", "Read the complete embedded third-party attribution and license notices offline."),
         tool("schema", "Read a complete bundled JSON Schema offline, matching the canonical open document, geometry, stroke or function-plugin format.", properties: ["name": enumeration(["workspace", "geometry", "strokes", "function-plugin", "plot-series"])]),
+        tool("learning.terms", "Search offline Chinese and English mathematics concepts, definitions and fixed examples with query. Optional rule resolves a derivation step identifier. Input text is never evaluated.", properties: ["query": string, "rule": string]),
         tool("capabilities", "List real operations, input schemas and precision semantics."),
         tool("evaluate", "Evaluate exact rational/complex functions and structured values. tone(frequency,gain) returns a silent sine-signal descriptor: 20...20000 Hz, gain 0...min(10,660/frequency), default min(1,maximumGain); lists broadcast. CLI/MCP never start audio. Supply digits=1...256 for arbitrary-decimal scalar computation; decimal definitions retain source precision across dependencies.", properties: ["digits": integer(1, 256), "displayPrecision": integer(1, 15), "decimalBindings": object, "definitions": object], required: ["expression"], math: true),
         tool("parse", "Parse supported Unicode/LaTeX to a serializable expression AST with errors located in the source.", required: ["expression"], math: true),

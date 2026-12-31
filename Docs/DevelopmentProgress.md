@@ -1,5 +1,91 @@
 # Axiom development continuation
 
+## AutosaveControls65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `03fdcbb7e0c453e182ba29b0a0a492b395276bf8`. The source fingerprint is
+`e88314f9476284a922bb336065de620c90099fc731f28a57ecaab1f7ba986b80`. [Results and commands](Evidence/Cloud-AutosaveControls65.json)
+and [raw outputs](Evidence/Cloud-AutosaveControls65.zip) are from Linux before the push.
+
+Integrated the open-document autosave and undo flow from ae1f2d9. The new controls verified 21 acceptance and refusal paths without writing a workspace. Both previous Mac archives and the old two-window file remain readable. The added negative execution confirmed that ordinary readback cannot satisfy an autosave requirement.
+
+[Disk evidence requirements](NativeAutosaveValidation.md) apply to the next
+combined native build. The running 92d1709 job predates this feature. FILES-009
+remains open until the real system writer completes both observations.
+
+## Independent geometry CI retained
+
+The [focused b5c2bdc run](https://github.com/airanluo-dot/Axiom/actions/runs/52938364155) passed 154 XCTest and the 20, 17, 22 and 152 cases per adapter. Confirmed its source tree and XML in [the archive](Evidence/GeometryLinear-Passed/Summary.json). The latest combined implementation is 4cca2e6 with its own Linux result. This merge changes documentation and evidence only. Next integrate autosave and inspect the pending Mac workflow.
+
+## GliderIntegration65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `9e542956cc5c4b7cee76e0cf1c89224a38ad7274`. The source fingerprint is
+`5c8b73eff28dd9940fe0b57b498e0aa3471e5c3bbebf97d758c0e2de3bba95b9`. [Results and commands](Evidence/Cloud-GliderIntegration65.json)
+and [raw outputs](Evidence/Cloud-GliderIntegration65.zip) are from Linux before the push.
+
+Combined the signed-zero changes from b5c2bdc without adding a second interpolation implementation. Native segment endpoints now pass through the same code as interior and typed values. Linux passed 221 XCTest, three Swift Testing checks, all 22/22 sign and range requests and all 140 elementary complex cases per interface. Constraint, planar and arc reference suites also passed.
+
+The [original failure archive](Evidence/GeometryGliderZero-Baseline/Summary.json) remains unchanged. Next integrate ccd8c84 evidence, open-document autosave and statistical plot checks before the combined Mac run.
+
+## LearningTerms65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `e12bccbf03c85486b61a47dc8e28a06f0a303868`. The source fingerprint is
+`60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70`. [Results and commands](Evidence/Cloud-LearningTerms65.json)
+and [raw outputs](Evidence/Cloud-LearningTerms65.zip) are from Linux before the push.
+
+Integrated e22ac56 and added the shared learning.terms operation. The learning inspector now searches 32 offline concepts with bilingual definitions and examples. The same source names 39 derivation rules and dynamic standard-function and chain-rule cases. Linux passed 74 XCTest. CLI and MCP matched on 19 term queries including 16 distinct rule IDs from real solver derivations. Search never evaluates the input.
+
+The [Agent guide](AgentAPI.md) includes the offline search and rule lookup.
+Run `python3 script/test_interfaces.py` after compiling both helpers. Inspect
+the native disclosure groups and language switch on the next combined Mac run.
+Next reconcile signed glider zeros and verify packaging and distribution.
+
+## SVGDiscovery65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `7914bf959dab7f47057fd94c874189aa47ca3859`. The source fingerprint is
+`da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517`. [Results and commands](Evidence/Cloud-SVGDiscovery65.json)
+and [raw outputs](Evidence/Cloud-SVGDiscovery65.zip) are from Linux before the push.
+
+Integrated 72c5636 and required named native test execution alongside actual AppKit SVG raster evidence. Linux parsed the Apple source and passed the 60 shared exchanges. The XML checker recognized the original three appearance/source cases and the historical recognition case. It rejected an older report without the required SVG test. No Linux raster result is asserted.
+
+[SVG controls](NativeSVGDisplayValidation.md) describe the new native method
+and its required files. Next verify publication metadata, packaging and actual
+rendering in the combined PR. This checkpoint does not grant physical acceptance.
+
+## HistoricalReadback65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `8980bdb5b900d43412d2314ad1396a660608581e`. The source fingerprint is
+`0941b011819b7ad3c05f457add18ff1d259c39fe920e454402f432792978801f`. [Results and commands](Evidence/Cloud-HistoricalReadback65.json)
+and [raw outputs](Evidence/Cloud-HistoricalReadback65.zip) are from Linux before the push.
+
+Merged the original Build 63 diagnostics and subsequent angle, discrete and format evidence branches with no changes to product source. Checked the Git object identity and SHA256 of eleven archived files. The historical-only runner refused this newer product as expected. A separate run passed all four original numerical inputs through both current helpers, including exact/real large angles and the two extreme matrix identities. The workspace angle check also passed both directions.
+
+Historical scripts remain scoped to their named branches. Next integrate the
+SVG and bilingual controls, keep developer-only archives out of packaged
+application resources and validate the distribution. The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52936835735)
+uses 92d1709. No replay is counted as actual Apple execution.
+
+## NaturalHistory65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `6f48bda038c554bf85d50863301400a28de3a7c6`. The source fingerprint is
+`d34029136562764619e714be79cb6f01b3fc95bc964791df4061380c9fd3d2c8`. [Results and commands](Evidence/Cloud-NaturalHistory65.json)
+and [raw outputs](Evidence/Cloud-NaturalHistory65.zip) are from Linux before the push.
+
+Verified identical fixed natural inputs on both independent CI sources. The original two failures in 78cabcc reached 9/9 on ecc0a4c and this combined Linux checkout, per interface. The retained CI reports are separate from local evidence.
+
+See [the original and current evidence](NaturalPrecisionContext.md). Next preserve the remaining focused checks and integrate native SVG rendering.
+
+## GliderZeroSigns65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `8a414ba48964fc77aeb4e322e8bfae75d593cf0a`. The source fingerprint is
+`4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985`. [Results and commands](Evidence/Cloud-GliderZeroSigns65.json)
+and [raw outputs](Evidence/Cloud-GliderZeroSigns65.zip) are from Linux before the push.
+
+The four added complex branch checks initially returned positive pi when the selected coordinate was negative zero. Shared segment interpolation now keeps endpoint and constant-axis signs without relabeling exact coordinates. Both interfaces passed 22/22 linear, 17/17 constraint, 20/20 range, 152/152 planar, 99/99 spatial and all arc checks. Linux passed 269 XCTest and four Swift Testing methods. The separate complex elementary set retained 140/140 through the ABI and both helpers.
+
+[Linear measurement details](GeometryLinearProjectionRange.md). Next combine the
+additional original evidence and native SVG/UI work, then check the actual
+distribution. Darwin verification still awaits the fresh combined PR.
+
 ## ToneSamples65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `a55b817be366173d1cd0142e34194a39ce79c3e1`. The source fingerprint is
@@ -172,6 +258,17 @@ Integrated the two-window XCTest changes from 08d9f4a and 7fc342f. The current v
 Read the [focused Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628)
 for 7fc342f. The [previous source](Evidence/Cloud-Student-cea46e9.json) exercised a single document.
 Next integrate the calibrated offline and native PNG/PDF checks in the full workflow.
+
+## Native SVG decoder evidence still required
+
+Branch `codex/native-svg-20261231`, parent `c66511c0c6957e033a28cb459f63a80633290e7e`, Build 65.
+Added one native-only test for the AppKit decoder actually used by image blocks:
+the unchanged original SVG must match an independently encoded original PNG at
+72 interior pixel observations across 1x and 2x. It has not executed on macOS.
+[Exact scope and command](NativeSVGDisplayValidation.md). Preserve any real decode
+or rendering failure; byte roundtrips do not stand in for native SVG display.
+Next include this test in the same combined native run; no additional focused
+Mac build is triggered by this checkpoint.
 
 ## ConstraintProbeMerge on `codex/cloud-computation-20261231`, build 65
 
