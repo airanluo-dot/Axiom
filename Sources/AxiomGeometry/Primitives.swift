@@ -167,10 +167,8 @@ public struct GeometrySegment: Codable, Equatable, Sendable {
         guard start.isFinite, end.isFinite, parameter.isFinite else {
             throw GeometryError.invalid("Segment interpolation requires finite coordinates and parameter.")
         }
-        // The shared kernel preserves signed constant axes, projects each
-        // final coordinate once and rejects representational range loss.
-        if parameter == 0 { return start }
-        if parameter == 1 { return end }
+        // Coordinate arithmetic, range checks and preserved real zero bits
+        // all belong to the same shared interpolation used by typed gliders.
         let segment = try MathSegment(start: start.mathPoint, end: end.mathPoint)
         return try GeometryPoint(projecting: segment.interpolated(at: .real(parameter)))
     }

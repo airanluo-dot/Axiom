@@ -245,3 +245,29 @@ parameter remain exact. Nonzero underflow still raises a range error.
 include the four negative-axis argument controls. Both real interfaces must
 give −π. The existing eighteen linear checks and both comparison branches are
 retained.
+
+## Actual shared-glider zero baseline and merged correction
+
+[Run 52937682076](https://github.com/airanluo-dot/Axiom/actions/runs/52937682076)
+tested `a5a6f74d2f75bc123b8eca5f9262e73ce4aa18e7` with product Sources
+unchanged from 8efd8888. Exactly the two new signed-zero methods failed
+among 152 XCTest methods. Actual CLI/MCP each passed 18/22 linear requests;
+all four new argument-branch requests returned +pi instead of -pi.
+The existing 20/17/152 checks passed on each helper. Full original evidence
+is retained under `Docs/Evidence/GeometryGliderZero-Baseline/`.
+
+The product correction builds on current cloud
+`8a414ba48964fc77aeb4e322e8bfae75d593cf0a`, retaining its typed
+resource_limit propagation, subnormal determinant scaling, line glider,
+normal-norm and unrounded residual-tolerance improvements. Its stronger
+original error-code assertion and added determinant test are preserved.
+
+Shared MathSegment interpolation still calculates and projects all values
+through the same exact kernel. Only an already projected real zero can then
+recover the selected original real endpoint's zero bits, or an identically
+signed real-zero axis shared by both endpoints. Rational zero remains
+unsigned; output exactness, mixed inputs, nonzero range errors and
+extrapolation semantics are unchanged. Native GeometrySegment now delegates
+completely to that shared path and has no separate endpoint/axis fixup.
+The original failing signed-zero tests and four requests remain unchanged.
+The integrated source requires its own focused and macOS validation.

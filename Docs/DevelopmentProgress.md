@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## GliderIntegration65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `9e542956cc5c4b7cee76e0cf1c89224a38ad7274`. The source fingerprint is
+`5c8b73eff28dd9940fe0b57b498e0aa3471e5c3bbebf97d758c0e2de3bba95b9`. [Results and commands](Evidence/Cloud-GliderIntegration65.json)
+and [raw outputs](Evidence/Cloud-GliderIntegration65.zip) are from Linux before the push.
+
+Combined the signed-zero changes from b5c2bdc without adding a second interpolation implementation. Native segment endpoints now pass through the same code as interior and typed values. Linux passed 221 XCTest, three Swift Testing checks, all 22/22 sign and range requests and all 140 elementary complex cases per interface. Constraint, planar and arc reference suites also passed.
+
+The [original failure archive](Evidence/GeometryGliderZero-Baseline/Summary.json) remains unchanged. Next integrate ccd8c84 evidence, open-document autosave and statistical plot checks before the combined Mac run.
+
 ## LearningTerms65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `e12bccbf03c85486b61a47dc8e28a06f0a303868`. The source fingerprint is

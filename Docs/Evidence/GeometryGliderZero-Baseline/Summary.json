@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a5a6f74d2f75bc123b8eca5f9262e73ce4aa18e7",
+  "sourceIdentity": {
+    "schemaVersion": 1,
+    "recordedAtUTC": "2026-12-31T09:14:46.230905+00:00",
+    "sourceCommit": "a5a6f74d2f75bc123b8eca5f9262e73ce4aa18e7",
+    "baseCommit": "8efd8888d9070ac758c5c95f110a4ac17b3746a4",
+    "productSourcesTree": "7882b335805c8180bf60aac4c0b07c0eb986296a",
+    "baseProductSourcesTree": "7882b335805c8180bf60aac4c0b07c0eb986296a",
+    "sourceFingerprint": "ee49103a243f08c4ad7553b2366cc5249fecb1ef7d8bd0674c2b20346e65dab8",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52937682076",
+    "nativeUIExecuted": false,
+    "releaseAcceptance": "pending"
+  },
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52937682076",
+  "jobID": 163895795764,
+  "conclusion": "failure",
+  "xctest": {
+    "total": 152,
+    "failed": 2
+  },
+  "rangeCLI": {
+    "passed": 20,
+    "total": 20
+  },
+  "rangeMCP": {
+    "passed": 20,
+    "total": 20
+  },
+  "residualCLI": {
+    "passed": 17,
+    "total": 17
+  },
+  "residualMCP": {
+    "passed": 17,
+    "total": 17
+  },
+  "linearCLI": {
+    "passed": 18,
+    "total": 22
+  },
+  "linearMCP": {
+    "passed": 18,
+    "total": 22
+  },
+  "planarCLI": {
+    "passed": 152,
+    "total": 152
+  },
+  "planarMCP": {
+    "passed": 152,
+    "total": 152
+  },
+  "artifact": {
+    "id": 18317904915,
+    "name": "Geometry-measurement-a5a6f74d2f75bc123b8eca5f9262e73ce4aa18e7",
+    "size_in_bytes": 97525,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18317904915",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18317904915/zip",
+    "expired": false,
+    "created_at": "2026-12-31T09:16:29Z",
+    "expires_at": "2027-01-14T09:16:28Z",
+    "updated_at": "2026-12-31T09:16:29Z",
+    "digest": "sha256:c481b908d4563a8faf012ac944b65b0bb182f4dc32bb677237ce19267979ec61",
+    "workflow_run": {
+      "id": 52937682076,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/geometry-measurement-20261231",
+      "head_sha": "a5a6f74d2f75bc123b8eca5f9262e73ce4aa18e7"
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending"
+}
