@@ -396,6 +396,27 @@ def main():
         receipt.update(sourceCommit=head, sourceFingerprint=source_fingerprint(),
                        worktreeChanges=git_metadata('status', '--porcelain').splitlines())
         require(platform.system() == 'Darwin', 'This gate requires actual macOS ImageIO, Core Graphics and PDFKit; a portable run cannot pass it')
+        require(platform.machine() == 'arm64', 'Target native evidence requires Apple Silicon arm64, not an Intel or translated verifier process')
+        environment = {'platformMacVersion': platform.mac_ver()[0], 'architecture': platform.machine(),
+                       'pythonVersion': platform.python_version(), 'commands': []}
+        receipt['nativeEnvironment'] = environment
+        probes = [('system', ['sw_vers', '-productVersion']),
+                  ('xcode', ['xcodebuild', '-version']),
+                  ('sdk', ['xcrun', '--sdk', 'macosx', '--show-sdk-version']),
+                  ('swift', ['xcrun', '--sdk', 'macosx', 'swift', '--version'])]
+        for name, command in probes:
+            probe = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+            environment['commands'].append({'name': name, 'command': command, 'exitCode': probe.returncode,
+                                             'stdout': probe.stdout, 'stderr': probe.stderr})
+            require(probe.returncode == 0, 'Cannot record the actual native ' + name + ' environment')
+            environment[name] = probe.stdout.strip()
+        require(re.fullmatch(r'27(?:\.\d+){0,2}', environment['system']) is not None
+                and environment['platformMacVersion'] == environment['system'],
+                'This acceptance gate requires actual macOS 27; another system cannot supply target evidence')
+        require(re.search(r'^Xcode 27(?:\.\d+)*(?:\s|$)', environment['xcode']) is not None,
+                'This acceptance gate requires the selected Xcode 27')
+        require(re.fullmatch(r'27(?:\.\d+){0,2}', environment['sdk']) is not None,
+                'This acceptance gate requires the actual selected macOS 27 SDK')
         binary = ((args.app.resolve() / 'Contents/Helpers') if args.app else
                   (args.binary_dir or ROOT / '.build/debug').resolve())
         receipt['binaryDirectory'] = str(binary)
@@ -418,7 +439,8 @@ def main():
         directory = output.parent / 'runs' / uuid.uuid4().hex
         directory.mkdir(parents=True, exist_ok=True)
         inspector = directory / 'NativeFormatInspector'
-        command = ['xcrun', 'swiftc', '-parse-as-library', '-swift-version', '6', '-O',
+        command = ['xcrun', '--sdk', 'macosx', 'swiftc', '-parse-as-library', '-swift-version', '6',
+                   '-target', 'arm64-apple-macosx27.0', '-O',
                    str(INSPECTOR), '-framework', 'CoreGraphics', '-framework', 'ImageIO',
                    '-framework', 'PDFKit', '-framework', 'UniformTypeIdentifiers', '-o', str(inspector)]
         compilation = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=180)
