@@ -356,6 +356,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -405,6 +411,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -472,6 +484,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -582,6 +600,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -634,6 +658,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -2539,6 +2569,12 @@
           "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
           "record": "Docs/Evidence/Cloud-CollectionShapes.json",
           "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -7643,19 +7679,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The ordinary evaluator, delayed lists and planned components now preserve the angle returned by an actual call or selected branch. The original four 5762528 regressions first failed locally and now pass. Each helper improved from 21/57 to 57/57 on symbolic, numeric, list and large-offset probes. All 89 focused XCTest, one Swift Testing, 138 original radian and 32 plus 19 list checks passed.",
+    "validation": "Merged both execution paths. The planner no longer invokes native callbacks while inferring a shape. Captured origins follow actual values through lists, reordering and shadowing. Linux passed 1137 XCTest, 70 Swift Testing and 45 executable suites, including all eight new propagation tests and the earlier 138 plus 57 radian references.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "aa4305a717642c81d3d5b98f5d42832560b51459",
+    "implementationParent": "02008d53b6c35e49a18d64df8f3e91e9c5f39e12",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+    "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-SelectedRadians.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ExecutedAngles.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

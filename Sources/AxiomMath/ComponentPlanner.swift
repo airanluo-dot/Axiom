@@ -1295,6 +1295,11 @@ private final class ComponentPlanner {
         if visited.contains(where: {
             switch nodes[$0].operation {
             case .slot, .listControl, .listControlProjection: return true
+            case .call(let name, _, let builtinOnly, _):
+                // A closed expression may still call an opaque native
+                // implementation or recursive function. Probing it would
+                // spend side effects before a component is even requested.
+                return !builtinOnly && (engine.nativeFunctions[name] != nil || engine.userFunctions[name] != nil)
             default: return false
             }
         }) { return nil }

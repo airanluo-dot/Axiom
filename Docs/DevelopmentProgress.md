@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## ExecutedAngles on `codex/cloud-computation-20261231`, build 64
+
+Parent `02008d53b6c35e49a18d64df8f3e91e9c5f39e12`. The source fingerprint is
+`e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3`. [Results and commands](Evidence/Cloud-ExecutedAngles.json)
+and [raw outputs](Evidence/Cloud-ExecutedAngles.zip) are from Linux before the push.
+
+Merged both execution paths. The planner no longer invokes native callbacks while inferring a shape. Captured origins follow actual values through lists, reordering and shadowing. Linux passed 1137 XCTest, 70 Swift Testing and 45 executable suites, including all eight new propagation tests and the earlier 138 plus 57 radian references.
+
+[Implementation and original failures](RadianPropagation.md) separate
+the two earlier implementations from this source. Next merge the UI evidence
+branch and inspect [82ec37b on Mac](https://github.com/airanluo-dot/Axiom/actions/runs/52920392637/job/163838811337).
+Complete the remaining exact discrete support comparisons and rerun the full
+Apple workflow for the combined tree. No tag or release.
+
 ## SelectedRadians on `codex/cloud-computation-20261231`, build 64
 
 Parent `aa4305a717642c81d3d5b98f5d42832560b51459`. The source fingerprint is

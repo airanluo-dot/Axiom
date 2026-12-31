@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:13:46.365061+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "02008d53b6c35e49a18d64df8f3e91e9c5f39e12",
+  "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "swift test --parallel --xunit-output artifacts/propagation-all.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/run_reference_checks.py"
+  ],
+  "summary": "Merged both execution paths. The planner no longer invokes native callbacks while inferring a shape. Captured origins follow actual values through lists, reordering and shadowing. Linux passed 1137 XCTest, 70 Swift Testing and 45 executable suites, including all eight new propagation tests and the earlier 138 plus 57 radian references.",
+  "details": {
+    "mergedParent": "6f93de0c1ddeaf421770cfc5f58c721a0b36fb3e",
+    "failedPriorJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52919816061/job/163836993674",
+    "rawNegative": "Docs/Evidence/Cloud-Propagation-Before-6f93de0.zip"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "SCI-010": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection.",
+    "SCI-011": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection.",
+    "SCI-012": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection.",
+    "FN-001": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection.",
+    "FN-003": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection.",
+    "PLOT2-001": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
+  },
+  "files": [
+    {
+      "path": "artifacts/radian-propagation/ReferenceResults.json",
+      "bytes": 180383,
+      "sha256": "a489a48369a751c70f99bdf1358051d4f00e285cce563a22a6c2c4097126959a"
+    },
+    {
+      "path": "artifacts/radians/ReferenceResults.json",
+      "bytes": 323408,
+      "sha256": "526f6a6de3a22de395745525107d9a0608de67800284cb36d02197436f719309"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142146,
+      "sha256": "4c7a6b1b2b741c71cef187e31a39eba2cd0a6d562ec24da8e786e1c130eccaf2"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 467654,
+      "sha256": "4226645b3ae3ca1447c84e0a4cd07c2e237c537c1d5da70b9402f486257a449e"
+    },
+    {
+      "path": "artifacts/elementary-graphs/ReferenceResults.json",
+      "bytes": 2457383,
+      "sha256": "ab09d17fb663fe97b8ff301b06734a09dd72624ea140c873f32a61a0afd9ef17"
+    },
+    {
+      "path": "artifacts/protocol/ReferenceSuiteResults.json",
+      "bytes": 22191,
+      "sha256": "9143b4961196d3a6d848337e6efe4fcf3048363feaa2755b33569ce0462d35e4"
+    },
+    {
+      "path": "artifacts/propagation-all.xml",
+      "bytes": 182361,
+      "sha256": "782d31cdef3a9ff167cc3a7fbe39ca115043efbe511ffa1c23bf93d333a5a130"
+    },
+    {
+      "path": "artifacts/propagation-all-swift-testing.xml",
+      "bytes": 9826,
+      "sha256": "79c11c82ff29643a0b351452fd277bff481c547b8340fbd081d21a49406fdd13"
+    },
+    {
+      "path": "logs/propagation-integrated.log",
+      "bytes": 151164,
+      "sha256": "3b685e1385c8643d4dcff9b9cfd067d50405b7069a805f9dd79d00d03bc9b703"
+    },
+    {
+      "path": "logs/merge-radian-before.xml.orig",
+      "bytes": 8621,
+      "sha256": "bde369bdc735ff82faef464ce43172660df694ebd801dff92ecf355585a0170b"
+    },
+    {
+      "path": "logs/merge-radian-first.log",
+      "bytes": 20418,
+      "sha256": "f33a0ba85a22b76608dd63c70e528d9c67dc1a279be8ecbb785d43b04358189a"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ExecutedAngles.zip",
+    "sha256": "1443b8a14aaeb5ae580ccc2343934355681efbd5ea5f955b9e4724e3aec64de5",
+    "bytes": 238872
+  }
+}

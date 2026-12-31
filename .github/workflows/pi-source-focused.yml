@@ -69,7 +69,8 @@ jobs:
               "platform": platform.platform(),
               "swiftVersion": subprocess.check_output(["swift", "--version"], text=True).strip(),
               "runURL": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
-              "command": ["swift", "test", "--parallel", "--filter", "RadianPropagationTests", "--xunit-output", "artifacts/radian-propagation/tests.xml"],
+              "command": ["swift", "test", "--parallel", "--filter", "Radian(Propagation|Form)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests", "--xunit-output", "artifacts/radian-propagation/tests.xml"],
+              "referenceCommands": [["python3", "script/test_list_control_reference.py", "--output", "artifacts/radian-propagation/ListControlReferenceResults.json"], ["python3", "script/test_radian_reference.py", "--output", "artifacts/radian-propagation/RadianReferenceResults.json"]],
               "nativeUIExecuted": False,
               "releaseAcceptance": "pending"
           }
@@ -80,7 +81,17 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter RadianPropagationTests --xunit-output artifacts/radian-propagation/tests.xml 2>&1 | tee artifacts/radian-propagation/swift-tests.log
+          swift test --parallel --filter 'Radian(Propagation|Form)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests' --xunit-output artifacts/radian-propagation/tests.xml 2>&1 | tee artifacts/radian-propagation/swift-tests.log
+      - name: Verify the unchanged 32 list-control cases through CLI and MCP
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_list_control_reference.py --output artifacts/radian-propagation/ListControlReferenceResults.json 2>&1 | tee artifacts/radian-propagation/list-control-reference.log
+      - name: Verify the existing 138 radian reference cases through CLI and MCP
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_radian_reference.py --output artifacts/radian-propagation/RadianReferenceResults.json 2>&1 | tee artifacts/radian-propagation/radian-reference.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
