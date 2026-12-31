@@ -1,0 +1,60 @@
+{
+  "ArcReferenceResults.json": {
+    "caseCount": 24,
+    "passed": true,
+    "sourceCommit": "41fbf4c3f783eceb44174a5d3b291762f3527023",
+    "verificationIssues": []
+  },
+  "ConicReferenceResults.json": {
+    "caseCount": 29,
+    "cliPassed": 29,
+    "mcpPassed": 29,
+    "passed": true,
+    "sourceCommit": "41fbf4c3f783eceb44174a5d3b291762f3527023",
+    "verificationIssues": []
+  },
+  "LinearReferenceResults.json": {
+    "caseCount": 22,
+    "cliPassed": 22,
+    "mcpPassed": 22,
+    "passed": true,
+    "sourceCommit": "41fbf4c3f783eceb44174a5d3b291762f3527023",
+    "verificationIssues": []
+  },
+  "PlanarReferenceResults.json": {
+    "caseCount": 152,
+    "cliPassed": 152,
+    "mcpPassed": 152,
+    "passed": true,
+    "sourceCommit": "41fbf4c3f783eceb44174a5d3b291762f3527023",
+    "verificationIssues": []
+  },
+  "ReferenceControls.json": {
+    "passed": true
+  },
+  "ReferenceResults.json": {
+    "caseCount": 12,
+    "cliPassed": 1,
+    "mcpPassed": 1,
+    "passed": false,
+    "sourceCommit": "41fbf4c3f783eceb44174a5d3b291762f3527023",
+    "verificationIssues": []
+  },
+  "SourceIdentity.json": {
+    "sourceCommit": "41fbf4c3f783eceb44174a5d3b291762f3527023"
+  },
+  "failedTests": [
+    "AxiomGeometryTests.ConicTransformRangeTests.testIdentityOfLargeEllipseDoesNotSquareItsAxesInDouble",
+    "AxiomGeometryTests.ConicTransformRangeTests.testNegativeLargeDilationRetainsTheSameLocus",
+    "AxiomGeometryTests.ConicTransformRangeTests.testOriginalLargeDilationRetainsTheRepresentableQuadratic",
+    "AxiomGeometryTests.ConicTransformRangeTests.testSavedConstructionGraphReopensWithTheSameValidImage",
+    "AxiomGeometryTests.ConicTransformRangeTests.testUnderflowingDeterminantDoesNotMakeTheInverseInfinite",
+    "AxiomGeometryTests.ConicTransformRangeTests.testTranslationCancelsBeforeAnExpandedConstantIsProjected",
+    "AxiomGeometryTests.ConicTransformRangeTests.testSubnormalDeterminantDoesNotOverflowInverseProducts",
+    "AxiomGeometryTests.ConicTransformRangeTests.testUnrepresentableRatiosProduceAnExplicitRangeError",
+    "AxiomGeometryTests.ConicTransformRangeTests.testWideButRepresentableHomogeneousCoefficientsRemainNonzero"
+  ],
+  "nativeUIExecuted": false,
+  "schemaVersion": 1,
+  "xctestCount": 156
+}

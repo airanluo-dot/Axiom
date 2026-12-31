@@ -30,8 +30,19 @@ The focused workflow uploads and prints source identity, raw test XML and every 
 
 ### Baseline harness correction
 
-Before interpreting XCTest results, the test's reopening comparison was corrected to compare validated Rational coefficient arrays. `GeometryValue` is not Equatable. This correction changes neither the geometry source nor any request, reference identity, range expectation or tolerance. The initial `41fbf4c3f783eceb44174a5d3b291762f3527023` job is retained; its helper diagnostics run independently of a Swift test compilation failure. The corrected baseline runs from the same product Sources tree.
+The reopening comparison was changed to compare validated Rational coefficient arrays directly. An early source-only inference that the first comparison would fail compilation was incorrect: the actual `41fbf4c3f783eceb44174a5d3b291762f3527023` job compiled and executed all 156 selected XCTest methods, with nine mathematical failures in this new suite. There was no test compilation failure. The comparison edit changes neither product source nor any request, reference identity, range expectation or tolerance. Run 52941408969 for the intermediate comparison-only commit was cancelled while pending when the complete boundary baseline superseded it; it produced no test result.
 
 ### Exact homogeneous projection boundary
 
 The corrected baseline also retains three focused XCTest methods and two additional machine requests for the identified projection risk. It now contains 14 XCTest methods, 14 fixed helper requests and 8 Fraction controls. The original 12 requests are unchanged. The direct existing GMP polynomial helper must preserve the exact ratio `greatestFiniteMagnitude / leastNonzeroMagnitude`; adding one to that ratio must retain its existing explicit nonconvergence error. Through the actual transform, source A coefficients `2^-51` and `2^-52` with scale `2^1023` lie on opposite sides of the last representable power-of-two homogeneous span. These are coefficient-ratio boundaries, not relaxed coordinate tolerances.
+
+## Actual first baseline
+
+- Commit: `41fbf4c3f783eceb44174a5d3b291762f3527023`; run [52941103359](https://github.com/airanluo-dot/Axiom/actions/runs/52941103359), job 163907260316, overall failure.
+- The source identity proves both checkout and base share product Sources tree `29c5cd00ee50f86ab301aba567de379b65c8a897`.
+- Actual environment: Linux x86_64, Swift 6.2.4. Native cache explicitly missed. The locked native dependency checks and SwiftMath verification passed.
+- 156 selected XCTest methods ran; 9 failed in ConicTransformRangeTests. The original huge dilation produces a quadratic with no nonzero quadratic part; a subnormal determinant reaches an explicit intermediate matrix range failure; an underflowing determinant and expanded source-constant cancellation reach nonfinite matrix input failures. The source returning an invalid quadratic instead of the required range error is also retained.
+- Actual CLI/MCP each passed 1/12 new requests. The ordinary combined similarity passed; all 11 range/cancellation requests failed their original expectations. This is actual product execution, not arithmetic-only inference.
+- Controls: each helper passed the unchanged 152 planar, 29 conic and 22 linear requests; both passed 24 arc cases plus 14 total returned-document checks. All six Fraction-reference controls passed.
+- Permanent raw log, source identity, test XML, all new requests/responses and summary are in `Docs/Evidence/ConicTransform-Before/`. The raw job log retains complete control outputs. The original artifact ID is 18320606864 with SHA256 `f1d700bbc500fd28e3d46ff9af7485230c3f440c5b8a826de58c47c6d943d1cc`.
+- The 14-request/14-method boundary baseline at `dfa86c9b3429823a52f13ec23041a1802748d2c2` is a separate pending result; no product source has changed yet.
