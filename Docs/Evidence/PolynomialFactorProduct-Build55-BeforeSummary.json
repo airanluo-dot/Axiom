@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T03:38:01.238294+00:00",
+  "finishedAt": "2026-12-31T03:38:02.045523+00:00",
+  "sourceCommit": "191dc13a1ee431a45b4ed4d58ee697766153f5d9",
+  "sourceFingerprint": "f11447342d20a4e38a66f0976d01b43c21cb34091e3383fe899fe6f778ba4d82",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": true,
+  "swiftWasRun": false,
+  "fixtureSHA256": "6a21288415decabae346bf07a812fce09edcf5143a388fb27a563e44a5cb6a53",
+  "scriptSHA256": "ff65c32bf46999157423315b1ba75e929ad3e774e4148c438fdd43293eb779f6",
+  "binarySHA256": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "24a46f77eff9825c3a059752f1150b91537efdfe3a9318b466a76fd84db00dde"
+  },
+  "caseCount": 21,
+  "separatelyInspectedBinarySource": {
+    "path": "/workspace/scratch/089b88c9dc40/Axiom",
+    "head": "632438bce975256b9b384708d597e38802d0c3c0",
+    "status": [],
+    "limit": "This identifies the inspected checkout; actual executable hashes/version are recorded separately."
+  },
+  "version": {
+    "build": "55",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "nativeMath": {
+    "elementaryLibrary": "MPFR",
+    "elementaryThreadLocalState": true,
+    "elementaryVersion": "4.2.2",
+    "integerLibrary": "GMP",
+    "integerVersion": "6.3.0",
+    "polynomialLibrary": "SymEngine",
+    "polynomialVersion": "0.16.1"
+  },
+  "verificationIssues": [],
+  "cliPassed": 10,
+  "mcpPassed": 10,
+  "passed": false,
+  "scope": "The verifier comes from the new product-source checkpoint; the executed binaries are retained Build55. This is exclusively before-fix evidence.",
+  "fullTranscript": {
+    "path": "PolynomialFactorProduct-Build55-Before.json.gz",
+    "gzipSHA256": "f5c5c1d2aaba57551c27b702acc6cd05b87c9dca73119e8ef47ac77b743353d5",
+    "uncompressedSHA256": "61811e32d9bd21298cb9f53617e955a7d0af349b0b0e5d268b1d738ace49a0a6",
+    "uncompressedBytes": 1192327
+  },
+  "caseResults": [
+    {
+      "id": "original-x4-plus4",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "original-biquadratic",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "negative-rational-content-repeated",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "mixed-denominators",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "common-content-canonical",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "leading-over-old-root-search-cap",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "nonmonic-linear-factors",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "zero",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "negative-constant",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "unit",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "zero-root-multiplicity",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "trailing-zero-coefficients",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "irreducible-quadratic",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "irreducible-cubic",
+      "CLI": true,
+      "MCP": true,
+      "issues": []
+    },
+    {
+      "id": "degree64-repeated-quadratic",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "large-exact-coefficient",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "distinct-quadratics",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "mixed-zero-and-quadratic",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "selected-unicode-variable",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "original-zero-power-exclusion",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    },
+    {
+      "id": "nested-denominator-exclusion",
+      "CLI": false,
+      "MCP": false,
+      "issues": [
+        "The returned expression does not contain all fixed irreducible rational factors with their content and multiplicities"
+      ]
+    }
+  ],
+  "originalTwoCases": [
+    {
+      "id": "original-x4-plus4",
+      "request": {
+        "operation": "factor",
+        "arguments": {
+          "expression": "x^4+4"
+        }
+      },
+      "CLI": {
+        "ok": true,
+        "result": {
+          "ast": {
+            "kind": "binary",
+            "left": {
+              "kind": "binary",
+              "left": {
+                "kind": "symbol",
+                "name": "x"
+              },
+              "operation": "^",
+              "right": {
+                "kind": "number",
+                "value": {
+                  "denominator": "1",
+                  "numerator": "4"
+                }
+              }
+            },
+            "operation": "+",
+            "right": {
+              "kind": "number",
+              "value": {
+                "denominator": "1",
+                "numerator": "4"
+              }
+            }
+          },
+          "expression": "(((x) ^ 4) + 4)"
+        }
+      },
+      "MCP": {
+        "id": "original-x4-plus4",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},\"expression\":\"(((x) ^ 4) + 4)\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ast": {
+              "kind": "binary",
+              "left": {
+                "kind": "binary",
+                "left": {
+                  "kind": "symbol",
+                  "name": "x"
+                },
+                "operation": "^",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "4"
+                  }
+                }
+              },
+              "operation": "+",
+              "right": {
+                "kind": "number",
+                "value": {
+                  "denominator": "1",
+                  "numerator": "4"
+                }
+              }
+            },
+            "expression": "(((x) ^ 4) + 4)"
+          }
+        }
+      }
+    },
+    {
+      "id": "original-biquadratic",
+      "request": {
+        "operation": "factor",
+        "arguments": {
+          "expression": "x^4+5*x^2+4"
+        }
+      },
+      "CLI": {
+        "ok": true,
+        "result": {
+          "ast": {
+            "kind": "binary",
+            "left": {
+              "kind": "binary",
+              "left": {
+                "kind": "binary",
+                "left": {
+                  "kind": "symbol",
+                  "name": "x"
+                },
+                "operation": "^",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "4"
+                  }
+                }
+              },
+              "operation": "+",
+              "right": {
+                "kind": "binary",
+                "left": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "5"
+                  }
+                },
+                "operation": "*",
+                "right": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "symbol",
+                    "name": "x"
+                  },
+                  "operation": "^",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "2"
+                    }
+                  }
+                }
+              }
+            },
+            "operation": "+",
+            "right": {
+              "kind": "number",
+              "value": {
+                "denominator": "1",
+                "numerator": "4"
+              }
+            }
+          },
+          "expression": "((((x) ^ 4) + (5 * ((x) ^ 2))) + 4)"
+        }
+      },
+      "MCP": {
+        "id": "original-biquadratic",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"5\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},\"expression\":\"((((x) ^ 4) + (5 * ((x) ^ 2))) + 4)\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ast": {
+              "kind": "binary",
+              "left": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "symbol",
+                    "name": "x"
+                  },
+                  "operation": "^",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "4"
+                    }
+                  }
+                },
+                "operation": "+",
+                "right": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "5"
+                    }
+                  },
+                  "operation": "*",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "symbol",
+                      "name": "x"
+                    },
+                    "operation": "^",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  }
+                }
+              },
+              "operation": "+",
+              "right": {
+                "kind": "number",
+                "value": {
+                  "denominator": "1",
+                  "numerator": "4"
+                }
+              }
+            },
+            "expression": "((((x) ^ 4) + (5 * ((x) ^ 2))) + 4)"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -169,7 +169,19 @@ domain exclusions and permitted values passed. The original two requests are
 preserved exactly. This is a before-fix baseline, not a result for the new Swift
 call path. The complete transcript is retained losslessly in
 `Evidence/PolynomialFactorProduct-Build55-Before.json.gz`, with a small companion
-summary containing the actual binary hashes and original two responses.
+summary `Evidence/PolynomialFactorProduct-Build55-BeforeSummary.json` containing
+the actual binary hashes and original two CLI/MCP responses. The uncompressed
+transcript hash and byte count are recorded alongside the archive hash.
+
+The prepared product source commit is
+`191dc13a1ee431a45b4ed4d58ee697766153f5d9`. The C-only verifier was run from that
+clean source state and its actual 18/18, 12/12, 54/54 result is preserved separately in
+`Evidence/PolynomialFactorProduct-PortableABI.json`. The before-fix interface
+verifier was also run from that clean source state while explicitly selecting
+the old Build 55 executable directory. Its `sourceCommit` identifies the new
+verifier; the binary hashes/version and separately inspected binary-source
+checkout identify the old execution evidence. Neither record asserts that the
+new Swift call path has been built or exercised.
 
 The root integration must add the pinned FLINT entry to
 `ThirdParty/native-math.lock.json`, add its configure/build branch and checks to
