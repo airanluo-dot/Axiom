@@ -16,6 +16,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from native_statistical_settings_evidence import SUMMARY_TITLES, check_summary_field
 from statistical_attachments import export_evidence, FORMAT, TEST_IDENTIFIER, TEST_NAME
 from test_native_student_ui import check_native_summary, check_configuration
 from verify_native_statistical_document import reference, check_document, check_canvas, check_ui, check_graph, COMPLETED_STEPS
@@ -56,7 +57,7 @@ def synthetic_ui(fixed, directory):
     summaries = []
     for graph in fixed['graphs']:
         summaries.append({'status': 'passed', 'fields': {
-            key: {'identifier': 'workspace.analysis.statistical.'+key, 'label': value, 'value': '', 'hittable': True}
+            key: {'identifier': 'workspace.analysis.statistical.'+key, 'label': SUMMARY_TITLES[key], 'value': value, 'hittable': True, 'enabled': True}
             for key, value in graph['inspector'].items()}})
     ui = {'schemaVersion': 1, 'test': TEST_NAME, 'nativeUIExecuted': True, 'status': 'passed',
           'currentStep': 'complete', 'completedSteps': list(COMPLETED_STEPS), 'documentPath': str(document.resolve()),
@@ -153,6 +154,16 @@ class StatisticalUIControls(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 check_canvas(good, good['png'], folder, self.fixed)
 
+    def test_quantity_name_and_string_value_have_distinct_accessibility_roles(self):
+        field = {'identifier': 'workspace.analysis.statistical.binCount',
+                 'label': '分组数', 'value': '5', 'hittable': True, 'enabled': True}
+        check_summary_field(field, 'binCount', '5')
+        for delta in ({'label': '', 'enabled': False}, {'label': '5', 'value': ''},
+                      {'label': '5', 'value': '分组数'}, {'value': 5}, {'value': '4'},
+                      {'label': '观测值'}, {'enabled': False}, {'hittable': False}):
+            with self.subTest(delta=delta), self.assertRaises(RuntimeError):
+                check_summary_field(dict(field, **delta), 'binCount', '5')
+
     def test_complete_receipt_requires_real_binding_and_each_visible_summary(self):
         with TemporaryDirectory() as work:
             folder = Path(work)
@@ -169,6 +180,8 @@ class StatisticalUIControls(unittest.TestCase):
                 lambda d: d['inspectorAfterReopen'].pop(),
                 lambda d: d['inspectorAfterReopen'][2]['fields']['outlierCount'].update(label='0'),
                 lambda d: d['inspectorBeforeSave'][0]['fields']['count'].update(hittable=False),
+                lambda d: d['inspectorBeforeSave'][0]['fields']['binCount'].update(value='4'),
+                lambda d: d['inspectorAfterReopen'][2]['fields']['outlierCount'].update(value='0'),
             ]
             for index, mutate in enumerate(mutations):
                 damaged = deepcopy(good); mutate(damaged)

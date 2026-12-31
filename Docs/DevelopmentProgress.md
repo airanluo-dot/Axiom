@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## 统计字段修复接续（Build 68，完整验收仍未通过）
+
+从 `0b2982df582207385ac7de4a5a5e7892cd1fbda2` 继续，选择并行 `a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3` 的原生统计字段修复与对应验证器，不采用并行分支的 trial 发布豁免。原始 358 项身份、要求、最终 pending 状态、严格发布门禁和全部旧失败保留。
+
+[15dd39b 原始 Mac 运行](https://github.com/airanluo-dot/Axiom/actions/runs/52966194388)实际执行两个学生 UI 方法：原学生流程通过，统计流程在 `input-1` 失败。原公式已完整输入；原 AX 中 `binCount` 的 value 是 `5`、没有 label、节点为 Disabled，而测试曾把结果当作 label 查询。没有将其解释为数学分组错误。原统计设置和保存重开未到达。原件与源码身份保存在 `Docs/Evidence/Cloud-Native-15dd39b.json/.zip`；该 5,584,837 字节 ZIP 是经逐成员核对的归档子集，不冒充官方 16,567,341 字节整包。
+
+修复使用可选取、不可编辑的原生 `NSTextField`，把数量名称作为 label、实际格式化数值作为 value，正确发布更新。UI 与离线证据检查同时要求 identifier、名称、数值、enabled 和 hittable，拒绝名称/值交换、缺失、错误数值及禁用字段。原 histogram/dotplot/boxplot 源式、预期数学值、画布探针、保存重开和 CLI/MCP 读回均未改变。
+
+该修复的局部 Linux 原报告与原件为 `Docs/Evidence/Cloud-StatisticNames68.json/.zip`，指纹 `68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c`。其原始记录与当前严格集成结果分开；[a69bcfdc 学生 Mac 运行 52971447946](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946)正在执行，尚无通过结论。没有另起同一学生 Mac。
+
+[旧完整运行 52969460666](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666)现已结束，整体失败：实际 Linux checkout `dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c` 的原 XML 为 1478 个唯一 XCTest、75 个唯一 Swift Testing，均无 failure/error/skipped，69 个唯一参考脚本 exit 0；native 作业在执行步骤前 cancelled。官方 Linux ZIP 3,759,473 字节及 SHA256 `1cdc6dd5cb39e0a0b1325033b65c500bb9c999fc6ef46cd2840ff7f59003a1ae` 与仓库存档相符。旧政策下的元数据检查通过不等于当前严格发布门禁通过。
+
+下一步：保留该次实际统计结果；合入独立 Finder 菜单/真实选中 URL/双击重开验收和成熟 FLINT 复数矩阵逆修复的实际前后证据，再核对 main、PR #1 和所有并行头，统一执行新源码完整验证。当前严格集成、实体 Mac、VoiceOver 及全部功能最终验收仍待完成；未创建发布标签或 Release。
+
 ## Build 68 严格合并检查点（尚无本检查点完整成绩）
 
 已选择并保存 `a59a85d` 部分分式源码及前后原件、`cac0978` 测试 Trash 恢复修复及 17 项实际控制、`c9a4c96` 真 App-host 三方法/32 次 AX 遍历的原生通过原件。原失败全部保留，358 项仍待最终验收。详细来源、源码边界、完整命令与待办见 [Strict-Build68-Integration.md](Strict-Build68-Integration.md)。

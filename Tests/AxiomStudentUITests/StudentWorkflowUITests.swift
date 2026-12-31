@@ -369,6 +369,9 @@ final class StudentWorkflowUITests: XCTestCase {
                     "The selected graph did not produce exactly one statistical summary")
         let inspector = element("workspace.inspector", app)
         try require(inspector.exists, "The visible statistical inspector is missing")
+        let titles = ["kind": "类型", "count": "观测值", "binCount": "分组数", "binWidth": "组距",
+                      "scale": "纵轴", "position": "横坐标", "q1": "第一四分位数", "median": "中位数",
+                      "q3": "第三四分位数", "lowerWhisker": "下须", "upperWhisker": "上须", "outlierCount": "离群值"]
         var fields: [String: Any] = [:]
         for key in expected.keys.sorted() {
             let identifier = "workspace.analysis.statistical." + key
@@ -379,10 +382,17 @@ final class StudentWorkflowUITests: XCTestCase {
                 inspector.scroll(byDeltaX: 0, deltaY: value.frame.midY < inspector.frame.midY ? 260 : -260)
             }
             try require(value.isHittable, "Statistical value cannot be brought into view: \(identifier)")
-            try wait(value, predicate: "label == %@", argument: expected[key]!,
+            let title = try XCTUnwrap(titles[key])
+            let result = try XCTUnwrap(expected[key])
+            try wait(value, predicate: "label == %@", argument: title,
+                     message: "The statistical field lost its name at \(key)")
+            try wait(value, predicate: "value == %@", argument: result,
                      message: "The visible statistical summary differs at \(key)")
-            fields[key] = ["identifier": identifier, "label": value.label,
-                           "value": value.value as? String ?? "", "hittable": value.isHittable]
+            let displayed = try XCTUnwrap(value.value as? String)
+            try require(value.label == title && displayed == result && value.isEnabled && value.isHittable,
+                        "Cannot read the named statistical field: \(key)")
+            fields[key] = ["identifier": value.identifier, "label": value.label,
+                           "value": displayed, "hittable": value.isHittable, "enabled": value.isEnabled]
         }
         return ["status": "passed", "fields": fields]
     }

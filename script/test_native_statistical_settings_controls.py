@@ -109,7 +109,7 @@ def synthetic_settings(default, fixed, directory):
     ui['undoControls'] = controls({'outliers': False, 'offset': 1, 'height': 1})
     ui['redoControls'] = controls(fixed['graphs'][2]['controls'])
     summaries = [{'status': 'passed', 'fields': {
-        key: {'identifier': 'workspace.analysis.statistical.' + key, 'label': value, 'value': '', 'hittable': True}
+        key: {'identifier': 'workspace.analysis.statistical.' + key, 'label': evidence.SUMMARY_TITLES[key], 'value': value, 'hittable': True, 'enabled': True}
         for key, value in graph['inspector'].items()}} for graph in fixed['graphs']]
     ui['summariesApplied'] = summaries
     ui['summariesAfterReopen'] = deepcopy(summaries)
@@ -273,6 +273,8 @@ class StatisticalSettingsControls(unittest.TestCase):
                 lambda d: d['controlsAfterReopen'][1]['fields']['position'].update(value='原始观测值'),
                 lambda d: d['controlsApplied'][0]['fields']['scale'].update(hittable=False),
                 lambda d: d['summariesAfterReopen'][2]['fields']['upperWhisker'].update(label='6.5'),
+                lambda d: d['summariesAfterReopen'][2]['fields']['upperWhisker'].update(value='6.5'),
+                lambda d: d['summariesApplied'][0]['fields']['scale'].update(enabled=False),
             ]
             for index, mutate in enumerate(mutations):
                 context['ui'] = deepcopy(good); mutate(context['ui'])
