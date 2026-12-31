@@ -43,16 +43,19 @@ public struct AutomationService: Sendable {
         if let module = modules[request.operation] { return try module.execute(arguments: request.arguments) }
         if request.operation == "recognize" { return try await recognizeOperation(request.arguments) }
         if request.operation == "batch" {
-            guard let items = request.arguments["requests"]?.arrayValue, items.count <= 1000 else { throw AutomationError.invalidArgument("requests must be an array containing at most 1000 requests") }
+            let items = try BatchOperations.items(request.arguments)
             var results: [JSONValue] = []
-            for item in items {
+            results.reserveCapacity(items.count)
+            for (offset, input) in items.enumerated() {
                 try Task.checkCancellation()
-                let operation = try item.decode(AutomationRequest.self)
-                guard operation.operation != "batch" else { throw AutomationError.invalidArgument("Nested batches are not supported") }
-                do { results.append(.object(["ok": .bool(true), "result": try await executeAsync(operation)])) }
-                catch { results.append(.object(["ok": .bool(false), "error": Self.errorValue(error)])) }
+                do {
+                    let item = try BatchOperations.decode(input)
+                    results.append(BatchOperations.success(try await executeAsync(item)))
+                } catch {
+                    results.append(try BatchOperations.failure(error, offset: offset))
+                }
             }
-            return .object(["results": .array(results), "atomic": .bool(false)])
+            return try BatchOperations.response(results)
         }
         return try execute(request)
     }
@@ -192,15 +195,13 @@ public struct AutomationService: Sendable {
             if request.operation == "natural.interpret" { return try .from(interpreted) }
             return try execute(interpreted)
         case "batch":
-            guard let operations = a["requests"]?.arrayValue else { throw AutomationError.invalidArgument("requests must be an array") }
-            guard operations.count <= 1000 else { throw AutomationError.invalidArgument("A batch may contain at most 1000 requests") }
-            let results = try operations.map { operation -> JSONValue in
-                let item = try operation.decode(AutomationRequest.self)
-                guard item.operation != "batch" else { throw AutomationError.invalidArgument("Nested batches are not supported") }
-                do { return .object(["ok": .bool(true), "result": try execute(item)]) }
-                catch { return .object(["ok": .bool(false), "error": Self.errorValue(error)]) }
+            let items = try BatchOperations.items(a)
+            let results = try items.enumerated().map { offset, input -> JSONValue in
+                try Task.checkCancellation()
+                do { return BatchOperations.success(try execute(BatchOperations.decode(input))) }
+                catch { return try BatchOperations.failure(error, offset: offset) }
             }
-            return .object(["results": .array(results), "atomic": .bool(false)])
+            return try BatchOperations.response(results)
         default: throw AutomationError.unknownOperation(request.operation)
         }
     }

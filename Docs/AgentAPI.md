@@ -1029,3 +1029,26 @@ hidden files, does not descend through directory links and rejects a listing
 above the requested limit instead of silently truncating it. There is no
 permanent-delete fallback. A batch reports individual outcomes and cannot
 roll back a completed move.
+
+## Reading ordered batch results
+
+The top-level `requests` value must be an array with at most 1,000 items.
+A malformed envelope or an oversized array is rejected before the first call.
+Each item needs an `operation` string and an `arguments` object. Use `{}` when
+the operation needs no arguments.
+
+```json
+{"operation":"batch","arguments":{"requests":[{"operation":"evaluate","arguments":{"expression":"1/3+1/6"}},{"operation":"evaluate","arguments":{"expression":"1/0"}},{"operation":"version","arguments":{}}]}}
+```
+
+This returns `atomic: false` and a three-entry `results` array. The first
+entry holds the exact result 1/2. The middle entry has `ok: false` and an
+error with one-based `requestIndex` 2. The last entry still reports the version.
+Malformed items and nested batches return `invalid_batch_item` without
+executing that item. Other errors retain their original code, message and
+any expression source range.
+
+Cancellation stops the remaining operations. Earlier writes stay on disk.
+If a client loses a reply, read back current revisions before retrying a write.
+Operations that depend on a previous value must supply actual arguments, so
+fetch generated IDs and revisions before constructing the dependent request.

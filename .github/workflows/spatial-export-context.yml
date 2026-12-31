@@ -73,7 +73,7 @@ jobs:
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomAutomation/PlotRendering.swift Sources/AxiomApp/Views/Plot3DView.swift 2>&1 | tee artifacts/spatial-export-context/macos-syntax.log
+          swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomAutomation/PlotRendering.swift Sources/AxiomAutomation/ColorPlotRendering.swift Tests/AxiomAutomationTests/NativeSpatialExportContextTests.swift Sources/AxiomApp/Views/Plot3DView.swift 2>&1 | tee artifacts/spatial-export-context/macos-syntax.log
       - name: Build the actual CLI and MCP helpers
         id: helpers
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
@@ -85,12 +85,17 @@ jobs:
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --jobs 2 --filter SpatialExportContextTests --xunit-output artifacts/spatial-export-context/context-tests.xml 2>&1 | tee artifacts/spatial-export-context/context-tests.log
+          swift test --jobs 2 --filter SpatialExportContextTests 2>&1 | tee artifacts/spatial-export-context/context-tests.log
+      - name: Write real parallel XCTest XML for the same seven unchanged methods
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --skip-build --parallel --jobs 2 --filter SpatialExportContextTests --xunit-output artifacts/spatial-export-context/context-tests.xml 2>&1 | tee artifacts/spatial-export-context/context-xml-tests.log
       - name: Retain existing spatial, native palette, list and 2D context controls
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --jobs 2 --filter 'SpatialPlotDefinitionTests|SpatialColorContextTests|PlotSeriesIntegrationTests|NativePlotSeriesTests|NativePrimitivePlotTests|NativeStatisticalSettingsTests|PlotColorTests|PlotParameterColorTests|SpatialPrimitiveGeometryTests|StatisticalPlotPersistenceContractTests|TangentPlaneTests|PointInspectionTests|PlotInteractionTests' --xunit-output artifacts/spatial-export-context/control-tests.xml 2>&1 | tee artifacts/spatial-export-context/control-tests.log
+          swift test --parallel --jobs 2 --filter 'SpatialExportCaptureTests|SpatialPlotDefinitionTests|SpatialColorContextTests|PlotSeriesIntegrationTests|NativePlotSeriesTests|NativePrimitivePlotTests|NativeStatisticalSettingsTests|PlotColorTests|PlotParameterColorTests|SpatialPrimitiveGeometryTests|StatisticalPlotPersistenceContractTests|TangentPlaneTests|PointInspectionTests|PlotInteractionTests' --xunit-output artifacts/spatial-export-context/control-tests.xml 2>&1 | tee artifacts/spatial-export-context/control-tests.log
       - name: Preserve the original spatial entity reference
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
@@ -115,7 +120,7 @@ jobs:
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         run: |
           python3 -u - <<'PY'
-          import base64, hashlib, json, pathlib, xml.etree.ElementTree as ET
+          import base64, hashlib, json, pathlib, re, xml.etree.ElementTree as ET
           root = pathlib.Path('.')
           output = root/'artifacts/spatial-export-context'
           result = json.loads((output/'SourceIdentity.json').read_text())
@@ -139,6 +144,7 @@ jobs:
           result['contextXCTest'] = xml_result(output/'context-tests.xml')
           result['retainedControlXCTest'] = xml_result(output/'control-tests.xml')
           expected = {
+              'AxiomAutomationTests.SpatialExportCaptureTests': 4,
               'AxiomAutomationTests.SpatialPlotDefinitionTests': 4,
               'AxiomAppTests.SpatialColorContextTests': 2,
               'AxiomAppTests.NativeStatisticalSettingsTests': 8,
@@ -162,7 +168,19 @@ jobs:
           if len(identities) != 14 or set(identities) != {(name,scope) for name in expected_cases for scope in ('samples','objects')}:
               result['verificationIssues'].append('Missing, duplicated or unexpected actual spatial preparation observations')
           result['observations'] = observations
+          serial = []
+          if path.is_file():
+              for line in path.read_text(errors='strict').splitlines():
+                  match = re.fullmatch(r"Test Case 'SpatialExportContextTests\.([^']+)' (passed|failed) \(.+ seconds\)", line)
+                  if match:
+                      serial.append(dict(name=match.group(1), status=match.group(2), originalLine=line))
+          result['serialContextXCTest'] = dict(count=len(serial), originalResults=serial,
+              scope='the same seven methods, executed serially to preserve successful observation stdout; not seven additional tests')
+          if len(serial) != 7 or len({item['name'] for item in serial}) != 7 or any(item['status'] != 'passed' for item in serial):
+              result['verificationIssues'].append('The serial observation execution did not pass all seven original methods')
           result['testSHA256'] = digest(root/'Tests/AxiomAutomationTests/SpatialExportContextTests.swift')
+          if result['testSHA256'] != '5422812c7c427df435b4fd989daa43dc9e6b5a4941e9128be7d8c72d03a05deb':
+              result['verificationIssues'].append('The original seven-method test source changed')
           result['binarySHA256'] = {name: digest(root/'.build/debug'/name) for name in ('axiom','axiom-mcp') if (root/'.build/debug'/name).is_file()}
           result['referenceChecks'] = []
           for path in [
@@ -187,7 +205,7 @@ jobs:
           data = (json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode()
           (output/'PreparationResults.json').write_bytes(data)
           print('AXIOM_SPATIAL_EXPORT_METADATA '+json.dumps({key:result[key] for key in
-              ('sourceCommit','sourceFingerprint','testSHA256','binarySHA256','contextXCTest','retainedControlXCTest','referenceChecks','verificationIssues','passed')}))
+              ('sourceCommit','sourceFingerprint','testSHA256','binarySHA256','contextXCTest','serialContextXCTest','retainedControlXCTest','referenceChecks','verificationIssues','passed')}))
           print('AXIOM_SPATIAL_EXPORT_RECEIPT_BEGIN')
           encoded = base64.b64encode(data).decode()
           for index in range(0,len(encoded),12000):

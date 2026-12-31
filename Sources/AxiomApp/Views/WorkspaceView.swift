@@ -15,7 +15,7 @@ struct WorkspaceView: View {
     @SceneStorage("workspaceInspectorVisible") private var inspectorVisible = true
     @State private var selectedID: UUID?
     @State private var searchText = ""
-    @State private var evaluation: WorkspaceEvaluation?
+    @State private var calculation: WorkspaceCalculation?
     @State private var evaluationToken = UUID()
     @State private var toneSession = NativeToneSession()
     @State private var toolsVisible = false
@@ -36,6 +36,10 @@ struct WorkspaceView: View {
     @AppStorage("appearance") private var appearance = "system"
 
     private var workspace: WorkspaceDocument { document.workspace }
+    private var calculationInput: WorkspaceCalculationInput {
+        .init(document: workspace, refresh: evaluationToken)
+    }
+    private var evaluation: WorkspaceEvaluation? { calculation?.current(for: calculationInput) }
     private var activePresentation: String {
         guard presentation == "automatic" else { return presentation }
         return NativePlotWorkflow.opensInPlotView(workspace) ? "2d" : "notebook"
@@ -94,8 +98,7 @@ struct WorkspaceView: View {
             Text("磁盘内容与当前未保存的编辑不同。选择要保留的版本；加载外部版本后仍可使用撤销恢复当前编辑。")
         }
         .dropDestination(for: URL.self) { urls, _ in importURLs(urls) }
-        .task(id: document.workspace.revision) { await evaluate() }
-        .task(id: evaluationToken) { await evaluate() }
+        .task(id: calculationInput) { await evaluate() }
         .task(id: timerToken) { await runActionTimer() }
         .task(id: sliderToken) { await runSliderAnimation() }
         .onChange(of: document.transientChangeID) { _, token in
@@ -636,12 +639,12 @@ struct WorkspaceView: View {
     }
 
     private func evaluate() async {
-        let snapshot = document.workspace
-        let worker = Task.detached(priority: .userInitiated) { WorkspaceEvaluator.evaluate(snapshot) }
-        let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        if !Task.isCancelled, document.workspace.id == snapshot.id, document.workspace.revision == snapshot.revision {
-            evaluation = result
-            toneSession.update(document: snapshot, evaluation: result)
+        let input = calculationInput
+        let worker = Task.detached(priority: .userInitiated) { input.evaluate() }
+        let latest = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+        if !Task.isCancelled, let result = latest.current(for: calculationInput) {
+            calculation = latest
+            toneSession.update(document: input.document, evaluation: result)
         }
     }
 

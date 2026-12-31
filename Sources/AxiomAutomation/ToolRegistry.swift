@@ -110,7 +110,7 @@ public enum ToolRegistry {
         tool("export", "Export editable or presentation formats; PNG/PDF/SVG are rendered results. Existing destinations require overwrite=true.", properties: ["path": string, "document": object, "destination": string, "format": string, "overwrite": boolean, "blockID": string, "expression": string, "bounds": object], required: ["destination", "format"], writes: true),
         tool("natural", "Interpret bilingual calculations, explicit-variable derivatives, bounded integrals, limits, solve-for, statistics, matrices, conversions and plots using documented offline grammar and the actual document engine. Parsed operands override stale fields. The digits setting controls scalar decimal evaluation. Integrals and solvers retain their own exact or numerical methods.", properties: naturalProperties, required: ["text"], math: true),
         tool("natural.interpret", "Preview the exact operation and arguments produced by the same offline natural-language parser. Scalar parameters such as integral bounds are resolved in the document engine; the resulting mathematical operation is not executed.", properties: naturalProperties, required: ["text"], math: true),
-        tool("batch", "Run up to 1000 requests in order and return independent successes/errors. Batch is not a filesystem transaction.", properties: ["requests": .object(["type": .string("array"), "maxItems": .number(1000), "items": object])], required: ["requests"], writes: true)
+        batchDescriptor
     ]
     /// Only long-lived hosts advertise process-local history and live timer tools.
     public static let sessionTools: [ToolDescriptor] = [

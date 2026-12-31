@@ -41,12 +41,22 @@ struct WorkspaceBlockCard: View {
     var toneMuted: Bool = true
     var toneGloballyMuted: Bool = true
     var toggleTone: () -> Void = {}
-    @State private var explanation: String?
+    private enum ExplanationOutcome {
+        case suggestion(String)
+        case failure(String)
+    }
+
+    @State private var explanation: ExplanationOutcome?
     @State private var explaining = false
     @State private var explanationTask: Task<Void, Never>?
     @AppStorage("localAIEnabled") private var localAIEnabled = false
     @AppStorage("localAIEndpoint") private var localAIEndpoint = "http://127.0.0.1:1234/v1"
     @AppStorage("localAIModel") private var localAIModel = ""
+
+    private var explanationRequest: LocalExplanationRequest? {
+        LocalExplanationRequest(enabled: localAIEnabled, document: workspace, block: block, result: result,
+                                endpoint: localAIEndpoint, model: localAIModel)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -108,17 +118,28 @@ struct WorkspaceBlockCard: View {
                 }
                 .help("频率和增益来自当前已计算的结果；播放不会再次执行公式。多个音使用共同余量归一化。")
             }
-            if workspace.mode == .learning, block.kind == .expression, localAIEnabled, let result, result.error == nil {
+            if let request = explanationRequest {
                 HStack {
-                    Button("解释计算结果", systemImage: "text.bubble") { explain(([result.text] + result.notes).joined(separator: "\n")) }.disabled(explaining)
+                    Button("解释计算结果", systemImage: "text.bubble") { explain(request) }
+                        .disabled(explaining)
+                        .help("仅将此表达式及已计算的结果发给设置中指定的本机服务。")
+                        .accessibilityIdentifier("workspace.explain-local")
                     if explaining {
                         ProgressView().controlSize(.small)
                         Button("取消解释") { cancelExplanation() }
                     }
                 }.controlSize(.small)
                 if let explanation {
-                    Text("本机 AI 解释").font(.caption).foregroundStyle(.secondary)
-                    Text(explanation).font(.callout).textSelection(.enabled)
+                    switch explanation {
+                    case .suggestion(let text):
+                        Text("本机 AI 解释 · 内容未经验证，以计算结果为准")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text(verbatim: text).font(.callout).textSelection(.enabled)
+                    case .failure(let text):
+                        Label("本机解释不可用", systemImage: "exclamationmark.triangle")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text(verbatim: text).font(.callout).textSelection(.enabled)
+                    }
                 }
             }
         }
@@ -127,10 +148,7 @@ struct WorkspaceBlockCard: View {
         .background {
             WorkspaceCardBackground(reduceTransparency: reduceTransparency, increasedContrast: contrast == .increased)
         }
-        .onChange(of: block.source) { _, _ in cancelExplanation(); explanation = nil }
-        .onChange(of: result?.text) { _, _ in cancelExplanation(); explanation = nil }
-        .onChange(of: result?.notes) { _, _ in cancelExplanation(); explanation = nil }
-        .onChange(of: localAIEnabled) { _, enabled in if !enabled { cancelExplanation() } }
+        .onChange(of: explanationRequest) { _, _ in cancelExplanation() }
         .onDisappear { cancelExplanation() }
     }
 
@@ -211,17 +229,21 @@ struct WorkspaceBlockCard: View {
         return interval.isFinite && (0.02...86_400).contains(interval)
     }
 
-    private func explain(_ result: String) {
+    private func explain(_ request: LocalExplanationRequest) {
         cancelExplanation()
+        guard explanationRequest == request else { return }
         explaining = true
-        let requestedExpression = block.source
         explanationTask = Task {
+            let outcome: ExplanationOutcome
             do {
-                let text = try await LocalExplanationService(endpoint: localAIEndpoint, model: localAIModel)
-                    .explain(expression: requestedExpression, verifiedResult: result, language: "简体中文，并在重要术语后附英文")
-                if !Task.isCancelled, block.source == requestedExpression { explanation = text }
-            } catch { if !Task.isCancelled, block.source == requestedExpression { explanation = error.localizedDescription } }
-            if !Task.isCancelled { explaining = false }
+                outcome = .suggestion(try await LocalExplanationService.explain(request))
+            } catch {
+                outcome = .failure(error.localizedDescription)
+            }
+            guard !Task.isCancelled, explanationRequest == request else { return }
+            explanation = outcome
+            explaining = false
+            explanationTask = nil
         }
     }
 
@@ -229,6 +251,7 @@ struct WorkspaceBlockCard: View {
         explanationTask?.cancel()
         explanationTask = nil
         explaining = false
+        explanation = nil
     }
 }
 

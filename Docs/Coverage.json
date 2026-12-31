@@ -7301,9 +7301,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 67,
+          "sourceFingerprint": "4cdf72510b479a5ad9b45530e2e6e74b0323ebbd0b0ca95f6853867604b51c9b",
+          "record": "Docs/Evidence/Cloud-LocalExplanation67.json",
+          "scope": "Seven local request and response-policy controls. No generated explanation, local model quality or live model integration claim."
+        }
+      ]
     },
     {
       "id": "NATIVE-001",
@@ -7417,6 +7424,12 @@
           "build": 66,
           "record": "Docs/Evidence/Cloud-Native-d47f6f6.json",
           "scope": "Relocation and formula calls repeated under calibrated network denial, separate from regular checks."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "4cdf72510b479a5ad9b45530e2e6e74b0323ebbd0b0ca95f6853867604b51c9b",
+          "record": "Docs/Evidence/Cloud-LocalExplanation67.json",
+          "scope": "Core calculations ran without model requests or credentials. The optional explanation path limits its destination and rejects redirection."
         }
       ]
     },
@@ -9108,6 +9121,12 @@
           "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
           "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
           "scope": "Four single-operation sampling batches, plus four rejections for invalid batch envelopes."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "31d2bdd3fd4370c9864088b8c0bdd8d66fbe8d37e73d78ed6db70c459f71abed",
+          "record": "Docs/Evidence/Cloud-OrderedBatch67.json",
+          "scope": "Real CLI/MCP writes, invalid entries, nested call refusal, 1,000 and 1,001 limits, cancellation and sequential dependent reads."
         }
       ]
     },
@@ -9150,6 +9169,12 @@
           "sourceFingerprint": "a87441e63e0463177b13fccd97c4d33de4c08c724a3e51600b449064d2a654fa",
           "record": "Docs/Evidence/Cloud-StatisticalFiles66.json",
           "scope": "Mutually exclusive graph sources now return the invalid_argument code and both field names."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "31d2bdd3fd4370c9864088b8c0bdd8d66fbe8d37e73d78ed6db70c459f71abed",
+          "record": "Docs/Evidence/Cloud-OrderedBatch67.json",
+          "scope": "Error entries identify one-based requestIndex, preserve the original code and include sourceRange where supplied."
         }
       ]
     },
@@ -9174,6 +9199,12 @@
           "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
           "record": "Docs/Evidence/Cloud-InstalledGuides66.json",
           "scope": "All five installed JSON schemas matched the output of both actual helpers."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "31d2bdd3fd4370c9864088b8c0bdd8d66fbe8d37e73d78ed6db70c459f71abed",
+          "record": "Docs/Evidence/Cloud-OrderedBatch67.json",
+          "scope": "The live batch tool publishes item fields and a discriminated result schema."
         }
       ]
     },
@@ -9763,10 +9794,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "65036f35f1704e8c089574ddc1eeb394a22c832c",
+    "implementationParent": "61e6b406e6a251982b802f8a005e37bc13fa7253",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Added the independent three-graph XCUITest and its raw attachment, pixel and helper readback requirements to the packaged test target. Both real UI methods must execute without skips or expected failures. The earlier complete student method and helpers remain byte-identical. The focused Mac workflow also checks actual hosted point traversal and pasteboard selection. Five structural configuration controls, seven statistical evidence tests, 16 transport checks, 12 binding tests, two canvas archive checks and 21 autosave controls passed on Linux. These results establish only the verification tooling, not native UI execution.",
+    "validation": "One per-window task now binds its evaluation to document content and explicit refresh. A previous result cannot be used after a local or external edit. Optional explanations require an enabled learning-mode expression and an actual successful math value. Tests checked the real 1/2 calculation, serialized payload contents, allowed loopback URL forms, rejection of redirection, invalid or excessive responses and stale input handling. All 35 targeted XCTest methods, seven offline policy controls, the guide, batch and real interface checks passed on Linux. No model or HTTP server was contacted.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9891,8 +9922,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "ac6c7329635d881944ca8daa8f817be85b0c13fa45e1f484fd865e641d011020",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-StatisticalUIControls67.json",
+    "sourceFingerprint": "4cdf72510b479a5ad9b45530e2e6e74b0323ebbd0b0ca95f6853867604b51c9b",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-LocalExplanation67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

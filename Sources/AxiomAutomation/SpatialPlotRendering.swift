@@ -15,14 +15,16 @@ enum SpatialPlotRendering {
     static func scene(_ block: MathBlock, document: WorkspaceDocument,
                       bounds: PlotBounds3D, mathModules: [any MathFunctionModule] = [],
                       curveSamples: Int = 512, meshResolution: Int = 40,
-                      regionResolution: Int = 24) throws -> SpatialPlotScene3D {
+                      regionResolution: Int = 24, preparedEngine: MathEngine? = nil) throws -> SpatialPlotScene3D {
         try bounds.validate()
+        try Task.checkCancellation()
+        let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         var curves: [(curve: Curve3D, palette: ResolvedPlotSeriesMemberColors)] = []
         var surfaces: [(mesh: Mesh3D, interior: [Point3D], palette: ResolvedPlotSeriesMemberColors)] = []
-        let primitive = block.plotKind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: block.source, document: document, mathModules: mathModules)
+        let primitive = block.plotKind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: block.source, document: document, mathModules: mathModules, preparedEngine: engine)
         if primitive {
-            let result = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 3, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: result.series, style: block.style, document: document, mathModules: mathModules)
+            let result = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 3, mathModules: mathModules, preparedEngine: engine)
+            let colors = try PlotSeriesColorResolver.resolve(series: result.series, style: block.style, document: document, mathModules: mathModules, preparedEngine: engine)
             for (member, palette) in zip(result.series.members, colors.members) {
                 guard let geometry = member.geometry, !palette.hiddenByColor else { continue }
                 let layout = try PrimitivePlotLayout(geometry)
@@ -36,20 +38,20 @@ enum SpatialPlotRendering {
                 if let mesh = layout.mesh3D { surfaces.append((mesh, [], part(curveCount..<(curveCount + meshCount)))) }
             }
         } else if block.plotKind == "curve" {
-            let family = try WorkspacePlotter.curveSeries3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, samples: curveSamples, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
+            let family = try WorkspacePlotter.curveSeries3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, samples: curveSamples, mathModules: mathModules, preparedEngine: engine)
+            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules, preparedEngine: engine)
             for (member, palette) in zip(family.members, colors.members) {
                 if let curve = member.geometry, !palette.hiddenByColor { curves.append((curve, palette)) }
             }
         } else if let relation = WorkspacePlotter.relation(block.source), ["<","<=",">",">="].contains(relation.op) {
-            let family = try WorkspacePlotter.regionSeries3D(source: block.source, document: document, bounds: bounds, resolution: regionResolution, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
+            let family = try WorkspacePlotter.regionSeries3D(source: block.source, document: document, bounds: bounds, resolution: regionResolution, mathModules: mathModules, preparedEngine: engine)
+            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules, preparedEngine: engine)
             for (member, palette) in zip(family.members, colors.members) {
                 if let region = member.geometry, !palette.hiddenByColor { surfaces.append((region.boundary, region.interiorSamples, palette)) }
             }
         } else {
-            let family = try WorkspacePlotter.meshSeries3D(source: block.source, document: document, bounds: bounds, resolution: meshResolution, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
+            let family = try WorkspacePlotter.meshSeries3D(source: block.source, document: document, bounds: bounds, resolution: meshResolution, mathModules: mathModules, preparedEngine: engine)
+            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules, preparedEngine: engine)
             for (member, palette) in zip(family.members, colors.members) {
                 if let mesh = member.geometry, !palette.hiddenByColor { surfaces.append((mesh, [], palette)) }
             }

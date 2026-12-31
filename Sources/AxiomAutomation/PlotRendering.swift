@@ -286,13 +286,24 @@ public enum PlotRendering {
         }
         let layout = PageLayout(context: context, isPDF: format == "pdf", page: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
         let mathematics = MathTypesettingContext(document: document, mathModules: mathModules)
+        // A document export is one graph-rendering pass. Capture definitions
+        // only when its first graph is drawn, then share their actual values
+        // across all later 2D/3D blocks. A new export gets a fresh capture.
+        var capturedEngine: Result<MathEngine, Error>?
+        func graphEngine() throws -> MathEngine {
+            try Task.checkCancellation()
+            if let capturedEngine { return try capturedEngine.get() }
+            let captured = Result { try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0 }
+            capturedEngine = captured
+            return try captured.get()
+        }
         try layout.text(document.title, size: 26)
         layout.y -= 12
         if let expression {
             try layout.formula(expression, mathematics: mathematics, size: 22)
             let style = selected?.style ?? document.blocks.first(where: { $0.source == expression && [.expression, .plot2D].contains($0.kind) })?.style ?? .init()
             let frame = try layout.frame(height: 600)
-            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: selected?.plotKind == "primitive", statisticalConfiguration: selected?.statisticalPlot)
+            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: selected?.plotKind == "primitive", statisticalConfiguration: selected?.statisticalPlot, preparedEngine: graphEngine())
         } else {
             for block in selected.map({ [$0] }) ?? document.blocks {
                 try Task.checkCancellation()
@@ -319,12 +330,12 @@ public enum PlotRendering {
                 case .plot2D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     let frame = try layout.frame(height: 430)
-                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules, primitiveMode: block.plotKind == "primitive", statisticalConfiguration: block.statisticalPlot)
+                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules, primitiveMode: block.plotKind == "primitive", statisticalConfiguration: block.statisticalPlot, preparedEngine: graphEngine())
                 case .plot3D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     try layout.text("[default isometric view]", size: 12)
                     let frame = try layout.frame(height: 430)
-                    try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules)
+                    try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules, preparedEngine: graphEngine())
                 case .geometry:
                     let geometry = try WorkspaceGeometryEvaluator.evaluate(blockID: block.id, in: document, mathModules: mathModules)
                     let frame = try layout.frame(height: 430)
@@ -674,10 +685,11 @@ public enum PlotRendering {
             } else { context.addLines(between: try segment.map(map)); context.strokePath() }
         }
     }
-    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false, statisticalConfiguration: StatisticalPlotConfiguration? = nil) throws {
+    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false, statisticalConfiguration: StatisticalPlotConfiguration? = nil, preparedEngine: MathEngine) throws {
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         try drawAxes(bounds: bounds, context: context, frame: frame)
-        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration)
+        let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules, preparedEngine: preparedEngine)
+        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration, prepared: prepared)
     }
 
     private static func drawAsset(_ asset: DocumentAsset, layout: PageLayout) throws {
@@ -734,7 +746,7 @@ public enum PlotRendering {
             }
         }
     }
-    private static func draw3D(_ block: MathBlock, document: WorkspaceDocument, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule]) throws {
+    private static func draw3D(_ block: MathBlock, document: WorkspaceDocument, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], preparedEngine: MathEngine) throws {
         let settings = document.settings
         let bounds = PlotBounds3D(xMin: settings.xMin, xMax: settings.xMax, yMin: settings.yMin, yMax: settings.yMax, zMin: settings.zMin, zMax: settings.zMax)
         try bounds.validate()
@@ -750,7 +762,7 @@ public enum PlotRendering {
         func projected(_ p: Point3D) -> CGPoint { CGPoint(x: frame.midX + (p.x - p.y) * sqrt(0.5) * scale, y: frame.midY + (p.z * sqrt(2.0 / 3) - (p.x + p.y) / sqrt(6)) * scale) }
         func depth(_ p: Point3D) -> Double { p.x + p.y + p.z }
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
-        let scene = try SpatialPlotRendering.scene(block, document: document, bounds: bounds, mathModules: mathModules)
+        let scene = try SpatialPlotRendering.scene(block, document: document, bounds: bounds, mathModules: mathModules, preparedEngine: preparedEngine)
         let curves = scene.curves, surfaces = scene.surfaces
         // Keep each member's indexed topology. Sorting finished triangles for
         // the isometric projection never joins unrelated surfaces.
