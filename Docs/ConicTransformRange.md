@@ -1,0 +1,29 @@
+# Conic similarity finite-range investigation
+
+## Baseline checkpoint
+
+- Base: `e4c96458d692b2eab46fbf87054f5ddba0d09819`, existing `codex/cloud-computation-20261231` history.
+- Isolated branch: `codex/conic-transform-range-20261231`.
+- The checkpoint adds 11 native geometry XCTest methods, 12 fixed CLI/MCP requests and 6 independent Fraction-reference controls. It changes no product source, version, original coverage row, or existing reference input.
+- Original input: `dilate(ellipse((0,0),1,2),(0,0),2^520)`.
+- Correct implicit coefficients up to a nonzero common factor: `[2^-1040,0,2^-1042,0,0,-1]`. All coefficients are representable. The current floating determinant first overflows to infinity and the inverse loses nonzero components; this is a source-derived finding awaiting actual baseline execution.
+- The fixed boundary inputs also distinguish a subnormal/zero intermediate determinant, cancellation before projecting a large source constant, all four conic representations, negative scale, ordinary combined similarity and coefficient ratios that no finite nonzero binary64 homogeneous scale can represent.
+- Retain all failures from the actual workflow before implementing a product change. A baseline job being queued or built is not a passed test.
+
+## Commands
+
+```bash
+python3 script/build_native_math.py --check
+python3 script/verify_swiftmath.py
+python3 script/test_conic_transform_reference.py --self-test
+swift test --parallel --filter 'ConicTransformRangeTests|GeometryTests|ArcIntersectionTests|ConicIntersectionTests|ConicPredicateTests|FactoredConicIntersectionTests|ArcGeometryOperationTests|ConicPrecisionOperationTests|GeometryBinary64BridgeTests'
+swift build --product axiom
+swift build --product axiom-mcp
+python3 script/test_conic_transform_reference.py
+python3 script/test_conic_precision_reference.py
+python3 script/test_geometry_linear_projection_reference.py
+python3 script/test_planar_geometry_reference.py
+python3 script/test_arc_intersections_reference.py
+```
+
+The focused workflow uploads and prints source identity, raw test XML and every actual protocol response even when an independent check fails. Existing 152 planar, 29 conic, 22 linear and 24 arc requests plus 14 returned-document arc checks are controls. No macOS job, native UI or release acceptance is claimed. Original GEO-006/GEO-032 acceptance remains pending; root owns shared coverage/version changes.
