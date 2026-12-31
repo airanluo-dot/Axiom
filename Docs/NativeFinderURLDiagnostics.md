@@ -74,17 +74,30 @@ python3 script/test_native_finder_evidence.py --output artifacts/finder-evidence
 python3 script/test_coverage_gate.py --output artifacts/finder-evidence-controls/CoverageGateResults.json
 ```
 
-At this source checkpoint these commands have not run. The existing Python-only
-Ubuntu workflow now also targets this isolated branch. It records a nonempty
-actual checkout, tree and Sources tree before running the controls. The
-original 37 control methods are unchanged; 14 new methods bring the total to 51.
+The original implementation commit is
+`499e36de4355a079f710c8f3e81b35d8222a8c30`. Its actual isolated Ubuntu
+[run 52994634571](https://github.com/airanluo-dot/Axiom/actions/runs/52994634571),
+job `164085565751`, completed successfully. Python syntax checks and the
+separate-target configuration check passed; **51/51 controls passed with zero
+failures, errors or skips**, and all 16 existing scope/status regression checks
+passed while the actual release remained blocked. The original 37 control
+methods are unchanged; 14 new methods bring the total to 51.
+
+The actual checkout is clean, with source fingerprint
+`3c363a577a764bacb5fd7518f493e81312c28a036f0f1815e1927d6aeba3c06b` and unchanged
+Sources tree `d4216f7ceb26dac6ed69b5547fb61afedd536bfe`.
+[The complete decoded original job log and source-bound readback](Evidence/NativeFinderURL-499e36/Readback.json)
+are retained. The JSON receipts alongside that log are explicitly parsed from
+its printed output, not represented as downloaded artifact member bytes.
+The official 7,446-byte artifact metadata is retained separately; its ZIP was
+not downloaded or independently rehashed for this readback.
 They cover the valid reference binding, original path compatibility, missing or
 wrong native methods, wrong reference ID, resolved/standardized path, inode,
 device, hash, revision, count, raw string/hash and malformed/nonlocal URLs. A
 control reads the actual Build 70 failed receipt and verifies it stays failed.
 Synthetic control records are not Finder or macOS results.
 
-The new Swift code has not been compiled or run on macOS at this checkpoint.
+The new Swift code has not been compiled or run on macOS at this checkpoint; the Ubuntu control pass does not change that boundary.
 After integration, run the existing native Finder command in the same source
 and app build that produced the original student UI document:
 

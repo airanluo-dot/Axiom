@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "scope": "Source-bound Python validator controls and read-only Finder diagnostic preparation.",
+  "sourceCommit": "499e36de4355a079f710c8f3e81b35d8222a8c30",
+  "sourceFingerprint": "3c363a577a764bacb5fd7518f493e81312c28a036f0f1815e1927d6aeba3c06b",
+  "sourceWorktreeChanges": [],
+  "sourceTree": "f328d50155461049cad133df401e3bd616f14e8f",
+  "sourcesTree": "d4216f7ceb26dac6ed69b5547fb61afedd536bfe",
+  "run": {
+    "id": 52994634571,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52994634571",
+    "attempt": 1,
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 164085565751,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52994634571/job/164085565751",
+    "conclusion": "success"
+  },
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "originalLog": {
+    "path": "OriginalJob.log",
+    "bytes": 34248,
+    "sha256": "b55afcbe0a83d90c5793030453e3f390131bd90f7ad2bb57da7a2deb537a8578",
+    "representation": "Complete decoded job-log text returned by the GitHub logs API tool, persisted as UTF-8."
+  },
+  "parsedRecords": [
+    {
+      "path": "SourceIdentity.from-job-log.json",
+      "originalLogLine": 137
+    },
+    {
+      "path": "Controls.from-job-log.json",
+      "originalLogLine": 232
+    },
+    {
+      "path": "Configuration.from-job-log.json",
+      "originalLogStartLine": 144,
+      "originalLogEndLine": 170
+    }
+  ],
+  "receiptBoundary": "The JSON files are decoded from actual printed job-log records. They are not claimed to be the original artifact member bytes.",
+  "tests": {
+    "count": 51,
+    "uniqueMethods": 51,
+    "passed": 51,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "originalMethodsPreserved": 37,
+    "addedMethods": 14
+  },
+  "checks": {
+    "pythonSyntax": "passed",
+    "separateTargetConfiguration": "passed",
+    "existingScopeStatusChecks": 16,
+    "actualRelease": "blocked"
+  },
+  "scriptSHA256": {
+    "tests": "8e776b9913edcc81ad0788a12a254b9916e593a29755b3aa84d6204180bedba9",
+    "verifier": "00a593183c050fef2b5cdcd673d37c5b691e9fbdb30aa316b54389e609bb87dd"
+  },
+  "artifact": {
+    "metadataPath": "ArtifactMetadata.json",
+    "id": 18342021815,
+    "bytes": 7446,
+    "digest": "sha256:94021c77abe64af777ebbfdee639e713f5e30fa26a95941c809aa0c48eb8802b",
+    "downloaded": false,
+    "independentlyRehashed": false
+  },
+  "nativeXcodeCompileExecuted": false,
+  "nativeFinderExecuted": false,
+  "pasteboardWritten": false,
+  "workspaceFilesWritten": false,
+  "originalFailure": "Build69 and Build70 Finder double-click foreground waits remain failed and unexplained; the actual Build70 failed receipt remains rejected by the validator.",
+  "policy": "All 358 final requirements and physical acceptance remain pending. No version, product source, public coverage or release policy changed."
+}
