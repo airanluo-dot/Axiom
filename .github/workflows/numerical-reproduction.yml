@@ -15,20 +15,31 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
       - name: Install the existing verification runtime
         run: |
           apt-get update -qq
           apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
         with:
           path: .native-math
           key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
       - name: Verify locked dependencies and canonical metadata
+        id: dependencies
         run: |
           python3 script/build_native_math.py --check
           python3 script/verify_swiftmath.py
           python3 script/version.py
           python3 script/check_repository.py
+      - name: Save verified dependencies independently of reproduction failures
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
       - name: Build the unchanged product helpers
         run: |
           mkdir -p artifacts/numerical-risk-reproduction

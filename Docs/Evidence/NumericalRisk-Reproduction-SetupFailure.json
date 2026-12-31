@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "run": 52911802596,
+  "job": 163810781664,
+  "sourceCommit": "e72848b22d1ea70ec298fb6df8ca12449648eec8",
+  "productBaseCommit": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
+  "conclusion": "failure",
+  "failureKind": "verification-setup",
+  "productRequestsExecuted": 0,
+  "cause": "The checkout was shallow and did not contain the BASE commit needed by the unchanged-product-source check. git diff exited 128 before ProtocolRunner.exchange.",
+  "nativeDependencyCheck": "passed",
+  "axiomBuild": "passed",
+  "mcpBuild": "passed",
+  "rawLog": "Docs/Evidence/NumericalRisk-Reproduction-SetupFailure.log",
+  "artifact": {
+    "id": 18308276460,
+    "sizeInBytes": 21412,
+    "publishedDigest": "sha256:c3368c7e8f31ed51438f0809bea9cf03038c8bbcb15f3e07107519c7e0c07115"
+  },
+  "correction": "Fetch complete repository history, retain the source comparison, and record subprocess setup errors in the receipt. Preserve dependencies after verified preparation even when a reproduction correctly fails.",
+  "scope": "No mathematical result was observed in this attempt."
+}

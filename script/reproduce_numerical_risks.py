@@ -137,7 +137,7 @@ def main():
         require(receipt["binarySHA256"] == {name: digest(binary / name) for name in ("axiom", "axiom-mcp")},
                 "Executable bytes changed")
         require(receipt["adjacentResourceSHA256"] == adjacent_resources(binary), "Installed resources changed")
-    except (KeyError, TypeError, ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as error:
+    except (KeyError, TypeError, ValueError, RuntimeError, OSError, subprocess.SubprocessError) as error:
         receipt["verificationIssues"].append(type(error).__name__ + ": " + str(error))
     receipt["sourceFingerprintAfter"] = source_fingerprint()
     if receipt["sourceFingerprintAfter"] != receipt["sourceFingerprint"]:
