@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "6df25287de92990caa8be36f17caadbc2e27dada",
+  "sourceFingerprint": "815ca1e6c4d83483a0ced1606c0c8521a08c63d29af559c3c887553ba869450a",
+  "baseCommit": "a500c36399d3317f949e3eb70e35623646c2ba52",
+  "runID": 52998617690,
+  "jobID": 164098889420,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52998617690",
+  "conclusion": "failure",
+  "actualResults": {
+    "originalStrictControls": 16,
+    "additionalBetaControls": 3,
+    "normal": {
+      "passed": 19,
+      "total": 19
+    },
+    "pythonOptimized": {
+      "passed": 19,
+      "total": 19
+    },
+    "versionHistory": {
+      "passed": 16,
+      "total": 16
+    },
+    "installedDocs": {
+      "passed": 9,
+      "total": 9
+    },
+    "distribution": {
+      "total": 19,
+      "passed": 17,
+      "failures": 0,
+      "errors": 2,
+      "errorMethods": [
+        "test_only_the_authorized_trial_can_publish_without_manual_sign_off",
+        "test_trial_runs_the_real_installer_gate_even_with_no_acceptance_files"
+      ]
+    },
+    "originalPolicy": "beta-trial",
+    "originalScopeReturn": "beta-trial",
+    "originalIncompleteRequirements": 358,
+    "repairedPolicy": "full-acceptance",
+    "actualRepairedGateExit": 1
+  },
+  "originalBytes": {
+    "log": {
+      "path": "job.log",
+      "bytes": 133262,
+      "sha256": "034b6ded3ec9e59b34daa470231da40b33ec67690909a60aa6bdd7410f09fb56"
+    },
+    "files": [
+      {
+        "path": "SourceIdentity.json",
+        "status": "present",
+        "bytes": 971,
+        "sha256": "ea145aa7faf7d45ccb0a63e0eb9af288611ffa511c5619ec5529352d4b9220c8"
+      },
+      {
+        "path": "BaselinePolicy.json",
+        "status": "present",
+        "bytes": 860,
+        "sha256": "6b90cdaff6047dbf1a243e6c76bfc1ca6c05645afbc1ae4746e8fea1871f8dcc"
+      },
+      {
+        "path": "PolicyCompatibility.json",
+        "status": "present",
+        "bytes": 5478,
+        "sha256": "927ff61eb4ab42942a8a8f7d1e1913f91a9ef73501f8a47751d567ebabea7ecd"
+      },
+      {
+        "path": "CoverageGateResults.json",
+        "status": "present",
+        "bytes": 15485,
+        "sha256": "0f3c4cffddc178d0c3f96ad35d06680d09348ccb105a21021cd580cc2b67c4a5"
+      },
+      {
+        "path": "OptimizedCoverageGateResults.json",
+        "status": "present",
+        "bytes": 15485,
+        "sha256": "5719a58f47e9ca8b77b86f94f31e1c9cf147811d3fe10714d46076c393b19322"
+      },
+      {
+        "path": "VersionGeneration.log",
+        "status": "present",
+        "bytes": 221,
+        "sha256": "91261b9cce5de22fa00aef33ad28cb50fbcab757a273c904b078f2e691dcc774"
+      },
+      {
+        "path": "Metadata.log",
+        "status": "present",
+        "bytes": 220,
+        "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+      },
+      {
+        "path": "Coverage.log",
+        "status": "present",
+        "bytes": 158,
+        "sha256": "e4386a5be4e7356d734dd19ecf317beca94aa20fc80daefa6011f173b385da9d"
+      },
+      {
+        "path": "Coverage-optimized.log",
+        "status": "present",
+        "bytes": 167,
+        "sha256": "91786a9b13132f89226d689d952ca48e64d8f200c886270f2f0ab651b6735dc4"
+      },
+      {
+        "path": "History.log",
+        "status": "present",
+        "bytes": 2686,
+        "sha256": "07b0e246bd23cd9bf92938a13412b51bf53066423ba02f31f7608dcd1904d497"
+      },
+      {
+        "path": "Distribution.log",
+        "status": "present",
+        "bytes": 6202,
+        "sha256": "8f4d01ca1f60b616c5307b913f0c832bb8685778bc491f2581e2ddf99f86d3ed"
+      },
+      {
+        "path": "InstalledDocs.log",
+        "status": "present",
+        "bytes": 1104,
+        "sha256": "75cfe40fa7e2f9d269a00ad1fe7a77c6f5864d56474988de950ccc0bbdec4169"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 18344405663,
+    "name": "Strict-release-gate-6df25287de92990caa8be36f17caadbc2e27dada",
+    "size_in_bytes": 17377,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18344405663",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18344405663/zip",
+    "expired": false,
+    "created_at": "2026-12-31T16:21:44Z",
+    "expires_at": "2027-01-14T16:21:44Z",
+    "updated_at": "2026-12-31T16:21:44Z",
+    "digest": "sha256:f2e2e933238f2f709b9b843ae6ddaa7c510d766d3aba6b364551d1c4ec54b169",
+    "workflow_run": {
+      "id": 52998617690,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/restore-full-release-gate-20261231",
+      "head_sha": "6df25287de92990caa8be36f17caadbc2e27dada"
+    }
+  },
+  "interpretation": "The complete policy itself blocked publication and all 19 scope controls passed in both Python modes. Two existing main distribution tests still required the withdrawn trial bypass and raised errors when missing coverage was correctly rejected. Their original source and output are retained. The next commit replaces only those policy expectations with mandatory rejection; the other 17 distribution methods remain byte-identical.",
+  "nativeExecution": false,
+  "published": false,
+  "scope": "Python-only original gate execution and metadata controls. No installation, native product acceptance or release was performed."
+}

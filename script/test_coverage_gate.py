@@ -122,6 +122,56 @@ def main():
                                      automatedVerification='passed', acceptance='passed', evidence=[])
     check('accepted_row_still_needs_evidence', fixture, 'accepted_without_evidence')
 
+
+    # The first Beta must not bypass the same checks used by every release.
+    # These fixtures exist only in memory and never grant real acceptance.
+    beta = dict(version(), major=0, minor=1, patch=0, prerelease=['beta', '1'],
+                marketing='0.1.0', semver='0.1.0-beta.1', tag='v0.1.0-beta.1',
+                title='Axiom 0.1.0 Beta 1', channel='beta')
+    if release_gate.release_policy(beta) != 'full-acceptance':
+        raise AssertionError('The first Beta bypasses full acceptance')
+    results.append({'id': 'beta1_requires_full_acceptance_policy',
+                    'expected': 'full-acceptance', 'observed': release_gate.release_policy(beta),
+                    'passed': True})
+
+    def check_beta_scope(identifier, fixture, expected_prefix, missing_acceptance=False):
+        original_read, original_is_file = Path.read_text, Path.is_file
+        def read_fixture(path, *arguments, **keywords):
+            if path == coverage_path:
+                return json.dumps(fixture)
+            return original_read(path, *arguments, **keywords)
+        def fixture_is_file(path):
+            if missing_acceptance and path == ROOT/'Docs/AcceptanceEvidence.json':
+                return False
+            return original_is_file(path)
+        with patch.object(Path, 'read_text', read_fixture), \
+             patch.object(Path, 'is_file', fixture_is_file):
+            try:
+                release_gate.check_scope(beta, fingerprint, ROOT)
+            except ValueError as error:
+                diagnostic = str(error)
+            else:
+                raise AssertionError(identifier + ': first Beta bypassed the acceptance check')
+        if not diagnostic.startswith(expected_prefix):
+            raise AssertionError(identifier + ': rejected for the wrong reason: ' + diagnostic)
+        results.append({'id': identifier, 'fixtureRows': len(fixture['requirements']),
+                        'expectedDiagnosticPrefix': expected_prefix, 'diagnostic': diagnostic,
+                        'inMemoryFixtureOnly': True, 'passed': True})
+
+    fixture = deepcopy(coverage)
+    fixture['requirements'][0].update(implementation='partial', acceptance='pending')
+    check_beta_scope('beta1_incomplete_requirement_is_blocked', fixture,
+                     'full scope lacks acceptance evidence: ')
+    fixture = deepcopy(coverage)
+    for row in fixture['requirements']:
+        row.update(implementation='complete', automatedVerification='passed', acceptance='passed')
+        if not row['evidence']:
+            row['evidence'] = ['In-memory negative fixture; not product acceptance evidence']
+    check_beta_scope('beta1_requires_native_and_physical_acceptance_record', fixture,
+                     'No native/physical acceptance evidence', missing_acceptance=True)
+    if len(results) != 19:
+        raise AssertionError('Expected the original 16 controls plus 3 first-Beta controls')
+
     commands = []
     incomplete = [row['id'] for row in coverage['requirements']
                   if row['implementation'] != 'complete' or row['acceptance'] != 'passed' or not row['evidence']]
@@ -158,6 +208,8 @@ def main():
         'originalRequirementCount': len(baseline['requirements']),
         'actualIncompleteRequirementCount': len(incomplete),
         'caseCount': len(results), 'passed': len(results), 'results': results,
+        'originalStrictControlCount': 16, 'betaBypassControlCount': 3,
+        'releasePolicy': release_gate.release_policy(version()),
         'actualRepositoryCommands': commands,
         'scope': 'Metadata regression checks only. Synthetic mutations existed only in memory. '
                  'No real coverage row or AcceptanceEvidence file was created or granted acceptance. '

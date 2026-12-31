@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A release cannot be created from incomplete scope or unverified artifacts."""
+"""Require complete source-specific acceptance before any release publication."""
 import argparse
 import hashlib
 import json
@@ -12,7 +12,7 @@ from installed_docs import source_files as guide_sources
 from distribution import (MANIFEST, CHECKSUMS, check_inspection, checksum, git_head,
                           read_json, regular, require, validate_source, verify_payload)
 from coverage_validation import CoverageValidationError, validate_coverage
-from release_history import ReleaseHistoryError, inspect_repository_history, validate_notes
+from release_history import ReleaseHistoryError, canonical_tag, inspect_repository_history, validate_notes
 
 def source_fingerprint():
     digest = hashlib.sha256()
@@ -95,31 +95,51 @@ def check_distribution(directory, receipt_path, candidate, commit, fingerprint):
     return manifest
 
 
+
+def release_policy(candidate):
+    """All versions, including the first Beta, require the same full acceptance."""
+    tag = canonical_tag(candidate)
+    require(candidate['tag'] == tag and candidate['semver'] == tag[1:]
+            and candidate['channel'] == ('beta' if candidate['prerelease'] else 'stable'),
+            'Release identity does not match the canonical version')
+    return 'full-acceptance'
+
+
+def check_scope(candidate, fingerprint, root):
+    policy = release_policy(candidate)
+    coverage = json.loads((root / 'Docs/Coverage.json').read_text())
+    try:
+        validate_coverage(coverage, json.loads((root / 'Docs/CoverageBaseline.json').read_text()))
+    except CoverageValidationError as error:
+        raise ValueError('invalid coverage: ' + str(error)) from error
+    incomplete = [row['id'] for row in coverage['requirements']
+                  if row['implementation'] != 'complete' or row['acceptance'] != 'passed' or not row['evidence']]
+    require(not incomplete, 'full scope lacks acceptance evidence: ' + ', '.join(incomplete))
+    evidence = root / 'Docs/AcceptanceEvidence.json'
+    require(evidence.is_file(), 'No native/physical acceptance evidence')
+    check_acceptance(read_json(evidence), candidate, fingerprint, root)
+    check_feature_records(coverage, candidate, fingerprint, root)
+    return policy
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--fingerprint', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--fingerprint', action='store_true')
+    mode.add_argument('--policy', action='store_true', help='Print the canonical release policy without certifying a build')
     parser.add_argument('--release-history', type=pathlib.Path)
     args = parser.parse_args()
     if args.fingerprint:
         print(source_fingerprint())
         return
     v = version()
-    coverage = json.loads((ROOT / 'Docs/Coverage.json').read_text())
-    try:
-        validate_coverage(coverage, json.loads((ROOT / 'Docs/CoverageBaseline.json').read_text()))
-    except CoverageValidationError as error:
-        raise SystemExit('Release blocked: invalid coverage: ' + str(error))
-    incomplete = [x['id'] for x in coverage['requirements']
-                  if x['implementation'] != 'complete' or x['acceptance'] != 'passed' or not x['evidence']]
-    if incomplete:
-        raise SystemExit('Release blocked: full scope lacks acceptance evidence: ' + ', '.join(incomplete))
+    if args.policy:
+        print(release_policy(v))
+        return
     try:
         fingerprint = source_fingerprint()
         commit = git_head()
-        evidence_file = ROOT / 'Docs/AcceptanceEvidence.json'
-        require(evidence_file.is_file(), 'No native/physical acceptance evidence')
-        check_acceptance(read_json(evidence_file), v, fingerprint, ROOT)
-        check_feature_records(coverage, v, fingerprint, ROOT)
+        policy = check_scope(v, fingerprint, ROOT)
         manifest = check_distribution(ROOT / 'dist', ROOT / 'artifacts/distribution/Inspection.json',
                                       v, commit, fingerprint)
         notes = regular(ROOT / 'Docs/ReleaseNotes' / (v['tag'] + '.md'))
@@ -137,12 +157,16 @@ def main():
         validate_notes(body, history)
     except (ReleaseHistoryError, OSError, ValueError) as error:
         raise SystemExit('Release blocked: invalid version history or note baseline: ' + str(error))
-    history.update(fullReleaseGatePassed=True, releaseNotes=str(notes.relative_to(ROOT)),
+    history.update(releaseGatePassed=True, policy=policy,
+                   fullReleaseGatePassed=True,
+                   featureAndPhysicalAcceptanceRequired=True,
+                   releaseNotes=str(notes.relative_to(ROOT)), releaseNotesSHA256=checksum(notes),
                    sourceFingerprint=fingerprint, manifestSHA256=checksum(ROOT / 'dist' / MANIFEST),
-                   scope='Release history, source-bound acceptance records, inspected installers and notes.')
+                   scope='Full source-specific feature and physical acceptance, version history, '
+                         'inspected ARM64 installers, checksums, signing disclosures and notes.')
     (ROOT / 'artifacts').mkdir(exist_ok=True)
     (ROOT / 'artifacts/ReleaseHistoryValidation.json').write_text(json.dumps(history, indent=2) + '\n')
-    print('Full acceptance and artifact gate passed for ' + v['tag'])
+    print('Publication checks passed for ' + v['tag'] + ' (' + policy + ')')
 
 
 if __name__ == '__main__':

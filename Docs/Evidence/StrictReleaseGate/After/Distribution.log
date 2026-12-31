@@ -1,0 +1,24 @@
+test_checksum_text_must_contain_each_file_once (__main__.DistributionControls.test_checksum_text_must_contain_each_file_once) ... ok
+test_duplicate_json_keys_rejected (__main__.DistributionControls.test_duplicate_json_keys_rejected) ... ok
+test_every_version_including_beta1_requires_manual_sign_off (__main__.DistributionControls.test_every_version_including_beta1_requires_manual_sign_off) ... ok
+test_inspected_app_signature_architecture_and_helpers_are_bound (__main__.DistributionControls.test_inspected_app_signature_architecture_and_helpers_are_bound) ... ok
+test_installed_icon_requires_both_an_app_selection_and_nonempty_compiled_resources (__main__.DistributionControls.test_installed_icon_requires_both_an_app_selection_and_nonempty_compiled_resources) ... ok
+test_manifest_modified_after_inspection_rejected (__main__.DistributionControls.test_manifest_modified_after_inspection_rejected) ... ok
+test_matching_record_and_exact_names (__main__.DistributionControls.test_matching_record_and_exact_names) ... ok
+test_missing_beta1_acceptance_blocks_before_the_installer_gate (__main__.DistributionControls.test_missing_beta1_acceptance_blocks_before_the_installer_gate) ... ok
+test_missing_dmg_zip_or_unmounted_evidence_rejected (__main__.DistributionControls.test_missing_dmg_zip_or_unmounted_evidence_rejected) ... ok
+test_missing_extra_duplicated_or_escaping_artifact_rejected (__main__.DistributionControls.test_missing_extra_duplicated_or_escaping_artifact_rejected) ... ok
+test_no_empty_category_or_virtual_machine_counts_as_physical_acceptance (__main__.DistributionControls.test_no_empty_category_or_virtual_machine_counts_as_physical_acceptance) ... ok
+test_one_byte_changed_without_size_change (__main__.DistributionControls.test_one_byte_changed_without_size_change) ... ok
+test_retrieved_metadata_and_payload_must_match (__main__.DistributionControls.test_retrieved_metadata_and_payload_must_match) ... ok
+test_stale_and_missing_per_feature_evidence_rejected (__main__.DistributionControls.test_stale_and_missing_per_feature_evidence_rejected) ... ok
+test_stale_version_commit_tree_and_notarization_rejected (__main__.DistributionControls.test_stale_version_commit_tree_and_notarization_rejected) ... ok
+test_symlink_to_matching_bytes_is_rejected (__main__.DistributionControls.test_symlink_to_matching_bytes_is_rejected) ... ok
+test_tree_records_data_permissions_and_internal_links (__main__.DistributionControls.test_tree_records_data_permissions_and_internal_links) ... ok
+test_version_and_asset_readback_requires_correct_channel_and_public_links (__main__.DistributionControls.test_version_and_asset_readback_requires_correct_channel_and_public_links) ... ok
+test_zero_length_is_always_rejected_even_if_rehashed (__main__.DistributionControls.test_zero_length_is_always_rejected_even_if_rehashed) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.044s
+
+OK

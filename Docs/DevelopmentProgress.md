@@ -1,5 +1,13 @@
 # Axiom development continuation
 
+## 已保存：严格发布改进与 Build 75 原始失败
+
+严格门槛改进选用 `7279dc31`（实际测试源 `ef953096`）：保留新版发布工作流的缓存、源码 SHA、真实安装包检查、离线检查和失败取证，`--policy` 对 Beta 1 及所有版本仅返回 full-acceptance；原 16 项范围控制原样保留，加 3 项 Beta 必须完整验收的拒绝控制。真实 Python 运行普通/优化模式各 19 项范围控制、19 项分发控制、16 项历史控制、9 项离线文档控制通过；在真实未完成仓库运行 release_gate 仍返回 1。原先两项要求 trial 豁免的失败、原文件及后续严格拒绝修正全部保存。该结果不代表当前 Build 76 已运行。
+
+Build 75 共享 job 已完成 failure。原件确认 1,572 个 XCTest、75 个 Swift Testing 无失败/跳过，75 套参考仅面积脚本失败。Debug 与 Release 均 CLI 38/38、MCP 37/38；唯一原失败为 `stored-document-measure`。两接口原始数值同为 6.283185307179586，MCP 依既有合同包装为 `structuredContent: {result: ...}`。并行 38-case 夹具丢了此前 `numericScalar: true` 的解析元数据，导致验证器把包装对象当作数值。正恢复该声明并保留全部严格 wrapper 控制，不改计算答案或容差。完整官方原 ZIP 校验、原 JSON、首次回收器的元数据错误及独立纠正观察见 [Build 75 原件](Evidence/PortableBuild75-8b6f409/RootReadback.json)。
+
+旧回收器 report 的 failures 数组曾错误使用不存在的扁平键列出全部行；原产品 JSON 使用嵌套 CLI/MCP。独立逐行回读已确认只有上述一项失败，原件不改写。Mac Build 75 仍在真实原生流程内，其结果未继承 Linux 或旧构建结论。
+
 ## 当前独立保存点：Build 76，复数向量空间与椭圆周长
 
 基准为正常提交到 main 的 `8b6f40954c2ed392ef7839be9ec05658e3d81823`（严格 Build 75）。本次在 `codex/full-scope-continuation-20261231` 保存可恢复代码，不中断正在执行的 [Build 75 / 52997986447](https://github.com/airanluo-dot/Axiom/actions/runs/52997986447)。本提交本地无法运行；组合源码和原生结果尚未产生。版本仅改 canonical Version.json 为 Build 76，生成字段仍由实际 CI 执行 `python3 script/version.py`。详情和明确范围见 [Strict-Build76-Integration.md](Strict-Build76-Integration.md)。

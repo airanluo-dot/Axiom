@@ -1,10 +1,23 @@
-# 发布历史与说明基线检查
+# 发布检查与版本历史
 
-本模块只使用既有唯一版本源 `Sources/AxiomVersion/Resources/Version.json`。不更改版本，不创建标签、Release 或安装包，不将规则测试当作真实发布验收。
+## 0.1.0 Beta 1 完整验收要求
+
+本次用户指令要求原始 358 项完整目标、原生测试和实体 Apple Silicon Mac 验收全部通过，
+才可发布 `v0.1.0-beta.1` 的真实安装包、校验值、标签与准确发行说明。首次 Beta 没有试用豁免。
+仓库并行记录曾把逐项与实体 Mac 验收改为可选；该记录不构成本次用户授权，相关绕过已撤销。
+所有未通过项目继续保留，不能通过降低范围或更换 Beta 序号绕开。
+
+`python3 script/release_gate.py --policy` 保留兼容接口，只返回 `full-acceptance`。
+该查询不执行验收，也不证明可发布。实际门禁逐项验证原始需求、当前源码对应的附件与摘要，
+以及原生构建、数学、接口、实体 Mac、辅助功能、性能、快捷指令发现和离线八类验收。
+
+发布作业保留 main/源码身份校验、依赖缓存、实际安装包与签名检查、打包学生文档往返、
+受控断网下的助手和识别验证及失败原件。全部原生/参考/UI 检查必须执行并通过。
+只有完整门禁通过后才允许创建发行版，之后再核对不带凭据的公开下载。
 
 ## 发布前实际读取
 
-发布工作流在完整验收门禁之前获取 Git 标签和 GitHub Release 的完整分页快照。校验器通过 `git show <tag>:Sources/AxiomVersion/Resources/Version.json` 读取每个已发布版本的实际构建号，不从名称猜测构建号。
+发布工作流在发布之前获取 Git 标签和 GitHub Release 的完整分页快照。校验器通过 `git show <tag>:Sources/AxiomVersion/Resources/Version.json` 读取每个已发布版本的实际构建号，不从名称猜测构建号。
 
 - 目标标签或同名 Release 已存在时拒绝重用；同名草稿也不能由该自动流程覆盖。
 - Beta/Stable 标签必须与 GitHub prerelease 标志、标签内唯一版本源一致。
@@ -19,7 +32,7 @@
 <!-- axiom-previous-release: initial -->
 ```
 
-后续 Beta 使用真实前一 Beta 标签，后续 Stable 使用真实前一 Stable 标签。此标记只核验比较对象，说明正文仍必须准确描述已完成的功能和变化。`UNRELEASED` 草稿、全部 358 项要求、源指纹、原生/实机证据及安装包字节校验继续由原来的完整门禁约束。
+后续 Beta 使用真实前一 Beta 标签，后续 Stable 使用真实前一 Stable 标签。此标记只核验比较对象，说明正文仍必须准确描述已完成的功能和变化。发布检查拒绝 `UNRELEASED` 草稿，并核对源指纹、安装包字节和签名披露。
 
 ## 独立验证
 
@@ -36,13 +49,16 @@ python3 script/test_coverage_gate.py
 python3 script/release_history.py --capture-from airanluo-dot/Axiom --releases artifacts/release-history.json
 ```
 
-该命令会明确输出 `fullReleaseGatePassed: false`。只有完整验收材料齐全后才执行：
+历史检查单独执行时不代表已可发布。准备好安装包和相应的核验记录后，运行以下命令。
 
 ```sh
 python3 script/release_gate.py --release-history artifacts/release-history.json
 ```
 
-发布工作流保留最后的标签和 Release 冲突检查，并在门禁之后才调用既有的实际资产发布步骤。首次目标仍为 `v0.1.0-beta.1`，本次没有新增发布对象。
+完整验收与发行物检查全部通过时，`ReleaseHistoryValidation.json` 才能记录
+`releaseGatePassed=true`、`policy=full-acceptance`、`fullReleaseGatePassed=true`
+及 `featureAndPhysicalAcceptanceRequired=true`。版本历史测试本身不产生这份验收。
+发布前仍须再次防止标签或 Release 冲突。
 
 ## 本次合并后的检查
 

@@ -10970,7 +10970,30 @@
       "status": "in_progress",
       "portableInterfaceStep": "failure",
       "native": "in_progress",
-      "fullAcceptance": "pending"
+      "fullAcceptance": "pending",
+      "portable": {
+        "status": "completed",
+        "conclusion": "failure",
+        "record": "Docs/Evidence/PortableBuild75-8b6f409/RootReadback.json",
+        "xctest": 1572,
+        "swiftTesting": 75,
+        "referenceSuites": 75,
+        "failedSuites": [
+          "test_conic_area_reference.py"
+        ],
+        "area": {
+          "debug": {
+            "cli": 38,
+            "mcp": 37
+          },
+          "release": {
+            "cli": 38,
+            "mcp": 37
+          },
+          "failedCase": "stored-document-measure",
+          "cause": "The new 38-case fixture omitted the existing numericScalar MCP wrapper metadata; original raw response and expected number agree. A targeted checker correction is in progress, original receipt remains failure."
+        }
+      }
     },
     "nextIntegration76": {
       "independentReferenceSuites": 77,
@@ -10978,6 +11001,18 @@
       "perimeter": "b876914c86c660ca8de1d42cdf5841586f78210b",
       "readback": "Docs/Evidence/StrictBuild76/SourceSelection.json",
       "combinedVerification": "not_run"
+    },
+    "publicationPolicy": "full-acceptance",
+    "featureAndPhysicalAcceptanceRequired": true,
+    "strictReleaseGate": {
+      "sourceCommit": "ef9530966b914d84278041de03ad146cc566e0f4",
+      "evidenceCommit": "7279dc3111822b495837bddd3dc60eadf8ce7fa3",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52999125888",
+      "record": "Docs/Evidence/StrictReleaseGate/After/Summary.json",
+      "scopeControls": 19,
+      "distributionControls": 19,
+      "actualGateExit": 1,
+      "combinedBuild76Execution": "not_run"
     }
   }
 }

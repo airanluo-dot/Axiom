@@ -1,15 +1,29 @@
 # Changelog
 
-## Axiom 0.1.0 Beta 1 development (unreleased)
+## Axiom 0.1.0 Beta 1 — UNRELEASED
 
-- Continue as Build 75 with explicit parser continuations, FLINT Gaussian RREF,
-  and conic area evaluated before final projection. Preserve exactly scalable
-  transformed conics separately from explicitly rounded coefficient inputs.
-- Keep restored document inspectors on screen and let plot hints yield width.
-  Retain original native UI assertions and record actual display bounds.
-- Validate Finder file-reference URLs through native path/reference identity,
-  and retain the actual default-handler and process observations after double-click.
-  Native activation and full acceptance remain pending.
+Development target for Apple Silicon and macOS 27. Publication remains blocked
+until all 358 original requirements and native/physical acceptance pass.
+The initial implementation baseline includes
+offline exact and numerical mathematics, structured formula editing, 2D and
+3D graphing, geometric constructions, statistical plots, local document
+management, printed and handwritten formula suggestions with correction, and
+shared CLI and MCP interfaces. The app includes an editable graph example,
+offline guides and source schemas. Complex determinants, inverses and row reduction keep
+exact real fractions through elimination. Matrix inversion distinguishes
+singularity, rounding limits and resource bounds. Centered planar transformations
+retain coordinates even when the intermediate offset is outside binary64 range.
+Area evaluation also handles real ellipses in implicit quadratic form.
+
+See the [release notes](Docs/ReleaseNotes/v0.1.0-beta.1.md) for installation,
+draft signature requirements, implemented workflows and remaining acceptance.
+
+## Internal development history
+
+The following entries describe individual engineering builds and the evidence
+available at the time. They were not separately published.
+
+## Axiom 0.1.0 Beta 1 development (unreleased)
 
 - Keep inserted radicals distinct from custom function names, including
   subscripts and Unicode primes. Preserve exact coordinates across graph edits.
