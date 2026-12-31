@@ -13,7 +13,8 @@ CASE_COUNT = 39
 
 def check_value(expected, actual):
     if 'exact' in expected:
-        if Q(actual['exact']['_0']) != Q(expected['exact']):
+        source = actual['exact']['_0']
+        if Q(int(source['numerator']), int(source['denominator'])) != Q(expected['exact']):
             return ['Exact scalar control differs']
         return []
     if 'list' in expected:

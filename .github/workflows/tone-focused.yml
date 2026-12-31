@@ -67,6 +67,11 @@ jobs:
           pathlib.Path('artifacts/tone/SourceIdentity.json').write_text(json.dumps(result, indent=2)+'\n')
           print(json.dumps(result))
           PY
+      - name: Check the fixed-reference validator controls
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_tone_reference_checker.py 2>&1 | tee artifacts/tone/checker-tests.log
       - name: Build the actual helpers
         id: build
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}

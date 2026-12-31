@@ -371,6 +371,8 @@ enum WorkspaceActions {
             case .point(let value): try point(value, depth: depth)
             case .matrix(let value): try matrix(value, depth: depth, builtin: false)
             case .color(let color): try append(color.description)
+            case .tone(let tone):
+                try append("builtin(tone,(" + tone.frequencySource.description + "),(" + tone.gainSource.description + "))")
             case .geometry(let geometry):
                 let constructor = geometry.constructor
                 let builtinArc = geometry.kind == .arc
