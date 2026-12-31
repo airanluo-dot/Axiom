@@ -2765,6 +2765,14 @@
           "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
           "record": "Docs/Evidence/Cloud-Native64.json",
           "scope": "Both executable writers and opposite readers verified the two exact student intersections. Native execution pending."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Shared and App Intent checks passed. XCUITest failed writing its first progress receipt before entering formulas."
         }
       ]
     },
@@ -5599,6 +5607,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "Six distinct images, 12 recognition and 20 mathematical checks on relocated helpers."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Six image sources and 12 recognition checks. 20 structural and mathematical checks on the four original single formulas."
         }
       ]
     },
@@ -5608,7 +5624,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5738,6 +5754,14 @@
           "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
           "record": "Docs/Evidence/Cloud-ScopedVerification.json",
           "scope": "Offline archive verification. See the separate bb3dc58 source-specific Mac receipt."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "One archived drawing. The identified ARM64 test host passed the original fraction, isolated raster and explicit formula tests. Both relocated helpers returned a real model candidate. General handwriting still needs acceptance."
         }
       ]
     },
@@ -5800,6 +5824,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "One simulated edit per helper, from 2/3 to 2/4, evaluated to 1/2. Interactive correction unverified."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Each helper checked an explicit simulated edit from 2/3 to 2/4. No human correction session was certified."
         }
       ]
     },
@@ -6052,6 +6084,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "macOS 27.0.1 VM packaged and launched. Test compilation failed."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "macOS 27.0.1 VM native tests completed. UI recording failed at file write."
         }
       ]
     },
@@ -6085,6 +6125,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
           "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
           "scope": "Arm64 macOS virtual machine. Relocated helpers passed, UI failed."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Packaged ARM64 app, relocated helpers, model and 40 executable suites."
         }
       ]
     },
@@ -7041,6 +7089,14 @@
           "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
           "record": "Docs/Evidence/Cloud-Native64.json",
           "scope": "Graph-analysis intent source parses. Native compilation still needed."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+          "record": "Docs/Evidence/Cloud-Build64-Native.json",
+          "scope": "Graph intent loaded a real student document and verified the two proved crossings."
         }
       ]
     },
@@ -7610,19 +7666,19 @@
   ],
   "developmentCheckpoint": {
     "build": 64,
-    "branch": "codex/cloud-computation-20261231",
+    "branch": "codex/cloud-student-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The matrix-specific checkout failure was reproduced with foreign ownership and corrected using command-local trust for only the actual checkout. The original Mac raster ZIP is now archived and validated offline, including all four hashes, the identified host and the 27 input point IDs, indices and coordinates. No extra native execution is attributed to this replay.",
+    "validation": "Local UI runner syntax, project references, actionlint and 12 transport controls passed. These checks do not execute Xcode.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "638888410f9fc092b22719a55946e8e8c5cf2129",
+    "implementationParent": "aa4305a717642c81d3d5b98f5d42832560b51459",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
-    "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
-    "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+    "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
+    "ciStatus": "Native student UI correction pending. The preceding run failed its test-runner write before input.",
+    "sourceFingerprint": "93cc621e5b9f400807814f259cefbbe13a80df87871cf5f8930c542a51ab5d35",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
     "moduleReferenceResults": "Docs/Evidence/Cloud-ScopedVerification.json",

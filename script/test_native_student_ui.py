@@ -17,6 +17,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+from student_attachments import export_evidence
 from verify_native_student_document import digest, require, source_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -180,12 +181,24 @@ def main():
             'summary', '--path', test_result], required=False)
         if summary_code == 0:
             receipt['xcresultSummary'] = json.loads(summary)
+            details = receipt['xcresultSummary']
+            if (details.get('result') != 'Passed' or details.get('totalTestCount') != 1 or
+                details.get('passedTests') != 1 or details.get('failedTests') != 0 or
+                details.get('skippedTests') != 0 or details.get('expectedFailures') != 0):
+                receipt['verificationIssues'].append('Expected exactly one completed student UI test without skips or expected failures')
+            for failure in details.get('testFailures', []):
+                print('XCUITest failure:', failure.get('failureText', '')[:1400], flush=True)
         else:
             receipt['verificationIssues'].append('Unable to read the native xcresult summary')
         attachment_code, _ = run('xcresult-attachments', ['xcrun', 'xcresulttool', 'export', 'attachments',
             '--path', test_result, '--output-path', output/'Attachments'], required=False)
         if attachment_code != 0:
             receipt['verificationIssues'].append('Unable to export xcresult attachments; original xcresult remains available')
+        else:
+            try:
+                receipt['attachmentLedger'] = export_evidence(output)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                receipt['verificationIssues'].append('Unable to verify the student test attachment: '+str(exc))
         ui_path = output/'UIResults.json'
         if ui_path.is_file():
             ui = json.loads(ui_path.read_text())

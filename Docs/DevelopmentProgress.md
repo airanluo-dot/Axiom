@@ -1,5 +1,31 @@
 # Axiom development continuation
 
+## Native student evidence transport on `codex/cloud-student-20261231`
+
+Parent `aa4305a717642c81d3d5b98f5d42832560b51459`. The [Build 64 run](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+tested 790fca77, identical in tree to 3e569da. [Audited records](Evidence/Cloud-Build64-Native.json)
+and the [original diagnostic ZIP](Evidence/Cloud-Build64-Native.zip) retain
+the failure. On ARM64 macOS 27.0.1, 1138 XCTest, 124 Swift Testing, 40 CLI/MCP
+suites, moved helpers, launch, six images and the one original drawing passed.
+PencilKit returned no whole text. Core ML proposed the handwritten fraction,
+and both helpers passed a simulated edit. INPUT-013 therefore has partial
+automated evidence. Human handwriting accuracy and UI acceptance are pending.
+
+The job failed only during the student XCUITest. After launch the test runner
+received Cocoa 513 writing UIResults.json. It never reached keyboard input.
+Evidence is now captured in memory and exported as a typed XCTest attachment.
+The Xcode driver checks each digest and a diagnostic-only filename list.
+It cannot materialize a document from the attachment. The actual document
+must be saved by the app, reopened by the UI and read unchanged by both helpers.
+The runner and application entitlements are unchanged.
+
+Local Linux checks passed `python3 script/test_student_attachments.py`
+(12 controls), `python3 script/test_native_student_ui.py --check-configuration`,
+arm64 Swift syntax parsing, actionlint and the repository checks. Next inspect
+the focused debug app run and correct any further observed UI issue. On Mac,
+run `./script/package_app.sh debug` and `python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`.
+The full integrated release build must still run the workflow independently.
+
 ## ScopedVerification on `codex/cloud-computation-20261231`, build 64
 
 Parent `638888410f9fc092b22719a55946e8e8c5cf2129`. The source fingerprint is
