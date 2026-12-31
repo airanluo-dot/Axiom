@@ -1,0 +1,439 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/DerivedData/Build/Products/AxiomFinderUI-Configured.xctestrun -destination platform=macOS,arch=arm64 -parallel-testing-enabled NO -resultBundlePath /Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/FinderUI.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/FinderUI.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:761ac9a0ce59bc09b05f47d337c24166ed6ad21f, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:761ac9a0ce59bc09b05f47d337c24166ed6ad21f, name:My Mac }
+{ platform:macOS, arch:arm64, variant:DriverKit, id:761ac9a0ce59bc09b05f47d337c24166ed6ad21f, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:761ac9a0ce59bc09b05f47d337c24166ed6ad21f, name:My Mac }
+2026-12-31 15:28:20.220946+0000 AxiomFinderUITests-Runner[59146:386946] [Default] Running tests...
+Test Suite 'All tests' started at 2026-12-31 15:28:20.463.
+Test Suite 'AxiomFinderUITests.xctest' started at 2026-12-31 15:28:20.464.
+Test Suite 'FinderWorkflowUITests' started at 2026-12-31 15:28:20.464.
+Test Case '-[AxiomFinderUITests.FinderWorkflowUITests testRevealUIWrittenDocumentAndReopenFromFinder]' started.
+    t =     0.00s Start Test at 2026-12-31 15:28:20.465
+    t =     0.16s Set Up
+    t =     0.19s Open io.github.airanluo-dot.Axiom
+    t =     0.19s     Launch io.github.airanluo-dot.Axiom
+    t =     0.44s         Wait for accessibility to load
+    t =     1.03s         Setting up automation session
+    t =     1.09s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =     5.45s Wait for io.github.airanluo-dot.Axiom to become Running Foreground
+    t =     5.45s Waiting 4.0s for "open-panel" Window to exist
+    t =     6.46s     Checking `Expect predicate `existsNoRetry == 1` for object "open-panel" Window`
+    t =     6.46s         Checking existence of `"open-panel" Window`
+    t =     7.08s         Capturing element debug description
+    t =     7.49s     Checking `Expect predicate `existsNoRetry == 1` for object "open-panel" Window`
+    t =     7.49s         Checking existence of `"open-panel" Window`
+    t =     7.62s         Capturing element debug description
+    t =     8.46s     Checking `Expect predicate `existsNoRetry == 1` for object "open-panel" Window`
+    t =     8.46s         Checking existence of `"open-panel" Window`
+    t =     8.61s         Capturing element debug description
+    t =     9.46s     Checking `Expect predicate `existsNoRetry == 1` for object "open-panel" Window`
+    t =     9.46s         Checking existence of `"open-panel" Window`
+    t =     9.63s         Capturing element debug description
+    t =     9.63s     Checking existence of `"open-panel" Window`
+    t =     9.70s Collecting debug information to assist test failure triage
+    t =     9.71s     Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =     9.92s Get all elements bound by index for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    10.07s Find the Window (Element at index 0)
+    t =    10.22s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    10.39s Type 'n' key with modifiers '⌘' (0x10)
+    t =    10.39s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    10.40s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    10.48s     Check for interrupting elements affecting "Axiom" Application
+    t =    10.48s     Synthesize event
+2026-12-31 15:28:30.949461+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:28:30.950425+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    11.90s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    12.97s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    13.43s Get all elements bound by index for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    13.70s Find the Window (Element at index 0)
+    t =    13.92s Find the Window (Element at index 1)
+    t =    14.13s Find the "Untitled" Window
+    t =    14.43s Find the "Untitled" Window
+    t =    14.83s Get number of matches for: Elements matching predicate 'title == "Untitled"'
+    t =    15.08s Waiting 20.0s for "workspace.insert" Any to exist
+    t =    16.09s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.insert" Any`
+    t =    16.09s         Checking existence of `"workspace.insert" Any`
+    t =    16.13s Checking existence of `"新建表达式" Button`
+    t =    16.17s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    16.53s Waiting 10.0s for "File" MenuBarItem to exist
+    t =    17.54s     Checking `Expect predicate `existsNoRetry == 1` for object "File" MenuBarItem`
+    t =    17.54s         Checking existence of `"File" MenuBarItem`
+    t =    17.55s Find the "File" MenuBarItem
+    t =    17.56s Click "File" MenuBarItem
+    t =    17.56s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    17.56s     Find the "File" MenuBarItem
+    t =    17.57s     Check for interrupting elements affecting "File" MenuBarItem
+    t =    17.57s     Synthesize event
+2026-12-31 15:28:38.035359+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    18.01s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    18.02s Checking existence of `"workspace.reveal-in-finder" MenuItem`
+    t =    18.29s Waiting 10.0s for MenuItem (First Match) to exist
+    t =    19.32s     Checking `Expect predicate `existsNoRetry == 1` for object MenuItem (First Match)`
+    t =    19.33s         Checking existence of `MenuItem (First Match)`
+    t =    19.37s Checking existence of `MenuItem (First Match)`
+    t =    19.40s Find the MenuItem (First Match)
+    t =    19.45s Find the "在 Finder 中显示" MenuItem
+    t =    19.50s Find the "在 Finder 中显示" MenuItem
+    t =    19.54s Find the "在 Finder 中显示" MenuItem
+    t =    19.58s Checking existence of `Window (First Match)`
+    t =    19.60s Find the Window (First Match)
+2026-12-31 15:28:40.090870+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Found 1 displays containing rect (0.0, 31.0, 1024.0, 677.0): [1]
+    t =    19.67s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    20.02s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    20.33s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    20.33s Using snapshot previously cached by application
+    t =    20.33s Find: Descendants matching type Window
+    t =    20.33s Find: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    20.33s Find: Elements matching predicate 'title == "Untitled"'
+    t =    20.34s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    20.34s Using snapshot previously cached by application
+    t =    20.35s Find: Descendants matching type Window
+    t =    20.35s Find: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    20.36s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    20.36s Using snapshot previously cached by application
+    t =    20.36s Find: Descendants matching type Window
+    t =    20.37s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    20.37s Using snapshot previously cached by application
+    t =    20.39s Find the "在 Finder 中显示" MenuItem
+    t =    20.42s Type '⎋' key (XCUIKeyboardKeyEscape) with no modifiers
+    t =    20.42s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    20.43s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    20.58s     Check for interrupting elements affecting "Axiom" Application
+    t =    20.58s     Synthesize event
+2026-12-31 15:28:41.046648+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:28:41.047771+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    20.59s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    20.63s Type 'w' key with modifiers '⌘' (0x10)
+    t =    20.63s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    20.63s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    20.81s     Check for interrupting elements affecting "Axiom" Application
+    t =    20.81s     Synthesize event
+2026-12-31 15:28:41.309241+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:28:41.311209+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    21.47s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    22.51s Checking `Expect predicate `exists == 0` for object "Untitled" Window`
+    t =    22.51s     Checking existence of `"Untitled" Window`
+    t =    23.75s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    24.00s Type 'o' key with modifiers '⌘' (0x10)
+    t =    24.00s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    24.00s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    24.10s     Check for interrupting elements affecting "Axiom" Application
+    t =    24.10s     Synthesize event
+2026-12-31 15:28:44.567235+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:28:44.570066+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    24.86s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    24.87s Waiting 15.0s for "OKButton" Button to exist
+    t =    25.90s     Checking `Expect predicate `existsNoRetry == 1` for object "OKButton" Button`
+    t =    25.90s         Checking existence of `"OKButton" Button`
+    t =    27.10s Type 'g' key with modifiers '⌘⇧' (0x12)
+    t =    27.10s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    27.11s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    27.75s     Check for interrupting elements affecting "Axiom" Application
+    t =    27.75s     Synthesize event
+2026-12-31 15:28:48.214066+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:28:48.228071+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    27.98s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    27.99s Type 'a' key with modifiers '⌘' (0x10)
+    t =    27.99s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    27.99s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    28.74s     Check for interrupting elements affecting "Axiom" Application
+    t =    28.74s     Synthesize event
+2026-12-31 15:28:49.202128+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:28:49.220746+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    28.81s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    28.82s Type '/Users/runner/work...' into Target Application 'io.github.airanluo-dot.Axiom'
+    t =    28.82s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    28.82s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    29.64s     Check for interrupting elements affecting "Axiom" Application
+    t =    29.64s     Synthesize event
+2026-12-31 15:28:50.108489+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:28:50.124124+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    33.05s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    33.05s Checking existence of `"open-panel" Window`
+    t =    33.06s Find the "open-panel" Window
+2026-12-31 15:28:53.525825+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Found 1 displays containing rect (72.0, 89.0, 880.0, 448.0): [1]
+    t =    33.09s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    34.15s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    35.42s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    35.42s Using snapshot previously cached by application
+    t =    35.42s Find: Descendants matching type Window
+    t =    35.43s Find: Elements matching predicate '"open-panel" IN identifiers'
+    t =    35.44s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    35.44s Using snapshot previously cached by application
+    t =    35.44s Find: Descendants matching type Window
+    t =    35.47s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    35.47s Using snapshot previously cached by application
+    t =    35.47s Checking existence of `"Go" Button`
+    t =    36.31s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =    36.31s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    36.31s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    36.95s     Check for interrupting elements affecting "Axiom" Application
+    t =    36.95s     Synthesize event
+2026-12-31 15:28:57.418163+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:28:57.432863+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    37.29s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    37.29s Checking existence of `"OKButton" Button`
+    t =    38.07s Find the "OKButton" Button
+    t =    38.75s Find the "OKButton" Button
+    t =    39.46s Click "OKButton" Button
+    t =    39.46s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    39.47s     Find the "OKButton" Button
+    t =    40.17s     Check for interrupting elements affecting "OKButton" Button
+    t =    40.18s     Synthesize event
+2026-12-31 15:29:00.647164+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    40.78s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    42.30s Checking `Expect predicate `exists == 0` for object "OKButton" Button`
+    t =    42.30s     Checking existence of `"OKButton" Button`
+    t =    44.27s Get number of matches for: Elements containing elements matching type StaticText with identifier 'workspace.block.row.5E772BCD-F5BB-40EE-9DC8-4E83F6C13C30'
+    t =    46.43s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "workspace.block.row."'
+    t =    46.64s Find the StaticText (Element at index 0)
+    t =    46.80s Find the StaticText (Element at index 1)
+    t =    46.96s Checking existence of `"workspace.insert" Any`
+    t =    47.03s Find the Window (First Match)
+    t =    47.08s Waiting 10.0s for "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText to exist
+    t =    48.13s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText`
+    t =    48.13s         Checking existence of `"workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText`
+    t =    48.19s Find the "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText
+    t =    48.25s Click "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText
+    t =    48.25s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    48.26s     Find the "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText
+    t =    48.30s     Check for interrupting elements affecting "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText
+    t =    48.33s     Synthesize event
+2026-12-31 15:29:08.792609+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    48.83s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    48.83s Waiting 10.0s for "File" MenuBarItem to exist
+    t =    49.86s     Checking `Expect predicate `existsNoRetry == 1` for object "File" MenuBarItem`
+    t =    49.86s         Checking existence of `"File" MenuBarItem`
+    t =    49.87s Find the "File" MenuBarItem
+    t =    49.90s Click "File" MenuBarItem
+    t =    49.90s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    49.90s     Find the "File" MenuBarItem
+    t =    49.90s     Check for interrupting elements affecting "File" MenuBarItem
+    t =    49.91s     Synthesize event
+2026-12-31 15:29:10.371332+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    50.41s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    50.42s Checking existence of `"workspace.reveal-in-finder" MenuItem`
+    t =    50.68s Waiting 10.0s for MenuItem (First Match) to exist
+    t =    51.73s     Checking `Expect predicate `existsNoRetry == 1` for object MenuItem (First Match)`
+    t =    51.73s         Checking existence of `MenuItem (First Match)`
+    t =    51.78s Checking existence of `MenuItem (First Match)`
+    t =    51.81s Find the MenuItem (First Match)
+    t =    51.84s Find the "menuAction:" MenuItem
+    t =    51.88s Find the "menuAction:" MenuItem
+    t =    51.91s Find the "menuAction:" MenuItem
+    t =    51.95s Checking existence of `"StudentWorkflow.axiom" Window`
+    t =    51.99s Find the "StudentWorkflow.axiom" Window
+2026-12-31 15:29:12.498631+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Found 1 displays containing rect (0.0, 31.0, 1143.0, 677.0): [1]
+    t =    52.09s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    52.48s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    52.87s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    52.87s Using snapshot previously cached by application
+    t =    52.87s Find: Descendants matching type Window
+    t =    52.87s Find: Elements containing elements matching type StaticText with identifier 'workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC'
+    t =    52.87s Find: Elements containing elements matching type StaticText with identifier 'workspace.block.row.5E772BCD-F5BB-40EE-9DC8-4E83F6C13C30'
+    t =    52.88s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    52.88s Using snapshot previously cached by application
+    t =    52.88s Find: Descendants matching type Window
+    t =    52.89s Find: Elements containing elements matching type StaticText with identifier 'workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC'
+    t =    52.90s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    52.90s Using snapshot previously cached by application
+    t =    52.90s Find: Descendants matching type Window
+    t =    52.91s Requesting snapshot of accessibility hierarchy for app with pid 59192
+    t =    52.91s Using snapshot previously cached by application
+    t =    52.92s Find the "menuAction:" MenuItem
+    t =    52.96s Find the "menuAction:" MenuItem
+    t =    53.01s Click "menuAction:" MenuItem
+    t =    53.01s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    53.01s     Find the "menuAction:" MenuItem
+    t =    53.04s     Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    53.05s     Synthesize event
+2026-12-31 15:29:13.511434+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    53.06s         Checking existence of `"menuAction:" MenuItem`
+    t =    53.29s         Hover menu item '在 Finder 中显示'
+    t =    53.30s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =    53.30s             Find the "menuAction:" MenuItem
+    t =    53.54s             Check for interrupting elements affecting "menuAction:" MenuItem
+    t =    53.54s             Synthesize event
+2026-12-31 15:29:14.000545+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    53.86s             Wait for io.github.airanluo-dot.Axiom to idle
+    t =    53.90s         Find the "menuAction:" MenuItem
+    t =    55.02s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    55.03s Wait for com.apple.finder to become Running Foreground
+    t =    55.03s Get all elements bound by index for: Descendants matching type Window
+    t =    56.27s Checking existence of `Window (Element at index 0)`
+    t =    56.61s Get all elements bound by index for: Elements matching predicate 'label IN {"StudentWorkflow.axiom", "StudentWorkflow"} OR title IN {"StudentWorkflow.axiom", "StudentWorkflow"} OR identifier IN {"StudentWorkflow.axiom", "StudentWorkflow"}'
+    t =    56.86s Get all elements bound by index for: Descendants matching type Window
+    t =    56.97s Checking existence of `Window (Element at index 0)`
+    t =    57.09s Get all elements bound by index for: Elements matching predicate 'label IN {"StudentWorkflow.axiom", "StudentWorkflow"} OR title IN {"StudentWorkflow.axiom", "StudentWorkflow"} OR identifier IN {"StudentWorkflow.axiom", "StudentWorkflow"}'
+    t =    57.27s Checking existence of `Image (Element at index 0)`
+    t =    57.38s Find the Image (Element at index 0)
+    t =    57.53s Find the "StudentWorkflow.axiom" Image
+    t =    57.65s Find the "StudentWorkflow.axiom" Image
+    t =    57.77s Find the "StudentWorkflow.axiom" Image
+    t =    57.89s Find the "StudentWorkflow.axiom" Image
+    t =    58.03s Find the "StudentWorkflow.axiom" Image
+    t =    58.14s Find the "StudentWorkflow.axiom" Image
+    t =    58.29s Checking existence of `Window (Element at index 0)`
+    t =    58.37s Checking existence of `"StudentWorkflow.axiom" Image`
+    t =    58.48s Find the "StudentWorkflow.axiom" Image
+    t =    58.60s Click "StudentWorkflow.axiom" Image
+    t =    58.60s     Wait for com.apple.finder to idle
+    t =    58.61s     Find the "StudentWorkflow.axiom" Image
+    t =    58.70s     Check for interrupting elements affecting "StudentWorkflow.axiom" Image
+    t =    58.72s     Synthesize event
+    t =    59.14s     Wait for com.apple.finder to idle
+    t =    59.14s Type 'c' key with modifiers '⌘' (0x10)
+    t =    59.15s     Wait for com.apple.finder to idle
+    t =    59.16s     Find the Application 'com.apple.finder'
+    t =    59.26s     Check for interrupting elements affecting "Finder" Application
+    t =    59.26s     Synthesize event
+2026-12-31 15:29:19.730879+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (0.0, 768.0, 0.0, 0.0)
+2026-12-31 15:29:19.733153+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (0.0, 768.0, 0.0, 0.0)
+    t =    59.34s     Wait for com.apple.finder to idle
+    t =    59.37s Find the "StudentWorkflow.axiom" Image
+    t =    59.53s Find the "StudentWorkflow.axiom" Image
+    t =    59.66s Find the "StudentWorkflow.axiom" Image
+    t =    59.79s Find the "StudentWorkflow.axiom" Image
+    t =    59.94s Find the "StudentWorkflow.axiom" Image
+    t =    60.08s Find the "StudentWorkflow.axiom" Image
+    t =    60.25s Checking existence of `Window (Element at index 0)`
+    t =    60.35s Find the Window (Element at index 0)
+2026-12-31 15:29:20.900167+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Found 1 displays containing rect (52.0, 92.0, 920.0, 436.0): [1]
+    t =    60.50s Requesting snapshot of accessibility hierarchy for app with pid 386
+    t =    60.71s Find: Descendants matching type Window
+    t =    60.71s Find: Element at index 0
+    t =    60.72s Requesting snapshot of accessibility hierarchy for app with pid 386
+    t =    60.91s Find: Descendants matching type Window
+    t =    60.91s Find: Element at index 0
+    t =    60.93s Requesting snapshot of accessibility hierarchy for app with pid 386
+    t =    60.93s Using snapshot previously cached by application
+    t =    60.93s Find: Descendants matching type Window
+    t =    60.94s Requesting snapshot of accessibility hierarchy for app with pid 386
+    t =    60.94s Using snapshot previously cached by application
+    t =    60.94s Open io.github.airanluo-dot.Axiom
+    t =    60.95s     Activate io.github.airanluo-dot.Axiom
+    t =    61.04s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =    61.76s Wait for io.github.airanluo-dot.Axiom to become Running Foreground
+    t =    61.76s Waiting 10.0s for "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText to exist
+    t =    62.79s     Checking `Expect predicate `existsNoRetry == 1` for object "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText`
+    t =    62.79s         Checking existence of `"workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText`
+    t =    62.85s Find the "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText
+    t =    62.99s Click "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText
+    t =    62.99s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    62.99s     Find the "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText
+    t =    63.06s     Check for interrupting elements affecting "workspace.block.row.B4B7937F-6E82-48C8-B213-1A80A77E34CC" StaticText
+    t =    63.08s     Synthesize event
+2026-12-31 15:29:23.547085+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    63.61s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    63.61s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    64.00s Type 'w' key with modifiers '⌘' (0x10)
+    t =    64.00s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    64.00s     Find the Target Application 'io.github.airanluo-dot.Axiom'
+    t =    64.17s     Check for interrupting elements affecting "Axiom" Application
+    t =    64.17s     Synthesize event
+2026-12-31 15:29:24.633309+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+2026-12-31 15:29:24.634957+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (inf, inf, 0.0, 0.0)
+    t =    64.66s     Wait for io.github.airanluo-dot.Axiom to idle
+    t =    65.67s Checking `Expect predicate `exists == 0` for object "StudentWorkflow.axiom" Window`
+    t =    65.67s     Checking existence of `"StudentWorkflow.axiom" Window`
+    t =    66.92s Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =    67.24s Open com.apple.finder
+    t =    67.24s     Activate com.apple.finder
+    t =    67.37s         Wait for com.apple.finder to idle
+    t =    67.46s Wait for com.apple.finder to become Running Foreground
+    t =    67.46s Get all elements bound by index for: Descendants matching type Window
+    t =    67.68s Checking existence of `Window (Element at index 0)`
+    t =    67.82s Get all elements bound by index for: Elements matching predicate 'label IN {"StudentWorkflow.axiom", "StudentWorkflow"} OR title IN {"StudentWorkflow.axiom", "StudentWorkflow"} OR identifier IN {"StudentWorkflow.axiom", "StudentWorkflow"}'
+    t =    67.96s Get all elements bound by index for: Descendants matching type Window
+    t =    68.11s Checking existence of `Window (Element at index 0)`
+    t =    68.24s Get all elements bound by index for: Elements matching predicate 'label IN {"StudentWorkflow.axiom", "StudentWorkflow"} OR title IN {"StudentWorkflow.axiom", "StudentWorkflow"} OR identifier IN {"StudentWorkflow.axiom", "StudentWorkflow"}'
+    t =    68.39s Checking existence of `Image (Element at index 0)`
+    t =    68.52s Find the Image (Element at index 0)
+    t =    68.68s Find the "StudentWorkflow.axiom" Image
+    t =    68.82s Find the "StudentWorkflow.axiom" Image
+    t =    68.95s Find the "StudentWorkflow.axiom" Image
+    t =    69.07s Find the "StudentWorkflow.axiom" Image
+    t =    69.20s Find the "StudentWorkflow.axiom" Image
+    t =    69.34s Find the "StudentWorkflow.axiom" Image
+    t =    69.47s Checking existence of `Window (Element at index 0)`
+    t =    69.58s Checking existence of `"StudentWorkflow.axiom" Image`
+    t =    69.72s Find the "StudentWorkflow.axiom" Image
+    t =    69.88s Click "StudentWorkflow.axiom" Image
+    t =    69.88s     Wait for com.apple.finder to idle
+    t =    69.89s     Find the "StudentWorkflow.axiom" Image
+    t =    70.01s     Check for interrupting elements affecting "StudentWorkflow.axiom" Image
+    t =    70.04s     Synthesize event
+2026-12-31 15:29:30.502816+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (0.0, 768.0, 0.0, 0.0)
+    t =    70.51s     Wait for com.apple.finder to idle
+    t =    70.52s Type 'c' key with modifiers '⌘' (0x10)
+    t =    70.52s     Wait for com.apple.finder to idle
+    t =    70.52s     Find the Application 'com.apple.finder'
+    t =    70.61s     Check for interrupting elements affecting "Finder" Application
+    t =    70.61s     Synthesize event
+2026-12-31 15:29:31.083749+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (0.0, 768.0, 0.0, 0.0)
+2026-12-31 15:29:31.086270+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (0.0, 768.0, 0.0, 0.0)
+    t =    70.67s     Wait for com.apple.finder to idle
+    t =    70.68s Find the "StudentWorkflow.axiom" Image
+    t =    70.85s Find the "StudentWorkflow.axiom" Image
+    t =    70.98s Find the "StudentWorkflow.axiom" Image
+    t =    71.11s Find the "StudentWorkflow.axiom" Image
+    t =    71.26s Find the "StudentWorkflow.axiom" Image
+    t =    71.39s Find the "StudentWorkflow.axiom" Image
+    t =    71.52s Checking existence of `Window (Element at index 0)`
+    t =    71.61s Find the Window (Element at index 0)
+2026-12-31 15:29:32.184030+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Found 1 displays containing rect (52.0, 92.0, 920.0, 436.0): [1]
+    t =    71.76s Requesting snapshot of accessibility hierarchy for app with pid 386
+    t =    71.95s Find: Descendants matching type Window
+    t =    71.95s Find: Element at index 0
+    t =    71.97s Requesting snapshot of accessibility hierarchy for app with pid 386
+    t =    72.13s Find: Descendants matching type Window
+    t =    72.14s Find: Element at index 0
+    t =    72.14s Requesting snapshot of accessibility hierarchy for app with pid 386
+    t =    72.14s Using snapshot previously cached by application
+    t =    72.15s Find: Descendants matching type Window
+    t =    72.16s Requesting snapshot of accessibility hierarchy for app with pid 386
+    t =    72.16s Using snapshot previously cached by application
+    t =    72.17s Find the "StudentWorkflow.axiom" Image
+    t =    72.29s Find the "StudentWorkflow.axiom" Image
+    t =    72.40s Find the "StudentWorkflow.axiom" Image
+    t =    72.53s Find the "StudentWorkflow.axiom" Image
+    t =    72.64s Find the "StudentWorkflow.axiom" Image
+    t =    72.75s Find the "StudentWorkflow.axiom" Image
+    t =    72.88s Double click "StudentWorkflow.axiom" Image
+    t =    72.89s     Wait for com.apple.finder to idle
+    t =    72.89s     Find the "StudentWorkflow.axiom" Image
+    t =    73.00s     Check for interrupting elements affecting "StudentWorkflow.axiom" Image
+    t =    73.02s     Synthesize event
+2026-12-31 15:29:33.484020+0000 AxiomFinderUITests-Runner[59146:386946] [DisplayManager] Could not find any displays containing rect (0.0, 768.0, 0.0, 0.0)
+    t =    73.81s     Wait for com.apple.finder to idle
+    t =    73.82s Wait for io.github.airanluo-dot.Axiom to become Running Foreground
+/Users/runner/work/Axiom/Axiom/Tests/AxiomFinderUITests/FinderWorkflowUITests.swift:289: error: -[AxiomFinderUITests.FinderWorkflowUITests testRevealUIWrittenDocumentAndReopenFromFinder] : failed: caught error: "Failure(message: "Finder double-click did not activate the configured Axiom application")"
+    t =   104.19s Tear Down
+    t =   104.19s     Get number of matches for: Elements containing elements matching type Any with identifier 'workspace.insert'
+    t =   104.48s     Export original Finder UI evidence
+Test Case '-[AxiomFinderUITests.FinderWorkflowUITests testRevealUIWrittenDocumentAndReopenFromFinder]' failed (104.567 seconds).
+Test Suite 'FinderWorkflowUITests' failed at 2026-12-31 15:30:05.032.
+	 Executed 1 test, with 1 failure (1 unexpected) in 104.567 (104.568) seconds
+Test Suite 'AxiomFinderUITests.xctest' failed at 2026-12-31 15:30:05.032.
+	 Executed 1 test, with 1 failure (1 unexpected) in 104.567 (104.568) seconds
+Test Suite 'All tests' failed at 2026-12-31 15:30:05.033.
+	 Executed 1 test, with 1 failure (1 unexpected) in 104.567 (104.570) seconds
+2026-12-31 15:30:09.579 xcodebuild[58997:386471] [MT] IDETestOperationsObserverDebug: 110.322 elapsed -- Testing started completed.
+2026-12-31 15:30:09.579 xcodebuild[58997:386471] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 15:30:09.579 xcodebuild[58997:386471] [MT] IDETestOperationsObserverDebug: 110.322 sec, +110.322 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/FinderUI.xcresult
+
+Failing tests:
+	FinderWorkflowUITests.testRevealUIWrittenDocumentAndReopenFromFinder()
+
+** TEST EXECUTE FAILED **
+
+Testing started

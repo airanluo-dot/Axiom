@@ -1,5 +1,9 @@
 # Axiom development continuation
 
+## 原生 UI 新终态：统计重开横向裁切及 Finder 激活失败
+
+Build 69 原生学生 UI 为 1/2，原 AX 与截图确认重开后窗口宽 1178 超过当次 1024 宽显示区域，右侧 binCount 数值不在屏幕内；Build 70 原生学生/统计 UI 为 2/2，但两次 Finder 均在真实双击后未激活指定的 Axiom。失败点、所有原件身份和后续根因调查见 [NativeUIFailures-69-70](Evidence/NativeUIFailures-69-70/README.md)。这项提交仅保存原证据；不修改产品、不重跑原生测试、不改变最终验收。Build 72 的 Mac 作业仍实际进行中，其 Linux 成绩单独保留如下。
+
 ## 当前严格集成候选：Build 72，Linux 完整检查通过，Mac 仍待结果
 
 从严格分支 `3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7` 接续，保留并行 `e287452320df694fd15e0ed5bc8f60d59e1027d0` 前的有效源码、测试及原始证据。只把唯一 Version.json 的 build 从 68 改为 72；当时并行最新可执行构建为 71。生成 Xcode/Bundle 字段由实际 CI 的 `python3 script/version.py` 完成。既有 PR #1 已普通快进到 `fe7709d2`，完整 [run 52986161482](https://github.com/airanluo-dot/Axiom/actions/runs/52986161482)已启动。PR 合并提交 `a9ec8d0` 与候选的完整树均为 `147bbd47ccae710444bd6538d516884aa2913f73`；实际 checkout/指纹和最终结果仍以该次原件为准。main、发布标签与 Release 未更改。

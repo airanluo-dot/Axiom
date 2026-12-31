@@ -1,0 +1,413 @@
+Attributes: Application, 0x78358d8140, pid: 8211, title: 'Axiom', Disabled
+Element subtree:
+ →Application, 0x78358d8140, pid: 8211, title: 'Axiom', Disabled
+    Window (Main), 0x78358d8640, {{0.0, 31.0}, {1024.0, 677.0}}, title: 'Untitled', Disabled
+      Group, 0x78358daa80, {{0.0, 31.0}, {1024.0, 677.0}}, Disabled
+        SplitGroup, 0x78358d9400, {{0.0, 31.0}, {1024.0, 677.0}}, Disabled
+          Group, 0x78358db980, {{0.0, 31.0}, {212.0, 677.0}}, Disabled
+            ScrollView, 0x78358d8dc0, {{0.0, 129.0}, {212.0, 533.0}}, Disabled
+              Outline, 0x78358db0c0, {{-1.0, 128.0}, {214.0, 535.0}}, label: 'Sidebar'
+                OutlineRow, 0x78358da080, {{0.0, 129.0}, {212.0, 19.0}}, Disabled
+                  Cell, 0x78358d8280, {{10.0, 129.0}, {192.0, 19.0}}, Keyboard Focused
+                    Group, 0x78358d83c0, {{14.0, 129.0}, {196.0, 19.0}}, Disabled
+                      StaticText, 0x78358d9cc0, {{14.0, 131.5}, {33.0, 14.0}}, label: '工作区'
+                OutlineRow, 0x78358d8f00, {{0.0, 148.0}, {212.0, 40.0}}, Selected, Disabled
+                  Cell, 0x78358d9540, {{10.0, 148.0}, {192.0, 40.0}}, Keyboard Focused, Selected
+                    Image, 0x78358d8500, {{18.0, 153.0}, {14.0, 12.0}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line'
+                    StaticText, 0x78358d88c0, {{43.0, 152.0}, {65.0, 16.0}}, identifier: 'workspace.block.row.C02BCA0E-CBF5-4D83-821C-0BADB5F45407', value: 统计直方图
+                    StaticText, 0x78358d9f40, {{43.0, 171.0}, {153.0, 13.0}}, value: histogram([-7,-7,-...
+                TableColumn, 0x78358d9e00, {{10.0, 129.0}, {192.0, 533.0}}, identifier: 'ListColumn', Disabled
+            StaticText, 0x78358d9180, {{12.0, 682.5}, {48.0, 13.0}}, value: 1 个内容块
+            MenuButton, 0x78358d92c0, {{165.0, 681.0}, {36.0, 16.0}}, title: 'Add'
+          Group, 0x78358db840, {{10.0, 92.0}, {192.0, 28.0}}, Disabled
+            SearchField, 0x78358d8000, {{9.0, 91.0}, {194.0, 30.0}}, placeholderValue: '搜索表达式、笔记与数据'
+              Button, 0x783589d7c0, {{13.0, 92.0}, {25.0, 28.0}}, label: 'Search'
+          Splitter, 0x783589ed00, {{212.0, 83.0}, {1.0, 625.0}}, value: 212, Disabled
+          Group, 0x783589fe80, {{0.0, 31.0}, {1024.0, 677.0}}, Disabled
+            SplitGroup, 0x783589f340, {{0.0, 31.0}, {1024.0, 677.0}}, Disabled
+              Group, 0x783589ee40, {{0.0, 31.0}, {1024.0, 677.0}}, Disabled
+                ScrollView, 0x783589f0c0, {{212.0, 83.0}, {532.0, 200.0}}, Disabled
+                  Image, 0x783589f200, {{242.0, 107.0}, {14.0, 12.0}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line'
+                  TextField, 0x783589f480, {{265.0, 104.0}, {350.0, 18.0}}, identifier: 'workspace.block.title', placeholderValue: '二维图像', value: 统计直方图, Keyboard Focused
+                  CheckBox, 0x783589f700, {{622.0, 105.0}, {36.0, 16.0}}, label: '启用二维图像', value: 1
+                  MenuButton, 0x783589ef80, {{665.0, 105.0}, {35.0, 16.0}}, identifier: 'ellipsis', title: 'More'
+                  MenuButton, 0x783589e6c0, {{239.0, 134.0}, {92.0, 18.0}}, identifier: 'plus', title: '插入结构'
+                  MenuButton, 0x783589ea80, {{333.0, 135.0}, {36.0, 17.0}}, identifier: 'ellipsis.circle', title: 'More'
+                  CheckBox, 0x783589ebc0, {{635.0, 133.0}, {64.0, 20.0}}, identifier: 'formula.source.toggle', label: '源表达式', value: 1
+                  ScrollView, 0x783589ca00, {{240.0, 163.0}, {459.0, 79.0}}, label: '结构化公式编辑器', Disabled
+                    TextView, 0x783589d180, {{573.0, 169.0}, {24.0, 30.0}}, label: '分数', value: 1, Disabled
+                    TextView, 0x783589e580, {{242.0, 187.0}, {24.0, 32.0}}, label: '公式，第 1 项', Disabled
+                    TextView, 0x783589e800, {{269.0, 187.0}, {115.0, 32.0}}, label: '公式，第 2 项，第 1 项', value: histogram(, Disabled
+                    TextView, 0x783589e940, {{387.0, 187.0}, {153.0, 32.0}}, label: '公式，第 2 项，第 2 项', value: [-7,-7,-7,-6,-6,-5], Disabled
+                    TextView, 0x783589e440, {{543.0, 187.0}, {24.0, 32.0}}, label: '公式，第 2 项，第 3 项', value: ,, Disabled
+                    TextView, 0x783589e300, {{603.0, 187.0}, {24.0, 32.0}}, label: '公式，第 2 项，第 5 项', value: ), Disabled
+                    TextView, 0x783589e1c0, {{630.0, 187.0}, {24.0, 32.0}}, label: '公式，第 3 项', Disabled
+                    TextView, 0x783589d400, {{573.0, 206.0}, {24.0, 30.0}}, label: '分数', value: 2, Disabled
+                  ScrollView, 0x783589cf00, {{245.0, 257.0}, {449.0, 90.0}}, Disabled
+                    TextView, 0x783589d900, {{245.0, 257.0}, {432.0, 90.0}}, identifier: 'formula.source.input', label: '公式源表达式', value: histogram([-7,-7,-..., Disabled
+                    ScrollBar, 0x783589df40, {{676.0, 256.0}, {19.0, 92.0}}, value: 0, Disabled
+                  StaticText, 0x783589da40, {{280.8, 368.0}, {52.0, 16.0}}, value: 图形类型
+                  PopUpButton, 0x783589e080, {{341.0, 364.0}, {138.0, 24.0}}, value: 自动识别表达式
+                  Button, 0x783589de00, {{528.0, 364.0}, {102.0, 24.0}}, label: '查看图像'
+                  StaticText, 0x783589d680, {{240.0, 400.0}, {452.0, 26.0}}, value: 支持 y=、隐式关系、极坐标 r=、...
+                  ScrollBar, 0x783589d2c0, {{726.0, 82.0}, {19.0, 202.0}}, value: 0
+                    ValueIndicator, 0x783589db80, {{730.0, 86.0}, {11.0, 117.0}}, value: 0, Disabled
+                    IncrementArrow, 0x783589dcc0, {{727.0, 83.0}, {0.0, 0.0}}, Disabled
+                    DecrementArrow, 0x783589d540, {{727.0, 83.0}, {0.0, 0.0}}, Disabled
+                    Button, 0x783589cb40, {{730.0, 204.0}, {11.0, 76.0}}, Disabled
+                    Button, 0x783589cdc0, {{730.0, 86.0}, {11.0, 0.0}}, Disabled
+                StaticText, 0x783589d040, {{222.0, 291.5}, {188.0, 15.0}}, value: 拖动点或平移 · 双指缩放 · 指针追踪
+                CheckBox, 0x783589c8c0, {{524.0, 289.0}, {84.0, 20.0}}, identifier: 'workspace.plot2d.audio', label: '声音追踪', value: 0
+                Button, 0x783589c780, {{616.0, 290.0}, {33.0, 19.0}}, identifier: 'minus.magnifyingglass', label: '缩小'
+                Button, 0x783589cc80, {{657.0, 290.0}, {33.0, 19.0}}, identifier: 'plus.magnifyingglass', label: '放大'
+                Button, 0x783589c500, {{698.0, 288.0}, {36.0, 22.0}}, identifier: 'scope', label: '重置坐标'
+                StaticText, 0x783589c000, {{212.0, 315.0}, {532.0, 393.0}}, identifier: 'workspace.plot2d.canvas', label: '二维数学图像，1 个图形分量', value: 尚未选择追踪点
+              Splitter, 0x783589c640, {{743.0, 83.0}, {1.0, 625.0}}, value: 743, Disabled
+              Group, 0x783589c3c0, {{744.0, 31.0}, {280.0, 677.0}}, Disabled
+                ScrollView, 0x783589c140, {{744.0, 83.0}, {280.0, 625.0}}, identifier: 'workspace.inspector', Disabled
+                  StaticText, 0x783589c280, {{764.0, 93.2}, {44.0, 14.0}}, label: '数学信息'
+                  Group, 0x783589f5c0, {{754.0, 113.0}, {260.0, 116.0}}, identifier: 'workspace.analysis.statistical'
+                    StaticText, 0x783589f980, {{797.0, 122.0}, {208.0, 18.0}}, identifier: 'workspace.analysis.statistical.kind', label: '类型', value: 直方图 / Histogram
+                    StaticText, 0x783589fac0, {{810.0, 142.0}, {195.0, 18.0}}, identifier: 'workspace.analysis.statistical.count', label: '观测值', value: 6
+                    StaticText, 0x783589fd40, {{810.0, 162.0}, {195.0, 18.0}}, identifier: 'workspace.analysis.statistical.binCount', label: '分组数', value: 5
+                    StaticText, 0x783589fc00, {{797.0, 182.0}, {208.0, 18.0}}, identifier: 'workspace.analysis.statistical.binWidth', label: '组距', value: 0.5
+                    StaticText, 0x783561b980, {{797.0, 202.0}, {208.0, 18.0}}, identifier: 'workspace.analysis.statistical.scale', label: '纵轴', value: 频数
+                  StaticText, 0x7835619b80, {{764.0, 239.2}, {33.0, 14.0}}, label: '统计图'
+                  Group, 0x7835619900, {{754.0, 259.0}, {260.0, 113.0}}
+                    StaticText, 0x783561b700, {{764.0, 269.2}, {52.0, 16.0}}, value: 分组对齐
+                    PopUpButton, 0x7835619cc0, {{905.0, 266.0}, {99.0, 24.0}}, identifier: 'workspace.statistics.alignment', value: 中心对齐
+                    StaticText, 0x7835618dc0, {{764.0, 307.8}, {26.0, 16.0}}, value: 纵轴
+                    PopUpButton, 0x783561a080, {{931.0, 304.0}, {73.0, 24.0}}, identifier: 'workspace.statistics.scale', value: 频数
+                    StaticText, 0x7835619180, {{764.0, 347.8}, {140.0, 13.0}}, value: 观测值和组距请在公式中修改。
+                  StaticText, 0x78356197c0, {{764.0, 382.2}, {22.0, 14.0}}, label: '文档'
+                  Group, 0x7835619540, {{754.0, 402.0}, {260.0, 330.0}}
+                    StaticText, 0x7835618b40, {{764.0, 412.2}, {26.0, 16.0}}, value: 标题
+                    TextField, 0x7835619400, {{797.0, 411.0}, {208.0, 18.0}}, value: Untitled
+                    StaticText, 0x783561ad00, {{764.0, 449.2}, {26.0, 16.0}}, value: 模式
+                    PopUpButton, 0x783561bc00, {{905.0, 446.0}, {99.0, 24.0}}, value: 学习模式
+                    StaticText, 0x783561bac0, {{764.0, 487.8}, {26.0, 16.0}}, value: 角度
+                    PopUpButton, 0x783561ae40, {{872.0, 484.0}, {132.0, 24.0}}, value: 弧度 / Radians
+                    StaticText, 0x7835619040, {{764.0, 526.2}, {105.0, 16.0}}, value: 显示有效位数：15
+                    Stepper, 0x783561a6c0, {{983.0, 521.0}, {22.0, 26.0}}, value: 15
+                      IncrementArrow, 0x783561b340, {{984.0, 522.0}, {20.0, 12.0}}, Disabled
+                      DecrementArrow, 0x783561a580, {{984.0, 534.0}, {20.0, 12.0}}, Disabled
+                    StaticText, 0x783561b200, {{764.0, 567.2}, {239.0, 26.0}}, value: 整数与分数使用精确运算；数值算法与超...
+                    StaticText, 0x783561b480, {{764.0, 614.2}, {52.0, 16.0}}, value: 随机种子
+                    TextField, 0x783561a1c0, {{823.0, 613.0}, {182.0, 18.0}}, value: 0
+                    Button, 0x7835618f00, {{764.0, 651.0}, {117.0, 24.0}}, label: '生成新种子'
+                    StaticText, 0x783561b5c0, {{764.0, 696.2}, {239.0, 26.0}}, value: 种子作为整数文本随文档保存。相同调用...
+                  StaticText, 0x783561af80, {{764.0, 742.2}, {44.0, 14.0}}, label: '坐标范围'
+                  Group, 0x7835619a40, {{754.0, 762.0}, {260.0, 147.0}}
+                    StaticText, 0x78356192c0, {{767.0, 772.2}, {8.0, 16.0}}, value: x
+                    StaticText, 0x783561a300, {{786.0, 772.2}, {26.0, 16.0}}, value: 下界
+                    TextField, 0x783561bd40, {{819.0, 771.0}, {64.0, 18.0}}, value: -10
+                    StaticText, 0x783561a940, {{889.5, 772.2}, {11.0, 16.0}}, value: …
+                    StaticText, 0x7835619f40, {{908.5, 772.2}, {26.0, 16.0}}, value: 上界
+                    TextField, 0x7835619e00, {{942.0, 771.0}, {63.0, 18.0}}, value: 10
+                    StaticText, 0x783561a800, {{767.5, 809.2}, {7.0, 16.0}}, value: y
+                    StaticText, 0x783561abc0, {{786.0, 809.2}, {26.0, 16.0}}, value: 下界
+                    TextField, 0x783561aa80, {{819.0, 808.0}, {64.0, 18.0}}, value: -10
+                    StaticText, 0x783561be80, {{889.5, 809.2}, {11.0, 16.0}}, value: …
+                    StaticText, 0x783561a440, {{908.5, 809.2}, {26.0, 16.0}}, value: 上界
+                    TextField, 0x783561b0c0, {{942.0, 808.0}, {63.0, 18.0}}, value: 10
+                    StaticText, 0x7835619680, {{767.5, 846.2}, {7.0, 16.0}}, value: z
+                    StaticText, 0x78357e6e40, {{786.0, 846.2}, {26.0, 16.0}}, value: 下界
+                    TextField, 0x78357e61c0, {{819.0, 845.0}, {64.0, 18.0}}, value: -10
+                    StaticText, 0x78357e5680, {{889.5, 846.2}, {11.0, 16.0}}, value: …
+                    StaticText, 0x78357e7c00, {{908.5, 846.2}, {26.0, 16.0}}, value: 上界
+                    TextField, 0x78357e57c0, {{942.0, 845.0}, {63.0, 18.0}}, value: 10
+                    StaticText, 0x78357e5b80, {{764.0, 883.2}, {52.0, 16.0}}, value: 显示网格
+                    Switch, 0x78357e6f80, {{967.0, 882.0}, {38.0, 18.0}}, value: 1
+                  StaticText, 0x78357e7e80, {{764.0, 919.2}, {44.0, 14.0}}, label: '页面布局'
+                  Group, 0x78357e7480, {{754.0, 939.0}, {260.0, 38.0}}
+                    StaticText, 0x78357e4f00, {{764.0, 949.2}, {39.0, 16.0}}, value: 所在栏
+                    PopUpButton, 0x78357e4640, {{918.0, 946.0}, {86.0, 24.0}}, value: 第 1 栏
+                  StaticText, 0x78357e5900, {{764.0, 986.8}, {22.0, 14.0}}, label: '样式'
+                  Group, 0x78357e5a40, {{754.0, 1007.0}, {260.0, 362.0}}
+                    StaticText, 0x78357e7340, {{764.0, 1016.8}, {26.0, 16.0}}, value: 色板
+                    ColorWell, 0x78357e6a80, {{955.0, 1016.0}, {50.0, 26.0}}, value: rgb 0.0392157 0.51...
+                    StaticText, 0x78357e5180, {{764.0, 1061.8}, {52.0, 16.0}}, value: 颜色对应
+                    PopUpButton, 0x78357e4500, {{892.0, 1058.0}, {112.0, 24.0}}, value: 每个采样点
+                    StaticText, 0x78357e6800, {{764.0, 1100.2}, {65.0, 16.0}}, value: 颜色表达式
+                    TextField, 0x78357e5f40, {{836.0, 1099.0}, {169.0, 18.0}}
+                    MenuButton, 0x78357e5400, {{764.0, 1137.0}, {139.0, 24.0}}, title: '插入颜色表达式'
+                    StaticText, 0x78357e6d00, {{764.0, 1182.2}, {236.0, 26.0}}, value: 可使用 x、y 和文档变量。曲线在采...
+                    StaticText, 0x78357e6300, {{764.0, 1229.2}, {240.0, 52.0}}, value: 参数曲线提供真实 t，参数曲面提供 ...
+                    StaticText, 0x78357e66c0, {{764.0, 1302.2}, {52.0, 16.0}}, value: 不透明度
+                    Slider, 0x78357e6440, {{872.0, 1301.0}, {132.0, 16.0}}, value: 1
+                      ValueIndicator, 0x78357e6580, {{984.0, 1301.0}, {20.0, 16.0}}
+                    StaticText, 0x78357e7d40, {{764.0, 1339.2}, {47.0, 16.0}}, value: 线宽：2
+                    Stepper, 0x78357e7200, {{983.0, 1334.0}, {22.0, 26.0}}, value: 2
+                      IncrementArrow, 0x78357e6940, {{984.0, 1335.0}, {20.0, 12.0}}, Disabled
+                      DecrementArrow, 0x78357e70c0, {{984.0, 1347.0}, {20.0, 12.0}}, Disabled
+                  StaticText, 0x78357e4c80, {{764.0, 1379.2}, {44.0, 14.0}}, label: '图形交互'
+                  Group, 0x78357e7ac0, {{754.0, 1399.0}, {260.0, 256.0}}
+                    StaticText, 0x78357e7700, {{764.0, 1409.2}, {39.0, 16.0}}, value: 点拖动
+                    PopUpButton, 0x78357e7980, {{879.0, 1406.0}, {125.0, 24.0}}, value: 自动识别坐标
+                    StaticText, 0x78357e6bc0, {{764.0, 1447.8}, {65.0, 16.0}}, value: 横坐标赋给
+                    TextField, 0x78357e4280, {{836.0, 1447.0}, {169.0, 18.0}}, placeholderValue: '例如 a 或 L[index]'
+                    StaticText, 0x78357e4b40, {{764.0, 1484.8}, {65.0, 16.0}}, value: 纵坐标赋给
+                    TextField, 0x78357e6080, {{836.0, 1484.0}, {169.0, 18.0}}, placeholderValue: '例如 b'
+                    StaticText, 0x78357e4000, {{764.0, 1521.8}, {239.0, 39.0}}, value: 留空时调整点的直接坐标、点变量或列表...
+                    StaticText, 0x78357e5540, {{764.0, 1581.8}, {52.0, 16.0}}, value: 点击动作
+                    TextField, 0x78357e7840, {{823.0, 1581.0}, {182.0, 18.0}}, placeholderValue: '例如 a -> a+1'
+                    StaticText, 0x78357e4dc0, {{764.0, 1618.8}, {238.0, 26.0}}, value: 动作使用原始列表分量的一基 inde...
+                  StaticText, 0x78357e48c0, {{764.0, 1664.8}, {89.0, 15.0}}, label: '术语 / Concepts'
+                  Group, 0x78357e43c0, {{754.0, 1686.0}, {260.0, 252.0}}
+                    StaticText, 0x78357e4780, {{764.0, 1695.8}, {108.0, 15.0}}, value: 搜索中文或英文术语
+                    TextField, 0x78357e5040, {{881.0, 1691.0}, {124.0, 25.0}}, identifier: 'workspace.concepts.search'
+                    DisclosureTriangle, 0x78357e4a00, {{742.0, 1739.8}, {122.5, 15.0}}, identifier: 'workspace.concepts.domain', label: '定义域 / Domain', value: 0
+                    DisclosureTriangle, 0x78357e5e00, {{742.0, 1783.8}, {94.5, 15.0}}, identifier: 'workspace.concepts.zero', label: '零点 / Zero', value: 0
+                    DisclosureTriangle, 0x78357e5cc0, {{742.0, 1827.8}, {158.5, 15.0}}, identifier: 'workspace.concepts.stationary-point', label: '驻点 / Stationary point', value: 0
+                    DisclosureTriangle, 0x78357e52c0, {{742.0, 1871.8}, {135.5, 15.0}}, identifier: 'workspace.concepts.intersection', label: '交点 / Intersection', value: 0
+                    Link, 0x78357e4140, {{764.0, 1912.0}, {105.0, 15.0}}, identifier: 'workspace.concepts.all', label: '查看全部 32 个术语'
+                  ScrollBar, 0x7835b40280, {{1006.0, 82.0}, {19.0, 627.0}}, value: 0
+                    ValueIndicator, 0x7835b40140, {{1010.0, 86.0}, {11.0, 218.0}}, value: 0, Disabled
+                    IncrementArrow, 0x7835c152c0, {{1007.0, 83.0}, {0.0, 0.0}}, Disabled
+                    DecrementArrow, 0x7835c148c0, {{1007.0, 83.0}, {0.0, 0.0}}, Disabled
+                    Button, 0x7835c16e40, {{1010.0, 305.0}, {11.0, 400.0}}, Disabled
+                    Button, 0x7835c17ac0, {{1010.0, 86.0}, {11.0, 0.0}}, Disabled
+      Toolbar, 0x7835c143c0, {{0.0, 31.0}, {1024.0, 52.0}}, Disabled
+        Button, 0x7835c14a00, {{168.0, 31.0}, {40.0, 52.0}}, label: 'Hide Sidebar'
+        Group, 0x7835c14b40, {{216.0, 31.0}, {122.0, 52.0}}, Disabled
+          RadioGroup, 0x7835c14c80, {{219.0, 38.0}, {116.0, 38.0}}, identifier: 'workspace.presentation', label: '工作区视图'
+            RadioButton, 0x7835c15900, {{220.0, 39.0}, {38.0, 36.0}}, identifier: 'doc.richtext', label: 'Rich Text Document', value: 0
+            RadioButton, 0x7835c15a40, {{258.0, 39.0}, {38.0, 36.0}}, identifier: 'chart.xyaxis.line', label: 'Xy Axis With A Trend Line', value: 1
+            RadioButton, 0x7835c15b80, {{296.0, 39.0}, {38.0, 36.0}}, identifier: 'cube.transparent', label: 'Transparent Three-Dimensional Cube With Visible Edges', value: 0
+        Group, 0x7835c14140, {{748.0, 31.0}, {57.0, 52.0}}, Disabled
+          MenuButton, 0x7835c17980, {{752.0, 39.0}, {49.0, 36.0}}, identifier: 'rectangle.split.3x1', title: '笔记分栏'
+        Group, 0x7835c15540, {{805.0, 31.0}, {51.0, 52.0}}, Disabled
+          MenuButton, 0x7835c17e80, {{809.0, 39.0}, {43.0, 36.0}}, identifier: 'workspace.insert', title: '插入'
+        Button, 0x7835c16f80, {{856.0, 31.0}, {47.0, 52.0}}, label: '数学工具'
+        Button, 0x7835c15cc0, {{903.0, 31.0}, {36.0, 52.0}}, label: '识别公式'
+        Button, 0x7835c17d40, {{939.0, 31.0}, {36.0, 52.0}}, label: '导出'
+        Button, 0x7835c14780, {{975.0, 31.0}, {45.0, 52.0}}, label: '检查器'
+      Button, 0x7835c17840, {{18.0, 49.0}, {16.0, 16.0}}, identifier: '_XCUI:CloseWindow'
+      Button, 0x7835c17200, {{64.0, 49.0}, {16.0, 16.0}}, identifier: '_XCUI:FullScreenWindow'
+        Group, 0x7835c14280, {{65.0, 50.0}, {14.0, 14.0}}, Disabled
+          Group, 0x7835c17700, {{65.0, 50.0}, {14.0, 14.0}}, Disabled
+      Button, 0x7835c16940, {{41.0, 49.0}, {16.0, 16.0}}, identifier: '_XCUI:MinimizeWindow'
+      StaticText, 0x7835c166c0, {{338.0, 31.0}, {410.0, 52.0}}, value: Untitled
+      StaticText, 0x7835c161c0, {{338.0, 31.0}, {410.0, 52.0}}, identifier: 'AX_EDITING_STATE', label: 'Document status', value: Edited
+    MenuBar, 0x7835c14640, {{0.0, 0.0}, {1024.0, 30.0}}
+      MenuBarItem, 0x7835c16300, {{10.0, 0.0}, {34.0, 30.0}}, title: 'Apple'
+        Menu, 0x7835c17340, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7835c16a80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_aboutThisMacRequested:', title: 'About This Mac'
+          MenuItem, 0x7835c175c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_systemInformationRequested:', title: 'System Information'
+          MenuItem, 0x7835c15180, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835c15400, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_systemSettingsRequested:', title: 'System Settings…, 1 update'
+          MenuItem, 0x7835c16bc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_appStoreRequested:', title: 'App Store'
+          MenuItem, 0x7835c14dc0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835c15040, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentsRequested:', title: 'Recent Items'
+            Menu, 0x7835c14f00, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7835c14500, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Applications', Disabled
+              MenuItem, 0x7835c16440, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Axiom'
+              MenuItem, 0x7835c15e00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “Axiom” in Finder'
+              MenuItem, 0x7835c170c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Axiom'
+              MenuItem, 0x7835c17480, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “Axiom” in Finder'
+              MenuItem, 0x7835c16080, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Installer'
+              MenuItem, 0x7835c16580, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “Installer” in Finder'
+              MenuItem, 0x7835c17c00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'System Settings'
+              MenuItem, 0x78366d2940, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “System Settings” in Finder'
+              MenuItem, 0x78366d2f80, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x78366d3200, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Documents', Disabled
+              MenuItem, 0x78366d30c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'AnkaGuestAddons.pkg'
+              MenuItem, 0x78366d1cc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “AnkaGuestAddons.pkg” in Finder'
+              MenuItem, 0x78366d17c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'DraggedPoint.axiom'
+              MenuItem, 0x78366d0dc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “DraggedPoint.axiom” in Finder'
+              MenuItem, 0x78366d08c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'IndependentWorkspace.axiom'
+              MenuItem, 0x78366d0a00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “IndependentWorkspace.axiom” in Finder'
+              MenuItem, 0x78366d3e80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'StudentWorkflow.axiom'
+              MenuItem, 0x78366d0280, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_recentItemRequested:', title: 'Show “StudentWorkflow.axiom” in Finder'
+              MenuItem, 0x78366d03c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x78366d0140, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Servers', Disabled
+              MenuItem, 0x78366d0640, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x78366d0780, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_clearRecentItemsRequested:', title: 'Clear Menu'
+          MenuItem, 0x78366d0500, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78366d0b40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_forceQuitPanelRequested:', title: 'Force Quit…'
+          MenuItem, 0x78366d0f00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_forceQuitRequested:', title: 'Force Quit Axiom'
+          MenuItem, 0x78366d0000, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78366d0c80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_sleepRequested:', title: 'Sleep'
+          MenuItem, 0x78366d1180, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_restartRequested:', title: 'Restart…'
+          MenuItem, 0x78366d12c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_restartNowRequested:', title: 'Restart'
+          MenuItem, 0x78366d1040, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shutDownRequested:', title: 'Shut Down…'
+          MenuItem, 0x78366d1540, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shutDownNowRequested:', title: 'Shut Down'
+          MenuItem, 0x78366d1680, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78366d1400, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_lockScreenRequested:', title: 'Lock Screen'
+          MenuItem, 0x78366d1e00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_logOutRequested:', title: 'Log Out Anka…'
+          MenuItem, 0x78366d21c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_logOutNowRequested:', title: 'Log Out Anka'
+          MenuItem, 0x78366d2080, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+      MenuBarItem, 0x78366d1b80, {{43.0, 0.0}, {61.0, 30.0}}, title: 'Axiom'
+        Menu, 0x78366d2800, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x78366d1f40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '关于 Axiom'
+          MenuItem, 0x78366d2440, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78366d2e40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: 'Settings…'
+          MenuItem, 0x78366d2a80, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78366d2580, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Services'
+            Menu, 0x78366d1900, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x78366d26c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Activity Monitor'
+              MenuItem, 0x78366d1a40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Allocations & Leaks'
+              MenuItem, 0x78366d2300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'File Activity'
+              MenuItem, 0x78366d35c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'System Trace'
+              MenuItem, 0x78366d3480, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile Active Application'
+              MenuItem, 0x78366d2bc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile App Under Mouse'
+              MenuItem, 0x78366d3340, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Time Profile Entire System'
+              MenuItem, 0x78366d2d00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_processRequest:', title: 'Toggle Instruments Recording'
+              MenuItem, 0x7835c0c000, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_configureServicesMenu:', title: 'Services Settings…'
+          MenuItem, 0x7835c0c140, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835c0c280, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'hide:', title: 'Hide Axiom'
+          MenuItem, 0x7835c0c3c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'hideOtherApplications:', title: 'Hide Others'
+          MenuItem, 0x7835c0c500, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'unhideAllApplications:', title: 'Show All', Disabled
+          MenuItem, 0x7835c0c640, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835c0c780, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'terminate:', title: 'Quit Axiom'
+      MenuBarItem, 0x7835c0c8c0, {{103.0, 0.0}, {43.0, 30.0}}, title: 'File'
+        Menu, 0x7835c0ca00, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7835c0cb40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'newDocument:', title: 'New'
+          MenuItem, 0x7835c0cc80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'openDocument:', title: 'Open…'
+          MenuItem, 0x7835c0cdc0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Open Recent'
+            Menu, 0x7835c0cf00, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7835c0d040, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_openRecentDocument:', title: 'DraggedPoint.axiom'
+              MenuItem, 0x7835c0d180, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_openRecentDocument:', title: 'StudentWorkflow.axiom'
+              MenuItem, 0x7835c0d2c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_openRecentDocument:', title: 'IndependentWorkspace.axiom'
+              MenuItem, 0x7835c0d400, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7835c0d540, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'clearRecentDocuments:', title: 'Clear Menu'
+          MenuItem, 0x7835c0d680, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835c0d7c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performClose:', title: 'Close'
+          MenuItem, 0x7835c0d900, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'closeAll:', title: 'Close All'
+          MenuItem, 0x7835c0da40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'saveDocument:', title: 'Save'
+          MenuItem, 0x7835c0db80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'saveDocumentAs:', title: 'Save As…'
+          MenuItem, 0x7835c0dcc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'duplicateDocument:', title: 'Duplicate'
+          MenuItem, 0x7835c0de00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'renameDocument:', title: 'Rename…'
+          MenuItem, 0x7835c0df40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'moveDocument:', title: 'Move To…'
+          MenuItem, 0x7835c0e080, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Revert To'
+            Menu, 0x7835c0e1c0, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7835c0e300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'browseDocumentVersions:', title: 'Browse All Versions…', Disabled
+          MenuItem, 0x7835c0e440, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835c0e580, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Share'
+            Menu, 0x7835c0e6c0, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7835c0e800, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shareFromInterposedItem:', title: 'AirDrop'
+              MenuItem, 0x7835c0e940, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shareFromInterposedItem:', title: 'Mail'
+              MenuItem, 0x7835c0ea80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shareFromInterposedItem:', title: 'Messages'
+              MenuItem, 0x7835c0ebc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shareFromInterposedItem:', title: 'Notes'
+              MenuItem, 0x7835c0ed00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shareFromInterposedItem:', title: 'Freeform'
+              MenuItem, 0x7835c0ee40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shareFromInterposedItem:', Disabled
+              MenuItem, 0x7835c0ef80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_shareFromInterposedItem:', title: 'More…'
+          MenuItem, 0x7835c0f0c0, {{0.0, 768.0}, {0.0, 0.0}}, title: '在 Finder 中显示', Disabled
+          MenuItem, 0x7835c0f200, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835c0f340, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '导入内容…'
+          MenuItem, 0x7835c0f480, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '导出…'
+      MenuBarItem, 0x7835c0f5c0, {{145.0, 0.0}, {44.0, 30.0}}, title: 'Edit'
+        Menu, 0x7835c0f700, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7835c0f840, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'undo:', title: 'Undo'
+          MenuItem, 0x7835c0f980, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'redo:', title: 'Redo', Disabled
+          MenuItem, 0x7835c0fac0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835c0fc00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'cut:', title: 'Cut', Disabled
+          MenuItem, 0x7835c0fd40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'copy:', title: 'Copy', Disabled
+          MenuItem, 0x7835c0fe80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'paste:', title: 'Paste'
+          MenuItem, 0x78358dc000, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'delete:', title: 'Delete', Disabled
+          MenuItem, 0x78358dc140, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'selectAll:', title: 'Select All'
+          MenuItem, 0x78358dc280, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78358dc3c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_NSMenuItemAutoFillIdentifier', title: 'AutoFill'
+            Menu, 0x78358dc500, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x78358dc640, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromContactsCommand:', title: 'Contact…'
+              MenuItem, 0x78358dc780, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromPasswordsCommand:', title: 'Passwords…'
+              MenuItem, 0x78358dc8c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_handleInsertFromCreditCardsCommand:', title: 'Credit Card…'
+          MenuItem, 0x78358dca00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'startDictation:', title: 'Start Dictation…'
+          MenuItem, 0x78358dcb40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'orderFrontCharacterPalette:', title: 'Emoji & Symbols'
+      MenuBarItem, 0x78358dcc80, {{188.0, 0.0}, {50.0, 30.0}}, title: 'View'
+        Menu, 0x78358dcdc0, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x78358dcf00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'toggleTabBar:', title: 'Show Tab Bar'
+          MenuItem, 0x78358dd040, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'toggleTabOverview:', title: 'Show All Tabs'
+          MenuItem, 0x78358dd180, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78358dd2c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'toggleSidebar:', title: 'Show Sidebar'
+          MenuItem, 0x78358dd400, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '显示／隐藏检查器'
+          MenuItem, 0x78358dd540, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'toggleFullScreen:', title: 'Enter Full Screen'
+      MenuBarItem, 0x78358dd680, {{237.0, 0.0}, {47.0, 30.0}}, title: '插入'
+        Menu, 0x78358dd7c0, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x78358dd900, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '表达式'
+          MenuItem, 0x78358dda40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '二维图像'
+          MenuItem, 0x78358ddb80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '三维图像'
+          MenuItem, 0x78358ddcc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '几何'
+          MenuItem, 0x78358dde00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '数据表'
+          MenuItem, 0x78358ddf40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '笔记'
+          MenuItem, 0x78358de080, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '图片'
+          MenuItem, 0x78358de1c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '滑块'
+          MenuItem, 0x78358de300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '动作'
+          MenuItem, 0x78358de440, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78358de580, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '识别图片与手写公式…'
+      MenuBarItem, 0x78358de6c0, {{283.0, 0.0}, {47.0, 30.0}}, title: '计算'
+        Menu, 0x78358de800, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x78358de940, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '重新计算工作区'
+          MenuItem, 0x78358dea80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '数学工具…'
+      MenuBarItem, 0x78358debc0, {{329.0, 0.0}, {69.0, 30.0}}, title: 'Window'
+        Menu, 0x78358ded00, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x78358dee40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performMiniaturize:', title: 'Minimize'
+          MenuItem, 0x78358def80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'miniaturizeAll:', title: 'Minimize All'
+          MenuItem, 0x78358df0c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'performZoom:', title: 'Zoom'
+          MenuItem, 0x78358df200, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'zoomAll:', title: 'Zoom All'
+          MenuItem, 0x78358df340, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomFill:', title: 'Fill'
+          MenuItem, 0x78358df480, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomCenter:', title: 'Center'
+          MenuItem, 0x78358df5c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x78358df700, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Move & Resize'
+            Menu, 0x78358df840, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x78358df980, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Halves', Disabled
+              MenuItem, 0x78358dfac0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeft:', title: 'Left'
+              MenuItem, 0x78358dfc00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRight:', title: 'Right'
+              MenuItem, 0x78358dfd40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTop:', title: 'Top'
+              MenuItem, 0x78358dfe80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottom:', title: 'Bottom'
+              MenuItem, 0x7835d0c000, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7835d0c140, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Quarters', Disabled
+              MenuItem, 0x7835d0c280, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopLeft:', title: 'Top Left'
+              MenuItem, 0x7835d0c3c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopRight:', title: 'Top Right'
+              MenuItem, 0x7835d0c500, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomLeft:', title: 'Bottom Left'
+              MenuItem, 0x7835d0c640, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomRight:', title: 'Bottom Right'
+              MenuItem, 0x7835d0c780, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7835d0c8c0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Arrange', Disabled
+              MenuItem, 0x7835d0ca00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeftAndRight:', title: 'Left & Right'
+              MenuItem, 0x7835d0cb40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomLeftThreeUp:', title: 'Left & Quarters'
+              MenuItem, 0x7835d0cc80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRightAndLeft:', title: 'Right & Left'
+              MenuItem, 0x7835d0cdc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomRightThreeUp:', title: 'Right & Quarters'
+              MenuItem, 0x7835d0cf00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopAndBottom:', title: 'Top & Bottom'
+              MenuItem, 0x7835d0d040, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomTopThreeUp:', title: 'Top & Quarters'
+              MenuItem, 0x7835d0d180, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomAndTop:', title: 'Bottom & Top'
+              MenuItem, 0x7835d0d2c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomBottomThreeUp:', title: 'Bottom & Quarters'
+              MenuItem, 0x7835d0d400, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomQuarters:', title: 'Quarters'
+              MenuItem, 0x7835d0d540, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+              MenuItem, 0x7835d0d680, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_zoomUntile:', title: 'Return to Previous Size', Disabled
+          MenuItem, 0x7835d0d7c0, {{0.0, 768.0}, {0.0, 0.0}}, title: 'Full Screen Tile'
+            Menu, 0x7835d0d900, {{0.0, 768.0}, {0.0, 0.0}}
+              MenuItem, 0x7835d0da40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_tileLeft:', title: 'Left of Screen'
+              MenuItem, 0x7835d0db80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_tileRight:', title: 'Right of Screen'
+          MenuItem, 0x7835d0dcc0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835d0de00, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: 'Axiom 使用手册'
+          MenuItem, 0x7835d0df40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: '关于 Axiom'
+          MenuItem, 0x7835d0e080, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835d0e1c0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'selectPreviousTab:', title: 'Show Previous Tab', Disabled
+          MenuItem, 0x7835d0e300, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'selectNextTab:', title: 'Show Next Tab', Disabled
+          MenuItem, 0x7835d0e440, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'moveTabToNewWindow:', title: 'Move Tab to New Window', Disabled
+          MenuItem, 0x7835d0e580, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'mergeAllWindows:', title: 'Merge All Windows', Disabled
+          MenuItem, 0x7835d0e6c0, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835d0e800, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835d0e940, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'arrangeInFront:', title: 'Bring All to Front'
+          MenuItem, 0x7835d0ea80, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'alternateArrangeInFront:', title: 'Arrange in Front'
+          MenuItem, 0x7835d0ebc0, {{0.0, 768.0}, {0.0, 0.0}}, identifier: '_removeWindowFromStageManagerSet:', title: 'Remove Window from Set', Disabled
+          MenuItem, 0x7835d0ed00, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+          MenuItem, 0x7835d0ee40, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'makeKeyAndOrderFront:', title: 'Untitled'
+      MenuBarItem, 0x7835d0ef80, {{397.0, 0.0}, {49.0, 30.0}}, title: 'Help'
+        Menu, 0x7835d0f0c0, {{0.0, 768.0}, {0.0, 0.0}}
+          MenuItem, 0x7835d0f200, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'searchFieldAction:'
+            SearchField, 0x7835d0f340, {{-1.0, 743.0}, {342.0, 26.0}}, identifier: '_SC_SEARCH_FIELD'
+              Other, 0x7835d0f480, {{0.0, 768.0}, {0.0, 0.0}}, Disabled
+            Table, 0x7835d0f5c0, {{-1.0, 762.0}, {362.0, 7.0}}, identifier: '_SC_RESULTS_TABLE', label: 'search result'
+              TableColumn, 0x7835d0f700, {{0.0, 763.0}, {350.0, 5.0}}, identifier: 'Title', Disabled
+          MenuItem, 0x7835d0f840, {{0.0, 768.0}, {0.0, 0.0}}, identifier: 'menuAction:', title: 'Axiom 使用手册'
+    TouchBar, 0x7835d0f980, {{80.0, 0.0}, {685.0, 30.0}}, Disabled
+      PopUpButton, 0x7835d0fac0, {{79.0, -1.0}, {74.0, 32.0}}, label: 'emoji & symbols'
+      DisclosureTriangle, 0x7835d0fc00, {{320.0, 0.0}, {15.0, 30.0}}, title: 'Candidate Bar', value: 1, Disabled
+Path to element:
+ →Application, 0x78358d8140, pid: 8211, title: 'Axiom', Disabled
+Query chain:
+ →Find: Target Application 'io.github.airanluo-dot.Axiom'
+  Output: {
+    Application, 0x7835d0fd40, pid: 8211, title: 'Axiom', Disabled
+  }

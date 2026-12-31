@@ -10838,6 +10838,22 @@
         "failed": 0,
         "skipped": 0
       }
+    },
+    "nativeUIFailureReadback": {
+      "record": "Docs/Evidence/NativeUIFailures-69-70/RootReadback.json",
+      "sourceSpecific": true,
+      "productChanged": false,
+      "productExecuted": false,
+      "build69Student": {
+        "passed": 1,
+        "failed": 1
+      },
+      "build70Student": {
+        "passed": 2,
+        "failed": 0
+      },
+      "finder": "failed on both original runs; activation target not yet diagnosed",
+      "physicalMacAcceptance": "pending"
     }
   }
 }

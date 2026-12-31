@@ -1,0 +1,732 @@
+{
+  "appPath" : "\/Users\/runner\/work\/Axiom\/Axiom\/dist\/Axiom.app",
+  "beforeSaveCanvas" : {
+    "canvasFrame" : [
+      212,
+      315,
+      532,
+      393
+    ],
+    "diagnostics" : [
+
+    ],
+    "passed" : true,
+    "pixelColorRule" : "sRGB component distance <= 0.12, alpha >= 0.95; radius ceil(1.5 * scale)",
+    "pixelHeight" : 393,
+    "pixelWidth" : 532,
+    "png" : "stat02-canvas-before-save.png",
+    "pngSHA256" : "0990ccca20dffbba900d0597b2e1fd0f3304d1d4b69519b7308a59088b11532b",
+    "probes" : [
+      {
+        "expectedColor" : "blue",
+        "id" : "histogram-interior-1",
+        "observedColors" : [
+          "blue"
+        ],
+        "passed" : true,
+        "pixelX" : 80,
+        "pixelY" : 187,
+        "radiusPixels" : 2,
+        "x" : -7,
+        "y" : 0.5
+      },
+      {
+        "expectedColor" : "blue",
+        "id" : "histogram-interior-2",
+        "observedColors" : [
+          "blue"
+        ],
+        "passed" : true,
+        "pixelX" : 80,
+        "pixelY" : 167,
+        "radiusPixels" : 2,
+        "x" : -7,
+        "y" : 1.5
+      },
+      {
+        "expectedColor" : "blue",
+        "id" : "histogram-interior-3",
+        "observedColors" : [
+          "blue"
+        ],
+        "passed" : true,
+        "pixelX" : 80,
+        "pixelY" : 147,
+        "radiusPixels" : 2,
+        "x" : -7,
+        "y" : 2.5
+      },
+      {
+        "expectedColor" : "blue",
+        "id" : "histogram-interior-4",
+        "observedColors" : [
+          "blue"
+        ],
+        "passed" : true,
+        "pixelX" : 106,
+        "pixelY" : 187,
+        "radiusPixels" : 2,
+        "x" : -6,
+        "y" : 0.5
+      },
+      {
+        "expectedColor" : "blue",
+        "id" : "histogram-interior-5",
+        "observedColors" : [
+          "blue"
+        ],
+        "passed" : true,
+        "pixelX" : 106,
+        "pixelY" : 167,
+        "radiusPixels" : 2,
+        "x" : -6,
+        "y" : 1.5
+      },
+      {
+        "expectedColor" : "blue",
+        "id" : "histogram-interior-6",
+        "observedColors" : [
+          "blue"
+        ],
+        "passed" : true,
+        "pixelX" : 133,
+        "pixelY" : 187,
+        "radiusPixels" : 2,
+        "x" : -5,
+        "y" : 0.5
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "histogram-height-control-1",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 80,
+        "pixelY" : 128,
+        "radiusPixels" : 2,
+        "x" : -7,
+        "y" : 3.5
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "histogram-height-control-2",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 106,
+        "pixelY" : 147,
+        "radiusPixels" : 2,
+        "x" : -6,
+        "y" : 2.5
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "histogram-height-control-3",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 133,
+        "pixelY" : 167,
+        "radiusPixels" : 2,
+        "x" : -5,
+        "y" : 1.5
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "histogram-gap-control-1",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 67,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : -7.5,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "histogram-gap-control-2",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 93,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : -6.5,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "histogram-gap-control-3",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 120,
+        "pixelY" : 187,
+        "radiusPixels" : 2,
+        "x" : -5.5,
+        "y" : 0.5
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "histogram-gap-control-4",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 146,
+        "pixelY" : 187,
+        "radiusPixels" : 2,
+        "x" : -4.5,
+        "y" : 0.5
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "histogram-gap-control-5",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 80,
+        "pixelY" : 206,
+        "radiusPixels" : 2,
+        "x" : -7,
+        "y" : -0.5
+      },
+      {
+        "expectedColor" : "orange",
+        "id" : "dot-stack-1",
+        "observedColors" : [
+          "orange"
+        ],
+        "passed" : true,
+        "pixelX" : 266,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 0,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "orange",
+        "id" : "dot-stack-2",
+        "observedColors" : [
+          "orange"
+        ],
+        "passed" : true,
+        "pixelX" : 266,
+        "pixelY" : 157,
+        "radiusPixels" : 2,
+        "x" : 0,
+        "y" : 2
+      },
+      {
+        "expectedColor" : "orange",
+        "id" : "dot-stack-3",
+        "observedColors" : [
+          "orange"
+        ],
+        "passed" : true,
+        "pixelX" : 293,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 1,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "orange",
+        "id" : "dot-stack-4",
+        "observedColors" : [
+          "orange"
+        ],
+        "passed" : true,
+        "pixelX" : 293,
+        "pixelY" : 157,
+        "radiusPixels" : 2,
+        "x" : 1,
+        "y" : 2
+      },
+      {
+        "expectedColor" : "orange",
+        "id" : "dot-stack-5",
+        "observedColors" : [
+          "orange"
+        ],
+        "passed" : true,
+        "pixelX" : 293,
+        "pixelY" : 138,
+        "radiusPixels" : 2,
+        "x" : 1,
+        "y" : 3
+      },
+      {
+        "expectedColor" : "orange",
+        "id" : "dot-stack-6",
+        "observedColors" : [
+          "orange"
+        ],
+        "passed" : true,
+        "pixelX" : 319,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 2,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "dot-gap-control-1",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 266,
+        "pixelY" : 138,
+        "radiusPixels" : 2,
+        "x" : 0,
+        "y" : 3
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "dot-gap-control-2",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 293,
+        "pixelY" : 118,
+        "radiusPixels" : 2,
+        "x" : 1,
+        "y" : 4
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "dot-gap-control-3",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 319,
+        "pixelY" : 157,
+        "radiusPixels" : 2,
+        "x" : 2,
+        "y" : 2
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "dot-gap-control-4",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 279,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 0.5,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "dot-gap-control-5",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 293,
+        "pixelY" : 167,
+        "radiusPixels" : 2,
+        "x" : 1,
+        "y" : 1.5
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "dot-gap-control-6",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 293,
+        "pixelY" : 216,
+        "radiusPixels" : 2,
+        "x" : 1,
+        "y" : -1
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-1",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 386,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 4.5,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-2",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 412,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 5.5,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-3",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 372,
+        "pixelY" : 187,
+        "radiusPixels" : 2,
+        "x" : 4,
+        "y" : 0.5
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-4",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 426,
+        "pixelY" : 167,
+        "radiusPixels" : 2,
+        "x" : 6,
+        "y" : 1.5
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-5",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 366,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 3.75,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-6",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 432,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 6.25,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-7",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 359,
+        "pixelY" : 181,
+        "radiusPixels" : 2,
+        "x" : 3.5,
+        "y" : 0.80000000000000004
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-8",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 439,
+        "pixelY" : 173,
+        "radiusPixels" : 2,
+        "x" : 6.5,
+        "y" : 1.2
+      },
+      {
+        "expectedColor" : "purple",
+        "id" : "box-mark-9",
+        "observedColors" : [
+          "purple"
+        ],
+        "passed" : true,
+        "pixelX" : 519,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 9.5,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "box-gap-control-1",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 346,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 3,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "box-gap-control-2",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 466,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 7.5,
+        "y" : 1
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "box-gap-control-3",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 519,
+        "pixelY" : 157,
+        "radiusPixels" : 2,
+        "x" : 9.5,
+        "y" : 2
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "box-gap-control-4",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 399,
+        "pixelY" : 157,
+        "radiusPixels" : 2,
+        "x" : 5,
+        "y" : 2
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "box-gap-control-5",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 399,
+        "pixelY" : 197,
+        "radiusPixels" : 2,
+        "x" : 5,
+        "y" : 0
+      },
+      {
+        "expectedColor" : "none",
+        "id" : "box-gap-control-6",
+        "observedColors" : [
+
+        ],
+        "passed" : true,
+        "pixelX" : 505,
+        "pixelY" : 177,
+        "radiusPixels" : 2,
+        "x" : 9,
+        "y" : 1
+      }
+    ],
+    "reference" : "Docs\/ValidationCases\/NativeStatisticalWorkflow.json; 41 fixed world-coordinate probes",
+    "viewport" : [
+      -10,
+      10,
+      -10,
+      10
+    ],
+    "windowFrame" : [
+      0,
+      31,
+      1024,
+      677
+    ]
+  },
+  "currentStep" : "reopened-summary-1",
+  "documentPath" : "\/Users\/runner\/work\/Axiom\/Axiom\/artifacts\/native-student-ui\/Documents\/StatisticalWorkflow.axiom",
+  "error" : "Statistical value cannot be brought into view: workspace.analysis.statistical.binCount",
+  "finderSelectionVerification" : "not-run",
+  "fullVisualReview" : "pending",
+  "inputMethod" : "visible native formula source editor; synthesized keyboard events",
+  "inputs" : [
+    {
+      "source" : "histogram([-7,-7,-7,-6,-6,-5],1\/2)",
+      "title" : "统计直方图"
+    },
+    {
+      "source" : "dotplot([0,0,1,1,1,2],1\/2)",
+      "title" : "统计点图"
+    },
+    {
+      "source" : "boxplot([7\/2,4,4,4,5,5,5,6,6,13\/2,19\/2])",
+      "title" : "统计箱线图"
+    }
+  ],
+  "inspectorBeforeSave" : [
+    {
+      "fields" : {
+        "binCount" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.binCount",
+          "label" : "分组数",
+          "value" : "5"
+        },
+        "binWidth" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.binWidth",
+          "label" : "组距",
+          "value" : "0.5"
+        },
+        "count" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.count",
+          "label" : "观测值",
+          "value" : "6"
+        },
+        "kind" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.kind",
+          "label" : "类型",
+          "value" : "直方图 \/ Histogram"
+        },
+        "scale" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.scale",
+          "label" : "纵轴",
+          "value" : "频数"
+        }
+      },
+      "status" : "passed"
+    },
+    {
+      "fields" : {
+        "binWidth" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.binWidth",
+          "label" : "组距",
+          "value" : "0.5"
+        },
+        "count" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.count",
+          "label" : "观测值",
+          "value" : "6"
+        },
+        "kind" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.kind",
+          "label" : "类型",
+          "value" : "点图 \/ Dot plot"
+        },
+        "position" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.position",
+          "label" : "横坐标",
+          "value" : "原始观测值"
+        }
+      },
+      "status" : "passed"
+    },
+    {
+      "fields" : {
+        "count" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.count",
+          "label" : "观测值",
+          "value" : "11"
+        },
+        "kind" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.kind",
+          "label" : "类型",
+          "value" : "箱线图 \/ Box plot"
+        },
+        "lowerWhisker" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.lowerWhisker",
+          "label" : "下须",
+          "value" : "3.5"
+        },
+        "median" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.median",
+          "label" : "中位数",
+          "value" : "5"
+        },
+        "outlierCount" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.outlierCount",
+          "label" : "离群值",
+          "value" : "1"
+        },
+        "q1" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.q1",
+          "label" : "第一四分位数",
+          "value" : "4"
+        },
+        "q3" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.q3",
+          "label" : "第三四分位数",
+          "value" : "6"
+        },
+        "upperWhisker" : {
+          "enabled" : true,
+          "hittable" : true,
+          "identifier" : "workspace.analysis.statistical.upperWhisker",
+          "label" : "上须",
+          "value" : "6.5"
+        }
+      },
+      "status" : "passed"
+    }
+  ],
+  "nativeUIExecuted" : true,
+  "newDocumentCommand" : "NSOpenPanel.NewDocumentButton",
+  "physicalMacAcceptance" : "pending",
+  "savedDocumentBytes" : 1395,
+  "savedDocumentSHA256" : "023012c54dabc46e70bd9b1315337c98f2476f094b8d6ba36e761c088fcbe864",
+  "schemaVersion" : 1,
+  "status" : "failed",
+  "test" : "testTypedStatisticalPlotsSaveAndReopen"
+}
