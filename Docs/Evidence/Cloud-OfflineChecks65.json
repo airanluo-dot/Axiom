@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:42:58.710666+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "81a0b9634c5eb1dde7f3098a0bb65195ff818057",
+  "sourceFingerprint": "ae0cba359709ca85504071c4e71c244de9000819ae610bd2ed19488dd5ba36ed",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_offline.py -v",
+    "python3 script/run_native_offline.py --output artifacts/offline-control/linux-rejection.json -- python3 script/test_native_bundle.py dist/Axiom.app",
+    "python3 script/test_student_canvas_archive.py"
+  ],
+  "summary": "Integrated the independent denial wrapper. The ordinary Mac helper and image checks stay separate from two network-denied repetitions, so a missing isolation service does not suppress other diagnostics. Linux passed seven control methods, including a live loopback exchange, and explicitly refused the Mac-only execution. No offline product result is claimed.",
+  "details": {
+    "merged": "1190f4b022fcf2b9d11aeb3012b92db6c694d90f",
+    "expectedRejection": "Only Darwin ARM64 can execute the calibrated Mac test."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {},
+  "files": [
+    {
+      "path": "logs/offline65-controls.log",
+      "bytes": 1211,
+      "sha256": "fbe1c21cf2c68bafe2a222f19da4ad28e52327679e41ccfd6013fd26ae1f9daf"
+    },
+    {
+      "path": "artifacts/offline-control/linux-rejection.json",
+      "bytes": 781,
+      "sha256": "d417ac55058939e14ce543330c6f71da8b9fb2f6cdbbc66ebb2a6099f698f8b6"
+    },
+    {
+      "path": "Docs/Evidence/NativeOfflineControls-3e9d3fa.json",
+      "bytes": 1473,
+      "sha256": "c7e36d39ef0f59a18608939711f384fdf65f3fe2234fdcd82257c1029ba0b625"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-OfflineChecks65.zip",
+    "sha256": "26323fee6fe8b53f7b9ab77e98f2bdc1c6c6e195ea39e162a932947b66d382f0",
+    "bytes": 2109
+  }
+}

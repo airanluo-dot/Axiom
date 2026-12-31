@@ -12,7 +12,9 @@ TEST = TEST_IDENTIFIER
 FORMAT = 'io.github.airanluo-dot.Axiom.student-evidence'
 STEPS = {'00-empty-workspace', '01-entered-curves-and-intersections', '02-canvas-before-save',
          '03-location', '04-location', '03-system-save-panel', '04-system-open-panel', '05-reopened-curves-and-intersections',
-         '06-canvas-after-reopen', '99-final-ui-state', 'failure'}
+         '06-canvas-after-reopen', '07-new-window', '07-independent-window-after-redo',
+         '07-location', '07-system-save-panel', '08-original-after-independent-window',
+         '99-final-ui-state', 'failure'}
 ALLOWED = {'UIResults.json', '00-open-panel-accessibility.txt'} | {
     name+suffix for name in STEPS for suffix in ('.png', '-accessibility.txt')}
 MAX_BYTES = 128 * 1024 * 1024
@@ -67,7 +69,7 @@ def export_evidence(output, expected_app=None):
     files, ledger = read_envelope(output/'Attachments')
     if expected_app is not None:
         ui = parse_json(files['UIResults.json'])
-        check(ui.get('schemaVersion') == 1 and ui.get('status') in ('running', 'failed', 'passed')
+        check(ui.get('schemaVersion') == 2 and ui.get('status') in ('running', 'failed', 'passed')
               and type(ui.get('nativeUIExecuted')) is bool, 'Malformed original UI receipt')
         check(ui.get('appPath') == str(Path(expected_app).resolve()), 'Receipt belongs to a different app')
         document = output.resolve()/'Documents/StudentWorkflow.axiom'

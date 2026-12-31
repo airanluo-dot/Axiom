@@ -1,5 +1,80 @@
 # Axiom development continuation
 
+## NaturalContext65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `fc76c4fc33af21a9a10b9ab6585b6baf78641554`. The source fingerprint is
+`b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27`. [Results and commands](Evidence/Cloud-NaturalContext65.json)
+and [raw outputs](Evidence/Cloud-NaturalContext65.zip) are from Linux before the push.
+
+Fixed natural-command integration and equation solving with a professional precision preference. Document bindings resolve for ordinary operations. Only scalar decimal evaluation defers its source definitions. Preview preserves the requested digits. Linux passed 185 XCTest and two Swift Testing cases. Both actual interfaces improved from 7/9 to all nine fixed cases and retained high-precision, context, polynomial and lazy-angle results.
+
+See [the natural syntax and precision contract](NaturalPrecisionContext.md).
+Next check 3ba6933 and its original linear projection inputs, and review the
+[Mac two-window job](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628).
+All original requirements remain pending final acceptance.
+
+## ToneSessions65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `906d8ecc6a15c648d74238da1ad5853e9199c41a`. The source fingerprint is
+`9e09402f3164c7c45ffa2a5e329f3a5dc2bb3bfe2c2ecb8b8cc4dda98ba24ec1`. [Results and commands](Evidence/Cloud-ToneSessions65.json)
+and [raw outputs](Evidence/Cloud-ToneSessions65.zip) are from Linux before the push.
+
+Integrated a341ac5. Two new failed consent tests reproduced inherited playback on added items and automatic reactivation when a number became a tone. Explicit per-window authorization now applies only to selected active items. The last removed or stopped signal mutes the session. Linux passed 118 XCTest, five Swift Testing cases, 39 tone references, 32 list controls and both angle document directions. Actual Apple rendering remains pending.
+
+[Playback and degrees of verification](Tone.md). Check the native offline audio
+renderer and active formula layout in the combined Mac suite. Next resolve
+coordinate tracing and the independently reported natural input and linear geometry
+failures. Do not infer audible output, physical acceptance or publication.
+
+## SharedTone65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `1d6740d5e54e9373abd79550e0d99942327dfb6c`. The source fingerprint is
+`a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9`. [Results and commands](Evidence/Cloud-SharedTone65.json)
+and [raw outputs](Evidence/Cloud-SharedTone65.zip) are from Linux before the push.
+
+Added the bounded tone descriptor and exact gain rules from 497c670. The earlier executable passed 2/39 cases per interface. The merged CLI and MCP each passed 39/39. The original Linux compile error at WorkspaceToneTests.swift:61 was reproduced. Formula preparation now runs on both platforms, with the actual width and height assertions in the native Core Text test. All 88 selected Linux XCTest, four verifier controls, both 14-case document flows and the 32-case lazy list suite passed.
+
+[Typed tone scope](Tone.md). Next exercise graph tracing without side effects,
+check the math-to-sound mapping and run the native Core Text method on Mac.
+These Linux results include no audible or physical tests.
+
+## NativeFormatChecks65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `e5394ce1a45a95c8b2e9e2ca2ad1643b5a2bcde6`. The source fingerprint is
+`18d17874bfeca088d960a23bba1c94a7f8c9a1ed55b1b640a92e188dcc736ecf`. [Results and commands](Evidence/Cloud-NativeFormatChecks65.json)
+and [raw outputs](Evidence/Cloud-NativeFormatChecks65.zip) are from Linux before the push.
+
+Integrated 95be0a2, retained both prior verifier receipts and registered the native PNG/PDF flows on the PR and release jobs. The packaged verifier checks the actual resource location. Linux passed all 15 verifier-only controls and all 60 portable file exchanges with real helpers. Normal native mode was correctly rejected before executing rendering on Linux.
+
+See [native PNG and PDF checks](NativeFormatValidation.md). The next combined
+Mac build must run `python3 script/test_native_format_roundtrip.py --app dist/Axiom.app`.
+The fixed 12 flows and 18 inspections have no new native result at this checkpoint.
+Next integrate the pure-tone descriptor and check actual offline packaging.
+
+## OfflineChecks65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `81a0b9634c5eb1dde7f3098a0bb65195ff818057`. The source fingerprint is
+`ae0cba359709ca85504071c4e71c244de9000819ae610bd2ed19488dd5ba36ed`. [Results and commands](Evidence/Cloud-OfflineChecks65.json)
+and [raw outputs](Evidence/Cloud-OfflineChecks65.zip) are from Linux before the push.
+
+Integrated the independent denial wrapper. The ordinary Mac helper and image checks stay separate from two network-denied repetitions, so a missing isolation service does not suppress other diagnostics. Linux passed seven control methods, including a live loopback exchange, and explicitly refused the Mac-only execution. No offline product result is claimed.
+
+[Isolation procedure](NativeOfflineValidation.md). NATIVE-003 and NATIVE-004
+need actual packaged execution. Next combine the native PNG/PDF validation,
+then inspect the PR results for all independent jobs.
+
+## IndependentWindows65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `c66511c0c6957e033a28cb459f63a80633290e7e`. The source fingerprint is
+`594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228`. [Results and commands](Evidence/Cloud-IndependentWindows65.json)
+and [raw outputs](Evidence/Cloud-IndependentWindows65.zip) are from Linux before the push.
+
+Integrated the two-window XCTest changes from 08d9f4a and 7fc342f. The current verifier checks both native files, three canvases, block identity and the visible undo and redo sequence. Linux passed 58 XCTest, three Swift Testing cases, two student workflows, a read of the earlier UI file and both 14-case angle exchanges. The new second-window workflow has no Linux UI result.
+
+Read the [focused Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628)
+for 7fc342f. The [previous source](Evidence/Cloud-Student-cea46e9.json) exercised a single document.
+Next integrate the calibrated offline and native PNG/PDF checks in the full workflow.
+
 ## ConstraintProbeMerge on `codex/cloud-computation-20261231`, build 65
 
 Parent `e11db395e10ea14b0a99fdf471ecd0bd8081f86f`. The source fingerprint is
@@ -36,6 +111,28 @@ Next reconcile 57edf7b and retain its original CI files. The same mathematical
 projection must run on Darwin in the combined PR. Further constraints,
 interactive editing and physical acceptance remain open.
 
+## Two live Mac documents, undo and independent file readback
+
+Parent `08d9f4ada4fe9692a97ac1cad90f12597340bae6`, `codex/cloud-student-20261231`, Build 65.
+Pre-push source fingerprint `ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661`.
+
+Integrated the real 08d9f4a interactions. Use the native window title attribute observed in the earlier tree. The current validator requires an independent file, unique document and block identities, the four edit counts and all three original canvases. Both packaged helpers read the second document without writing it. The original one-window archive remains independently testable. Swift ARM64 parsing, actionlint, Xcode scheme checks, 28 transport controls and the saved 18-file evidence replay passed. The focused job also requires the source, motion and card rendering tests.
+
+Linux checks cover syntax and the historical attachment controls only.
+Verify the packaged app with `python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on Apple Silicon. No new native or physical acceptance is inferred.
+
+## Two live native documents and Undo/Redo
+
+Branch `codex/native-multiwindow-20261231`, parent `bcd082f1361b8c2b38900d9121bef90331404c96`.
+The student UI test now continues after its original unchanged checks: it opens
+an independent document, reads a typed calculation, inserts/undoes/redoes a block,
+saves that second file through NSSavePanel, then checks the original window and
+file remain unchanged. The archived cea46e9 pass is a separate source.
+[Exact interactions and remaining verification](NativeMultiwindow.md).
+No native pass is claimed for this new test. Next include it in the combined
+Mac build with the geometry, format, audio and network-denial changes.
+
 ## StudentArchiveCheck on `codex/cloud-computation-20261231`, build 65
 
 Parent `0c95514467c5926b4df7116ace1d86fc16a6c19c`. The source fingerprint is
@@ -63,6 +160,30 @@ NATIVE-010, NATIVE-013 and NATIVE-014 have no new Mac result yet. Merge
 the matching card background from 9e8e742 without duplicating it. The [Mac
 layout job](https://github.com/airanluo-dot/Axiom/actions/runs/52928668157)
 uses an earlier source. Next run the native preference tests on the combined PR.
+
+## Offline proof controls passed on the recorded source
+
+[Run 52931019167](https://github.com/airanluo-dot/Axiom/actions/runs/52931019167)
+executed all seven portable controls, including a real ephemeral local TCP
+exchange, on `3e9d3fa4b1d1d4956c9ef4dda7f7dae1a04b63cd`. Source syntax and
+358-row metadata checks passed. [Receipt and original log](Evidence/NativeOfflineControls-3e9d3fa.json)
+are saved. No Mac isolation or packaged product ran in this job; NATIVE-003
+remains not_run and pending acceptance. Next execute both original packaged
+suites under the calibrated policy in the next combined native run.
+
+## Calibrated network-denied native verification
+
+Branch `codex/native-offline-20261231`, parent `8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5`, Build 65.
+The existing packaged relocation and formula suites will run under a calibrated
+network-denial policy. An actual loopback exchange must work without the policy
+and fail with a permission error under it; unrelated failures never count.
+Original math, image, handwriting, and document checks remain unchanged.
+See [offline verification](NativeOfflineValidation.md).
+
+This commit has no native execution result. The focused Linux workflow checks
+only the proof controls and source metadata. Next merge with the other verified
+module changes and execute the original two native suites once in the combined
+Mac job. Full physical and all 358 final acceptances remain pending.
 
 ## WorkspaceAngleReopen65 on `codex/cloud-computation-20261231`, build 65
 

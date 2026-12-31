@@ -78,8 +78,15 @@ struct MathToolsView: View {
                             FormulaEditor(source: $expression, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
                           customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
                         }
-                        if operation.hasPrefix("natural") { Text("例如：对 t^3 关于 t 求导；integrate x^2 from 0 to 1；mean of L。未指定自变量时使用下方设置。指令预览只显示解析结果，便于修改后计算。")
-                            .font(.caption).foregroundStyle(.secondary) }
+                        if operation.hasPrefix("natural") {
+                            Text("可以输入“对 t^3 关于 t 求导”或“integrate x^2 from 0 to 1”。指令预览会显示解析结果，便于修改后计算。")
+                                .font(.caption).foregroundStyle(.secondary)
+                            if workspace.mode == .professional && workspace.settings.precision > 15 {
+                                Text("标量计算保留 \(workspace.settings.precision) 位小数。积分和求解使用各自的算法，请查看结果中的精确解、容差或误差估计。")
+                                    .font(.caption).foregroundStyle(.secondary)
+                                    .accessibilityIdentifier("workspace.natural.precision")
+                            }
+                        }
                         if operation == "regression.fit" {
                             Text("例如 y1 ~ m*x1+b；x1、y1 可来自文档中的列表或表格列。也可直接写入观测列表。仅已收敛且可识别的拟合会发布参数。")
                                 .font(.caption).foregroundStyle(.secondary)

@@ -67,11 +67,14 @@ jobs:
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           python3 script/test_release_history.py
+          python3 script/test_tone_reference_checker.py
           python3 script/check_native_raster_xunit.py --self-test
           python3 script/test_student_attachments.py
           python3 script/test_native_student_evidence.py
           python3 script/test_native_student_artifact_replay.py
           python3 script/test_student_canvas_archive.py
+          python3 script/test_native_offline.py
+          python3 script/test_native_format_roundtrip.py --self-test
           swift --version
           mkdir -p artifacts
           set -o pipefail
@@ -101,6 +104,8 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/natural-precision/ReferenceResults.json
+            artifacts/tone/ReferenceResults.json
             artifacts/native-student-artifact-replay/
             artifacts/format-roundtrip/
             artifacts/workspace-radians/ReferenceResults.json
@@ -157,7 +162,7 @@ jobs:
     # job immediately; both jobs remain required evidence for acceptance.
     runs-on: xcode-27
     # The actual student XCUITest also compiles a separate debug test bundle.
-    timeout-minutes: 55
+    timeout-minutes: 85
     env:
       AXIOM_RECOGNITION_DIAGNOSTICS: '1'
     steps:
@@ -285,10 +290,18 @@ jobs:
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
+      - name: Inspect the packaged PNG and PDF exports in both file exchange directions
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
       - name: Verify relocated native helpers
         id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
+      - name: Verify relocation under independently calibrated network denial
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/run_native_offline.py --output artifacts/native-offline/relocation/NetworkPolicy.json --
+          python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-offline/relocation/RelocationResults.json
       - name: Launch app process
         if: ${{ !cancelled() && steps.relocation.outcome == 'success' }}
         run: |
@@ -299,6 +312,11 @@ jobs:
       - name: Verify relocated offline formula recognition
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
+      - name: Verify recognition under independently calibrated network denial
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/run_native_offline.py --output artifacts/native-offline/recognition/NetworkPolicy.json --
+          python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/native-offline/recognition/Results.json
       - name: Isolate packaged handwriting failures and retain stopped stacks
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
@@ -331,6 +349,8 @@ jobs:
             artifacts/recognition/
             artifacts/rendering/
             artifacts/native-bundle/
+            artifacts/native-offline/
+            artifacts/native-format-roundtrip/NativeResults.json
             artifacts/formula-recognition/
             artifacts/formula-recognition-bundle/
             artifacts/formula-model-probe/preparation.json
@@ -373,6 +393,8 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/natural-precision/ReferenceResults.json
+            artifacts/tone/ReferenceResults.json
             artifacts/format-roundtrip/
             artifacts/workspace-radians/ReferenceResults.json
             artifacts/geometry-measurement/ReferenceResults.json
@@ -396,6 +418,16 @@ jobs:
             artifacts/quadratic-projection/ReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain inspected native image and document files separately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-format-${{ github.sha }}
+          path: |
+            artifacts/native-format-roundtrip/
+            !artifacts/native-format-roundtrip/runs/*/NativeFormatInspector
           if-no-files-found: warn
           retention-days: 14
       - name: Retain complete Xcode result bundles separately from the portable diagnostic logs

@@ -1,0 +1,116 @@
+name: Tone mathematical descriptor focused checks
+on:
+  push:
+    branches: [codex/tone-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - 'Docs/ValidationCases/Tone.json'
+      - '.github/workflows/tone-focused.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: axiom-tone-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tone:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install the locked native build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check native dependencies, formula component and version metadata
+        id: dependencies
+        run: |
+          mkdir -p artifacts/tone
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/tone/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/tone/swiftmath-check.log
+          python3 script/version.py
+      - name: Preserve verified native dependencies
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Record the actual checkout identity
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, platform, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          result = {'sourceCommit': git_metadata('rev-parse','HEAD'),
+                    'sourceFingerprint': source_fingerprint(),
+                    'worktreeChanges': git_metadata('status','--porcelain').splitlines(),
+                    'system': platform.system(), 'architecture': platform.machine(),
+                    'scope': 'Shared mathematical descriptor only. No audio output, native renderer or UI is executed.'}
+          pathlib.Path('artifacts/tone/SourceIdentity.json').write_text(json.dumps(result, indent=2)+'\n')
+          print(json.dumps(result))
+          PY
+      - name: Inspect the exact original failure and shared-result receipts
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          python3 script/read_tone_history.py 2>&1 | tee artifacts/tone/history-read.log
+      - name: Check the fixed-reference validator controls
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_tone_reference_checker.py 2>&1 | tee artifacts/tone/checker-tests.log
+      - name: Build the actual helpers
+        id: build
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --product axiom 2>&1 | tee artifacts/tone/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/tone/mcp-build.log
+      - name: Parse native Swift syntax without claiming SDK compilation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Services/NativeTonePlayer.swift Sources/AxiomApp/Services/NativeToneSession.swift Sources/AxiomApp/Views/WorkspaceView.swift Sources/AxiomApp/Views/WorkspaceBlockCard.swift Tests/AxiomAppTests/NativeToneTests.swift 2>&1 | tee artifacts/tone/native-syntax-only.log
+      - name: Run selected shared API regressions when present
+        id: tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          if test -f Tests/AxiomMathTests/ToneTests.swift; then
+            swift test --parallel --filter 'ToneTests|WorkspaceToneTests|WorkspaceTonePlaybackTests|WorkspaceRadian(Source|Action)Tests|LazyListControlTests|LazyListComponentTests' --xunit-output artifacts/tone/tests.xml 2>&1 | tee artifacts/tone/swift-tests.log
+          else
+            echo 'Baseline source has no ToneTests. No XCTest pass is claimed.' | tee artifacts/tone/swift-tests.log
+          fi
+      - name: Verify fixed descriptors through CLI and MCP
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_tone_reference.py --output artifacts/tone/ReferenceResults.json 2>&1 | tee artifacts/tone/reference.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Tone-${{ github.sha }}
+          path: artifacts/tone/
+          if-no-files-found: error
+          retention-days: 14

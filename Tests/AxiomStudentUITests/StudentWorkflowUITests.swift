@@ -70,7 +70,7 @@ final class StudentWorkflowUITests: XCTestCase {
         }
         addTeardownBlock(retainFinalState)
         var receipt: [String: Any] = [
-            "schemaVersion": 1, "test": "testTypedCurvesIntersectionsSaveAndReopen",
+            "schemaVersion": 2, "test": "testTypedCurvesIntersectionsSaveAndReopen",
             "appPath": appURL.path, "documentPath": document.path,
             "inputMethod": "visible native formula source editor; synthesized keyboard events",
             "expressions": ["y=(x²−4)/2", "y=x+2"],
@@ -147,11 +147,18 @@ final class StudentWorkflowUITests: XCTestCase {
             app.typeKey("s", modifierFlags: .command)
             try require(try Data(contentsOf: document) == savedBytes, "Opening and reading source editors rewrote the saved document")
             receipt["reopenedDocumentSHA256"] = digest(try Data(contentsOf: document))
+            receipt["studentFlowStatus"] = "passed"
+            receipt["currentStep"] = "independent-window-undo-redo"
+            try write(receipt, to: output)
+            receipt["independentWindow"] = try verifyIndependentWindow(
+                original: document, savedBytes: savedBytes, app: app, output: output)
             receipt["currentStep"] = "complete"
             receipt["status"] = "passed"
             receipt["completedSteps"] = ["new", "type-two-formulas", "draw-two-curves", "show-exact-intersections",
                                           "system-save-panel", "close", "system-open-panel", "read-both-editors",
-                                          "recheck-intersections-and-canvas", "preserve-file-bytes"]
+                                          "recheck-intersections-and-canvas", "preserve-file-bytes",
+                                          "independent-window", "insert-undo-redo", "save-second-document",
+                                          "preserve-original-window-and-file"]
             try write(receipt, to: output)
             app.typeKey("w", modifierFlags: .command)
         } catch {
@@ -161,6 +168,100 @@ final class StudentWorkflowUITests: XCTestCase {
             try? write(receipt, to: output)
             throw error
         }
+    }
+
+    /// Exercise two live document windows through their visible controls.
+    /// Both files are produced by the native Save panel, never by a test encoder.
+    @MainActor
+    private func verifyIndependentWindow(original: URL, savedBytes: Data,
+                                         app: XCUIApplication, output: EvidenceState) throws -> [String: Any] {
+        let windows = app.windows.containing(.any, identifier: "workspace.insert")
+        try wait(windows, predicate: "count == 1", message: "Expected one original document before opening the independent window")
+        let originalTitle = windows.firstMatch.title
+        try require(!originalTitle.isEmpty, "The original native document has no accessible window title")
+        app.typeKey("n", modifierFlags: .command)
+        try wait(windows, predicate: "count == 2", message: "New did not create a second live document window")
+        let empty = app.windows.containing(.button, identifier: "新建表达式").firstMatch
+        try require(empty.waitForExistence(timeout: 15), "The second document did not start empty")
+        let independentTitle = empty.title
+        try require(!independentTitle.isEmpty && independentTitle != originalTitle,
+                    "The two native documents have indistinguishable window titles")
+        let originalWindow = app.windows.matching(NSPredicate(format: "title == %@", originalTitle)).firstMatch
+        let independent = app.windows.matching(NSPredicate(format: "title == %@", independentTitle)).firstMatch
+        try require(originalWindow.exists, "Opening the second document replaced the first window")
+        try capture("07-new-window", app: app, output: output)
+        independent.buttons["新建表达式"].firstMatch.click()
+
+        let toggle = independent.descendants(matching: .any).matching(identifier: "formula.source.toggle").firstMatch
+        var editor = independent.textViews["formula.source.input"].firstMatch
+        if !editor.exists {
+            try require(toggle.waitForExistence(timeout: 10), "The independent document has no source editor toggle")
+            toggle.click()
+            editor = independent.textViews["formula.source.input"].firstMatch
+        }
+        try require(editor.waitForExistence(timeout: 10) && editor.isHittable,
+                    "The independent native source editor is not visible")
+        replace(editor, with: "2+3")
+        try wait(editor, predicate: "value == %@", argument: "2+3",
+                 message: "The independent source editor did not retain its expression")
+        let result = independent.staticTexts["workspace.block.result"].firstMatch
+        try wait(result, predicate: "label == '5' OR value == '5'",
+                 message: "The independent document did not display its actual computed result")
+
+        let rows = independent.staticTexts.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "workspace.block.row."))
+        try wait(rows, predicate: "count == 1", message: "The independent document started with unexpected blocks")
+        independent.descendants(matching: .any).matching(identifier: "workspace.insert").firstMatch.click()
+        let expression = app.menuItems["表达式"].firstMatch
+        try require(expression.waitForExistence(timeout: 10), "The Insert menu has no expression item")
+        expression.click()
+        try wait(rows, predicate: "count == 2", message: "Inserting a second expression did not update the independent sidebar")
+        app.typeKey("z", modifierFlags: .command)
+        try wait(rows, predicate: "count == 1", message: "Native Undo did not remove the inserted block")
+        app.typeKey("z", modifierFlags: [.command, .shift])
+        try wait(rows, predicate: "count == 2", message: "Native Redo did not restore the inserted block")
+        try require(originalWindow.exists, "Undo or Redo closed the original document")
+        let originalRows = originalWindow.staticTexts.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "workspace.block.row."))
+        try require(originalRows.count == 2, "An independent insertion or undo changed the original document's sidebar")
+
+        let second = original.deletingLastPathComponent().appendingPathComponent("IndependentWorkspace.axiom")
+        try require(!FileManager.default.fileExists(atPath: second.path), "Refusing to overwrite an existing independent document")
+        try capture("07-independent-window-after-redo", app: app, output: output)
+        try save(second, app: app, output: output, evidencePrefix: "07")
+        let secondBytes = try Data(contentsOf: second)
+        let secondObject = try JSONSerialization.jsonObject(with: secondBytes) as? [String: Any]
+        let originalObject = try JSONSerialization.jsonObject(with: savedBytes) as? [String: Any]
+        let blocks = secondObject?["blocks"] as? [[String: Any]] ?? []
+        try require(blocks.count == 2 && blocks[0]["source"] as? String == "2+3" &&
+                    blocks[1]["source"] as? String == "",
+                    "The system-saved independent document does not retain the typed and redone blocks")
+        let originalIDs = Set((originalObject?["blocks"] as? [[String: Any]] ?? []).compactMap { $0["id"] as? String })
+        let independentIDs = Set(blocks.compactMap { $0["id"] as? String })
+        try require(originalIDs.count == 2 && independentIDs.count == 2 &&
+                    originalIDs.isDisjoint(with: independentIDs),
+                    "Independent documents reused block identities")
+        try require(secondObject?["id"] as? String != originalObject?["id"] as? String,
+                    "The independent document reused the original document identity")
+        app.typeKey("w", modifierFlags: .command)
+        try wait(windows, predicate: "count == 1", message: "Closing the second document did not leave exactly one original window")
+        try require(originalWindow.exists, "Closing the second document also closed the original")
+        try selectBlock("学生直线", source: "y=x+2", app: app)
+        try selectBlock("学生抛物线", source: "y=(x²−4)/2", app: app)
+        try verifyIntersections(app: app)
+        let canvas = try inspectCanvas("08-original-after-independent-window", app: app, output: output)
+        app.typeKey("s", modifierFlags: .command)
+        try require(try Data(contentsOf: original) == savedBytes,
+                    "Working in another document changed the original file bytes")
+        return ["status": "passed", "newWindowCommand": "command-n",
+                "simultaneousDocumentWindows": 2, "computedSource": "2+3", "computedResult": "5",
+                "originalTitle": originalTitle, "independentTitle": independentTitle,
+                "originalIntersectionLabelsAfter": intersectionLabels(app),
+                "sidebarCounts": [1, 2, 1, 2], "undoCommand": "command-z",
+                "redoCommand": "command-shift-z", "documentPath": second.path,
+                "documentSHA256": digest(secondBytes), "separateDocumentAndBlockIDs": true,
+                "originalDocumentSHA256After": digest(try Data(contentsOf: original)),
+                "originalCanvasAfter": canvas]
     }
 
     @MainActor
@@ -240,7 +341,7 @@ final class StudentWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func save(_ document: URL, app: XCUIApplication, output: EvidenceState) throws {
+    private func save(_ document: URL, app: XCUIApplication, output: EvidenceState, evidencePrefix: String = "03") throws {
         app.typeKey("s", modifierFlags: .command)
         let panel = app.sheets["save-panel"].firstMatch
         try require(panel.waitForExistence(timeout: 15), "The real NSSavePanel did not appear")
@@ -250,10 +351,10 @@ final class StudentWorkflowUITests: XCTestCase {
         replace(name, with: document.lastPathComponent)
         try wait(name, predicate: "value == %@", argument: document.lastPathComponent,
                  message: "The native filename field did not preserve the requested file name")
-        try goTo(document.deletingLastPathComponent(), app: app, output: output, step: "03-location")
+        try goTo(document.deletingLastPathComponent(), app: app, output: output, step: "\(evidencePrefix)-location")
         try require(name.exists && name.isHittable, "The native save panel did not regain focus")
         try require(name.value as? String == document.lastPathComponent, "Changing directories altered the file name")
-        try capture("03-system-save-panel", app: app, output: output)
+        try capture("\(evidencePrefix)-system-save-panel", app: app, output: output)
         try require(save.exists && save.isEnabled && save.isHittable, "Native Save button is unavailable")
         save.click()
         let saved = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in FileManager.default.fileExists(atPath: document.path) }, object: nil)

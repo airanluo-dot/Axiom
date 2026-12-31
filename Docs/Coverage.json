@@ -274,6 +274,12 @@
           "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
           "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
           "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Deferred decimal definitions and a true 50-place decimal control."
         }
       ]
     },
@@ -5532,6 +5538,12 @@
           "sourceFingerprint": "d7ab312a74a63aedac7d3662ece7f04cf2c1465774aaeab134eaecf3b765cdde",
           "record": "Docs/Evidence/Cloud-WorkspaceAngleReopen65.json",
           "scope": "Both stored action document directions passed with unchanged executable and source identities."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9",
+          "record": "Docs/Evidence/Cloud-SharedTone65.json",
+          "scope": "Tone descriptors in editable action output, rejected invalid assignment preserves state."
         }
       ]
     },
@@ -5654,6 +5666,12 @@
           "record": "Docs/Verification-2026-12-30.md#build-32-actual-results",
           "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
           "scope": "Corrects a stale summary while retaining the earlier failure: Build32 passed all 35 native App cases including IME commit and deletion/undo/redo. Build38 again passed 41 App cases. This is historical fixture evidence, not complete physical acceptance or a claim that the current native regression job has passed."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
+          "record": "Docs/Evidence/Cloud-IndependentWindows65.json",
+          "scope": "Shared session state and action undo checks. XCUITest results are tracked separately."
         }
       ]
     },
@@ -5684,6 +5702,12 @@
           "record": "Docs/Verification-2026-12-30.md#build-32-actual-results",
           "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
           "scope": "Corrects a stale summary while retaining the earlier failure: Build32 passed all 35 native App cases including IME commit and deletion/undo/redo. Build38 again passed 41 App cases. This is historical fixture evidence, not complete physical acceptance or a claim that the current native regression job has passed."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
+          "record": "Docs/Evidence/Cloud-IndependentWindows65.json",
+          "scope": "Shared session state and action redo checks. No second-window completion is inferred."
         }
       ]
     },
@@ -6101,9 +6125,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Bilingual previews and execution, explicit variables and document functions. No unrestricted language understanding claim."
+        }
+      ]
     },
     {
       "id": "INPUT-012",
@@ -6613,9 +6644,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Professional workspace digits reach scalar calculation and leave nondecimal operations in their real context."
+        }
+      ]
     },
     {
       "id": "LEARN-008",
@@ -6678,9 +6716,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Invalid digit counts rejected on preview or execution. Exact and approximate result types stay separate."
+        }
+      ]
     },
     {
       "id": "LEARN-013",
@@ -6784,7 +6829,14 @@
       "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "3e9d3fa4b1d1d4956c9ef4dda7f7dae1a04b63cd",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52931019167",
+          "record": "Docs/Evidence/NativeOfflineControls-3e9d3fa.json",
+          "scope": "Seven controls validate proof interpretation and one real local unconfined TCP exchange. They do not run macOS or establish native offline behavior."
+        }
+      ]
     },
     {
       "id": "NATIVE-004",
@@ -7692,6 +7744,12 @@
           "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
           "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
           "scope": "File responses identify the complete editable document, single editable table, opaque assets and rendered graph separately."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "18d17874bfeca088d960a23bba1c94a7f8c9a1ed55b1b640a92e188dcc736ecf",
+          "record": "Docs/Evidence/Cloud-NativeFormatChecks65.json",
+          "scope": "All 60 portable exchanges still preserve the declared editable or rendered scope. Native graphics are independently guarded."
         }
       ]
     },
@@ -8255,6 +8313,12 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Preview, direct dispatch and natural execution use the same definition and bound inputs."
         }
       ]
     },
@@ -8325,6 +8389,12 @@
           "sourceFingerprint": "7a3c64e28b7b749d433a6a031b0d7c4362d3bd03b49bf10667de8f9e5eda9c4d",
           "record": "Docs/Evidence/Cloud-StudentArchiveCheck.json",
           "scope": "Independent Linux helper readback of the unchanged Mac-authored student file. See the separate Apple source record for the native execution."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
+          "record": "Docs/Evidence/Cloud-IndependentWindows65.json",
+          "scope": "Read-only single-window artifact replay remains valid while the current workflow requires an additional file."
         }
       ]
     },
@@ -8661,9 +8731,22 @@
       "module": "AxiomApp",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9",
+          "record": "Docs/Evidence/Cloud-SharedTone65.json",
+          "scope": "Exact source, validated gain and frequency, saved formula descriptors and nonplaying CLI and MCP. Audio playback and physical output remain open."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "9e09402f3164c7c45ffa2a5e329f3a5dc2bb3bfe2c2ecb8b8cc4dda98ba24ec1",
+          "record": "Docs/Evidence/Cloud-ToneSessions65.json",
+          "scope": "Document playback selection, removal, reopen, update, limits and muted state. No physical sound result from Linux."
+        }
+      ]
     }
   ],
   "developmentCheckpoint": {
@@ -8671,22 +8754,22 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated 8a1b2fb including its residual failure record and subnormal-probe regression. The solver uses incident geometry per point and common binary units. It rejects a nonzero trial coordinate that would round to zero. Linux passed 191 XCTest, 6 Swift Testing methods, all 17, 20 and 152 geometry cases per helper, the arc checks and 61 projection plus 99 residual ABI comparisons.",
+    "validation": "Fixed natural-command integration and equation solving with a professional precision preference. Document bindings resolve for ordinary operations. Only scalar decimal evaluation defers its source definitions. Preview preserves the requested digits. Linux passed 185 XCTest and two Swift Testing cases. Both actual interfaces improved from 7/9 to all nine fixed cases and retained high-precision, context, polynomial and lazy-angle results.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "e11db395e10ea14b0a99fdf471ecd0bd8081f86f",
+    "implementationParent": "fc76c4fc33af21a9a10b9ab6585b6baf78641554",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "90412f283501989be7610ef05a90a1cdbc2ce8c0e06f04513207cf4a6f3fc8d3",
+    "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ConstraintProbeMerge.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-NaturalContext65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
-    "mergedSource": "8eecb43bbc4a9b5d5d5e307323ad5410836c63a3",
+    "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
     "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
     "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
     "implementationCommit": "9dd848b025e423ded1b71be4bfacc33161df60ba",
@@ -8748,6 +8831,8 @@
     "releaseHistoryResults": "Docs/Evidence/ReleaseHistory-0548082.json",
     "mergedAppearanceBranch": "9e8e74229a0885a62d0c88a4f1a987f903b00064",
     "studentUIRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
-    "studentUIRecord": "Docs/Evidence/Cloud-Student-cea46e9.json"
+    "studentUIRecord": "Docs/Evidence/Cloud-Student-cea46e9.json",
+    "networkControlResults": "Docs/Evidence/Cloud-OfflineChecks65.json",
+    "nativeFormatControlResults": "Docs/Evidence/Cloud-NativeFormatChecks65.json"
   }
 }

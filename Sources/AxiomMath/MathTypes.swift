@@ -139,6 +139,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     case spatial(MathSpatialPrimitive)
     case geometry(MathGeometryObject)
     case color(MathColor)
+    case tone(MathTone)
     case regression(MathRegressionFit)
     case regressionParameter(MathRegressionParameter)
     case distribution(MathDistribution)
@@ -176,6 +177,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     public var sphereValue: MathSphere? { if case .spatial(.sphere(let value)) = self { return value }; return nil }
     public var vectorValue: MathVector? { if case .spatial(.vector(let value)) = self { return value }; return nil }
     public var colorValue: MathColor? { if case .color(let value) = self { return value }; return nil }
+    public var toneValue: MathTone? { if case .tone(let value) = self { return value }; return nil }
     public var regressionValue: MathRegressionFit? { if case .regression(let value) = self { return value }; return nil }
     public var regressionParameterValue: MathRegressionParameter? { if case .regressionParameter(let value) = self { return value }; return nil }
     public var distributionValue: MathDistribution? { if case .distribution(let value) = self { return value }; return nil }
@@ -229,6 +231,7 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         case .spatial(let value): return value.description
         case .geometry(let value): return value.description
         case .color(let value): return value.description
+        case .tone(let value): return value.description
         case .regression(let value): return value.description
         case .regressionParameter(let value): return value.description
         case .distribution(let value): return value.description

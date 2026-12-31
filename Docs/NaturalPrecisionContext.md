@@ -84,3 +84,38 @@ python3 script/test_natural_precision_reference.py
 The focused branch workflow is restricted to this branch on Ubuntu and uses
 the existing dependency locks/cache and pinned actions. It does not run the
 Mac workflow, change public coverage/versions, or publish a release.
+
+## Integration on the computation branch
+
+Both original failures were reproduced on fc76c4f, with 7/9 successful reads
+in each adapter. The integral reported an undefined document symbol. The
+equation solver fell back to an incomplete search. A shared helper was
+deferring scalar definitions solely because a digits preference was present.
+That decision now belongs to the high-precision scalar evaluator. Other
+operations and the parser's bound resolver use normal workspace definitions.
+Previews preserve the supplied precision, definitions and operands. Invalid
+precision is rejected before execution, including previews.
+
+[All nine original checks](Evidence/Cloud-NaturalContext65.json) passed
+through both helpers in Linux. Additional tests cover both languages, variable
+overrides, precision limits, function calls and an unrelated definition that
+would overflow if eagerly converted to binary64. The macOS precision explanation
+has passed syntax parsing only.
+
+
+## Independent post-commit verification
+
+The computation-branch fix from
+`bea175ace144468caf79644541923420165edfca` is integrated unchanged into the
+focused branch. Its original nine-case fixture and checker are byte-identical
+to the failed baseline. This independent checkpoint does not add a second
+implementation or replace the cloud UI explanation, tests or tool schemas.
+The focused gate requires all 14 actual XCTest methods: the original 3 + 6 and
+the cloud fix's 5 regressions. It also verifies the stored cloud archive's
+hash, all listed artifact bytes, the unchanged before/after inputs and the
+actual saved 185 XCTest + 2 Swift Testing XML cases. Those archive checks are
+historical evidence readback, distinct from the focused execution.
+
+At this integration commit the new focused CI has not completed. Its result
+will be recorded with its actual source commit, fingerprint and helper hashes.
+No macOS UI run is claimed for this precision change.
