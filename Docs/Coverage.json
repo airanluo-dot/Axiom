@@ -7667,6 +7667,12 @@
           "sourceFingerprint": "8329d1b53f72ccc3ccbdf36d3d3d3efccb5dc42e4828319289315ad37933a117",
           "record": "Docs/Evidence/Cloud-ReadoutRelaunch67.json",
           "scope": "Wait for the previous point document to close and detect only a known restored point. The evidence checks do not assert a new Mac pass."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+          "record": "Docs/Evidence/Cloud-StatisticalEvidencePath67.json",
+          "scope": "The fixture binds the two saved file paths to one resolved output root. Native window interaction was not run in the failed preflight."
         }
       ]
     },
@@ -9884,10 +9890,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "db1851c0ef4a4b7776a695a1b85d880fada6e07c",
+    "implementationParent": "2ef05a8c94181fc124da6bea6a1576fa123762a3",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The owner revised the publication criteria on 2026-12-31. Keep the original product goals and all 358 feature records for reference. For v0.1.0-beta.1 only, readiness for trial is assessed from the product and relevant test results. Neither per-item sign-off nor a physical Mac run blocks publication. Prior instructions and parallel handoffs requiring both for Beta 1 are superseded. No acceptance state has been promoted.",
+    "validation": "A source-bound preparatory control on the Mac failed before the app build. A real symlink ancestor of TMPDIR on Linux reproduced the same mismatch. The temporary settings control now uses the same resolved output directory as the native UI runner. The original verifier remains unchanged. A wrong child digest and a wrong document now have separate required errors. The settings controls passed 11/11 with both a regular and a symlinked temporary root, and the default UI controls passed 7/7. These are verifier checks only.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10012,8 +10018,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-TrialPolicy67.json",
+    "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-StatisticalEvidencePath67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

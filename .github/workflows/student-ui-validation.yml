@@ -48,6 +48,10 @@ jobs:
           python3 script/verify_swiftmath.py
           python3 script/check_repository.py
           python3 script/test_installed_docs.py
+      - name: Check UI evidence transport independently of packaging and native tests
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        run: |
+          set -euo pipefail
           python3 script/test_student_attachments.py
           python3 script/verify_native_student_document.py --self-test-autosave
           python3 script/test_native_student_evidence.py
@@ -63,6 +67,7 @@ jobs:
           key: ${{ steps.math.outputs.cache-primary-key }}
       - name: Build the real debug app and native helpers
         id: package
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
         run: |
           set -euo pipefail
           mkdir -p artifacts

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:05:55.039624+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "2ef05a8c94181fc124da6bea6a1576fa123762a3",
+  "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "TMPDIR=<symlinked-directory> python3 script/test_native_statistical_settings_controls.py",
+    "python3 script/test_native_statistical_settings_controls.py",
+    "TMPDIR=<symlinked-directory> python3 script/test_native_statistical_ui_controls.py",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "actionlint .github/workflows/{student-ui-validation,verify}.yml"
+  ],
+  "summary": "A source-bound preparatory control on the Mac failed before the app build. A real symlink ancestor of TMPDIR on Linux reproduced the same mismatch. The temporary settings control now uses the same resolved output directory as the native UI runner. The original verifier remains unchanged. A wrong child digest and a wrong document now have separate required errors. The settings controls passed 11/11 with both a regular and a symlinked temporary root, and the default UI controls passed 7/7. These are verifier checks only.",
+  "details": {
+    "failedMacJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52960488643/job/163971888329",
+    "sourceUnderTest": "db1851c0ef4a4b7776a695a1b85d880fada6e07c",
+    "environment": "Linux, x86_64",
+    "realAppExecuted": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "NATIVE-009": "The fixture binds the two saved file paths to one resolved output root. Native window interaction was not run in the failed preflight."
+  },
+  "files": [
+    {
+      "path": "logs/alias-after.log",
+      "bytes": 2871,
+      "sha256": "3c9fdb98d56553d88a8f424cab949d2c3d74d874f5b79daf5235da9f43f3a318"
+    },
+    {
+      "path": "logs/alias-before.log",
+      "bytes": 3691,
+      "sha256": "31ab81dff3932083f3ae4b2eaa0dc295ea0333fcf2632e436a565cc6cfd381a5"
+    },
+    {
+      "path": "logs/config.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/default-controls.log",
+      "bytes": 1899,
+      "sha256": "8df49e378319bba5a9e7db26228849f7e6f86eeda972d009e0319ea569ba50b8"
+    },
+    {
+      "path": "logs/mac-before.log",
+      "bytes": 4722,
+      "sha256": "d15c4a9304fc6c587f996822cebd773fcaa64a2b464cb5eef86315a630d80c2a"
+    },
+    {
+      "path": "logs/regular.log",
+      "bytes": 2871,
+      "sha256": "d5ae12c06592ec874025d3183e6116d541979005cc969aaced3e65ef5aa3278e"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StatisticalEvidencePath67.zip",
+    "sha256": "8efdd0739a2832a6e15328f96efd6116d7ba11d2197b51298effceec1ad18493",
+    "bytes": 5988
+  }
+}

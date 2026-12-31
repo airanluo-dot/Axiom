@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## StatisticalEvidencePath67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `2ef05a8c94181fc124da6bea6a1576fa123762a3`. The source fingerprint is
+`5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485`. [Results and commands](Evidence/Cloud-StatisticalEvidencePath67.json)
+and [raw outputs](Evidence/Cloud-StatisticalEvidencePath67.zip) are from Linux before the push.
+
+A source-bound preparatory control on the Mac failed before the app build. A real symlink ancestor of TMPDIR on Linux reproduced the same mismatch. The temporary settings control now uses the same resolved output directory as the native UI runner. The original verifier remains unchanged. A wrong child digest and a wrong document now have separate required errors. The settings controls passed 11/11 with both a regular and a symlinked temporary root, and the default UI controls passed 7/7. These are verifier checks only.
+
+The [failed Mac input check](https://github.com/airanluo-dot/Axiom/actions/runs/52960488643/job/163971888329) is retained as a failed run. Run the focused Mac workflow again. The control step and product packaging now run independently, so a failed transport control remains a failure and cannot suppress unrelated native observations.
+
 ## TrialPolicy67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `db1851c0ef4a4b7776a695a1b85d880fada6e07c`. The source fingerprint is
