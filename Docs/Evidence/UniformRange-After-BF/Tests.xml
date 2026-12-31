@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="32" failures="0" time="0.7659896550000003">
+<testcase classname="AxiomNumericsTests.DistributionDensityScalingTests" name="testIndependentScaledDensityValuesRetainRepresentableTails" time="0.0272782">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionDensityScalingTests" name="testExistingSupportAndFiniteParameterContractsRemainExplicit" time="0.027557993">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionMomentScalingTests" name="testFVarianceAndLocationScaleStudentDeviationUseOriginalExactInputs" time="0.027513721">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionMomentScalingTests" name="testBetaRetainsRepresentableDeviationWhenMeanAndVarianceAreTooSmall" time="0.027607633">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionSummaryCancellationTests" name="testCancelledSummaryPropagatesCancellation" time="0.024160418">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionMomentScalingTests" name="testUndefinedMomentsAndGenuineDegenerateDistributionsRemainDistinct" time="0.025962348">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionMomentScalingTests" name="testSymmetricBetaMomentsSurviveIntermediateOverflow" time="0.02612425">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionMomentScalingTests" name="testNormalAndExponentialDeviationDoesNotDependOnRepresentableVariance" time="0.026385157">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testBetaComplementsUseUpperTailRatherThanRoundedCDF" time="0.023584175">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testGeometricExponentialDiscreteAndFTailsRetainSmallMass" time="0.02353143">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testGammaAndChiSquareDirectUpperTailsAndTinyShape" time="0.023721717">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testCDFAndStrictSurvivalPartitionProbabilityAtFiniteAndInfiniteBounds" time="0.023880854">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testLargeDegreeBetaRatioAndStudentNormalLimit" time="0.022433515">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testPoissonAndBinomialIntervalsKeepBothIntegerEndpoints" time="0.021480633">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testNarrowNormalIntervalUsesDensityInsteadOfCancellingCentralCDFs" time="0.023876717">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testNormalRightTailAndEightToNineIntervalRemainNonzero" time="0.024035805">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testAdjacentNoncentralEndpointsUseTheirWholeInterval" time="0.023698584">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testStudentDirectComplementFixesThePublishedPooledTRegression" time="0.024774781">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testCentralIntervalsPreservePositiveMassAcrossIntegerDegrees" time="0.021841718">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testEqualReversedAndInvalidParameterSemanticsRemainExplicit" time="0.021846798">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testLocationScaleIsAppliedBeforeTheFinalProbabilityProjection" time="0.023164535">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testMirroredAndCrossCenterIntervalsKeepTheSameMass" time="0.023169253">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testOriginalInfiniteEndpointAndFullRangeSemanticsRemain" time="0.022546017">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testTwoTinyHalvesAreCombinedBeforeUnderflowRounding" time="0.023005162">
+</testcase>
+<testcase classname="AxiomNumericsTests.UniformDistributionRangeTests" name="testDensityRejectsOnlyAnUnrepresentableFinalDensity" time="0.022538811">
+</testcase>
+<testcase classname="AxiomNumericsTests.UniformDistributionRangeTests" name="testOriginalEndpointNonfiniteAndInvalidParameterContractsRemain" time="0.022023038">
+</testcase>
+<testcase classname="AxiomNumericsTests.UniformDistributionRangeTests" name="testFiniteWideEndpointsDoNotRequireARepresentableIntermediateWidth" time="0.02352181">
+</testcase>
+<testcase classname="AxiomNumericsTests.UniformDistributionRangeTests" name="testMomentFieldsKeepFiniteDeviationWhenVarianceCannotBeStored" time="0.023358073">
+</testcase>
+<testcase classname="AxiomNumericsTests.UniformDistributionRangeTests" name="testRoundedWidthIsNotTheFinalProbabilityOrDensity" time="0.023097849">
+</testcase>
+<testcase classname="AxiomNumericsTests.UniformDistributionRangeTests" name="testSamplingKeepsTheOriginalOpenGridAndFiniteSupport" time="0.023364983">
+</testcase>
+<testcase classname="AxiomNumericsTests.UniformDistributionRangeTests" name="testTypedUniformValidationAndRoundTripPreserveFiniteEndpoints" time="0.022393971">
+</testcase>
+<testcase classname="AxiomNumericsTests.UniformDistributionRangeTests" name="testSubnormalAffineQuantilesRoundOnlyTheCompleteCoordinate" time="0.022509706">
+</testcase>
+</testsuite>
+</testsuites>

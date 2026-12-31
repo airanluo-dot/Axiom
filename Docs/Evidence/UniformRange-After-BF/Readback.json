@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only verification of the original focused Linux uniform-distribution run. Not native, physical, complete-distribution or release acceptance.",
+  "run": {
+    "id": 53005182531,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53005182531",
+    "jobID": 164120956163,
+    "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53005182531/job/164120956163",
+    "conclusion": "success"
+  },
+  "source": {
+    "commit": "bf166b170f17cbf2931c11362bd3b3ccfa19d281",
+    "baseSource": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+    "sourceFingerprint": "23d87a7c076daab7cff90f749e0a72fc210eec981454e60882d94dfce2a90a0a",
+    "worktreeChanges": [],
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/StatisticalValues.swift",
+      "Sources/AxiomNumerics/Distributions.swift",
+      "Sources/AxiomNumerics/UniformMeasure.swift"
+    ],
+    "version": {
+      "build": "72",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    },
+    "system": "Linux",
+    "architecture": "x86_64",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "container": "swift:6.2.0-noble@sha256:ff6b4a90306fb98099c55f0e89cb913a705924e8f51a322758122f113be02e4c"
+  },
+  "binarySHA256": {
+    "axiom": "64d5c74a986f02a27d4745862bd28742844c564d01e123061aa6135055b2de0c",
+    "axiom-mcp": "6da48e5d52cae6891dfd4f4a6398395cd79ff6e5e3a9baba69a0818c67b330ae"
+  },
+  "originalFixedInputs": {
+    "count": 48,
+    "identicalToSource": "498b636deb0ba3f903e3bda4aa25e59756c70302",
+    "comparison": "JSON cases array value-for-value; metadata only adds the existing summary range contract",
+    "verifiedUnchanged": true
+  },
+  "fixedReference": {
+    "requestsPerProtocol": 111,
+    "CLI": {
+      "status": "complete",
+      "executedCases": 111,
+      "checkedCases": 111,
+      "passedCases": 111,
+      "issues": []
+    },
+    "MCP": {
+      "status": "complete",
+      "executedCases": 111,
+      "checkedCases": 111,
+      "passedCases": 111,
+      "issues": []
+    },
+    "verificationIssues": [],
+    "ULPTolerance": 0,
+    "fixtureSHA256": "d6d96feb01a1263af03100326f0ef2eb57ce39c7c19e83f24d8eb27d7e85c548",
+    "scriptSHA256": "38c4b82dce57a6b0f6771c02425e687921ec28400b0a418a1cd3c4b35a8dadc7",
+    "originalResponses": "Evidence.zip/ReferenceResults.json",
+    "negativeZeroHandling": "Original JSON bytes/transcripts are preserved. selectedResults also records IEEE bits because JSON reserialization alone does not retain -0."
+  },
+  "retainedStudent": {
+    "requestsPerProtocol": 78,
+    "sha256": "62ca63c357e3238bffa36ca5979530c4c6c2910883a5713e2fbc0ebc119b3197",
+    "cases": 78,
+    "protocols": {
+      "CLI": {
+        "status": "complete",
+        "executedCases": 78,
+        "checkedCases": 78,
+        "passedCases": 78,
+        "issues": []
+      },
+      "MCP": {
+        "status": "complete",
+        "executedCases": 78,
+        "checkedCases": 78,
+        "passedCases": 78,
+        "issues": []
+      }
+    },
+    "passed": true,
+    "verificationIssues": [],
+    "originalResponses": "Evidence.zip/StudentResults.json"
+  },
+  "xctest": {
+    "executed": 32,
+    "unique": 32,
+    "passed": 32,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "allTimeAttributesFinite": true,
+    "newMethods": [
+      "testDensityRejectsOnlyAnUnrepresentableFinalDensity",
+      "testOriginalEndpointNonfiniteAndInvalidParameterContractsRemain",
+      "testFiniteWideEndpointsDoNotRequireARepresentableIntermediateWidth",
+      "testMomentFieldsKeepFiniteDeviationWhenVarianceCannotBeStored",
+      "testRoundedWidthIsNotTheFinalProbabilityOrDensity",
+      "testSamplingKeepsTheOriginalOpenGridAndFiniteSupport",
+      "testTypedUniformValidationAndRoundTripPreserveFiniteEndpoints",
+      "testSubnormalAffineQuantilesRoundOnlyTheCompleteCoordinate"
+    ],
+    "controls": 24,
+    "suiteTimeSeconds": 0.7659896550000003,
+    "sourceAndHelperIdentitiesMatch": true,
+    "fixtureAndScriptHashesMatch": true
+  },
+  "swiftTesting": {
+    "executed": 0,
+    "note": "The filtered Swift Testing XML is empty; no additional Swift Testing pass count is claimed.",
+    "sha256": "ef7de1b771b56e5858d8e1e87c9ed62889018b515c510f5e37f3da26766a993a"
+  },
+  "evidenceTransport": {
+    "method": "Original UNIFORM_RANGE_* frames from decoded GitHub job log; required contiguous offsets, matching base64 length, raw bytes and SHA256, complete BEGIN/END. ZIP was decompressed in read-only V8 and every one of its 14 members matched Archive.json.",
+    "collectorArchive": {
+      "path": "Evidence.zip",
+      "bytes": 74009,
+      "sha256": "15930a70274c9bf5705ae8f6d11ec5ca225becb0818bf43403151c0a252a1e48",
+      "membersVerified": 14
+    },
+    "jobLog": {
+      "path": "Job.log.gz",
+      "decodedUTF8Bytes": 445914,
+      "decodedUTF8SHA256": "1829cc172164523f1d0e861c89174311ffaa3d95ec542846ae6c50a9692c6447",
+      "gzipBytes": 130716,
+      "gzipSHA256": "14eb1f4331e1ecfb8a4f9e91ad1da6923f66dbc4c6c43727971f4a4cb23c3a94"
+    },
+    "officialOuterArtifact": {
+      "id": 18345079872,
+      "name": "UniformRange-bf166b170f17cbf2931c11362bd3b3ccfa19d281",
+      "size_in_bytes": 166214,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18345079872",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18345079872/zip",
+      "expired": false,
+      "created_at": "2026-12-31T17:08:32Z",
+      "expires_at": "2027-01-14T17:08:32Z",
+      "updated_at": "2026-12-31T17:08:32Z",
+      "digest": "sha256:1c0ea5b7aca3db225c64ea44805513f06d5f362484206baf34359e2c2460c787",
+      "workflow_run": {
+        "id": 53005182531,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/uniform-range-20261231",
+        "head_sha": "bf166b170f17cbf2931c11362bd3b3ccfa19d281"
+      },
+      "independentlyDownloaded": false,
+      "note": "Only GitHub metadata was read for the outer upload-artifact ZIP; the independently verified archive is the original collector ZIP exported in the same job log."
+    },
+    "readOnlyLibraries": {
+      "fflate": {
+        "repository": "mrdoob/three.js",
+        "commit": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+        "path": "examples/jsm/libs/fflate.module.js",
+        "version": "0.8.2",
+        "blob": "06383895963036ad297dc51421e6b2d1910f5df7",
+        "sha256": "209a4412eb48ce609edb4391992a792ffcc3983d30ee7e2b0b89a8c470f3cd8a",
+        "license": "MIT",
+        "adaptation": "Removed ES export declarations to load unchanged synchronous unzip/gzip functions in V8. This is not a product dependency."
+      },
+      "sha256": {
+        "repository": "emn178/js-sha256",
+        "commit": "7912494a5ae277660131557401b91f11f47c96d2",
+        "tag": "v0.11.1",
+        "path": "src/sha256.js",
+        "blob": "906663b3e8345e17b1ccfaf6eeb4df4bce893e58",
+        "knownAnswerABC": true
+      }
+    }
+  },
+  "before": {
+    "source": "498b636deb0ba3f903e3bda4aa25e59756c70302",
+    "run": 53003807082,
+    "job": 164116346292,
+    "evidenceCommit": "349089a18b56a611c72b5839646a5288609b2f73",
+    "path": "Docs/Evidence/UniformRange-Before/",
+    "xctest": {
+      "executed": 32,
+      "passed": 25,
+      "failures": 7,
+      "originalControlsPassed": 24
+    },
+    "originalCLI": 53,
+    "originalMCP": 53,
+    "referenceCorrections": [
+      {
+        "cases": [
+          "subnormal-summary/structured",
+          "subnormal-summary/standardDeviation",
+          "subnormal-asymmetric-summary/standardDeviation"
+        ],
+        "reason": "The existing StatisticalRounding.optional contract rejects an exact nonzero magnitude below leastNonzeroMagnitude before nearest projection. Newly written expectations had incorrectly accepted a rounded least value; they were corrected without changing product summary or its range contract."
+      },
+      {
+        "test": "testMomentFieldsKeepFiniteDeviationWhenVarianceCannotBeStored",
+        "reason": "The new tiny-SD assertion was likewise corrected to nil with the existing diagnostic. The before test threw at the wide-distribution guard before reaching this later assertion."
+      },
+      {
+        "case": "wide-summary/variance",
+        "reason": "The original generic domain_error expectation could accept the construction-stage error. The after checker also requires the variance-field diagnostic, preserving the original input and the stronger operation-specific contract."
+      }
+    ],
+    "originalResultsNotRecomputedOrReplaced": true
+  },
+  "selectedResults": {
+    "wide-right-half/structured": {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": -1e+308,
+          "maximum": 1e+308,
+          "op": "probability",
+          "lower": 0,
+          "upper": 1e+308
+        }
+      },
+      "reference": {
+        "rational": "1/2",
+        "binary64Hex": "0x1.0000000000000p-1"
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "ok": true,
+          "result": 0.5
+        },
+        "actualBits": "0x3fe0000000000000"
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "wide-right-half/structured",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0.5",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0.5
+            }
+          }
+        },
+        "actualBits": "0x3fe0000000000000"
+      }
+    },
+    "wide-positive-density/structured": {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": -1e+308,
+          "maximum": 1e+308,
+          "op": "pdf",
+          "x": 0
+        }
+      },
+      "reference": {
+        "rational": "1/200000000000000002195812725888091083480984619354623692673621365806315170809822983074326657956989377798122499339442345031223180567486280176656614018396292092062543329005866054371394979399177118086676768932330002356853795252425890355256182391573414916245567940343568830210583605786415746545949771430860446236672",
+        "binary64Hex": "0x0.3986b3c0cf469p-1022"
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "ok": true,
+          "result": 5e-309
+        },
+        "actualBits": "0x0003986b3c0cf469"
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "wide-positive-density/structured",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "5e-309",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 5e-309
+            }
+          }
+        },
+        "actualBits": "0x0003986b3c0cf469"
+      }
+    },
+    "rounded-width-density/structured": {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": -1.1102230246251565e-16,
+          "maximum": 1,
+          "op": "pdf",
+          "x": 0
+        }
+      },
+      "reference": {
+        "rational": "9007199254740992/9007199254740993",
+        "binary64Hex": "0x1.fffffffffffffp-1"
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "ok": true,
+          "result": 0.9999999999999999
+        },
+        "actualBits": "0x3fefffffffffffff"
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "rounded-width-density/structured",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0.9999999999999999",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0.9999999999999999
+            }
+          }
+        },
+        "actualBits": "0x3fefffffffffffff"
+      }
+    },
+    "rounded-width-cdf/structured": {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": -1.1102230246251565e-16,
+          "maximum": 1,
+          "op": "cdf",
+          "x": 0
+        }
+      },
+      "reference": {
+        "rational": "1/9007199254740993",
+        "binary64Hex": "0x1.fffffffffffffp-54"
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "ok": true,
+          "result": 1.1102230246251564e-16
+        },
+        "actualBits": "0x3c9fffffffffffff"
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "rounded-width-cdf/structured",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "1.1102230246251564e-16",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 1.1102230246251564e-16
+            }
+          }
+        },
+        "actualBits": "0x3c9fffffffffffff"
+      }
+    },
+    "subnormal-quantile-quarter/structured": {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": -5e-324,
+          "maximum": 5e-324,
+          "op": "quantile",
+          "p": 0.25
+        }
+      },
+      "reference": {
+        "rational": "-1/404804506614621236704990693437834614099113299528284236713802716054860679135990693783920767402874248990374155728633623822779617474771586953734026799881477019843034848553132722728933815484186432682479535356945490137124014966849385397236206711298319112681620113024717539104666829230461005064372655017292012526615415482186989568",
+        "binary64Hex": "-0x0.0p+0"
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "ok": true,
+          "result": 0
+        },
+        "actualBits": "0x8000000000000000"
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "subnormal-quantile-quarter/structured",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "-0",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0
+            }
+          }
+        },
+        "actualBits": "0x8000000000000000"
+      }
+    },
+    "subnormal-quantile-three-quarter/structured": {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": -5e-324,
+          "maximum": 5e-324,
+          "op": "quantile",
+          "p": 0.75
+        }
+      },
+      "reference": {
+        "rational": "1/404804506614621236704990693437834614099113299528284236713802716054860679135990693783920767402874248990374155728633623822779617474771586953734026799881477019843034848553132722728933815484186432682479535356945490137124014966849385397236206711298319112681620113024717539104666829230461005064372655017292012526615415482186989568",
+        "binary64Hex": "0x0.0p+0"
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "ok": true,
+          "result": 0
+        },
+        "actualBits": "0x0000000000000000"
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "subnormal-quantile-three-quarter/structured",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0
+            }
+          }
+        },
+        "actualBits": "0x0000000000000000"
+      }
+    },
+    "near-maximum-quantile/structured": {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": 1.7976931348623155e+308,
+          "maximum": 1.7976931348623157e+308,
+          "op": "quantile",
+          "p": 0.75
+        }
+      },
+      "reference": {
+        "rational": "179769313486231565824926649894904827657138784933748581430289325714513407023660432667559828960356713709145545221925129740878204216408226072837372575719553365138120414864472731276231307712675137650231564897547665985671191375543412964838782421529947376052659655084034329400935909991529195775354165950324100038656",
+        "binary64Hex": "0x1.fffffffffffffp+1023"
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "ok": true,
+          "result": 1.7976931348623157e+308
+        },
+        "actualBits": "0x7fefffffffffffff"
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "near-maximum-quantile/structured",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "1.7976931348623157e+308",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 1.7976931348623157e+308
+            }
+          }
+        },
+        "actualBits": "0x7fefffffffffffff"
+      }
+    },
+    "subnormal-summary/structured": {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "uniform",
+          "minimum": -5e-324,
+          "maximum": 5e-324,
+          "op": "summary"
+        }
+      },
+      "reference": {
+        "mean": {
+          "state": "finite",
+          "binary64Hex": "0x0.0p+0",
+          "rational": "0",
+          "squareRoot": false
+        },
+        "median": {
+          "state": "finite",
+          "rational": "0",
+          "binary64Hex": "0x0.0p+0"
+        },
+        "variance": {
+          "state": "outside-binary64-range",
+          "rational": "1/122900016431630196435528686544129273431785699277604943109401915131032337159373481142782880447210876688431000563886104121942394032837041972101671252648203109300331192880747790150053008250343474749232708517095009305290800820783206191594166975604596433812346565455381987871805430942407495253544638427447641401491946547230341416528930014494507517558122535091587882353091654883317765975654794445540120162887762700841583505909191186625857331745388113535087834472691663043545879520827835815005875997773266986341075364738161641196169965595959428436754244894295668672658248523502589074876730982511738655518589338884681271486242387917576807705761487905619968",
+          "squareRoot": false
+        },
+        "standardDeviation": {
+          "state": "outside-binary64-range",
+          "rational": "1/122900016431630196435528686544129273431785699277604943109401915131032337159373481142782880447210876688431000563886104121942394032837041972101671252648203109300331192880747790150053008250343474749232708517095009305290800820783206191594166975604596433812346565455381987871805430942407495253544638427447641401491946547230341416528930014494507517558122535091587882353091654883317765975654794445540120162887762700841583505909191186625857331745388113535087834472691663043545879520827835815005875997773266986341075364738161641196169965595959428436754244894295668672658248523502589074876730982511738655518589338884681271486242387917576807705761487905619968",
+          "squareRoot": true
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "ok": true,
+          "result": {
+            "mean": 0,
+            "median": 0,
+            "notes": [
+              "The nonzero variance is below binary64's smallest nonzero magnitude and is omitted.",
+              "The nonzero standard deviation is below binary64's smallest nonzero magnitude and is omitted."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "subnormal-summary/structured",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"mean\":0,\"median\":0,\"notes\":[\"The nonzero variance is below binary64's smallest nonzero magnitude and is omitted.\",\"The nonzero standard deviation is below binary64's smallest nonzero magnitude and is omitted.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "mean": 0,
+              "median": 0,
+              "notes": [
+                "The nonzero variance is below binary64's smallest nonzero magnitude and is omitted.",
+                "The nonzero standard deviation is below binary64's smallest nonzero magnitude and is omitted."
+              ]
+            }
+          }
+        }
+      }
+    },
+    "wide-summary/variance": {
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "uniformdist(-100000000000000001097906362944045541740492309677311846336810682903157585404911491537163328978494688899061249669721172515611590283743140088328307009198146046031271664502933027185697489699588559043338384466165001178426897626212945177628091195786707458122783970171784415105291802893207873272974885715430223118336,100000000000000001097906362944045541740492309677311846336810682903157585404911491537163328978494688899061249669721172515611590283743140088328307009198146046031271664502933027185697489699588559043338384466165001178426897626212945177628091195786707458122783970171784415105291802893207873272974885715430223118336).variance"
+        }
+      },
+      "reference": {
+        "error": "domain_error",
+        "messageContains": "variance is undefined or outside binary64"
+      },
+      "CLI": {
+        "passed": true,
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "variance is undefined or outside binary64 for this distribution. The finite variance exceeds binary64's largest finite magnitude and is omitted."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "reply": {
+          "id": "wide-summary/variance",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"variance is undefined or outside binary64 for this distribution. The finite variance exceeds binary64's largest finite magnitude and is omitted.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "variance is undefined or outside binary64 for this distribution. The finite variance exceeds binary64's largest finite magnitude and is omitted."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "remaining": [
+    "Apple Silicon macOS 27/Xcode 27 execution for this uniform increment",
+    "Integration into the complete reference suite, optimized and relocated helpers",
+    "Complete 358 original requirements and physical acceptance; no release permission or tag"
+  ],
+  "selectedResultsNote": "Decoded reply snapshots are convenient views, not replacement raw protocol bytes. Explicit actualBits were computed by parsing original ReferenceResults.json in the same V8 invocation, before serializable store round-trips; authoritative original stdin/stdout/stderr remain in Evidence.zip."
+}

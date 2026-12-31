@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "branch": "codex/uniform-range-20261231",
+  "sourceCommit": "bf166b170f17cbf2931c11362bd3b3ccfa19d281",
+  "baseSource": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+  "sourceFingerprint": "23d87a7c076daab7cff90f749e0a72fc210eec981454e60882d94dfce2a90a0a",
+  "productFiles": [
+    {
+      "path": "Sources/AxiomMath/StatisticalValues.swift",
+      "beforeBlob": "33822f19fe0aa4997661ac23cfe8cc4dfbd44168",
+      "afterBlob": "bb0c24593bccc91215293996cb7e717a067776f5"
+    },
+    {
+      "path": "Sources/AxiomNumerics/Distributions.swift",
+      "beforeBlob": "fe271facb8748911f52381a6de30ed0f21774dba",
+      "afterBlob": "b8947c24c7f3be25861487b877c93644ed69541c"
+    },
+    {
+      "path": "Sources/AxiomNumerics/UniformMeasure.swift",
+      "beforeBlob": null,
+      "afterBlob": "fc94c4b4137125b689816ba8a2a62ba846ca85d5"
+    }
+  ],
+  "productScope": "Uniform finite ordered endpoints and existing uniform PDF/CDF/survival/interval/quantile/sample paths only. Exact stored-binary64 Rational arithmetic uses existing GMP/MPFR, with final projection. Existing summary formulas/range policy and all other distributions, including Student t, remain unchanged.",
+  "supportingFiles": [
+    {
+      "path": "Tests/AxiomNumericsTests/UniformDistributionRangeTests.swift",
+      "blob": "222eed08be7651b14739446ef03cdf2158255f27",
+      "newMethods": 8
+    },
+    {
+      "path": "Docs/ValidationCases/UniformDistributionRange.json",
+      "blob": "4f40ff49f9d742f191daf7d65b7610d15d1a2f66",
+      "fixedInputs": 48,
+      "unchangedCasesFromBaseline": true,
+      "expandedRequestsPerProtocol": 111
+    },
+    {
+      "path": "script/test_uniform_range_reference.py",
+      "blob": "cc998b2bd55a4271cee37616d0a17f42a86c78c4"
+    },
+    {
+      "path": "script/collect_uniform_range_evidence.py",
+      "blob": "9f3e0c1538633c0117d53b9580c397f26b0bffce",
+      "role": "Frozen focused-run historical collector; requires its original 32 methods, not an all-current-test collector."
+    },
+    {
+      "path": ".github/workflows/uniform-range.yml",
+      "blob": "312ead29d045531f0a4fb8bccfc26629efdd46a4",
+      "role": "Authorized focused Linux workflow; no PR/native/full pipeline dispatch."
+    },
+    {
+      "path": "Docs/UniformDistributionRange.md"
+    }
+  ],
+  "integrationOnlyNotYetExecuted": {
+    "referenceSuite": {
+      "file": "script/run_reference_checks.py",
+      "uniqueEntry": "test_uniform_range_reference.py",
+      "defaultOutput": "artifacts/uniform-range/ReferenceResults.json",
+      "expectedPerProtocol": 111,
+      "preserveEveryExistingSuite": true
+    },
+    "relocatedBundle": {
+      "file": "script/test_native_bundle.py",
+      "existingTupleAppend": [
+        "uniform-range",
+        "test_uniform_range_reference.py",
+        111
+      ],
+      "contract": "Uses existing --binary-dir / --output invocation. Requires exit 0, passed true, caseCount 111, cliPassed == mcpPassed == 111, no verificationIssues; new checker already supplies the two top-level counts from actual protocols."
+    },
+    "optimizedCommand": "python3 script/test_uniform_range_reference.py --binary-dir .build/release --output artifacts/uniform-range/ReleaseResults.json",
+    "xctestDiscovery": "New UniformDistributionRangeTests.swift is in the existing AxiomNumericsTests target and is discovered by the original full swift test command; Package.swift is unchanged.",
+    "nativeABI": "No new C ABI, library, dependency lock, model, runtime, cache or build-script change.",
+    "sourceConflictRule": "Apply these three product deltas and new dedicated files. Do not replace the root's newer Student reference checker or any shared gate/Version/workflow with this branch's older Build72 baseline."
+  },
+  "actualValidation": {
+    "run": 53005182531,
+    "job": 164120956163,
+    "version": {
+      "marketing": "0.1.0",
+      "beta": 1,
+      "build": "72"
+    },
+    "system": "Linux",
+    "architecture": "x86_64",
+    "debugHelpers": true,
+    "releaseHelpers": false,
+    "native": false,
+    "xctest": {
+      "passed": 32,
+      "new": 8,
+      "controls": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "uniform": {
+      "CLI": 111,
+      "MCP": 111
+    },
+    "retainedStudent": {
+      "CLI": 78,
+      "MCP": 78
+    },
+    "verificationIssues": []
+  },
+  "baseline": {
+    "source": "498b636deb0ba3f903e3bda4aa25e59756c70302",
+    "run": 53003807082,
+    "evidenceCommit": "349089a18b56a611c72b5839646a5288609b2f73",
+    "path": "Docs/Evidence/UniformRange-Before/",
+    "originalCounts": {
+      "xctestPassed": 25,
+      "xctestFailed": 7,
+      "CLI": 53,
+      "MCP": 53
+    },
+    "referenceCorrectionsDocumented": true
+  },
+  "unchangedAcceptance": "No public Coverage, 358 original requirement, Version or release-gate change. Complete original and physical acceptance remains pending."
+}
