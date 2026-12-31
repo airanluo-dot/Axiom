@@ -1,5 +1,9 @@
 # Axiom development continuation
 
+## Earlier access to original native mathematical diagnostics
+
+Parent `61e6b406e6a251982b802f8a005e37bc13fa7253`, branch `codex/native-test-diagnostics-20261231`. In actual Build 67 [run 52951897364](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364), the mathematical/document step failed while independent format, recognition and UI checks continued; the connector could not fetch the still-running job's complete log. The next combined workflow therefore uploads original Swift output, generated XML, native-method gate record and test-host receipts immediately after that step, before the remaining independent checks. Existing final artifact uploads, test commands, outcomes and conditions are unchanged. Missing XML is not manufactured. This diagnostic-only commit does not rerun the active Mac or assert that its failure is fixed.
+
 ## OrderedBatch67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `5be65bb5b2920efcd4afedfd32dc26da020752b9`. The source fingerprint is
