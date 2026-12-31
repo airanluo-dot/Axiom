@@ -1,5 +1,16 @@
 # Axiom development continuation
 
+## Integrated point, native format and offline tone verification
+
+Parent `2aa7098fd20269c0a66cca68edd279137b29a801`, `codex/cloud-student-20261231`, Build 65.
+Pre-push source fingerprint `c541ce3cca455825175c4c080ea1cd8dac783b8a90ff9b2ca75981607c5718b0`.
+
+The prior 7fc342f compact Mac archive and original 27 files are retained. The next Mac job runs the source and appearance methods, five actual AVAudioEngine and Core Text tests, all twelve PNG/PDF exchanges and the extended original student plus independent point gesture workflow. Each real Apple check can record failures independently. Local syntax parsing, actionlint, 28 transport controls, 15 image-verifier controls and historical canvas replay passed. The new workflow has not run locally.
+
+Linux checks cover syntax and the historical attachment controls only.
+Verify the packaged app with `python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on Apple Silicon. No new native or physical acceptance is inferred.
+
 ## Actual native multiwindow evidence retained
 
 Source `7fc342f9dfa52d29f13a1a15938791c10098ab0d`, Build 65, passed [native run 52933142628](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628): three native editor/appearance component tests and one complete 14-step UI flow, both actual documents read back by CLI/MCP. All three canvases were 532x354 with 19 original probes each; save/reopen PNGs identical, post-window PNG has a different hash and shows a hover marker, while retaining all probes. Source artifact 18316817470 was independently downloaded and hashed in reader 52935786157. Original log, parsed review and two raw screenshots are preserved in Docs/Evidence/NativeMultiwindow-7fc342f*. Only source-specific partial coverage is recorded; current later code, point interaction, native tone and physical acceptance remain pending.

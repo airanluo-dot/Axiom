@@ -5679,6 +5679,15 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
           "scope": "One real XCUITest exercised two live native documents, visible evaluation, insert/undo/redo, actual save/open and both packaged readers without changing the original document. Final original-scope acceptance remains pending."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "build": 65,
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "record": "Docs/Evidence/Cloud-Student-7fc342f.zip",
+          "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "scope": "Real Command-Z reduced the second document to one block and preserved the original file."
         }
       ]
     },
@@ -5722,6 +5731,15 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
           "scope": "One real XCUITest exercised two live native documents, visible evaluation, insert/undo/redo, actual save/open and both packaged readers without changing the original document. Final original-scope acceptance remains pending."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "build": 65,
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "record": "Docs/Evidence/Cloud-Student-7fc342f.zip",
+          "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "scope": "Real Command-Shift-Z restored the second block. Subsequent native save and helper reads preserved both documents."
         }
       ]
     },
@@ -5731,9 +5749,19 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "build": 65,
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "record": "Docs/Evidence/Cloud-Student-7fc342f.zip",
+          "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "scope": "New and inserted expression blocks, visible result 5, undo, redo and saved block identities. No general editing acceptance inferred."
+        }
+      ]
     },
     {
       "id": "WORK-012",
@@ -6941,6 +6969,15 @@
           "record": "Docs/Evidence/Cloud-Student-cea46e9.json",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
           "scope": "System keyboard input, Save, Close and Open with no skipped UI test. This does not cover every keyboard or physical IME."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "build": 65,
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "record": "Docs/Evidence/Cloud-Student-7fc342f.zip",
+          "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "scope": "Native source field and input composition passed along with system Open, Save and ordered undo and redo."
         }
       ]
     },
@@ -6995,6 +7032,15 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
           "scope": "One real XCUITest exercised two live native documents, visible evaluation, insert/undo/redo, actual save/open and both packaged readers without changing the original document. Final original-scope acceptance remains pending."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "build": 65,
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "record": "Docs/Evidence/Cloud-Student-7fc342f.zip",
+          "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "scope": "Two simultaneous document windows had distinct titles, document IDs, and block IDs. Both packaged helpers read both files."
         }
       ]
     },
@@ -7004,9 +7050,19 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "build": 65,
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "record": "Docs/Evidence/Cloud-Student-7fc342f.zip",
+          "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "scope": "Both light and dark card surface rasters verified at scales 1 and 2. Full visual review pending."
+        }
+      ]
     },
     {
       "id": "NATIVE-011",
@@ -7057,6 +7113,15 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
           "scope": "The real SceneKit native component test preserves camera pose and controls while changing inertia for reduced motion. System-wide/physical acceptance remains pending."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "build": 65,
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "record": "Docs/Evidence/Cloud-Student-7fc342f.zip",
+          "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "scope": "The SceneKit test toggled the live camera inertia preference without losing controls or pose. Physical motion preference changes pending."
         }
       ]
     },
@@ -7075,6 +7140,15 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
           "scope": "The real native document-card component renders opaque at both tested scales with reduced transparency. System-wide/physical acceptance remains pending."
+        },
+        {
+          "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+          "build": 65,
+          "sourceFingerprint": "ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661",
+          "record": "Docs/Evidence/Cloud-Student-7fc342f.zip",
+          "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+          "scope": "Opaque card background checked at two scales in light and dark modes. Full-window accessibility review pending."
         }
       ]
     },
@@ -8788,18 +8862,18 @@
   ],
   "developmentCheckpoint": {
     "build": 65,
-    "branch": "codex/cloud-computation-20261231",
+    "branch": "codex/cloud-student-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Fixed natural-command integration and equation solving with a professional precision preference. Document bindings resolve for ordinary operations. Only scalar decimal evaluation defers its source definitions. Preview preserves the requested digits. Linux passed 185 XCTest and two Swift Testing cases. Both actual interfaces improved from 7/9 to all nine fixed cases and retained high-precision, context, polynomial and lazy-angle results.",
+    "validation": "The prior 7fc342f compact Mac archive and original 27 files are retained. The next Mac job runs the source and appearance methods, five actual AVAudioEngine and Core Text tests, all twelve PNG/PDF exchanges and the extended original student plus independent point gesture workflow. Each real Apple check can record failures independently. Local syntax parsing, actionlint, 28 transport controls, 15 image-verifier controls and historical canvas replay passed. The new workflow has not run locally.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "fc76c4fc33af21a9a10b9ab6585b6baf78641554",
+    "implementationParent": "2aa7098fd20269c0a66cca68edd279137b29a801",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+    "ciStatus": "Focused native run and human acceptance pending for this source.",
+    "sourceFingerprint": "c541ce3cca455825175c4c080ea1cd8dac783b8a90ff9b2ca75981607c5718b0",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",

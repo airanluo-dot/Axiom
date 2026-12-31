@@ -16,7 +16,7 @@ permissions:
 jobs:
   student:
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -80,6 +80,29 @@ jobs:
           if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
               raise ValueError('Expected all three native source and display tests to complete without skips')
           PY
+      - name: Measure signal rendering in the native audio engine without opening a speaker
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-tone
+          python3 script/native_swift_test.py --test-product AxiomAppTests --parallel --filter 'NativeToneTests' --xunit-output artifacts/native-tone/tests.xml 2>&1 | tee artifacts/native-tone/native-tests.log
+          python3 - <<'PY'
+          from xml.etree import ElementTree as ET
+          root = ET.parse('artifacts/native-tone/tests.xml')
+          items = root.findall('.//testcase')
+          expected = {
+              'testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds',
+              'testActualRendererUpdatesControlsAndProducesZeroAfterMute',
+              'testActualMixerRetainsIndependentRelativeGains',
+              'testActualRendererLimitsHeadroomAndRejectsExcessVoices',
+              'testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats',
+          }
+          if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
+              raise ValueError('Expected all five native audio and typesetting tests')
+          PY
+      - name: Compare the actual PNG pixels, PDF pages and reopened documents
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
       - name: Use visible controls, save and reopen, then read the actual file through both helpers
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
@@ -97,9 +120,20 @@ jobs:
             artifacts/native-student-ui/Attachments/*.txt
             artifacts/student-application-build.log
             artifacts/native-source/
+            artifacts/native-tone/
+            artifacts/native-format-roundtrip/NativeResults.json
             artifacts/native-test-host/
             .native-math/BuildReceipt.json
           include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-format-evidence-${{ github.sha }}
+          path: |
+            artifacts/native-format-roundtrip/
+            !artifacts/native-format-roundtrip/runs/*/NativeFormatInspector
           if-no-files-found: warn
           retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

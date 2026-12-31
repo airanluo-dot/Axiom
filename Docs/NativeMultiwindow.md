@@ -73,3 +73,14 @@ This is source-specific native evidence. The later literal-point interaction
 flow, tone renderer, latest numeric changes and complete current candidate still
 require their own combined native run. Physical Mac/trackpad, VoiceOver,
 whole-application appearance and all 358 final acceptances remain pending.
+
+## Original archive comparison for 7fc342f
+
+The [complete compact Mac evidence](Evidence/Cloud-Student-7fc342f.zip) has
+the original XCTest JSON attachment and manifest, all 27 captured files,
+both untouched documents, read-only CLI/MCP results and source/appearance
+tests. Independent comparison with the second [xcresult archive](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628/artifacts/18317671047)
+verified those same manifest and attachment bytes. The first two canvases
+are byte-identical. The third has the same dimensions and all 19 geometry
+probes. Its image differs in 66 pixels at x=135…143 and y=7…15, the visible
+pointer marker. This evidence does not include the later point drag tests.
