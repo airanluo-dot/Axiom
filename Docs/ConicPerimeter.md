@@ -76,3 +76,33 @@ Sources read:
 
 No extra dependency, Python product runtime, new Mac job, version, public
 registry, coverage acceptance, or release-policy change is included.
+
+## Actual baseline: 2d2184f
+
+[Run 52993902917](https://github.com/airanluo-dot/Axiom/actions/runs/52993902917)
+completed with failure on Linux x86_64 / Swift 6.2.4. The actual checkout and the
+7e5d5de base have the same Sources tree,
+`f8e2050429f8ecdd5a8f79397fa9a85d408cdca0`.
+
+The original XML contains **41 unique XCTest methods, 13 failure elements,
+0 errors and 0 skips**. The 25 existing area/scientific methods all passed;
+13 of the 16 new perimeter methods failed. The full stdout contains
+33 raw failure diagnostics; that count is not a method count.
+Both actual machine interfaces passed **9/34 requests**, failing the same
+25 requests with no verifier-level issues. Direct ellipse, identity-rotated
+conic and saved document property/measure all really returned
+`domain_error: A planar polygon or triangle is required`.
+Direct native GeometryMeasurements.length rejected the ellipse/quadratic as
+unsupported. These are observed failures, not solely source inspection.
+
+All 29 independent reference controls passed. The original area native ABI
+15/15, area CLI/MCP 36/36, planar CLI/MCP 152/152 and circular arc 24 requests
+plus 14 returned-document round trips passed. The dependency cache explicitly
+missed and the locked dependencies were built and checked.
+
+[Before/Summary.json](Evidence/ConicPerimeter/Before/Summary.json) preserves
+the complete job log, exact original XML/JSON bytes and SHA256 values, checkout
+identity and the original artifact metadata. The absent new NativeResults.json
+is recorded as missing: no perimeter native implementation was run yet.
+No existing reference, tolerance, requirement, product version or native result
+has been changed to obtain this baseline.
