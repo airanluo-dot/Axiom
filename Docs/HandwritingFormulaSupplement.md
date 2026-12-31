@@ -107,3 +107,19 @@ documented model preparation and `python3 script/native_swift_test.py --parallel
 with the existing test-only model/fixture/output variables. The actual original
 fraction test, relocated CLI/MCP checks and source-specific receipts determine
 whether the new path works; replaying the archived output cannot establish it.
+
+`script/test_formula_recognition_bundle.py` keeps its original six-image
+12 recognition / 20 mathematical checks and explicit drawing 2 recognition /
+4 mathematical checks. It additionally requests the default stroke operation
+from both relocated helpers, with only the original drawing and language hint
+as input. New receipt arrays count these separately: two
+`sharedStrokeRecognitionChecks`, six `sharedStrokeMathematicalChecks` (candidate
+AST, raw LaTeX AST and value through each protocol), and two
+`sharedStrokeCorrectionChecks`. The explicit edit changes the selected
+candidate's denominator only after its original structure and value pass; the
+unmodified recognition result remains in the receipt. The verifier introduces
+reference mathematics after inference, never in recognition arguments.
+
+The process-isolation diagnostic also records supplementary status/source and
+PencilKit's actual whole/group text fields separately. A process exit of zero
+remains process-completion evidence, not handwriting accuracy.

@@ -43,7 +43,8 @@ def main():
     receipt = {'schemaVersion': 1, 'startedAtUTC': datetime.now(timezone.utc).isoformat(),
                'system': platform.system(), 'architecture': platform.machine(), 'commands': [],
                'status': 'not-run', 'fullRecognitionAcceptance': 'not-established',
-               'scope': 'Separate real PencilKit text, original-stroke formula, and derived-PNG formula requests. '
+               'scope': 'Separate default stroke requests with preserved PencilKit text and any separately sourced formula supplement, '
+                        'explicit original-stroke formula, and derived-PNG formula requests. '
                         'Crash reruns under LLDB preserve the first stopped stack; no substituted transcript or inference.'}
     failures = []
     environment = {key: os.environ[key] for key in ('HOME', 'USER', 'LOGNAME') if key in os.environ}
@@ -89,7 +90,15 @@ def main():
                 'candidateCount': len(result.get('layoutCandidates') or []),
                 'fractionCandidateCount': sum(candidate.get('kind') == 'fraction' for candidate in result.get('layoutCandidates') or []),
                 'formulaComplete': (result.get('formula') or {}).get('isComplete'),
-                'formulaTermination': (result.get('formula') or {}).get('termination')}
+                'formulaTermination': (result.get('formula') or {}).get('termination'),
+                'candidateSources': [candidate.get('source') for candidate in result.get('layoutCandidates') or []],
+                'pencilKitWholeTextReturned': (result.get('strokeLayout') or {}).get('wholeTextReturned'),
+                'pencilKitGroupTexts': [group.get('text') for group in (result.get('strokeLayout') or {}).get('groups', [])],
+                'supplementSource': (result.get('handwritingFormula') or {}).get('source'),
+                'supplementStatus': (result.get('handwritingFormula') or {}).get('status'),
+                'supplementFormulaComplete': ((result.get('handwritingFormula') or {}).get('formula') or {}).get('isComplete'),
+                'supplementFormulaTermination': ((result.get('handwritingFormula') or {}).get('formula') or {}).get('termination'),
+                'supplementFailure': (result.get('handwritingFormula') or {}).get('failure')}
             return True
         except (ValueError, KeyError, IndexError, StopIteration) as error:
             record['responseError'] = str(error)
