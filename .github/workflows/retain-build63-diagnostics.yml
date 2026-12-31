@@ -1,4 +1,4 @@
-name: Retain Build 63 native test diagnostics
+name: Read the original packaged point failure report
 on:
   push:
     branches: [codex/cloud-native-evidence-20261231]
@@ -11,42 +11,39 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Check the original archive and retain logs without Xcode result databases
+      - name: Verify the complete original archive and select the indexed Axiom crash report
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18307872708/zip" > original.zip
-          echo "7302d9c72f952ccf334f88a56a21620c30e8fbe53421cc745c25841cc60f58ff  original.zip" | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18323297691/zip" > original.zip
+          echo "1c59532c13343096f9fde7a4fd698ddb4fdac9fbe7dcffa5d579723005636953  original.zip" | sha256sum -c -
           python3 - <<'PY'
-          from pathlib import Path, PurePosixPath
-          import zipfile, hashlib, json
+          from pathlib import Path
+          import hashlib, json, zipfile
           folder = Path("receipts")
           folder.mkdir()
-          ledger = []
           with zipfile.ZipFile("original.zip") as archive:
-              for entry in archive.infolist():
-                  path = PurePosixPath(entry.filename)
-                  if path.is_absolute() or ".." in path.parts or entry.is_dir():
-                      raise ValueError("Unexpected diagnostic entry")
-                  keep = (not any(p.endswith(".xcresult") for p in path.parts)
-                          and path.suffix.lower() in {".json", ".xml", ".log", ".txt", ".ips", ".png", ".axiom", ".jpg"}
-                          and entry.file_size <= 50000000)
-                  item = dict(path=entry.filename, bytes=entry.file_size, compressed=entry.compress_size, retained=keep)
-                  if keep:
-                      target = folder/path
-                      target.parent.mkdir(exist_ok=True, parents=True)
-                      data = archive.read(entry)
-                      item["sha256"] = hashlib.sha256(data).hexdigest()
-                      with target.open("xb") as stream:
-                          stream.write(data)
-                  ledger.append(item)
-          (folder/"ArchiveIndex.json").write_text(json.dumps(ledger, indent=2)+"\n")
-          print("Retained", sum(row["retained"] for row in ledger), "of", len(ledger), "original files")
+              manifest = archive.read("Attachments/manifest.json")
+              digest = hashlib.sha256(manifest).hexdigest()
+              if digest != "e6cbde61e058a90cc838fecb97beb9d26ec34ea9d85045001f2d826c85b7f061":
+                  raise ValueError("Manifest differs from the compact source archive")
+              names = [entry["exportedFileName"] for case in json.loads(manifest) for entry in case["attachments"]
+                       if entry.get("originalFileName") == "Axiom-2026-12-31-103637.ips"]
+              if names != ["26C42C10-0C21-44C0-9DB4-E4D483544E5A.ips"]:
+                  raise ValueError("Expected one matching original Axiom report")
+              raw = archive.read("Attachments/" + names[0])
+          (folder / "manifest.json").write_bytes(manifest)
+          (folder / "Axiom-2026-12-31-103637.ips").write_bytes(raw)
+          evidence = {"sourceRun": 52945996033, "sourceCommit": "0b8c18459b12e37c28440a25a05f319bf01ce05e",
+                      "originalArtifact": 18323297691, "manifestSHA256": digest, "exportedFile": names[0],
+                      "reportSHA256": hashlib.sha256(raw).hexdigest(), "reportBytes": len(raw)}
+          (folder / "ArchiveIndex.json").write_text(json.dumps(evidence, indent=2) + chr(10))
+          print(json.dumps(evidence))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Axiom-18307872708-verified-diagnostics
+          name: Axiom-18323297691-verified-diagnostics
           path: receipts/
           if-no-files-found: error
           retention-days: 14
