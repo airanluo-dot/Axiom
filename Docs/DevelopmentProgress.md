@@ -1,5 +1,14 @@
 # Axiom development continuation
 
+## 已合并的专项验证结果
+
+[复核统计工作流](NativeStatisticalA69Readback.md)、[原生文件读回](NativeFileManagementA69Readback.md)
+与[复矩阵残差验证](InverseResidual68Readback.md)的原始证据已与当前记录合并。
+[Build 69 的 Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52976879480/job/164026211020)
+未分配到托管运行器，GitHub 自动取消。该作业没有执行任何测试，不继承其他构建的原生结果。
+[Linux 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52976879480/job/164026211498)
+验证的是合并树 6804f15。后续优化编译修复见 d57ab1b。
+
 ## UnifiedInverseControls69 on `codex/cloud-computation-20261231`, build 69
 
 Parent `718e398e5e481bf38c82c9fb43d50fdd4fc671d8`. The source fingerprint is
