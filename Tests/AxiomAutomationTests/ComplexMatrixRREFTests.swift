@@ -149,13 +149,10 @@ final class ComplexMatrixRREFTests: XCTestCase {
     func testOtherUnimplementedComplexOperationsRemainExplicit() throws {
         let engine = installed()
         XCTAssertEqual(try engine.evaluate("rank(matrix([[i,1],[-1,i]]))"), .integer(1))
-        for source in ["eigenvalues(matrix([[i,0],[0,1]]))"] {
-            XCTAssertThrowsError(try engine.evaluate(source)) { error in
-                guard case MathError.unsupported = error else {
-                    return XCTFail("Expected the retained explicit backend limitation, received \(error)")
-                }
-            }
-        }
+        // Preserve the original input; nonreal spectra now use the exact algebraic backend.
+        let eigenvalues = try engine.evaluate("eigenvalues(matrix([[i,0],[0,1]]))").requireList()
+        XCTAssertEqual(eigenvalues, [.complex(ComplexNumber(real: 0, imaginary: 1)),
+                                     .complex(ComplexNumber(real: 1, imaginary: 0))])
     }
 
     func testCancellationRemainsCancellation() async throws {

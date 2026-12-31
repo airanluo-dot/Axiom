@@ -109,6 +109,16 @@ def check(case, output, error):
     if case['request']['operation'] == 'matrix':
         require(output['arithmetic'] == ('exact-rational' if expected['exact'] else 'binary64-real-or-complex'),
                 'Structured matrix arithmetic provenance changed')
+    if expected['kind'] == 'eigenvalues':
+        actual = output['value']['list']['_0']
+        require(expected['maximumULPs'] == 0 and len(actual) == len(expected['values']),
+                'The retained diagonal spectrum has the wrong multiplicity or tolerance')
+        for item, target in zip(actual, expected['values']):
+            rational, numbers, exact = cell(item)
+            require(not exact and rational == (Q(target[0]), Q(target[1]))
+                    and numbers == (float(Q(target[0])), float(Q(target[1]))),
+                    'The original diagonal eigenvalue differs from its exact characteristic factor')
+        return
     if expected['kind'] == 'scalar':
         value, _, exact = cell(output['value'])
         require(exact and value == (Q(expected['value']), Q(0)), 'User override or lazy branch changed')

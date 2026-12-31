@@ -1190,12 +1190,21 @@
           "expression": "eigenvalues(matrix([[i,0],[0,1]]))"
         }
       },
-      "reference": "Independent Fraction Gaussian row reduction, canonical pivot checks and exact A[:,P] R = A reconstruction; source fractions or binary64 bits remain explicit.",
+      "reference": "The original diag(i,1) refusal is explicitly upgraded: its characteristic polynomial is (x-i)(x-1), with the original diagonal order and zero-ULP components.",
       "expected": {
-        "kind": "error",
+        "kind": "eigenvalues",
         "exact": false,
         "maximumULPs": 0,
-        "code": "unsupported_operation"
+        "values": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
       }
     },
     {

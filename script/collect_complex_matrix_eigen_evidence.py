@@ -225,7 +225,44 @@ TRANSITION_PATHS = [
   "Tests/AxiomAutomationTests/ComplexMatrixRREFTests.swift",
   "Tests/AxiomAutomationTests/MatrixBridgeTests.swift"
 ]
-TRANSITION_REPLACEMENTS = {}
+TRANSITION_REPLACEMENTS = {
+  "Docs/ValidationCases/ComplexMatrixRREF.json": [
+    [
+      "    {\n      \"id\": \"nonreal-eigen-remains-explicit\",\n      \"requirements\": [\n        \"MAT-010\"\n      ],\n      \"request\": {\n        \"operation\": \"evaluate\",\n        \"arguments\": {\n          \"expression\": \"eigenvalues(matrix([[i,0],[0,1]]))\"\n        }\n      },\n      \"reference\": \"Independent Fraction Gaussian row reduction, canonical pivot checks and exact A[:,P] R = A reconstruction; source fractions or binary64 bits remain explicit.\",\n      \"expected\": {\n        \"kind\": \"error\",\n        \"exact\": false,\n        \"maximumULPs\": 0,\n        \"code\": \"unsupported_operation\"\n      }\n    }",
+      "    {\n      \"id\": \"nonreal-eigen-remains-explicit\",\n      \"requirements\": [\n        \"MAT-010\"\n      ],\n      \"request\": {\n        \"operation\": \"evaluate\",\n        \"arguments\": {\n          \"expression\": \"eigenvalues(matrix([[i,0],[0,1]]))\"\n        }\n      },\n      \"reference\": \"The original diag(i,1) refusal is explicitly upgraded: its characteristic polynomial is (x-i)(x-1), with the original diagonal order and zero-ULP components.\",\n      \"expected\": {\n        \"kind\": \"eigenvalues\",\n        \"exact\": false,\n        \"maximumULPs\": 0,\n        \"values\": [\n          [\n            \"0\",\n            \"1\"\n          ],\n          [\n            \"1\",\n            \"0\"\n          ]\n        ]\n      }\n    }"
+    ]
+  ],
+  "Docs/ValidationCases/ComplexMatrixSpaces.json": [
+    [
+      "    {\n      \"id\": \"nonreal-eigen-remains-unsupported\",\n      \"requirements\": [\n        \"MAT-017\"\n      ],\n      \"request\": {\n        \"operation\": \"evaluate\",\n        \"arguments\": {\n          \"expression\": \"eigenvalues(matrix([[i,0],[0,1]]))\"\n        }\n      },\n      \"reference\": \"This task does not implement a general nonreal eigendecomposition.\",\n      \"expected\": {\n        \"kind\": \"error\",\n        \"code\": \"unsupported_operation\"\n      }\n    }",
+      "    {\n      \"id\": \"nonreal-eigen-remains-unsupported\",\n      \"requirements\": [\n        \"MAT-017\"\n      ],\n      \"request\": {\n        \"operation\": \"evaluate\",\n        \"arguments\": {\n          \"expression\": \"eigenvalues(matrix([[i,0],[0,1]]))\"\n        }\n      },\n      \"reference\": \"The original diag(i,1) refusal is explicitly upgraded: its characteristic polynomial is (x-i)(x-1), with the original diagonal order and zero-ULP components.\",\n      \"expected\": {\n        \"kind\": \"eigenvalues\",\n        \"exact\": false,\n        \"maximumULPs\": 0,\n        \"values\": [\n          [\n            \"0\",\n            \"1\"\n          ],\n          [\n            \"1\",\n            \"0\"\n          ]\n        ]\n      }\n    }"
+    ]
+  ],
+  "script/test_complex_matrix_rref_reference.py": [
+    [
+      "    if expected['kind'] == 'scalar':",
+      "    if expected['kind'] == 'eigenvalues':\n        actual = output['value']['list']['_0']\n        require(expected['maximumULPs'] == 0 and len(actual) == len(expected['values']),\n                'The retained diagonal spectrum has the wrong multiplicity or tolerance')\n        for item, target in zip(actual, expected['values']):\n            rational, numbers, exact = cell(item)\n            require(not exact and rational == (Q(target[0]), Q(target[1]))\n                    and numbers == (float(Q(target[0])), float(Q(target[1]))),\n                    'The original diagonal eigenvalue differs from its exact characteristic factor')\n        return\n    if expected['kind'] == 'scalar':"
+    ]
+  ],
+  "script/test_complex_matrix_spaces_reference.py": [
+    [
+      "    if expected['kind'] == 'scalar':",
+      "    if expected['kind'] == 'eigenvalues':\n        actual = output['value']['list']['_0']\n        require(expected['maximumULPs'] == 0 and len(actual) == len(expected['values']),\n                'The retained diagonal spectrum has the wrong multiplicity or tolerance')\n        for item, target in zip(actual, expected['values']):\n            rational, numbers, exact = cell(item)\n            require(not exact and rational == (Q(target[0]), Q(target[1]))\n                    and numbers == (float(Q(target[0])), float(Q(target[1]))),\n                    'The original diagonal eigenvalue differs from its exact characteristic factor')\n        return\n    if expected['kind'] == 'scalar':"
+    ]
+  ],
+  "Tests/AxiomAutomationTests/ComplexMatrixRREFTests.swift": [
+    [
+      "        for source in [\"eigenvalues(matrix([[i,0],[0,1]]))\"] {\n            XCTAssertThrowsError(try engine.evaluate(source)) { error in\n                guard case MathError.unsupported = error else {\n                    return XCTFail(\"Expected the retained explicit backend limitation, received \\(error)\")\n                }\n            }\n        }",
+      "        // Preserve the original input; nonreal spectra now use the exact algebraic backend.\n        let eigenvalues = try engine.evaluate(\"eigenvalues(matrix([[i,0],[0,1]]))\").requireList()\n        XCTAssertEqual(eigenvalues, [.complex(ComplexNumber(real: 0, imaginary: 1)),\n                                     .complex(ComplexNumber(real: 1, imaginary: 0))])"
+    ]
+  ],
+  "Tests/AxiomAutomationTests/MatrixBridgeTests.swift": [
+    [
+      "        XCTAssertThrowsError(try engine.evaluate(\"eigenvalues(matrix([[i,0],[0,1]]))\")) { error in\n            guard case MathError.unsupported = error else {\n                return XCTFail(\"Expected the retained complex-eigen backend limitation, received \\(error)\")\n            }\n        }",
+      "        // The same retained spectrum input is now implemented, with exact multiplicity.\n        let eigenvalues = try engine.evaluate(\"eigenvalues(matrix([[i,0],[0,1]]))\").requireList()\n        XCTAssertEqual(eigenvalues, [.complex(ComplexNumber(real: 0, imaginary: 1)),\n                                     .complex(ComplexNumber(real: 1, imaginary: 0))])"
+    ]
+  ]
+}
 
 
 def digest_bytes(value):
@@ -376,6 +413,20 @@ def main():
                 or native.get('caseCount') != count or native.get('passedCount') != count
                 or native.get('passed') is not True or native.get('verificationIssues')):
             issues.append('A retained actual native ABI verification failed: ' + relative)
+    if phase == 'after':
+        path = ROOT / 'artifacts/complex-matrix-eigen-native/Results.json'
+        if not path.is_file():
+            issues.append('Missing actual complex algebraic eigen ABI receipt')
+        else:
+            raw = path.read_bytes()
+            native = json.loads(raw)
+            result['eigenABI'] = native
+            result['eigenABISHA256'] = digest_bytes(raw)
+            result['rawEigenABIJSONBase64'] = base64.b64encode(raw).decode()
+            if (native.get('sourceCommit') != result['sourceCommit'] or native.get('sourceFingerprint') != result['sourceFingerprint']
+                    or native.get('caseCount') != 64 or native.get('passedCount') != 64
+                    or native.get('passed') is not True or native.get('verificationIssues')):
+                issues.append('An actual bounded complex algebraic eigen ABI verification failed')
     native_path = ROOT / 'artifacts/native-math/IndependentReferenceResults.json'
     if native_path.is_file():
         raw = native_path.read_bytes()

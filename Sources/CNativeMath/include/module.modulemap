@@ -11,6 +11,7 @@ module CNativeMath {
     header "AxiomPolynomialRealRootCount.h"
     header "AxiomGaussianMatrix.h"
     header "AxiomComplexMatrixInverse.h"
+    header "AxiomComplexMatrixEigen.h"
     header "AxiomComplex.h"
     export *
 }

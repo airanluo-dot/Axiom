@@ -21,6 +21,8 @@ extension AutomationService {
         case "inverse": value = try evaluator.matrixOperation(.inverse, matrix: left, tolerance: tolerance)
         case "rref": value = try evaluator.matrixOperation(.rref, matrix: left, tolerance: tolerance)
         case "rank": value = try evaluator.matrixOperation(.rank, matrix: left, tolerance: tolerance)
+        case "eigenvalues": value = try evaluator.matrixOperation(.eigenvalues, matrix: left, tolerance: tolerance)
+        case "eigenvectors": value = try evaluator.matrixOperation(.eigenvectors, matrix: left, tolerance: tolerance)
         case "nullspace": value = try evaluator.matrixOperation(.nullspace, matrix: left, tolerance: tolerance)
         case "leftnullspace": value = try evaluator.matrixOperation(.leftnullspace, matrix: left, tolerance: tolerance)
         case "rowspace": value = try evaluator.matrixOperation(.rowspace, matrix: left, tolerance: tolerance)

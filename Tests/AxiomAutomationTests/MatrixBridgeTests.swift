@@ -126,11 +126,10 @@ final class MatrixBridgeTests: XCTestCase {
         XCTAssertEqual(first.imaginary, -1)
         XCTAssertEqual(try inverse[1, 1].requireReal(), 1)
         XCTAssertFalse(inverse.isExact)
-        XCTAssertThrowsError(try engine.evaluate("eigenvalues(matrix([[i,0],[0,1]]))")) { error in
-            guard case MathError.unsupported = error else {
-                return XCTFail("Expected the retained complex-eigen backend limitation, received \(error)")
-            }
-        }
+        // The same retained spectrum input is now implemented, with exact multiplicity.
+        let eigenvalues = try engine.evaluate("eigenvalues(matrix([[i,0],[0,1]]))").requireList()
+        XCTAssertEqual(eigenvalues, [.complex(ComplexNumber(real: 0, imaginary: 1)),
+                                     .complex(ComplexNumber(real: 1, imaginary: 0))])
         let real = try MathMatrix([[.real(1)]])
         for tolerance in [0.0, -1.0, Double.nan, Double.infinity, 1.0] {
             XCTAssertThrowsError(try engine.matrixOperation(.inverse, matrix: real, tolerance: tolerance))

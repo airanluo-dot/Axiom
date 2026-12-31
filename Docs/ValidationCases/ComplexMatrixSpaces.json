@@ -2611,10 +2611,21 @@
           "expression": "eigenvalues(matrix([[i,0],[0,1]]))"
         }
       },
-      "reference": "This task does not implement a general nonreal eigendecomposition.",
+      "reference": "The original diag(i,1) refusal is explicitly upgraded: its characteristic polynomial is (x-i)(x-1), with the original diagonal order and zero-ULP components.",
       "expected": {
-        "kind": "error",
-        "code": "unsupported_operation"
+        "kind": "eigenvalues",
+        "exact": false,
+        "maximumULPs": 0,
+        "values": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
       }
     },
     {
