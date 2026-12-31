@@ -100,8 +100,8 @@ inverse native ABI controls accompany the combined candidate. The 42 original
 rational C ABI controls and 32 original inverse protocol cases remain intact.
 The new after run must execute 47 Swift methods plus the separate seven
 unification cases and all retained reference sets. The actual combined-source
-result is still pending; prior cloud local receipts and 9306 CI are historical
-evidence, not proof for this new checkout.
+result is recorded below; prior cloud local receipts and 9306 CI remain separate
+historical evidence rather than substitutes for this checkout.
 
 The shared full-reference registrar is owned by the integrating thread.
 Keep both commands, with 32 and 7 cases respectively:
@@ -138,3 +138,49 @@ are preserved under `Evidence/ComplexMatrixUnified-Before*`. Artifact
 `18334523840` has SHA256
 `18ad85aa99052b8eed8e5c950ddd9052345e4e6ffc9162d0f7402dd9e6639c8a`.
 No Mac result or complete capability acceptance is inferred.
+
+## Actual combined-source after
+
+Source `ffdd5d19e21d1b7154b3184a6d39bf45987725e6`, fingerprint `21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15`.
+Actual Linux x86_64 run [52978934475](https://github.com/airanluo-dot/Axiom/actions/runs/52978934475),
+job `164033026822`, Swift 6.2 / Build 68. The complete focused job succeeded.
+Its original XML records **47/47 methods, zero failures and zero skips**. These
+include the unchanged 32-method inverse/matrix group, the three original
+ScalingTests, four new public API methods, five original determinant methods
+and three original tolerance methods. Both bare and installed engine calls now
+reach and pass the independent 85-dimensional closed-form assertions; the
+1024-dimensional permuted matrix and negative-zero reciprocal assertions pass.
+
+The original 32-case inverse and added seven-case unification checkers pass
+**32/32 and 7/7 per interface** at their unchanged zero-ULP comparisons. The new
+permuted case's actual CLI and MCP raw outputs both retain -0. The independent
+determinant 27/27, original matrix operations 97/97, range 124/124, small-eigen
+20/20 and lazy-control 32/32 also pass per interface. All reference and collector
+verification-issue arrays are empty. All 16 frozen file hashes are identical
+to the actual before run; neither fixture, tolerance nor original checker was
+relaxed to achieve this result.
+
+Actual rational C ABI controls pass **42/42**. The separately compiled complete
+native bridge passes all **20 determinant and 10 Gaussian inverse ABI controls**,
+including independent exact two-sided Python integer products and output
+failure contracts. Loaded fmpq and Gaussian symbols resolve to the same pinned
+FLINT 3.6.0 binary. Its SHA256 is
+`31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b`. Existing native math checks also pass:
+647 integer, 15 elementary, 6 polynomial,
+42 interval and 34 rational-binary64 checks.
+
+Complete original logs, raw references, raw collector, XML and the original
+native-math JSON are preserved under `Evidence/ComplexMatrixUnified-After*`.
+Artifact `18334094445` has SHA256
+`7aa1c48a37da1fc3e217dbf56d3e4df37ac6687e2a315b8883892defd3e54fe4`.
+The imported-source map records each exact upstream blob; no duplicate
+Gaussian determinant translation unit or separate fmpzi initialization was
+introduced. No shared registry, version, release policy or acceptance list was
+changed in this branch.
+
+This Linux result is tied to the source above. The integrating thread must
+run the existing complete Linux/Mac suites against its combined source and
+include both inverse reference commands and native ABI outputs. The focused
+collector is intentionally specific to its 47-method XML; it must not be used
+to mislabel a full-suite XML. Native macOS execution, physical use and complete
+MAT-008 / full Beta 1 acceptance remain pending.

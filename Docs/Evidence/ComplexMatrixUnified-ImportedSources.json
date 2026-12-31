@@ -100,5 +100,20 @@
     }
   ],
   "note": "Only selected math implementation/test blobs and preserved original evidence are imported. Trial-release policy, version, shared coverage/progress and full workflow are not adopted. Historical cloud receipts describe their recorded worktree fingerprints; they are not results for this new isolated checkout.",
-  "newVerificationPending": true
+  "newVerificationPending": false,
+  "actualVerification": {
+    "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+    "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+    "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475",
+    "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475/job/164033026822",
+    "result": "success",
+    "xctest": 47,
+    "originalInversePerInterface": 32,
+    "addedInversePerInterface": 7,
+    "determinantPerInterface": 27,
+    "rationalABI": 42,
+    "gaussianDeterminantABI": 20,
+    "gaussianInverseABI": 10,
+    "nativeMacExecuted": false
+  }
 }

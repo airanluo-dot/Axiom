@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+  "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+  "branch": "codex/complex-matrix-unified-20261231",
+  "productBase": "9306d64a8191e8dbd9fb091a83b5218b861ad94f",
+  "selectedParallelSource": "14d86be7ee8f677a071106665881c7dc239b7566",
+  "beforeEvidenceCommit": "6f97b3af7967d846d7fdac31f7f160842cdde378",
+  "sourceIdentity": {
+    "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+    "baseSource": "9306d64a8191e8dbd9fb091a83b5218b861ad94f",
+    "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomAutomation/NumericalFunctionBridge.swift",
+      "Sources/AxiomMath/GaussianMatrix.swift",
+      "Sources/AxiomMath/MathMatrix.swift",
+      "Sources/AxiomMath/NativeComplexMatrixInverse.swift",
+      "Sources/CNativeMath/GaussianMatrix.cpp",
+      "Sources/CNativeMath/include/AxiomGaussianMatrix.h",
+      "Sources/CNativeMath/include/module.modulemap"
+    ],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "nativeExecuted": false
+  },
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475/job/164033026822",
+  "phase": "after",
+  "result": "success",
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "toolchain": "swift:6.2-noble"
+  },
+  "version": {
+    "build": "68",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "xctest": {
+    "count": 47,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "groups": {
+      "AxiomMathTests.ComplexInverseToleranceTests": 3,
+      "AxiomMathTests.GaussianDeterminantTests": 5,
+      "AxiomMathTests.GaussianInverseScalingTests": 3,
+      "AxiomNumericsTests.MatrixRangeReplayTests": 6,
+      "AxiomAutomationTests.ComplexMatrixInverseBoundaryTests": 2,
+      "AxiomAutomationTests.ComplexMatrixInverseTests": 11,
+      "AxiomNumericsTests.SmallEigenTests": 2,
+      "AxiomAutomationTests.MatrixBridgeTests": 7,
+      "AxiomAutomationTests.MatrixExpressionTests": 4,
+      "AxiomAutomationTests.UnifiedComplexMatrixInverseTests": 4
+    },
+    "xmlSHA256": "c80a2c5aedec29cb3001d0ec45e45ab9676b80bbd8c846ce701f8ef809969d8b"
+  },
+  "additionalCases": {
+    "count": 7,
+    "cliPassed": 7,
+    "mcpPassed": 7,
+    "maximumULPs": 0,
+    "permutedReciprocalRealZero": {
+      "CLI": "-0",
+      "MCP": "-0"
+    }
+  },
+  "rationalCABI": {
+    "count": 42,
+    "passed": 42,
+    "verificationIssues": [],
+    "originalResultsSHA256": "43471cca19354c98efa22628dc08d4befac5d77c7b3bbcb4ca282f08490f89fe",
+    "backendVersion": "3.6.0",
+    "loadedSymbols": {
+      "fmpq_mat_inv": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+      },
+      "fmpq_mat_mul": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+      },
+      "__gmpq_set_str": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0",
+        "sha256": "cd8f1748994bb1e85b612c6ddc6f3235fe3f31fb6bc26e596956919f124d06b7"
+      },
+      "mpfr_get_version": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+        "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+      }
+    }
+  },
+  "gaussianCABI": {
+    "determinantChecks": 20,
+    "inverseChecks": 10,
+    "result": "passed",
+    "originalResultsSHA256": "96d457e266e21778489c20d1f534fc5fc9a9f00bc80146acb2363b29f47cd2be",
+    "libraryPath": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+    "librarySHA256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b",
+    "determinantSymbol": "gr_mat_det_fflu",
+    "inverseSymbol": "gr_mat_nonsingular_solve_den_fflu",
+    "sameFLINTLibraryAsRationalABI": true
+  },
+  "retainedNativeMathChecks": {
+    "integer": 647,
+    "elementary": 15,
+    "polynomial": 6,
+    "interval": 42,
+    "rationalBinary64": 34
+  },
+  "referenceChecks": [
+    {
+      "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+      "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "9d717c93035274fc7539671ae79fc5aad7479934dfc218a3dc846e4519f7508f",
+        "axiom-mcp": "48d8a2c8a25785e557e984ea459447ea4f93096fc40d077c7e3704bf2a41940e"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "sha256": "4b170bef2bea13f3406b403ebf3e1078c062e0c7efbd33f75782f9c2995ff137"
+    },
+    {
+      "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+      "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+      "caseCount": 97,
+      "cliPassed": 97,
+      "mcpPassed": 97,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "9d717c93035274fc7539671ae79fc5aad7479934dfc218a3dc846e4519f7508f",
+        "axiom-mcp": "48d8a2c8a25785e557e984ea459447ea4f93096fc40d077c7e3704bf2a41940e"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "sha256": "ccddc48affca11eb68c890d0c5cc89a4280c488c5849cf979c1e1380c2b86c3b"
+    },
+    {
+      "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+      "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+      "caseCount": 124,
+      "cliPassed": 124,
+      "mcpPassed": 124,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "9d717c93035274fc7539671ae79fc5aad7479934dfc218a3dc846e4519f7508f",
+        "axiom-mcp": "48d8a2c8a25785e557e984ea459447ea4f93096fc40d077c7e3704bf2a41940e"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "sha256": "da2019493e6252be1387ff37c27acb82542374065c05af138461918a49b65d2d"
+    },
+    {
+      "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+      "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+      "caseCount": 20,
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "9d717c93035274fc7539671ae79fc5aad7479934dfc218a3dc846e4519f7508f",
+        "axiom-mcp": "48d8a2c8a25785e557e984ea459447ea4f93096fc40d077c7e3704bf2a41940e"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "sha256": "5bd4402a2e036cf3a8412841a91aad95f10e7d8ad902a74ca46e29516703e274"
+    },
+    {
+      "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+      "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "9d717c93035274fc7539671ae79fc5aad7479934dfc218a3dc846e4519f7508f",
+        "axiom-mcp": "48d8a2c8a25785e557e984ea459447ea4f93096fc40d077c7e3704bf2a41940e"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "sha256": "0a61188f721c989c30c3a69113ede404c415d2d84cb2dda74b34dca349d6a252"
+    },
+    {
+      "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+      "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+      "caseCount": 7,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "9d717c93035274fc7539671ae79fc5aad7479934dfc218a3dc846e4519f7508f",
+        "axiom-mcp": "48d8a2c8a25785e557e984ea459447ea4f93096fc40d077c7e3704bf2a41940e"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/complex-matrix-unified/ReferenceResults.json",
+      "sha256": "a4232202e62046fbff71bb2aeaa6e20c20c13d87cb3a6aab0ff7c28343dfcdb4"
+    },
+    {
+      "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+      "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+      "caseCount": 27,
+      "cliPassed": 27,
+      "mcpPassed": 27,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "9d717c93035274fc7539671ae79fc5aad7479934dfc218a3dc846e4519f7508f",
+        "axiom-mcp": "48d8a2c8a25785e557e984ea459447ea4f93096fc40d077c7e3704bf2a41940e"
+      },
+      "adjacentResourceSHA256": null,
+      "requestCounts": null,
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "sha256": "acec5e64b687b78b1278060f9c2945bc9ff21745460b1b2b44fa19002486c891"
+    }
+  ],
+  "binarySHA256": {
+    "axiom": "9d717c93035274fc7539671ae79fc5aad7479934dfc218a3dc846e4519f7508f",
+    "axiom-mcp": "48d8a2c8a25785e557e984ea459447ea4f93096fc40d077c7e3704bf2a41940e"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+  },
+  "frozenFilesIdenticalBeforeAfter": true,
+  "frozenFileCount": 16,
+  "fixedSHA256": {
+    "Docs/ValidationCases/ComplexMatrixInverse.json": "c03baf03ef50b0ef695ab6aecabce3ba0d488fed9db435d50a87b2bdf4719504",
+    "script/test_complex_matrix_inverse_reference.py": "5207e4e934f6a6df79dc30153a8035cc536113d63e76e51c4ef73031227a26c4",
+    "Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift": "ad66d52c5ebc6c1d75182f51e85c89356ae312185ac183224592e0c9fc9402be",
+    "Tests/AxiomAutomationTests/MatrixExpressionTests.swift": "74cf6abc99d5b44b1644afc44b33ba9b41fdbb397e37184974bd995468bea239",
+    "Tests/AxiomNumericsTests/MatrixRangeReplayTests.swift": "231ff36cc97d170d2595803853775ca3d3ffe35628b14effcc63bdbe1609ec5b",
+    "Tests/AxiomNumericsTests/SmallEigenTests.swift": "9c32b35c2233b6864dbf5a25dac6c10aaa9fbc467b8ee2d1921dd92a0922c568",
+    "Docs/ValidationCases/MatrixOperations.json": "3b30977e7cf48b5aa71fb1da31d690daea6cd62bac3b03575c79cacea38f8f4a",
+    "Docs/ValidationCases/MatrixRange.json": "149a7cfb4057f608691ee7a91be7dde8024eea6413e4d43460214c8abb1f834c",
+    "Docs/ValidationCases/SmallEigen.json": "23a255fd4bda320e10651ffdaa226807ecdcc43e70de12ee95fc9e05e5403b64",
+    "Docs/ValidationCases/ListControl.json": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7",
+    "Tests/AxiomAutomationTests/ComplexMatrixInverseBoundaryTests.swift": "7d441803bd75ee58037d68d6289c9b345993cbbaaf8a115631233a69ada4533d",
+    "Tests/AxiomAutomationTests/MatrixBridgeTests.swift": "cb5642629b0c29b1b56cfc2ffee93ade0b05e60d7b9022643d2d8a81043e8947",
+    "Tests/AxiomMathTests/GaussianInverseScalingTests.swift": "90cd745f54e0ea0040c205d2b72420cf6bc051bd1700f53d5480eb7f64fe3ba1",
+    "Tests/AxiomAutomationTests/UnifiedComplexMatrixInverseTests.swift": "6521319532175c3c7a9da703ee556369f5867008928ad7b07c53b5b2a141ee83",
+    "Docs/ValidationCases/ComplexMatrixInverseUnified.json": "4511b47298eb997aa93a59ee1efb12ca84a7f8d53091ee061ac6196c810c7cb1",
+    "script/test_complex_matrix_inverse_unified_reference.py": "646b7197a4ea6a9dcbc90e77437251e7be21aad4e9fa2eeb9f27a9ca7f7f90a8"
+  },
+  "referenceVerificationIssues": [],
+  "collectorVerificationIssues": [],
+  "artifact": {
+    "id": 18334094445,
+    "name": "ComplexMatrixUnified-ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+    "size_in_bytes": 1649698,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18334094445",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18334094445/zip",
+    "expired": false,
+    "created_at": "2026-12-31T14:11:46Z",
+    "expires_at": "2027-01-14T14:11:46Z",
+    "updated_at": "2026-12-31T14:11:46Z",
+    "digest": "sha256:7aa1c48a37da1fc3e217dbf56d3e4df37ac6687e2a315b8883892defd3e54fe4",
+    "workflow_run": {
+      "id": 52978934475,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-unified-20261231",
+      "head_sha": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6"
+    }
+  },
+  "completeJobLogCharacters": 1143176,
+  "rawFiles": [
+    "Docs/Evidence/ComplexMatrixUnified-After.log",
+    "Docs/Evidence/ComplexMatrixUnified-After-Reference.json",
+    "Docs/Evidence/ComplexMatrixUnified-After-Original32.json",
+    "Docs/Evidence/ComplexMatrixUnified-After-Validation.json",
+    "Docs/Evidence/ComplexMatrixUnified-After-Tests.xml",
+    "Docs/Evidence/ComplexMatrixUnified-After-NativeMath.json"
+  ],
+  "nativeMacExecuted": false,
+  "fullFeatureAcceptance": false,
+  "scope": "Actual isolated Linux verification of selected existing unified math code. Bare/installed engines, 85-dimensional dense and 1024-dimensional monomial controls passed. No native App, Darwin, all-matrix acceptance or release result is implied."
+}
