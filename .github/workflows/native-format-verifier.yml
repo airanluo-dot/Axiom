@@ -1,0 +1,125 @@
+name: Native format verifier controls
+on:
+  push:
+    branches: [codex/native-format-reference-20261231]
+    paths:
+      - script/NativeFormatInspector.swift
+      - script/test_native_format_roundtrip.py
+      - .github/workflows/native-format-verifier.yml
+permissions:
+  contents: read
+jobs:
+  verifier-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Validate the checker and a real non-Mac failure
+        run: |
+          python3 -m py_compile script/test_native_format_roundtrip.py
+          python3 - <<'PY'
+          import json, os, pathlib, platform, re, subprocess
+          root = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          directory = root / 'artifacts/native-format-verifier'
+          directory.mkdir(parents=True, exist_ok=True)
+          head = subprocess.check_output(['git', '-c', 'safe.directory='+str(root), '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+          if re.fullmatch('[0-9a-f]{40}', head) is None or head != os.environ['GITHUB_SHA']:
+              raise SystemExit('Missing or mismatched actual source commit')
+          script = root / 'script/test_native_format_roundtrip.py'
+          result = subprocess.run(['python3', str(script), '--self-test'], cwd=root, capture_output=True, text=True)
+          (directory / 'self-test.stdout').write_text(result.stdout)
+          (directory / 'self-test.stderr').write_text(result.stderr)
+          if result.returncode or result.stderr.strip():
+              raise SystemExit('Verifier self-test failed')
+          control = json.loads(result.stdout)
+          if control.get('passed') is not True or control.get('selfTestCases') != 13 or control.get('nativeRenderingExecuted') is not False:
+              raise SystemExit('Unexpected verifier control count or native claim')
+          if platform.system() != 'Linux':
+              raise SystemExit('The portable rejection control must run on actual Linux')
+          path = directory / 'ExpectedNonMacFailure.json'
+          normal = subprocess.run(['python3', str(script), '--output', str(path)], cwd=root, capture_output=True, text=True)
+          (directory / 'non-mac.stdout').write_text(normal.stdout)
+          (directory / 'non-mac.stderr').write_text(normal.stderr)
+          failure = json.loads(path.read_text())
+          if not (normal.returncode != 0 and failure.get('passed') is False
+                  and failure.get('nativeRenderingExecuted') is False and failure.get('caseCount') == 0
+                  and failure.get('sourceCommit') == head and failure.get('verificationIssues')
+                  and all('requires actual macOS' in issue for issue in failure['verificationIssues'])):
+              raise SystemExit('A non-Mac invocation did not fail for the intended reason')
+          report = {'sourceCommit': head, 'passed': True, 'selfTest': control,
+                    'expectedNonMacFailureExitCode': normal.returncode,
+                    'nativeRenderingExecuted': False,
+                    'scope': 'Verifier controls only; no product helper or native API was executed.'}
+          (directory / 'VerifierResults.json').write_text(json.dumps(report, indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Independently read the saved portable evidence
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          import xml.etree.ElementTree as ET
+          root = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          output = root / 'artifacts/native-format-verifier'
+          output.mkdir(parents=True, exist_ok=True)
+          metadata = json.loads((root/'Docs/Evidence/Cloud-FileRoundtrips.json').read_text())
+          archive = root / metadata['archive']['path']
+          raw = archive.read_bytes()
+          digest = hashlib.sha256(raw).hexdigest()
+          if len(raw) != 773227 or digest != '4cefe77bb3350c33e470b011ba95d18db5b19c137f67c7aa351f4b6f00768708':
+              raise SystemExit('Recorded archive bytes or fixed SHA256 differ')
+          if metadata['archive']['bytes'] != len(raw) or metadata['archive']['sha256'] != digest:
+              raise SystemExit('Archive manifest does not match its actual bytes')
+          with zipfile.ZipFile(archive) as evidence:
+              if len(evidence.namelist()) != len(set(evidence.namelist())):
+                  raise SystemExit('Archive contains duplicate file names')
+              for entry in metadata['files']:
+                  data = evidence.read(entry['path'])
+                  if len(data) != entry['bytes'] or hashlib.sha256(data).hexdigest() != entry['sha256']:
+                      raise SystemExit('Saved evidence entry differs: '+entry['path'])
+              before = json.loads(evidence.read('logs/format-original.json'))
+              after = json.loads(evidence.read('artifacts/format-roundtrip/ReferenceResults.json'))
+              if before['caseCount'] != 60 or before['passedCases'] != 38 or len(before['failedCases']) != 22:
+                  raise SystemExit('The recorded failing baseline differs')
+              if (after['caseCount'] != 60 or after['passedCases'] != 60 or after['passed'] is not True
+                  or after['failedCases'] or after['verificationIssues'] or len(after['results']) != 60
+                  or sum(row['passed'] is True for row in after['results']) != 60
+                  or after['sourceFingerprint'] != metadata['sourceFingerprint']):
+                  raise SystemExit('The recorded portable fixed result differs')
+              if {row['id'] for row in before['results']} != {row['id'] for row in after['results']}:
+                  raise SystemExit('Case identities changed between saved baseline and repair')
+              counts = {}
+              for path, expected in [('artifacts/format-final.xml', 82), ('artifacts/format-final-swift-testing.xml', 1)]:
+                  tree = ET.fromstring(evidence.read(path))
+                  cases = tree.findall('.//testcase')
+                  if len(cases) != expected or any(case.find(tag) is not None for case in cases for tag in ['failure', 'error', 'skipped']):
+                      raise SystemExit('Saved xUnit case count/status differs: '+path)
+                  counts[path] = len(cases)
+          git = ['git', '-c', 'safe.directory='+str(root), '-C', str(root)]
+          original = 'a81101d41722b642d7f1f874b2c8c8cd87dab5db'
+          unchanged = {}
+          for path in ['Docs/ValidationCases/FormatRoundtrip.json', 'script/test_format_roundtrip_reference.py']:
+              reference = subprocess.check_output(git+['show', original+':'+path])
+              if reference != (root/path).read_bytes():
+                  raise SystemExit('Original format input or checker was changed: '+path)
+              unchanged[path] = hashlib.sha256(reference).hexdigest()
+          report = {'passed': True, 'readerSourceCommit': subprocess.check_output(git+['rev-parse','HEAD'],text=True).strip(),
+                    'archiveSHA256': digest, 'archiveBytes': len(raw), 'manifestEntriesChecked': len(metadata['files']),
+                    'recordedSourceFingerprint': metadata['sourceFingerprint'], 'recordedParentCommit': metadata['parentCommit'],
+                    'recordedBaselinePassed': before['passedCases'], 'recordedFixedPassed': after['passedCases'],
+                    'recordedCaseCount': after['caseCount'], 'recordedXUnitCases': counts,
+                    'unchangedInputAndVerifierSHA256': unchanged,
+                    'nativeRenderingExecuted': False, 'swiftTestsExecuted': False,
+                    'scope': 'Verified saved historical Linux evidence; no current-source product tests were executed.'}
+          (output/'SavedPortableEvidenceReadback.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-native-format-verifier-${{ github.sha }}
+          path: artifacts/native-format-verifier/
+          if-no-files-found: error
+          retention-days: 14
