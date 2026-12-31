@@ -353,6 +353,11 @@ final class StudentWorkflowUITests: XCTestCase {
             try require((settings[key] as? NSNumber)?.doubleValue == expected,
                         "Point dragging accidentally panned or changed the viewport")
         }
+        // The document has now been saved once by NSSavePanel. Every subsequent
+        // write below must come from the framework's autosave, while it remains
+        // open. Neither the test nor either helper writes a workspace file.
+        var autosave = try verifyAutosave(document, firstSavedBytes: bytes, source: nudgedSource,
+                                          app: app, output: output)
         app.typeKey("w", modifierFlags: .command)
         try wait(canvas, predicate: "exists == false", message: "The point document did not close")
         try open(document, app: app, output: output, evidencePrefix: "14")
@@ -361,8 +366,18 @@ final class StudentWorkflowUITests: XCTestCase {
         let reopened = try keyboardPointTrace(app: app, canvas: element("workspace.plot2d.canvas", app))
         try require(reopened == nudged, "Reopening the point document changed its traced coordinates")
         try capture("15-point-after-reopen", app: app, output: output)
-        app.typeKey("s", modifierFlags: .command)
-        try require(try Data(contentsOf: document) == bytes, "Point readback or tracing rewrote its saved document")
+        let reopenedObservation = try autosaveObservation(document, stage: "reopened")
+        try require(reopenedObservation.bytes == autosave.bytes,
+                    "Point readback or tracing rewrote its autosaved document")
+        var observations = autosave.receipt["observations"] as? [[String: Any]] ?? []
+        observations.append(reopenedObservation.record)
+        autosave.receipt["observations"] = observations
+        autosave.receipt["status"] = "passed"
+        autosave.receipt["currentStep"] = "reopened-without-manual-save"
+        try retainAutosave(autosave.receipt, output: output)
+        guard let autosaveEvidence = output.files["AutosaveResults.json"] else {
+            throw WorkflowFailure(message: "Missing actual autosave evidence attachment")
+        }
         try require(try Data(contentsOf: original) == savedBytes, "Point interaction changed the original curve document")
         return ["status": "passed", "input": "(1,2)", "title": "交互点",
                 "mouseTarget": [3.0,4.0], "screenPointTolerance": tolerance,
@@ -373,10 +388,169 @@ final class StudentWorkflowUITests: XCTestCase {
                 "commands": ["mouse-hover", "mouse-drag", "right-arrow-trace", "option-right-arrow",
                              "command-z", "command-z", "command-shift-z", "command-shift-z",
                              "system-save-panel", "system-open-panel"],
-                "documentPath": document.path, "documentSHA256": digest(bytes),
+                "documentPath": document.path, "documentSHA256": digest(autosave.bytes),
+                "firstSavedDocumentSHA256": digest(bytes),
+                "autosave": ["status": "passed", "evidence": "AutosaveResults.json",
+                             "evidenceSHA256": digest(autosaveEvidence)],
                 "reopenedDocumentSHA256": digest(try Data(contentsOf: document)),
                 "originalDocumentSHA256After": digest(try Data(contentsOf: original)),
                 "physicalTrackpadAcceptance": "pending"]
+    }
+
+    @MainActor
+    private func autosaveObservation(_ document: URL, stage: String) throws
+        -> (bytes: Data, object: [String: Any], record: [String: Any]) {
+        let before = try FileManager.default.attributesOfItem(atPath: document.path)
+        let bytes = try Data(contentsOf: document)
+        let after = try FileManager.default.attributesOfItem(atPath: document.path)
+        guard let size = after[.size] as? NSNumber,
+              let modified = after[.modificationDate] as? Date,
+              let previousModified = before[.modificationDate] as? Date,
+              let previousSize = before[.size] as? NSNumber,
+              after[.type] as? FileAttributeType == .typeRegular,
+              size.intValue == bytes.count, size == previousSize, modified == previousModified,
+              !bytes.isEmpty, bytes.count <= 1_048_576,
+              let object = try JSONSerialization.jsonObject(with: bytes) as? [String: Any],
+              let id = object["id"] as? String, let revision = object["revision"] as? String,
+              let blocks = object["blocks"] as? [[String: Any]], blocks.count == 1,
+              let blockID = blocks[0]["id"] as? String, let enabled = blocks[0]["enabled"] as? Bool,
+              let source = blocks[0]["source"] as? String else {
+            throw WorkflowFailure(message: "The actual autosave file is absent, changing or malformed: " + stage)
+        }
+        let record: [String: Any] = [
+            "stage": stage, "base64": bytes.base64EncodedString(), "sha256": digest(bytes),
+            "byteCount": bytes.count, "observedUnixTime": Date().timeIntervalSince1970,
+            "observedUptime": ProcessInfo.processInfo.systemUptime,
+            "fileModificationUnixTime": modified.timeIntervalSince1970,
+            "documentID": id, "revision": revision, "blockID": blockID,
+            "enabled": enabled, "source": source
+        ]
+        return (bytes, object, record)
+    }
+
+    @MainActor
+    private func verifyAutosave(_ document: URL, firstSavedBytes: Data, source: String,
+                                app: XCUIApplication, output: EvidenceState) throws
+        -> (bytes: Data, receipt: [String: Any]) {
+        let initial = try autosaveObservation(document, stage: "initial-save")
+        try require(initial.bytes == firstSavedBytes && initial.record["enabled"] as? Bool == true,
+                    "The first system save did not retain the enabled point")
+        guard let documentID = initial.record["documentID"] as? String,
+              let blockID = initial.record["blockID"] as? String else {
+            throw WorkflowFailure(message: "Missing initial autosave document identities")
+        }
+        let windows = app.windows.containing(.any, identifier: "workspace.insert")
+        try require(windows.count == 1 && app.state == .runningForeground,
+                    "Autosave must begin in the single open foreground point workspace")
+        // This is the existing source-backed accessibility label of the visible
+        // Toggle, scoped to its actual document window (never the Touch Bar).
+        let controls = windows.firstMatch.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "启用二维图像"))
+        try require(controls.count == 1 && controls.firstMatch.isHittable && controls.firstMatch.isEnabled,
+                    "The point block has no unique visible enablement Toggle")
+        let toggle = controls.firstMatch
+        var observations = [initial.record]
+        var events: [[String: Any]] = []
+        var receipt: [String: Any] = [
+            "schemaVersion": 1, "kind": "axiom-native-autosave",
+            "test": "testTypedCurvesIntersectionsSaveAndReopen", "documentPath": document.path,
+            "status": "running", "currentStep": "initial-save", "waitTimeoutSeconds": 90,
+            "manualSaveAfterInitial": false, "windowClosedBeforeRestored": false,
+            "control": ["label": toggle.label, "elementType": toggle.elementType.rawValue],
+            "observations": observations, "events": events
+        ]
+        try retainAutosave(receipt, output: output)
+        do {
+            try capture("13-autosave-initial", app: app, output: output)
+            events.append(["kind": "click-enabled-toggle", "targetEnabled": false,
+                           "issuedUnixTime": Date().timeIntervalSince1970,
+                           "issuedUptime": ProcessInfo.processInfo.systemUptime])
+            receipt["events"] = events
+            receipt["currentStep"] = "waiting-disabled-autosave"
+            try retainAutosave(receipt, output: output)
+            toggle.click()
+            try waitForAutosave(document, enabled: false, source: source,
+                                documentID: documentID, blockID: blockID)
+            try require(windows.count == 1 && app.state == .runningForeground,
+                        "The document closed or left the foreground before disabled autosave")
+            let disabled = try autosaveObservation(document, stage: "disabled-autosave")
+            try validateAutosaveState(disabled.object, initial: initial.object, enabled: false)
+            try require(disabled.bytes != initial.bytes, "The disabled edit did not change actual disk bytes")
+            observations.append(disabled.record)
+            receipt["observations"] = observations
+            receipt["currentStep"] = "disabled-autosaved"
+            try retainAutosave(receipt, output: output)
+            try capture("13-autosave-disabled", app: app, output: output)
+
+            events.append(["kind": "command-z", "targetEnabled": true,
+                           "issuedUnixTime": Date().timeIntervalSince1970,
+                           "issuedUptime": ProcessInfo.processInfo.systemUptime])
+            receipt["events"] = events
+            receipt["currentStep"] = "waiting-restored-autosave"
+            try retainAutosave(receipt, output: output)
+            app.typeKey("z", modifierFlags: .command)
+            try waitForAutosave(document, enabled: true, source: source,
+                                documentID: documentID, blockID: blockID)
+            try require(windows.count == 1 && app.state == .runningForeground,
+                        "The document closed or left the foreground before Undo autosave")
+            let restored = try autosaveObservation(document, stage: "restored-autosave")
+            try validateAutosaveState(restored.object, initial: initial.object, enabled: true)
+            try require(restored.bytes != disabled.bytes, "Undo did not change actual disk bytes")
+            observations.append(restored.record)
+            receipt["observations"] = observations
+            receipt["status"] = "awaiting-reopen"
+            receipt["currentStep"] = "restored-autosaved"
+            try retainAutosave(receipt, output: output)
+            try capture("13-autosave-restored", app: app, output: output)
+            return (restored.bytes, receipt)
+        } catch {
+            receipt["status"] = "failed"
+            receipt["error"] = String(describing: error)
+            if let last = try? autosaveObservation(document, stage: "failure") {
+                receipt["lastDiskObservation"] = last.record
+            }
+            try? retainAutosave(receipt, output: output)
+            throw error
+        }
+    }
+
+    @MainActor
+    private func waitForAutosave(_ document: URL, enabled: Bool, source: String,
+                                 documentID: String, blockID: String) throws {
+        // Read-only polling. The product remains foreground and open; this
+        // test never calls snapshot, writer, save, or a helper operation here.
+        let predicate = NSPredicate { _, _ in
+            guard let bytes = try? Data(contentsOf: document), bytes.count <= 1_048_576,
+                  let value = try? JSONSerialization.jsonObject(with: bytes),
+                  let object = value as? [String: Any], object["id"] as? String == documentID,
+                  let blocks = object["blocks"] as? [[String: Any]], blocks.count == 1 else { return false }
+            return blocks[0]["id"] as? String == blockID &&
+                   blocks[0]["source"] as? String == source &&
+                   blocks[0]["enabled"] as? Bool == enabled
+        }
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: nil)
+        try require(XCTWaiter.wait(for: [expectation], timeout: 90) == .completed,
+                    "The open document did not autosave enabled=\(enabled) within 90 seconds")
+    }
+
+    @MainActor
+    private func validateAutosaveState(_ actual: [String: Any], initial: [String: Any], enabled: Bool) throws {
+        guard var blocks = actual["blocks"] as? [[String: Any]], blocks.count == 1,
+              blocks[0]["enabled"] as? Bool == enabled else {
+            throw WorkflowFailure(message: "The autosaved enablement state differs")
+        }
+        var normalized = actual, original = initial
+        normalized.removeValue(forKey: "revision"); original.removeValue(forKey: "revision")
+        blocks[0]["enabled"] = true
+        normalized["blocks"] = blocks
+        try require(NSDictionary(dictionary: normalized).isEqual(to: original),
+                    "Autosave changed source, identity, coordinates, viewport or another document field")
+    }
+
+    @MainActor
+    private func retainAutosave(_ receipt: [String: Any], output: EvidenceState) throws {
+        output.files["AutosaveResults.json"] = try JSONSerialization.data(
+            withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys])
     }
 
     @MainActor
