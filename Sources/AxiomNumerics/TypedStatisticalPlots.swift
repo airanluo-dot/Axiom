@@ -2,8 +2,8 @@ import Foundation
 import AxiomMath
 
 extension StatisticalPlots {
-    /// Typed inputs are classified before their final display projection.
-    /// The binary64 API keeps its established edge geometry and projection.
+    /// All source types share exact bin classification and final display projection.
+    /// Typed inputs additionally retain values beyond binary64 precision.
     public static func histogram(exactData data: [Rational], binWidth: Rational = 1,
                                  alignment: StatisticalBinAlignment = .center, scale: HistogramScale = .count) throws -> HistogramPlot {
         try validateExactData(data)
@@ -95,7 +95,7 @@ extension StatisticalPlots {
     }
 }
 
-private struct ExactStatisticalBinGrid {
+struct ExactStatisticalBinGrid {
     let width: Rational
     let projectedWidth: Double
     let alignment: StatisticalBinAlignment

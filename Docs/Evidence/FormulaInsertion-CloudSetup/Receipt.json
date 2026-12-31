@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "phase": "cloud-merge-test-preparation-failure",
+  "sourceCommit": "2e3f09541bd62fdcd7846d5ecd8af6356b903b77",
+  "sourceFingerprint": "ebf600ea13ded741dfb6c9affc561245c47905c39e0d99efa64b24124c9cc3d9",
+  "baseCommit": "c49e3e10305a6f07063ef75579e7ea7fa8917815",
+  "productSourcesTree": "79884546be983172d3faba8e7c4c5875e01ee087",
+  "baseProductSourcesTree": "79884546be983172d3faba8e7c4c5875e01ee087",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52946057921",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52946057921/job/163923806531",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "failedLocation": "Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108",
+  "reason": "The added control test used Rational(value) with an inferred Int. Rational has no matching Int initializer. Product code remained unchanged; no mathematical assertions ran.",
+  "xctestExecuted": 0,
+  "generatedSourceRequests": {
+    "CLI": 0,
+    "MCP": 0
+  },
+  "independentLegacyContext": {
+    "caseCount": 10,
+    "cliPassed": 10,
+    "failedCases": [],
+    "mcpPassed": 10,
+    "sourceCommit": "2e3f09541bd62fdcd7846d5ecd8af6356b903b77"
+  },
+  "artifactMetadata": [
+    {
+      "id": 18321162931,
+      "name": "Formula-insertion-boundary-2e3f09541bd62fdcd7846d5ecd8af6356b903b77",
+      "size_in_bytes": 163017,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321162931",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321162931/zip",
+      "expired": false,
+      "created_at": "2026-12-31T10:16:24Z",
+      "expires_at": "2027-01-14T10:16:23Z",
+      "updated_at": "2026-12-31T10:16:24Z",
+      "digest": "sha256:8813be57278fa66b71004844df275e9dc3641c1d0b31727c8b0e913fa77604da",
+      "workflow_run": {
+        "id": 52946057921,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/formula-insertion-boundary-20261231",
+        "head_sha": "2e3f09541bd62fdcd7846d5ecd8af6356b903b77"
+      }
+    }
+  ],
+  "artifactDigestIndependentlyRecomputed": false,
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "retainedLogScope": "SwiftTestStep.log contains the verbatim failed Swift command step. The workflow's stderr gate message interleaved into the large printed legacy JSON; the valid RunSummary.json is preserved and no altered legacy response is fabricated."
+}

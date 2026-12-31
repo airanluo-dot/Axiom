@@ -298,13 +298,14 @@ struct Plot2DView: View {
                     else if block.plotKind == "primitive" { isPrimitive = true }
                     else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document, preparedEngine: prepared.engine) }
                     if let plan = prepared.statisticalPlan {
-                        let series = try WorkspaceStatisticalPlotter.series2D(plan: plan)
+                        let options = try StatisticalPlotOptions(configuration: block.statisticalPlot)
+                        let series = try WorkspaceStatisticalPlotter.series2D(plan: plan, options: options)
                         let regions = WorkspaceStatisticalPlotter.regionSeries(series)
                         let presentation = try NativePlotSeriesColors.region2D(regions, style: block.style, document: document)
                         for member in presentation.visibleMembers {
                             do {
                                 let region = member.geometry
-                                let drawing = try NativePlotColors.drawing2D(region.boundary, colors: member.colors, bounds: bounds)
+                                let drawing = try NativePlotColors.drawing2D(region.boundary, colors: member.colors, bounds: bounds, singleVertexDotsOnly: true)
                                 // Resolve the original marks and their colors before viewport clipping.
                                 let polygons = try region.polygons.map { try PlotRendering.clipPolygon($0, bounds: bounds) }
                                 result.curves.append(RenderedCurve(block: block, curve: region.boundary, colors: member.colors,

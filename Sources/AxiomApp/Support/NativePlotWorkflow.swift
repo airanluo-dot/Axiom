@@ -35,7 +35,8 @@ enum NativePlotWorkflow {
         if block.kind == .plot2D, WorkspacePlotter.relation(block.source) == nil {
             let prepared = try WorkspaceStatisticalPlotter.prepare(source: block.source, document: document)
             if let plan = prepared.statisticalPlan {
-                return .statistics(try WorkspaceStatisticalPlotter.series2D(plan: plan))
+                return .statistics(try WorkspaceStatisticalPlotter.series2D(plan: plan,
+                    options: StatisticalPlotOptions(configuration: block.statisticalPlot)))
             }
             let details = try? WorkspacePlotInteractions.describe(blockID: block.id, in: document, preparedEngine: prepared.engine)
             try Task.checkCancellation()
@@ -124,10 +125,12 @@ enum NativePlotWorkflow {
 
     /// Review graph drafts as graph input, instead of evaluating y or x as a
     /// missing scalar variable. This bounded preview never edits the document.
-    static func preview(_ source: String, in document: WorkspaceDocument) throws -> String {
+    static func preview(_ source: String, in document: WorkspaceDocument,
+                        statisticalConfiguration: StatisticalPlotConfiguration? = nil) throws -> String {
         let settings = document.settings
+        let options = try StatisticalPlotOptions(configuration: statisticalConfiguration)
         let result = try AutomationService().execute(AutomationRequest(operation: "plot2d", arguments: [
-            "document": try .from(document), "expression": .string(source),
+            "document": try .from(document), "expression": .string(source), "statisticalOptions": try .from(options),
             "bounds": .object(["xMin": .number(settings.xMin), "xMax": .number(settings.xMax),
                                "yMin": .number(settings.yMin), "yMax": .number(settings.yMax)]),
             "samples": .number(64), "resolution": .number(32), "maximumEvaluations": .number(50_000)

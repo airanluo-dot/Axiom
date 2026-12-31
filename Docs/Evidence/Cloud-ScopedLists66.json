@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T10:31:50.117080+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "831a9192c203300f115a75475d966f113960baaf",
+  "sourceFingerprint": "6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'DocumentListingTests|DocumentTests|DocumentListScopeTests|ScopeBoundaryTests|SessionTests|SharedContextTests|SliderOperationTests' --xunit-output artifacts/doclist66results.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_document_list_reference.py",
+    "python3 script/test_scope_boundary_reference.py",
+    "python3 script/test_installed_examples_reference.py"
+  ],
+  "summary": "The unmodified file list reported directories ending in .axiom as documents. The branch repair passed 14/14 per adapter but also returned an out-of-root alias and ignored recursive=false. The combined reader lists regular workspaces and permitted file aliases, skips broken and directory links, checks cancellation and retains existing sort order and hidden-file handling. All 50 XCTest, one Swift Testing, the original 14 and two new scoped listing checks per executable passed. Both inventory snapshots matched. The 68 scope cases, 12 domain guards, 14 imported evaluations and 11 guide checks per adapter passed.",
+  "details": {
+    "before": "c9197c3",
+    "incoming": "2e43129",
+    "newChecksPerProtocol": 2,
+    "scope": "All fixture workspaces and aliases were created in a private temporary tree. No user documents were involved."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-012": "document.list supports recursive=false and checks alias destinations with the same workspace root as document.open. Read-only checks with synthetic links and real documents.",
+    "FILES-001": "Directory enumeration checks regular types without decoding or modifying in-progress files. Cancellation and name preservation covered."
+  },
+  "files": [
+    {
+      "path": "logs/doclist66-before.json",
+      "bytes": 97438,
+      "sha256": "ba9f2098d9cf2ee83fa6aac93327c9bef74ad5999d22e3f0887bfc7742376744"
+    },
+    {
+      "path": "logs/doclist66-before.log",
+      "bytes": 5575,
+      "sha256": "19b82e302791157bfaab6ee6f524692611e42808bb9f328ca4268bb3b2730db2"
+    },
+    {
+      "path": "logs/doclist66-before.xml.orig",
+      "bytes": 1331,
+      "sha256": "10d18c7fa5945d55ea62c9521289f4a5e8ad987762a02b9a7f5b09f60ced9365"
+    },
+    {
+      "path": "logs/doclist66-incoming.log",
+      "bytes": 4443,
+      "sha256": "5ea9f8f16120da2d0a56e4564f012241f45a9b9170413c45321ff8a79b76ac1a"
+    },
+    {
+      "path": "logs/doclist66-incoming.json",
+      "bytes": 113400,
+      "sha256": "20f903900c8a4e8e44d6566a5a16a8e7c8a6caed9f6fa895f138dd2d6289f575"
+    },
+    {
+      "path": "logs/doclist66results-first.log",
+      "bytes": 7236,
+      "sha256": "ef6dd4b6fbc6f293df0b248986252d144abb07d333c98ca0eebce8e545eff0ff"
+    },
+    {
+      "path": "artifacts/doclist66-incoming.xml",
+      "bytes": 5301,
+      "sha256": "a8241d67e1650e1c9cfbf87af53ec72deefdb9c78a1653259a9c2b7faa7d2448"
+    },
+    {
+      "path": "artifacts/doclist66results.xml",
+      "bytes": 8023,
+      "sha256": "fd20735ff1e31f7ca29718f34e6694d2dff1ad48f82b4798485cf7518bee820c"
+    },
+    {
+      "path": "artifacts/doclist66results-swift-testing.xml",
+      "bytes": 311,
+      "sha256": "97ca3474b8dc2e5e82f171bc85a0f1443c6627135b1b0507395d9c99eb25e1c0"
+    },
+    {
+      "path": "artifacts/document-list/ReferenceResults.json",
+      "bytes": 111025,
+      "sha256": "4dd2ab744f8f141fd138aa4e337bb3fca5917b2fab30aa28d5e1d1fb8e518ac1"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 339863,
+      "sha256": "b85a324674f4a04643b3b27a28b94a6d8e78a8826b9d17c5d41886aff3e700ac"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 816705,
+      "sha256": "16751d163c2120c32ccbd3a3fd6417fa59592ea6d87b5f6e7543d25955dc058b"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ScopedLists66.zip",
+    "sha256": "6c20058f4585fdd2361a7b2db55a1f6706230d390d599ba2bbb9c89e369980f6",
+    "bytes": 126838
+  }
+}

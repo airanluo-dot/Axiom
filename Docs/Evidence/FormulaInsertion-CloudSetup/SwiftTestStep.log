@@ -1,0 +1,1436 @@
+2026-12-31T10:14:29.4339979Z ##[group]Run set -o pipefail
+2026-12-31T10:14:29.4340308Z [36;1mset -o pipefail[0m
+2026-12-31T10:14:29.4341717Z [36;1mswift test --parallel --filter 'FormulaInsertionBoundaryTests|FormulaStructuralEditingTests|FormulaFunctionContextTests|MatrixShortcutEditingTests|FormulaOperandBoundaryTests|FormulaNormalizedBoundaryTests' --xunit-output artifacts/formula-insertion-boundary/tests.xml 2>&1 | tee artifacts/formula-insertion-boundary/swift-tests.log[0m
+2026-12-31T10:14:29.4343500Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T10:14:29.4343807Z env:
+2026-12-31T10:14:29.4344501Z   AXIOM_FORMULA_BOUNDARY_FINGERPRINT: ebf600ea13ded741dfb6c9affc561245c47905c39e0d99efa64b24124c9cc3d9
+2026-12-31T10:14:29.4345320Z   AXIOM_FORMULA_BOUNDARY_OUTPUT: /home/runner/work/Axiom/Axiom/artifacts/formula-insertion-boundary/GeneratedCases.json
+2026-12-31T10:14:29.4345882Z ##[endgroup]
+2026-12-31T10:14:40.2441303Z Building for debugging...
+2026-12-31T10:14:40.3756390Z [0/74] Compiling CNativeMath Complex.c
+2026-12-31T10:14:40.4686735Z [1/74] Write swift-version-24593BA9C3E375BF.txt
+2026-12-31T10:14:40.8784435Z [2/74] Compiling CNativeMath InferenceTails.cpp
+2026-12-31T10:14:40.9575324Z [3/74] Compiling CNativeMath BigInteger.cpp
+2026-12-31T10:14:41.0914146Z [4/74] Compiling CNativeMath Decimal.cpp
+2026-12-31T10:14:41.3712005Z [5/74] Compiling CNativeMath Scientific.cpp
+2026-12-31T10:14:41.4309979Z [6/74] Compiling CNativeMath PolynomialRealRootCount.cpp
+2026-12-31T10:14:41.5929369Z [7/74] Compiling CNativeMath RationalProjection.cpp
+2026-12-31T10:14:41.6426089Z [8/74] Compiling CNativeMath NativeStatus.cpp
+2026-12-31T10:14:41.6426761Z [8/74] Copying Version.json
+2026-12-31T10:14:41.6427251Z [8/74] Copying workspace.schema.json
+2026-12-31T10:14:41.6427769Z [8/74] Copying strokes.schema.json
+2026-12-31T10:14:41.6428282Z [8/74] Copying plot-series.schema.json
+2026-12-31T10:14:41.6428782Z [8/74] Copying geometry.schema.json
+2026-12-31T10:14:41.6429339Z [8/74] Copying function-plugin.schema.json
+2026-12-31T10:14:41.6429872Z [8/74] Write sources
+2026-12-31T10:14:41.7936333Z [18/76] Compiling CNativeMath PolynomialFactorization.cpp
+2026-12-31T10:14:41.7996632Z [19/76] Write sources
+2026-12-31T10:14:42.0499541Z [29/81] Compiling CNativeMath Normal.cpp
+2026-12-31T10:14:42.0500176Z [30/81] Write sources
+2026-12-31T10:14:43.0031414Z [38/81] Compiling CNativeMath Polynomial.cpp
+2026-12-31T10:14:43.0313723Z [40/81] Emitting module AxiomResources
+2026-12-31T10:14:52.1227978Z [41/137] Compiling AxiomResources AxiomResourceBundle.swift
+2026-12-31T10:14:52.2818130Z [43/138] Compiling AxiomMath ArcSource.swift
+2026-12-31T10:14:52.2818953Z [44/138] Compiling AxiomMath BigInteger.swift
+2026-12-31T10:14:52.3625577Z [45/154] Compiling AxiomPlot PlotSeries.swift
+2026-12-31T10:14:52.3626604Z [46/154] Compiling AxiomPlot PlotSampleParameters.swift
+2026-12-31T10:14:52.3648453Z [47/154] Emitting module AxiomPlot
+2026-12-31T10:14:52.3650345Z /__w/Axiom/Axiom/Sources/AxiomPlot/Plot3D.swift:377:48: warning: will never be executed
+2026-12-31T10:14:52.3651090Z 375 |         } } }
+2026-12-31T10:14:52.3652877Z 376 |         var warnings = ["Center-refined marching tetrahedra approximates finite samples of a scalar field; unresolved subcell components and singularities may remain. A triangle is not a proof that every point of its interior belongs to a continuous surface."]
+2026-12-31T10:14:52.3656136Z 377 |         if rejectedRoots > 0 { warnings.append("Rejected \(rejectedRoots) sign-changing edges that did not demonstrate convergence toward zero; poles and nonzero steps are not returned as level surfaces.") }
+2026-12-31T10:14:52.3663497Z     |                          |                     `- warning: will never be executed
+2026-12-31T10:14:52.3664444Z     |                          `- note: condition always evaluates to false
+2026-12-31T10:14:52.3666535Z 378 |         if undefinedCells > 0 || undefinedFaces > 0 { warnings.append("Omitted \(undefinedCells) cells and \(undefinedFaces) faces with detected undefined samples. Their missing area remains unresolved.") }
+2026-12-31T10:14:52.3668163Z 379 |         if field.allSatisfy({ $0 == 0 }), allCentersZero {
+2026-12-31T10:14:52.3668587Z 
+2026-12-31T10:14:52.3669116Z /__w/Axiom/Axiom/Sources/AxiomPlot/SamplingSupport.swift:161:41: warning: will never be executed
+2026-12-31T10:14:52.3670185Z 159 |     guard !segments.isEmpty else { throw PlotError.noFiniteSamples }
+2026-12-31T10:14:52.3671784Z 160 |     var warnings = ["Adaptive finite parameter samples cannot prove continuity or resolve every subinterval feature."]
+2026-12-31T10:14:52.3673561Z 161 |     if unresolved > 0 { warnings.append("Split \(unresolved) parameter intervals whose continuity or curvature could not be resolved at the refinement limit.") }
+2026-12-31T10:14:52.3674976Z     |                   |                     `- warning: will never be executed
+2026-12-31T10:14:52.3675637Z     |                   `- note: condition always evaluates to false
+2026-12-31T10:14:52.3676945Z 162 |     if undefined > 0 { warnings.append("Excluded \(undefined) non-finite or undefined parameter samples; their intervals are not treated as connected curves.") }
+2026-12-31T10:14:52.3678733Z 163 |     return SampledParameterCurve(segments: segments.map { $0.map(\.point) }, parameters: segments.map { $0.map(\.parameters) },
+2026-12-31T10:14:52.3679608Z 
+2026-12-31T10:14:52.3680099Z /__w/Axiom/Axiom/Sources/AxiomPlot/SamplingSupport.swift:162:40: warning: will never be executed
+2026-12-31T10:14:52.3681458Z 160 |     var warnings = ["Adaptive finite parameter samples cannot prove continuity or resolve every subinterval feature."]
+2026-12-31T10:14:52.3683180Z 161 |     if unresolved > 0 { warnings.append("Split \(unresolved) parameter intervals whose continuity or curvature could not be resolved at the refinement limit.") }
+2026-12-31T10:14:52.3686362Z 162 |     if undefined > 0 { warnings.append("Excluded \(undefined) non-finite or undefined parameter samples; their intervals are not treated as connected curves.") }
+2026-12-31T10:14:52.3687683Z     |                  |                     `- warning: will never be executed
+2026-12-31T10:14:52.3688331Z     |                  `- note: condition always evaluates to false
+2026-12-31T10:14:52.3689446Z 163 |     return SampledParameterCurve(segments: segments.map { $0.map(\.point) }, parameters: segments.map { $0.map(\.parameters) },
+2026-12-31T10:14:52.3690609Z 164 |                                  evaluations: budget.count, warnings: warnings)
+2026-12-31T10:14:52.7922285Z [48/154] Compiling AxiomVersion resource_bundle_accessor.swift
+2026-12-31T10:14:53.4935463Z [49/154] Compiling AxiomPlot SamplingSupport.swift
+2026-12-31T10:14:53.7566333Z [50/155] Wrapping AST for AxiomResources for debugging
+2026-12-31T10:14:54.2175602Z [52/161] Emitting module AxiomPlotTests
+2026-12-31T10:14:55.1245623Z [53/162] Compiling AxiomDocument PlotInteractionConfiguration.swift
+2026-12-31T10:14:55.1246735Z [54/162] Compiling AxiomDocument SliderConfiguration.swift
+2026-12-31T10:14:55.1247738Z [55/162] Compiling AxiomDocument StatisticalChartConfiguration.swift
+2026-12-31T10:14:55.1285091Z [56/162] Compiling AxiomPlotTests PlotCancellationTests.swift
+2026-12-31T10:14:55.1285964Z [57/162] Compiling AxiomPlotTests PlotDomainCorrectnessTests.swift
+2026-12-31T10:14:55.1286830Z [58/162] Compiling AxiomPlotTests PlotParameterProvenanceTests.swift
+2026-12-31T10:14:55.1287612Z [59/162] Compiling AxiomPlotTests PlotSeriesTests.swift
+2026-12-31T10:14:55.2816090Z [60/165] Compiling AxiomPlotTests TangentPlaneNormalizationTests.swift
+2026-12-31T10:14:55.3615460Z [61/165] Compiling AxiomPlotTests PlotTests.swift
+2026-12-31T10:14:55.7775510Z [62/165] Compiling AxiomDocument ActionExecutionState.swift
+2026-12-31T10:14:55.7778944Z [63/165] Compiling AxiomDocument CameraConfiguration.swift
+2026-12-31T10:14:55.7779595Z [64/165] Compiling AxiomDocument DelimitedText.swift
+2026-12-31T10:14:55.7780163Z [65/165] Compiling AxiomDocument DocumentSchemas.swift
+2026-12-31T10:14:55.7780667Z [66/165] Emitting module AxiomDocument
+2026-12-31T10:14:57.2572948Z [71/166] Wrapping AST for AxiomPlotTests for debugging
+2026-12-31T10:14:57.3535463Z [72/166] Wrapping AST for AxiomPlot for debugging
+2026-12-31T10:14:58.4747467Z [74/166] Compiling AxiomDocument WorkspaceDocument.swift
+2026-12-31T10:14:58.4776259Z [75/166] Compiling AxiomDocument WorkspaceDocumentFields.swift
+2026-12-31T10:14:58.4777428Z [76/166] Compiling AxiomDocument resource_bundle_accessor.swift
+2026-12-31T10:14:58.7065391Z [77/167] Wrapping AST for AxiomDocument for debugging
+2026-12-31T10:14:59.4755377Z [79/177] Emitting module AxiomVersion
+2026-12-31T10:14:59.4785249Z [80/177] Compiling AxiomVersion ReleaseVersion.swift
+2026-12-31T10:14:59.6205257Z [81/181] Wrapping AST for AxiomVersion for debugging
+2026-12-31T10:14:59.7175095Z [83/181] Emitting module AxiomVersionTests
+2026-12-31T10:15:00.0365749Z [84/181] Compiling AxiomVersionTests UpdateSelectionTests.swift
+2026-12-31T10:15:00.0385134Z [85/181] Compiling AxiomVersionTests VersionTests.swift
+2026-12-31T10:15:00.2105510Z [86/182] Wrapping AST for AxiomVersionTests for debugging
+2026-12-31T10:15:00.3095450Z [88/182] Compiling AxiomMath NativeInferenceTails.swift
+2026-12-31T10:15:00.3096168Z [89/182] Compiling AxiomMath NativeMathBackend.swift
+2026-12-31T10:15:00.3096970Z [90/182] Compiling AxiomMath NativeNormal.swift
+2026-12-31T10:15:00.3097879Z [91/182] Compiling AxiomMath NativePolynomial.swift
+2026-12-31T10:15:00.3098781Z [92/182] Compiling AxiomMath NativeRationalConversion.swift
+2026-12-31T10:15:00.3099723Z [93/182] Compiling AxiomMath NativeRationalProjection.swift
+2026-12-31T10:15:00.3100580Z [94/182] Compiling AxiomMath NumericalCalculus.swift
+2026-12-31T10:15:00.3101374Z [95/182] Compiling AxiomMath NumericalLimits.swift
+2026-12-31T10:15:00.3102134Z [96/182] Compiling AxiomMath Parser.swift
+2026-12-31T10:15:00.3102856Z [97/182] Compiling AxiomMath PointValues.swift
+2026-12-31T10:15:00.3103621Z [98/182] Compiling AxiomMath Polynomial.swift
+2026-12-31T10:15:00.3104695Z [99/182] Compiling AxiomMath PolynomialExclusions.swift
+2026-12-31T10:15:00.3105354Z [100/182] Compiling AxiomMath RadianForm.swift
+2026-12-31T10:15:00.3105908Z [101/182] Compiling AxiomMath RadianReplay.swift
+2026-12-31T10:15:00.3106543Z [102/182] Compiling AxiomMath RadianSource.swift
+2026-12-31T10:15:00.3107194Z [103/182] Compiling AxiomMath RationalGraphAnalysis.swift
+2026-12-31T10:15:00.3107856Z [104/182] Compiling AxiomMath RationalGraphFeatures.swift
+2026-12-31T10:15:00.3108559Z [105/182] Compiling AxiomMath RationalPolynomialFactorization.swift
+2026-12-31T10:15:02.8025707Z [106/200] Emitting module AxiomDocumentTests
+2026-12-31T10:15:03.2604806Z [107/202] Compiling AxiomDocumentTests OfflineLibraryTests.swift
+2026-12-31T10:15:03.2606509Z [108/202] Compiling AxiomDocumentTests SchemaBundleTests.swift
+2026-12-31T10:15:03.2607745Z [109/202] Compiling AxiomDocumentTests SliderMetadataTests.swift
+2026-12-31T10:15:03.3747638Z [110/202] Compiling AxiomDocumentTests MarkdownCodeRangeTests.swift
+2026-12-31T10:15:03.3749516Z [111/202] Compiling AxiomDocumentTests MathNoteTokenizerTests.swift
+2026-12-31T10:15:03.3750528Z [112/202] Compiling AxiomDocumentTests NotebookMetadataTests.swift
+2026-12-31T10:15:03.3751524Z [113/202] Compiling AxiomDocumentTests CameraMetadataTests.swift
+2026-12-31T10:15:03.3759500Z [114/202] Compiling AxiomDocumentTests DelimitedUnicodeTests.swift
+2026-12-31T10:15:03.3760828Z [115/202] Compiling AxiomDocumentTests DocumentTests.swift
+2026-12-31T10:15:03.4128111Z [116/202] Compiling AxiomMath HighPrecision.swift
+2026-12-31T10:15:03.4130228Z [117/202] Compiling AxiomMath ImproperQuadrature.swift
+2026-12-31T10:15:03.4131338Z [118/202] Compiling AxiomMath IntegralShape.swift
+2026-12-31T10:15:03.4132263Z [119/202] Compiling AxiomMath LazyListControl.swift
+2026-12-31T10:15:03.4133090Z [120/202] Compiling AxiomMath Learning.swift
+2026-12-31T10:15:03.4134106Z [121/202] Compiling AxiomMath LearningAlgebra.swift
+2026-12-31T10:15:03.4134975Z [122/202] Compiling AxiomMath ListOperations.swift
+2026-12-31T10:15:03.4135844Z [123/202] Compiling AxiomMath ListStatistics.swift
+2026-12-31T10:15:03.4137002Z [124/202] Compiling AxiomMath MathEngine.swift
+2026-12-31T10:15:03.4137815Z [125/202] Compiling AxiomMath MathMatrix.swift
+2026-12-31T10:15:03.4138592Z [126/202] Compiling AxiomMath MathTypes.swift
+2026-12-31T10:15:03.4139458Z [127/202] Compiling AxiomMath MatrixAccumulation.swift
+2026-12-31T10:15:03.4140471Z [128/202] Compiling AxiomMath MatrixBuiltins.swift
+2026-12-31T10:15:03.4141385Z [129/202] Compiling AxiomMath MatrixComprehension.swift
+2026-12-31T10:15:03.4142771Z [130/202] Compiling AxiomMath MatrixQuadrature.swift
+2026-12-31T10:15:03.4144044Z [131/202] Compiling AxiomMath NativeComplexArithmetic.swift
+2026-12-31T10:15:03.4145023Z [132/202] Compiling AxiomMath NativeComplexElementary.swift
+2026-12-31T10:15:03.4145980Z [133/202] Compiling AxiomMath NativeComplexHyperbolic.swift
+2026-12-31T10:15:03.6467773Z [134/202] Compiling AxiomDocumentTests TimerMetadataTests.swift
+2026-12-31T10:15:03.6469972Z [135/202] Compiling AxiomDocumentTests WorkspaceFieldValidationTests.swift
+2026-12-31T10:15:03.7198039Z [136/203] Wrapping AST for AxiomDocumentTests for debugging
+2026-12-31T10:15:06.9287056Z [152/203] Compiling AxiomMath FunctionDerivatives.swift
+2026-12-31T10:15:06.9287799Z [153/203] Compiling AxiomMath GeometryArithmetic.swift
+2026-12-31T10:15:06.9288479Z [154/203] Compiling AxiomMath GeometryFunctions.swift
+2026-12-31T10:15:06.9289126Z [155/203] Compiling AxiomMath GeometryTransforms.swift
+2026-12-31T10:15:06.9289769Z [156/203] Compiling AxiomMath GeometryValues.swift
+2026-12-31T10:15:06.9290318Z [157/203] Emitting module AxiomMath
+2026-12-31T10:15:08.7432481Z [158/203] Compiling AxiomMath RegressionExpressions.swift
+2026-12-31T10:15:08.7434204Z [159/203] Compiling AxiomMath RegressionValues.swift
+2026-12-31T10:15:08.7435060Z [160/203] Compiling AxiomMath ScalarElementary.swift
+2026-12-31T10:15:08.7435699Z [161/203] Compiling AxiomMath ScopedEvaluation.swift
+2026-12-31T10:15:08.7436274Z [162/203] Compiling AxiomMath SeriesAnalysis.swift
+2026-12-31T10:15:08.7436730Z [163/203] Compiling AxiomMath SeriesRecognition.swift
+2026-12-31T10:15:08.7437393Z [164/203] Compiling AxiomMath SimulationExpressions.swift
+2026-12-31T10:15:08.7437842Z [165/203] Compiling AxiomMath SpatialArithmetic.swift
+2026-12-31T10:15:08.7438207Z [166/203] Compiling AxiomMath SpatialFunctions.swift
+2026-12-31T10:15:08.7438544Z [167/203] Compiling AxiomMath SpatialMetrics.swift
+2026-12-31T10:15:08.7438887Z [168/203] Compiling AxiomMath SpatialTransforms.swift
+2026-12-31T10:15:08.7439226Z [169/203] Compiling AxiomMath SpatialValues.swift
+2026-12-31T10:15:08.7439579Z [170/203] Compiling AxiomMath StatisticalExpressions.swift
+2026-12-31T10:15:08.7439940Z [171/203] Compiling AxiomMath StatisticalValues.swift
+2026-12-31T10:15:08.7440273Z [172/203] Compiling AxiomMath Symbolic.swift
+2026-12-31T10:15:08.7440627Z [173/203] Compiling AxiomMath SymbolicIntegrationContext.swift
+2026-12-31T10:15:08.7441008Z [174/203] Compiling AxiomMath ThirdPartyNotices.swift
+2026-12-31T10:15:08.7441332Z [175/203] Compiling AxiomMath ToneValues.swift
+2026-12-31T10:15:08.8876574Z [176/204] Wrapping AST for AxiomMath for debugging
+2026-12-31T10:15:10.0758691Z [178/286] Compiling AxiomMathTests NativePolynomialFactorTests.swift
+2026-12-31T10:15:10.0760214Z [179/286] Compiling AxiomMathTests NativePolynomialSolveTests.swift
+2026-12-31T10:15:10.0761517Z [180/286] Compiling AxiomMathTests NativeRationalConversionTests.swift
+2026-12-31T10:15:10.0762646Z [181/286] Compiling AxiomMathTests NestedConditionalComponentShapeTests.swift
+2026-12-31T10:15:10.6961061Z [182/290] Emitting module AxiomRecognition
+2026-12-31T10:15:10.7920749Z [183/290] Emitting module AxiomNumerics
+2026-12-31T10:15:18.1846075Z [188/294] Compiling AxiomNumerics StatisticalPlots.swift
+2026-12-31T10:15:18.1847530Z [189/294] Compiling AxiomNumerics Statistics.swift
+2026-12-31T10:15:18.1848296Z [190/294] Compiling AxiomNumerics SummaryInference.swift
+2026-12-31T10:15:18.1849142Z [191/294] Compiling AxiomNumerics TwoProportionInference.swift
+2026-12-31T10:15:18.2135942Z [195/294] Compiling AxiomRecognition StrokeLayoutRecognition.swift
+2026-12-31T10:15:18.9547068Z [196/294] Compiling AxiomMathTests NumericalLimitsTests.swift
+2026-12-31T10:15:18.9547969Z [197/294] Compiling AxiomMathTests PairedListStatisticsTests.swift
+2026-12-31T10:15:18.9548887Z [198/294] Compiling AxiomMathTests PlanarConstructionAccuracyTests.swift
+2026-12-31T10:15:18.9549811Z [199/294] Compiling AxiomMathTests PolynomialExclusionTests.swift
+2026-12-31T10:15:20.3695714Z [200/294] Compiling AxiomMathTests MatrixBasisTests.swift
+2026-12-31T10:15:20.3715315Z [201/294] Compiling AxiomMathTests MatrixInputTests.swift
+2026-12-31T10:15:20.3734931Z [202/294] Compiling AxiomMathTests MatrixQuadratureTests.swift
+2026-12-31T10:15:20.3754988Z [203/294] Compiling AxiomMathTests NativeInferenceTailTests.swift
+2026-12-31T10:15:20.3775018Z [204/294] Compiling AxiomMathTests NativeMathIntegrationTests.swift
+2026-12-31T10:15:20.7115507Z [206/322] Compiling AxiomNumericsTests AdaptiveODETests.swift
+2026-12-31T10:15:20.7118177Z [207/322] Compiling AxiomNumericsTests BoxPlotFencePrecisionTests.swift
+2026-12-31T10:15:20.7121662Z [208/322] Compiling AxiomNumericsTests DiscreteMeasureTests.swift
+2026-12-31T10:15:20.7123425Z [209/322] Compiling AxiomNumericsTests DistributionDensityScalingTests.swift
+2026-12-31T10:15:20.7125329Z [210/322] Compiling AxiomNumericsTests DistributionMomentScalingTests.swift
+2026-12-31T10:15:20.7127916Z [211/322] Compiling AxiomNumericsTests LinearModelInferenceTests.swift
+2026-12-31T10:15:20.7130396Z [212/322] Compiling AxiomNumericsTests LinearRegressionInferenceTests.swift
+2026-12-31T10:15:20.7132726Z [213/322] Compiling AxiomNumericsTests ListSummaryScalingTests.swift
+2026-12-31T10:15:20.7135486Z [214/322] Compiling AxiomNumericsTests MatrixEliminationTests.swift
+2026-12-31T10:15:20.7138512Z [215/322] Compiling AxiomNumericsTests MatrixRangeReplayTests.swift
+2026-12-31T10:15:21.1515900Z [216/323] Wrapping AST for AxiomNumerics for debugging
+2026-12-31T10:15:21.2560596Z [218/323] Emitting module AxiomNumericsTests
+2026-12-31T10:15:23.1235681Z [219/342] Emitting module AxiomGeometry
+2026-12-31T10:15:24.2605583Z [220/344] Emitting module AxiomMathTests
+2026-12-31T10:15:24.5035696Z [221/361] Emitting module AxiomRecognitionTests
+2026-12-31T10:15:26.8346111Z [222/364] Compiling AxiomRecognitionTests FormulaRecognitionContractTests.swift
+2026-12-31T10:15:26.8347360Z [223/364] Compiling AxiomRecognitionTests FormulaResourcePathTests.swift
+2026-12-31T10:15:27.1265793Z [224/364] Compiling AxiomRecognitionTests StrokeFormulaProposalTests.swift
+2026-12-31T10:15:27.1267432Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/NormalTailAccuracyTests.swift:46:14: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.1268967Z  44 |         let cases: [(Double, Double)] = [
+2026-12-31T10:15:27.1269850Z  45 |             (.leastNonzeroMagnitude, -0x1.33bd3f27fcd03p+5),
+2026-12-31T10:15:27.1270719Z  46 |             (1e-320, -0x1.32272b3016ccdp+5), (1e-300, -0x1.286074064c26ep+5),
+2026-12-31T10:15:27.1271799Z     |              `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.1272708Z  47 |             (1e-30, -0x1.6ed94a4dacdc8p+3),
+2026-12-31T10:15:27.1273433Z  48 |             (Double(0.5).nextDown, -0x1.40d931ff62706p-53),
+2026-12-31T10:15:27.1337379Z [225/364] Compiling AxiomRecognitionTests StrokeLayoutRecognitionTests.swift
+2026-12-31T10:15:27.1386669Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/NormalTailAccuracyTests.swift:46:14: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.1388380Z  44 |         let cases: [(Double, Double)] = [
+2026-12-31T10:15:27.1389406Z  45 |             (.leastNonzeroMagnitude, -0x1.33bd3f27fcd03p+5),
+2026-12-31T10:15:27.1390473Z  46 |             (1e-320, -0x1.32272b3016ccdp+5), (1e-300, -0x1.286074064c26ep+5),
+2026-12-31T10:15:27.1391690Z     |              `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.1393260Z  47 |             (1e-30, -0x1.6ed94a4dacdc8p+3),
+2026-12-31T10:15:27.1394426Z  48 |             (Double(0.5).nextDown, -0x1.40d931ff62706p-53),
+2026-12-31T10:15:27.1515528Z [226/364] Compiling AxiomNumericsTests NormalIntervalAccuracyTests.swift
+2026-12-31T10:15:27.1546704Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/NormalTailAccuracyTests.swift:46:14: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.1566163Z  44 |         let cases: [(Double, Double)] = [
+2026-12-31T10:15:27.1566736Z  45 |             (.leastNonzeroMagnitude, -0x1.33bd3f27fcd03p+5),
+2026-12-31T10:15:27.1567384Z  46 |             (1e-320, -0x1.32272b3016ccdp+5), (1e-300, -0x1.286074064c26ep+5),
+2026-12-31T10:15:27.1568266Z     |              `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.1569033Z  47 |             (1e-30, -0x1.6ed94a4dacdc8p+3),
+2026-12-31T10:15:27.1569582Z  48 |             (Double(0.5).nextDown, -0x1.40d931ff62706p-53),
+2026-12-31T10:15:27.1745615Z [227/364] Compiling AxiomNumericsTests NormalTailAccuracyTests.swift
+2026-12-31T10:15:27.1747187Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/NormalTailAccuracyTests.swift:46:14: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.1748515Z  44 |         let cases: [(Double, Double)] = [
+2026-12-31T10:15:27.1749208Z  45 |             (.leastNonzeroMagnitude, -0x1.33bd3f27fcd03p+5),
+2026-12-31T10:15:27.1750031Z  46 |             (1e-320, -0x1.32272b3016ccdp+5), (1e-300, -0x1.286074064c26ep+5),
+2026-12-31T10:15:27.1751009Z     |              `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.1751850Z  47 |             (1e-30, -0x1.6ed94a4dacdc8p+3),
+2026-12-31T10:15:27.1752520Z  48 |             (Double(0.5).nextDown, -0x1.40d931ff62706p-53),
+2026-12-31T10:15:27.1885707Z [228/364] Compiling AxiomNumericsTests NumericalBoundaryTests.swift
+2026-12-31T10:15:27.1999476Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/NormalTailAccuracyTests.swift:46:14: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.2001221Z  44 |         let cases: [(Double, Double)] = [
+2026-12-31T10:15:27.2002114Z  45 |             (.leastNonzeroMagnitude, -0x1.33bd3f27fcd03p+5),
+2026-12-31T10:15:27.2003160Z  46 |             (1e-320, -0x1.32272b3016ccdp+5), (1e-300, -0x1.286074064c26ep+5),
+2026-12-31T10:15:27.2004584Z     |              `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.2005671Z  47 |             (1e-30, -0x1.6ed94a4dacdc8p+3),
+2026-12-31T10:15:27.2006549Z  48 |             (Double(0.5).nextDown, -0x1.40d931ff62706p-53),
+2026-12-31T10:15:27.2076407Z [229/364] Compiling AxiomNumericsTests NumericsTests.swift
+2026-12-31T10:15:27.2084046Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/NormalTailAccuracyTests.swift:46:14: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.2085795Z  44 |         let cases: [(Double, Double)] = [
+2026-12-31T10:15:27.2086606Z  45 |             (.leastNonzeroMagnitude, -0x1.33bd3f27fcd03p+5),
+2026-12-31T10:15:27.2087507Z  46 |             (1e-320, -0x1.32272b3016ccdp+5), (1e-300, -0x1.286074064c26ep+5),
+2026-12-31T10:15:27.2088556Z     |              `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.2089539Z  47 |             (1e-30, -0x1.6ed94a4dacdc8p+3),
+2026-12-31T10:15:27.2090343Z  48 |             (Double(0.5).nextDown, -0x1.40d931ff62706p-53),
+2026-12-31T10:15:27.7467528Z [230/364] Compiling AxiomGeometry RationalConicPolynomial.swift
+2026-12-31T10:15:27.7469797Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:72:24: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.7471623Z  70 |             XCTAssertEqual(gram[0, 1], 0, accuracy: 2e-14)
+2026-12-31T10:15:27.7472605Z  71 |             XCTAssertEqual(gram[1, 1], 1, accuracy: 2e-14)
+2026-12-31T10:15:27.7474126Z  72 |             let tiny = 1e-322
+2026-12-31T10:15:27.7475193Z     |                        `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.7476631Z  73 |             let small = try Matrix([[0, tiny], [tiny, 0]]).eigendecompositionSymmetric(maxIterations: budget)
+2026-12-31T10:15:27.7477885Z  74 |             XCTAssertEqual(small.eigenvalues, [-tiny, tiny])
+2026-12-31T10:15:27.7478925Z 
+2026-12-31T10:15:27.7480101Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:87:46: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.7481693Z  85 |         }
+2026-12-31T10:15:27.7482643Z  86 |         XCTAssertThrowsError(try Matrix([[1]]).eigendecompositionSymmetric(maxIterations: 0))
+2026-12-31T10:15:27.7484310Z  87 |         XCTAssertThrowsError(try Matrix([[0, 1e-322], [0, 0]]).eigendecompositionSymmetric())
+2026-12-31T10:15:27.7486057Z     |                                              `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.7487140Z  88 |     }
+2026-12-31T10:15:27.7487689Z  89 | 
+2026-12-31T10:15:27.8077600Z [231/364] Compiling AxiomRecognitionTests NativeFormulaResourcePathTests.swift
+2026-12-31T10:15:27.8207160Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:72:24: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.8209109Z  70 |             XCTAssertEqual(gram[0, 1], 0, accuracy: 2e-14)
+2026-12-31T10:15:27.8210176Z  71 |             XCTAssertEqual(gram[1, 1], 1, accuracy: 2e-14)
+2026-12-31T10:15:27.8210924Z  72 |             let tiny = 1e-322
+2026-12-31T10:15:27.8211764Z     |                        `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.8212978Z  73 |             let small = try Matrix([[0, tiny], [tiny, 0]]).eigendecompositionSymmetric(maxIterations: budget)
+2026-12-31T10:15:27.8214229Z  74 |             XCTAssertEqual(small.eigenvalues, [-tiny, tiny])
+2026-12-31T10:15:27.8214921Z 
+2026-12-31T10:15:27.8216065Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:87:46: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.8217634Z  85 |         }
+2026-12-31T10:15:27.8218602Z  86 |         XCTAssertThrowsError(try Matrix([[1]]).eigendecompositionSymmetric(maxIterations: 0))
+2026-12-31T10:15:27.8220038Z  87 |         XCTAssertThrowsError(try Matrix([[0, 1e-322], [0, 0]]).eigendecompositionSymmetric())
+2026-12-31T10:15:27.8221487Z     |                                              `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.8222861Z  88 |     }
+2026-12-31T10:15:27.8223391Z  89 | 
+2026-12-31T10:15:27.8738153Z [232/364] Compiling AxiomRecognitionTests NativeImageRecognitionTests.swift
+2026-12-31T10:15:27.8837496Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:72:24: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.8839491Z  70 |             XCTAssertEqual(gram[0, 1], 0, accuracy: 2e-14)
+2026-12-31T10:15:27.8840552Z  71 |             XCTAssertEqual(gram[1, 1], 1, accuracy: 2e-14)
+2026-12-31T10:15:27.8841397Z  72 |             let tiny = 1e-322
+2026-12-31T10:15:27.8842316Z     |                        `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.8843666Z  73 |             let small = try Matrix([[0, tiny], [tiny, 0]]).eigendecompositionSymmetric(maxIterations: budget)
+2026-12-31T10:15:27.8845076Z  74 |             XCTAssertEqual(small.eigenvalues, [-tiny, tiny])
+2026-12-31T10:15:27.8845558Z 
+2026-12-31T10:15:27.8846545Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:87:46: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.8848221Z  85 |         }
+2026-12-31T10:15:27.8848938Z  86 |         XCTAssertThrowsError(try Matrix([[1]]).eigendecompositionSymmetric(maxIterations: 0))
+2026-12-31T10:15:27.8850084Z  87 |         XCTAssertThrowsError(try Matrix([[0, 1e-322], [0, 0]]).eigendecompositionSymmetric())
+2026-12-31T10:15:27.8851241Z     |                                              `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.8852320Z  88 |     }
+2026-12-31T10:15:27.8852632Z  89 | 
+2026-12-31T10:15:27.9372754Z [233/364] Compiling AxiomRecognitionTests NativeStrokeRecognitionTests.swift
+2026-12-31T10:15:27.9491380Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:72:24: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.9495834Z  70 |             XCTAssertEqual(gram[0, 1], 0, accuracy: 2e-14)
+2026-12-31T10:15:27.9496729Z  71 |             XCTAssertEqual(gram[1, 1], 1, accuracy: 2e-14)
+2026-12-31T10:15:27.9497492Z  72 |             let tiny = 1e-322
+2026-12-31T10:15:27.9498425Z     |                        `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.9499781Z  73 |             let small = try Matrix([[0, tiny], [tiny, 0]]).eigendecompositionSymmetric(maxIterations: budget)
+2026-12-31T10:15:27.9500940Z  74 |             XCTAssertEqual(small.eigenvalues, [-tiny, tiny])
+2026-12-31T10:15:27.9501572Z 
+2026-12-31T10:15:27.9502668Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:87:46: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.9504399Z  85 |         }
+2026-12-31T10:15:27.9505131Z  86 |         XCTAssertThrowsError(try Matrix([[1]]).eigendecompositionSymmetric(maxIterations: 0))
+2026-12-31T10:15:27.9506266Z  87 |         XCTAssertThrowsError(try Matrix([[0, 1e-322], [0, 0]]).eigendecompositionSymmetric())
+2026-12-31T10:15:27.9507416Z     |                                              `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:27.9508180Z  88 |     }
+2026-12-31T10:15:27.9508453Z  89 | 
+2026-12-31T10:15:28.0005332Z [234/364] Compiling AxiomRecognitionTests RecognitionContractTests.swift
+2026-12-31T10:15:28.0066962Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:72:24: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.0068601Z  70 |             XCTAssertEqual(gram[0, 1], 0, accuracy: 2e-14)
+2026-12-31T10:15:28.0069332Z  71 |             XCTAssertEqual(gram[1, 1], 1, accuracy: 2e-14)
+2026-12-31T10:15:28.0069966Z  72 |             let tiny = 1e-322
+2026-12-31T10:15:28.0070970Z     |                        `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.0072213Z  73 |             let small = try Matrix([[0, tiny], [tiny, 0]]).eigendecompositionSymmetric(maxIterations: budget)
+2026-12-31T10:15:28.0073228Z  74 |             XCTAssertEqual(small.eigenvalues, [-tiny, tiny])
+2026-12-31T10:15:28.0073741Z 
+2026-12-31T10:15:28.0074977Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:87:46: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.0076597Z  85 |         }
+2026-12-31T10:15:28.0077489Z  86 |         XCTAssertThrowsError(try Matrix([[1]]).eigendecompositionSymmetric(maxIterations: 0))
+2026-12-31T10:15:28.0078890Z  87 |         XCTAssertThrowsError(try Matrix([[0, 1e-322], [0, 0]]).eigendecompositionSymmetric())
+2026-12-31T10:15:28.0080279Z     |                                              `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.0081296Z  88 |     }
+2026-12-31T10:15:28.0081829Z  89 | 
+2026-12-31T10:15:28.0635362Z [235/364] Compiling AxiomRecognitionTests RecognitionRecoveryTests.swift
+2026-12-31T10:15:28.0748902Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:72:24: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.0750658Z  70 |             XCTAssertEqual(gram[0, 1], 0, accuracy: 2e-14)
+2026-12-31T10:15:28.0754718Z  71 |             XCTAssertEqual(gram[1, 1], 1, accuracy: 2e-14)
+2026-12-31T10:15:28.0755330Z  72 |             let tiny = 1e-322
+2026-12-31T10:15:28.0756130Z     |                        `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.0757640Z  73 |             let small = try Matrix([[0, tiny], [tiny, 0]]).eigendecompositionSymmetric(maxIterations: budget)
+2026-12-31T10:15:28.0758603Z  74 |             XCTAssertEqual(small.eigenvalues, [-tiny, tiny])
+2026-12-31T10:15:28.0759036Z 
+2026-12-31T10:15:28.0760088Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/LinearAlgebraStabilityTests.swift:87:46: warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.0761348Z  85 |         }
+2026-12-31T10:15:28.0762054Z  86 |         XCTAssertThrowsError(try Matrix([[1]]).eigendecompositionSymmetric(maxIterations: 0))
+2026-12-31T10:15:28.0763182Z  87 |         XCTAssertThrowsError(try Matrix([[0, 1e-322], [0, 0]]).eigendecompositionSymmetric())
+2026-12-31T10:15:28.0764517Z     |                                              `- warning: '1e-322' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.0765327Z  88 |     }
+2026-12-31T10:15:28.0765646Z  89 | 
+2026-12-31T10:15:28.1375503Z [236/364] Compiling AxiomNumericsTests PairedDescriptiveTests.swift
+2026-12-31T10:15:28.1377035Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/StatisticalPlotTests.swift:121:69: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.1378446Z 119 |         XCTAssertEqual(histogram.bins.count, 1)
+2026-12-31T10:15:28.1379112Z 120 |         XCTAssertEqual(histogram.bins[0].count, 2)
+2026-12-31T10:15:28.1379893Z 121 |         XCTAssertEqual(histogram.bins[0].density, 1e-307, accuracy: 1e-320)
+2026-12-31T10:15:28.1381060Z     |                                                                     `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.1382138Z 122 |         let box = try StatisticalPlots.boxplot([-1e308, 0, 1e308])
+2026-12-31T10:15:28.1382883Z 123 |         XCTAssertEqual(box.firstQuartile, -1e308)
+2026-12-31T10:15:28.1535207Z [237/364] Compiling AxiomNumericsTests PolynomialIsolationTests.swift
+2026-12-31T10:15:28.1625929Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/StatisticalPlotTests.swift:121:69: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.1627561Z 119 |         XCTAssertEqual(histogram.bins.count, 1)
+2026-12-31T10:15:28.1628363Z 120 |         XCTAssertEqual(histogram.bins[0].count, 2)
+2026-12-31T10:15:28.1629238Z 121 |         XCTAssertEqual(histogram.bins[0].density, 1e-307, accuracy: 1e-320)
+2026-12-31T10:15:28.1630619Z     |                                                                     `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.1631661Z 122 |         let box = try StatisticalPlots.boxplot([-1e308, 0, 1e308])
+2026-12-31T10:15:28.1632338Z 123 |         XCTAssertEqual(box.firstQuartile, -1e308)
+2026-12-31T10:15:28.1746109Z [238/364] Compiling AxiomNumericsTests SmallEigenTests.swift
+2026-12-31T10:15:28.1776271Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/StatisticalPlotTests.swift:121:69: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.1778199Z 119 |         XCTAssertEqual(histogram.bins.count, 1)
+2026-12-31T10:15:28.1779135Z 120 |         XCTAssertEqual(histogram.bins[0].count, 2)
+2026-12-31T10:15:28.1780010Z 121 |         XCTAssertEqual(histogram.bins[0].density, 1e-307, accuracy: 1e-320)
+2026-12-31T10:15:28.1781238Z     |                                                                     `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.1782770Z 122 |         let box = try StatisticalPlots.boxplot([-1e308, 0, 1e308])
+2026-12-31T10:15:28.1783629Z 123 |         XCTAssertEqual(box.firstQuartile, -1e308)
+2026-12-31T10:15:28.1946905Z [239/364] Compiling AxiomNumericsTests StatisticalPlotTests.swift
+2026-12-31T10:15:28.1949104Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/StatisticalPlotTests.swift:121:69: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.1951043Z 119 |         XCTAssertEqual(histogram.bins.count, 1)
+2026-12-31T10:15:28.1951794Z 120 |         XCTAssertEqual(histogram.bins[0].count, 2)
+2026-12-31T10:15:28.1952672Z 121 |         XCTAssertEqual(histogram.bins[0].density, 1e-307, accuracy: 1e-320)
+2026-12-31T10:15:28.1954050Z     |                                                                     `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.1955458Z 122 |         let box = try StatisticalPlots.boxplot([-1e308, 0, 1e308])
+2026-12-31T10:15:28.1956252Z 123 |         XCTAssertEqual(box.firstQuartile, -1e308)
+2026-12-31T10:15:28.2065735Z [240/364] Compiling AxiomNumericsTests SummaryInferenceTests.swift
+2026-12-31T10:15:28.2153016Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/StatisticalPlotTests.swift:121:69: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.2155236Z 119 |         XCTAssertEqual(histogram.bins.count, 1)
+2026-12-31T10:15:28.2156254Z 120 |         XCTAssertEqual(histogram.bins[0].count, 2)
+2026-12-31T10:15:28.2157177Z 121 |         XCTAssertEqual(histogram.bins[0].density, 1e-307, accuracy: 1e-320)
+2026-12-31T10:15:28.2158460Z     |                                                                     `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.2159650Z 122 |         let box = try StatisticalPlots.boxplot([-1e308, 0, 1e308])
+2026-12-31T10:15:28.2160512Z 123 |         XCTAssertEqual(box.firstQuartile, -1e308)
+2026-12-31T10:15:28.2236908Z [241/364] Compiling AxiomNumericsTests TwoProportionInferenceTests.swift
+2026-12-31T10:15:28.2267626Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/StatisticalPlotTests.swift:121:69: warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.2269542Z 119 |         XCTAssertEqual(histogram.bins.count, 1)
+2026-12-31T10:15:28.2270497Z 120 |         XCTAssertEqual(histogram.bins[0].count, 2)
+2026-12-31T10:15:28.2271453Z 121 |         XCTAssertEqual(histogram.bins[0].density, 1e-307, accuracy: 1e-320)
+2026-12-31T10:15:28.2272708Z     |                                                                     `- warning: '1e-320' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:28.2274009Z 122 |         let box = try StatisticalPlots.boxplot([-1e308, 0, 1e308])
+2026-12-31T10:15:28.2275187Z 123 |         XCTAssertEqual(box.firstQuartile, -1e308)
+2026-12-31T10:15:29.8857628Z [246/364] Compiling AxiomRecognitionTests FastRecognitionRecoveryPolicyTests.swift
+2026-12-31T10:15:29.8860226Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/DistributionMomentScalingTests.swift:8:54: warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.8862341Z  6 |         // Independent Decimal.from_float references at 1400 digits. The
+2026-12-31T10:15:29.8863290Z  7 |         // symmetric mean is also exactly one half for every positive shape.
+2026-12-31T10:15:29.8864479Z  8 |         for (shape, variance, deviation) in [(1e308, 1.25e-309, 3.5355339059327374e-155),
+2026-12-31T10:15:29.8865727Z    |                                                      `- warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.8866763Z  9 |                                               (1e200, 1.25e-201, 3.5355339059327375e-101)] {
+2026-12-31T10:15:29.8867657Z 10 |             let result = try Distribution.beta(alpha: shape, beta: shape).summary()
+2026-12-31T10:15:29.9048274Z [247/364] Compiling AxiomRecognitionTests FormulaDrawingRecognitionContractTests.swift
+2026-12-31T10:15:29.9088731Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/DistributionMomentScalingTests.swift:8:54: warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.9095007Z  6 |         // Independent Decimal.from_float references at 1400 digits. The
+2026-12-31T10:15:29.9115001Z  7 |         // symmetric mean is also exactly one half for every positive shape.
+2026-12-31T10:15:29.9119071Z  8 |         for (shape, variance, deviation) in [(1e308, 1.25e-309, 3.5355339059327374e-155),
+2026-12-31T10:15:29.9120129Z    |                                                      `- warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.9121060Z  9 |                                               (1e200, 1.25e-201, 3.5355339059327375e-101)] {
+2026-12-31T10:15:29.9121873Z 10 |             let result = try Distribution.beta(alpha: shape, beta: shape).summary()
+2026-12-31T10:15:29.9326304Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/DistributionMomentScalingTests.swift:8:54: warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.9336598Z  6 |         // Independent Decimal.from_float references at 1400 digits. The
+2026-12-31T10:15:29.9351083Z  7 |         // symmetric mean is also exactly one half for every positive shape.
+2026-12-31T10:15:29.9354745Z  8 |         for (shape, variance, deviation) in [(1e308, 1.25e-309, 3.5355339059327374e-155),
+2026-12-31T10:15:29.9355868Z    |                                                      `- warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.9356872Z  9 |                                               (1e200, 1.25e-201, 3.5355339059327375e-101)] {
+2026-12-31T10:15:29.9357720Z 10 |             let result = try Distribution.beta(alpha: shape, beta: shape).summary()
+2026-12-31T10:15:29.9556326Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/DistributionMomentScalingTests.swift:8:54: warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.9558075Z  6 |         // Independent Decimal.from_float references at 1400 digits. The
+2026-12-31T10:15:29.9563119Z  7 |         // symmetric mean is also exactly one half for every positive shape.
+2026-12-31T10:15:29.9564318Z  8 |         for (shape, variance, deviation) in [(1e308, 1.25e-309, 3.5355339059327374e-155),
+2026-12-31T10:15:29.9565603Z    |                                                      `- warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.9566640Z  9 |                                               (1e200, 1.25e-201, 3.5355339059327375e-101)] {
+2026-12-31T10:15:29.9567528Z 10 |             let result = try Distribution.beta(alpha: shape, beta: shape).summary()
+2026-12-31T10:15:29.9805675Z [250/364] Compiling AxiomRecognitionTests HandwritingFormulaRecoveryTests.swift
+2026-12-31T10:15:29.9825774Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/DistributionMomentScalingTests.swift:8:54: warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.9827548Z  6 |         // Independent Decimal.from_float references at 1400 digits. The
+2026-12-31T10:15:29.9835004Z  7 |         // symmetric mean is also exactly one half for every positive shape.
+2026-12-31T10:15:29.9855045Z  8 |         for (shape, variance, deviation) in [(1e308, 1.25e-309, 3.5355339059327374e-155),
+2026-12-31T10:15:29.9856586Z    |                                                      `- warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:29.9857576Z  9 |                                               (1e200, 1.25e-201, 3.5355339059327375e-101)] {
+2026-12-31T10:15:29.9858450Z 10 |             let result = try Distribution.beta(alpha: shape, beta: shape).summary()
+2026-12-31T10:15:30.0055886Z [251/364] Compiling AxiomRecognitionTests MathLayoutRecognitionTests.swift
+2026-12-31T10:15:30.0057955Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/DistributionMomentScalingTests.swift:8:54: warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:30.0059493Z  6 |         // Independent Decimal.from_float references at 1400 digits. The
+2026-12-31T10:15:30.0060370Z  7 |         // symmetric mean is also exactly one half for every positive shape.
+2026-12-31T10:15:30.0061944Z  8 |         for (shape, variance, deviation) in [(1e308, 1.25e-309, 3.5355339059327374e-155),
+2026-12-31T10:15:30.0063193Z    |                                                      `- warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:30.0064448Z  9 |                                               (1e200, 1.25e-201, 3.5355339059327375e-101)] {
+2026-12-31T10:15:30.0065420Z 10 |             let result = try Distribution.beta(alpha: shape, beta: shape).summary()
+2026-12-31T10:15:30.0265705Z [252/364] Compiling AxiomGeometry Primitives.swift
+2026-12-31T10:15:30.0305840Z /__w/Axiom/Axiom/Tests/AxiomNumericsTests/DistributionMomentScalingTests.swift:8:54: warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:30.0308492Z  6 |         // Independent Decimal.from_float references at 1400 digits. The
+2026-12-31T10:15:30.0309417Z  7 |         // symmetric mean is also exactly one half for every positive shape.
+2026-12-31T10:15:30.0310415Z  8 |         for (shape, variance, deviation) in [(1e308, 1.25e-309, 3.5355339059327374e-155),
+2026-12-31T10:15:30.0311571Z    |                                                      `- warning: '1.25e-309' underflows and loses precision during conversion to 'Double'
+2026-12-31T10:15:30.0312601Z  9 |                                               (1e200, 1.25e-201, 3.5355339059327375e-101)] {
+2026-12-31T10:15:30.0313451Z 10 |             let result = try Distribution.beta(alpha: shape, beta: shape).summary()
+2026-12-31T10:15:30.2085139Z [253/365] Wrapping AST for AxiomRecognition for debugging
+2026-12-31T10:15:30.3035529Z [254/365] Wrapping AST for AxiomNumericsTests for debugging
+2026-12-31T10:15:38.9667178Z [266/428] Compiling AxiomAutomation EquationSystemDomain.swift
+2026-12-31T10:15:38.9667960Z [267/428] Compiling AxiomAutomation EquationSystems.swift
+2026-12-31T10:15:38.9668631Z [268/428] Compiling AxiomAutomation Extensions.swift
+2026-12-31T10:15:38.9669345Z [269/428] Compiling AxiomAutomation ForeignDocumentFormats.swift
+2026-12-31T10:15:39.1357164Z [270/431] Compiling AxiomMathTests RadianPropagationTests.swift
+2026-12-31T10:15:39.1358568Z [271/431] Compiling AxiomMathTests RationalFactorSolverTests.swift
+2026-12-31T10:15:39.1359816Z [272/431] Compiling AxiomMathTests RationalGraphAnalysisTests.swift
+2026-12-31T10:15:39.1360813Z [273/431] Compiling AxiomMathTests RationalProjectionTests.swift
+2026-12-31T10:15:39.1361773Z [274/431] Compiling AxiomMathTests ReciprocalDomainTests.swift
+2026-12-31T10:15:39.1362783Z [275/431] Compiling AxiomMathTests RegressionExpressionTests.swift
+2026-12-31T10:15:39.1363745Z [276/431] Compiling AxiomMathTests ScientificFunctionTests.swift
+2026-12-31T10:15:39.1365090Z [277/431] Compiling AxiomMathTests ScopedEvaluationTests.swift
+2026-12-31T10:15:39.1365927Z [278/431] Compiling AxiomMathTests SegmentZeroSignTests.swift
+2026-12-31T10:15:39.1366710Z [279/431] Compiling AxiomMathTests SeriesAnalysisTests.swift
+2026-12-31T10:15:39.1367536Z [280/431] Compiling AxiomMathTests SolverDomainPrecisionTests.swift
+2026-12-31T10:15:39.1368393Z [281/431] Compiling AxiomMathTests SpatialEntityAccuracyTests.swift
+2026-12-31T10:15:39.1369189Z [282/431] Compiling AxiomMathTests SpatialValueTests.swift
+2026-12-31T10:15:39.1369932Z [283/431] Compiling AxiomMathTests SquareFreeSolverTests.swift
+2026-12-31T10:15:39.1370705Z [284/431] Compiling AxiomMathTests StatisticalValueTests.swift
+2026-12-31T10:15:39.1371473Z [285/431] Compiling AxiomMathTests TeXArrayInputTests.swift
+2026-12-31T10:15:39.1372615Z [286/431] Compiling AxiomMathTests ToneTests.swift
+2026-12-31T10:15:39.5881948Z [287/431] Emitting module AxiomGeometryTests
+2026-12-31T10:15:39.5889458Z [288/431] Compiling AxiomAutomation ActionExecutionContext.swift
+2026-12-31T10:15:39.5891005Z [289/431] Compiling AxiomAutomation ActionProgram.swift
+2026-12-31T10:15:39.5926825Z [290/431] Compiling AxiomAutomation Analysis.swift
+2026-12-31T10:15:39.5928033Z [291/431] Compiling AxiomAutomation AutomationService.swift
+2026-12-31T10:15:39.5929658Z [292/431] Compiling AxiomAutomation CalculusOperations.swift
+2026-12-31T10:15:39.5930624Z [293/431] Compiling AxiomAutomation CameraOperations.swift
+2026-12-31T10:15:39.5947113Z [294/431] Compiling AxiomAutomation ColorPlotRendering.swift
+2026-12-31T10:15:39.5948783Z [295/431] Compiling AxiomAutomation DocumentOperations.swift
+2026-12-31T10:15:39.8427362Z [296/431] Emitting module AxiomAutomation
+2026-12-31T10:15:40.8927677Z [297/447] Compiling AxiomGeometryTests GeometryTests.swift
+2026-12-31T10:15:40.8929476Z [298/447] Compiling AxiomGeometryTests LengthConstraintBoundaryTests.swift
+2026-12-31T10:15:40.8930745Z [299/447] Compiling AxiomGeometryTests RangeGeometryConstructionTests.swift
+2026-12-31T10:15:41.1281750Z [300/448] Wrapping AST for AxiomGeometry for debugging
+2026-12-31T10:15:41.2276326Z [301/448] Wrapping AST for AxiomGeometryTests for debugging
+2026-12-31T10:15:49.1695922Z [303/448] Compiling AxiomAutomation InferenceDiagrams.swift
+2026-12-31T10:15:49.1704904Z [304/448] Compiling AxiomAutomation JSONValue.swift
+2026-12-31T10:15:49.1714993Z [305/448] Compiling AxiomAutomation LearningReference.swift
+2026-12-31T10:15:49.1730856Z [306/448] Compiling AxiomAutomation MCPConnection.swift
+2026-12-31T10:15:49.1734540Z [307/448] Compiling AxiomAutomation MCPServer.swift
+2026-12-31T10:15:49.1735160Z [308/448] Compiling AxiomAutomation MathMarkup.swift
+2026-12-31T10:15:49.1735785Z [309/448] Compiling AxiomAutomation MathTypesetting.swift
+2026-12-31T10:15:49.1736516Z [310/448] Compiling AxiomAutomation MatrixExpressionOperations.swift
+2026-12-31T10:15:49.1737262Z [311/448] Compiling AxiomAutomation NaturalLanguage.swift
+2026-12-31T10:15:49.1737967Z [312/448] Compiling AxiomAutomation NaturalLanguageGrammar.swift
+2026-12-31T10:15:49.1738711Z [313/448] Compiling AxiomAutomation NumericalFunctionBridge.swift
+2026-12-31T10:15:49.1739433Z [314/448] Compiling AxiomAutomation NumericalOperations.swift
+2026-12-31T10:15:49.1740139Z [315/448] Compiling AxiomAutomation ODEDocumentOperations.swift
+2026-12-31T10:15:49.1742187Z [316/448] Compiling AxiomAutomation ODEOperations.swift
+2026-12-31T10:15:49.1744498Z [317/448] Compiling AxiomAutomation ODEWorkspaceSolution.swift
+2026-12-31T10:15:49.1745206Z [318/448] Compiling AxiomAutomation PDFLogicalText.swift
+2026-12-31T10:15:49.1745901Z [319/448] Compiling AxiomAutomation PDFTextRunNormalization.swift
+2026-12-31T10:15:49.1746661Z [335/448] Compiling AxiomAutomation GeometryOperationsRoute.swift
+2026-12-31T10:15:49.1747429Z [336/448] Compiling AxiomAutomation InferenceDiagramOperation.swift
+2026-12-31T10:15:49.1756509Z [337/448] Compiling AxiomAutomation PlanarPrimitiveGeometry.swift
+2026-12-31T10:15:49.1757366Z [338/448] Compiling AxiomAutomation PlotColorResolver.swift
+2026-12-31T10:15:49.1758116Z [339/448] Compiling AxiomAutomation PlotDataSource.swift
+2026-12-31T10:15:49.1760915Z [340/448] Compiling AxiomAutomation PlotInteractionOperations.swift
+2026-12-31T10:15:49.1761624Z [341/448] Compiling AxiomAutomation PlotOperations.swift
+2026-12-31T10:15:49.1762342Z [342/448] Compiling AxiomAutomation PlotRendering.swift
+2026-12-31T10:15:49.1764365Z [343/448] Compiling AxiomAutomation PlotSeriesColorResolver.swift
+2026-12-31T10:15:49.1771679Z [344/448] Compiling AxiomAutomation RecognitionOperations.swift
+2026-12-31T10:15:49.1772897Z [345/448] Compiling AxiomAutomation RegressionFunctionBridge.swift
+2026-12-31T10:15:49.1775109Z [346/448] Compiling AxiomAutomation SeriesOperations.swift
+2026-12-31T10:15:49.1776224Z [347/448] Compiling AxiomAutomation SliderOperations.swift
+2026-12-31T10:15:49.1777295Z [348/448] Compiling AxiomAutomation SpatialPrimitiveGeometry.swift
+2026-12-31T10:15:49.1778107Z [349/448] Compiling AxiomAutomation StatisticalChartRendering.swift
+2026-12-31T10:15:49.1785247Z [350/448] Compiling AxiomAutomation StatisticalInput.swift
+2026-12-31T10:15:49.1786347Z [351/448] Compiling AxiomAutomation StatisticalValueBridge.swift
+2026-12-31T10:15:49.1787436Z [352/448] Compiling AxiomAutomation TableChartEvaluator.swift
+2026-12-31T10:15:49.1788754Z [353/448] Compiling AxiomAutomation ToolRegistry.swift
+2026-12-31T10:15:49.1789689Z [354/448] Compiling AxiomAutomation UnitConversions.swift
+2026-12-31T10:15:49.5893693Z [355/449] Wrapping AST for AxiomMathTests for debugging
+2026-12-31T10:15:50.9300197Z [397/450] Wrapping AST for AxiomRecognitionTests for debugging
+2026-12-31T10:15:52.7497611Z [419/450] Compiling AxiomAutomation WorkspaceActions.swift
+2026-12-31T10:15:52.7498945Z [420/450] Compiling AxiomAutomation WorkspaceCameras.swift
+2026-12-31T10:15:52.7499738Z [421/450] Compiling AxiomAutomation WorkspaceEvaluator.swift
+2026-12-31T10:15:52.7500781Z [422/450] Compiling AxiomAutomation WorkspaceGeometryBindings.swift
+2026-12-31T10:15:52.7501532Z [423/450] Compiling AxiomAutomation WorkspacePlotInteractions.swift
+2026-12-31T10:15:52.7501998Z [424/450] Compiling AxiomAutomation WorkspacePlotSeries.swift
+2026-12-31T10:15:52.7502420Z [425/450] Compiling AxiomAutomation WorkspacePlotter.swift
+2026-12-31T10:15:52.7502846Z [426/450] Compiling AxiomAutomation WorkspacePrimitivePlotter.swift
+2026-12-31T10:15:52.7503326Z [427/450] Compiling AxiomAutomation WorkspaceRegressions.swift
+2026-12-31T10:15:52.7503731Z [428/450] Compiling AxiomAutomation WorkspaceSessions.swift
+2026-12-31T10:15:52.7504476Z [429/450] Compiling AxiomAutomation WorkspaceSliders.swift
+2026-12-31T10:15:52.7504881Z [430/450] Compiling AxiomAutomation WorkspaceTonePlayback.swift
+2026-12-31T10:15:53.7455677Z [432/568] Emitting module AxiomMCP
+2026-12-31T10:15:53.7489002Z [433/568] Compiling AxiomMCP main.swift
+2026-12-31T10:15:54.0128163Z [434/569] Wrapping AST for AxiomAutomation for debugging
+2026-12-31T10:15:54.1196667Z [436/569] Emitting module AxiomCLI
+2026-12-31T10:15:54.1205921Z [436/569] Wrapping AST for AxiomMCP for debugging
+2026-12-31T10:15:54.1219689Z [437/569] Write Objects.LinkFileList
+2026-12-31T10:15:54.1299514Z [439/569] Compiling AxiomCLI main.swift
+2026-12-31T10:15:54.5027524Z [440/570] Wrapping AST for AxiomCLI for debugging
+2026-12-31T10:15:54.5043034Z [441/570] Write Objects.LinkFileList
+2026-12-31T10:15:55.8417685Z [442/570] Linking axiom-mcp
+2026-12-31T10:15:56.3258165Z [443/570] Linking axiom
+2026-12-31T10:15:58.3865143Z [445/570] Compiling AxiomApp NativePlotWorkflow.swift
+2026-12-31T10:15:58.3872219Z [446/570] Compiling AxiomApp NativePrimitivePlotColors.swift
+2026-12-31T10:15:58.3879269Z [447/570] Compiling AxiomApp NativeRecognitionCorrection.swift
+2026-12-31T10:15:58.3886645Z [448/570] Compiling AxiomApp NativeRecognitionLanguages.swift
+2026-12-31T10:15:58.3893624Z [449/570] Compiling AxiomApp NativeRecognitionReview.swift
+2026-12-31T10:15:58.3901344Z [450/570] Compiling AxiomApp NativeSceneCamera.swift
+2026-12-31T10:15:58.3908565Z [451/570] Compiling AxiomApp NativeStatisticalForms.swift
+2026-12-31T10:15:58.3915268Z [452/570] Compiling AxiomApp NativeTableEdits.swift
+2026-12-31T10:15:58.3921847Z [453/570] Compiling AxiomApp PlotCoordinateSpace3D.swift
+2026-12-31T10:15:58.3928428Z [454/570] Compiling AxiomApp Presentation.swift
+2026-12-31T10:15:58.3935758Z [455/570] Compiling AxiomApp WorkspaceImport.swift
+2026-12-31T10:15:58.3942307Z [456/570] Compiling AxiomApp AxiomSettingsView.swift
+2026-12-31T10:15:58.3949172Z [457/570] Compiling AxiomApp DataTableEditor.swift
+2026-12-31T10:15:58.3956514Z [458/570] Compiling AxiomApp ExportWorkspaceSheet.swift
+2026-12-31T10:15:58.3964086Z [459/570] Compiling AxiomApp GeometryClaimsView.swift
+2026-12-31T10:15:58.3970844Z [460/570] Compiling AxiomApp GeometryEditor.swift
+2026-12-31T10:15:58.3978012Z [461/570] Compiling AxiomApp MathNoteEditor.swift
+2026-12-31T10:15:58.7256645Z [462/587] Compiling AxiomApp MathToolsView.swift
+2026-12-31T10:15:58.7258729Z [463/587] Compiling AxiomApp NativeCalculusResultView.swift
+2026-12-31T10:15:58.7260261Z [464/587] Compiling AxiomApp NativeFunctionFeatureView.swift
+2026-12-31T10:15:58.7261548Z [465/587] Compiling AxiomApp NativeODEResultView.swift
+2026-12-31T10:15:58.7262619Z [466/587] Compiling AxiomApp NativePlotTraceAccessibility.swift
+2026-12-31T10:15:58.7264969Z [467/587] Compiling AxiomApp NativeRegressionResultView.swift
+2026-12-31T10:15:58.7267353Z [468/587] Compiling AxiomApp NativeSeriesResultView.swift
+2026-12-31T10:15:58.7269875Z [469/587] Compiling AxiomApp OfflineGuideView.swift
+2026-12-31T10:15:58.7304816Z [470/587] Compiling AxiomApp Plot2DView.swift
+2026-12-31T10:15:58.7305666Z [471/587] Compiling AxiomApp Plot3DView.swift
+2026-12-31T10:15:58.7306569Z [472/587] Compiling AxiomApp RecognitionSheet.swift
+2026-12-31T10:15:58.7307480Z [473/587] Compiling AxiomApp SliderBlockEditor.swift
+2026-12-31T10:15:58.7308389Z [474/587] Compiling AxiomApp StatisticalForms.swift
+2026-12-31T10:15:58.7310059Z [475/587] Compiling AxiomApp StatisticalResults.swift
+2026-12-31T10:15:58.7311741Z [476/587] Compiling AxiomApp WorkspaceBlockCard.swift
+2026-12-31T10:15:58.7313455Z [477/587] Compiling AxiomApp WorkspaceInspector.swift
+2026-12-31T10:15:58.7315479Z [478/587] Compiling AxiomApp WorkspaceView.swift
+2026-12-31T10:16:01.1622585Z [479/587] Compiling AxiomApp AxiomApp.swift
+2026-12-31T10:16:01.1623650Z [480/587] Compiling AxiomApp AxiomCommands.swift
+2026-12-31T10:16:01.1624811Z [481/587] Compiling AxiomApp NativeWorkspaceDocument.swift
+2026-12-31T10:16:01.1625803Z [482/587] Compiling AxiomApp FormulaClipboard.swift
+2026-12-31T10:16:01.1626669Z [483/587] Compiling AxiomApp FormulaEditing.swift
+2026-12-31T10:16:01.1627507Z [484/587] Compiling AxiomApp FormulaEditor.swift
+2026-12-31T10:16:01.1628349Z [485/587] Compiling AxiomApp FormulaNavigation.swift
+2026-12-31T10:16:01.1629329Z [486/587] Compiling AxiomApp FormulaPresentationParser.swift
+2026-12-31T10:16:01.1630394Z [487/587] Compiling AxiomApp FormulaStructureAccessibility.swift
+2026-12-31T10:16:01.1631318Z [488/587] Compiling AxiomApp FormulaTree.swift
+2026-12-31T10:16:01.1632190Z [489/587] Compiling AxiomApp MathFormulaDisplay.swift
+2026-12-31T10:16:01.1633034Z [490/587] Compiling AxiomApp MathNoteMarkup.swift
+2026-12-31T10:16:01.1646564Z [491/587] Compiling AxiomApp NativeFormulaField.swift
+2026-12-31T10:16:01.1648267Z [492/587] Compiling AxiomApp NativeFormulaTypesetter.swift
+2026-12-31T10:16:01.1649594Z [493/587] Compiling AxiomApp NativeMathNoteEditor.swift
+2026-12-31T10:16:01.1651285Z [494/587] Compiling AxiomApp AxiomIntents.swift
+2026-12-31T10:16:01.1656928Z [495/587] Compiling AxiomAutomationTests RationalProjectionOperationTests.swift
+2026-12-31T10:16:01.1658317Z [496/587] Compiling AxiomApp NativeTonePlayer.swift
+2026-12-31T10:16:01.1659970Z [497/587] Compiling AxiomApp NativeToneSession.swift
+2026-12-31T10:16:01.1660869Z [498/587] Compiling AxiomApp TraceTonePlayer.swift
+2026-12-31T10:16:01.1662710Z [499/587] Compiling AxiomApp UpdateChecker.swift
+2026-12-31T10:16:01.1663588Z [500/587] Compiling AxiomApp GuideParagraph.swift
+2026-12-31T10:16:01.1665745Z [501/587] Compiling AxiomApp NativeCameraSession.swift
+2026-12-31T10:16:01.1666715Z [502/587] Compiling AxiomApp NativeCurveRibbons.swift
+2026-12-31T10:16:01.1668653Z [503/587] Compiling AxiomApp NativeExpressionRole.swift
+2026-12-31T10:16:01.1672500Z [504/587] Compiling AxiomApp NativeGeometryCreationSheet.swift
+2026-12-31T10:16:01.1674627Z [505/587] Compiling AxiomApp NativeGeometryEditing.swift
+2026-12-31T10:16:01.1676519Z [506/587] Compiling AxiomApp NativeGeometryObjectInspector.swift
+2026-12-31T10:16:01.1691391Z [507/587] Compiling AxiomApp NativeImportQueue.swift
+2026-12-31T10:16:01.1692325Z [508/587] Compiling AxiomApp NativeMathToolRequests.swift
+2026-12-31T10:16:01.1693286Z [509/587] Compiling AxiomApp NativeODEResults.swift
+2026-12-31T10:16:01.1694484Z [510/587] Compiling AxiomApp NativePlotColors.swift
+2026-12-31T10:16:01.1695509Z [511/587] Compiling AxiomApp NativePlotSceneView.swift
+2026-12-31T10:16:01.1696869Z [512/587] Compiling AxiomApp NativePlotSeries.swift
+2026-12-31T10:16:01.1697823Z [513/587] Emitting module AxiomApp
+2026-12-31T10:16:01.3198019Z [514/588] Wrapping AST for AxiomApp for debugging
+2026-12-31T10:16:01.3206398Z [515/588] Write Objects.LinkFileList
+2026-12-31T10:16:02.2291545Z [516/588] Linking AxiomApp
+2026-12-31T10:16:03.5060272Z [518/619] Emitting module AxiomAppTests
+2026-12-31T10:16:04.7066724Z [519/628] Compiling AxiomAppTests NativeImportQueueTests.swift
+2026-12-31T10:16:04.7068357Z [520/628] Compiling AxiomAppTests NativeIntentDocumentTests.swift
+2026-12-31T10:16:04.7069637Z [521/628] Compiling AxiomAppTests NativeLearningSolveTests.swift
+2026-12-31T10:16:04.7070666Z [522/628] Compiling AxiomAppTests NativeMathMLPasteboardTests.swift
+2026-12-31T10:16:04.7071710Z [523/628] Compiling AxiomAppTests NativeODEResultTests.swift
+2026-12-31T10:16:04.7072679Z [524/628] Compiling AxiomAppTests NativePlotColorTests.swift
+2026-12-31T10:16:04.7073688Z [525/628] Compiling AxiomAppTests NativePlotParameterTests.swift
+2026-12-31T10:16:04.7074915Z [526/628] Compiling AxiomAppTests NativePlotSeriesTests.swift
+2026-12-31T10:16:04.7075887Z [527/628] Compiling AxiomAppTests NativePlotTraceTests.swift
+2026-12-31T10:16:04.7076975Z [528/628] Compiling AxiomAppTests NativePrimitivePlotTests.swift
+2026-12-31T10:16:04.7077940Z [529/628] Compiling AxiomAppTests NativeRadicalLayoutTests.swift
+2026-12-31T10:16:04.7078875Z [530/628] Compiling AxiomAppTests NativeRecognitionLanguageTests.swift
+2026-12-31T10:16:04.7079794Z [531/628] Compiling AxiomAppTests NativeRecognitionReviewTests.swift
+2026-12-31T10:16:04.7080721Z [532/628] Compiling AxiomAppTests NativeSVGImageTests.swift
+2026-12-31T10:16:04.7081630Z [533/628] Compiling AxiomAppTests NativeStudentPlotWorkflowTests.swift
+2026-12-31T10:16:04.7082531Z [534/628] Compiling AxiomAppTests NativeToneTests.swift
+2026-12-31T10:16:04.7083366Z [535/628] Compiling AxiomAppTests OfflineGuideTests.swift
+2026-12-31T10:16:04.7084525Z [536/628] Compiling AxiomAppTests StatisticalFormTests.swift
+2026-12-31T10:16:04.7085384Z [537/628] Compiling AxiomAppTests ToneSignalTests.swift
+2026-12-31T10:16:04.7086907Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.7088753Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:04.7089918Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:04.7090734Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:04.7091803Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.7094425Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:04.7096922Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:04.7097853Z 
+2026-12-31T10:16:04.7098968Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.7100602Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:04.7101432Z  55 | 
+2026-12-31T10:16:04.7102048Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:04.7103114Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.7104679Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:04.7106931Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:04.7887453Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.7890074Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:04.7891845Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:04.7892652Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:04.7893734Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.7896326Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:04.7899012Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:04.7899917Z 
+2026-12-31T10:16:04.7926257Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.7928293Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:04.7929325Z  55 | 
+2026-12-31T10:16:04.7929940Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:04.7930983Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.7932407Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:04.7934503Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:04.8617744Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.8620434Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:04.8621672Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:04.8622596Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:04.8623664Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.8626291Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:04.8628763Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:04.8629684Z 
+2026-12-31T10:16:04.8630869Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.8632545Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:04.8633390Z  55 | 
+2026-12-31T10:16:04.8634212Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:04.8635297Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.8637160Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:04.8639035Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:04.9327045Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.9330100Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:04.9331415Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:04.9332264Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:04.9333352Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.9335990Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:04.9338497Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:04.9339439Z 
+2026-12-31T10:16:04.9356634Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.9358918Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:04.9359973Z  55 | 
+2026-12-31T10:16:04.9360643Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:04.9361837Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:04.9363339Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:04.9365570Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.0093153Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.0096402Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.0097765Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.0098582Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.0099669Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.0101929Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.0104600Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.0105608Z 
+2026-12-31T10:16:05.0106940Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.0108738Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.0109696Z  55 | 
+2026-12-31T10:16:05.0110362Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.0111538Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.0125405Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.0127444Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.0898843Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.0901783Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.0903067Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.0904136Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.0905270Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.0907608Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.0910314Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.0911272Z 
+2026-12-31T10:16:05.0912380Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.0914290Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.0915153Z  55 | 
+2026-12-31T10:16:05.0915722Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.0916776Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.0918170Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.0920027Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.1608686Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.1611432Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.1612731Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.1614068Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.1615233Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.1617702Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.1620283Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.1621322Z 
+2026-12-31T10:16:05.1622472Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.1624468Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.1625213Z  55 | 
+2026-12-31T10:16:05.1625750Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.1627155Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.1628633Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.1630698Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.2056397Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2058815Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.2060086Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.2060960Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.2062164Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2064832Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.2067489Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.2068504Z 
+2026-12-31T10:16:05.2069775Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2071591Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.2072530Z  55 | 
+2026-12-31T10:16:05.2073206Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.2074652Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2076572Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.2078543Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.2432710Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2435551Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.2436687Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.2437488Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.2438574Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2440954Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.2443654Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.2444939Z 
+2026-12-31T10:16:05.2446153Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2447988Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.2448914Z  55 | 
+2026-12-31T10:16:05.2449574Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.2451046Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2452506Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.2454617Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.2886589Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2889022Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.2890298Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.2891116Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.2892213Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2894649Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.2897071Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.2897927Z 
+2026-12-31T10:16:05.2925750Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2927672Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.2928713Z  55 | 
+2026-12-31T10:16:05.2929348Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.2930426Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.2931832Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.2933688Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.3646070Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.3648265Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.3649417Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.3650210Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.3651203Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.3653386Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.3655959Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.3656921Z 
+2026-12-31T10:16:05.3705459Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.3707269Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.3708226Z  55 | 
+2026-12-31T10:16:05.3709221Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.3710318Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.3711617Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.3713372Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.4177318Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.4179918Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.4181282Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.4182214Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.4183437Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.4186249Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.4189010Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.4190080Z 
+2026-12-31T10:16:05.4255960Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.4258105Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.4259349Z  55 | 
+2026-12-31T10:16:05.4260066Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.4261246Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.4262733Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.4264939Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.4777427Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.4779339Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.4780400Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.4781182Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.4782194Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.4784665Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.4787107Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.4787969Z 
+2026-12-31T10:16:05.4789049Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.4790920Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.4791738Z  55 | 
+2026-12-31T10:16:05.4792289Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.4793292Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.4794782Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.4796801Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.5146088Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5148325Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.5149511Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.5150288Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.5151297Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5153605Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.5156184Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.5157047Z 
+2026-12-31T10:16:05.5158116Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5159703Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.5160467Z  55 | 
+2026-12-31T10:16:05.5161011Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.5162000Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5163324Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.5165267Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.5508554Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5510622Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.5511713Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.5512481Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.5513500Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5515991Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.5518418Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.5519281Z 
+2026-12-31T10:16:05.5520359Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5522361Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.5523170Z  55 | 
+2026-12-31T10:16:05.5523720Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.5524966Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5526282Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.5528296Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.5906173Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5908483Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.5909638Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.5910387Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.5911390Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5913681Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.5916263Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.5917130Z 
+2026-12-31T10:16:05.5918225Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5919792Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.5920549Z  55 | 
+2026-12-31T10:16:05.5921095Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.5922090Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.5923487Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.5925861Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.6255503Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6258103Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.6259295Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.6260144Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.6261187Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6263512Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.6266123Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.6267022Z 
+2026-12-31T10:16:05.6268452Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6270073Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.6270860Z  55 | 
+2026-12-31T10:16:05.6271544Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.6272566Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6274277Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.6276109Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.6626245Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6628563Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.6629854Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.6630693Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.6631739Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6634257Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.6636696Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.6637588Z 
+2026-12-31T10:16:05.6638706Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6640296Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.6641091Z  55 | 
+2026-12-31T10:16:05.6641664Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.6642690Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6644177Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.6646246Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.6978751Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6980964Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.6982215Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.6983021Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.6984206Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6986630Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.6989109Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.6989995Z 
+2026-12-31T10:16:05.6991437Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6993085Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.6994029Z  55 | 
+2026-12-31T10:16:05.6994630Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.6995669Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.6997254Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.6999089Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.7351076Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SharedContextTests.swift:87:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.7353335Z 85 |         let block = try evaluation["results"][doc.blocks[1].id.uuidString].decode(BlockEvaluation.self)
+2026-12-31T10:16:05.7354779Z 86 |         XCTAssertEqual(block.value?.realValue, 9)
+2026-12-31T10:16:05.7355570Z 87 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.7356606Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.7358952Z 88 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("extension-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.7361359Z 89 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.7362249Z 
+2026-12-31T10:16:05.7363361Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/SliderOperationTests.swift:56:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.7365107Z  54 |         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
+2026-12-31T10:16:05.7365895Z  55 | 
+2026-12-31T10:16:05.7366470Z  56 |         var connection = MCPConnection(service: service)
+2026-12-31T10:16:05.7367502Z     |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.7368933Z  57 |         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
+2026-12-31T10:16:05.7370748Z  58 |             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.7725372Z [559/647] Compiling AxiomAppTests CalculusInputTests.swift
+2026-12-31T10:16:05.7727538Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7729348Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7730638Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7732030Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7733352Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7734468Z 109 |         }
+2026-12-31T10:16:05.7735053Z 110 |     }
+2026-12-31T10:16:05.7735399Z 
+2026-12-31T10:16:05.7736455Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7738010Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7738866Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7739932Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7741112Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7742219Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7743582Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7744925Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7746133Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7747152Z [560/647] Compiling AxiomAppTests EditingTests.swift
+2026-12-31T10:16:05.7748471Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7749873Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7750969Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7752273Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7753550Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7754591Z 109 |         }
+2026-12-31T10:16:05.7755066Z 110 |     }
+2026-12-31T10:16:05.7755412Z 
+2026-12-31T10:16:05.7756290Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7757510Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7758313Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7759371Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7760500Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7761598Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7762739Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7764002Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7765074Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7766090Z [561/647] Compiling AxiomAppTests FormulaFunctionContextTests.swift
+2026-12-31T10:16:05.7767573Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7768981Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7770086Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7771384Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7772649Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7773533Z 109 |         }
+2026-12-31T10:16:05.7774171Z 110 |     }
+2026-12-31T10:16:05.7774516Z 
+2026-12-31T10:16:05.7775411Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7776633Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7777434Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7778706Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7779875Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7780978Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7782171Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7783483Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7784726Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7785751Z [562/647] Compiling AxiomAppTests FormulaInsertionBoundaryTests.swift
+2026-12-31T10:16:05.7787145Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7788551Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7789648Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7790948Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7792216Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7793134Z 109 |         }
+2026-12-31T10:16:05.7793608Z 110 |     }
+2026-12-31T10:16:05.7794119Z 
+2026-12-31T10:16:05.7795003Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7796335Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7797122Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7798375Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7799574Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7800675Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7801806Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7802930Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7804146Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7805205Z [563/647] Compiling AxiomAppTests FormulaNormalizedBoundaryTests.swift
+2026-12-31T10:16:05.7806616Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7808004Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7809101Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7810412Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7811676Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7812554Z 109 |         }
+2026-12-31T10:16:05.7813031Z 110 |     }
+2026-12-31T10:16:05.7813373Z 
+2026-12-31T10:16:05.7814428Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7815679Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7816477Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7817527Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7818887Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7820013Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7821155Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7822265Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7823510Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7824890Z [564/647] Compiling AxiomAppTests FormulaOperandBoundaryTests.swift
+2026-12-31T10:16:05.7826291Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7827690Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7828800Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7830091Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7831348Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7832219Z 109 |         }
+2026-12-31T10:16:05.7832693Z 110 |     }
+2026-12-31T10:16:05.7833039Z 
+2026-12-31T10:16:05.7834065Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7835334Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7836149Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7837254Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7838421Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7839529Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7840664Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7841773Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7842827Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7844043Z [565/647] Compiling AxiomAppTests FormulaStructuralEditingTests.swift
+2026-12-31T10:16:05.7845492Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7846900Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7847999Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7849314Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7850588Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7851455Z 109 |         }
+2026-12-31T10:16:05.7851928Z 110 |     }
+2026-12-31T10:16:05.7852281Z 
+2026-12-31T10:16:05.7853153Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7854583Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7855384Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7856461Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7857607Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7858936Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7860095Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7861211Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7862259Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7863454Z [566/647] Compiling AxiomAppTests MatrixShortcutEditingTests.swift
+2026-12-31T10:16:05.7865043Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7866473Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7867577Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7868883Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7870351Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7871254Z 109 |         }
+2026-12-31T10:16:05.7871790Z 110 |     }
+2026-12-31T10:16:05.7872135Z 
+2026-12-31T10:16:05.7873005Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7874421Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7875226Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7876271Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7877420Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7878548Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7879700Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7880816Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7881864Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7882825Z [567/647] Compiling AxiomAppTests NativeAppearanceTests.swift
+2026-12-31T10:16:05.7884317Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7885731Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.7886827Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.7888132Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.7889401Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.7890264Z 109 |         }
+2026-12-31T10:16:05.7890738Z 110 |     }
+2026-12-31T10:16:05.7891082Z 
+2026-12-31T10:16:05.7892038Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7893283Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.7894248Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.7895308Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.7896455Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7897557Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.7898881Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.7927039Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.7944984Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.7964822Z [568/647] Compiling AxiomAppTests NativeCameraTests.swift
+2026-12-31T10:16:05.7985445Z /__w/Axiom/Axiom/Tests/AxiomAppTests/FormulaNormalizedBoundaryTests.swift:108:89: error: no exact matches in call to initializer 
+2026-12-31T10:16:05.8005458Z 106 |             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
+2026-12-31T10:16:05.8025173Z 107 |             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
+2026-12-31T10:16:05.8045427Z 108 |             XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(value)))
+2026-12-31T10:16:05.8061507Z     |                                                                                         `- error: no exact matches in call to initializer 
+2026-12-31T10:16:05.8064309Z 109 |         }
+2026-12-31T10:16:05.8064640Z 110 |     }
+2026-12-31T10:16:05.8064826Z 
+2026-12-31T10:16:05.8065549Z /__w/Axiom/Axiom/Sources/AxiomMath/BigInteger.swift:184:12: note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.8066633Z 182 |     public let denominator: BigInteger
+2026-12-31T10:16:05.8067288Z 183 |     public init(integerLiteral value: Int64) { self.init(value) }
+2026-12-31T10:16:05.8068168Z 184 |     public init(_ integer: Int64) { numerator = BigInteger(integer); denominator = .one }
+2026-12-31T10:16:05.8069138Z     |            `- note: candidate expects value of type 'Int64' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.8070073Z 185 |     public init(_ integer: BigInteger) { numerator = integer; denominator = .one }
+2026-12-31T10:16:05.8071032Z     |            `- note: candidate expects value of type 'BigInteger' for parameter #1 (got 'Int')
+2026-12-31T10:16:05.8071977Z 186 |     public init(_ numerator: BigInteger, _ denominator: BigInteger) throws {
+2026-12-31T10:16:05.8072862Z 187 |         guard !denominator.isZero else { throw MathError.divisionByZero }
+2026-12-31T10:16:05.8074539Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8075722Z 55 |     }
+2026-12-31T10:16:05.8076213Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.8085327Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8095249Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8114689Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.8115896Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.8125026Z 
+2026-12-31T10:16:05.8137585Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8149462Z 67 |     }
+2026-12-31T10:16:05.8163112Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.8164354Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8165185Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8167416Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.8169749Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.8171935Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8174251Z 55 |     }
+2026-12-31T10:16:05.8174669Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.8175313Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8187339Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8200401Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.8204427Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.8204902Z 
+2026-12-31T10:16:05.8205807Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8206997Z 67 |     }
+2026-12-31T10:16:05.8207686Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.8208464Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8222470Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8225951Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.8228370Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.8295931Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8297304Z 55 |     }
+2026-12-31T10:16:05.8311063Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.8314310Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8315122Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8316364Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.8317413Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.8317861Z 
+2026-12-31T10:16:05.8318740Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8319919Z 67 |     }
+2026-12-31T10:16:05.8320514Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.8321303Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8322207Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8324640Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.8327187Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.8556350Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8574862Z 55 |     }
+2026-12-31T10:16:05.8588505Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.8595306Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8608681Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8615249Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.8627974Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.8634842Z 
+2026-12-31T10:16:05.8645590Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8655371Z 67 |     }
+2026-12-31T10:16:05.8666009Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.8684775Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8698401Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8706354Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.8719807Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.8836655Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8837909Z 55 |     }
+2026-12-31T10:16:05.8838317Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.8838889Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8839678Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8840921Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.8841942Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.8842380Z 
+2026-12-31T10:16:05.8843256Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8844630Z 67 |     }
+2026-12-31T10:16:05.8845235Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.8846017Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.8846801Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.8849003Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.8851362Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.9117259Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9118556Z 55 |     }
+2026-12-31T10:16:05.9119540Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.9120140Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.9120938Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9122164Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.9123555Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.9124173Z 
+2026-12-31T10:16:05.9125131Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9126311Z 67 |     }
+2026-12-31T10:16:05.9126909Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.9127919Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.9128696Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9130876Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.9133230Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.9375947Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9387494Z 55 |     }
+2026-12-31T10:16:05.9405002Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.9420624Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.9424697Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9426060Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.9427112Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.9427558Z 
+2026-12-31T10:16:05.9428462Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9429650Z 67 |     }
+2026-12-31T10:16:05.9430248Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.9431026Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.9431924Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9435811Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.9438324Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.9652938Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9654419Z 55 |     }
+2026-12-31T10:16:05.9654924Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.9655527Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.9656342Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9657607Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.9658637Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.9659089Z 
+2026-12-31T10:16:05.9659973Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9661161Z 67 |     }
+2026-12-31T10:16:05.9662059Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.9662854Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.9663635Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9666047Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.9668604Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:05.9926297Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9927583Z 55 |     }
+2026-12-31T10:16:05.9928048Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:05.9928642Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:05.9929412Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9930645Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:05.9931706Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:05.9932148Z 
+2026-12-31T10:16:05.9933040Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9934691Z 67 |     }
+2026-12-31T10:16:05.9935464Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:05.9936249Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:05.9937039Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:05.9939265Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:05.9941622Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.0206170Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0207452Z 55 |     }
+2026-12-31T10:16:06.0207896Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.0208513Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.0209381Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0210617Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.0211642Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.0212091Z 
+2026-12-31T10:16:06.0212982Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0214373Z 67 |     }
+2026-12-31T10:16:06.0214973Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.0215751Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.0216527Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0219100Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.0221454Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.0495651Z [579/647] Compiling AxiomAppTests NativeCurveRibbonTests.swift
+2026-12-31T10:16:06.0507722Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0524758Z 55 |     }
+2026-12-31T10:16:06.0544880Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.0555303Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.0556187Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0557472Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.0558514Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.0558968Z 
+2026-12-31T10:16:06.0559862Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0561057Z 67 |     }
+2026-12-31T10:16:06.0561645Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.0562432Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.0563223Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0565620Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.0567961Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.0775747Z [580/647] Compiling AxiomAppTests NativeExpressionRoleTests.swift
+2026-12-31T10:16:06.0777246Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0778524Z 55 |     }
+2026-12-31T10:16:06.0778966Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.0779542Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.0780341Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0781579Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.0782616Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.0783068Z 
+2026-12-31T10:16:06.0784136Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0785329Z 67 |     }
+2026-12-31T10:16:06.0785923Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.0786726Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.0787520Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.0790043Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.0792402Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.1054963Z [581/647] Compiling AxiomAppTests NativeFormulaAccessibilityTests.swift
+2026-12-31T10:16:06.1057710Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1059670Z 55 |     }
+2026-12-31T10:16:06.1060099Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.1060645Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.1061454Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1062698Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.1063741Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.1064369Z 
+2026-12-31T10:16:06.1065267Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1066456Z 67 |     }
+2026-12-31T10:16:06.1067058Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.1067856Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.1068662Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1070868Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.1073231Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.1341727Z [582/647] Compiling AxiomAppTests NativeFormulaContextTests.swift
+2026-12-31T10:16:06.1344387Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1345649Z 55 |     }
+2026-12-31T10:16:06.1346145Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.1346784Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.1347572Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1348822Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.1349853Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.1350302Z 
+2026-12-31T10:16:06.1351209Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1352383Z 67 |     }
+2026-12-31T10:16:06.1352966Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.1353753Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.1354710Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1356931Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.1359281Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.1626370Z [583/647] Compiling AxiomAppTests NativeFormulaDrawingIntentTests.swift
+2026-12-31T10:16:06.1628360Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1629827Z 55 |     }
+2026-12-31T10:16:06.1630463Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.1631467Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.1632454Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1634040Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.1635298Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.1635926Z 
+2026-12-31T10:16:06.1636997Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1638351Z 67 |     }
+2026-12-31T10:16:06.1639110Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.1640068Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.1641018Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1643411Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.1646129Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.1905112Z [584/647] Compiling AxiomAppTests NativeFormulaInputTests.swift
+2026-12-31T10:16:06.1907402Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1909001Z 55 |     }
+2026-12-31T10:16:06.1909581Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.1910332Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.1911298Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1912739Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.1914131Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.1914774Z 
+2026-12-31T10:16:06.1915824Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1917189Z 67 |     }
+2026-12-31T10:16:06.1917952Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.1918897Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.1919847Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.1922224Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.1924922Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.2175860Z [585/647] Compiling AxiomAppTests NativeFormulaStructureTests.swift
+2026-12-31T10:16:06.2178241Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2179828Z 55 |     }
+2026-12-31T10:16:06.2180471Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.2181222Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.2182195Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2183991Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.2185232Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.2185854Z 
+2026-12-31T10:16:06.2186906Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2188263Z 67 |     }
+2026-12-31T10:16:06.2189031Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.2189977Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.2190940Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2193317Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.2196042Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.2447817Z [586/647] Compiling AxiomAppTests NativeFormulaTypesetterTests.swift
+2026-12-31T10:16:06.2450166Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2451765Z 55 |     }
+2026-12-31T10:16:06.2452805Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.2453566Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.2454717Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2456154Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.2457380Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.2457995Z 
+2026-12-31T10:16:06.2459057Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2460412Z 67 |     }
+2026-12-31T10:16:06.2461175Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.2462136Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.2463108Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2465769Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.2468295Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.2715711Z [587/647] Compiling AxiomAppTests NativeGeometryEditingTests.swift
+2026-12-31T10:16:06.2717806Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2719478Z 55 |     }
+2026-12-31T10:16:06.2720533Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.2721322Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.2722300Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2723706Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.2725387Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.2726093Z 
+2026-12-31T10:16:06.2727154Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2728503Z 67 |     }
+2026-12-31T10:16:06.2729262Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.2730223Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.2731204Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2733600Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.2736311Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.2995591Z [588/647] Compiling AxiomAppTests NativeGraphAnalysisIntentTests.swift
+2026-12-31T10:16:06.2997662Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:57:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.2999214Z 55 |     }
+2026-12-31T10:16:06.2999804Z 56 |     func testMCPHandshakeAndMathErrors() throws {
+2026-12-31T10:16:06.3000582Z 57 |         var connection = MCPConnection()
+2026-12-31T10:16:06.3001556Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.3002959Z 58 |         let early = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("tools/list")]))
+2026-12-31T10:16:06.3004370Z 59 |         XCTAssertEqual(early?["error"]["code"], .number(-32002))
+2026-12-31T10:16:06.3005015Z 
+2026-12-31T10:16:06.3006065Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/AutomationTests.swift:69:13: warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.3007420Z 67 |     }
+2026-12-31T10:16:06.3008187Z 68 |     func testAsyncMCPUsesTheSameProtocolValidationAndEngine() async throws {
+2026-12-31T10:16:06.3009126Z 69 |         var connection = MCPConnection()
+2026-12-31T10:16:06.3010088Z    |             `- warning: variable 'connection' was never mutated; consider changing to 'let' constant
+2026-12-31T10:16:06.3012458Z 70 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"), "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("async-test"), "version": .string("1")]), "capabilities": .object([:])])]))
+2026-12-31T10:16:06.3015138Z 71 |         _ = await connection.handleAsync(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))
+2026-12-31T10:16:06.3267327Z [589/647] Emitting module AxiomAutomationTests
+2026-12-31T10:16:10.5428101Z error: fatalError
+2026-12-31T10:16:10.5546290Z ##[error]Process completed with exit code 1.

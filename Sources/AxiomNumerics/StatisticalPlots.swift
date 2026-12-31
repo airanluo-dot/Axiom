@@ -76,7 +76,7 @@ public struct BoxPlot: Codable, Sendable, Equatable {
 /// guide does not define edge ties or ordering of dots within a bin.
 public enum StatisticalPlots {
     private static let maximumBins = 100_000
-    private static let boundaryRule = "[lower, upper); a value on a shared edge belongs to the bin on the right"
+    private static let boundaryRule = "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections"
 
     public static func histogram(_ data: [Double], binWidth: Double = 1, alignment: StatisticalBinAlignment = .center, scale: HistogramScale = .count) throws -> HistogramPlot {
         try validateData(data)
@@ -88,7 +88,8 @@ public enum StatisticalPlots {
             indices.append(try grid.index(for: value))
         }
 
-        return try histogram(indices: indices, width: binWidth, alignment: alignment, scale: scale, geometry: grid.geometry)
+        return try histogram(indices: indices, width: binWidth, alignment: alignment, scale: scale,
+                             exactWidth: grid.exact.width, geometry: grid.geometry)
     }
 
     // Both source types share counting, empty-bin topology, limits and metadata.
@@ -101,11 +102,24 @@ public enum StatisticalPlots {
         for index in indices { counts[index - first] += 1 }
         var bins: [HistogramBin] = []
         bins.reserveCapacity(count)
+        // Each count has one relative frequency and one density at the
+        // common width. Project these from the unrounded ratio once, even
+        // for many empty bins or repeated counts in a sparse distribution.
+        var frequencies: [Int: HistogramBin] = [:]
         for offset in 0..<count {
             if offset % 1024 == 0 { try Task.checkCancellation() }
             let geometry = try geometry(first + offset)
-            bins.append(try bin(lower: geometry.lower, upper: geometry.upper, center: geometry.center,
-                                count: counts[offset], sampleCount: indices.count, width: width, scale: scale, exactWidth: exactWidth))
+            let n = counts[offset]
+            if let cached = frequencies[n] {
+                bins.append(HistogramBin(lower: geometry.lower, upper: geometry.upper, center: geometry.center,
+                                         count: n, relativeFrequency: cached.relativeFrequency,
+                                         density: cached.density, height: cached.height))
+            } else {
+                let item = try bin(lower: geometry.lower, upper: geometry.upper, center: geometry.center,
+                                   count: n, sampleCount: indices.count, width: width, scale: scale, exactWidth: exactWidth)
+                frequencies[n] = item
+                bins.append(item)
+            }
         }
         return HistogramPlot(bins: bins, binWidth: width, alignment: alignment, scale: scale, sampleCount: indices.count, boundaryRule: boundaryRule)
     }
@@ -307,32 +321,46 @@ public enum StatisticalPlots {
     private struct BinGrid {
         let width: Double
         let alignment: StatisticalBinAlignment
+        let exact: ExactStatisticalBinGrid
+
         init(width: Double, alignment: StatisticalBinAlignment) throws {
             guard width.isFinite, width > 0 else { throw NumericsError.invalidArgument("Bin width must be finite and positive.") }
-            self.width = width; self.alignment = alignment
+            self.width = width
+            self.alignment = alignment
+            self.exact = try ExactStatisticalBinGrid(width: Rational(exactBinary64: width), alignment: alignment)
         }
+
+        private func hasExactFactors(_ index: Double) -> Bool {
+            // Below 2^52 the neighboring integer and half-integer grid
+            // factors are exact. The width bound also ensures products by
+            // these factors are integer multiples of the smallest subnormal.
+            abs(index) < 0x1p52 && width >= Double.leastNormalMagnitude * 2
+        }
+
         func index(for value: Double) throws -> Int {
-            let unit = value / width, offset = alignment == .center ? 0.5 : 0.0
-            let candidate = floor(unit + offset)
-            guard candidate.isFinite, abs(candidate) <= 9_007_199_254_740_990 else {
-                throw NumericsError.unsupported("The origin-aligned bin index exceeds binary64's exact-integer range; increase binWidth.")
-            }
-            var index = Int(candidate)
-            // Correct quotient rounding at an actual represented edge. This is
-            // an edge comparison, not an epsilon that moves nearby observations.
-            for _ in 0..<4 {
-                let bin = try geometry(at: index)
-                if value < bin.lower { index -= 1 }
-                else if value >= bin.upper { index += 1 }
-                else { return index }
-            }
-            throw NumericsError.unsupported("This observation's bin is not distinguishable at binary64 precision.")
-        }
-        func geometry(at index: Int) throws -> (lower: Double, upper: Double, center: Double) {
             let offset = alignment == .center ? 0.5 : 0.0
-            let lower = (Double(index) - offset) * width
-            let upper = (Double(index) + 1 - offset) * width
-            let center = alignment == .center ? Double(index) * width : StatisticalPlots.midpoint(lower, upper)
+            let candidate = floor(value / width + offset)
+            if hasExactFactors(candidate) {
+                let factor = candidate - offset
+                // Fused multiply-add rounds the residual only once. Its sign
+                // compares with the original edge, including when the displayed
+                // edge rounds onto this sample. Both comparisons must agree.
+                if value.addingProduct(-factor, width) >= 0,
+                   value.addingProduct(-(factor + 1), width) < 0 {
+                    return Int(candidate)
+                }
+            }
+            // Rounded quotient crossed an edge, or the fast comparisons
+            // cannot certify the interval. Reuse the typed GMP floor.
+            return try exact.index(for: Rational(exactBinary64: value))
+        }
+
+        func geometry(at index: Int) throws -> (lower: Double, upper: Double, center: Double) {
+            guard hasExactFactors(Double(index)) else { return try exact.geometry(at: index) }
+            let factor = Double(index) - (alignment == .center ? 0.5 : 0.0)
+            let lower = factor * width
+            let upper = (factor + 1) * width
+            let center = (factor + 0.5) * width
             guard lower.isFinite, upper.isFinite, center.isFinite, lower < center, center < upper else {
                 throw NumericsError.unsupported("Adjacent bin boundaries and their center cannot be represented distinctly at this width and coordinate.")
             }

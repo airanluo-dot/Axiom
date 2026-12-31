@@ -69,13 +69,46 @@ public struct DocumentStore: Sendable {
         try DocumentCodec.encode(saved).write(to: url, options: .atomic)
         return saved
     }
-    public func list(in directory: URL, recursive: Bool = true) throws -> [URL] {
-        let values: [URL]
+    /// Read directory metadata without decoding documents. A caller with an
+    /// authorized root resolves file links inside that root before inspecting
+    /// their type. A denied or broken alias is omitted, not followed.
+    public func list(in directory: URL, recursive: Bool = true,
+                     resolveAlias: ((URL) -> URL?)? = nil) throws -> [URL] {
+        let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
+        var result: [URL] = []
+        func consider(_ entry: URL) throws {
+            try Task.checkCancellation()
+            guard entry.pathExtension.lowercased() == "axiom" else { return }
+            let type = try entry.resourceValues(forKeys: keys)
+            if type.isSymbolicLink == true {
+                let destination: URL
+                if let resolveAlias {
+                    guard let authorized = resolveAlias(entry) else { return }
+                    destination = authorized
+                } else {
+                    destination = entry.resolvingSymlinksInPath()
+                }
+                guard let target = try? destination.resourceValues(forKeys: keys),
+                      target.isRegularFile == true, target.isSymbolicLink != true else { return }
+            } else if type.isRegularFile != true {
+                return
+            }
+            result.append(entry)
+        }
+        try Task.checkCancellation()
         if recursive {
-            guard let enumerator = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles]) else { throw DocumentError.missing(directory.path) }
-            values = enumerator.compactMap { $0 as? URL }
-        } else { values = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) }
-        return values.filter { $0.pathExtension.lowercased() == "axiom" }.sorted { $0.path < $1.path }
+            guard let entries = FileManager.default.enumerator(at: directory,
+                includingPropertiesForKeys: Array(keys), options: [.skipsHiddenFiles]) else {
+                throw DocumentError.missing(directory.path)
+            }
+            for case let url as URL in entries { try consider(url) }
+        } else {
+            for url in try FileManager.default.contentsOfDirectory(at: directory,
+                includingPropertiesForKeys: Array(keys), options: [.skipsHiddenFiles]) {
+                try consider(url)
+            }
+        }
+        return result.sorted { $0.path < $1.path }
     }
 }
 

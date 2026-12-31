@@ -55,10 +55,12 @@ public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
     /// ordinary expression equations keep their existing plotting semantics.
     public var isValueDefinition: Bool?
     public var interaction: PlotInteractionConfiguration?
-    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil, isValueDefinition: Bool? = nil, interaction: PlotInteractionConfiguration? = nil) {
+    public var statisticalPlot: StatisticalPlotConfiguration?
+    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil, isValueDefinition: Bool? = nil, interaction: PlotInteractionConfiguration? = nil, statisticalPlot: StatisticalPlotConfiguration? = nil) {
         self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind; self.timerInterval = timerInterval; self.column = column
         self.isValueDefinition = isValueDefinition
         self.interaction = interaction
+        self.statisticalPlot = statisticalPlot
     }
 }
 public struct WorkspaceSettings: Codable, Equatable, Sendable {
@@ -110,6 +112,7 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         let columns = settings.notebookColumns ?? 1
         guard (1...4).contains(columns) else { throw DocumentError.invalid("Notebook columns must be 1...4") }
         for block in blocks {
+            _ = try block.statisticalPlot?.validated()
             if let interaction = block.interaction {
                 guard [.plot2D, .plot3D].contains(block.kind) else { throw DocumentError.invalid("Plot interactions require a graph block") }
                 _ = try interaction.validated()

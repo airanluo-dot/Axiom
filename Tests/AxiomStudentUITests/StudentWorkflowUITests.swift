@@ -167,6 +167,7 @@ final class StudentWorkflowUITests: XCTestCase {
             app.typeKey("w", modifierFlags: .command)
         } catch {
             receipt["status"] = "failed"
+            receipt["applicationStateAtFailure"] = String(describing: app.state)
             receipt["error"] = String(describing: error)
             if output.testDocumentIsOpen && app.state != .notRunning { try? capture("failure", app: app, output: output) }
             try? write(receipt, to: output)
@@ -285,6 +286,7 @@ final class StudentWorkflowUITests: XCTestCase {
                  message: "The point workflow did not produce exactly one graph component")
         try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false",
                  message: "The initial point did not finish rendering")
+        try require(app.state == .runningForeground, "The app left the foreground while inspecting the rendered point")
         let editor = try sourceEditor(app)
         let frame = canvas.frame
         try require(frame.width >= 180 && frame.height >= 180, "Point Canvas is too small for mouse-coordinate assertions")
@@ -295,8 +297,13 @@ final class StudentWorkflowUITests: XCTestCase {
         try wait(canvas, predicate: "value == %@", argument: "交互点，x 等于 1，y 等于 2",
                  message: "Pointer tracing did not report the actual original point")
         try require(canvas.isEnabled, "The accessible point readout is disabled")
-        try require(element("workspace.analysis.point", app).waitForExistence(timeout: 15),
+        let pointReadout = element("workspace.analysis.point", app)
+        try require(pointReadout.waitForExistence(timeout: 15),
                     "The workspace inspector did not expose the point coordinates")
+        try wait(pointReadout, predicate: "label == %@", argument: "平面点，x 等于 1，y 等于 2",
+                 message: "The actual point inspector lost its complete accessible coordinate label")
+        try wait(pointReadout, predicate: "value == %@", argument: "(1, 2)",
+                 message: "The actual point inspector lost its selectable coordinate value")
         try capture("09-point-before-drag", app: app, output: output)
         start.click(forDuration: 0.25, thenDragTo: destination)
         try wait(editor, predicate: "value != %@", argument: "(1,2)",
@@ -521,6 +528,7 @@ final class StudentWorkflowUITests: XCTestCase {
             return (restored.bytes, receipt)
         } catch {
             receipt["status"] = "failed"
+            receipt["applicationStateAtFailure"] = String(describing: app.state)
             receipt["error"] = String(describing: error)
             if let last = try? autosaveObservation(document, stage: "failure") {
                 receipt["lastDiskObservation"] = last.record

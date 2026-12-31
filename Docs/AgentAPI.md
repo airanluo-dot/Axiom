@@ -953,3 +953,56 @@ For this request the concept explains that a zero derivative need not give
 an extremum. The rule heading is `乘积法则 / Product rule`. The native
 learning inspector uses the same index. The language preference switches
 the headings and English explanation without changing a document.
+
+## Listing local workspaces
+
+`document.list` returns a sorted array of paths to visible, regular `.axiom`
+files under the selected directory. Extension matching ignores case.
+`recursive` defaults to true. Use false to inspect only immediate children.
+
+```json
+{"operation":"document.list","arguments":{"path":".","recursive":false}}
+```
+
+A directory whose name ends in `.axiom` is still a directory. Recursive
+enumeration finds real workspaces inside it. A usable file link keeps its
+listed name. Directory links, dangling links and links rejected by the
+configured workspace root are omitted. The reader does not decode each
+document or change its contents. Use `document.open` to check an individual
+file and retrieve its current revision before editing.
+
+## Statistical graphs in the expression list
+
+`histogram(list[, width])`, `dotplot(list[, width])` and `boxplot(list)` keep
+their observations as typed data. A width list requests a family of graphs.
+A single result from `plot2d` has kind `statistical` with source, chart and
+region inside `statistical`. Families have kind `statisticalSeries` and use
+one-based paths in `series.members`.
+
+```json
+{"operation":"plot2d","arguments":{"expression":"histogram([0,0,1,3],2)","statisticalOptions":{"alignment":"left","scale":"density"}}}
+```
+
+Use `expression` for a standalone request or `blockID` with a `document` for a
+saved 2D graph. Missing or conflicting sources return `invalid_argument` with
+both field names. A selected block supplies its viewport and `statisticalPlot`
+settings. An explicit `statisticalOptions` object replaces that configuration
+for the current call only. Unspecified options in the replacement use defaults.
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| alignment | center, left | center |
+| scale | count, relative, density | count |
+| position | exact, binned | exact |
+| excludeOutliers | boolean | true |
+| verticalOffset | finite number | 1 |
+| boxHeight | positive, resolvable height | 1 |
+
+Bin boundaries use the original numeric values before display rounding. For
+example, the exact expression `histogram([0.4,0.5],0.2)` puts the two data in
+different bins. The numeric JSON width 0.2 supplied to `statistics` or the
+table chart API is a binary64 value slightly larger than 1/5. Both samples
+then belong to the same centered bin. Use an exact expression when the exact
+decimal boundary matters. A saved graph keeps its expression and settings
+separately. A rendered SVG preserves visible shapes, while the editable
+workspace is required to change observations and grouping later.

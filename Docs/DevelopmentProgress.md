@@ -1,5 +1,140 @@
 # Axiom development continuation
 
+## Build 67 全新构建通过，本地与 GitHub 记录分开
+
+分支 `codex/cloud-computation-20261231` 已把 [7eb6bee](https://github.com/airanluo-dot/Axiom/commit/7eb6bee628b1bf4382f511b72743296cc3e4f353)
+快进到 [PR 1](https://github.com/airanluo-dot/Axiom/pull/1)。
+提交 `7eb6bee628b1bf4382f511b72743296cc3e4f353` 的源码树和 GitHub 临时合并提交
+`167527a95b0ff98939e7d5c4b440c1e97d31e1d1` 的树均为 `23085132393f66832729efee08b3b72f9c79e4a5`。
+基于 `1d0745ae81c70933db1561661dfa92bdc8ed5745` 的 main，已包含 PR 2 的 2348378。
+记录时尚未合并主分支，未打标签、未发布。
+
+独立移走旧 .build 和 artifacts 后，在 Linux x86_64、Swift 6.2 下重建。
+[完整命令与返回值](Evidence/Cloud-clean67-Results.json) 和
+[实际测试原件](Evidence/Cloud-clean67-Validation.zip) 覆盖 33 个命令、1,371 项 XCTest、
+75 项 Swift Testing，失败、错误、跳过均为零。重新构建两个可执行程序后，
+64 套参考脚本全部成功。原生数学缓存及 SwiftMath 固定来源、安装态 FLINT、独立数值
+对照、结构编辑实际生成与重开、学生双向读回、安装清单控制均已执行。
+运行前后工作区干净，输入指纹均为 `f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b`。
+该记录没有执行 Apple SDK 或图形界面。
+
+[PR 1 的完整 CI](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364)
+尚无整轮结论。单独的 [0c9b558 实验](https://github.com/airanluo-dot/Axiom/actions/runs/52950191678/job/163937662376)
+未获 Mac 运行机，0 步执行、0 产物，不是实验结果。实际集成用 5e436cd 的可选择 AppKit
+坐标文本框，需检查原生遍历、复制、刷新以及完整 XCUITest。下一步还需验证
+`script/verify_distribution.py` 的真实 DMG、ZIP，及真实硬件上的完整人工流程。
+
+## Build 67 实际集成与复验入口
+
+当前分支 `codex/cloud-computation-20261231`，代码父提交 `4ba9aefa899a3237bdfbdabafef455492beb2ca1`。
+双平台复验输入指纹 `f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b`。主分支仍为 `1d0745ae81c70933db1561661dfa92bdc8ed5745`。
+本次只在唯一版本源增加构建号，发行目标仍为 Axiom 0.1.0 Beta 1。未创建发布标签或发行版。
+358 项原始要求全部保留且待最终验收。下面是本次推送前的记录，不预填全量测试或实机结论。
+
+- 原始 Build 66 在 [PR 2](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415) 的 Mac 学生测试失败。
+  [点交互通过的独立运行](Evidence/Cloud-NativeRun-506b355.json) 与
+  [新版检查器的实际崩溃](Evidence/Cloud-AXCrash-0b8c184.json) 分属不同源码。
+  [单标签实验](https://github.com/airanluo-dot/Axiom/actions/runs/52950191678) 单独核对。
+  当前合并采用原生 NSTextField 显示点坐标，要求朗读标签、实际值、可选择复制、更新及手势均通过。
+- 保留 [圆锥变换](Evidence/Cloud-ConicRange66.json)、[下标和撇号](Evidence/Cloud-NormalizedEdits66.json)、
+  [精确分箱与密度](Evidence/Cloud-BinEdges66.json)、[选项存储与图形交换](Evidence/Cloud-StatisticalFiles66.json)、
+  [目录范围](Evidence/Cloud-ScopedLists66.json) 与 [安装包验证控制](Evidence/Cloud-DistributionControls66.json) 的原始检查。
+- 取回 `origin/codex/file-management-20261231` 的缺失文件操作诊断后，继续实作和验证移动、复制、
+  系统废纸篓与目录管理。另需跟踪模型加载的磁盘写入、文档迁移、本地解释和实际性能。
+  状态按每条证据范围记录。没有账户或网络回退。
+
+从本提交执行 `python3 script/build_native_math.py --check`，`python3 script/verify_swiftmath.py`，
+`python3 script/test_polynomial_factor_candidate.py --installed`，`python3 script/check_repository.py`，
+`python3 script/test_coverage_gate.py`，`swift test --parallel`，构建 axiom、axiom-mcp 后执行
+`python3 script/run_reference_checks.py`。用 `.github/workflows/verify.yml` 在真实 macOS 27 ARM64 环境
+执行原生构建、移动、DMG 和 ZIP 检查、识别、断网与 UI。实体机人工检查见 [Acceptance.md](Acceptance.md)。
+实际全量结果将另行绑定源码提交、树和指纹。
+
+## StatisticalFiles66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `eda792ee9e8874491864f4450351883c5a95fe71`. The source fingerprint is
+`a87441e63e0463177b13fccd97c4d33de4c08c724a3e51600b449064d2a654fa`. [Results and commands](Evidence/Cloud-StatisticalFiles66.json)
+and [raw outputs](Evidence/Cloud-StatisticalFiles66.zip) are from Linux before the push.
+
+The original 17 statistical persistence operations all failed. The initial configuration integration restored 16/17 per helper. A structured source selection error and forwarding the original expression for block-selected primitives finished the paired checks. Each adapter passed all 17, with six real SVG files and four editable files per writer. A separate primitive check exercised polygon, line and function selections. All 62 selected XCTest methods, 60 format cases, 27 chart expressions, 36 bin edges, 48 projections, 11 guide operations and interface tests passed.
+
+Verify the actual native graph options and installable app in the next full run. Repeat python3 script/test_statistical_plot_persistence_reference.py and python3 script/test_format_roundtrip_reference.py on the combined Apple Silicon build. Preserve the separate point crash evidence.
+
+## BinEdges66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `b825cce4474fd9bc76b4e5e6d26b5653f04aaf3e`. The source fingerprint is
+`64cce841578714929d10e1f533326fc7ca338dc026a2f7aa04ff66c3c34e70cc`. [Results and commands](Evidence/Cloud-BinEdges66.json)
+and [raw outputs](Evidence/Cloud-BinEdges66.zip) are from Linux before the push.
+
+The direct and table routes first passed 28/36 across the original grid cases. Independent projection and density checks passed 22/48 per adapter. Three numerical methods failed. Combined exact grid and fused residual checks now pass 36/36 and 48/48. Each executable also passed 27 statistical expression, 39 fence and 32 lazy list cases. All 59 selected XCTest methods passed.
+
+The [original baseline](https://github.com/airanluo-dot/Axiom/actions/runs/52949222376) remains intact. Repeat python3 script/test_statistical_bin_projection_reference.py on Apple Silicon. Histogram and dot plot interaction and fixed-count compatibility bins still require separate checks.
+
+## StatisticalExpressions66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `e3f631e85631ee8e6315e514dba73f9da6d79a26`. The source fingerprint is
+`d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b`. [Results and commands](Evidence/Cloud-StatisticalExpressions66.json)
+and [raw outputs](Evidence/Cloud-StatisticalExpressions66.zip) are from Linux before the push.
+
+Integrated histogram, dotplot and boxplot descriptors into the shared evaluator, retained statistical geometry, native Canvas routing, preview and inspector. Original 5/27 results include a missing document title in one baseline request. After restoring that required field and the product implementation, each adapter passed 27/27. All 86 selected XCTest methods, 39 fence checks, 32 list-control checks, 7 point pairs, 11 guide cases and document listing and student controls passed. The older direct binary64 bin-edge discrepancy remains separate.
+
+Repeat python3 script/test_statistical_plot_expressions_reference.py and inspect all three graph types on Mac. Verify Finder selection only when the active workspace has a saved location. The prior point-only native job did not contain these changes.
+
+## ScopedLists66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `831a9192c203300f115a75475d966f113960baaf`. The source fingerprint is
+`6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a`. [Results and commands](Evidence/Cloud-ScopedLists66.json)
+and [raw outputs](Evidence/Cloud-ScopedLists66.zip) are from Linux before the push.
+
+The unmodified file list reported directories ending in .axiom as documents. The branch repair passed 14/14 per adapter but also returned an out-of-root alias and ignored recursive=false. The combined reader lists regular workspaces and permitted file aliases, skips broken and directory links, checks cancellation and retains existing sort order and hidden-file handling. All 50 XCTest, one Swift Testing, the original 14 and two new scoped listing checks per executable passed. Both inventory snapshots matched. The 68 scope cases, 12 domain guards, 14 imported evaluations and 11 guide checks per adapter passed.
+
+Rerun python3 script/test_document_list_reference.py after both executable builds. Finder integration and the native file browser remain separate checks. Test on the merged Mac build and preserve the existing 358 acceptance items.
+
+## DistributionControls66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `ab55eba10caff9192146db7fb9794b39568b4af3`. The source fingerprint is
+`faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a`. [Results and commands](Evidence/Cloud-DistributionControls66.json)
+and [raw outputs](Evidence/Cloud-DistributionControls66.zip) are from Linux before the push.
+
+Both regular and optimized Python passed 16 distribution metadata and byte controls, and blocked the real release with the identical 358 unaccepted IDs. Sixteen coverage and sixteen release history checks passed. Read-only GitHub history confirmed the initial channel baseline. Linux correctly refused to inspect Mac installers. No native package inspection, signing service or publication ran in this check.
+
+The next complete Mac workflow runs python3 script/verify_distribution.py after ./script/make_distribution.sh. Compare the mounted read-only DMG and extracted ZIP with the signed source app through artifacts/distribution/Inspection.json. The focused 0b8c184 job predates this change. Actual physical review and all feature acceptances remain pending.
+
+## Native statistical presentation: actual source-specific Linux result
+
+Source `e4f812839ca9a34f00fc790f8b9c47670eb5d920`,
+fingerprint `cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539`.
+[Run 52948206794](https://github.com/airanluo-dot/Axiom/actions/runs/52948206794)
+completed successfully on Linux x86_64 with an unchanged worktree:
+66 XCTest executed, no failures or skips; this includes all six new actual
+native-adapter regressions. CLI/MCP each passed the unchanged 27 expression
+references, and the 32 list-control plus 39 exact-fence checks passed.
+[Summary](Evidence/NativeStatistical-e4f8128-Summary.json),
+[original 27-case receipt](Evidence/NativeStatistical-e4f8128.json) and
+[complete job log](Evidence/NativeStatistical-e4f8128.log) retain source identity
+and original responses. The original XML remains in artifact 18322198926.
+
+The selected macOS branches also parsed, using the Linux Swift frontend with an
+arm64-apple-macosx27.0 target. That is not native compilation or execution.
+SwiftUI/native pixels, statistical document settings/export and physical
+acceptance remain pending. PLOT2-017/018/019 have this limited automated evidence;
+none of the 358 original final acceptance states changes. No release/tag.
+
+## Statistical configuration and export candidate saved before verification
+
+The product candidate follows `db9e540cb902ae8e7ae37ba210a61a56c48f70c9`.
+MathBlock.statisticalPlot, shared document/schema decoding, explicit block-ID
+plot selection, native settings and SVG/PNG/PDF routing now use common options.
+Original data and bin widths stay in the mathematical source. Statistical
+zero-length whiskers are not rendered as extra observations; original geometry
+and color positions remain unchanged.
+
+[Contract and verification commands](StatisticalPlotPersistence.md).
+The preceding baseline job identifies its unchanged e4f8128 product source;
+this new implementation has not executed yet. It is saved for peer review and
+targeted real tests, not counted as a pass. No original requirement is removed
+or marked accepted, no version/release is published.
+
 ## Reproduce statistical export and saved-options gaps before changing product source
 
 Branch `codex/statistical-persistence-20261231`, parent
@@ -68,6 +203,28 @@ The old hover failure prevented drag and autosave on PR 2. See the separate
 and [subsequent UI checks](https://github.com/airanluo-dot/Axiom/actions/runs/52945996033).
 Repeat python3 script/run_reference_checks.py and the full packaged Mac suite on
 the combined source. Physical acceptance remains open.
+
+## Isolate the native point inspector accessibility recursion on `codex/cloud-student-20261231`
+
+Parent `0b8c18459b12e37c28440a25a05f319bf01ce05e`. Pre-push fingerprint `684d2516fb6c178abcb191a2dc8c9d6a2922107ac702c632beddfdb3f605cbcb`.
+[Mac run for 0b8c184](https://github.com/airanluo-dot/Axiom/actions/runs/52945996033) and [original evidence](Evidence/Cloud-Student-0b8c184.zip)
+have archive SHA256 `4956f1b57334471bb515a0121375542a04daefc3dab89c87a789dbdea7399c18`.
+
+On 0b8c184 the packaged help and six source/display checks, five audio and typesetting methods and 12 native format exchanges passed. Student curve entry, save/reopen, intersections and independent window passed. After the point (1,2) appeared, XCTest lost the editor. The app report shows SIGSEGV while querying accessibility labels, with recursion depth 5,611. No point drag or autosave completion is credited. This is distinct from the missing value on 92d1709.
+
+The [original report and attachment manifest](Evidence/Cloud-AXCrash-0b8c184.zip)
+were extracted from the 162,427,669-byte Xcode artifact using the
+[read-only verifier](https://github.com/airanluo-dot/Axiom/actions/runs/52949752267).
+Both published digests and the separately acquired manifest matched.
+[Verified frames and report identity](Evidence/Cloud-AXCrash-0b8c184.json)
+retain the framework call sequence. The stack does not identify one specific SwiftUI view.
+
+The product change is limited to the point inspector. Axis names and values are now part of the selectable text without a second custom label on the same platform view. Canvas accessibility and actual gestures remain unchanged. Check the actual point text, accessibility enabled state, foreground status and original keyboard/mouse assertions. Retain .ips files and independent process reports even if the app has already exited. This is a candidate until the real Mac run finishes.
+
+Linux syntax parsing for the affected macOS Swift sources, metadata checks, actionlint, four UI target checks, 16 transport controls, 12 binding controls, two canvas archive tests and 21 autosave controls passed. These did not exercise the Apple framework.
+Run `./script/package_app.sh debug`, then
+`python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on an authorized Apple Silicon Mac. Full physical and release acceptance remain pending.
 
 ## Focused Mac checks for the new point inspector and offline help bundle
 

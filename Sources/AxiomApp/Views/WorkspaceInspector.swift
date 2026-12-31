@@ -33,6 +33,13 @@ struct WorkspaceInspector: View {
     var body: some View {
         Form {
             if analysisBlock?.kind == .plot2D { featureSection }
+            if let index = selectedIndex, workspace.blocks[index].kind == .plot2D,
+               case .statistics(let series) = analysis {
+                StatisticalPlotSettingsView(kinds: series.members.compactMap { $0.geometry?.source.kind },
+                    configuration: $workspace.blocks[index].statisticalPlot)
+                    .id(workspace.blocks[index].id)
+            }
+
             Section("文档") {
                 TextField("标题", text: $workspace.title)
                 Picker("模式", selection: Binding(get: { workspace.mode }, set: { mode in
@@ -186,7 +193,7 @@ struct WorkspaceInspector: View {
 
     private var featureSection: some View {
         Section("数学信息") {
-            if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
+            if analyzing { ProgressView("分析数学信息…").controlSize(.small) }
             if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
             if case .points(let points) = analysis {
                 pointDetails(points)
@@ -212,10 +219,7 @@ struct WorkspaceInspector: View {
                     let name = member.path.map { "[\($0)]" }.joined()
                     let x = AxiomFormatting.number(point.x, digits: workspace.settings.precision)
                     let y = AxiomFormatting.number(point.y, digits: workspace.settings.precision)
-                    Text(verbatim: name + (name.isEmpty ? "" : "  ") + "(\(x), \(y))")
-                        .monospacedDigit().textSelection(.enabled)
-                        .accessibilityLabel("平面点\(name)，x 等于 \(x)，y 等于 \(y)")
-                        .accessibilityIdentifier("workspace.analysis.point")
+                    NativePointCoordinateReadout(name: name, x: x, y: y)
                     let horizontal = member.dragAxes.contains("x")
                     let vertical = member.dragAxes.contains("y")
                     Text(horizontal && vertical ? "可沿两个坐标轴移动" :
@@ -238,25 +242,25 @@ struct WorkspaceInspector: View {
                         Text(NativePlotMemberID.componentLabel(member.path)).font(.caption).foregroundStyle(.secondary)
                     }
                     if let geometry = member.geometry {
-                        LabeledContent("类型", value: NativePlotWorkflow.statisticalTitle(geometry.source.kind, bilingual: bilingual))
-                        LabeledContent("观测值", value: String(geometry.source.data.count))
+                        statisticRow("类型", value: NativePlotWorkflow.statisticalTitle(geometry.source.kind, bilingual: bilingual), id: "kind")
+                        statisticRow("观测值", value: String(geometry.source.data.count), id: "count")
                         if let histogram = geometry.chart.histogram {
-                            LabeledContent("分组数", value: String(histogram.bins.count))
-                            LabeledContent("组距", value: statisticNumber(histogram.binWidth))
-                            LabeledContent("纵轴", value: histogram.scale == .count ? "频数" :
-                                histogram.scale == .relative ? "相对频率" : "概率密度")
+                            statisticRow("分组数", value: String(histogram.bins.count), id: "binCount")
+                            statisticRow("组距", value: statisticNumber(histogram.binWidth), id: "binWidth")
+                            statisticRow("纵轴", value: histogram.scale == .count ? "频数" :
+                                histogram.scale == .relative ? "相对频率" : "概率密度", id: "scale")
                         }
                         if let dots = geometry.chart.dotplot {
-                            LabeledContent("组距", value: statisticNumber(dots.binWidth))
-                            LabeledContent("横坐标", value: dots.position == .exact ? "原始观测值" : "分组中心")
+                            statisticRow("组距", value: statisticNumber(dots.binWidth), id: "binWidth")
+                            statisticRow("横坐标", value: dots.position == .exact ? "原始观测值" : "分组中心", id: "position")
                         }
                         if let box = geometry.chart.boxplot {
-                            LabeledContent("第一四分位数", value: statisticNumber(box.firstQuartile))
-                            LabeledContent("中位数", value: statisticNumber(box.median))
-                            LabeledContent("第三四分位数", value: statisticNumber(box.thirdQuartile))
-                            LabeledContent("下须", value: statisticNumber(box.lowerWhisker))
-                            LabeledContent("上须", value: statisticNumber(box.upperWhisker))
-                            LabeledContent("离群值", value: String(box.identifiedOutlierCount))
+                            statisticRow("第一四分位数", value: statisticNumber(box.firstQuartile), id: "q1")
+                            statisticRow("中位数", value: statisticNumber(box.median), id: "median")
+                            statisticRow("第三四分位数", value: statisticNumber(box.thirdQuartile), id: "q3")
+                            statisticRow("下须", value: statisticNumber(box.lowerWhisker), id: "lowerWhisker")
+                            statisticRow("上须", value: statisticNumber(box.upperWhisker), id: "upperWhisker")
+                            statisticRow("离群值", value: String(box.identifiedOutlierCount), id: "outlierCount")
                         }
                     } else if let error = member.componentError {
                         Text(error.message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
@@ -274,6 +278,14 @@ struct WorkspaceInspector: View {
             ForEach(Array(series.diagnostics.enumerated()), id: \.offset) { _, message in
                 Text(message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
             }
+        }
+    }
+
+    private func statisticRow(_ title: String, value: String, id: String) -> some View {
+        LabeledContent {
+            Text(value).accessibilityIdentifier("workspace.analysis.statistical." + id)
+        } label: {
+            Text(title)
         }
     }
 

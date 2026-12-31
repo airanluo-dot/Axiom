@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T10:26:56.558288+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "ab55eba10caff9192146db7fb9794b39568b4af3",
+  "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_distribution.py",
+    "python3 -O script/test_distribution.py",
+    "python3 script/test_coverage_gate.py",
+    "python3 script/test_release_history.py",
+    "python3 script/check_repository.py",
+    "python3 script/release_gate.py (expected exit 1)",
+    "python3 -O script/release_gate.py (expected exit 1)",
+    "python3 script/verify_distribution.py (expected exit 1 on Linux)",
+    "python3 script/release_history.py --capture-from airanluo-dot/Axiom --releases artifacts/release-history.json",
+    "actionlint .github/workflows/{release,verify}.yml (runner labels configured)",
+    "bash -n on the 67 workflow run blocks"
+  ],
+  "summary": "Both regular and optimized Python passed 16 distribution metadata and byte controls, and blocked the real release with the identical 358 unaccepted IDs. Sixteen coverage and sixteen release history checks passed. Read-only GitHub history confirmed the initial channel baseline. Linux correctly refused to inspect Mac installers. No native package inspection, signing service or publication ran in this check.",
+  "details": {
+    "syntheticControlsOnly": true,
+    "realHistory": {
+      "schemaVersion": 1,
+      "target": "v0.1.0-beta.1",
+      "build": 66,
+      "channel": "beta",
+      "publishedReleaseCount": 0,
+      "maximumPublishedBuild": 0,
+      "previousReleaseInSameChannel": null,
+      "notesComparisonBase": "initial",
+      "historyChecksPassed": true,
+      "fullReleaseGatePassed": false,
+      "scope": "Version history and immutable target checks only; no native, physical, artifact or publication acceptance.",
+      "sourceCommit": "ab55eba10caff9192146db7fb9794b39568b4af3",
+      "releaseSnapshot": "/workspace/Axiom/artifacts/release-history.json"
+    },
+    "releaseGatePassed": false,
+    "published": false,
+    "platformRestrictionResult": [
+      "macOS 27 on ARM64 is required"
+    ]
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "RELEASE-012": "Checks for exact names, independent byte digests, checksum-file membership, release metadata and download identity. Temporary byte inputs only.",
+    "RELEASE-013": "Existing history and tag protection preserved. Publication workflow rechecks remote main, tag and release identities.",
+    "RELEASE-014": "Signature metadata inconsistencies and mismatched per-package inspection records rejected on synthetic inputs. Real codesign pending.",
+    "RELEASE-015": "No-verified-staple and verified ticket consistency controls. No notarization performed.",
+    "RELEASE-018": "Actual gate remains blocked. Optimization cannot remove required acceptance, notes or asset checks."
+  },
+  "files": [
+    {
+      "path": "logs/check-repository.log",
+      "bytes": 220,
+      "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+    },
+    {
+      "path": "logs/coverage.log",
+      "bytes": 166,
+      "sha256": "57772df38319b7d05e88128e5e6dc25547e7ff75d7539337a8efb4b28bab1ab8"
+    },
+    {
+      "path": "logs/distribution-optimized.log",
+      "bytes": 2399,
+      "sha256": "2ee30a6915e1ff9b9c8c93662d7a499d993df17e6256d613a2e8940cbc8ccbfa"
+    },
+    {
+      "path": "logs/distribution.log",
+      "bytes": 2399,
+      "sha256": "90e931a72179ac62ac51101054bc9587bf90f1a12e4cba6a5e8a2b1976dc318e"
+    },
+    {
+      "path": "logs/gate-optimized.log",
+      "bytes": 3684,
+      "sha256": "7fb8c3b7147cf198e5ff86489c731e1e0fda24a419e324a0fac7f1311ee68b69"
+    },
+    {
+      "path": "logs/gate-regular.log",
+      "bytes": 3684,
+      "sha256": "7fb8c3b7147cf198e5ff86489c731e1e0fda24a419e324a0fac7f1311ee68b69"
+    },
+    {
+      "path": "logs/inspection-negative.json",
+      "bytes": 555,
+      "sha256": "cee3398f1f024418ffa1da38e098c037c3d41cd1451fd11b3703785dfbb7afb4"
+    },
+    {
+      "path": "logs/native-required.log",
+      "bytes": 102,
+      "sha256": "84ee67cfaaf172d43d1810059f770852689fc0bc8e2ac266f7d9fa91cc87f5ea"
+    },
+    {
+      "path": "logs/real-history.log",
+      "bytes": 518,
+      "sha256": "6f14041c62d1f84ad9ae6f2a85a19e3c24060c431d5208510ceb858b92855c8c"
+    },
+    {
+      "path": "logs/release-history.log",
+      "bytes": 2686,
+      "sha256": "b7fcb2229685266dc1e7de049ddaf4d54eac96ac5ccec6883ffeba406c634ec7"
+    },
+    {
+      "path": "artifacts/coverage/CoverageGateResults.json",
+      "bytes": 11375,
+      "sha256": "de41fd7779c699d4d559fddac0f3f1bf99ea9e961cfe373d7d5a3232d30464f7"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-DistributionControls66.zip",
+    "sha256": "2a4351dc013805bd73b430e1db4ec3a90fafece72041c42916ab97cfb9969d74",
+    "bytes": 8589
+  }
+}
