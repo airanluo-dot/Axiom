@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## TrashRecord67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `060bce45c82bbb895c2b0dd64c36d2f49f9ad389`. The source fingerprint is
+`b145e866fffb6a2a95556df4ff82de9604d489bff13cc5f4f5477c79839a9df5`. [Results and commands](Evidence/Cloud-TrashRecord67.json)
+and [raw outputs](Evidence/Cloud-TrashRecord67.zip) are from Linux before the push.
+
+Register a returned temporary Trash item only after checking its full original bytes and regular-file identity. If a later result comparison fails, cleanup still runs. A replacement, a symbolic link or a newly occupied input path is refused. All 17 portable cleanup controls passed. Both Linux helpers passed the 36 file and 14 listing cases. No native Trash operation was performed by the controls.
+
+The [earlier Mac](Evidence/Cloud-Early-15dd39b.json) verified native Trash and restored both temporary files. Exercise the revised verifier with the full Mac run. The 36 case definitions and expected statuses are unchanged.
+
 ## HostAndLogs67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `635ea24851ec784ee11c694b38f991632dfbc3df`. The source fingerprint is

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "30ced2f9126457afc46cc83564306078190e785d",
+  "parentCommit": "f126b0a0944ac5890d1b0664be2aa16ff6b10b69",
+  "sourceFingerprint": "0e143aa3ee2140a2fb49208e5a63be51420f4ba83f2fe48ef323175875fb77ac",
+  "sourceTree": "c3e141e57d44542787def29a780a3ab2e6f99be5",
+  "testsTree": "6908d43912657a464fa667a015bdbef929712e2e",
+  "sourceAndTestsTreesEqualParent": true,
+  "run": 52968748774,
+  "job": 163999255231,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52968748774",
+  "conclusion": "success",
+  "actualCheckoutMatchesGITHUB_SHA": true,
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "pythonVersion": "3.12.3",
+  "controls": {
+    "testsRun": 17,
+    "passed": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "nativeTrashExecuted": false,
+    "productTestsExecuted": false,
+    "originalFixtureSHA256": "71776a1c54bd896fcd3c3ae9ab73d79b00cf50ca62161ae84a090e5bafc7d887",
+    "original36InputsAndAssertionsPreserved": true,
+    "verifierSHA256": "ee62ceb8e0ab7aa03c74934b0c33913bcabf85d88f48b0b667f24ca564315ccf",
+    "testsSHA256": "d266d1e6858223215f6e7ba07d7d0b85e111d0ea258ee500961f179949649c2d"
+  },
+  "staticCoverageGate": {
+    "passed": true,
+    "focusedChecksFromOriginalStdout": 16,
+    "actualReleaseStillBlocked": true,
+    "originalLine": "2026-12-31T12:58:03.3898072Z 16 focused scope/status checks passed; repository metadata valid; actual release still blocked.",
+    "fullReceiptArchiveMember": "CoverageGateResults.json",
+    "fullReceiptBytesNotRetrieved": true
+  },
+  "files": [
+    {
+      "path": "Job.log",
+      "bytes": 22265,
+      "sha256": "55b3286a7e7544774eb3df2abdc9271234600121972c48aee3e3e0005956e1ba",
+      "kind": "complete original GitHub job log text"
+    },
+    {
+      "path": "Results.stdout.json",
+      "bytes": 2986,
+      "sha256": "ff7ec12f4673bc4583b21c31a1ef49ee3ed438cb20e5afbec19479af885f3a4f",
+      "kind": "complete actual stdout JSON line, timestamp removed, not a claim of original artifact member byte identity"
+    },
+    {
+      "path": "SourceIdentity.stdout.json",
+      "bytes": 408,
+      "sha256": "c12619be9c7ce37736074c0b4fc2a73d1aa774ac0eb4e13b84c60638ffaa8aad",
+      "kind": "complete actual stdout JSON line, timestamp removed"
+    }
+  ],
+  "artifact": {
+    "id": 18331506431,
+    "name": "Axiom-synthetic-trash-cleanup-control",
+    "size_in_bytes": 5663,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18331506431",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18331506431/zip",
+    "expired": false,
+    "created_at": "2026-12-31T12:58:04Z",
+    "expires_at": "2027-01-14T12:58:03Z",
+    "updated_at": "2026-12-31T12:58:04Z",
+    "digest": "sha256:914ae5185204598c4865fe45e117f4ea560e0d3867d7237e911fd02d1bb394ac",
+    "workflow_run": {
+      "id": 52968748774,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/darwin-file-cleanup-20261231",
+      "head_sha": "30ced2f9126457afc46cc83564306078190e785d"
+    }
+  },
+  "artifactArchiveBytesIndependentlyDownloaded": false,
+  "limits": [
+    "This run executes Python verifier controls on temporary local directories; Darwin branch selection is mocked.",
+    "No Swift, CLI, MCP, NSFileCoordinator, native UI or system Trash execution in this run.",
+    "Original Darwin 798d558 29/36 results remain failed and unmodified.",
+    "fb5791 presenter callbacks, stderr conditions and the actual returned Trash destination still require the unified native run.",
+    "The cleanup helper is scoped to isolated synthetic test files, not a general concurrent filesystem transaction."
+  ],
+  "readOnlyReview": {
+    "agent": "scope_audit",
+    "sourceCommit": "30ced2f9126457afc46cc83564306078190e785d",
+    "result": "No definite blocker found in registration order, bounded no-follow read, identity recheck and independent cleanup handling.",
+    "newExecution": false
+  }
+}

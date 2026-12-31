@@ -1,0 +1,57 @@
+name: Verify synthetic Trash fixture cleanup
+on:
+  push:
+    branches: [codex/darwin-file-cleanup-20261231]
+    paths:
+      - script/test_document_file_reference.py
+      - script/test_document_file_cleanup.py
+      - Tests/Fixtures/document-file-reference.json
+      - .github/workflows/document-file-cleanup.yml
+permissions:
+  contents: read
+jobs:
+  verifier-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Record actual checkout identity
+        run: |
+          mkdir -p artifacts/document-file-cleanup
+          python3 - <<'PY'
+          import json, os, pathlib, platform, subprocess
+          root = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          def git(*args):
+              return subprocess.check_output(['git', '-c', 'safe.directory=' + str(root), *args], cwd=root, text=True).strip()
+          commit = git('rev-parse', 'HEAD')
+          if not commit or commit != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual checkout must equal nonempty GITHUB_SHA')
+          receipt = {
+              'sourceCommit': commit, 'tree': git('rev-parse', 'HEAD^{tree}'),
+              'sourcesTree': git('rev-parse', 'HEAD:Sources'),
+              'platform': platform.platform(), 'pythonVersion': platform.python_version(),
+              'scope': 'Only Python verifier controls and the unchanged static scope regression gate.',
+              'nativeTrashExecuted': False, 'productTestsExecuted': False
+          }
+          pathlib.Path('artifacts/document-file-cleanup/SourceIdentity.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Run real temporary-directory cleanup controls
+        run: |
+          set -o pipefail
+          python3 script/test_document_file_cleanup.py --output artifacts/document-file-cleanup/Results.json 2>&1 | tee artifacts/document-file-cleanup/Tests.log
+      - name: Preserve original full-scope regression gate
+        if: always()
+        run: |
+          set -o pipefail
+          python3 script/test_coverage_gate.py --output artifacts/document-file-cleanup/CoverageGateResults.json 2>&1 | tee artifacts/document-file-cleanup/CoverageGate.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-synthetic-trash-cleanup-control
+          path: artifacts/document-file-cleanup/
+          if-no-files-found: error
+          retention-days: 14

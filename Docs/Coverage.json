@@ -9504,6 +9504,12 @@
           "build": 67,
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
           "scope": "Both packaged interfaces now pass 36/36 file operations, 14/14 original listings and selected-link controls. No stderr. Two real temporary Trash files restored without byte changes."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "b145e866fffb6a2a95556df4ff82de9604d489bff13cc5f4f5477c79839a9df5",
+          "record": "Docs/Evidence/Cloud-TrashRecord67.json",
+          "scope": "Separate verifier-only cleanup tests, including identity checks on a changed destination. See the earlier actual Mac run for product operations."
         }
       ]
     },
@@ -10302,10 +10308,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "635ea24851ec784ee11c694b38f991632dfbc3df",
+    "implementationParent": "060bce45c82bbb895c2b0dd64c36d2f49f9ad389",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Verified the original Xcode application-hosted result from ab1f004. All 3 methods ran without failures or skips, with 32 AX observations, real selection and 42 matched probe files. The earlier SwiftPM case on 15dd39b predates the screen and parent change. Integrated both native result-log profiles. Replayed 14 file slots from earlier archives through the log writer and checked each byte sequence, hash and explicit missing record. No old test count is credited to the upcoming build.",
+    "validation": "Register a returned temporary Trash item only after checking its full original bytes and regular-file identity. If a later result comparison fails, cleanup still runs. A replacement, a symbolic link or a newly occupied input path is refused. All 17 portable cleanup controls passed. Both Linux helpers passed the 36 file and 14 listing cases. No native Trash operation was performed by the controls.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10430,8 +10436,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "ea6358a5bf82d5a53ba379cbfe2c07e2dade07463e769313d4427de0b4aa959c",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-HostAndLogs67.json",
+    "sourceFingerprint": "b145e866fffb6a2a95556df4ff82de9604d489bff13cc5f4f5477c79839a9df5",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-TrashRecord67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

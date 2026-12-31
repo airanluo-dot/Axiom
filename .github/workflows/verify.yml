@@ -92,6 +92,7 @@ jobs:
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           python3 script/test_installed_docs.py
+          python3 script/test_document_file_cleanup.py
           python3 script/app_icon.py
           python3 script/test_conic_transform_reference.py --self-test
           python3 script/test_release_history.py
@@ -141,6 +142,7 @@ jobs:
             artifacts/rational-partial-fractions/ReferenceResults.json
             artifacts/batch/ReferenceResults.json
             artifacts/file-management/ReferenceResults.json
+            artifacts/document-file-cleanup/Results.json
             artifacts/document-compatibility/
             artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
