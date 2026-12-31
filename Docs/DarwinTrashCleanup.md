@@ -22,6 +22,16 @@
 
 该脚本有 17 个临时目录控制，覆盖正常恢复、路径/文档断言失败后的登记、不同字节及多余字节、相对目标、目录、符号链接、恢复前源路径被占用、相同字节但不同 inode 的替换、目标修改、独立恢复，以及原 Linux unsupported 与 Darwin revision-rejection 分支。
 
-这些控制实际读写 CI 自己的临时目录，使用平台分支替身检查 Python 逻辑，不调用 macOS Trash、NSFileCoordinator、CLI/MCP 或 Swift App。收据固定写 `nativeTrashExecuted:false`，不能当作原生 Trash 验收。候选提交时尚未执行 Python；专用 Ubuntu workflow 只运行该控制和原 `python3 script/test_coverage_gate.py`，保存实际源码、结果和日志，不触发额外 Mac 或产品构建。后续文档提交将附实际运行结果。
+这些控制实际读写 CI 自己的临时目录，使用平台分支替身检查 Python 逻辑，不调用 macOS Trash、NSFileCoordinator、CLI/MCP 或 Swift App。收据固定写 `nativeTrashExecuted:false`，不能当作原生 Trash 验收。候选提交之后的专用 Ubuntu workflow 已真实执行；该环境不能代替 Mac 验收。
 
 原 36 项 helper 脚本、真实 Trash 恢复、注册 NSFilePresenter 的移动通知、原 stderr 条件仍须由下一统一 Mac 批次验证。完整 358 项与实体 Mac 发布门禁保持原状。
+
+## 已执行的候选验证
+
+[运行 52968748774](https://github.com/airanluo-dot/Axiom/actions/runs/52968748774)、job 163999255231 已完成且 success，实际 HEAD 与 GITHUB_SHA 均为 `30ced2f9126457afc46cc83564306078190e785d`。Ubuntu、Python 3.12.3 的 17 个临时目录控制全部通过，0 failure / error / skip；原静态 scope/status 控制 16 项通过，日志仍明确实际发布被阻止。
+
+原 36 项 fixture SHA256 仍为 `71776a1c54bd896fcd3c3ae9ab73d79b00cf50ca62161ae84a090e5bafc7d887`。Sources tree `c3e141e57d44542787def29a780a3ab2e6f99be5` 与 Tests tree `6908d43912657a464fa667a015bdbef929712e2e` 和严格父提交完全相同。检查器 SHA256 `ee62ceb8e0ab7aa03c74934b0c33913bcabf85d88f48b0b667f24ca564315ccf`，控制脚本 SHA256 `d266d1e6858223215f6e7ba07d7d0b85e111d0ea258ee500961f179949649c2d`。
+
+[完整 Job.log](Evidence/DarwinTrashCleanup-30ced2f/Job.log)、[实际完整 stdout JSON](Evidence/DarwinTrashCleanup-30ced2f/Results.stdout.json) 和 [Observed.json](Evidence/DarwinTrashCleanup-30ced2f/Observed.json) 均保存到仓库。stdout JSON 是实际日志中的完整一行，不冒充缩进格式的 artifact 成员原 bytes。artifact 18331506431 为 5,663 bytes，API 与上传日志摘要均为 `914ae5185204598c4865fe45e117f4ea560e0d3867d7237e911fd02d1bb394ac`；本记录没有额外下载 ZIP，也未重新运输或重跑产品。
+
+只读交叉审查未发现新 helper 的确定阻断；该审查未执行代码。真实 Darwin Trash 和 presenter 语义仍等待统一 Build 68 批次，不能用上述 Python 成功改写原 29/36。
